@@ -1,0 +1,580 @@
+on_actions = {
+	on_nuke_drop = {
+
+		effect = {
+			set_global_flag = first_nuke_dropped
+			if = {
+				limit = { NOT = { has_global_flag = first_nuke_dropped } }
+				country_event = { id = generic.8 }
+			}
+			if = {
+				limit = { has_idea = race_for_the_bomb_outclassed }
+				remove_ideas = race_for_the_bomb_outclassed
+			}
+			if = {
+				limit = { NOT = { has_country_flag = achievement_has_dropped_nuke } }
+				goto_state = FROM
+				set_country_flag = achievement_has_dropped_nuke
+			}
+			if = {
+				limit = {
+					FROM = { state = 378 }
+				}
+				set_country_flag = achievement_has_nuked_california
+			}
+			if = {
+				limit = {
+					FROM = { is_core_of = AST }
+				}
+				set_country_flag = achievement_AST_nuke_self
+			}
+			if = {
+				limit = {
+					tag = SWE
+					FROM = {
+						is_owned_by = DEN
+						is_core_of = DEN
+					}
+				}
+				set_country_flag = achievement_med_plutonium
+			}
+
+			if = { #Med Plutonium 2 
+				limit = {
+					tag = DEN
+					FROM = {
+						is_owned_by = SWE
+						is_core_of = SWE
+					}
+				}
+				set_country_flag = achievement_med_plutonium_2
+			}
+			if = {
+				limit = {
+					FROM = {
+						is_core_of = JAP
+					}
+					has_global_flag = JAP_nuke_1
+					NOT = {
+						has_global_flag = JAP_nuke_2
+					}
+				}
+				set_global_flag = JAP_nuke_2
+			}
+			if = {
+				limit = {
+					FROM = {
+						is_core_of = JAP
+					}
+					NOT = {
+						has_global_flag = JAP_nuke_1
+					}
+				}
+				set_global_flag = JAP_nuke_1
+			}
+			if = {
+				limit = {
+					FROM = {
+						state = 953
+					}
+					NOT = {
+						has_global_flag = land_of_fire_flag
+					}
+				}
+				set_global_flag = land_of_fire_flag
+			}
+
+			news_event = { id = nuke_dropped.2 days = 1}
+			news_event = { id = nuke_dropped.3 days = 1}
+			news_event = { id = nuke_dropped.4 days = 1}
+			news_event = { id = nuke_dropped.5 days = 1}
+			news_event = { id = nuke_dropped.6 days = 1}
+			news_event = { id = nuke_dropped.7 days = 1}
+			news_event = { id = nuke_dropped.8 days = 1}
+			news_event = { id = nuke_dropped.9 days = 1}
+			news_event = { id = nuke_dropped.10 days = 1}
+			news_event = { id = nuke_dropped.11 days = 1}
+			news_event = { id = nuke_dropped.12 days = 1}
+			news_event = { id = nuke_dropped.13 days = 1}
+		}
+		random_events = {
+			100 = nuke_dropped.0
+		}
+	}
+	on_new_term_election = {
+		random_events = {
+			100 = usa.6
+			100 = usa.7
+			100 = usa.8
+			100 = usa.9
+			100 = usa.10
+		}
+		# random_events = { 100 = mexico.18 }
+		random_events = {
+		100 = election.14
+		100 = election.15
+		}
+	}
+	on_monthly = {
+		effect = {
+			SWE = {
+				country_event = {
+					id = elwolfmod.1
+				}
+			}
+			}
+			}
+			on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					NOT = {
+						original_tag = ENG
+						original_tag = USA
+						original_tag = GER
+						original_tag = JAP
+						original_tag = ITA
+						original_tag = SOV
+					}
+				}
+					add_ideas = minors_no_air
+			}
+		}
+	}
+	on_startup = {
+		effect = {
+
+			IF = {
+				limit = {
+					has_start_date = 1936.1.1.13
+				}
+				46 = {
+				add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				2 = {
+				add_extra_state_shared_building_slots = 8
+					add_building_construction = {
+						type = industrial_complex
+						level = 6
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				41 = {
+				122 = {
+					add_resource = {
+						type = aluminium
+						amount = 100
+					}
+					add_resource = {
+						type = tungsten
+						amount = 50
+					}
+					add_resource = {
+						type = steel
+						amount = 50
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					has_game_rule = { rule = hungary_small_game option = HUNGARY_SMALL_GAME_DISABLE }
+				}
+				46 = {
+				add_extra_state_shared_building_slots = 8
+					add_building_construction = {
+						type = industrial_complex
+						level = 6
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				41 = {
+				add_extra_state_shared_building_slots = 9
+					add_building_construction = {
+						type = industrial_complex
+						level = 5
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 4
+						instant_build = yes
+					}
+				}
+				every_state = {
+					limit = {
+						is_core_of = HUN
+					}
+					tz_remove_state_industry = yes
+			}
+			}
+			if = {
+				limit = {
+					has_game_rule = { rule = hungary_small_game option = HUNGARY_SMALL_GAME_ENABLE }
+				}
+				every_state = {
+					limit = {
+						is_core_of = HUN
+					}
+					transfer_state_to = HUN
+					HUN = {
+					load_oob = HUN_1936
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = italy_war
+						option = COMPASS_ENBALED
+					}
+				}
+				every_country = {
+				limit = {
+				is_ai = no
+				}
+				news_event = news.1002
+				}
+			}
+		
+		
+			if = {
+				limit = {
+					has_game_rule = { rule = canada_small_game option = CAN_SMALL_GAME_ENABLE }
+				}
+				every_state = {
+					limit = {
+						OR = {
+						is_core_of = CAN
+						is_core_of = SAF
+					}
+					}
+					transfer_state_to = CAN
+				}
+				CAN = {
+				load_oob = SAF_1936
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = { rule = canada_small_game option = CAN_SMALL_GAME_DISABLE }
+				}
+				every_state = {
+					limit = {
+						is_core_of = CAN
+					}
+					transfer_state_to = SWE
+				}
+			}
+			every_state = {
+			limit = {
+			AND = {
+				is_owned_by = SWE
+				not = {
+				is_core_of = SOV
+				}
+			}
+			}
+			
+			tz_remove_state_industry = yes
+			}
+			every_state = {
+			limit = {
+			AND = {
+				is_owned_by = ROM
+				OR = {
+				is_core_of	= HUN
+				is_core_of = BUL
+				}
+			}
+			}
+			
+			tz_remove_state_industry = yes
+			}
+		}
+		
+	}
+	}
+	on_declare_war = {
+		effect = {
+		
+		if = {
+			limit = { FROM = { original_tag = POL } }
+			FRA = { activate_mission = FRA_battle_start }
+			FRA = { set_technology = { french_anti_battleplan = 1 popup = no } }
+			ENG = { add_to_faction = POL }
+			GER = {
+				if = { limit = { IRE = { NOT = { is_ai = yes } } } 
+				declare_war_on = { target = IRE type = annex_everything }
+				ENG = { add_to_faction = IRE } 
+				IRE = { add_ideas = phoney_war } } 
+				declare_war_on = { target = ENG type = annex_everything } 
+				declare_war_on = { target = FRA type = annex_everything } 
+				declare_war_on = { target = CAN type = annex_everything } 
+				declare_war_on = { target = SAF type = annex_everything } 
+				declare_war_on = { target = RAJ type = annex_everything } 
+				declare_war_on = { target = AST type = annex_everything } 
+				declare_war_on = { target = NZL type = annex_everything } 
+			}
+			hidden_effect = { 
+				ENG = { add_ideas = phoney_war }
+				CAN = { add_ideas = phoney_war }
+				SAF = { add_ideas = phoney_war }
+				RAJ = { add_ideas = phoney_war }
+				AST = { add_ideas = phoney_war }
+				NZL = { add_ideas = phoney_war }
+				FRA = { add_ideas = phoney_war }
+				country_event = { id = germany.110 days = 7 }
+			}
+		}
+		if = { 
+			limit = { FROM = { original_tag = DEN } }
+				ENG = { add_to_faction = DEN }
+			}
+		if = { 
+			limit = { FROM = { original_tag = HOL } }
+				ENG = { add_to_faction = HOL }
+			}
+		if = { 
+			limit = { FROM = { original_tag = BEL } }
+				ENG = { add_to_faction = BEL }
+			}
+			if = { 
+			limit = { FROM = { original_tag = SWI } }
+				ENG = { add_to_faction = SWI }
+			}
+		if = { 
+			limit = { AND = { FROM = { original_tag = NOR } NOR = { is_ai = yes } } }
+				ENG = { add_to_faction = NOR }
+			}
+
+		if = {
+			limit = { FROM = { original_tag = SOV } }
+			hidden_effect = {
+				ITA = { add_to_war = { targeted_alliance = GER enemy = SOV } }
+				SPR = { add_to_war = { targeted_alliance = GER enemy = SOV } }
+				ROM = { add_to_war = { targeted_alliance = GER enemy = SOV } }
+				HUN = { add_to_war = { targeted_alliance = GER enemy = SOV } }
+				BUL = { add_to_war = { targeted_alliance = GER enemy = SOV } }
+				CRO = { add_to_war = { targeted_alliance = GER enemy = SOV } }
+
+				# every_state = {
+				# 	limit = {
+				# 		AND = {
+				# 			SOV_frontline_states = yes 
+				# 			SOV = {
+				# 				divisions_in_state = {
+				# 					type = infantry size < 2 state = PREV
+				# 				}
+				# 			}
+				# 		}
+				# 	}
+				# 	GER = { set_state_controller = PREV }
+				# }
+				every_country = {
+					limit = { AND = { the_axis = yes NOT = { original_tag = ITA } } }
+					THIS = { add_ideas = empty_barb_speed }
+				}
+				GER = {
+					country_event = { id = srevents.805 days = 1 }
+					country_event = { id = srevents.805 days = 6 }
+					country_event = { id = srevents.805 days = 11 }
+					country_event = { id = srevents.805 days = 16 }
+					country_event = { id = srevents.805 days = 21 }
+					country_event = { id = srevents.805 days = 26 }
+					country_event = { id = srevents.805 days = 31 }
+					country_event = { id = srevents.805 days = 36 }
+					country_event = { id = srevents.805 days = 40 }
+				}
+			}
+		}
+			
+			## Soviet war after purge
+			if = {
+				limit = {
+					OR = {
+						FROM = { tag = SOV }
+						ROOT = { tag = SOV }
+					}
+					SOV = {
+						NOT = { has_country_flag = SOV_war_since_purge }
+						has_completed_focus = SOV_great_purge
+					}
+				}
+				SOV = { set_country_flag = SOV_war_since_purge }
+			}
+
+			#Remove MEFO bills if Germany goes to war
+			if = {
+				limit = {
+					ROOT = { original_tag = GER }
+					ROOT = { GER_has_mefo_bills = yes }
+					NOT = { FROM = { original_tag = GER } } # Don't remove it from Fascist Germany if they start the civil war
+				}
+				
+					DDR = { news_event = { id = news.52 days = 15 } }
+
+				
+				ROOT = {
+					set_country_flag = mefo_bills_removed_through_war
+				}
+			}
+		}
+	}
+	
+
+	#ROOT is winner #FROM gets annexed - This will also fire on_annex
+	on_civil_war_end = {
+		effect = {
+			#End of SCW
+					
+						if = { 
+	limit = { original_tag = SPR }
+	set_capital = { state = 41 } 
+	}
+		}
+	}
+
+	#ROOT is new controller #FROM is old controller #FROM.FROM is state ID
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						TAG = ENG
+						TAG = USA
+						TAG = AST
+						TAG = FRA
+						TAG = CAN
+						TAG = NZL
+						TAG = SAF
+					}
+					FROM = { original_tag = GER }
+					FROM.FROM = { state = 16 }
+				}
+				news_event = news.134
+			}
+
+			if = {
+				limit = {
+					OR = {
+						TAG = SOV
+						TAG = GER
+					}
+					FROM = { original_tag = GER }
+					FROM.FROM = { state = 202 }
+				}
+				news_event = news.134
+			} 	
+				
+			if = {
+				limit = {
+					OR = {
+						TAG = ENG
+						TAG = USA
+					}
+					FROM = { original_tag = GER }
+					FROM.FROM = { state = 126 }
+				}
+				news_event = news.137
+			}
+			if = {
+				limit = {
+					OR = {
+						TAG = POL
+						TAG = SOV
+					}
+					NOT = { SOV = { has_war_with = POL } }
+					FROM = { original_tag = GER }
+					FROM.FROM = { state = 10 }
+				}
+				news_event = news.139
+			}
+
+			
+
+	
+		}
+	}
+	
+	
+	
+	on_unit_leader_created = {
+		effect = {
+			if = {
+				limit = { is_exiled_leader = yes }
+				From.From = { save_event_target_as = exile_nation }
+				add_unit_leader_trait = exiled_leader
+				
+				add_random_trait = {
+					old_guard
+					brilliant_strategist
+					inflexible_strategist
+					war_hero
+					trait_cautious
+					trait_reckless
+					media_personality
+					harsh_leader
+					infantry_officer
+					cavalry_officer
+					armor_officer
+				}
+
+				add_random_trait = {
+					organizer
+					panzer_leader
+					cavalry_leader
+					trait_engineer
+					infantry_leader
+					naval_invader						
+					commando
+					skilled_staffer
+					trickster					
+				}
+
+				unit_leader_event = { id = mtg_exile_leader_added.1 }
+			}
+		}
+	}
+	
+	
+	on_exile_government_reinstated = {
+		effect = {
+			From = {
+				every_army_leader = {
+					limit = { is_exiled_leader_from = Root }
+					set_nationality = Root
+				}
+			}
+			Root = {
+				every_army_leader = {
+					limit = { is_exiled_leader_from = Root }
+					remove_unit_leader_trait = exiled_leader
+					remove_exile_tag = yes
+				}
+			}
+		}
+	}
+	
+	
+}

@@ -1,0 +1,1032 @@
+ITA_initiate_balance_of_power_effect = {
+	set_power_balance = {
+		id = ITA_power_balance
+		left_side = ITA_grand_council_side # will keep the last set side if not specified
+		right_side = ITA_mussolini_side # will keep the last set side if not specified
+		set_default = yes # whether or not to reset the power balance to the initial value, default = no
+		#set_value = 0.25 # if specified will set the value of the power balance, this option will override the effect of set_default so the two options should not be used together. if neither set_default or set_value is specified the current value of the power balance will not change
+	}
+}
+
+ITA_bop_medium_increase_effect = {
+	add_power_balance_value = {
+		id = ITA_power_balance
+		value = 0.15
+	}
+}
+
+ITA_bop_very_low_increase_effect = {
+	add_power_balance_value = {
+		id = ITA_power_balance
+		value = 0.05
+	}
+}
+
+ITA_bop_medium_decrease_effect = {
+	add_power_balance_value = {
+		id = ITA_power_balance
+		value = -0.15
+	}
+}
+
+ITA_improve_regio_esercito_dm_effect = {
+	if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regio_esercito_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regio_esercito_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regio_esercito_2_dynamic_modifier }
+			# Fake update to get the other ones in the correct place
+			# Airforce
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_dynamic_modifier }
+			}
+			# Navy
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regio_esercito_2_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regio_esercito_2_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regio_esercito_3_dynamic_modifier }
+			# Fake update to get the other ones in the correct place
+			# Airforce
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_dynamic_modifier }
+			}
+			# Navy
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regio_esercito_alt_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regio_esercito_alt_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regio_esercito_2_alt_dynamic_modifier }
+			# Fake update to get the other ones in the correct place
+			# Airforce
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_alt_dynamic_modifier }
+			}
+			# Navy
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regio_esercito_2_alt_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regio_esercito_2_alt_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regio_esercito_3_alt_dynamic_modifier }
+			# Fake update to get the other ones in the correct place
+			# Airforce
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_alt_dynamic_modifier }
+			}
+			# Navy
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+			}
+		}
+	}
+}
+
+ITA_improve_regia_aeronautica_dm_effect = {
+	if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regia_aeronautica_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_dynamic_modifier }
+			# Fake update to get the other ones in the correct place
+			# Airforce
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regia_aeronautica_2_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_dynamic_modifier }
+			# Fake update to get the other ones in the correct place
+			# Airforce
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regia_aeronautica_alt_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_alt_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_alt_dynamic_modifier }
+			# Fake update to get the other ones in the correct place
+			# Airforce
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regia_aeronautica_2_alt_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regia_aeronautica_2_alt_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regia_aeronautica_3_alt_dynamic_modifier }
+			# Fake update to get the other ones in the correct place
+			# Airforce
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+			}
+			else_if = {
+				limit = {
+					has_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+				}
+				remove_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+				add_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+			}
+		}
+	}
+}
+
+ITA_improve_regia_marina_dm_effect = {
+	if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regia_marina_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regia_marina_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regia_marina_2_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regia_marina_2_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regia_marina_3_dynamic_modifier	}
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regia_marina_alt_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regia_marina_alt_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = {
+				modifier = ITA_regia_marina_2_alt_dynamic_modifier
+			}
+		}
+		hidden_effect = {
+			remove_dynamic_modifier = { modifier = ITA_regia_marina_2_alt_dynamic_modifier }
+			add_dynamic_modifier = { modifier = ITA_regia_marina_3_alt_dynamic_modifier }
+		}
+	}
+}
+
+ITA_add_reggianes_exports_templates = {
+
+	create_equipment_variant = {
+		name = "Re.2000"
+		type = small_plane_airframe_1
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = heavy_mg_2x
+				engine_type_slot = engine_1_1x
+			}
+		icon = "GFX_ITA_fighter1_medium"
+	}
+}
+
+ITA_add_fighter_designs_templates = {
+
+	create_equipment_variant = {
+		name = "C.202 Folgore"
+		type = small_plane_airframe_2
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = light_mg_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+				fixed_auxiliary_weapon_slot_2 = bomb_locks
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = drop_tanks
+			}
+		icon = "GFX_ITA_fighter2_medium"
+	}
+
+	create_equipment_variant = {
+		name = "G.55 Centauro"
+		type = small_plane_airframe_3
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_1x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				fixed_auxiliary_weapon_slot_3 = bomb_locks
+				engine_type_slot = engine_3_1x
+			}
+		icon = "GFX_ITA_fighter3_medium"
+	}
+
+}
+
+ITA_add_basic_medium_tank_templates = {
+	#M11/39
+	create_equipment_variant = {
+		name = "M11/39"
+		type = medium_tank_chassis_1
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_high_velocity_cannon
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = secondary_turret_hmg
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 2
+			tank_nsb_armor_upgrade = 3
+		}
+		icon = "GFX_ITA_basic_medium_tank_medium"
+	}
+	#M11/40
+	create_equipment_variant = {
+		name = "M13/40"
+		type = medium_tank_chassis_1
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon
+			turret_type_slot = tank_medium_two_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = additional_machine_guns
+			special_type_slot_2 = tank_radio_1
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 2
+			tank_nsb_armor_upgrade = 3
+		}
+		icon = "GFX_ITA_basic_medium_tank_medium"
+	}
+	#SEMOVENTE da 75/18 (SPG)
+	create_equipment_variant = {
+		name = "Semovente da 75/18"
+		type = medium_tank_artillery_chassis_1
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_close_support_gun
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+			special_type_slot_1 = tank_radio_1
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 3
+			tank_nsb_armor_upgrade = 4
+		}
+		icon = "GFX_ITA_improved_medium_art_medium"
+	}
+	
+	#SEMOVENTE da 90/53 (AT)
+	create_equipment_variant = {
+		name = "Semovente da 90/53"
+		type = medium_tank_destroyer_chassis_1
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_high_velocity_cannon_2
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 3
+			tank_nsb_armor_upgrade = 3
+		}
+		icon = GFX_ITA_advanced_medium_td_medium
+		role_icon_index = 2
+		model = ITA_medium_tank_destroyer_brigade_2_entity
+	}
+}
+
+ITA_add_improved_heavy_tank_templates = {
+	#P26/40 (Heavy tank)
+	create_equipment_variant = {
+		name = "P26/40"
+		type = heavy_tank_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon
+			turret_type_slot = tank_heavy_two_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_1
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 6
+			tank_nsb_armor_upgrade = 6
+		}
+		icon = "GFX_ITA_improved_heavy_tank_medium"
+	}
+}
+
+ITA_bop_medium_increase_pope_side_effect = {
+	add_power_balance_value = {
+		id = ITA_power_balance
+		value = -0.15
+		tooltip_side = ITA_pope_side
+	}
+}
+
+ITA_bop_low_increase_pope_side_effect = {
+	add_power_balance_value = {
+		id = ITA_power_balance
+		value = -0.1
+		tooltip_side = ITA_pope_side
+	}
+}
+
+ITA_add_citta_dell_aria_templates = {
+	create_equipment_variant = {
+		name = "Ro.57"
+		type = medium_plane_fighter_airframe_1
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = heavy_mg_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+
+
+				engine_type_slot = engine_2_2x
+			}
+		icon = "GFX_ITA_heavy_fighter1_medium"
+	}
+
+	create_equipment_variant = {
+		name = "C.200 Saetta"
+		type = small_plane_airframe_1
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = heavy_mg_2x
+				engine_type_slot = engine_2_1x
+			}
+		icon = "GFX_ITA_fighter1_medium"
+	}
+
+	create_equipment_variant = {
+		name = "Ca.310"
+		type = small_plane_cas_airframe_1
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = recon_camera
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = fuel_tanks_small
+			}
+		icon = "GFX_ITA_CAS2_medium"
+	}
+}
+
+ITA_naval_air_coordination_templates = {
+
+	if = { #CANT Z.1007 Alcione also unlocked in Bomber Designs focus
+		limit = {
+			NOT = { has_completed_focus = ITA_bomber_designs }
+		}
+		create_equipment_variant = {
+			name = "CANT Z.1007 Alcione"
+			type = medium_plane_airframe_1
+			parent_version = 0
+			modules = {
+					fixed_main_weapon_slot = medium_bomb_bay
+					fixed_auxiliary_weapon_slot_1 = torpedo_mounting
+
+
+					special_type_slot_1 = lmg_defense_turret_2x
+					special_type_slot_2 = hmg_defense_turret_2x
+					engine_type_slot = engine_3_2x
+				}
+			icon = "GFX_ITA_tactical_bomber1_medium"
+		}
+	}
+}
+
+ITA_add_long_range_aircraft_templates = {
+
+	create_equipment_variant = {
+		name = "Ro.58"
+		type = medium_plane_fighter_airframe_2
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_1_1x
+				engine_type_slot = engine_3_2x
+				special_type_slot_1 = fuel_tanks_medium
+				special_type_slot_2 = hmg_defense_turret
+			}
+		icon = "GFX_ITA_heavy_fighter2_medium"
+	}
+
+	create_equipment_variant = {
+		name = "P.108"
+		type = large_plane_airframe_2
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = large_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+				special_type_slot_1 = hmg_defense_turret_2x
+				special_type_slot_2 = hmg_defense_turret_2x
+				engine_type_slot = engine_3_4x
+			}
+		icon = "GFX_ITA_strategic_bomber3_medium"
+	}
+
+	create_equipment_variant = {
+		name = "CANTZ.511"
+		type = large_plane_maritime_patrol_plane_airframe_2
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = torpedo_mounting
+				fixed_auxiliary_weapon_slot_1 = torpedo_mounting
+				fixed_auxiliary_weapon_slot_2 = large_bomb_bay
+				special_type_slot_1 = hmg_defense_turret_2x
+				special_type_slot_2 = hmg_defense_turret_2x
+				special_type_slot_3 = hmg_defense_turret_2x
+				special_type_slot_4 = flying_boat_large
+				engine_type_slot = engine_3_4x #Increased tier due to thrust/weight issues
+
+			}
+		icon = "GFX_ITA_strategic_bomber1_medium"
+	}
+}
+
+ITA_add_bomber_designs_templates = {
+
+	create_equipment_variant = {
+		name = "Ba.201"
+		type = small_plane_cas_airframe_2
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+				engine_type_slot = engine_2_1x
+			}
+		icon = "GFX_ITA_CAS2_medium"
+	}
+
+	if = { #CANT Z.1007 Alcione also unlocked in Naval-Air Coordination focus
+		limit = {
+			NOT = { has_completed_focus = ITA_naval_air_coordination }
+		}
+		create_equipment_variant = {
+			name = "CANT Z.1007 Alcione"
+			type = medium_plane_airframe_1
+			parent_version = 0
+			modules = {
+					fixed_main_weapon_slot = medium_bomb_bay
+					fixed_auxiliary_weapon_slot_1 = torpedo_mounting
+
+
+					special_type_slot_1 = lmg_defense_turret_2x
+					special_type_slot_2 = hmg_defense_turret_2x
+					engine_type_slot = engine_3_2x
+				}
+			icon = "GFX_ITA_tactical_bomber1_medium"
+		}
+	}
+}
+
+ITA_add_supremacy_in_the_skies_templates = {
+
+	create_equipment_variant = {
+		name = "SM.84"
+		type = medium_plane_airframe_2
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = torpedo_mounting
+				fixed_auxiliary_weapon_slot_2 = torpedo_mounting
+				engine_type_slot = engine_3_2x
+				special_type_slot_1 = hmg_defense_turret_2x
+				special_type_slot_2 = hmg_defense_turret_2x
+				special_type_slot_3 = armor_plate_medium
+			}
+		icon = "GFX_ITA_tactical_bomber2_medium"
+	}
+
+	create_equipment_variant = {
+		name = "Campini N.1"
+		type = small_plane_airframe_4
+		parent_version = 0
+		modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+			}
+		icon = "GFX_ITA_jet_plane_1_medium"
+	}
+
+}
+
+ITA_add_basic_light_flamethrower_template = {
+	if = {
+		limit = {
+			has_dlc = "Gotterdammerung"
+		}
+		create_equipment_variant = {
+			name = "L3 Lf"
+			type = light_tank_flame_chassis_1
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_heavy_machine_gun
+				turret_type_slot = tank_light_fixed_superstructure_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = flamethrower
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 1
+				tank_nsb_armor_upgrade = 1
+			}
+			icon = "GFX_ITA_light_flame_tank_medium"
+			model = ITA_light_flame_tank_entity
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "L3 Lf"
+			type = light_tank_flame_chassis_1
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_heavy_machine_gun
+				turret_type_slot = tank_light_fixed_superstructure_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = flamethrower
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 1
+				tank_nsb_armor_upgrade = 1
+			}
+			icon = "GFX_ITA_basic_light_tank_medium"
+		}
+	}
+}
+
+ITA_add_basic_light_tank_destroyer_template = {
+	#L3 cc
+	create_equipment_variant = {
+		name = "L3 cc"
+		type = light_tank_destroyer_chassis_1
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_high_velocity_cannon
+			turret_type_slot = tank_light_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 1
+			tank_nsb_armor_upgrade = 1
+		}
+	}
+}
+
+ITA_add_improved_light_tank_templates = {
+	#L6/40
+	create_equipment_variant = {
+		name = "L6/40"
+		type = light_tank_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_auto_cannon
+			turret_type_slot = tank_light_one_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 2
+			tank_nsb_armor_upgrade = 4
+		}
+		icon = "GFX_ITA_improved_light_tank_medium"
+	}
+
+	#L40 da 47/32
+	create_equipment_variant = {
+		name = "Semovente L40 da 47/32"
+		type = light_tank_destroyer_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_high_velocity_cannon
+			turret_type_slot = tank_light_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 2
+			tank_nsb_armor_upgrade = 4
+		}
+	}
+}
+
+ITA_add_advanced_heavy_tank_templates = {
+	#P43 (Heavy Tank)
+	create_equipment_variant = {
+		name = "P43"
+		type = heavy_tank_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_2
+			turret_type_slot = tank_heavy_three_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_2 = tank_radio_1
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 8
+			tank_nsb_armor_upgrade = 10
+		}
+		icon = "GFX_ITA_advanced_heavy_tank_medium"
+	}
+}
+
+ITA_add_il_duce_sh_tank_template_and_production = {
+	#SH template
+	create_equipment_variant = {
+		name = "Il Duce"
+		type = super_heavy_tank_chassis_1
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_super_heavy_cannon
+			turret_type_slot = tank_super_heavy_three_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+			special_type_slot_1 = secondary_turret_small_cannon
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = armor_skirts
+			special_type_slot_4 = tank_radio_2
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 16
+			tank_nsb_armor_upgrade = 6
+		}
+		icon = "GFX_ITA_super_heavy_tank_medium"
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = super_heavy_tank_chassis_1
+			creator = "ITA"
+			version_name = "Il Duce"
+		}
+
+		requested_factories = 1
+		progress = 0.6
+		efficiency = 50
+	}
+}
+
+ITA_add_modern_musculus_sh_tank_template_and_production = {
+	#SH template
+	create_equipment_variant = {
+		name = "Cataphract Mortis"
+		type = super_heavy_tank_chassis_1
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_super_heavy_cannon
+			turret_type_slot = tank_super_heavy_three_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_gasoline_engine
+			special_type_slot_1 = secondary_turret_small_cannon
+			special_type_slot_2 = armor_skirts
+			special_type_slot_3 = additional_machine_guns
+			special_type_slot_4 = wet_ammo_storage
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 16
+			tank_nsb_armor_upgrade = 12
+		}
+		icon = "GFX_ITA_super_heavy_tank_medium"
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = super_heavy_tank_chassis_1
+			creator = "ITA"
+			version_name = "Cataphract Mortis"
+		}
+
+		requested_factories = 1
+		progress = 0.6
+		efficiency = 50
+	}
+}
+
+ITA_add_hand_of_god_sh_tank_template_and_production = {
+	#SH template
+	create_equipment_variant = {
+		name = "The Hand of God"
+		type = super_heavy_tank_artillery_chassis_1
+		parent_version = 0
+		modules = {
+			turret_type_slot = tank_super_heavy_three_man_tank_turret
+			main_armament_slot = tank_rocket_launcher_2
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+			special_type_slot_1 = secondary_turret_small_cannon
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = armor_skirts
+			special_type_slot_4 = extra_ammo_storage
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 10
+			tank_nsb_armor_upgrade = 6
+		}
+		icon = "GFX_ITA_super_heavy_tank_medium"
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = super_heavy_tank_artillery_chassis_1
+			creator = "ITA"
+			version_name = "The Hand of God"
+		}
+
+		requested_factories = 1
+		progress = 0.6
+		efficiency = 50
+	}
+}

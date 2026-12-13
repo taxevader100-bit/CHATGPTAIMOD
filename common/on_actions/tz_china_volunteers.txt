@@ -1,0 +1,14 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					OR = { tag = GER tag = ITA tag = ENG tag = FRA tag = FRF tag = USA }
+					NOT = { has_idea = tz_china_volunteer_mission }
+					tz_china_volunteers_eligible = yes
+				}
+				add_ideas = tz_china_volunteer_mission
+			}
+		}
+	}
+}

@@ -1,0 +1,80 @@
+focus_tree = {
+	id = post_sov_cap
+
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 10
+			OR = {
+				tag = WSR
+				tag = ESR
+				tag = CSR
+			}
+		}
+	}
+	
+	default = no
+
+	continuous_focus_position = { x = 6000 y = 1500 }
+
+     focus = {
+		id = attack_neighbour
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 2
+		y = 1
+		cost = 5
+		available = {
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+
+		completion_reward = {
+            if = {
+                limit = {
+                    original_tag = WSR
+                }
+                WSR = {
+                    declare_war_on = {
+							target = SOV
+							type = annex_everything
+						}
+                }
+            }
+             if = {
+                limit = {
+                    original_tag = ESR
+                }
+                ESR = {
+                    declare_war_on = {
+							target = CSR
+							type = annex_everything
+						}
+                }
+            }
+             if = {
+                limit = {
+                    original_tag = CSR
+                }
+                CSR = {
+                    declare_war_on = {
+							target = ESR
+							type = annex_everything
+						}
+                }
+            }
+             if = {
+                limit = {
+                    original_tag = SOV
+                }
+                SOV = {
+                    declare_war_on = {
+							target = WSR
+							type = annex_everything
+						}
+                }
+            }
+			Generic_spawn_inf_a_little = yes
+        }
+	}
+}

@@ -1,0 +1,206 @@
+﻿capital = 43
+
+oob = "HUN_1936"
+army_experience = 10
+navy_experience = 10
+air_experience = 2
+set_research_slots = 3
+set_stability = 0.7
+set_war_support = 0.6
+
+
+add_to_tech_sharing_group = axis_research 
+
+diplomatic_relation = {   country = AUS relation = military_access  active = yes  }
+diplomatic_relation = {   country = ITA relation = military_access  active = yes  }
+
+add_timed_idea = { idea = france_production_regrowth days = 30 }
+
+add_intel = { target = JAP civilian_intel = 200 army_intel = 200 navy_intel = 200 airforce_intel = 200 }
+
+add_relation_modifier = {
+    target = ITA
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = ROM
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = SPR
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = GER
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = BUL
+    modifier = stahlpakt
+}
+if = { limit = { country_exists = CRO }
+	add_relation_modifier = {
+    	target = CRO
+    	modifier = stahlpakt
+	}
+}
+
+
+
+set_technology = { 
+	basic_train = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1		
+	tech_recon = 1
+	gw_artillery = 1
+	motorised_infantry = 1
+	tech_engineers = 1
+	interwar_antitank = 1
+	fuel_silos = 1
+	interwar_antiair = 1
+	basic_light_tank_chassis = 1
+	armored_car1 = 1
+	armored_car1 = 1
+	transport = 1
+	gwtank_chassis = 1
+}
+set_grand_doctrine = mobile_warfare
+
+set_convoys = 100
+
+set_variable = {
+    var = min_fuel
+    value = 0.800
+}
+
+set_rule = { can_be_spymaster = no }
+
+
+	add_ideas = {
+		disarmed_nation
+		HUN_gombos_trade_treaty
+		HUN_hungarian_national_defense_association
+		HUN_levente_associations
+		HUN_treaty_of_triannon
+		COOM_volunteers_minors
+}
+
+
+add_timed_idea = { idea = GER_mefo_bills_1 days = 1330 }
+
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.3.31"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 25
+	fascism = 31
+	neutrality = 44
+}
+
+add_equipment_to_stockpile = {
+	type = artillery_equipment_1
+	amount = 1100
+	producer = HUN
+}  
+add_equipment_to_stockpile = {
+	type = support_equipment
+	amount = 222
+	producer = HUN
+} 
+
+add_equipment_to_stockpile = {
+	type = infantry_equipment_1
+	amount = 10000
+	producer = HUN
+} 
+
+add_equipment_to_stockpile = {
+type = anti_air_equipment_1
+amount = 983
+producer = HUN
+}
+
+
+
+
+
+recruit_character = HUN_miklos_horthy
+recruit_character = HUN_matyas_rakosi
+# recruit_character = HUN_albert_aulich
+# recruit_character = HUN_atanas_shalapatov
+recruit_character = HUN_lajos_veress
+# recruit_character = HUN_jure_francetic
+# recruit_character = HUN_nikola_stoychev
+# recruit_character = HUN_georgi_markov
+# recruit_character = HUN_ivan_markov
+# recruit_character = HUN_ivan_babic
+# recruit_character = HUN_konstantin_lukash
+# recruit_character = HUN_franjo_simic
+# recruit_character = HUN_nikola_mihailov_mihov
+# recruit_character = HUN_asen_nikolov
+recruit_character = HUN_karoly_beregfy
+recruit_character = HUN_ferenc_feketehalmyczeydner
+# recruit_character = HUN_slavko_stancer
+# recruit_character = HUN_damian_velchev
+# recruit_character = HUN_augustin_malar
+# recruit_character = HUN_rafael_boban
+# recruit_character = HUN_stefan_jurech
+# recruit_character = HUN_anton_pulanish
+recruit_character = HUN_geza_lakatos
+# recruit_character = HUN_georgi_popov
+recruit_character = HUN_ivan_hindy
+# recruit_character = HUN_stjepan_sarkotic
+# recruit_character = HUN_angel_dotsev
+# recruit_character = HUN_junuz_ajanovic
+# recruit_character = HUN_franza_karmasin
+# recruit_character = HUN_jozef_turanec
+# recruit_character = HUN_shvoy_kalman
+recruit_character = HUN_ferenc_szombathelyi
+recruit_character = HUN_hugo_sonyi
+recruit_character = HUN_bela_rakosi
+recruit_character = HUN_dezso_laszlo
+recruit_character = HUN_gusztav_jany
+recruit_character = HUN_henrik_werth
+recruit_character = HUN_kalman_kanya
+#recruit_character = HUN_lajos_remenyi_schneller
+#recruit_character = HUN_vilmos_roder
+recruit_character = HUN_kalman_daranyi
+# recruit_character = HUN_zoltan_tildy
+
+
+
+# recruit_character = HUN_vilmos_roder
+# recruit_character = HUN_hugo_sonyi
+# recruit_character = HUN_dezso_laszlo
+# recruit_character = HUN_miklós_horthy
+# recruit_character = HUN_matyas_rakosi
+recruit_character = HUN_arpad_szakasits
+# recruit_character = HUN_geza_lakatos
+# recruit_character = HUN_iván_hindy
+# recruit_character = HUN_károly_beregfy
+# recruit_character = HUN_lajos_veress
+recruit_character = HUN_bela_miklos
+recruit_character = HUN_gusztav_denk
+recruit_character = HUN_janky_kocsard
+recruit_character = HUN_jany_gusztav
+recruit_character = HUN_hugo_miklos
+# recruit_character = HUN_ferenc_feketehalmyczeydner
+recruit_character = HUN_szilard_bakay
+#recruit_character = HUN_vilmos_nagy_de_nagybaczon
+
+recruit_character = HUN_istvan_horthy
+recruit_character = HUN_istvan_friedrich
+recruit_character = HUN_fidel_palffy
+recruit_character = HUN_magdolna_purgly
+#recruit_character = HUN_dezso_magos
+recruit_character = HUN_pal_kiraly
+recruit_character = HUN_jusztinian_seredi
+#recruit_character = HUN_bela_imredy
+recruit_character = HUN_vilmos_nagy
+recruit_character = HUN_ferenc_szalasi
+recruit_character = HUN_kalman_hardy

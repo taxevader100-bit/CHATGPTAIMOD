@@ -1,0 +1,1205 @@
+characters={
+	FRA_Edouard_daladier={
+		name="Édouard Daladier"
+		portraits={
+			civilian={
+				large="gfx/leaders/FRA/Portrait_France_Edouard_Daladier.dds"
+			}
+		}
+		country_leader={
+			desc="POLITICS_EDOUARD_DALADIER_DESC"
+			ideology=socialism
+			traits={ stout_defender }
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+	FRA_maurice_thorez={
+		name="Maurice Thorez"
+		portraits={
+			civilian={
+				large="GFX_portrait_fra_maurice_thorez"
+			}
+		}
+		country_leader={
+			desc="POLITICS_MAURICE_THOREZ_DESC"
+			ideology=stalinism
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+	FRA_philippe_petain={
+		name="Philippe Pétain"
+		portraits={
+			civilian={
+				large="gfx/leaders/FRA/Portrait_France_Philippe_Petain.dds"
+			}
+		}
+		country_leader={
+			desc="POLITICS_PHILIPPE_PETAIN_DESC"
+			ideology=fascism_ideology
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+	FRA_jean_de_lattre_de_tassigny={
+		name="Jean de Lattre de Tassigny"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_FRA_jean_de_lattre_de_tassigny.dds"
+			}
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Jean_de_Lattre_de_Tassigny.dds"
+			}
+		}
+		corps_commander={
+			traits={ brilliant_strategist harsh_leader cavalry_officer war_hero cavalry_leader trickster }
+			skill=4
+			attack_skill=4
+			defense_skill=2
+			planning_skill=5
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	FRA_alphonse_juin={
+		name="Alphonse Juin"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_FRA_alphonse_juin.dds"
+			}
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Alphonse_Juin.dds"
+			}
+		}
+		corps_commander={
+			traits={ career_officer trait_cautious armor_officer skilled_staffer panzer_leader }
+			skill=4
+			attack_skill=2
+			defense_skill=6
+			planning_skill=4
+			logistics_skill=1
+			legacy_id=-1
+		}
+	}
+	FRA_maurice_gamelin={
+		name="Maurice Gamelin"
+		advisor={
+			slot = army_chief
+			idea_token = maurice_gamelin
+			allowed  = {
+					# or  = {
+						original_tag  = FRA
+						# original_tag  = FRF
+					# }
+				}
+				available  = {
+					or  = {
+						has_completed_focus  = FRA_aggressive_focus 
+						original_tag  = FRF
+					}
+				}
+				cost  = 75.000
+				traits  = {
+					army_chief_offensive_2 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		portraits={
+			army={
+				small="GFX_idea_maurice_gamelin"
+			}
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Maurice_Gamelin.dds"
+			}
+		}
+		field_marshal={
+			traits={ old_guard inflexible_strategist career_officer trait_cautious infantry_leader defensive_doctrine unyielding_defender ambusher }
+			skill=3
+			attack_skill=2
+			defense_skill=1
+			planning_skill=3
+			logistics_skill=1
+			legacy_id=-1
+		}
+	}
+	FRA_maxime_weygand={
+		name="Maxime Weygand"
+		advisor={
+			slot = army_chief
+			idea_token = maxime_weygand
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				available  = {
+					# or  = {
+						has_completed_focus  = FRA_defensive_focus 
+						# original_tag  = FRF
+					# }
+				}
+				cost  = 75.000
+				traits  = {
+					army_chief_defensive_2 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		portraits={
+			army={
+				small="GFX_idea_maxime_weygand"
+			}
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Maxime_Weygand.dds"
+			}
+		}
+		field_marshal={
+			traits={ old_guard inflexible_strategist career_officer trait_cautious infantry_officer defensive_doctrine unyielding_defender infantry_leader ambusher ranger war_hero }
+			skill=4
+			attack_skill=4
+			defense_skill=1
+			planning_skill=5
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	FRA_alphonse_georges={
+		name="Alphonse Georges"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_FRA_alphonse_joseph_georges.dds"
+			}
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Alphonse_Joseph_Georges.dds"
+			}
+		}
+		field_marshal={
+			traits={ old_guard trait_cautious armor_officer panzer_leader ranger offensive_doctrine fast_planner }
+			skill=4
+			attack_skill=6
+			defense_skill=1
+			planning_skill=2
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	FRA_antoinemariebenoit_besson={
+		name="Antoine-Marie-Benoît Besson"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_FRA_generic_land_2.dds"
+			}
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Generic_land_2.dds"
+			}
+		}
+		field_marshal={
+			traits={ old_guard defensive_doctrine }
+			skill=2
+			attack_skill=1
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	FRA_charles_de_gaulle={
+		name="Charles De Gaulle"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_FRA_charles_de_gaulle.dds"
+			}
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Charles_De_Gaulle.dds"
+			}
+		}
+		# advisor={
+		# 	slot = theorist
+		# 	idea_token = FRA_charles_de_gaulle
+		# 	ledger  = army 
+		# 		allowed  = {
+		# 			or  = {
+		# 				original_tag  = FRA
+		# 				original_tag  = FRF
+		# 			}
+		# 		}
+		# 		available  = {
+		# 			original_tag  = FRA
+		# 			has_completed_focus = FRA_begin_rearmament
+		# 		}
+		# 		cost = 150.000
+		# 		traits  = {
+		# 			blitzkrieg_theorist 
+		# 		}
+		# 		ai_will_do  = {
+		# 			factor  = 1.000
+		# 		}
+		# }
+		corps_commander={
+			traits={ trait_reckless media_personality harsh_leader armor_officer organizer trickster panzer_leader ranger }
+			skill=5
+			attack_skill=5
+			defense_skill=5
+			planning_skill=3
+			logistics_skill=5
+			legacy_id=101
+		}
+	}
+	FRA_philippe_leclerc={
+		name="Philippe Leclerc"
+		advisor={
+			slot = high_command
+			idea_token = philippe_leclerc
+			ledger  = army 
+				allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				cost = 150.000
+				traits  = {
+					army_commando_1 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		portraits={
+			army={
+				small="GFX_idea_philippe_leclerc"
+			}
+			army={
+				large="gfx/leaders/FRA/portrait_france_philippe_leclerc.dds"
+			}
+		}
+		corps_commander={
+			traits={ career_officer trait_reckless armor_officer politically_connected panzer_leader }
+			skill=3
+			attack_skill=1
+			defense_skill=1
+			planning_skill=6
+			logistics_skill=1
+			legacy_id=-1
+		}
+	}
+	FRA_henri_giraud={
+		name="Henri Giraud"
+		advisor={
+			slot = theorist
+			idea_token = henri_giraud
+			ledger  = army 
+				allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				available = {
+					NOT = { has_completed_focus = FRA_begin_rearmament }
+				}
+				cost = 150.000
+				ai_will_do  = {
+					factor  = 1.000
+				}
+				traits  = {
+					military_theorist 
+				}
+		}
+		portraits={
+			army={
+				small="GFX_idea_henri_giraud"
+			}
+			army={
+				large="gfx/leaders/FRA/portrait_france_henri_giraud.dds"
+			}
+		}
+		corps_commander={
+			traits={ old_guard career_officer trait_cautious infantry_officer infantry_leader trickster }
+			skill=4
+			attack_skill=3
+			defense_skill=3
+			planning_skill=4
+			logistics_skill=3
+			legacy_id=-1
+		}
+	}
+	FRA_charles_huntziger={
+		name="Charles Huntziger"
+		advisor={
+			slot = high_command
+			idea_token = charles_huntziger
+			ledger  = army 
+				allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				cost = 150.000
+				traits  = {
+					army_infantry_2 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		portraits={
+			army={
+				small="GFX_idea_charles_huntziger"
+			}
+			army={
+				large="gfx/leaders/FRA/portrait_france_charles_huntziger.dds"
+			}
+		}
+		corps_commander={
+			traits={ old_guard trait_reckless infantry_officer war_hero infantry_leader ranger hill_fighter infantry_leader organizer }
+			skill=5
+			attack_skill=4
+			defense_skill=4
+			planning_skill=3
+			logistics_skill=7
+			legacy_id=-1
+		}
+	}
+	FRA_gastonhenri_billotte={
+		name="Gaston-Henri Billotte"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_FRA_generic_land_1.dds"
+			}
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Generic_land_1.dds"
+			}
+		}
+		corps_commander={
+			traits={ old_guard trait_cautious infantry_officer }
+			skill=2
+			attack_skill=1
+			defense_skill=3
+			planning_skill=1
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	FRA_henry_freydenberg={
+		name="Henry Freydenberg"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_FRA_generic_land_3.dds"
+			}
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Generic_land_3.dds"
+			}
+		}
+		corps_commander={
+			traits={ old_guard infantry_officer }
+			skill=2
+			attack_skill=1
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	FRA_rene_olry={
+		name="René Olry"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_FRA_generic_land_5.dds"
+			}
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Generic_land_5.dds"
+			}
+		}
+		corps_commander={
+			traits={ old_guard infantry_officer trait_mountaineer }
+			skill=3
+			attack_skill=2
+			defense_skill=4
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+	FRA_francois_darlan={
+		name="François Darlan"
+		advisor={
+			slot = navy_chief
+			idea_token = francois_darlan
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				traits  = {
+					navy_chief_decisive_battle_2 
+				}
+				cost = 150.000
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_FRA_francois_darlan.dds"
+			}
+			navy={
+				small="GFX_idea_francois_darlan"
+			}
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Francois_Darlan.dds"
+			}
+		}
+		navy_leader={
+			traits={ bold blockade_runner superior_tactician spotter concealment_expert }
+			skill=3
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=1
+			coordination_skill=1
+			legacy_id=-1
+		}
+	}
+	FRA_georges_caillard={
+		name="Georges Caillard"
+		portraits={
+			civilian={
+				large="GFX_Portrait_europe_generic_7"
+			}
+		}
+		country_leader={
+			ideology=despotism
+			traits={ war_industrialist }
+			expire="1943.1.1.12"
+			id=-1
+		}
+	}
+	FRA_gaston_henry_haye={
+		advisor={
+			slot = political_advisor
+			idea_token = FRA_gaston_henry_haye
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				traits  = {
+					silent_workhorse 
+				}
+				cost = 150.000
+				on_add  = {
+				}
+				do_effect  = {
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="FRA_gaston_henry_haye"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_europe_5"
+			}
+		}
+	}
+	FRA_georges_bonnet={
+		advisor={
+			slot = political_advisor
+			idea_token = georges_bonnet
+			allowed  = {
+					original_tag  = FRA
+				}
+				available  = {
+					has_completed_focus  = FRA_form_the_popular_front 
+				}
+				cost  = 75.000
+				traits  = {
+					appeaser 
+				}
+				do_effect  = {
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="georges_bonnet"
+		portraits={
+			army={
+				small="GFX_idea_georges_bonnet"
+			}
+		}
+	}
+	FRA_joseph_vuillemin={
+		advisor={
+			slot = air_chief
+			idea_token = joseph_vuillemin
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				traits  = {
+					air_chief_ground_support_1 
+				}
+				cost = 150.000
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="joseph_vuillemin"
+		portraits={
+			army={
+				small="GFX_idea_joseph_vuillemin"
+			}
+		}
+	}
+	FRA_pierre_pucheu={
+		advisor={
+			slot = political_advisor
+			idea_token = FRA_pierre_pucheu
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				available  = {
+				}
+				cost  = 150.000
+				traits  = {
+					technocrat 
+				}
+				do_effect  = {
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="FRA_pierre_pucheu"
+		portraits={
+			army={
+				small="GFX_idea_FRA_pierre_pucheu"
+			}
+		}
+	}
+	FRA_charles_tillon={
+		advisor={
+			slot = political_advisor
+			idea_token = FRA_charles_tillon
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				traits  = {
+					armaments_organizer 
+				}
+				cost = 150.000
+				on_add  = {
+				}
+				do_effect  = {
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="FRA_charles_tillon"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_europe_3"
+			}
+		}
+	}
+	FRA_vincent_auriol={
+		advisor={
+			slot = political_advisor
+			idea_token = FRA_vincent_auriol
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				available  = {
+					or  = {
+						original_tag  = FRF
+						has_completed_focus  = FRA_form_the_popular_front 
+					}
+				}
+				traits  = {
+					financial_expert 
+				}
+				cost = 150.000
+				on_add  = {
+				}
+				do_effect  = {
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="FRA_vincent_auriol"
+		portraits={
+			army={
+				small="GFX_idea_FRA_vincent_auriol"
+			}
+		}
+	}
+	# FRA_charles_de_gaulle={
+	# 	advisor={
+	# 		slot = theorist
+	# 		idea_token = charles_de_gaulle
+	# 		ledger  = army 
+	# 			allowed  = {
+	# 				or  = {
+	# 					original_tag  = FRA
+	# 					original_tag  = FRF
+	# 				}
+	# 			}
+	# 			available  = {
+	# 				or  = {
+	# 					has_completed_focus  = FRA_begin_rearmament 
+	# 					original_tag  = FRF
+	# 				}
+	# 			}
+	# 			cost  = 75.000
+	# 			research_bonus  = {
+	# 				land_doctrine  = 0.100
+	# 			}
+	# 			traits  = {
+	# 				blitzkrieg_theorist 
+	# 			}
+	# 			ai_will_do  = {
+	# 				factor  = 1.000
+	# 			}
+	# 	}
+	# 	name="charles_de_gaulle"
+	# 	portraits={
+	# 		army={
+	# 			small="GFX_idea_charles_de_gaulle"
+	# 		}
+	# 	}
+	# }
+	FRA_henri_marie_auguste_bineau={
+		advisor={
+			slot = army_chief
+			idea_token = FRA_henri_marie_auguste_bineau
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				traits  = {
+					army_chief_offensive_1 
+				}
+				cost = 150.000
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="Henri Marie Auguste Bineau"
+		portraits={
+			army={
+				small="GFX_idea_generic_army_europe_3"
+			}
+		}
+	}
+	FRA_zivony_peshkov={
+		advisor={
+			slot = political_advisor
+			idea_token = FRA_zivony_peshkov
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				traits  = {
+					war_industrialist 
+				}
+				cost = 150.000
+				on_add  = {
+				}
+				do_effect  = {
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="FRA_zivony_peshkov"
+		portraits={
+			army={
+				small="GFX_idea_generic_army_europe_5"
+			}
+		}
+	}
+	FRA_philippe_fequant={
+		advisor={
+			slot = air_chief
+			idea_token = philippe_fequant
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				traits  = {
+					air_chief_reform_2 
+				}
+				cost = 150.000
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="philippe_fequant"
+		portraits={
+			army={
+				small="GFX_idea_philippe_fequant"
+			}
+		}
+	}
+	FRA_robert_odic={
+		advisor={
+			slot = air_chief
+			idea_token = robert_odic
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				cost = 150.000
+				traits  = {
+					air_chief_all_weather_1 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="robert_odic"
+		portraits={
+			army={
+				small="GFX_idea_robert_odic"
+			}
+		}
+	}
+	FRA_jean_francois_jannekeyn={
+		advisor={
+			slot = high_command
+			idea_token = jean_francois_jannekeyn
+			ledger  = air 
+				allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				traits  = {
+					air_tactical_bombing_2 
+				}
+				cost = 150.000
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="jean_francois_jannekeyn"
+		portraits={
+			army={
+				small="GFX_idea_jean_francois_jannekeyn"
+			}
+		}
+	}
+	FRA_jean_marie_abrial={
+		advisor={
+			slot = navy_chief
+			idea_token = jean_marie_abrial
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				cost = 150.000
+				traits  = {
+					navy_chief_commerce_raiding_2 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="jean_marie_abrial"
+		portraits={
+			army={
+				small="GFX_idea_jean_marie_abrial"
+			}
+		}
+	}
+	FRA_jean_marie_bergeret={
+		advisor={
+			slot = theorist
+			idea_token = jean_marie_bergeret
+			ledger  = air 
+				allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				available = { NOT = { has_completed_focus = FRA_begin_rearmament } }
+				cost = 150.000
+				traits  = {
+					air_warfare_theorist 
+				}
+		}
+		name="jean_marie_bergeret"
+		portraits={
+			army={
+				small="GFX_idea_jean_marie_bergeret"
+			}
+		}
+	}
+	FRA_leon_blum={
+		advisor={
+			slot = political_advisor
+			idea_token = leon_blum
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				available  = {
+				}
+				traits  = {
+					democratic_reformer 
+				}
+				cost = 75.000
+				do_effect  = {
+					not  = {
+						has_government  = democratic 
+					}
+				}
+				ai_will_do  = {
+					factor  = 0.000
+				}
+		}
+		name="leon_blum"
+		portraits={
+			army={
+				small="GFX_idea_leon_blum"
+			}
+			civilian = {
+				large="GFX_portrait_fra_leon_blum"
+			}
+		}
+	}
+	FRA_marcel_gensoul={
+		advisor={
+			slot = navy_chief
+			idea_token = marcel_gensoul
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				traits  = {
+					navy_chief_naval_aviation_1 
+				}
+				cost = 150.000
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="marcel_gensoul"
+		portraits={
+			army={
+				small="GFX_idea_marcel_gensoul"
+			}
+		}
+	}
+	FRA_felix_gouin={
+		advisor={
+			slot = political_advisor
+			idea_token = FRA_felix_gouin
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				traits  = {
+					captain_of_industry 
+				}
+				cost = 150.000
+				on_add  = {
+				}
+				do_effect  = {
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="FRA_felix_gouin"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_europe_3"
+			}
+		}
+	}
+	FRA_rene_prioux={
+		advisor={
+			slot = high_command
+			idea_token = rene_prioux
+			ledger  = army 
+				allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				cost = 150.000
+				traits  = {
+					army_armored_2 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="rene_prioux"
+		portraits={
+			army={
+				small="GFX_idea_rene_prioux"
+			}
+		}
+	}
+	FRA_paul_baudouin={
+		advisor={
+			slot = political_advisor
+			idea_token = FRA_paul_baudouin
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				traits  = {
+					smooth_talking_charmer 
+				}
+				cost = 150.000
+				on_add  = {
+				}
+				do_effect  = {
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="FRA_paul_baudouin"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_europe_3"
+			}
+		}
+	}
+	FRA_pierre_alombert_goget={
+		advisor={
+			slot = army_chief
+			idea_token = FRA_pierre_alombert_goget
+			allowed  = {
+					or  = {
+						original_tag  = FRA
+						original_tag  = FRF
+					}
+				}
+				cost = 150.000
+				traits  = {
+					army_chief_defensive_1 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="FRA_pierre_alombert_goget"
+		portraits={
+			army={
+				small="GFX_idea_generic_army_europe_1"
+			}
+		}
+	}
+
+	
+
+  #####                                                              
+ #     #   ####   #  ######  #    #  #####  #   ####   #####   ####  
+ #        #    #  #  #       ##   #    #    #  #         #    #      
+  #####   #       #  #####   # #  #    #    #   ####     #     ####  
+       #  #       #  #       #  # #    #    #       #    #         # 
+ #     #  #    #  #  #       #   ##    #    #  #    #    #    #    # 
+  #####    ####   #  ######  #    #    #    #   ####     #     ####  
+
+	# OLD combo character theorist for both Curies, now each one is an independent person with their own dreams.
+	#FRA_frederic_irene_joliot_curie={
+	#	name=FRA_frederic_irene_joliot_curie
+	#	portraits={
+	#		army={
+	#			small="GFX_idea_frederic_irene_joliot_curie"
+	#		}
+	#	}
+	#	advisor={
+	#		cost = 100
+	#		slot = theorist
+	#		idea_token = frederic_irene_joliot_curie
+	#		ledger = army
+	#		allowed = {
+	#			original_tag = FRA
+	#		}
+	#		research_bonus = {
+	#			nuclear = 0.150
+	#		}
+	#		traits = {
+	#			nuclear_scientist
+	#		}
+	#	}
+	#}
+
+	FRA_irene_joliot_curie = {
+		name = FRA_irene_joliot_curie
+		portraits = {
+			army = {
+				large = GFX_portrait_FRA_irene_joliot_curie
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_nuclear_specialist scientist_trait_bright }
+			skills = {
+				specialization_nuclear = 2
+			}
+		}
+	}
+
+	FRA_frederic_joliot_curie = {
+		name = FRA_frederic_joliot_curie
+		portraits = {
+			army = {
+				large = GFX_portrait_FRA_frederic_joliot_curie
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_nuclear_power_expert }
+			skills = {
+				specialization_nuclear = 2
+			}
+		}
+	}
+
+	FRA_francois_hussenot = {
+		name = FRA_francois_hussenot
+		portraits = {
+			army = {
+				large = GFX_portrait_FRA_francois_hussenot
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_aircraft_specialist }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+
+	FRA_louis_renault = {
+		name = FRA_louis_renault
+		portraits = {
+			army = {
+				large = GFX_portrait_FRA_louis_renault
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_armored_specialist }
+			skills = {
+				specialization_land = 2
+			}
+		}
+	}
+
+	FRA_emile_rimailho = {
+		name = FRA_emile_rimailho
+		portraits = {
+			army = {
+				large = GFX_portrait_FRA_emile_rimailho
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_artillery_specialist scientist_trait_fast_learner }
+			skills = {
+				specialization_land = 2
+			}
+		}
+	}
+
+	FRA_eugene_schneider_ii = {
+		name = FRA_eugene_schneider_ii
+		portraits = {
+			army = {
+				large = GFX_portrait_FRA_eugene_schneider_ii
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_artillery_specialist scientist_trait_resourceful }
+			skills = {
+				specialization_land = 2
+			}
+		}
+	}
+
+	FRA_henri_edmond_fouche = {
+		name = FRA_henri_edmond_fouche
+		portraits = {
+			army = {
+				large = GFX_portrait_FRA_henri_edmond_fouche
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_surface_ship_specialist }
+			skills = {
+				specialization_naval = 2
+			}
+		}
+	}
+
+	FRA_joseph_bethenod = {
+		name = FRA_joseph_bethenod
+		portraits = {
+			army = {
+				large = GFX_portrait_FRA_joseph_bethenod
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_electronics_specialist }
+			skills = {
+				specialization_air = 2
+			}
+		}
+	}
+	
+}

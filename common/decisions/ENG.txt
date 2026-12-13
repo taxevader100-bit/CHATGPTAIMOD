@@ -1,0 +1,1357 @@
+
+Eng_Arms_Shipments = {
+
+procure_guns = {
+	
+		icon = generic_prepare_civil_war
+		days_remove = 120
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				has_equipment = {
+					infantry_equipment < 1001
+				}
+				factor = 50
+			}
+		}
+		
+		custom_cost_text = USA_mils_2
+
+		custom_cost_trigger = {
+			USA = {
+				arms_factory > 1
+			}
+		}
+
+		complete_effect = {
+		add_political_power = -75
+			hidden_effect = {
+				USA = {
+					random_owned_controlled_state = {
+						limit = {
+							arms_factory > 1
+						}
+						remove_building = {
+							type = arms_factory
+							level = 3
+						}
+					}
+				}
+				
+			}
+    }
+
+    remove_effect = {
+			custom_effect_tooltip = USA_mils_tooltip_tt
+		add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 10000
+					producer = USA
+				}
+		hidden_effect = {
+			USA = {
+				random_owned_controlled_state = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						}
+					}
+				}
+				
+			}
+		}
+	}
+	procure_support_equipment = {
+		icon = generic_prepare_civil_war	
+		days_remove = 120
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				has_equipment = {
+					infantry_equipment < 1000
+				}
+				factor = 50
+			}
+		}
+
+
+		custom_cost_text = USA_mils_2
+
+		custom_cost_trigger = {
+			USA = {
+				arms_factory > 1
+			}
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				USA = {
+					random_owned_controlled_state = {
+						limit = {
+							arms_factory > 1
+						}
+						remove_building = {
+							type = arms_factory
+							level = 3
+						}
+					}
+				}
+			}
+			add_political_power = -75
+    }
+
+    remove_effect = {
+		custom_effect_tooltip = USA_mils_tooltip_tt
+		add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 1000
+				producer = USA
+			}
+			hidden_effect = {
+				USA = {
+					add_to_variable = {
+						var = USA_industrial_capacity_factory_var
+						value = 0.01
+					} 
+				}
+				USA = {
+					random_owned_controlled_state = {
+						add_extra_state_shared_building_slots = 3
+						add_building_construction = {
+							type = arms_factory
+							level = 3
+						}
+					}
+				}
+			}
+				
+		}
+	}
+	procure_artillery = {
+		icon = generic_prepare_civil_war	
+		days_remove = 120
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				has_equipment = {
+					infantry_equipment < 1000
+				}
+				factor = 50
+			}
+			modifier = {
+				factor = 0
+				tag = CHI
+			}
+		}
+
+		custom_cost_text = USA_mils_2
+
+		custom_cost_trigger = {
+			USA = {
+				arms_factory > 1
+			}
+		}
+
+		complete_effect = {
+		hidden_effect = {		
+			USA = {
+				random_owned_controlled_state = {
+					limit = {
+						arms_factory > 1
+					}
+					remove_building = {
+						type = arms_factory
+						level = 3
+					}
+				}
+			}
+		}
+        add_political_power = -75
+    }
+
+    remove_effect = {
+		custom_effect_tooltip = USA_mils_tooltip_tt
+		hidden_effect ={
+			USA = {
+				add_to_variable = {
+					var = USA_industrial_capacity_factory_var
+					value = 0.01
+				} 
+			}
+			USA = {
+				random_owned_controlled_state = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+					}
+				}
+			}
+		}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 1250
+				producer = USA
+			}
+		}
+	}
+	procure_trucks = {
+		icon = generic_prepare_civil_war	
+		days_remove = 120
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				has_equipment = {
+					infantry_equipment < 1000
+				}
+				factor = 50
+			}
+		}
+
+		custom_cost_text = USA_mils_2
+
+		custom_cost_trigger = {
+			USA = {
+				arms_factory > 1
+			}
+		}
+
+		complete_effect = {
+			hidden_effect ={
+				USA = {
+					random_owned_controlled_state = {
+						limit = {
+							arms_factory > 1
+						}
+
+						remove_building = {
+							type = arms_factory
+							level = 3
+						}
+					}
+				}
+			}
+			add_political_power = -75
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = USA_mils_tooltip_tt
+			hidden_effect = {
+				USA = {
+					add_to_variable = {
+						var = USA_industrial_capacity_factory_var
+						value = 0.01
+					} 
+				}
+				USA = {
+					random_owned_controlled_state = {
+						add_extra_state_shared_building_slots = 3
+						add_building_construction = {
+							type = arms_factory
+							level = 3
+						}
+					}
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 1500
+				producer = USA
+			}
+		}
+	}
+	procure_heavy_guns = {
+		icon = generic_prepare_civil_war
+		days_remove = 120
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				has_equipment = {
+					infantry_equipment < 1000
+				}
+				factor = 50
+			}
+			modifier = {
+				factor = 0
+				tag = CHI
+			}
+		}
+
+		custom_cost_text = USA_mils_2
+
+		custom_cost_trigger = {
+			USA = {
+				arms_factory > 1
+			}
+		}
+
+		complete_effect = {
+		hidden_effect = {
+			USA = {
+				random_owned_controlled_state = {
+					limit = {
+						arms_factory > 1
+					}
+					remove_building = {
+						type = arms_factory
+						level = 3
+					}
+				}
+			}
+		}
+        add_political_power = -75
+    }
+
+    remove_effect = {
+		custom_effect_tooltip = USA_mils_tooltip_tt
+		hidden_effect = {
+			USA = {
+				add_to_variable = {
+					var = USA_industrial_capacity_factory_var
+					value = 0.01
+				} 
+			}
+			USA = {
+				random_owned_controlled_state = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+					}
+				}
+			}
+		}
+			add_equipment_to_stockpile = {
+				type = anti_air_equipment
+				amount = 750
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment
+				amount = 750
+				producer = USA
+			}
+		}
+	}
+}
+
+foreign_politics = {
+
+	#USA_game_balance_axis = { 
+		
+
+#		icon = GFX_decision_usa_congress
+
+#		allowed = {
+#			original_tag = USA
+#		}
+
+	
+
+#		cost = 0
+#		fire_only_once = yes
+#		ai_will_do = {
+#			factor = 200
+#		}
+
+#		visible = {
+#			ships_in_area = { area = 112 size > 300 }
+#		}
+
+#		complete_effect = {
+#		67 = {
+#					add_extra_state_shared_building_slots = 50
+#				add_building_construction = {
+#					type = arms_factory
+#					level = 50
+#					instant_build = yes
+#				}
+	
+#				}
+#		}
+#	}
+	
+	#USA_game_balance_allies = { 
+		
+
+#		icon = GFX_decision_usa_congress
+
+#		allowed = {
+#			original_tag = USA
+#		}
+
+	
+
+#		cost = 0
+#		fire_only_once = yes
+#		ai_will_do = {
+#			factor = 200
+#		}
+
+#		visible = {
+#			ships_in_area = { area = 112 size > 300 }
+#		}
+
+#		complete_effect = {
+#		126 = {
+#					add_extra_state_shared_building_slots = 50
+#				add_building_construction = {
+#					type = arms_factory
+#					level = 50
+#					instant_build = yes
+#				}
+	
+#				}
+#		}
+#	}
+	
+	#USA_game_balance_soviets = { 
+		
+
+#		icon = GFX_decision_usa_congress
+
+#		allowed = {
+#			original_tag = USA
+#		}
+
+	
+
+#		cost = 0
+#		fire_only_once = yes
+#		ai_will_do = {
+#			factor = 200
+#		}
+
+#		visible = {
+#			ships_in_area = { area = 112 size > 300 }
+#		}
+
+#		complete_effect = {
+#		403 = {
+#					add_extra_state_shared_building_slots = 50
+#				add_building_construction = {
+#					type = arms_factory
+#					level = 50
+#					instant_build = yes
+#				}
+	
+#				}
+#		}
+#	}
+	
+	#USA_game_balance_Japan = { 
+		
+
+#		icon = GFX_decision_usa_congress
+
+#		allowed = {
+#			original_tag = USA
+#		}
+
+	
+
+#		cost = 0
+#		fire_only_once = yes
+#		ai_will_do = {
+#			factor = 200
+#		}
+
+#		visible = {
+#			ships_in_area = { area = 112 size > 300 }
+#		}
+
+#		complete_effect = {
+#		282 = {
+#					add_extra_state_shared_building_slots = 50
+#				add_building_construction = {
+#					type = arms_factory
+#					level = 50
+#					instant_build = yes
+#				}
+	
+#				}
+#		}
+#	}
+	
+	#USA_game_balance_fuck_it_raffi_germany= { 
+		
+
+#		icon = GFX_decision_usa_congress
+
+#		allowed = {
+#			original_tag = USA
+#		}
+
+	
+
+#		cost = 0
+#		fire_only_once = yes
+#		ai_will_do = {
+#			factor = 200
+#		}
+
+#		visible = {
+#			ships_in_area = { area = 112 size > 300 }
+#		}
+
+#		complete_effect = {
+#		add_tech_bonus = {
+#				name = USA_manhattan_project
+#				bonus = 999
+#				uses = 3
+#				category = nuclear
+#			}
+#		}
+#	}
+	
+	
+	ENG_Operation_Compass = {
+		icon = GFX_decision_category_border_war
+		
+		ai_will_do = { factor = 0 }
+		
+		cost = 0
+		fire_only_once = yes						
+		available = { 		
+			
+			date < 1940.12.1
+		}
+		visible = { 
+			tag = ENG
+			ITA = { has_war_with = ENG }
+		}
+		
+		complete_effect = {
+			CAN = {
+					add_timed_idea = {
+						idea = African_counter_attack days = 30
+					}
+				}
+			SAF = {
+					add_timed_idea = {
+						idea = African_counter_attack days = 30 
+				}
+			}
+			AST = {
+					add_timed_idea = {
+						idea = African_counter_attack days = 30
+					}
+				}
+			RAJ = {
+					add_timed_idea = {
+						idea = African_counter_attack days = 30
+					}
+				}
+			NZL = {
+					add_timed_idea = {
+						idea = African_counter_attack days = 30
+					}
+				}
+			ENG = {
+					add_timed_idea = {
+						idea = African_counter_attack days = 30
+					}
+				}
+			FRF = {
+					add_timed_idea = {
+						idea = African_counter_attack days = 30
+					}
+				}	
+		}
+	}
+
+	ENG_HomeDefenseArmy_Deployment = {
+			
+		icon = GFX_decision_category_border_war
+		
+		ai_will_do = { factor = 0 }
+		
+		cost = 0
+		fire_only_once = yes						
+		available = { 		
+			has_manpower > 560000
+			#date > 1938.1.1
+			#date < 1939.5.1 
+			surrender_progress < 0.01
+		}
+		visible = { 
+			tag = ENG
+		}
+		
+		complete_effect = {
+			add_manpower = -560000
+			ENG = {		
+				load_oob = "ENG_HomeDefense_Deployment"
+			}
+		}
+	}
+
+	#ENG_Mediterranean_Deployment = {
+	
+		#icon = GFX_decision_category_border_war
+		
+		#ai_will_do = { factor = 0 }
+		
+		#cost = 0
+		#fire_only_once = yes				
+		#available = { 		
+			#NOT = { has_war_with = ITA }
+			#has_manpower > 387700
+			#date > 1938.1.1
+			#date < 1939.7.1 
+		#}			
+		
+		#visible = { 
+			#tag = ENG
+		#}
+		
+		#complete_effect = {
+			#add_manpower = -387700
+			#ENG = {		
+				#load_oob = "ENG_MedGarrison_Deployment"
+			#}
+		#}
+	#}
+	
+	#ENG_EastAfrican_Deployment = {
+		
+		#icon = GFX_decision_category_border_war
+		
+		#ai_will_do = { factor = 0 }
+		
+		#cost = 0
+		#fire_only_once = yes				
+		#available = { 	
+			#NOT = { has_war_with = ITA }
+			#has_manpower > 279600
+			#date > 1938.1.1
+			#date < 1939.7.1 
+		#}				
+		
+		#visible = { 
+			#tag = ENG
+		#}
+		
+		#complete_effect = {
+			#add_manpower = -279600
+			#ENG = {		
+				#load_oob = "ENG_EastAfrican_Deployment"
+			#}
+		#}
+	#}
+
+	ENG_DDay_Marines = {
+		
+		icon = GFX_decision_category_border_war
+		
+		ai_will_do = { factor = 0 }
+		
+		cost = 0
+		fire_only_once = yes				
+		available = { 	
+			# FRA = { has_capitulated = yes }
+			country_exists = FRF
+			surrender_progress < 0.01
+			has_manpower > 410400
+			#date > 1938.1.1
+			#date < 1939.7.1 
+		}				
+		
+		visible = { 
+			tag = ENG
+		}
+		
+		complete_effect = {
+			add_manpower = -410400
+			ENG = {		
+				load_oob = "ENG_DDay_Marines"
+			}
+		}
+	}
+	
+
+    mers_el_kebir = {
+		icon = GFX_decision_generic_naval
+
+        allowed = {
+            original_tag = ENG
+        }
+
+        visible = {
+			#has_game_rule = {  rule = horst_vichy_france    option = HORST_ENABLE_VICHY_FRANCE   }
+        }
+
+        cost = 0
+		
+        fire_only_once = yes
+
+        available = {
+			date > 1941.4.1
+		}
+		
+		complete_effect = {
+		random_unit_leader = {
+                limit = {
+                    has_id = 983
+                }
+				add_skill_level = 1
+                add_attack = 1
+                add_maneuver = 1
+                add_coordination = 1
+				add_unit_leader_trait = fleet_protector
+				add_unit_leader_trait = destroyer_leader
+				add_unit_leader_trait = green_water_expert
+				add_unit_leader_trait = big_guns_expert
+				add_unit_leader_trait = ironside
+            }
+
+		}
+	}
+	
+	
+	
+
+	
+	operation_torch = {  
+
+	    icon = GFX_decision_ITA_claim_yugo_4
+
+        allowed = {
+			OR = {
+				original_tag = ENG
+				original_tag = USA
+			}
+			
+        }
+
+        visible = {
+			#date>1942.6.6
+        }
+
+        cost = 0
+		
+        fire_only_once = yes
+
+        available = {
+			EFR = { owns_state = 26 }
+			NOT = { has_global_flag = operation_torch_flag }
+			OR = { date>1942.1.1 NOT = { ITA = { controls_state = 448 controls_state = 450 controls_state = 451 }   }
+			
+			}
+		}
+		
+		complete_effect = {
+			set_global_flag = operation_torch_flag
+			#GER =  { activate_mission = GER_case_anton }
+			every_country = { limit = { AND = { is_in_faction_with = ENG has_war = yes }  }
+			EFR = { declare_war_on = { target = PREV type = annex_everything }	} }
+			GER = { add_to_faction = EFR }
+			ITA = { transfer_state = 461 transfer_state = 462 transfer_state = 513 transfer_state = 459 transfer_state = 460 }
+			461 = { 
+				add_building_construction = {
+				type = infrastructure
+				level = 4
+				instant_build = yes
+				} 
+				add_building_construction = {
+					type = naval_base
+					level = 4
+					instant_build = yes
+					province = 7069
+				}
+			}
+			462 = { 
+				add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+				} 
+				add_building_construction = {
+					type = naval_base
+					level = 10
+					instant_build = yes
+					province = 7203
+				}
+			}
+		}	
+	}
+	ENG_annex_frf = {
+		targets = { FRF }
+
+
+		allowed = {
+			original_tag = ENG
+		}
+			
+		available = {
+		AND = {
+			OR = {
+				date > 1940.5.1
+				has_game_rule = {
+					rule = mini_sr
+					option = ENABLE_MINI_SR
+				}
+			}
+			ENG = { is_ai = no }
+			FRF = { is_ai = yes }
+		}
+		}
+	
+
+		fire_only_once = yes
+
+		cost = 0
+			
+		visible = {
+			country_exists = FRF
+		}
+
+		complete_effect = {
+			FRF = { 
+				 every_unit_leader = {
+				 set_nationality = ENG
+			    }
+			}
+			
+			ENG = { 
+				annex_country = {
+					target = FRF
+					transfer_troops = yes 
+				}
+				transfer_state = 786
+				transfer_state = 557
+				transfer_state = 272
+				transfer_state = 556
+				transfer_state = 780
+				transfer_state = 298
+				transfer_state = 779
+				transfer_state = 781
+				transfer_state = 776
+				transfer_state = 777
+				transfer_state = 778
+				transfer_state = 782
+				transfer_state = 543
+			}
+			every_state = { 
+				limit = { AND = { is_owned_by = ENG is_core_of = FRF } }
+				set_compliance = 100
+			}
+		}
+	}
+	
+	
+		ENG_annex_saf = {
+		targets = { SAF }
+
+		allowed = {
+			original_tag = ENG
+		}
+			
+		available = {
+		AND = {
+			OR = {
+				date > 1939.1.1
+				has_game_rule = {
+					rule = mini_sr
+					option = ENABLE_MINI_SR
+				}
+			}
+			ENG = { is_ai = no }
+			SAF = { is_ai = yes }
+		}
+		}
+	
+
+		fire_only_once = yes
+
+		cost = 0
+			
+		visible = {
+
+		}
+
+		complete_effect = {
+			SAF = { 
+				 every_unit_leader = {
+				 set_nationality = ENG
+			    }
+			}
+			ENG = { 
+				annex_country = {
+					target = SAF
+					transfer_troops = yes 
+				}	
+			}
+			every_state = { 
+				limit = { is_core_of = SAF }
+				set_compliance = 100 
+			}
+		}
+		}
+
+		ENG_annex_saf_into_canada = {
+			targets = { SAF }
+			
+			allowed = {
+				original_tag = ENG
+			}
+				
+			available = {
+				AND = {
+					OR = {
+						date > 1939.1.1
+						has_game_rule = {
+							rule = mini_sr
+							option = ENABLE_MINI_SR
+						}
+					}
+					ENG = { is_ai = no }
+					SAF = { is_ai = yes }
+				}
+			}
+		
+	
+			fire_only_once = yes
+	
+			cost = 0
+				
+			visible = {
+	
+			}
+	
+			complete_effect = {
+				every_state = { limit = { is_core_of = SAF }
+				add_core_of = CAN
+				}
+				CAN = { annex_country = { target = SAF transfer_troops = yes } }
+				CAN = { add_ideas = TINY_GAME_CAN}
+				SAF = { 
+					every_unit_leader = {
+						set_nationality = CAN
+					}
+					transfer_navy = {
+						target = CAN
+					}
+				}
+			}
+		}
+
+		ENG_annex_raj = {
+			targets = { RAJ }
+	
+			allowed = {
+				original_tag = ENG
+			}
+				
+			available = {
+			AND = {
+					date > 1940.1.1
+				ENG = { is_ai = no }
+				RAJ = { is_ai = yes }
+			}
+			}
+		
+	
+			fire_only_once = yes
+	
+			cost = 0
+				
+			visible = {
+	
+			}
+	
+			complete_effect = {
+				RAJ = { 
+					 every_unit_leader = {
+					 set_nationality = ENG
+					}
+				}
+				ENG = { 
+					annex_country = {
+						target = RAJ
+						transfer_troops = yes 
+					}	
+				}
+				every_state = { 
+					limit = { is_core_of = RAJ }
+					set_compliance = 0
+				}
+			}
+		}
+
+	    ENG_annex_canada = {
+
+		targets = { CAN }
+
+		allowed = {
+			original_tag = ENG
+		}
+
+		available = {
+			ENG = { is_ai = no }
+			CAN = { 
+				is_ai = yes 
+			}
+			OR = {
+				date > 1940.7.1
+				has_game_rule = {
+					rule = mini_sr
+					option = ENABLE_MINI_SR
+				}
+			}
+		}
+			
+		cost = 0
+			
+		visible = {
+			country_exists = CAN
+		}
+			
+		fire_only_once = yes
+	
+		complete_effect = {
+		
+		CAN = {
+					    every_unit_leader = {
+				    set_nationality = ENG
+			    }
+		}
+			
+
+		    ENG = {
+				# if = {
+				# 	limit = {
+				# 		CAN = {
+				# 			OR = {
+				# 			    has_tech = hunt_and_destroy
+				# 			    has_tech = multialtitude_flying
+				# 				has_tech = operational_destruction
+				# 			}
+				# 		}
+				# 	}
+				# 	add_ideas = CAN_the_plan
+				# }
+				annex_country = {
+					target = CAN
+					transfer_troops = yes 
+				}
+			}
+			every_state = { 
+				limit = { is_core_of = CAN }
+				set_compliance = 100 }
+		}
+	}
+	
+	d_day_repairs = {
+	        icon = generic_civil_support
+
+        allowed = {
+            original_tag = ENG
+        }
+
+        visible = {
+
+        }
+
+        cost = 0
+		
+        fire_only_once = yes
+
+        available = {
+			OR = {
+			# FRA = { has_capitulated = yes }
+			country_exists = FRF
+			date>1940.7.1
+			}
+			}
+	complete_effect = { 
+		ENG = { set_state_owner = 15 
+			set_state_owner = 14 
+			set_state_owner = 785 
+			set_state_owner = 29
+			set_state_owner = 30
+			set_state_owner = 23
+			set_state_owner = 19
+			set_state_owner = 16
+			set_state_owner = 18
+			set_state_owner = 24
+			set_state_owner = 27
+			set_state_owner = 17
+			}
+			}
+	}
+
+
+
+}
+
+ENG_prepare_for_sealion = {
+
+ENG_form_the_ldv = {
+icon = generic_political_discourse
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			has_equipment = { infantry_equipment > 5000 }
+			has_army_experience > 10
+			has_completed_focus = ENG_Gib_Fell
+			}
+
+		cost = 0
+
+		fire_only_once = yes
+
+		complete_effect = {
+		add_equipment_to_stockpile = { type = infantry_equipment amount = -5000 }
+		army_experience = -10
+		ENG_sealion_defense_level_up = yes
+		set_country_flag = ENG_ldv_created
+		}
+}
+ENG_form_the_home_guard = {
+icon = generic_political_discourse
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			has_equipment = { infantry_equipment_1 > 30000 }
+			has_army_experience > 100
+			has_completed_focus = ENG_Gib_Fell
+			}
+			
+			visible = { has_country_flag = ENG_ldv_created  } 
+
+		cost = 0
+
+		fire_only_once = yes
+
+		complete_effect = {
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = -30000 }
+		army_experience = -100
+		ENG_sealion_defense_level_up = yes
+		}
+}
+ENG_prepare_resistance = {
+icon = generic_political_discourse
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			has_completed_focus = ENG_Gib_Fell
+			}
+
+		cost = 250
+
+		fire_only_once = yes
+
+		complete_effect = {
+		ENG_sealion_defense_level_up = yes
+		}
+}
+ENG_create_fortifications = {
+icon = generic_political_discourse
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			has_completed_focus = ENG_Gib_Fell
+		}
+
+		cost = 0
+		
+		days_remove = 180
+		
+		modifier = { civilian_factory_use = 30 }
+
+		fire_only_once = yes
+
+		complete_effect = {
+		ENG_sealion_defense_level_up = yes
+		338 = { 
+					set_building_level  = {
+						type = bunker
+						level = 7
+						province = 9484
+						instant_build = yes
+					}
+					set_building_level  = {
+						type = bunker
+						level = 7
+						province = 3369
+						instant_build = yes
+					}
+					set_building_level  = {
+						type = bunker
+						level = 7
+						province = 6221
+						instant_build = yes
+					}
+					}
+					126 = {
+					set_building_level  = {
+						type = bunker
+						level = 7
+						province = 9239
+						instant_build = yes
+					}
+					set_building_level  = {
+						type = bunker
+						level = 7
+						province = 6103
+						instant_build = yes
+					}
+					set_building_level  = {
+						type = bunker
+						level = 7
+						province = 11374
+						instant_build = yes
+					}
+						set_building_level  = {
+						type = bunker
+						level = 7
+						province = 11333
+						instant_build = yes
+					}
+					}
+		}
+}
+
+}
+
+political_actions = {
+
+
+	hold_blood_toil_tears_sweat_speech = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			has_country_leader = { ruling_only = yes name = "Winston Churchill" }
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		visible = {
+			has_country_leader = { ruling_only = yes name = "Winston Churchill" }
+		}
+
+		complete_effect = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			if = {
+				limit = {
+					USA = {
+						exists = yes
+						has_war = no
+						has_government = ROOT
+					}
+				}
+				USA = { set_country_flag = blood_toil_tears_sweat_speech }
+			}
+			set_country_flag = blood_toil_tears_sweat_speech
+		}
+
+	}
+
+	hold_fight_on_the_beaches_speech = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			has_country_leader = { ruling_only = yes name = "Winston Churchill" }
+			OR = {
+				FRA = {
+				surrender_progress > 0.2
+				}
+				country_exists = FRF
+			}
+			
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = blood_toil_tears_sweat_speech
+			has_country_leader = { ruling_only = yes name = "Winston Churchill" }
+		}
+
+		complete_effect = {
+			add_war_support = 0.05
+			ENG_sealion_defense_level_up = yes 
+			if = {
+				limit = {
+					USA = {
+						exists = yes
+						has_war = no
+						has_government = ROOT
+					}
+				}
+				USA = { set_country_flag = fight_on_the_beaches_speech }
+			}
+			set_country_flag = fight_on_the_beaches_speech
+		}
+	}
+
+	hold_this_was_their_finest_hour_speech = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			tag = ENG
+		}
+
+		available = {
+			has_country_leader = { ruling_only = yes name = "Winston Churchill" }
+			# FRA = { has_capitulated = yes }
+			country_exists = FRF
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = fight_on_the_beaches_speech
+			has_country_leader = { ruling_only = yes name = "Winston Churchill" }
+		}
+
+		complete_effect = {
+			add_war_support = 0.05
+			if = {
+				limit = {
+					USA = {
+						exists = yes
+						has_war = no
+						has_government = ROOT
+					}
+				}
+				USA = { set_country_flag = this_was_their_finest_hour_speech }
+			}
+			set_country_flag = this_was_their_finest_hour_speech
+		}
+	}
+
+
+}

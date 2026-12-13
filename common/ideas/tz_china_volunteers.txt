@@ -1,0 +1,75 @@
+ideas = {
+	hidden_ideas = {
+		tz_china_volunteer_mission = {
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { tz_china_volunteers_eligible = yes } }
+
+			on_add = {
+				add_relation_rule_override = {
+					trigger = tz_china_volunteers_recipient
+					can_send_volunteers = yes
+				}
+				if = {
+					limit = { has_idea = tank_nerf }
+					add_ideas = tz_china_volunteer_factor_offset
+				}
+				# Both base contributions are zero. Normalize the historical starting
+				# spirits (+3 for most majors, +1 for FRA, none for FRF) to one slot.
+				if = {
+					limit = { has_idea = COOM_volunteers_majors }
+					add_ideas = tz_china_volunteer_size_reduce
+				}
+				else_if = {
+					limit = { NOT = { has_idea = COOM_volunteers_minors } }
+					add_ideas = tz_china_volunteer_size_grant
+				}
+			}
+
+			on_remove = {
+				remove_relation_rule_override = {
+					trigger = tz_china_volunteers_recipient
+					can_send_volunteers = yes
+				}
+				remove_ideas = tz_china_volunteer_factor_offset
+				remove_ideas = tz_china_volunteer_size_reduce
+				remove_ideas = tz_china_volunteer_size_grant
+				if = {
+					limit = {
+						OR = { tag = GER tag = ITA }
+						has_volunteers = JAP
+					}
+					recall_volunteers_from = JAP
+				}
+				if = {
+					limit = {
+						OR = { tag = ENG tag = FRA tag = FRF tag = USA }
+						has_volunteers = CHI
+					}
+					recall_volunteers_from = CHI
+				}
+			}
+		}
+
+		tz_china_volunteer_factor_offset = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				# Cancel only the volunteer penalty from tank_nerf, not its tank changes.
+				send_volunteer_factor = 1000.0
+			}
+		}
+
+		tz_china_volunteer_size_reduce = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { send_volunteer_size = -2 }
+		}
+
+		tz_china_volunteer_size_grant = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { send_volunteer_size = 1 }
+		}
+	}
+}

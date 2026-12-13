@@ -1,0 +1,135 @@
+# TzarMod 1.20 port: the mod's former doctrine technologies (common/technologies/*_doctrine.txt) ported to the doctrine system.
+# Bonus values are copied verbatim from the old techs; see tzwork/doctrine_map.md for the tech -> doctrine mapping.
+
+fleet_in_being = {
+	folder = naval
+
+	name = fleet_in_being
+	description = fleet_in_being_desc
+	icon = GFX_doctrine_fleet_in_being_medium
+	available = { always = yes }
+
+	xp_cost = 1
+	xp_type = navy
+
+	ai_will_do = {
+		base = 2
+	}
+
+	tracks = {
+		tz_fib_battlefleet
+		tz_fib_convoy
+		tz_fib_sub
+	}
+
+	# EFFECTS
+	battleship = {
+		max_organisation = 12
+	}
+	battle_cruiser = {
+		max_organisation = 12
+	}
+	heavy_cruiser = {
+		max_organisation = 12
+	}
+	light_cruiser = {
+		surface_detection = 0.10
+	}
+	destroyer = {
+		surface_detection = 0.10
+	}
+
+	milestones = {
+		{ } # tz_fib_battlefleet
+		{ } # tz_fib_convoy
+		{ } # tz_fib_sub
+	}
+}
+
+trade_interdiction = {
+	folder = naval
+
+	name = trade_interdiction
+	description = trade_interdiction_desc
+	icon = GFX_doctrine_trade_interdiction_medium
+	available = { always = yes }
+
+	xp_cost = 1
+	xp_type = navy
+
+	ai_will_do = {
+		base = 1
+		modifier = {
+			has_war = yes
+			factor = 5
+		}
+		modifier = {
+			tag = GER
+			factor = 3
+		}
+		modifier = {
+			has_navy_experience > 120
+			factor = 2
+		}
+	}
+
+	tracks = {
+		tz_ti_sub
+		tz_ti_raider
+		tz_ti_carrier
+	}
+
+	# EFFECTS
+	submarine = {
+		max_organisation = 10
+		surface_detection = 0.05
+	}
+	light_cruiser = {
+		max_organisation = 10
+		surface_detection = 0.05
+	}
+	heavy_cruiser = {
+		max_organisation = 10
+		surface_detection = 0.05
+	}
+
+	milestones = {
+		{ } # tz_ti_sub
+		{ } # tz_ti_raider
+		{ } # tz_ti_carrier
+	}
+}
+
+base_strike = {
+	folder = naval
+
+	name = base_strike
+	description = base_strike_desc
+	icon = GFX_doctrine_base_strike_medium
+	available = { always = yes }
+
+	xp_cost = 1
+	xp_type = navy
+
+	ai_will_do = {
+		base = 1
+	}
+
+	tracks = {
+		tz_bs_carrier
+		tz_bs_sub
+		tz_bs_convoy
+	}
+
+	# EFFECTS
+	carrier = {
+		max_organisation = 25
+	}
+	port_strike = 0.35
+
+	milestones = {
+		{ } # tz_bs_carrier
+		{ } # tz_bs_sub
+		{ } # tz_bs_convoy
+	}
+}

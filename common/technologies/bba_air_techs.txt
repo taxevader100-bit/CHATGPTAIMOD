@@ -1,0 +1,819 @@
+technologies = {
+	iw_small_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		# allow = { NOT = { disabled_ai_production = yes tag = EFR tag =SPR }  }
+		enable_equipment_modules = {
+			recon_camera
+			engine_1_1x
+			dive_brakes_small
+			non_strategic_materials_small
+			floats
+			non_strategic_materials_medium
+			flying_boat_medium
+			non_strategic_materials_large
+			flying_boat_large
+			bomb_locks
+			small_bomb_bay
+			medium_bomb_bay
+			large_bomb_bay
+			high_octane_fuel_small
+			high_octane_fuel_medium
+			high_octane_fuel_large
+		}
+		enable_subunits = {
+			infantry
+		}
+		enable_equipments = {
+			small_plane_airframe_0
+			small_plane_cas_airframe_0
+			small_plane_naval_bomber_airframe_0
+			small_plane_suicide_airframe_0
+			cv_small_plane_airframe_0
+			cv_small_plane_cas_airframe_0
+			cv_small_plane_naval_bomber_airframe_0
+			cv_small_plane_suicide_airframe_0
+		}
+		path = {
+			leads_to_tech = basic_small_airframe
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1926
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 2
+			}
+		}
+		categories = {
+			light_air
+			light_fighter
+			cas_bomber
+			naval_air
+			naval_bomber
+			air_equipment
+			generic
+		}
+	}
+	basic_small_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipments = {
+			small_plane_airframe_1
+			small_plane_cas_airframe_1
+			small_plane_naval_bomber_airframe_1
+			small_plane_suicide_airframe_1
+			cv_small_plane_airframe_1
+			cv_small_plane_cas_airframe_1
+			cv_small_plane_naval_bomber_airframe_1
+			cv_small_plane_suicide_airframe_1
+		}
+		enable_equipment_modules = {
+			engine_2_1x
+		}
+		path = {
+			leads_to_tech = improved_small_airframe
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1936
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 4
+			}
+		}
+		categories = {
+			light_air
+			light_fighter
+			cas_bomber
+			naval_air
+			naval_bomber
+			air_equipment
+			generic
+		}
+	}
+	improved_small_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipment_modules = {
+			engine_3_1x
+		}
+		on_research_complete = {
+			remove_ideas = no_fighter_cheating
+		}
+		enable_equipments = {
+			small_plane_airframe_2
+			small_plane_cas_airframe_2
+			small_plane_naval_bomber_airframe_2
+			small_plane_suicide_airframe_2
+			cv_small_plane_airframe_2
+			cv_small_plane_cas_airframe_2
+			cv_small_plane_naval_bomber_airframe_2
+			cv_small_plane_suicide_airframe_2
+		}
+		path = {
+			leads_to_tech = advanced_small_airframe
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1940
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 6
+			}
+		}
+		categories = {
+			light_air
+			light_fighter
+			cas_bomber
+			naval_air
+			naval_bomber
+			air_equipment
+			generic
+		}
+	}
+	advanced_small_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		allow = {
+			date > 1941.6.6
+		}
+		enable_equipments = {
+			small_plane_airframe_3
+			small_plane_cas_airframe_3
+			small_plane_naval_bomber_airframe_3
+			small_plane_suicide_airframe_3
+			cv_small_plane_airframe_3
+			cv_small_plane_cas_airframe_3
+			cv_small_plane_naval_bomber_airframe_3
+			cv_small_plane_suicide_airframe_3
+		}
+		path = {
+			leads_to_tech = modern_small_airframe
+			research_cost_coeff = 1
+		}
+		enable_equipment_modules = {
+			engine_4_1x
+		}
+		research_cost = 2
+		start_year = 1944
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 8
+			}
+		}
+		categories = {
+			light_air
+			light_fighter
+			cas_bomber
+			naval_air
+			naval_bomber
+			air_equipment
+			generic
+		}
+	}
+	modern_small_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipments = {
+			small_plane_airframe_4
+			small_plane_cas_airframe_4
+			small_plane_naval_bomber_airframe_4
+			small_plane_suicide_airframe_4
+			cv_small_plane_airframe_4
+			cv_small_plane_cas_airframe_4
+			cv_small_plane_naval_bomber_airframe_4
+			cv_small_plane_suicide_airframe_4
+		}
+		enable_equipment_modules = {
+			tank_gas_turbine_engine
+			jet_engine_1x
+			jet_engine_2x
+			jet_engine_3x
+			jet_engine_4x
+			jet_engine_6x
+			rocket_engine_1
+		}
+		allow = {
+			ROOT = {
+				is_special_project_completed = sp:sp_air_axial_jet_engine
+			}
+		}
+		#is_special_project_tech = yes
+		research_cost = 2
+		start_year = 1945
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 12
+			}
+		}
+		categories = {
+			light_air
+			light_fighter
+			cas_bomber
+			air_equipment
+			generic
+			naval_air
+			naval_bomber
+			jet_technology
+		}
+	}
+	iw_medium_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		# allow = { disabled_ai_production = yes }
+		enable_equipment_modules = {
+			recon_camera
+			engine_1_2x
+			dive_brakes_small
+			non_strategic_materials_small
+			floats
+			non_strategic_materials_medium
+			flying_boat_medium
+			non_strategic_materials_large
+			flying_boat_large
+			bomb_locks
+			small_bomb_bay
+			medium_bomb_bay
+			large_bomb_bay
+			# 			high_octane_small
+			# high_octane_medium
+			# high_octane_large
+		}
+		enable_equipments = {
+			medium_plane_airframe_0
+			medium_plane_fighter_airframe_0
+			medium_plane_scout_plane_airframe_0
+		}
+		path = {
+			leads_to_tech = basic_medium_airframe
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1926
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 2
+				y = 2
+			}
+		}
+		categories = {
+			medium_air
+			tactical_bomber
+			cat_heavy_fighter
+			naval_bomber
+			air_equipment
+			generic
+		}
+	}
+	basic_medium_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipments = {
+			medium_plane_airframe_1
+			medium_plane_fighter_airframe_1
+			medium_plane_scout_plane_airframe_1
+		}
+		enable_equipment_modules = {
+			engine_2_2x
+		}
+		path = {
+			leads_to_tech = improved_medium_airframe
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1936
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 2
+				y = 4
+			}
+		}
+		categories = {
+			medium_air
+			tactical_bomber
+			cat_heavy_fighter
+			air_equipment
+			generic
+			naval_bomber
+		}
+	}
+	improved_medium_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipment_modules = {
+			engine_3_2x
+		}
+		enable_equipments = {
+			medium_plane_airframe_2
+			medium_plane_fighter_airframe_2
+			medium_plane_scout_plane_airframe_2
+		}
+		path = {
+			leads_to_tech = advanced_medium_airframe
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1940
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 2
+				y = 6
+			}
+		}
+		categories = {
+			medium_air
+			tactical_bomber
+			cat_heavy_fighter
+			air_equipment
+			generic
+			naval_bomber
+		}
+	}
+	advanced_medium_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipments = {
+			medium_plane_airframe_3
+			medium_plane_fighter_airframe_3
+			medium_plane_scout_plane_airframe_3
+		}
+		path = {
+			leads_to_tech = modern_medium_airframe
+			research_cost_coeff = 1
+		}
+		enable_equipment_modules = {
+			engine_4_2x
+		}
+		research_cost = 2
+		start_year = 1944
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 2
+				y = 8
+			}
+		}
+		categories = {
+			medium_air
+			tactical_bomber
+			cat_heavy_fighter
+			air_equipment
+			generic
+			naval_bomber
+		}
+	}
+	modern_medium_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipments = {
+			medium_plane_airframe_4
+			medium_plane_fighter_airframe_4
+			medium_plane_scout_plane_airframe_4
+		}
+		enable_equipment_modules = {
+			tank_gas_turbine_engine
+			jet_engine_1x
+			jet_engine_2x
+			jet_engine_3x
+			jet_engine_4x
+			jet_engine_6x
+			rocket_engine_1
+		}
+		allow = {
+			ROOT = {
+				is_special_project_completed = sp:sp_air_axial_jet_engine
+			}
+		}
+		#is_special_project_tech = yes
+		research_cost = 2
+		start_year = 1945
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 2
+				y = 12
+			}
+		}
+		categories = {
+			medium_air
+			generic
+			jet_technology
+			cat_heavy_fighter
+			tactical_bomber
+		}
+	}
+	iw_large_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		# allow = {
+		# 	disabled_ai_production = yes
+		# }
+		enable_equipment_modules = {
+			recon_camera
+			engine_1_4x
+			bomb_locks
+			small_bomb_bay
+			medium_bomb_bay
+			large_bomb_bay
+			dive_brakes_small
+			non_strategic_materials_small
+			floats
+			non_strategic_materials_medium
+			flying_boat_medium
+			non_strategic_materials_large
+			flying_boat_large
+			# high_octane_small
+			# high_octane_medium
+			# high_octane_large
+		}
+		enable_equipments = {
+			large_plane_airframe_0
+			large_plane_maritime_patrol_plane_airframe_0
+		}
+		path = {
+			leads_to_tech = basic_large_airframe
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1926
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 2
+			}
+		}
+		categories = {
+			heavy_air
+			naval_bomber
+			air_equipment
+			generic
+			cat_strategic_bomber
+		}
+	}
+	basic_large_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipments = {
+			large_plane_airframe_1
+			large_plane_maritime_patrol_plane_airframe_1
+		}
+		enable_equipment_modules = {
+			engine_2_4x
+		}
+		path = {
+			leads_to_tech = improved_large_airframe
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1936
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 4
+			}
+		}
+		categories = {
+			heavy_air
+			naval_bomber
+			air_equipment
+			generic
+			cat_strategic_bomber
+		}
+	}
+	improved_large_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipment_modules = {
+			engine_3_4x
+		}
+		enable_equipments = {
+			large_plane_airframe_2
+			large_plane_maritime_patrol_plane_airframe_2
+		}
+		path = {
+			leads_to_tech = advanced_large_airframe
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1940
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 6
+			}
+		}
+		categories = {
+			heavy_air
+			naval_bomber
+			air_equipment
+			generic
+			cat_strategic_bomber
+		}
+	}
+	advanced_large_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		allow = {
+			ROOT = {
+				is_special_project_completed = sp:sp_air_axial_jet_engine
+			}
+		}
+		#is_special_project_tech = yes
+		enable_equipments = {
+			large_plane_airframe_3
+			large_plane_maritime_patrol_plane_airframe_3
+		}
+		enable_equipment_modules = {
+			engine_4_4x
+		}
+		path = {
+			leads_to_tech = modern_large_airframe
+			research_cost_coeff = 1
+		}
+		research_cost = 2
+		start_year = 1944
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 8
+			}
+		}
+		categories = {
+			heavy_air
+			naval_bomber
+			air_equipment
+			generic
+			cat_strategic_bomber
+		}
+	}
+	modern_large_airframe = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipments = {
+			large_plane_airframe_4
+			large_plane_maritime_patrol_plane_airframe_4
+		}
+		research_cost = 2
+		start_year = 1950
+		enable_equipment_modules = {
+			tank_gas_turbine_engine
+			jet_engine_1x
+			jet_engine_2x
+			jet_engine_3x
+			jet_engine_4x
+			jet_engine_6x
+			rocket_engine_1
+		}
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 12
+			}
+		}
+		categories = {
+			heavy_air
+			naval_bomber
+			generic
+			jet_technology
+			cat_strategic_bomber
+		}
+	}
+	aa_lmg = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipment_modules = {
+			tank_buster_1
+			light_mg_2x
+			light_mg_4x
+			lmg_defense_turret
+			lmg_defense_turret_2x
+			torpedo_mounting
+		}
+		research_cost = 0.8
+		start_year = 1922
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 2
+			}
+		}
+		path = {
+			leads_to_tech = aa_hmg
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = aa_cannon_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = survivability_studies
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = range_improvements
+			research_cost_coeff = 1
+		}
+		categories = {
+			air_equipment
+			generic
+			plane_modules_tech
+			cat_air_guns
+		}
+	}
+	survivability_studies = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipment_modules = {
+			self_sealing_fuel_tanks_small
+			self_sealing_fuel_tanks_medium
+			self_sealing_fuel_tanks_large
+			armor_plate_small
+			armor_plate_medium
+			armor_plate_large
+		}
+		research_cost = 0.8
+		start_year = 1936
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = -2
+				y = 4
+			}
+		}
+		categories = {
+			air_equipment
+			generic
+			plane_modules_tech
+		}
+	}
+	aa_hmg = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipment_modules = {
+			heavy_mg_2x
+			heavy_mg_4x
+			hmg_defense_turret
+			hmg_defense_turret_2x
+		}
+		research_cost = 0.8
+		start_year = 1938
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 0
+				y = 5
+			}
+		}
+		categories = {
+			air_equipment
+			generic
+			plane_modules_tech
+			cat_air_guns
+		}
+	}
+	aa_cannon_1 = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipment_modules = {
+			aircraft_cannon_1_1x
+			aircraft_cannon_1_2x
+		}
+		research_cost = 0.8
+		start_year = 1938
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 2
+				y = 5
+			}
+		}
+		path = {
+			leads_to_tech = aa_cannon_2
+			research_cost_coeff = 1
+		}
+		categories = {
+			air_equipment
+			generic
+			plane_modules_tech
+			cat_air_guns
+		}
+	}
+	aa_cannon_2 = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipment_modules = {
+			aircraft_cannon_2_1x
+			aircraft_cannon_2_2x
+			cannon_defense_turret
+			cannon_defense_turret_2x
+			tank_buster_2
+			torpedo_mounting_2
+		}
+		research_cost = 0.8
+		start_year = 1939
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 2
+				y = 7
+			}
+		}
+		categories = {
+			air_equipment
+			generic
+			plane_modules_tech
+			cat_air_guns
+		}
+	}
+	range_improvements = {
+		special_project_specialization = {
+			specialization_air
+		}
+		enable_equipment_modules = {
+			fuel_tanks_small
+			fuel_tanks_medium
+			fuel_tanks_large
+			drop_tanks
+		}
+		research_cost = 0.8
+		start_year = 1936
+		folder = {
+			name = bba_air_techs_folder
+			position = {
+				x = 4
+				y = 4
+			}
+		}
+		categories = {
+			air_equipment
+			generic
+			plane_modules_tech
+		}
+	}
+	suicide_charge = {
+		enable_equipment_modules = {
+			fixed_explosive_charge
+		}
+		research_cost = 1.5		#Carrier Variant
+		start_year = 1944
+		# only from focus!!! #####
+		allow = {
+			always = no
+		}
+		################
+	}
+	da_zero = {
+		enable_equipments = {
+			cv_small_plane_airframe_2
+		}
+		enable_equipment_modules = {
+			engine_3_1x
+		}
+		research_cost = 1.5		#Carrier Variant
+		start_year = 1944
+		# only from focus!!! #####
+		allow = {
+			always = no
+		}
+	}
+}

@@ -1,0 +1,1126 @@
+# TzarMod 1.20 port: the mod's former doctrine technologies (common/technologies/*_doctrine.txt) ported to the doctrine system.
+# Bonus values are copied verbatim from the old techs; see tzwork/doctrine_map.md for the tech -> doctrine mapping.
+
+delay = {
+	track = tz_mw_core
+	name = delay
+	description = delay_desc
+	icon = GFX_delay_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+		modifier = {
+			not = {
+				has_army_experience > 120
+			}
+			factor = 0.8
+		}
+	}
+
+	# EFFECTS
+	category_all_infantry = {
+		defense = 0.1
+		max_organisation = 10
+	}
+	category_light_infantry =
+	{
+		default_morale = 0.15
+	}
+	enable_tactic = tactic_delay
+
+	rewards = {
+		elastic_defence = {
+			land_reinforce_rate = 0.05
+			category_tanks = {
+				max_organisation = 1
+			}
+			category_all_armor = {
+				maximum_speed = 0.1
+			}
+			enable_tactic = tactic_elastic_defense
+		}
+	}
+}
+
+mobile_infantry = {
+	track = tz_mw_branch_a
+	name = mobile_infantry
+	description = mobile_infantry_desc
+	icon = GFX_doctrine_mobile_infantry_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	motorized = {
+		maximum_speed = 0.1
+		default_morale = 0.2
+	}
+	mot_artillery_brigade = {
+		maximum_speed = 0.1
+		default_morale = 0.2
+	}
+	mot_anti_tank_brigade = {
+		maximum_speed = 0.1
+		default_morale = 0.2
+	}
+	mot_anti_air_brigade = {
+		maximum_speed = 0.1
+		default_morale = 0.2
+	}
+	mechanized = {
+		maximum_speed = 0.1
+		default_morale = 0.2
+	}
+	amphibious_mechanized = {
+		maximum_speed = 0.1
+		default_morale = 0.2
+	}
+	motorized_rocket_brigade = {
+		maximum_speed = 0.1
+		default_morale = 0.2
+	}
+
+	rewards = {
+		mass_motorization = {
+			category_all_infantry = {
+				max_organisation = 10
+			}
+			mot_artillery_brigade = {
+				max_organisation = 25
+				breakthrough = 1.0
+			}
+			mech_arty = {
+				max_organisation = 25
+				breakthrough = 1.0
+			}
+			mech_rarty = {
+				max_organisation = 25
+				breakthrough = 1.0
+			}
+			anti_tank_brigade = {
+
+				default_morale = 0.1
+			}
+		}
+		mechanised_offensive = {
+			motorized = {
+				max_organisation = 10
+			}
+			mechanized = {
+				max_organisation = 10
+			}
+			amphibious_mechanized = {
+				max_organisation = 10
+			}
+			category_tanks = {
+				max_organisation = 5
+			}
+			mot_artillery_brigade = {
+				breakthrough =0.2
+				soft_attack = 0.15
+				combat_width = -1.0
+			}
+			mot_anti_tank_brigade = {
+				hard_attack = 0.1
+			}
+			mech_arty = {
+				breakthrough =0.2
+				soft_attack = 0.15
+				combat_width = -1.0
+			}
+			mech_rarty = {
+				breakthrough =0.2
+				soft_attack = 0.15
+				combat_width = -1.0
+			}
+			light_sp_artillery_brigade = {
+				soft_attack = 0.2
+				breakthrough =0.2
+			}
+			medium_sp_artillery_brigade = {
+				soft_attack = 0.2
+				breakthrough =0.2
+			}
+			heavy_sp_artillery_brigade = {
+				soft_attack = 0.2
+				breakthrough =0.2
+			}
+			mech_at = {
+				hard_attack = 0.1
+			}
+			light_tank_destroyer_brigade = {
+				hard_attack = 0.15
+				breakthrough =0.15
+			}
+			medium_tank_destroyer_brigade = {
+				hard_attack = 0.15
+				breakthrough =0.15
+			}
+			heavy_tank_destroyer_brigade = {
+				hard_attack = 0.15
+				breakthrough =0.15
+			}
+			motorized_rocket_brigade = {
+				soft_attack = 0.075
+			}
+			enable_tactic = tactic_blitz
+		}
+	}
+}
+
+armored_spearhead = {
+	track = tz_mw_branch_a
+	name = armored_spearhead
+	description = armored_spearhead_desc
+	icon = GFX_doctrine_armored_spearhead_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	category_tanks = {
+		max_organisation = 4
+		breakthrough = 0.20
+		soft_attack = 0.10
+		hard_attack = 0.10
+	}
+	enable_tactic = tactic_blitz
+
+	rewards = {
+		schwerpunk = {
+			category_tanks = {
+				max_organisation = 3
+				default_morale = 0.3
+
+			}
+		}
+		blitzkrieg = {
+			air_cas_present_factor = 0.05
+			category_tanks = {
+				max_organisation = 2
+			}
+			category_all_armor = {
+				default_morale = 0.1
+			}
+			motorized = {
+				max_organisation = 7
+			}
+			mechanized = {
+				max_organisation = 7
+			}
+			amphibious_mechanized = {
+				max_organisation = 10
+			}
+		}
+	}
+}
+
+firebrigades = {
+	track = tz_mw_branch_b
+	name = firebrigades
+	description = firebrigades_desc
+	icon = GFX_firebrigades_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	category_light_infantry = {
+		max_organisation = 10
+	}
+	category_tanks = {
+		max_organisation = 2
+	}
+	category_light_infantry = {
+		maximum_speed = 0.2
+	}
+	category_line_artillery = {
+		maximum_speed = 0.2
+	}
+
+	rewards = {
+		backhand_blow = {
+			enable_tactic = tactic_backhand_blow
+			category_light_infantry =
+			{
+			default_morale = 0.15
+			}
+			army_attack_speed_factor = 0.075
+		}
+		modern_blitzkrieg = {
+			category_all_armor = {
+				max_organisation = 3
+				default_morale = 0.2
+				breakthrough = 0.10
+				#max_strength = 2
+			}
+			air_cas_present_factor = 0.05
+		}
+	}
+}
+
+volkssturm = {
+	track = tz_mw_branch_b
+	name = volkssturm
+	description = volkssturm_desc
+	icon = GFX_volkssturm_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	mechanized = {
+		soft_attack = 0.25
+		breakthrough = 0.2
+	}
+	motorized = {
+		soft_attack = 0.25
+		breakthrough = 0.2
+	}
+
+	rewards = {
+		nd_conscription = {
+			mot_artillery_brigade = {
+				soft_attack = 0.15
+			}
+			mech_arty = {
+				soft_attack = 0.15
+			}
+			mech_rarty = {
+				soft_attack = 0.15
+			}
+			motorized_rocket_brigade = {
+				soft_attack = 0.15
+			}
+			mot_rocket_artillery_brigade = {
+				soft_attack = 0.15
+			}
+		}
+		werwolf_guerillas = {
+			category_support_battalions = {
+				breakthrough = 0.2
+			}
+			org_loss_when_moving = -0.1
+			enable_tactic = tactic_guerrilla_tactics
+		}
+	}
+}
+
+sup_delay = {
+	track = tz_sf_core
+	name = sup_delay
+	description = sup_delay_desc
+	icon = GFX_sup_delay_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		modifier = {
+			not = {
+				has_army_experience > 120
+			}
+			factor = 0.8
+		}
+		base = 20
+	}
+
+	# EFFECTS
+	category_light_infantry = {
+		max_organisation = 10
+	}
+	enable_tactic = tactic_delay
+
+	rewards = {
+		mobile_defence = {
+			anti_tank_brigade = {
+				defense = -0.1
+			}
+			mot_anti_tank_brigade = {
+				defense = -0.5
+			}
+			motorized = {
+				max_organisation = 10
+			}
+			mechanized = {
+				max_organisation = 10
+			}
+			amphibious_mechanized = {
+				max_organisation = 10
+			}
+			enable_tactic = tactic_elastic_defense
+		}
+	}
+}
+
+intergrated_support = {
+	track = tz_sf_branch_a
+	name = intergrated_support
+	description = intergrated_support_desc
+	icon = GFX_intergrated_support_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	category_support_battalions = {
+
+		soft_attack = 0.15
+		hard_attack = 0.3
+
+	}
+
+	rewards = {
+		regimental_combat_teams = {
+			category_support_battalions = {
+				max_organisation = 10
+				#soft_attack = 0.15
+				#hard_attack = 0.3
+				breakthrough = 0.35
+				default_morale = 0.1
+				}
+			infantry = {
+			max_organisation = 2
+			}
+			enable_tactic = tactic_overwhelming_fire
+		}
+	}
+}
+
+dispersed_support = {
+	track = tz_sf_branch_a
+	name = dispersed_support
+	description = dispersed_support_desc
+	icon = GFX_dispersed_support_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	category_line_artillery = {
+		default_morale = 0.3
+		max_organisation = 30
+	}
+	signal_company = {
+		battalion_mult = {
+			category = category_artillery
+			soft_attack = 0.05
+		}
+	}
+	armored_signal = {
+		battalion_mult = {
+			category = category_artillery
+			soft_attack = 0.05
+		}
+	}
+
+	rewards = {
+		overwhelming_firepower = {
+			category_line_artillery = {
+				soft_attack = 0.15
+				hard_attack = 0.15
+			}
+			enable_tactic = tactic_overwhelming_fire
+		}
+	}
+}
+
+concentrated_fire_plans = {
+	track = tz_sf_branch_b
+	name = concentrated_fire_plans
+	description = concentrated_fire_plans_desc
+	icon = GFX_concentrated_fire_plans_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	category_army = {
+		hard_attack = 0.15
+	}
+
+	rewards = {
+		combined_arms = {
+			category_all_armor = {
+				soft_attack = 0.15
+				max_organisation = 4.0
+				default_morale = 0.01
+			}
+			infantry = {
+				soft_attack = 0.05
+				max_organisation = 3
+			}
+			enable_tactic = tactic_breakthrough
+		}
+		tactical_control = {
+			land_reinforce_rate = 0.08
+			enable_tactic = tactic_tactical_withdrawal
+			category_all_armor = {
+
+				max_organisation = 5.0
+				default_morale = 0.03
+			}
+			category_tanks = {
+				max_organisation = 5
+			}
+		}
+		air_land_battle = {
+			category_army = {
+				max_organisation = 5
+				default_morale = 0.05
+				breakthrough = 0.1
+			}
+			air_superiority_bonus_in_combat = 0.375
+			air_cas_present_factor = -0.25
+		}
+	}
+}
+
+centralized_fire_control = {
+	track = tz_sf_branch_b
+	name = centralized_fire_control
+	description = centralized_fire_control_desc
+	icon = GFX_centralized_fire_control_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	category_all_infantry = {
+		soft_attack = 0.07
+		max_organisation = 3
+	}
+	category_artillery = {
+		soft_attack = 0.07
+		max_organisation = 3
+	}
+
+	rewards = {
+		forward_observers = {
+			land_reinforce_rate = 0.04
+			category_recon = {
+				recon = 1
+			}
+		}
+		advanced_firebases = {
+			category_all_infantry = {
+				max_organisation = 10
+				default_morale = 0.05
+			}
+			category_all_armor = {
+				default_morale = 0.01
+				max_organisation = 2
+			}
+			enable_tactic = tactic_tactical_withdrawal
+		}
+		shock_and_awe = {
+			air_superiority_bonus_in_combat = -0.40
+			air_cas_present_factor = 0.175
+			category_front_line = {
+				 soft_attack = 0.05
+			}
+			category_all_infantry = {
+				soft_attack = 0.05
+				hard_attack = 0.05
+			}
+			category_artillery = {
+				soft_attack = 0.15
+				hard_attack = 0.15
+			}
+			enable_tactic = tactic_breakthrough
+		}
+	}
+}
+
+grand_battle_plan = {
+	track = tz_tw_core
+	name = grand_battle_plan
+	description = grand_battle_plan_desc
+	icon = GFX_grand_battle_plan_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+		modifier = {
+			not = {
+				has_army_experience > 120
+			}
+			factor = 0.8
+		}
+		modifier = {
+			factor = 0.25
+			# has_idea = FRA_victors_of_wwi
+		}
+	}
+
+	# EFFECTS
+	max_planning = 0.1
+	land_reinforce_rate = 0.01
+
+	rewards = {
+		prepared_defense = {
+			category_all_infantry = {
+				defense = 0.10
+				max_organisation = 15
+			}
+		}
+		grand_assault = {
+			category_army = {
+				breakthrough = 0.10
+				soft_attack = 0.05
+			}
+			conscription = 0.01
+			enable_tactic = tactic_planned_attack
+		}
+	}
+}
+
+grand_mechanized_offensive = {
+	track = tz_tw_branch_a
+	name = grand_mechanized_offensive
+	description = grand_mechanized_offensive_desc
+	icon = GFX_grand_mechanized_offensive_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	motorized = {
+		max_organisation = 10
+	}
+	mechanized = {
+		max_organisation = 10
+	}
+	amphibious_mechanized = {
+		max_organisation = 10
+	}
+	enable_tactic = tactic_blitz
+	enable_tactic = tactic_elastic_defense
+
+	rewards = {
+		assault_concentration = {
+			max_planning = 0.1
+			enable_tactic = tactic_overwhelming_fire
+		}
+		branch_interoperation = {
+			planning_speed = 2.50
+			category_front_line = {
+				max_organisation = 7
+			}
+			category_support_battalions = {
+				max_organisation = 10
+			}
+			coordination_bonus = 0.05
+			air_cas_present_factor = 0.10
+		}
+		assault_breakthrough = {
+			category_army = {
+				breakthrough = 0.1
+				#soft_attack = 0.05
+				#hard_attack = 0.1
+			}
+			org_loss_when_moving = -0.1
+			enable_tactic = tactic_breakthrough
+		}
+		central_planning = {
+			max_planning = 0.10
+			logistics_company = {
+				battalion_mult = {
+					category = category_all_infantry
+					defense = 0.05
+				}
+			}
+		}
+		c3i_theory = {
+			land_reinforce_rate = 0.05
+			category_all_infantry = {
+				max_organisation = 6
+			}
+			category_tanks = {
+				max_organisation = 20
+			}
+			signal_company = {
+				battalion_mult = {
+					category = category_artillery
+					soft_attack = 0.10
+					hard_attack = 0.10
+				}
+			}
+			armored_signal = {
+				battalion_mult = {
+					category = category_all_armor
+					soft_attack = 0.10
+					hard_attack = 0.10
+				}
+			}
+		}
+	}
+}
+
+infantry_offensive = {
+	track = tz_tw_branch_a
+	name = infantry_offensive
+	description = infantry_offensive_desc
+	icon = GFX_doctrine_assault_infantry_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	category_all_infantry = {
+		max_organisation = 10
+		default_morale = 0.1
+	}
+	enable_tactic = tactic_infantry_charge
+
+	rewards = {
+		armored_operations = {
+			category_all_armor = {
+				breakthrough = 0.35
+				max_organisation = 3
+			}
+			enable_tactic = tactic_blitz
+			enable_tactic = tactic_elastic_defense
+		}
+		infiltration_assault = {
+			recon = {
+				battalion_mult = {
+					category = category_light_infantry
+					hard_attack = 0.75
+				}
+				battalion_mult = {
+					category = category_cavalry
+					hard_attack = 0.75
+				}
+			}
+			category_recon = {
+				recon = 1
+			}
+			supply_consumption_factor = -0.10
+		}
+		night_assault_tactics = {
+			land_night_attack = 0.25
+			cas_damage_reduction = 0.25
+			category_special_forces = {
+				soft_attack = 0.2
+				#breakthrough = 0.10
+				max_strength = 3.0
+				default_morale = 0.1
+				max_organisation = 10.0
+			}
+		}
+		attritional_containment = {
+			planning_speed = 0.20
+			category_all_infantry = {
+				max_organisation = 5
+				default_morale = 0.1
+			}
+			category_artillery = {
+				soft_attack = 0.1
+				breakthrough = 0.2
+				defense = 0.15
+			}
+		}
+		infiltration_in_depth = {
+			category_light_infantry = {
+				maximum_speed = 0.2
+			}
+			category_line_artillery = {
+				maximum_speed = 0.2
+			}
+			land_reinforce_rate = 0.08
+			amphibious_invasion_defence = 0.15
+			no_supply_grace = 48
+			special_forces_no_supply_grace = 168
+		}
+	}
+}
+
+pocket_defence = {
+	track = tz_ma_core
+	name = pocket_defence
+	description = pocket_defence_desc
+	icon = GFX_pocket_defence_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	no_supply_grace = 168
+	out_of_supply_factor = -0.40
+	pocket_penalty = -0.2
+	category_support_battalions = {
+		max_organisation = 5
+		soft_attack = 0.075
+		breakthrough = 0.1
+		defense = 0.1
+		}
+
+	rewards = {
+		defence_in_depth = {
+			dig_in_speed_factor = 0.25
+			max_dig_in = 2.5
+			pocket_penalty = -0.05
+			category_light_infantry = {
+				max_organisation = 8
+			}
+		}
+	}
+}
+
+large_front_operations = {
+	track = tz_ma_branch_a
+	name = large_front_operations
+	description = large_front_operations_desc
+	icon = GFX_large_front_operations_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = {
+		OR = {
+			tag = SOV
+			tag = MON
+			tag = RAJ
+			TAG = ITA
+			TAG = ENG
+			TAG = USA
+			TAG = JAP
+		}
+	}
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	pocket_penalty = -0.05
+	supply_consumption_factor = -0.15
+	motorized_rocket_brigade = {
+		max_organisation = 10
+		default_morale = 0.2
+		soft_attack = 0.2
+	}
+	motorized = {
+		max_organisation = 5
+		soft_attack = 0.1
+	}
+	mot_artillery_brigade = {
+		max_organisation = 5
+		soft_attack = 0.2
+	}
+	mot_anti_tank_brigade = {
+		max_organisation = 5
+		soft_attack = 0.2
+	}
+	mot_anti_air_brigade = {
+		max_organisation = 5
+		soft_attack = 0.2
+	}
+	mechanized = {
+		max_organisation = 5
+	}
+	amphibious_mechanized = {
+		max_organisation = 5
+		soft_attack = 0.1
+	}
+	enable_tactic = tactic_relentless_assault
+	enable_tactic = tactic_human_wave_tactics
+
+	rewards = {
+		deep_operations = {
+			category_tanks = {
+				max_organisation = 4
+			}
+			anti_tank_brigade = {
+				defense = 0.25		}
+			mot_anti_tank_brigade = {
+				defense = 0.25
+			}
+			category_all_armor = {
+				default_morale = 0.07
+			}
+			artillery_brigade = {
+				#max_strength = 7.5
+				default_morale = 0.15
+				defense = 0.1
+			}
+			motorized_rocket_brigade = {
+				#max_strength = 10.0
+				max_organisation = 2.5
+			}
+			anti_air_brigade = {
+				#max_strength = 7.5
+				max_organisation = 2.5
+				default_morale = 0.15
+				defense = 0.1
+			}
+			anti_tank_brigade = {
+				#max_strength = 1.0
+				default_morale = 0.15
+				hard_attack = 0.1
+			}
+			enable_tactic = tactic_blitz
+		}
+		operational_concentration = {
+			max_planning = 0.1
+			planning_speed = 0.15
+			motorized = {
+				max_organisation = 5
+				default_morale = 0.1
+				defense = 0.1
+			}
+			mechanized = {
+				max_organisation = 5
+				default_morale = 0.1
+				defense = 0.05
+			}
+			amphibious_mechanized = {
+				max_organisation = 5
+				default_morale = 0.1
+				defense = 0.1
+			}
+			category_light_infantry = {
+				max_organisation = 10
+				default_morale = 0.25
+			}
+			infantry = {
+				#max_strength = 7.0
+			}
+			enable_tactic = tactic_elastic_defense
+		}
+		vast_offensives = {
+			category_army = {
+				default_morale = 0.05
+			}
+			category_light_infantry = {
+				max_organisation = 8
+				breakthrough = 0.1
+			}
+			mechanized = {
+				max_organisation = 8
+				default_morale = 0.02
+				breakthrough = 0.10
+			}
+			motorized = {
+				max_organisation = 8
+				default_morale = 0.02
+				breakthrough = 0.10
+			}
+			amphibious_mechanized = {
+				max_organisation = 8
+				default_morale = 0.02
+				breakthrough = 0.10
+			}
+			enable_tactic = tactic_overwhelming_fire
+		}
+		breakthrough_priority = {
+			category_all_armor = {
+				max_organisation = 3
+				breakthrough = 0.20
+			}
+			category_tanks = {
+				max_organisation = 2
+			}
+			category_all_infantry = {
+				max_organisation = 5
+				breakthrough = 0.10
+			}
+			motorized_rocket_brigade = {
+				breakthrough = 0.15
+				default_morale = 0.15
+			}
+			enable_tactic = tactic_breakthrough
+		}
+		mechanized_wave = {
+			category_tanks = {
+				max_organisation = 5
+				soft_attack = 0.05
+				hard_attack = 0.05
+				defense = 0.15
+				default_morale = 0.25
+			}
+			mechanized = {
+				max_organisation = 6
+				default_morale = 0.075
+				breakthrough = 0.10
+				#max_strength = 7.0
+			}
+			motorized = {
+				max_organisation = 6
+				default_morale = 0.075
+				breakthrough = 0.10
+				#max_strength = 7.0
+			}
+			amphibious_mechanized = {
+				max_organisation = 10
+				default_morale = 0.075
+				breakthrough = 0.10
+				#max_strength = 6.0
+			}
+			motorized_rocket_brigade = {
+				max_organisation = 5
+				breakthrough = 0.20
+			}
+		}
+		continuous_offensive = {
+			org_loss_when_moving = -0.15
+			land_reinforce_rate = 0.05
+			rocket_artillery_brigade = {
+				defense = 0.15
+				breakthrough = 0.1
+			}
+			category_all_armor = {
+				max_organisation = 3
+			}
+			motorized_rocket_brigade = {
+				soft_attack = 0.05
+			}
+			enable_tactic = tactic_backhand_blow
+		}
+	}
+}
+
+peoples_army = {
+	track = tz_ma_branch_a
+	name = peoples_army
+	description = peoples_army_desc
+	icon = GFX_peoples_army_medium
+
+	xp_cost = 100
+	xp_type = army
+
+	available = { always = yes }
+
+	ai_will_do = {
+		base = 20
+	}
+
+	# EFFECTS
+	land_reinforce_rate = 0.04
+	org_loss_at_low_org_factor = -0.15
+	attrition = -0.2
+	conscription = 0.01
+	training_time_factor = -0.25
+	enable_tactic = tactic_human_wave_tactics
+
+	rewards = {
+		human_infantry_offensive = {
+			category_light_infantry = {
+				default_morale = 0.30
+			}
+			conscription = 0.01
+		}
+		large_front_offensive = {
+			conscription = 0.01
+			category_all_infantry = {
+				max_organisation = 8
+			}
+			category_tanks = {
+				max_organisation = 2
+			}
+		}
+		human_wave_offensive = {
+			conscription = 0.01
+			infantry = {
+				combat_width = -0.4
+			}
+			militia = {
+				combat_width = -0.4
+			}
+		}
+		guerilla_warfare = {
+			out_of_supply_factor = -0.30
+			category_army = {
+				default_morale = 0.2
+			}
+			conscription = 0.01
+			infantry = {
+				need = { infantry_equipment = -10 }
+			}
+			militia = {
+				need = { infantry_equipment = -5 }
+			}
+			resistance_growth_on_our_occupied_states = 0.25
+			enable_tactic = tactic_guerrilla_tactics
+		}
+	}
+}

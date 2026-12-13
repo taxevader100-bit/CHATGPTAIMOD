@@ -1,0 +1,41 @@
+# TzarMod 1.20 port: the mod's former doctrine technologies (common/technologies/*_doctrine.txt) ported to the doctrine system.
+# Bonus values are copied verbatim from the old techs; see tzwork/doctrine_map.md for the tech -> doctrine mapping.
+
+tz_special_forces = {
+	folder = special_forces
+
+	name = tz_special_forces
+	description = tz_special_forces_desc
+	icon = GFX_doctrine_special_forces_1_medium
+	available = {
+		OR = {
+			has_tech = tech_mountaineers
+			has_tech = marines
+		}
+	}
+
+	xp_cost = 1
+	xp_type = army
+
+	ai_will_do = {
+		base = 10
+	}
+
+	tracks = {
+		tz_sf_mountaineers_a
+		tz_sf_mountaineers_b
+		tz_sf_marines_a
+		tz_sf_marines_b
+		tz_sf_paras_a
+		tz_sf_paras_b
+	}
+
+	milestones = {
+		{ } # tz_sf_mountaineers_a
+		{ } # tz_sf_mountaineers_b
+		{ } # tz_sf_marines_a
+		{ } # tz_sf_marines_b
+		{ } # tz_sf_paras_a
+		{ } # tz_sf_paras_b
+	}
+}

@@ -1,0 +1,366 @@
+﻿capital = 275
+army_experience = 10
+navy_experience = 10
+air_experience = 2
+oob = "SAF_1936"
+
+set_stability = 0.6
+set_war_support = 0.1 
+
+set_research_slots = 4
+
+set_variable = {
+    var = min_fuel
+    value = 0.800
+}
+
+set_rule = { can_be_spymaster = no }
+
+add_timed_idea = { idea = france_production_regrowth days = 30 }
+
+add_intel = { target = SOV civilian_intel = 200 army_intel = 200 navy_intel = 200 airforce_intel = 200 }
+create_equipment_variant = {
+		name = "breakthrough tank"
+		type = light_tank_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_small_cannon
+			turret_type_slot = tank_light_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_petrol_electric_engine	
+			special_type_slot_2 = smoke_launchers
+			special_type_slot_3 = extra_ammo_storage
+			special_type_slot_4 = additional_machine_guns
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 2
+			tank_nsb_armor_upgrade = 3
+		}
+		#obsolete = no
+		icon = "GFX_gwtank_medium"
+}
+# Starting tech
+set_technology = { basic_train = 1
+	interwar_antiair = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1		
+	tech_engineers = 1
+	tech_recon = 1
+	gw_artillery = 1
+	gwtank_chassis = 1
+	basic_light_tank_chassis = 1
+	improved_light_tank_chassis = 1
+	basic_heavy_tank_chassis = 1 
+	iw_small_airframe = 1
+
+	naval_bomber1 = 1
+		basic_medium_airframe = 1
+					aa_lmg = 1
+
+	fuel_silos = 1
+	motorised_infantry = 1
+	desertinfantry_at = 1
+	tech_mountaineers = 1	
+	interwar_antitank = 1
+}
+set_grand_doctrine = trench_warfare
+set_grand_doctrine = fleet_in_being
+
+add_equipment_to_stockpile = {
+	type = artillery_equipment_1
+	amount = 2400
+	producer = SAF
+} 
+add_equipment_to_stockpile = {
+	type = anti_tank_equipment_1
+	amount = 1000
+	producer = SAF
+} 
+add_equipment_to_stockpile = {
+	type = support_equipment
+	amount = 1400
+	producer = SAF
+} 
+
+add_equipment_to_stockpile = {
+	type = infantry_equipment_1
+	amount = 8000
+	producer = SAF
+} 
+add_equipment_to_stockpile = {
+	type = infantry_equipment_0
+	amount = 7000
+	producer = SAF
+} 
+add_equipment_to_stockpile = {
+	type = motorized_equipment_1
+	amount = 1800
+	producer = SAF
+} 
+
+add_equipment_to_stockpile = {
+	type = anti_air_equipment_1
+	amount = 621
+	producer = SAF
+}
+add_equipment_to_stockpile = {
+	type = anti_tank_equipment_1
+	amount = 250
+	producer = SAF
+}
+# add_equipment_to_stockpile = {
+# 	type = heavy_tank_equipment_1
+# 	amount = 300
+# 	producer = SAF
+# }
+# add_equipment_to_stockpile = {
+# 	type = light_tank_equipment_2
+# 	amount = 400
+# 	producer = SAF
+# }
+# add_equipment_to_stockpile = {
+# 	type = light_tank_equipment_1
+# 	amount = 200
+# 	producer = SAF
+# } 
+
+if = {
+	limit = {
+		not = { has_dlc = "Man the Guns" }
+	}
+	set_technology = {
+		early_destroyer = 1
+		transport = 1
+	}
+}
+if = {
+	limit = {
+		 has_dlc = "Man the Guns"
+	}
+	set_technology = {
+		#basic_ship_hull_submarine = 1
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		#early_ship_hull_submarine = 1
+		early_ship_hull_cruiser = 1
+		basic_ship_hull_cruiser = 1
+		early_ship_hull_heavy = 1
+		early_ship_hull_carrier = 1
+		basic_ship_hull_carrier = 1
+		basic_battery = 1
+		basic_light_battery = 1
+		#basic_medium_battery = 1
+		basic_heavy_battery = 1
+		basic_torpedo = 1
+		sonar = 1
+		smoke_generator = 1
+		basic_depth_charges = 1
+		#basic_secondary_battery = 1
+		basic_cruiser_armor_scheme = 1
+		basic_heavy_armor_scheme = 1
+		mtg_transport = 1
+		#improved_secondary_battery = 1
+		#cruiser_submarines = 1
+	}
+	
+}
+
+add_ideas = SAF_ossewabrandwag
+add_ideas = SAF_history_of_segregation
+add_ideas = SAF_the_commonwealth
+add_ideas = COOM_volunteers_minors	
+add_to_tech_sharing_group = commonwealth_research
+
+
+set_convoys = 50
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1933.5.17"
+	election_frequency = 60
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 75
+	fascism = 20
+	communism = 5
+}
+
+# create_country_leader = {
+# 	name = "J. B. M. Hertzog"
+# 	desc = "POLITICS_J_B_M_HERTZOG_DESC"
+# 	picture = "GFX_SAF_james_hertzog"
+# 	expire = "1965.1.1"
+# 	ideology = conservatism
+# 	traits = {
+# 		#
+# 	}
+# }
+
+# create_country_leader = {
+# 	name = "D. F. Malan"
+# 	desc = "POLITICS_DF_MALAN_DESC"
+# 	picture = "GFX_SAF_daniel_malan"
+# 	expire = "1965.1.1"
+# 	ideology = fascism_ideology
+# 	traits = {
+# 		#
+# 	}
+# }
+
+# create_country_leader = {
+# 	name = "Moses Kotane"
+# 	desc = "POLITICS_MOSES_KOTANE_DESC"
+# 	picture = "GFX_SAF_moses_kotane"
+# 	expire = "1965.1.1"
+# 	ideology = marxism
+# 	traits = {
+# 		#
+# 	}
+# }
+
+# create_country_leader = {
+# 	name = "Pixley Ka Isaka Seme"
+# 	desc = "POLITICS_PIXLEY_SEME_DESC"
+# 	picture = "gfx/leaders/Africa/Portrait_Africa_Generic_3.dds"
+# 	expire = "1965.1.1"
+# 	ideology = centrism
+# 	traits = {
+# 		#
+# 	}
+# }
+
+# create_corps_commander = {
+# 	name = "George Edwin Brink"
+# 	gfx = "GFX_SAF_george_edwin_brink"
+# 	traits = { desert_fox old_guard trickster career_officer infantry_officer}
+# 	skill = 4
+# 	attack_skill = 4
+# 	defense_skill = 3
+# 	planning_skill = 3
+# 	logistics_skill = 3
+# }
+
+# create_field_marshal = {
+# 	name = "Dan Pienaar (USE FOR INF)"
+# 	picture = "Portrait_SAF_Dan_Pienaar.tga"
+# 	traits = { brilliant_strategist trait_cautious skilled_staffer career_officer infantry_leader organizer media_personality}
+# 	skill = 5
+# 	attack_skill = 6
+# 	defense_skill = 2
+# 	planning_skill = 4
+# 	logistics_skill = 2
+# }
+# create_corps_commander = {
+# 	name = "Christiaan du Toit (USE FOR TANKS)"
+# 	picture = "Portrait_SAF_Christiaan_du_Toit.tga"
+# 	traits = { organizer harsh_leader commando desert_fox armor_officer panzer_leader career_officer}
+# 	skill = 5
+# 	attack_skill = 3
+# 	defense_skill = 6
+# 	planning_skill = 3
+# 	logistics_skill = 5
+# }
+# create_corps_commander = {
+# 	name = "Christoffel Venter"
+# 	picture = "Portrait_SAF_Christoffel_Venter.tga"
+# 	traits = { old_guard war_hero infantry_officer infantry_leader hill_fighter inflexible_strategist}
+# 	skill = 4
+# 	attack_skill = 3
+# 	defense_skill = 5
+# 	planning_skill = 2
+# 	logistics_skill = 2
+# }
+# create_corps_commander = {
+# 	name = "Evered Poole"
+# 	picture = "Portrait_SAF_Evered_Poole.tga"
+# 	traits = { trickster trait_mountaineer commando infantry_officer trait_cautious infantry_leader skilled_staffer}
+# 	skill = 4
+# 	attack_skill = 5
+# 	defense_skill = 3
+# 	planning_skill = 2
+# 	logistics_skill = 3
+# }
+# create_corps_commander = {
+# 	name = "Hendrik Klopper"
+# 	picture = "Portrait_SAF_Hendrik_Klopper.tga"
+# 	traits = { commando  naval_invader brilliant_strategist infantry_leader harsh_leader trait_engineer  }
+# 	skill = 4
+# 	attack_skill = 4
+# 	defense_skill = 2
+# 	planning_skill = 1
+# 	logistics_skill = 6
+# }
+# create_field_marshal = {
+# 	name = "Jan Smuts"
+# 	picture = "Portrait_SouthAfrica_Jan_Smuts.dds"
+# 	traits = { panzer_leader organizer brilliant_strategist trait_cautious skilled_staffer career_officer politically_connected }
+# 	skill = 5
+# 	attack_skill = 4
+# 	defense_skill = 2
+# 	planning_skill = 3
+# 	logistics_skill = 7
+# }
+# create_corps_commander = {
+# 	name = "Leonard Beyers"
+# 	picture = "Portrait_SAF_Leonard_Beyers.tga"
+# 	traits = { organizer inflexible_strategist old_guard organizer skilled_staffer trait_engineer politically_connected infantry_officer}
+# 	skill = 4
+# 	attack_skill = 2
+# 	defense_skill = 7
+# 	planning_skill = 1
+# 	logistics_skill = 3
+# }
+# create_corps_commander = {
+# 	name = "Nick Bierman (USE FOR TANKS)"
+# 	picture = "Portrait_SAF_Nick_Bierman.tga"
+# 	traits = { harsh_leader trait_reckless career_officer armor_officer organizer panzer_leader desert_fox }
+# 	skill = 5
+# 	attack_skill = 5
+# 	defense_skill = 4
+# 	planning_skill = 3
+# 	logistics_skill = 4
+# }
+
+# create_navy_leader = {
+# 	name = "Guy Hallifax"
+# 	gfx = "GFX_SAF_guy_halifax"
+# 	traits = { battleship_adherent }
+# 	skill = 3
+# 	attack_skill = 4
+# 	defense_skill = 2
+# 	maneuvering_skill = 2
+# 	coordination_skill = 2
+# }
+recruit_character = SAF_j._b._m._hertzog
+recruit_character = SAF_d._f._malan
+recruit_character = SAF_moses_kotane
+recruit_character = SAF_pixley_ka_isaka_seme
+recruit_character = SAF_george_edwin_brink
+recruit_character = SAF_dan_pienaar
+recruit_character = SAF_christiaan_du_toit
+recruit_character = SAF_christoffel_venter
+recruit_character = SAF_evered_poole
+recruit_character = SAF_hendrik_klopper
+recruit_character = SAF_jan_smuts
+recruit_character = SAF_leonard_beyers
+recruit_character = SAF_nick_bierman
+recruit_character = SAF_guy_hallifax
+recruit_character = SAF_pierre_oliver_knoll
+recruit_character = SAF_cornelis_van_zuigenbrogge
+recruit_character = SAF_e_g_jansen
+recruit_character = SAF_adolf_malan
+recruit_character = SAF_marinus_van_osterkamp
+recruit_character = SAF_nicolaas_havenga
+recruit_character = SAF_sir_patrick_duncan
+recruit_character = SAF_j_f_van_rensburg
+recruit_character = SAF_evered_poole_hc
+recruit_character = SAF_pierre_van_ryneveld
+recruit_character = SAF_j_f_van_rensburg_hc
+recruit_character = SAF_robert_palmer
+recruit_character = SAF_c_de_weenburg_du_toit
+recruit_character = SAF_james_mitchell_baker
+
+# recruit_character = SAF_james_mitchell_baker

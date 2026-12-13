@@ -1,0 +1,465 @@
+﻿capital = 276
+army_experience = 10
+navy_experience = 10
+air_experience = 2
+oob = "CAN_1936"
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_naval_oob = "CAN_1936_naval_mtg"
+	else = {
+		set_naval_oob = "CAN_1936_naval_legacy"
+	}
+}
+
+set_rule = { can_be_spymaster = no }
+
+set_research_slots = 4
+set_country_flag = monroe_doctrine
+set_stability = 0.8
+set_war_support = 0.1
+set_cosmetic_tag = CAN_UK
+
+add_intel = { target = SOV civilian_intel = 200 army_intel = 200 navy_intel = 200 airforce_intel = 200 }
+
+add_timed_idea = { idea = france_production_regrowth days = 30 }
+
+set_variable = {
+    var = min_fuel
+    value = 0.800
+}
+create_equipment_variant = {
+		name = "breakthrough tank"
+		type = light_tank_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_small_cannon
+			turret_type_slot = tank_light_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_petrol_electric_engine	
+			special_type_slot_2 = smoke_launchers
+			special_type_slot_3 = extra_ammo_storage
+			special_type_slot_4 = additional_machine_guns
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 2
+			tank_nsb_armor_upgrade = 3
+		}
+		# #obsolete = no
+		icon = "GFX_gwtank_medium"
+}
+# Starting tech
+set_technology = { basic_train = 1
+	interwar_antiair = 1
+	motorised_infantry = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	gw_artillery = 1
+	gwtank_chassis = 1
+	basic_light_tank_chassis = 1
+	improved_light_tank_chassis = 1
+	basic_heavy_tank_chassis = 1  # PLACEHOLDER	
+	iw_small_airframe = 1
+	naval_bomber1 = 1
+		basic_medium_airframe = 1
+					aa_lmg = 1
+	tech_field_hospital = 1
+	support_weapons = 1
+	tech_logistics_company = 1
+	fuel_silos = 1
+	##fuel_refining = 1
+	desertinfantry_at = 1
+	interwar_antitank = 1	
+	tech_mountaineers = 1
+	synth_oil_experiments = 1
+}
+set_grand_doctrine = trench_warfare
+set_grand_doctrine = fleet_in_being
+
+add_equipment_to_stockpile = {
+	type = artillery_equipment_1
+	amount = 2505
+	producer = CAN
+}  
+add_equipment_to_stockpile = {
+	type = support_equipment
+	amount = 1351
+	producer = CAN
+}
+add_equipment_to_stockpile = {
+	type = anti_tank_equipment_1
+	amount = 1250
+	producer = CAN
+} 
+add_equipment_to_stockpile = {
+	type = infantry_equipment_1
+	amount = 10000
+	producer = CAN
+} 
+add_equipment_to_stockpile = {
+	type = infantry_equipment_0
+	amount = 3000
+	producer = CAN
+} 
+add_equipment_to_stockpile = {
+	type = motorized_equipment_1
+	amount = 1800
+	producer = CAN
+}
+# add_equipment_to_stockpile = {
+# 	type = heavy_tank_equipment_1
+# 	amount = 400
+# 	producer = CAN
+# }
+# add_equipment_to_stockpile = {
+# 	type = light_tank_equipment_2
+# 	amount = 800
+# 	producer = CAN
+# }
+# add_equipment_to_stockpile = {
+# 	type = light_tank_equipment_1
+# 	amount = 400
+# 	producer = CAN
+# } 
+
+add_equipment_to_stockpile = {
+type = anti_air_equipment_1
+amount = 1141
+producer = CAN
+}
+
+
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		early_destroyer = 1
+		early_light_cruiser = 1
+		transport = 1
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		# #basic_ship_hull_submarine = 1
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		# #early_ship_hull_submarine = 1
+		early_ship_hull_cruiser = 1
+		basic_ship_hull_cruiser = 1
+		early_ship_hull_heavy = 1
+		early_ship_hull_carrier = 1
+		basic_ship_hull_carrier = 1
+		basic_battery = 1
+		basic_light_battery = 1
+		# #basic_medium_battery = 1
+		basic_heavy_battery = 1
+		basic_torpedo = 1
+		sonar = 1
+		smoke_generator = 1
+		basic_depth_charges = 1
+		# #basic_secondary_battery = 1
+		basic_cruiser_armor_scheme = 1
+		basic_heavy_armor_scheme = 1
+		mtg_transport = 1
+		# #improved_secondary_battery = 1
+		# basic_fire_control_system = 1
+		# #cruiser_submarines = 1
+	}
+}
+	
+	add_ideas = CAN_great_depression_1
+	add_ideas = CAN_conscription_crisis
+	add_ideas = SAF_the_commonwealth
+	add_ideas = COOM_volunteers_minors
+	set_cosmetic_tag = CAN_UK
+	
+	add_to_tech_sharing_group = commonwealth_research
+
+set_politics = {
+	ruling_party = democratic
+	last_election = "1935.10.14"
+	election_frequency = 60
+	elections_allowed = yes
+}
+
+set_popularities = {
+	democratic = 100
+	fascism = 0
+	communism = 0
+}
+
+# create_country_leader = {
+# 	name = "Mackenzie King"
+# 	desc = "POLITICS_MACKENZIE_KING_DESC"
+# 	picture = "Portrait_Canada_Mackenzie_King.dds"
+# 	expire = "1965.1.1"
+# 	ideology = liberalism
+# 	traits = {
+# 		#
+# 	}
+# }
+
+# create_country_leader = {
+# 	name = "Adrien Arcand"
+# 	desc = "POLITICS_ADRIEN_ARCAND_DESC"
+# 	picture = "GFX_CAN_adrien_arcand"
+# 	expire = "1965.1.1"
+# 	ideology = nazism
+# 	traits = {
+# 		#
+# 	}
+# }
+
+# create_country_leader = {
+# 	name = "Tim Buck"
+# 	desc = "POLITICS_TIM_BUCK_DESC"
+# 	picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_3.dds"
+# 	expire = "1965.1.1"
+# 	ideology = marxism
+# 	traits = {
+# 		#
+# 	}
+# }
+
+# create_country_leader = {
+# 	name = "J. S. Woodsworth"
+# 	desc = "POLITICS_JS_WOODSWORTH_DESC"
+# 	picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_4.dds"
+# 	expire = "1965.1.1"
+# 	ideology = centrism
+# 	traits = {
+# 		#
+# 	}
+# }
+
+set_convoys = 100
+set_stability = 0.75
+recruit_character = CAN_guy_simonds
+recruit_character = CAN_mackenzie_king
+recruit_character = CAN_adrien_arcand
+recruit_character = CAN_tim_buck
+recruit_character = CAN_j._s._woodsworth
+recruit_character = CAN_thomas_victor_anderson
+recruit_character = CAN_charles_foulkes
+recruit_character = CAN_john_montague
+recruit_character = CAN_bert_hoffmeister
+recruit_character = CAN_georges_vanier
+recruit_character = CAN_harry_crerar
+recruit_character = CAN_kenneth_stuart
+recruit_character = CAN_leonard_w._murray
+recruit_character = CAN_harry_dewolf
+recruit_character = CAN_kenneth_stuart_theorist
+
+# recruit_character = CAN_charles_young
+# recruit_character = CAN_campbell_campbell
+# recruit_character = CAN_john_windham
+# recruit_character = CAN_harold_farncomb
+# recruit_character = CAN_victor_crutchley 
+# recruit_character = CAN_robert_row
+# recruit_character = CAN_william_stevens
+# recruit_character = CAN_bernard_freyberg
+# recruit_character = CAN_douglas_gracey
+# recruit_character = CAN_john_northcott
+# recruit_character = CAN_iven_mackay
+# recruit_character = CAN_alan_vasey
+recruit_character = CAN_george_volkoff
+recruit_character = CAN_andrew_mcnaughton
+recruit_character = CAN_george_pearkes
+recruit_character = CAN_percy_nelles
+recruit_character = CAN_alasdair_murray
+recruit_character = CAN_george_jones
+# recruit_character = CAN_guy_simonds
+recruit_character = CAN_gino_verchiella
+recruit_character = CAN_john_murchie
+recruit_character = CAN_frederick_m_w_harvey
+recruit_character = CAN_ian_a_mackenzie
+recruit_character = CAN_r_b_bennett
+recruit_character = CAN_newton_wesley_rowell
+recruit_character = CAN_leo_richer_lafleche
+recruit_character = CAN_james_ilsley
+recruit_character = CAN_louis_st_laurent
+recruit_character = CAN_c_d_howe
+# create_corps_commander = {
+# 	name = "Thomas Victor Anderson"
+# 	picture = "CAN_Leader_1.dds"
+# 	traits = { infantry_leader trait_engineer career_officer trait_mountaineer ranger trait_cautious}
+# 	skill = 4
+# 	attack_skill = 4
+# 	defense_skill = 3
+# 	planning_skill = 3
+# 	logistics_skill = 3
+# }
+
+# create_field_marshal = {
+# 	name = "Charles Foulkes (USE IF YOU NEED SUPPLY)"
+# 	gfx = "GFX_CAN_charles_foulkes"
+# 	traits = { brilliant_strategist organizer desert_fox infantry_leader old_guard skilled_staffer politically_connected}
+# 	skill = 5
+# 		attack_skill = 3
+# 		defense_skill = 4
+# 		planning_skill = 2
+# 		logistics_skill = 6
+# }
+
+# create_corps_commander = {
+# 	name = "John Montague"
+# 	picture = "CAN_Leader_2.dds"
+# 	traits = { armor_officer panzer_leader trickster hill_fighter trait_cautious}
+# 	skill = 5
+# 		attack_skill = 4
+# 		defense_skill = 5
+# 		planning_skill = 4
+# 		logistics_skill = 5
+# }
+# create_corps_commander = {
+# 	name = "Bert Hoffmeister"
+# 	gfx = "GFX_CAN_bert_hoffmeister"
+# 	traits = { hill_fighter trait_engineer trait_reckless harsh_leader infantry_officer}
+# 	skill = 5
+# 		attack_skill = 5
+# 		defense_skill = 4
+# 		planning_skill = 3
+# 		logistics_skill = 3
+# }
+# create_corps_commander = {
+# 	name = "Georges Vanier"
+# 	picture = "CAN_Leader_7.dds"
+# 	traits = { skilled_staffer old_guard organizer politically_connected desert_fox trait_cautious} 
+# 	skill = 4
+# 		attack_skill = 3
+# 		defense_skill = 2
+# 		planning_skill = 5
+# 		logistics_skill = 3
+# }
+# create_corps_commander = {
+# 	name = "Guy Simonds"
+# 	picture = "CAN_Leader_4.dds"
+# 	traits = { naval_invader infantry_leader urban_assault_specialist commando trait_engineer trait_reckless media_personality}
+# 	skill = 4
+# 		attack_skill = 6
+# 		defense_skill = 2
+# 		planning_skill = 2
+# 		logistics_skill = 1
+# }
+# create_field_marshal = {
+# 	name = "Harry Crerar"
+# 	picture = "CAN_Leader_5.dds"
+# 	traits = {  infantry_leader war_hero media_personality career_officer brilliant_strategist naval_invader}
+# 	skill = 5
+# 		attack_skill = 5
+# 		defense_skill = 4
+# 		planning_skill = 4
+# 		logistics_skill = 2
+# }
+# create_corps_commander = {
+# 	name = "Kenneth Stuart (USE FOR TANKS)"
+# 	picture = "CAN_Leader_6.dds"
+# 	traits = { desert_fox career_officer trickster infantry_leader cavalry_officer panzer_leader  skilled_staffer old_guard trait_cautious brilliant_strategist}
+# 	skill = 5
+# 		attack_skill = 8
+# 		defense_skill = 1
+# 		planning_skill = 4
+# 		logistics_skill = 2
+# }
+
+# create_navy_leader = {
+# 	name = "Leonard W. Murray"
+# 	gfx = "GFX_CAN_leonard_warren_murray"
+# 	traits = { }
+# 	skill = 4
+# 	attack_skill = 4
+# 	defense_skill = 3
+# 	maneuvering_skill = 3
+# 	coordination_skill = 3
+# }
+
+# create_navy_leader = {
+# 	name = "Harry DeWolf"
+# 	gfx = "GFX_CAN_harry_dewolf"
+# 	traits = { superior_tactician bold fleet_protector destroyer_leader cruiser_captain hunter_killer search_pattern_expert fly_swatter air_controller }
+# 	skill = 4
+# 	attack_skill = 3
+# 	defense_skill = 2
+# 	maneuvering_skill = 3
+# 	coordination_skill = 5
+# }
+
+### VARIANTS ###
+# 1936 Start #
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	### Ship Variants ###
+	create_equipment_variant = {
+		name = "Sanguenay Class"
+		type = destroyer_1
+		upgrades = {
+			ship_torpedo_upgrade = 1
+			destroyer_engine_upgrade = 1
+			ship_ASW_upgrade = 1
+			ship_anti_air_upgrade = 1
+		}
+	}
+}
+
+if = {
+	limit = { has_dlc = "Man the Guns" } 
+	
+	
+		create_equipment_variant = {
+		name = "Etobicoke Class"
+		type = ship_hull_cruiser_1
+		name_group = CAN_CA_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_medium_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			mid_1_custom_slot = ship_medium_battery_1
+			mid_2_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_medium_battery_1
+		}
+	}
+	
+	### Ship Variants ###
+	# Destroyers #
+	create_equipment_variant = {
+		name = "S Class"
+		type = ship_hull_light_1
+		name_group = CAN_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {
+		name = "Sanguenay Class"
+		type = ship_hull_light_1
+		name_group = CAN_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_2
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_2
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+}

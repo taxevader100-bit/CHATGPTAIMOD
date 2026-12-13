@@ -1,0 +1,238 @@
+sub_units = {
+
+	artillery = {
+		sprite = artillery
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = yes
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+		
+		group = support
+		
+		categories = {
+			category_support_battalions
+			category_army
+			category_artillery
+		}
+
+
+		combat_width = 0
+
+		need = {
+			artillery_equipment = 18
+		}
+		manpower = 300
+		training_time = 120
+		max_organisation = 30
+		default_morale = 0.15
+		max_strength = 0.0
+		weight = 0.1
+		
+		supply_consumption = 0.14
+
+		# Support nerfs to combat abilities
+		defense = -0.65
+		breakthrough = -0.65
+		soft_attack = -0.625
+		hard_attack = -0.65
+
+		hills = {
+			attack = 0.05
+		}
+
+
+		can_be_parachuted = yes
+	}
+	
+	motorized_rocket_sup = {
+		sprite = motorized
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 100
+		active = yes
+		affects_speed = no
+		type = {
+			support
+		}
+		group = support
+		
+		categories = {
+			category_army
+			category_support_battalions
+			category_artillery
+		}		
+		combat_width = 0
+
+		need = {
+			motorized_rocket_equipment = 22
+		}
+		defense = -0.5
+		breakthrough = -0.4
+		soft_attack = -0.5
+		hard_attack = -0.5
+		manpower = 400
+		max_organisation = 5
+		default_morale = 0.1
+		max_strength = 0
+		training_time = 60
+		weight = 0.125
+
+		supply_consumption = 0.20	
+		
+		
+	}
+	
+	rocket_artillery = {
+		sprite = "artillery"
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = yes
+		affects_speed = no
+		
+		type = {
+			infantry
+			support
+		}
+		
+		group = support
+
+		categories = {
+			category_support_battalions
+			category_army
+			category_artillery
+		}		
+
+		combat_width = 0
+
+		need = {
+			rocket_artillery_equipment = 18
+		}
+
+		manpower = 300
+		training_time = 120
+		max_organisation = 30
+		default_morale = 0.1
+		max_strength = 0.0
+		weight = 0.1
+		
+		supply_consumption = 0.16
+
+		# Support nerfs to combat abilities
+		defense = -0.5
+		breakthrough = -0.65
+		soft_attack = -0.625
+		hard_attack = -0.65
+
+		amphibious = {
+	      attack = 0.05
+		}
+
+
+		can_be_parachuted = yes
+	}
+	
+	
+	super_heavy_artillery = {
+		abbreviation = "SHART"
+		sprite = super_heavy_artillery
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = yes
+		is_artillery_brigade = yes
+
+		type = {
+			infantry
+			support
+		}
+		
+		group = support
+		
+		categories = {
+			category_support_battalions
+			category_army
+			category_artillery
+			category_support_artillery
+		}
+
+
+		combat_width = 0
+		
+		essential = {
+			super_heavy_artillery_equipment
+		}
+
+		need = {
+			super_heavy_artillery_equipment = 5
+		}
+		manpower = 1000
+		training_time = 180
+		max_organisation = 0
+		default_morale = 0.1
+		max_strength = 0.2
+		weight = 0.1
+		
+		supply_consumption = 0.25
+
+		can_be_parachuted = no
+
+		same_support_type = super_heavy_artillery
+	}
+
+	self_propelled_super_heavy_artillery = {
+		abbreviation = "SPSHART"
+		sprite = self_propelled_super_heavy_artillery
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+		is_artillery_brigade = yes
+
+		type = {
+			infantry
+			support
+		}
+		
+		group = support
+		
+		categories = {
+			category_support_battalions
+			category_army
+			category_artillery
+			category_support_artillery
+		}
+
+
+		combat_width = 0
+
+		essential = {
+			self_propelled_super_heavy_artillery_equipment
+		}
+
+		need = {
+			self_propelled_super_heavy_artillery_equipment = 5
+		}
+
+		manpower = 1000
+		training_time = 180
+		max_organisation = 0
+		default_morale = 0.1
+		max_strength = 0.2
+		weight = 0.1
+		
+		supply_consumption = 0.35
+
+		can_be_parachuted = no
+
+		same_support_type = super_heavy_artillery
+	}
+}

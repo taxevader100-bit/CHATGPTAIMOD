@@ -1,0 +1,12 @@
+is_controlled_by_ROOT_or_subject = {
+    custom_trigger_tooltip = {
+        tooltip = is_controlled_by_ROOT_or_subject
+        OR = {
+            is_controlled_by = ROOT
+            any_country = {
+                is_subject_of = ROOT
+                controls_state = PREV
+            }
+        }
+    }
+}

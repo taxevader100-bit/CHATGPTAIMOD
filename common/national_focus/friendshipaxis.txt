@@ -1,0 +1,1120 @@
+joint_focus = {
+		id = AXIS_cum
+		icon = GFX_goal_support_fascism
+		#prerequisite = { focus = }
+		#mutually_exclusive = { focus =  }
+		dynamic = yes 
+		
+		x = 18
+		y = 6
+		
+		#relative_position_id = 
+		
+		cost = 10
+		
+		offset = {
+			x = -5
+			y = -2
+			trigger = {
+				has_focus_tree = bulgarian_focus
+			}
+		}
+		
+		offset = {
+			x = -2
+			y = 4
+			trigger = {
+				has_focus_tree = romanian_focus
+			}
+		}
+		
+		offset = {
+			x = 3
+			y = 3
+			trigger = {
+				has_focus_tree = hungarian_focus
+			}
+		}
+		
+		offset = {
+			x = 6
+			y = -2
+			trigger = {
+				has_focus_tree = spanish_focus
+			}
+		}
+		
+		offset = {
+			x = 3
+			y = -2
+			trigger = {
+				has_focus_tree = croatia_focus
+			}
+		}
+		
+		offset = {
+			x = -13
+			y = 2
+			trigger = {
+				has_focus_tree = german_focus
+			}
+		}
+		
+		offset = {
+			x = 0
+			y = 0
+			trigger = {
+				has_focus_tree = italian_focus
+			}
+		}
+		
+		offset = {
+			x = 10
+			y = 0
+			trigger = {
+				has_focus_tree = slovakia_sex
+			}
+		}
+		
+		ai_will_do = {
+			factor = -100
+		}
+
+		joint_trigger = {
+  			
+		}
+
+		available = {
+			
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+
+		completion_reward_joint_originator = {
+			army_experience = 100
+		}
+		
+		completion_reward_joint_member = {
+			army_experience = 30
+		}
+}
+
+joint_focus = {
+		id = AXIS_bosporus
+		icon = GFX_focus_generic_befriend_turkey
+		prerequisite = { focus = AXIS_cum }
+		#mutually_exclusive = { focus =  }
+		dynamic = yes 
+		
+		x = 0
+		y = 1
+		
+		relative_position_id = AXIS_cum
+
+		cost = 5
+
+		ai_will_do = {
+			factor = -100
+		}
+
+		joint_trigger = {
+  			
+		}
+
+		available = {
+			
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+			
+		}
+
+		completion_reward = {
+			
+		}
+
+		completion_reward_joint_originator = {
+			random_owned_controlled_state = {
+				add_resource = {
+					type = steel
+					amount = 11
+				}
+				add_resource = {
+					type = chromium
+					amount = 23
+				}
+			}
+			#341 = { set_demilitarized_zone = no }
+			#797 = { set_demilitarized_zone = no }
+			hidden_effect = {		
+				TUR = {
+					add_opinion_modifier = { target = GER modifier = long_term_trade_partner }
+					add_opinion_modifier = { target = ITA modifier = long_term_trade_partner }
+					add_opinion_modifier = { target = ROM modifier = long_term_trade_partner }
+					add_opinion_modifier = { target = YUG modifier = long_term_trade_partner }
+					add_opinion_modifier = { target = BUL modifier = long_term_trade_partner }
+					add_opinion_modifier = { target = HUN modifier = long_term_trade_partner }
+					add_opinion_modifier = { target = SPR modifier = long_term_trade_partner }
+					add_opinion_modifier = { target = CZE modifier = long_term_trade_partner }
+				}
+			}
+		}
+		completion_reward_joint_member = {
+				add_opinion_modifier = { target = TUR modifier = long_term_trade_partner }
+		}
+}
+
+joint_focus = {
+		id = AXIS_global_fascism
+		icon = GFX_focus_ITA_generic_fascist_workers
+		prerequisite = { focus = AXIS_cum }
+		#mutually_exclusive = { focus =  }
+		dynamic = yes 
+		
+		x = -3
+		y = 1
+		
+		relative_position_id = AXIS_cum
+
+		cost = 5
+
+		ai_will_do = {
+			factor = -100
+		}
+
+		joint_trigger = {
+  			
+		}
+
+		available = {
+			
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+
+		completion_reward_joint_originator = {
+			add_political_power = 20
+			add_war_support = 0.10
+			add_manpower = 5000
+		}
+
+		completion_reward_joint_member = {
+			add_war_support = 0.10
+			add_manpower = 5000
+		}
+}
+
+joint_focus = {
+		id = AXIS_chetnik_armoredcars
+		icon = GFX_focus_SWE_lynx_armored_car
+		prerequisite = { focus = AXIS_global_fascism }
+		#mutually_exclusive = { focus =  }
+		dynamic = yes 
+		
+		x = 2
+		y = 1
+		
+		relative_position_id = AXIS_global_fascism
+
+		cost = 10
+
+		ai_will_do = {
+			factor = -100
+		}
+
+		joint_trigger = {
+  			
+		}
+
+		available = {
+			ITA = { has_completed_focus = ITA_war_with_greece }
+			has_tech =  armored_car1 
+			has_tech = 	basic_medium_tank_chassis
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+
+		completion_reward_joint_originator = {
+			create_equipment_variant = {
+				name = "Sdkf"
+				type = armored_car_chassis_0	
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_small_cannon_3
+					turret_type_slot = car_three_man_tank_turret
+					suspension_type_slot = car_8x8_suspension
+					armor_type_slot = car_riveted_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_2
+					special_type_slot_2 = smoke_launchers
+				}
+				upgrades={
+					tank_nsb_engine_upgrade=12
+					tank_nsb_armor_upgrade=11
+				}
+			}
+			create_equipment_variant = {
+				name = "FlakPanzer AA Tank Chassis"
+				type = medium_tank_aa_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_anti_air_cannon_2
+					turret_type_slot = tank_medium_one_man_tank_turret
+					suspension_type_slot = tank_interleaved_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_2
+					special_type_slot_2 = smoke_launchers
+					special_type_slot_3 = auto_loader
+					special_type_slot_4 = empty
+					special_type_slot_9 = empty
+				}
+				upgrades={
+					tank_nsb_engine_upgrade=15
+					tank_nsb_armor_upgrade=12
+				}
+			}
+			division_template = {
+					name = "Chetnik Armored Car Corps" 		
+					division_names_group = GER_MOT_01
+
+					regiments = {
+						motorized = { x = 0 y = 0 }
+						motorized = { x = 0 y = 1 }
+						motorized = { x = 0 y = 2 }
+						motorized = { x = 0 y = 3 }
+						motorized = { x = 1 y = 0 }
+						motorized = { x = 1 y = 1 }
+						motorized = { x = 1 y = 2 }
+						motorized = { x = 1 y = 3 }
+						medium_sp_anti_air_brigade = { x = 1 y = 4 }
+
+						armored_car = { x = 2 y = 0 }
+						armored_car = { x = 2 y = 1 }
+						armored_car = { x = 2 y = 2 }
+						armored_car = { x = 2 y = 3 }
+						armored_car = { x = 3 y = 0 }
+						armored_car = { x = 3 y = 1 }
+						armored_car = { x = 3 y = 2 }
+						armored_car = { x = 3 y = 3 }
+						armored_car = { x = 4 y = 0 }
+						armored_car = { x = 4 y = 1 }
+						armored_car = { x = 4 y = 2 }
+					}
+					
+					support = {
+						engineer = { x = 0 y = 0 }
+						light_tank_recon = { x = 0 y = 1 }
+						signal_company = { x = 0 y = 2 }
+						logistics_company = { x = 0 y = 3 }
+						maintenance_company = { x = 0 y = 4 }
+						field_hospital = { x = 0 y = 5 }
+						anti_air = { x = 0 y = 6 }
+						light_flame_tank = { x = 0 y = 7 }
+					}
+					
+			}
+			random_owned_controlled_state = {
+						create_unit = {
+							division = "name = \"Chetnik Armored Car Corps\" division_template = \"Chetnik Armored Car Corps\" start_experience_factor = 1.00" 
+							owner = ROOT
+						}	
+						create_unit = {
+							division = "name = \"Chetnik Armored Car Corps\" division_template = \"Chetnik Armored Car Corps\" start_experience_factor = 1.00" 
+							owner = ROOT
+						}
+						create_unit = {
+							division = "name = \"Chetnik Armored Car Corps\" division_template = \"Chetnik Armored Car Corps\" start_experience_factor = 1.00" 
+							owner = ROOT
+						}
+			}
+		
+		}
+
+		completion_reward_joint_member = {
+			
+		}
+}
+
+#joint_focus = {
+		#id = AXIS_local_ss_units
+		#icon = GFX_goal_continuous_increase_nu
+		#prerequisite = { focus = AXIS_global_fascism }
+		#mutually_exclusive = { focus =  }
+		#dynamic = yes 
+		
+		#x = -2
+		#y = 1
+		
+		#relative_position_id = AXIS_global_fascism
+
+		#cost = 5
+
+		#ai_will_do = {
+			#factor = 1
+		#}
+
+		#joint_trigger = {
+  			
+		#}
+
+		#available = {
+			
+		#}
+		
+		#bypass = {
+
+		#}
+
+		#cancel_if_invalid = yes
+		#continue_if_invalid = no
+		#available_if_capitulated = no
+
+		#complete_tooltip = {
+
+		#}
+
+		#completion_reward = {
+			
+		#}
+
+		#completion_reward_joint_originator = {
+			
+		#}
+
+		#completion_reward_joint_member = {
+			
+		#}
+#}
+
+joint_focus = {
+		id = AXIS_anglo_afghan
+		icon = GFX_focus_generic_befriend_afghanistan
+		prerequisite = { focus = AXIS_global_fascism }
+		#mutually_exclusive = { focus =  }
+		dynamic = yes 
+		
+		x = 0
+		y = 1
+		
+		relative_position_id = AXIS_global_fascism
+
+		cost = 6
+
+		ai_will_do = {
+			#factor = 1
+		}
+
+		joint_trigger = {
+  			
+		}
+		
+		select_effect = {
+			RAJ = {
+				country_event = {id = srevents.15 days = 1 }
+			}
+			ENG = {
+				country_event = {id = srevents.15 days = 1 }
+			}
+		}
+		
+		available = {
+			has_global_flag = iran_front_clown
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+
+		completion_reward_joint_originator = {
+			442 = { add_claim_by = AFG }
+			GER = {
+				add_to_faction = AFG
+			}
+			ROOT = {
+				set_autonomy = {
+						target = AFG
+						autonomy_state = autonomy_puppet
+				}
+			}
+			news_event = { hours = 1 id = news.1005 }
+			if = {
+				limit = {
+					GER = {
+						has_completed_focus = GER_bilateral_trade
+					}
+				}
+				AFG = {
+					division_template = {
+						name = "German Trained Royal Guard"
+
+						division_names_group = AFG_ARM_01
+
+							regiments = {
+								mountaineers = { x = 0 y = 0 }
+								mountaineers = { x = 0 y = 1 }
+								mountaineers = { x = 0 y = 2 }
+								mountaineers = { x = 0 y = 3 }
+								mountaineers = { x = 0 y = 4 }
+								mountaineers = { x = 1 y = 0 }
+								mountaineers = { x = 1 y = 1 }
+								mountaineers = { x = 1 y = 2 }
+								mountaineers = { x = 1 y = 3 }
+								mountaineers = { x = 1 y = 4 }
+								mountaineers = {x = 2 y = 0 }
+								mountaineers = { x = 2 y = 1 }
+								mountaineers = { x = 2 y = 2 }
+								artillery_brigade = { x = 3 y = 0 }
+								artillery_brigade = { x = 3 y = 1 }
+								anti_air_brigade = { x = 3 y = 2 }
+								artillery_brigade = { x = 4 y = 0 }
+								artillery_brigade = { x = 4 y = 1 }
+							}
+							support = {
+								recon = { x = 0 y = 0 }
+								engineer = { x = 0 y = 1 }
+								artillery = { x = 0 y = 2 }
+								anti_air = { x = 0 y = 3 }
+								anti_tank = { x = 0 y = 4 }
+								signal_company = { x = 0 y = 5}
+								logistics_company = { x = 0 y =6 }
+							}
+	
+								priority = 2
+						}
+						random_owned_controlled_state = {
+							prioritize = { 267 }
+							create_unit = {
+								division = "name = \"German Trained Royal Guard\" division_template = \"German Trained Royal Guard\" start_experience_factor = 1.00" 
+								owner = AFG
+							}	
+							create_unit = {
+								division = "name = \"German Trained Royal Guard\" division_template = \"German Trained Royal Guard\" start_experience_factor = 1.00" 
+								owner = AFG
+							}
+							create_unit = {
+								division = "name = \"German Trained Royal Guard\" division_template = \"German Trained Royal Guard\" start_experience_factor = 1.00" 
+								owner = AFG
+							}
+							create_unit = {
+								division = "name = \"German Trained Royal Guard\" division_template = \"German Trained Royal Guard\" start_experience_factor = 1.00" 
+								owner = AFG
+							}
+						}
+				}
+			}
+		
+		}
+
+		completion_reward_joint_member = {
+			
+		}
+}
+
+joint_focus = {
+		id = AXIS_support_goldensquare
+		icon = GFX_focus_TUR_support_the_golden_square
+		prerequisite = { focus = AXIS_global_fascism }
+		dynamic = yes 
+		
+		x = -2
+		y = 1
+		
+		relative_position_id = AXIS_global_fascism
+
+		cost = 6
+
+		ai_will_do = {
+			factor = -100
+		}
+
+		joint_trigger = {
+  			
+		}
+
+		available = {
+			ROOT = { has_war_with = ENG	}
+			ITA = { has_war_with = ENG }
+			date<1940.7.10
+		}
+		
+		bypass = {
+
+		}
+		
+		select_effect = {
+			676 = { set_demilitarized_zone = yes }
+			291 = { set_demilitarized_zone = yes }
+		}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+				
+		}
+
+		completion_reward_joint_originator = {
+			676 = { set_demilitarized_zone = no }
+			291 = { set_demilitarized_zone = no }
+			IRQ = {
+				transfer_state = 676
+				transfer_state = 291
+				load_oob = ITA_anglo_iraq
+			}
+			ROOT = {
+				set_autonomy = {
+						target = IRQ
+						autonomy_state = autonomy_puppet
+				}
+				news_event = { id = news.1000 }
+			}
+			GER = {
+				add_to_faction = IRQ
+			}
+		}
+
+		completion_reward_joint_member = {
+			
+		}
+}
+
+joint_focus = {
+		id = AXIS_sword_islam
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = AXIS_support_goldensquare focus = AXIS_anglo_afghan }
+		#mutually_exclusive = { focus =  }
+		dynamic = yes 
+		
+		x = 1
+		y = 1
+		
+		relative_position_id = AXIS_support_goldensquare
+
+		cost = 5
+
+		ai_will_do = {
+			factor = -100
+		}
+
+		joint_trigger = {
+  			
+		}
+
+		available = {
+			
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+
+		completion_reward_joint_originator = {
+			IRQ = {
+				add_ideas = AXIS_sword_of_islam_idea
+			}
+			
+			AFG = {
+				add_ideas = AXIS_sword_of_islam_idea
+			}
+		}
+
+		completion_reward_joint_member = {
+			
+		}
+}
+
+#joint_focus = {
+#		id = AXIS_azad_hind_fauj
+#		icon = GFX_focus_RAJ_seek_help_from_germany
+#		prerequisite = { focus = AXIS_global_fascism }
+#		#mutually_exclusive = { focus =  }
+#		dynamic = yes 
+		
+#		x = 1
+#		y = 2
+		
+#		relative_position_id = AXIS_global_fascism
+
+#		cost = 5
+
+#		ai_will_do = {
+#			factor = -100
+#		}
+
+#		joint_trigger = {
+  			
+#		}
+
+#		available = {
+			
+#		}
+		
+#		bypass = {
+
+#		}
+
+#		cancel_if_invalid = yes
+#		continue_if_invalid = no
+#		available_if_capitulated = no
+
+#		complete_tooltip = {
+
+#		}
+
+#		completion_reward = {
+			
+#		}
+
+#		completion_reward_joint_originator = {
+		
+#		}
+
+#		completion_reward_joint_member = {
+			
+#		}
+#}
+
+joint_focus = {
+		id = AXIS_anti_bosh_war
+		icon = GFX_focus_attack_soviet
+		prerequisite = { focus = AXIS_cum }
+		#mutually_exclusive = { focus =  }
+		dynamic = yes 
+		
+		x = 2
+		y = 1
+		
+		relative_position_id = AXIS_cum
+
+		cost = 5
+
+		ai_will_do = {
+			factor = -100
+		}
+
+		joint_trigger = {
+  			
+		}
+
+		available = {
+			ROOT = { has_war_with = SOV }
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+
+		completion_reward_joint_originator = {
+			add_political_power = 20
+			add_war_support = 0.10
+			add_manpower = 5000
+		}
+
+		completion_reward_joint_member = {
+			add_war_support = 0.10
+			add_manpower = 5000
+		}
+}
+
+joint_focus = {
+		id = AXIS_finland_continuewar
+		icon = GFX_focus_FIN_a_cry_for_help
+		prerequisite = { focus = AXIS_anti_bosh_war }
+		#mutually_exclusive = { focus =  }
+		dynamic = yes 
+		
+		x = 1
+		y = 1
+		
+		relative_position_id = AXIS_anti_bosh_war
+
+		cost = 7
+
+		ai_will_do = {
+			factor = -100
+		}
+
+		joint_trigger = {
+  			
+		}
+		
+		select_effect = {
+			111 = { set_demilitarized_zone = yes }
+			149 = { set_demilitarized_zone = yes }
+			150 = { set_demilitarized_zone = yes }
+		}
+		
+		available = {
+			
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+
+		completion_reward_joint_originator = {
+			111 = { set_demilitarized_zone = no }
+			149 = { set_demilitarized_zone = no }
+			150 = { set_demilitarized_zone = no }
+			FIN = {
+			transfer_state = 148
+			transfer_state = 722
+				transfer_state = 111
+				transfer_state = 149 
+				transfer_state = 150		
+				add_ideas = fin_sisu
+				add_ideas = fin_continuation_war
+				hidden_effect = { 
+						set_technology = {  
+							basic_light_tank_chassis  = 1
+							infantry_weapons = 1
+							infantry_weapons1 = 1
+							infantry_weapons2 = 1
+							motorised_infantry = 1
+							armored_car1 = 1
+							bicycle_infantry = 1
+							gw_artillery = 1
+							interwar_artillery = 1
+							artillery1 = 1
+							interwar_antiair = 1
+							antiair1 = 1 
+							antiair2 = 1
+							tech_support = 1
+							tech_engineers = 1
+							tech_engineers2 = 1
+							tech_recon = 1
+							tech_flamethrower = 1
+							tech_logistics_company = 1
+							tech_signal_company = 1
+							basic_train = 1
+							interwar_antitank = 1
+							support_weapons = 1
+							support_weapons2 = 1
+							jaegers = 1
+						} 
+				}
+				load_oob = bzk_neva_lose
+			}
+			ROOT = {
+				set_autonomy = {
+						target = FIN
+						autonomy_state = autonomy_puppet
+				}
+			}		
+			news_event = { hours = 6 id = news.1004 }
+		}
+
+		completion_reward_joint_member = {
+			
+		}
+}
+
+joint_focus = {
+		id = AXIS_arm_finland
+		icon = GFX_focus_FIN_right_wing_policies
+		prerequisite = { focus = AXIS_finland_continuewar }
+		#mutually_exclusive = { focus =  }
+		dynamic = yes 
+		
+		x = 0
+		y = 1
+		
+		relative_position_id = AXIS_finland_continuewar
+
+		cost = 10
+
+		ai_will_do = {
+			factor = -100
+		}
+
+		joint_trigger = {
+  			
+		}
+
+		available = {
+			
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+
+		completion_reward_joint_originator = {
+			FIN = {
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 800
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment 
+					amount = 10000
+				}
+				add_equipment_to_stockpile = {
+					type = motorized_equipment
+					amount = 300
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 700
+				}
+				add_equipment_to_stockpile = {
+					type = anti_air_equipment
+					amount = 600
+				}
+				add_equipment_to_stockpile = {
+					type = anti_tank_equipment
+					amount = 300
+				}
+				111 = {	
+					create_unit = {
+						division = "name = \"Jalkaväkidivisioona\" division_template = \"Jalkaväkidivisioona\" start_experience_factor = 0.50" 
+						owner = FIN
+					}
+					create_unit = {
+						division = "name = \"Jalkaväkidivisioona\" division_template = \"Jalkaväkidivisioona\" start_experience_factor = 0.50" 
+							owner = FIN
+					}
+					create_unit = {
+						division = "name = \"Jalkaväkidivisioona\" division_template = \"Jalkaväkidivisioona\" start_experience_factor = 0.50" 
+						owner = FIN
+					}
+				}
+			}
+		}
+
+		completion_reward_joint_member = {
+			
+		}
+}
+
+joint_focus = {
+		id = AXIS_chechnya_insurgency
+		icon = GFX_focus_generic_support_the_left_right
+		prerequisite = { focus = AXIS_anti_bosh_war }
+		#mutually_exclusive = { focus =  }
+		dynamic = yes 
+		
+		x = -1
+		y = 1
+		
+		relative_position_id = AXIS_anti_bosh_war
+		available = {
+			always = no
+		}
+		cost = 14
+
+		ai_will_do = {
+			factor = -100
+		}
+		
+		select_effect = {
+			821 = { set_demilitarized_zone = yes }
+		}
+		
+		joint_trigger = {
+  			
+		}
+
+		available = {
+			
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+			
+		}
+
+		completion_reward_joint_originator = {
+			821 = { set_demilitarized_zone = no }
+			ROOT = {
+				set_state_controller = 821
+				hidden_effect = {
+					news_event = { id = news.1001 }
+						division_template = {
+							name = "Caucasus Brother Insurgents" 			
+							division_names_group = GER_INF_01
+							is_locked = yes								
+							regiments = {
+								irregular_infantry = { x = 0 y = 0 }
+								irregular_infantry = { x = 0 y = 1 }
+								irregular_infantry = { x = 0 y = 2 }
+								irregular_infantry = { x = 0 y = 3 }
+								irregular_infantry = { x = 1 y = 0 }
+								irregular_infantry = { x = 1 y = 1 }
+								irregular_infantry = { x = 1 y = 2 }
+								irregular_infantry = { x = 1 y = 3 }
+								irregular_infantry = { x = 2 y = 0 }
+								irregular_infantry = { x = 2 y = 1 }
+								irregular_infantry = { x = 2 y = 2 }
+								irregular_infantry = { x = 3 y = 0 }
+								irregular_infantry = { x = 3 y = 1 }
+								irregular_infantry = { x = 3 y = 2 }
+								artillery_brigade = { x = 4 y = 0 }
+								artillery_brigade = { x = 4 y = 1 }
+								artillery_brigade = { x = 4 y = 2 }
+								artillery_brigade = { x = 4 y = 3 }
+							}
+							support = {
+								engineer = { x = 0 y = 0 }
+								recon =  { x = 0 y = 1 }
+								artillery = { x = 0 y = 2 }
+								anti_air = { x = 0 y = 3 }
+							}
+						}
+				}
+				821 = {	
+					create_unit = {
+						division = "name = \"Caucasus Brother Insurgents\" division_template = \"Caucasus Brother Insurgents\" start_experience_factor = 0.50" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Caucasus Brother Insurgents\" division_template = \"Caucasus Brother Insurgents\" start_experience_factor = 0.50" 
+							owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Caucasus Brother Insurgents\" division_template = \"Caucasus Brother Insurgents\" start_experience_factor = 0.50" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Caucasus Brother Insurgents\" division_template = \"Caucasus Brother Insurgents\" start_experience_factor = 0.50" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Caucasus Brother Insurgents\" division_template = \"Caucasus Brother Insurgents\" start_experience_factor = 0.50" 
+						owner = ROOT
+					}
+				}
+			}
+		}
+
+		completion_reward_joint_member = {
+			
+		}
+}

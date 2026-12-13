@@ -1,0 +1,77 @@
+technologies = {
+
+	# TzarMod 1.20 port: the doctrine trees formerly in this file are now in common/doctrines (see tzwork/doctrine_map.md).
+	# Only the script-granted special doctrine techs remain here.
+
+	masterful_blitz = {
+		enable_tactic = tactic_masterful_blitz
+
+		doctrine = yes
+		research_cost = 1
+
+		#set at gamestart
+		allow = {
+			always = no
+		}
+	}
+
+	naval_invasion_tactics = {
+
+		enable_tactic = tactic_advanced_naval_landing
+		enable_tactic = tactic_multi_wave_invasion
+		enable_tactic = tactic_storm_machine_gun_nests
+		enable_tactic = tactic_clear_coastal_bunkers
+		enable_tactic = tactic_basic_naval_invasion_attack
+
+		doctrine = yes
+		research_cost = 0.01
+
+		allow = {
+			always = no
+		}
+	}
+
+	french_anti_battleplan = {
+		category_light_infantry = {
+			max_strength = -6.0
+		}
+
+		doctrine = yes
+		research_cost = 1
+		allow = {
+			always = no
+		}
+	}
+
+	battle_of_north_africa_tech = {
+		# mechanized = {
+		# 	max_strength = 7.0
+		# }
+		# motorized = {
+		# 	max_strength = 7.0
+		# }	
+		# amphibious_mechanized = {
+		# 	max_strength = 7.0
+		# }
+		category_tanks = {
+			max_strength = 1.0
+		}
+		category_artillery = {
+			max_strength = 5.0
+			max_organisation = 15
+			default_morale = 0.15
+		}
+		category_light_infantry = {
+			max_strength = -6.0
+			max_organisation = 15
+			default_morale = 0.15
+		}
+
+		doctrine = yes
+		research_cost = 1
+		allow = {
+			always = no
+		}
+	}
+
+}

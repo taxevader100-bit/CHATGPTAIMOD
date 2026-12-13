@@ -1,0 +1,296 @@
+﻿capital = 46
+army_experience = 10
+navy_experience = 10
+air_experience = 2
+oob = "ROM_1936"
+if = {
+	limit = { has_dlc = "Man the Guns" }
+		set_naval_oob = "ROM_1936_naval_mtg"
+	else = {
+		set_naval_oob = "ROM_1936_naval_legacy"
+	}
+}
+
+add_to_tech_sharing_group = axis_research 
+
+diplomatic_relation = {   country = AUS relation = military_access  active = yes  }
+diplomatic_relation = {   country = ITA relation = military_access  active = yes  }
+
+add_intel = { target = JAP civilian_intel = 200 army_intel = 200 navy_intel = 200 airforce_intel = 200 }
+
+add_timed_idea = { idea = france_production_regrowth days = 30 }
+
+add_relation_modifier = {
+    target = ITA
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = GER
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = SPR
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = HUN
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = BUL
+    modifier = stahlpakt
+}
+if = { limit = { country_exists = CRO }
+	add_relation_modifier = {
+    	target = CRO
+    	modifier = stahlpakt
+	}
+}
+
+
+
+set_research_slots = 3
+set_stability = 0.45
+set_war_support = 0.6
+set_rule = { can_be_spymaster = no }
+
+
+set_variable = {
+    var = min_fuel
+    value = 0.800
+}
+
+# Starting tech
+set_technology = { basic_train = 1
+	fuel_silos = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	marines = 1
+	tech_mountaineers = 1
+	motorised_infantry = 1
+	gwtank_chassis = 1
+	basic_light_tank_chassis = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	gw_artillery = 1
+	interwar_antiair = 1
+	iw_small_airframe = 1
+	tech_logistics_company = 1
+	transport = 1
+	mtg_transport = 1
+	interwar_antitank = 1
+}
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		early_submarine = 1
+		early_destroyer = 1
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		early_ship_hull_light = 1
+		#early_ship_hull_submarine = 1
+		#basic_ship_hull_submarine = 1
+		basic_battery = 1
+		basic_torpedo = 1
+		basic_depth_charges = 1
+		mtg_transport = 1
+	}
+}
+
+add_equipment_to_stockpile = {
+	type = artillery_equipment_1
+	amount = 3200
+	producer = ROM
+}  
+add_equipment_to_stockpile = {
+	type = support_equipment
+	amount = 872
+	producer = ROM
+} 
+
+add_equipment_to_stockpile = {
+	type = infantry_equipment_1
+	amount = 5600
+	producer = ROM
+} 
+add_equipment_to_stockpile = {
+	type = infantry_equipment_0
+	amount = 8000
+	producer = ROM
+}
+add_equipment_to_stockpile = {
+	type = motorized_equipment_1
+	amount = 330
+	producer = ROM
+} 
+add_equipment_to_stockpile = {
+	type = anti_air_equipment_1
+	amount = 1833
+	producer = ROM
+}
+
+#add_ideas = ig_farben_romania
+add_ideas = {
+	low_economic_mobilisation 
+}
+
+add_timed_idea = { idea = GER_mefo_bills_1 days = 1330 }
+
+
+ #Ideas
+	add_ideas = {
+		ROM_king_carol_ii_hedonist
+		ROM_iron_guard_violence
+		COOM_volunteers_minors
+	}
+add_ideas = neutrality_idea
+
+set_convoys = 100
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1933.12.20"
+	election_frequency = 48
+	elections_allowed = yes
+}
+set_popularities = {
+	democratic = 60
+	fascism = 18
+	communism = 2
+	neutrality = 20
+}
+recruit_character = ROM_carol_2
+# recruit_character = ROM_constantin_sanatescu
+recruit_character = ROM_ion_antonescu
+recruit_character = ROM_horia_macellariu
+recruit_character = ROM_gheorghe_avramescu
+recruit_character = ROM_gheorghe_tatarescu
+recruit_character = ROM_constantin_ion_parhon
+recruit_character = ROM_octavian_goga
+recruit_character = ROM_horia_sima
+recruit_character = ROM_corneliu_codreanu
+
+# recruit_character = ROM_petre_dumitrescu
+recruit_character = ROM_ioan_mihail_racovita
+recruit_character = ROM_constantin_constantinescuclaps
+recruit_character = ROM_constantin_pantazi
+recruit_character = ROM_dumitru_popescu
+recruit_character = ROM_leonard_mociulschi
+# recruit_character = ROM_nicolae_ciuperca
+recruit_character = ROM_nicolae_macici
+# recruit_character = ROM_charles_huntziger
+# recruit_character = ROM_maurice_gamelin
+# recruit_character = ROM_maxime_weygand
+# recruit_character = ROM_vicente_rojo_lluch
+# recruit_character = ROM_francisco_franco
+# recruit_character = ROM_emilio_mola
+# recruit_character = ROM_antoinemariebenoît_besson
+recruit_character = ROM_petre_dumitrescu
+# recruit_character = ROM_miguel_cabanellas
+# recruit_character = ROM_josé_miaja
+# recruit_character = ROM_ioan_mihail_racovita
+# recruit_character = ROM_alphonse_georges
+# recruit_character = ROM_gastonhenri_billotte
+# recruit_character = ROM_henry_freydenberg
+# recruit_character = ROM_rené_olry
+# recruit_character = ROM_josé_millán_astray
+# recruit_character = ROM_juan_yagüe
+# recruit_character = ROM_mohamed_meziane
+recruit_character = ROM_nicolae_ciuperca
+# recruit_character = ROM_josé_enrique_varela
+# recruit_character = ROM_gonzalo_queipo_de_llano
+# recruit_character = ROM_barbu_paraianu
+# recruit_character = ROM_agustín_muñoz_grandes
+# recruit_character = ROM_air_tacticalbombing
+recruit_character = ROM_gheorghe_potopeanu
+# recruit_character = ROM_chief_entrenchment
+recruit_character = ROM_gheorghe_mihail
+# recruit_character = ROM_chief_planning
+recruit_character = ROM_ermil_gheorghiu
+# recruit_character = ROM_army_logistics
+recruit_character = ROM_nicolae_sova
+# recruit_character = ROM_stabber_rom
+# recruit_character = ROM_orggg
+# recruit_character = ROM_gentlemen_rom
+recruit_character = ROM_gheorghe_argeseanu
+# recruit_character = ROM_army_regrouping
+recruit_character = ROM_gheorghe_vasiliu
+recruit_character = ROM_armaments_rom
+# recruit_character = ROM_smooth_rom
+# recruit_character = ROM_army_concealment
+recruit_character = ROM_nicolae_malaxa
+# recruit_character = ROM_chief_manuever
+# recruit_character = ROM_crusader_rom
+recruit_character = ROM_mihail_sturdza
+# recruit_character = ROM_paul_teodorescu
+recruit_character = ROM_petru_groza
+
+### VARIANTS ###
+# 1936 Start #
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	### Ship Variants ###
+	create_equipment_variant = {
+		name = "Regele Ferdinand Class"
+		type = destroyer_1
+		upgrades = {
+			ship_torpedo_upgrade = 1
+			destroyer_engine_upgrade = 1
+			ship_ASW_upgrade = 1
+			ship_anti_air_upgrade = 1
+		}
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	# Submarines #
+	create_equipment_variant = {
+		name = "Delfinul Class"				
+		type = ship_hull_submarine_2
+		name_group = ROM_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+			rear_1_custom_slot = ship_torpedo_sub_1
+		}
+	}
+	# Destroyers #
+	create_equipment_variant = {
+		name = "Marasti Class"				
+		type = ship_hull_light_1
+		name_group = ROM_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {
+		name = "Regele Ferdinand Class"	
+		type = ship_hull_light_1
+		name_group = ROM_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+}
