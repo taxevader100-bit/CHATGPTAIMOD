@@ -67,6 +67,7 @@ Consequences:
 - National Defense State grants Total Mobilization after Reinforce the Beijing Garrison, without requiring a war against a major.
 - Integrate the Kenkokukai gives +5% army attack against any opponent instead of bonus attack against the USSR. Its Soviet-specific defense bonus is unchanged.
 - Choosing the monarchist route hides the fascist political branch regardless of obsolete-branch visibility settings. The shared China, southern, and economic routes remain accessible.
+- National Spiritual Mobilization Movement no longer has The Showa Restoration (monarchist) as a prerequisite; it follows Imperial Headquarters Liaison Conference or Konoe's First Cabinet only.
 - Establish the Gunbatsu, the second monarchist focus, upgrades Militarism with +20% building slots, +10% production efficiency growth, and +5% production efficiency cap. Empower the Emperor keeps its leader changes but no longer upgrades Militarism.
 - Coordinate the Kwantung Army retains the +5% stability reward and adds +5% planning speed to the Imperial Army instead of retiring generals. A Worthy Successor of Meiji gives the emperor a trait with +5% construction speed.
 - 23 vanilla military focuses restored. Advisor unlocks were turned into permanent buffs.
