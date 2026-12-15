@@ -1868,26 +1868,6 @@ country_event = {
 
 		add_political_power = 50
 
-		IF = {
-			limit = {
-				has_active_mission = JAP_kwantung_army_impatience
-			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			add_days_mission_timeout = {
-			    mission = JAP_kwantung_army_impatience
-			    days = 360 
-			}
-			hidden_effect = {
-				CHI = {
-					add_days_mission_timeout = {
-					    mission = CHI_kwantung_army_impatience_dummy
-					    days = 360 
-					}
-				}
-			}
-		}
 
 	}
 
@@ -2346,25 +2326,6 @@ country_event = {
 			}	
 		}
 
-		IF = {
-			limit = {
-				has_active_mission = JAP_kwantung_army_impatience
-			}
-
-			add_days_mission_timeout = {
-			    mission = JAP_kwantung_army_impatience
-			    days = 730 
-			}
-			hidden_effect = {
-				CHI = {
-					add_days_mission_timeout = {
-					    mission = CHI_kwantung_army_impatience_dummy
-					    days = 730 
-					}
-				}
-			}
-
-		}
 
 		JAP_setup_faction_wide_aoe_effects_root = yes
 
@@ -2384,25 +2345,6 @@ country_event = {
 		# Nothing can be done about it
 		name = SEA_japan_foreign_policy.44.a
 		
-		IF = {
-			limit = {
-				has_active_mission = JAP_kwantung_army_impatience
-			}
-
-			add_days_mission_timeout = {
-			    mission = JAP_kwantung_army_impatience
-			    days = -360 
-			}
-
-			hidden_effect = {
-				CHI = {
-					add_days_mission_timeout = {
-					    mission = CHI_kwantung_army_impatience_dummy
-					    days = -360 
-					}
-				}
-			}
-		}
 
 	}
 }

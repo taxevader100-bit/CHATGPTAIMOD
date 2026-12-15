@@ -214,7 +214,6 @@ focus_tree = {
 
 			JAP_big_army_faction_gain = yes
 
-			activate_mission = JAP_kwantung_army_impatience
 				
 			hidden_effect = {
 
@@ -1710,6 +1709,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_ANNEXATION FOCUS_FILTER_MANPOWER }
 
 		completion_reward = {
+			add_timed_idea = { idea = JAP_surprise_invasion_idea days = 245 }
+			add_war_support = 0.05
 			declare_war_on = { target = CHI type = annex_everything }
 						if = {
 							limit = {
@@ -1832,28 +1833,16 @@ focus_tree = {
 					}
 					annex_country = { target = CHI transfer_troops = no }
 				}
-				if = {
+				every_controlled_state = {
 					limit = {
+						is_core_of = CHI
+						NOT = { is_core_of = ROOT }
 						OR = {
-							NOT = { country_exists = CHI }
-							AND = {
-								has_war_with = CHI
-								CHI = { has_capitulated = yes }
-							}
+							is_owned_by = CHI
+							is_owned_by = ROOT
 						}
 					}
-					every_controlled_state = {
-						limit = {
-							is_core_of = CHI
-							NOT = { is_core_of = ROOT }
-							OR = {
-								is_owned_by = CHI
-								is_owned_by = ROOT
-							}
-							compliance < 15
-						}
-						set_compliance = 15
-					}
+					set_compliance = 100
 				}
 			}
 		}
