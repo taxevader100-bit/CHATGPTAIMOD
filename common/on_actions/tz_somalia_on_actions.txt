@@ -15,4 +15,39 @@ on_actions = {
 			}
 		}
 	}
+
+	# Somali states cannot build air bases (-1000% air base construction speed).
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = SOM }
+				SOM = {
+					every_owned_state = {
+						add_dynamic_modifier = { modifier = tz_SOM_no_air_bases }
+					}
+				}
+			}
+		}
+	}
+
+	# Somalia joins Germany's war whenever Germany declares war on Poland.
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = GER
+					FROM = { original_tag = POL }
+					country_exists = SOM
+					SOM = { NOT = { has_war_with = FROM } }
+				}
+				SOM = {
+					add_to_war = {
+						targeted_alliance = ROOT
+						enemy = FROM
+						hostility_reason = asked_to_join
+					}
+				}
+			}
+		}
+	}
 }

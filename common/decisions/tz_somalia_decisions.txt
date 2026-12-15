@@ -30,35 +30,6 @@ SOM_missioni_del_corno_category = {
 		ai_will_do = { factor = 100 }
 	}
 
-	SOM_mission_cote_francaise_des_somalis = {
-		icon = GFX_decision_generic_political_discourse
-		allowed = { original_tag = SOM }
-		visible = {
-			has_completed_focus = SOM_missioni_del_corno
-			NOT = { has_country_flag = SOM_secured_djibouti_flag }
-		}
-		available = {
-			has_capitulated = no
-			268 = {
-				NOT = { is_owned_by = ROOT }
-				owner = { NOT = { has_war_with = ROOT } }
-			}
-		}
-		cost = 50
-		days_remove = 30
-		fire_only_once = yes
-		complete_effect = {
-			set_country_flag = SOM_secured_djibouti_flag
-		}
-		remove_effect = {
-			if = {
-				limit = { 268 = { NOT = { is_owned_by = ROOT } } }
-				ROOT = { transfer_state = 268 }
-			}
-			add_state_core = 268
-		}
-		ai_will_do = { factor = 100 }
-	}
 }
 
 SOM_casa_abadi_category = {
