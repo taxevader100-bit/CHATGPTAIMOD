@@ -229,6 +229,7 @@ set_variable = { JAP_the_imperial_way_army_core_defence_factor = 0 }
 set_variable = { JAP_the_imperial_way_army_core_attack_factor = 0 } 
 set_variable = { JAP_the_imperial_way_consumer_goods_factor = 0 } 
 set_variable = { JAP_the_imperial_way_offensive_war_stability_factor = 0 } 
+set_variable = { JAP_the_imperial_way_global_building_slots_factor = 0 }
 
 # THE CIVILIAN CABINET
 set_variable = { JAP_civilian_cabinet_political_advisor_cost_factor = 0 } 
@@ -304,7 +305,6 @@ add_ideas = {
 	limited_conscription
 	war_economy
 	JAP_zaibatsus
-	trade_japan_min
 	JAP_duplicate_research_efforts
 	JAP_militarism
 	JAP_island_hopping8
@@ -344,7 +344,6 @@ set_technology = { basic_train = 1
 	tech_recon = 1
 	tech_engineers = 1
 	motorised_infantry = 1
-	rubber_on_tech = 1
 	marines  = 1
 	gw_artillery = 1
 	gwtank_chassis = 1
@@ -357,21 +356,17 @@ set_technology = { basic_train = 1
 		basic_medium_airframe = 1
 					aa_lmg = 1
 	
-	naval_bomber1 = 1
 
 	fuel_silos = 1
 	synth_oil_experiments = 1
 	tech_logistics_company = 1 
 	#air_superiority = 1
-	forward_interception = 1 
-	fighter_ace_initiative = 1 
-	dive_bombing = 1 
 	armored_car1 = 1
 	# armored_car1 = 1
 	tech_mountaineers = 1
 }
-set_grand_doctrine = trench_warfare
-set_grand_doctrine = base_strike
+set_grand_doctrine = grand_battleplan
+set_grand_doctrine = new_base_strike
 
 
 add_equipment_to_stockpile = {
@@ -1018,6 +1013,10 @@ recruit_character = JAP_hitoshi_imamura
 recruit_character = JAP_masatane_kanda
 recruit_character = JAP_kuniaki_koiso
 recruit_character = JAP_isoroku_yamamoto
+if = {
+	limit = { has_dlc = "No Compromise, No Surrender" }
+	recruit_character = JAP_mitsumasa_yonai
+}
 recruit_character = JAP_mineichi_koga
 recruit_character = JAP_kiyoshi_hasegawa
 recruit_character = JAP_shigeyoshi_inoue
@@ -1590,8 +1589,6 @@ if = {
 	else = {
 		set_air_oob = "JAP_1936_air_legacy"
 		set_technology = {
-			cv_
-			cv_
 			cv_naval_bomber1 = 1
 			
 			naval_bomber1 = 1

@@ -1,0 +1,38 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			ROM = {
+				if = {
+					limit = {
+						has_dlc = "To The Bitter End"
+						NOT = { has_country_flag = ROM_diplomacy_enabled }
+					}
+					ROM_start_diplo_mechanic = yes
+				}
+			}
+		}
+	}
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							original_tag = ROM
+							FROM = { original_tag = SOV }
+						}
+						AND = {
+							original_tag = SOV
+							FROM = { original_tag = ROM }
+						}
+					}
+					ROM = {
+						has_completed_focus = ROM_to_reclaim_our_land
+						NOT = { has_idea = ROM_revenge_against_soviet }
+					}
+				}
+				ROM = { ROM_start_eastern_campaign = yes }
+			}
+		}
+	}
+}

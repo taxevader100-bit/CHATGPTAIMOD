@@ -2693,11 +2693,18 @@ focus = {
 
 		}
 		available = {
-			controls_state  = 327
+			327 = {
+				controller = { OR = { tag = USA is_subject_of = USA } }
+			}
 		}
 		completion_reward = {
-			custom_effect_tooltip = "We will hold Philippines at all cost " 
-			hidden_effect = {every_state = { limit = { Philippines = yes }}  add_dynamic_modifier = { scope = USA modifier = USA_hold_philippines days = 30 }  }
+			custom_effect_tooltip = "We will hold Philippines at all cost "
+			hidden_effect = {
+				every_state = {
+					limit = { is_core_of = PHI }
+					add_dynamic_modifier = { scope = ROOT modifier = USA_hold_philippines days = 30 }
+				}
+			}
 		}
 	}
 	focus = {
@@ -2784,7 +2791,8 @@ focus = {
 		icon = GFX_america_goal_marcarthur_military
 		prerequisite = { focus = USA_war_plan_orange }
 		available = {
-		date > 1941.2.1
+			date > 1941.2.1
+			JAP = { TZ_JAP_southern_offensive_ready = yes }
 		}
 		bypass = { has_war_with = JAP}
 		relative_position_id = USA_war_plan_orange
@@ -2792,7 +2800,15 @@ focus = {
 		y = 1
 		cost = 2
 		completion_reward = {
-			JAP = { complete_national_focus = JAP_strike_on_the_southern_resource_area }
+			JAP = {
+				if = {
+					limit = {
+						TZ_JAP_southern_offensive_ready = yes
+						NOT = { has_completed_focus = JAP_strike_the_southern_road }
+					}
+					complete_national_focus = JAP_strike_the_southern_road
+				}
+			}
 		}
 		}
 	

@@ -1,0 +1,22 @@
+SOM_missioni_del_corno_category = {
+	icon = GFX_decision_category_generic_foreign_policy
+	allowed = { original_tag = SOM }
+	visible = { has_completed_focus = SOM_missioni_del_corno }
+	priority = 100
+}
+
+SOM_casa_abadi_category = {
+	icon = GFX_decision_category_generic_political_actions
+	allowed = { original_tag = SOM }
+	priority = 105
+}
+
+SOM_somalia_britannica_category = {
+	icon = GFX_decision_category_generic_political_actions
+	allowed = { original_tag = SOM }
+	visible = {
+		has_capitulated = yes
+		NOT = { has_country_flag = SOM_became_british_somalia }
+	}
+	priority = 110
+}

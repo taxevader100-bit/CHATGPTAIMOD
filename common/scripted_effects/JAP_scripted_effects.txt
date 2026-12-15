@@ -398,3 +398,306 @@ JAP_island_hopping_level_down = {
 		}
 	}
 }
+
+# Restored from vanilla for the SEA military focuses (JAP_divert_naval_guns_to_the_army, JAP_end_the_interservice_rivalry)
+JAP_mobilize_railway_guns = {
+	custom_effect_tooltip = JAP_divert_naval_guns_to_the_army_tt
+	hidden_effect = {
+		create_railway_gun = {
+			equipment = railway_gun_equipment_1
+			name = "I Kyūrei-shiki Nijyūyon-miri Resshahō"
+		}
+		create_railway_gun = {
+			equipment = railway_gun_equipment_1
+			name = "Ni Kyūrei-shiki Nijyūyon-miri Resshahō"
+		}
+	}
+}
+
+JAP_army_faction_swap_away_from_interservice_rivalry_effect = {
+	
+	## ON TIER 1 ##
+	IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_1_equal_navy
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_1_equal_navy
+			add_idea = JAP_army_faction_tier_1
+		}	
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_1_lesser_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_1_lesser_1
+			add_idea = JAP_army_faction_tier_1
+		}	
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_1_lesser_2
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_1_lesser_2
+			add_idea = JAP_army_faction_tier_1
+		}	
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_1_lesser_3
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_1_lesser_3
+			add_idea = JAP_army_faction_tier_1
+		}	
+	}
+	## ON TIER 2 ##
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_2_equal_navy
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_2_equal_navy
+			add_idea = JAP_army_faction_tier_2
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_2_greater_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_2_greater_1
+			add_idea = JAP_army_faction_tier_2
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_2_lesser_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_2_lesser_1
+			add_idea = JAP_army_faction_tier_2
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_2_lesser_2
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_2_lesser_2
+			add_idea = JAP_army_faction_tier_2
+		}
+	}
+	## ON TIER 3 ##
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_3_equal_navy
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_3_equal_navy
+			add_idea = JAP_army_faction_tier_3
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_3_greater_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_3_greater_1
+			add_idea = JAP_army_faction_tier_3
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_3_greater_2
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_3_greater_2
+			add_idea = JAP_army_faction_tier_3
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_3_lesser_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_3_lesser_1
+			add_idea = JAP_army_faction_tier_3
+		}
+	}
+	## ON TIER 4 ##
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_4_greater_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_4_greater_1
+			add_idea = JAP_army_faction_tier_4
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_4_greater_2
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_4_greater_2
+			add_idea = JAP_army_faction_tier_4
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_army_faction_tier_4_greater_3
+		}
+		swap_ideas = {
+			remove_idea = JAP_army_faction_tier_4_greater_3
+			add_idea = JAP_army_faction_tier_4
+		}
+	}
+
+}
+
+JAP_naval_faction_swap_away_from_interservice_rivalry_effect = {
+	
+	## ON TIER 1 ##
+	IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_1_equal_army
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_1_equal_army
+			add_idea = JAP_naval_faction_tier_1
+		}	
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_1_lesser_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_1_lesser_1
+			add_idea = JAP_naval_faction_tier_1
+		}	
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_1_lesser_2
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_1_lesser_2
+			add_idea = JAP_naval_faction_tier_1
+		}	
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_1_lesser_3
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_1_lesser_3
+			add_idea = JAP_naval_faction_tier_1
+		}	
+	}
+	## ON TIER 2 ##
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_2_equal_army
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_2_equal_army
+			add_idea = JAP_naval_faction_tier_2
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_2_greater_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_2_greater_1
+			add_idea = JAP_naval_faction_tier_2
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_2_lesser_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_2_lesser_1
+			add_idea = JAP_naval_faction_tier_2
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_2_lesser_2
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_2_lesser_2
+			add_idea = JAP_naval_faction_tier_2
+		}
+	}
+	## ON TIER 3 ##
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_3_equal_army
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_3_equal_army
+			add_idea = JAP_naval_faction_tier_3
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_3_greater_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_3_greater_1
+			add_idea = JAP_naval_faction_tier_3
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_3_greater_2
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_3_greater_2
+			add_idea = JAP_naval_faction_tier_3
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_3_lesser_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_3_lesser_1
+			add_idea = JAP_naval_faction_tier_3
+		}
+	}
+	## ON TIER 4 ##
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_4_greater_1
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_4_greater_1
+			add_idea = JAP_naval_faction_tier_4
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_4_greater_2
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_4_greater_2
+			add_idea = JAP_naval_faction_tier_4
+		}
+	}
+	ELSE_IF = {
+		limit = {
+			has_idea = JAP_naval_faction_tier_4_greater_3
+		}
+		swap_ideas = {
+			remove_idea = JAP_naval_faction_tier_4_greater_3
+			add_idea = JAP_naval_faction_tier_4
+		}
+	}
+
+}

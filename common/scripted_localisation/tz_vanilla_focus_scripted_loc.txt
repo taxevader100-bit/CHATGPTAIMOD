@@ -1,0 +1,262 @@
+defined_text = {
+	name = ROM_build_the_carol_line
+	text = {
+		trigger = {
+			OR = {
+				has_government = communism
+				has_government = fascism
+			}
+		}
+		localization_key = ROM_build_the_carol_line_alt
+	}
+	text = {
+		localization_key = ROM_build_the_carol_line_default
+	}
+}
+
+defined_text = {
+	name = ROM_build_revolutionary_spirit
+	text = {
+		trigger = {
+			has_completed_focus = ROM_form_an_unofficial_coalition
+		}
+		localization_key = ROM_build_revolutionary_spirit_democratic
+	}
+	text = {
+		localization_key = ROM_build_revolutionary_spirit_default
+	}
+}
+
+defined_text = {
+	name = ROM_get_decreasing_relation_loc
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					check_variable = { ROM_relation_var > 1.5 }
+					check_variable = { ROM_relation_var < 1.7 }
+				}
+				AND = {
+					check_variable = { ROM_relation_var > 2.5 }
+					check_variable = { ROM_relation_var < 2.7 }
+				}
+				AND = {
+					check_variable = { ROM_relation_var > 3.5 }
+					check_variable = { ROM_relation_var < 3.7 }
+				}
+				AND = {
+					check_variable = { ROM_relation_var > 4.5 }
+					check_variable = { ROM_relation_var < 4.7 }
+				}
+			}
+		}
+		localization_key = ROM_relation_about_to_decrease_loc
+	}
+	text = {
+		trigger = {
+			has_country_flag = ROM_maintaining_relations_high
+		}
+		localization_key = ROM_reduced_cost_loc
+	}
+	text = {
+		localization_key = empty_key
+	}
+}
+
+defined_text = {
+	name = ROM_Get_Default_Arms_Industry_Upgrade_Loc
+	text = {
+		trigger = {
+			has_dynamic_modifier = {
+				modifier = ROM_developed_arms_industry
+			}
+		}
+		localization_key = ROM_developed_arms_industry_dynamic_modifier_tt
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_dynamic_modifier = {
+					modifier = ROM_developing_arms_industry_no_navy
+				}
+				has_dynamic_modifier = {
+					modifier = ROM_developing_arms_industry
+				}
+			}
+		}
+		localization_key = ROM_developing_arms_industry_dynamic_modifier_tt
+	}
+	text = {
+		localization_key = ROM_underdeveloped_arms_industry_dynamic_modifier_tt
+	}
+}
+
+defined_text = {
+	name = ROM_Get_Upgrade_Point_Arms_Industry_Upgrade_Loc
+	text = {
+		trigger = {
+			OR = {
+				has_dynamic_modifier = {
+					modifier = ROM_developing_arms_industry
+				}
+				has_dynamic_modifier = {
+					modifier = ROM_developing_arms_industry_no_navy
+				}
+			}
+			has_completed_focus = ROM_invest_in_galati_shipyards
+			OR = {
+				has_completed_focus = ROM_diversify_malaxa
+				has_completed_focus = ROM_domestic_tank_designs
+				has_completed_focus = ROM_invest_in_the_resita_group
+			}
+		}
+		localization_key = ROM_replace_ROM_developing_arms_industry_tt
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_dynamic_modifier = {
+					modifier = ROM_underdeveloped_arms_industry
+				}
+				has_dynamic_modifier = {
+					modifier = ROM_underdeveloped_arms_industry_no_navy
+				}
+			}
+			OR = {
+				has_completed_focus = ROM_invest_in_galati_shipyards
+				has_completed_focus = ROM_diversify_malaxa
+				has_completed_focus = ROM_domestic_tank_designs
+				has_completed_focus = ROM_invest_in_the_resita_group
+			}
+		}
+		localization_key = ROM_replace_ROM_underdeveloped_arms_industry_tt
+	}
+	text = {
+		trigger = {
+			has_dynamic_modifier = {
+				modifier = ROM_developed_arms_industry
+			}
+		}
+		localization_key = ROM_developed_arms_industry_dynamic_modifier_tt
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_dynamic_modifier = {
+					modifier = ROM_developing_arms_industry_no_navy
+				}
+				has_dynamic_modifier = {
+					modifier = ROM_developing_arms_industry
+				}
+			}
+		}
+		localization_key = ROM_developing_arms_industry_dynamic_modifier_tt
+	}
+	text = {
+		localization_key = ROM_underdeveloped_arms_industry_dynamic_modifier_tt
+	}
+}
+
+defined_text = {
+	name = ROM_Get_Navy_Arms_Industry_Upgrade_Loc
+	text = {
+		trigger = {
+			OR = {
+				has_dynamic_modifier = {
+					modifier = ROM_developing_arms_industry
+				}
+				has_dynamic_modifier = {
+					modifier = ROM_developing_arms_industry_no_navy
+				}
+			}
+			count_triggers = {
+				amount = 2
+				has_completed_focus = ROM_diversify_malaxa
+				has_completed_focus = ROM_domestic_tank_designs
+				has_completed_focus = ROM_invest_in_the_resita_group
+			}
+		}
+		localization_key = ROM_replace_ROM_developing_arms_industry_tt
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_dynamic_modifier = {
+					modifier = ROM_underdeveloped_arms_industry
+				}
+				has_dynamic_modifier = {
+					modifier = ROM_underdeveloped_arms_industry_no_navy
+				}
+			}
+			OR = {
+				has_completed_focus = ROM_invest_in_galati_shipyards
+				has_completed_focus = ROM_diversify_malaxa
+				has_completed_focus = ROM_domestic_tank_designs
+				has_completed_focus = ROM_invest_in_the_resita_group
+			}
+		}
+		localization_key = ROM_replace_ROM_underdeveloped_arms_industry_tt
+	}
+	text = {
+		trigger = {
+			has_dynamic_modifier = {
+				modifier = ROM_developed_arms_industry
+			}
+		}
+		localization_key = ROM_developed_arms_industry_dynamic_modifier_tt
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_dynamic_modifier = {
+					modifier = ROM_developing_arms_industry_no_navy
+				}
+				has_dynamic_modifier = {
+					modifier = ROM_developing_arms_industry
+				}
+			}
+		}
+		localization_key = ROM_developing_arms_industry_dynamic_modifier_tt
+	}
+	text = {
+		localization_key = ROM_underdeveloped_arms_industry_dynamic_modifier_tt
+	}
+}
+
+# Romanian international relations panel (vanilla TTBE_scripted_localisation.txt).
+defined_text = {
+	name = ROMGetRelationsManagingLoc
+	text = {
+		trigger = {
+			is_in_array = {
+				array = ROM.blocked_diplo_countries
+				value = THIS.id
+			}
+		}
+		localization_key = ROM_manage_relations_country_unavailable
+	}
+	text = {
+		localization_key = ROM_manage_relations_country
+	}
+}
+defined_text = {
+	name = ROMGetRelationsBuildingLoc
+	text = {
+		trigger = {
+			is_in_array = {
+				array = ROM.blocked_diplo_countries
+				value = THIS.id
+			}
+		}
+		localization_key = empty_key
+	}
+	text = {
+		trigger = {
+			has_country_flag = ROM_improving_relations
+		}
+		localization_key = ROM_build_relations_active
+	}
+	text = {
+		localization_key = ROM_build_relations_default
+	}
+}

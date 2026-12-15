@@ -12,7 +12,12 @@ ability = {
 			is_leading_army_group = no
 			is_border_war = no
 			OWNER = {
-					has_completed_focus = JAP_warrior_spirit # 1.20 port: was JAP_sea_purge_the_kodoha_faction (vanilla SEA focus, not in the mod's tree); JAP_warrior_spirit is the mod's earlier gate for this ability
+				original_tag = JAP
+				OR = {
+					has_completed_focus = JAP_sea_purge_the_kodoha_faction
+					has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
+				}
+				NOT = { TZ_JAP_has_advanced_last_stand = yes }
 			}
 		}
 		
@@ -54,10 +59,8 @@ ability = {
 			is_leading_army_group = no
 			is_border_war = no
 			OWNER = {
-				OR = {
-					has_completed_focus = JAP_indoctrination_in_the_military_academy
-					has_completed_focus = JAP_issue_the_senjinkun_military_code
-				}
+				original_tag = JAP
+				TZ_JAP_has_advanced_last_stand = yes
 			}
 		}
 		

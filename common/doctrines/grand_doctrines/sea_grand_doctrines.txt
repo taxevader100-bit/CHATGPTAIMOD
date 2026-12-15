@@ -1,135 +1,358 @@
-# TzarMod 1.20 port: the mod's former doctrine technologies (common/technologies/*_doctrine.txt) ported to the doctrine system.
-# Bonus values are copied verbatim from the old techs; see tzwork/doctrine_map.md for the tech -> doctrine mapping.
+new_fleet_in_being = {
+    folder = naval
 
-fleet_in_being = {
-	folder = naval
+    name = GRAND_DOCTRINE_FLEET_IN_BEING
+    description = GRAND_DOCTRINE_FLEET_IN_BEING_DESC
+    icon = GFX_doctrine_fleet_in_being_medium
+    available = {
+        always = yes
+    }
 
-	name = fleet_in_being
-	description = fleet_in_being_desc
-	icon = GFX_doctrine_fleet_in_being_medium
-	available = { always = yes }
+    xp_cost = 100
+    xp_type = navy
 
-	xp_cost = 1
-	xp_type = navy
+    ai_will_do = {
+        base = 1
+    }
 
-	ai_will_do = {
-		base = 2
-	}
+    tracks = {
+        submarines
+        screens
+        carriers
+        capital_ships
+    }
 
-	tracks = {
-		tz_fib_battlefleet
-		tz_fib_convoy
-		tz_fib_sub
-	}
-
-	# EFFECTS
+    # EFFECTS
 	battleship = {
-		max_organisation = 12
+		max_organisation = 12			
 	}
-	battle_cruiser = {
-		max_organisation = 12
-	}
-	heavy_cruiser = {
-		max_organisation = 12
-	}
-	light_cruiser = {
-		surface_detection = 0.10
-	}
-	destroyer = {
-		surface_detection = 0.10
-	}
+	navy_capital_ship_defence_factor = 0.05
+	
+    battle_cruiser = { max_organisation = 12 }
+    heavy_cruiser = { max_organisation = 12 }
+    light_cruiser = { surface_detection = 0.10 }
+    destroyer = { surface_detection = 0.10 }
 
-	milestones = {
-		{ } # tz_fib_battlefleet
-		{ } # tz_fib_convoy
-		{ } # tz_fib_sub
-	}
+    milestones = {
+        {
+           #Submarines
+            naval_torpedo_reveal_chance_factor = -0.05
+            mines_planting_by_fleets_factor = 0.2
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = submarines_milestone_var
+                        }
+                    }
+                    set_variable = { submarines_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { submarines_milestone_var = 1 }
+                }
+            }
+        }
+        {
+           #Screens
+            navy_anti_air_attack_factor = 0.10
+            convoy_escort_efficiency = 0.10
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = screens_milestone_var
+                        }
+                    }
+                    set_variable = { screens_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { screens_milestone_var = 1 }
+                }
+            } 
+        }
+        {
+            
+            #Carriers
+            navy_capital_ship_attack_factor = 0.075
+
+            sortie_efficiency = 0.075
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = carriers_milestone_var
+                        }
+                    }
+                    set_variable = { carriers_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { carriers_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Capital Ships
+            
+            strike_force_movement_org_loss = -0.2
+            navy_capital_ship_defence_factor = 0.10
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = capital_ships_milestone_var
+                        }
+                    }
+                    set_variable = { capital_ships_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { capital_ships_milestone_var = 1 }
+                }
+            }
+            
+        }
+    }
 }
 
-trade_interdiction = {
-	folder = naval
+new_convoy_raiding = {
+    folder = naval
 
-	name = trade_interdiction
-	description = trade_interdiction_desc
-	icon = GFX_doctrine_trade_interdiction_medium
-	available = { always = yes }
+    name = GRAND_DOCTRINE_CONVOY_RAIDING
+    description = GRAND_DOCTRINE_CONVOY_RAIDING_DESC
+    icon = GFX_doctrine_trade_interdiction_medium
+    available = {
+        always = yes
+    }
 
-	xp_cost = 1
-	xp_type = navy
+    xp_cost = 100
+    xp_type = navy
 
-	ai_will_do = {
-		base = 1
-		modifier = {
-			has_war = yes
-			factor = 5
-		}
-		modifier = {
-			tag = GER
-			factor = 3
-		}
-		modifier = {
-			has_navy_experience > 120
-			factor = 2
-		}
-	}
+    ai_will_do = {
+        base = 1
 
-	tracks = {
-		tz_ti_sub
-		tz_ti_raider
-		tz_ti_carrier
-	}
+        modifier = {
+            factor = 10
+            is_major = no
+        }
+    }
 
-	# EFFECTS
+    tracks = {
+        submarines
+        screens
+        carriers
+        capital_ships
+    }
+
+    # EFFECTS
+	
+	
 	submarine = {
 		max_organisation = 10
 		surface_detection = 0.05
 	}
-	light_cruiser = {
-		max_organisation = 10
-		surface_detection = 0.05
-	}
-	heavy_cruiser = {
-		max_organisation = 10
-		surface_detection = 0.05
-	}
+	convoy_raiding_efficiency_factor = 0.05
+	
+    light_cruiser = { max_organisation = 10 surface_detection = 0.05 }
+    heavy_cruiser = { max_organisation = 10 surface_detection = 0.05 }
 
-	milestones = {
-		{ } # tz_ti_sub
-		{ } # tz_ti_raider
-		{ } # tz_ti_carrier
-	}
+    milestones = {
+        {
+            #Submarines
+            submarine = {
+                torpedo_attack = 0.075
+            }
+            naval_torpedo_reveal_chance_factor = -0.10
+            convoy_raiding_efficiency_factor = 0.075
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = submarines_milestone_var
+                        }
+                    }
+                    set_variable = { submarines_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { submarines_milestone_var = 1 }
+                }
+            }
+
+        }
+        {
+            #Screens
+            strike_force_movement_org_loss = -0.15
+            naval_detection = 0.1
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = screens_milestone_var
+                        }
+                    }
+                    set_variable = { screens_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { screens_milestone_var = 1 }
+                }
+            }
+            
+        }
+        {
+            #Carriers
+            sortie_efficiency = 0.125
+            naval_strike_targetting_factor = 0.075
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = carriers_milestone_var
+                        }
+                    }
+                    set_variable = { carriers_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { carriers_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Capital Ships
+            convoy_escort_efficiency = 0.05
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = capital_ships_milestone_var
+                        }
+                    }
+                    set_variable = { capital_ships_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { capital_ships_milestone_var = 1 }
+                }
+            }
+        }
+    }
 }
 
-base_strike = {
-	folder = naval
+new_base_strike = {
+    folder = naval
 
-	name = base_strike
-	description = base_strike_desc
-	icon = GFX_doctrine_base_strike_medium
-	available = { always = yes }
+    name = GRAND_DOCTRINE_BASE_STRIKE
+    description = GRAND_DOCTRINE_BASE_STRIKE_DESC
+    icon = GFX_doctrine_base_strike_medium
+    available = {
+        always = yes
+    }
 
-	xp_cost = 1
-	xp_type = navy
+    xp_cost = 100
+    xp_type = navy
 
-	ai_will_do = {
-		base = 1
-	}
+    ai_will_do = {
+        base = 1
+    }
 
-	tracks = {
-		tz_bs_carrier
-		tz_bs_sub
-		tz_bs_convoy
-	}
+    tracks = {
+        submarines
+        screens
+        carriers
+        capital_ships
+    }
 
-	# EFFECTS
+    # EFFECTS
+	
+	
 	carrier = {
 		max_organisation = 25
 	}
 	port_strike = 0.35
+	
+    milestones = {
+        {
+            #Submarines
+            naval_torpedo_reveal_chance_factor = -0.10
+            naval_strike_targetting_factor = 0.025
+            
 
-	milestones = {
-		{ } # tz_bs_carrier
-		{ } # tz_bs_sub
-		{ } # tz_bs_convoy
-	}
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = submarines_milestone_var
+                        }
+                    }
+                    set_variable = { submarines_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { submarines_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Screens
+            convoy_escort_efficiency = 0.10
+            
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = screens_milestone_var
+                        }
+                    }
+                    set_variable = { screens_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { screens_milestone_var = 1 }
+                }
+            } 
+        }
+        {
+            #Carriers
+            naval_strike_targetting_factor = 0.025
+            sortie_efficiency = 0.175
+            navy_carrier_air_agility_factor = 0.05
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = carriers_milestone_var
+                        }
+                    }
+                    set_variable = { carriers_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { carriers_milestone_var = 1 }
+                }
+            }
+
+        }
+        {
+            #Capital Ships
+            carrier_capacity_penalty_reduction = -0.05
+            naval_detection = 0.05
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = capital_ships_milestone_var
+                        }
+                    }
+                    set_variable = { capital_ships_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { capital_ships_milestone_var = 1 }
+                }
+            }
+        }
+    }
 }

@@ -4,6 +4,33 @@
 # restored verbatim from the mod's own previous version of common/ideas/japan.txt.
 ideas = {
 	country = {
+		TZ_JAP_northern_offensive = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				production_speed_arms_factory_factor = -0.05
+			}
+		}
+
+		TZ_JAP_tora_opening_offensive = {
+			picture = generic_navy_carrier_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				port_strike = 1
+				carrier_capacity_penalty_reduction = -0.5
+				sortie_efficiency = 0.55
+				naval_strike_attack_factor = 0.17
+				army_attack_factor = 0.05
+				naval_strike_targetting_factor = 0.12
+				naval_strike_agility_factor = 0.12
+			}
+		}
+
 		JAP_duplicate_research_efforts = {
 			allowed = {
 				always = no

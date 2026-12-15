@@ -1,0 +1,49 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			SIA = {
+				if = {
+					limit = { exists = yes }
+					if = {
+						limit = { is_ai = yes }
+						set_country_flag = SIA_AI_RANDOM_HISTORICAL
+					}
+					if = { limit = { has_start_date < 1936.1.2 } set_variable = { SIA_anandas_age = 10 } country_event = { id = siam.26 days = 263 } }
+					else = { set_variable = { SIA_anandas_age = 13 } country_event = { id = siam.26 days = 262 } }
+					SIA_phraya_songsuradet = { set_unit_leader_flag = dont_move_in_cw }
+					SIA_adul_aduldejajaras = { set_unit_leader_flag = dont_move_in_cw }
+				}
+			}
+		}
+	}
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						has_country_leader = { character = SIA_plaek_phibunsongkhram }
+					}
+
+					FROM = {
+						has_country_leader = { character = SIA_phraya_songsuradet }
+					}
+				}
+
+				ROOT = { country_event = { id = siam.9 hours = 2 } }
+			}
+			if = {
+				limit = {
+					ROOT = {
+						original_tag = SIA
+						has_country_flag = SIA_democratic_transition_pending
+						has_government = democratic
+					}
+				}
+				ROOT = {
+					clr_country_flag = SIA_democratic_transition_pending
+					country_event = { id = siam_dem.5 hours = 2 }
+				}
+			}
+		}
+	}
+}

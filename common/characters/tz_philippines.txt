@@ -1,0 +1,284 @@
+characters = {
+	PHI_manuel_luis_quezon = {
+		name = tz_PHI_manuel_luis_quezon
+		portraits = { civilian = { large = GFX_portrait_PHI_manuel_quezon small = GFX_portrait_PHI_manuel_quezon_small } }
+		country_leader = { ideology = conservatism expire = "1965.1.1.1" }
+	}
+
+	PHI_sergio_osmena = {
+		name = tz_PHI_sergio_osmena
+		portraits = { civilian = { large = GFX_portrait_PHI_sergio_osmena small = GFX_portrait_PHI_sergio_osmena_small } }
+		country_leader = { ideology = conservatism expire = "1965.1.1.1" }
+		advisor = {
+			slot = political_advisor
+			idea_token = PHI_sergio_osmena
+			allowed = { original_tag = PHI }
+			traits = { silent_workhorse }
+			available = { is_country_leader = no }
+			cost = 150
+		}
+	}
+
+	PHI_manuel_roxas = {
+		name = tz_PHI_manuel_roxas
+		portraits = { civilian = { large = GFX_portrait_PHI_manuel_roxas small = GFX_portrait_PHI_manuel_roxas_small } }
+		country_leader = { ideology = liberalism expire = "1965.1.1.1" }
+		advisor = {
+			slot = political_advisor
+			idea_token = PHI_manuel_roxas
+			allowed = { original_tag = PHI }
+			traits = { captain_of_industry }
+			available = { is_country_leader = no }
+			cost = 150
+		}
+	}
+
+	PHI_carlos_p_romulo = {
+		name = tz_PHI_carlos_p_romulo
+		portraits = { civilian = { small = GFX_portrait_PHI_carlos_p_romulo_small } }
+		advisor = {
+			slot = political_advisor
+			idea_token = PHI_carlos_p_romulo
+			allowed = { original_tag = PHI }
+			traits = { smooth_talking_charmer }
+			cost = 150
+		}
+	}
+
+	PHI_jose_abad_santos = {
+		name = tz_PHI_jose_abad_santos
+		portraits = { civilian = { small = GFX_portrait_PHI_jose_abad_santos_small } }
+		advisor = {
+			slot = political_advisor
+			idea_token = PHI_jose_abad_santos
+			allowed = { original_tag = PHI }
+			traits = { compassionate_gentleman }
+			cost = 150
+		}
+	}
+
+	PHI_josefa_llanes_escoda = {
+		name = tz_PHI_josefa_llanes_escoda
+		portraits = { civilian = { small = GFX_portrait_PHI_josefa_llanes_escoda_small } }
+		advisor = {
+			slot = political_advisor
+			idea_token = PHI_josefa_llanes_escoda
+			allowed = { original_tag = PHI }
+			traits = { popular_figurehead }
+			cost = 150
+		}
+	}
+
+	PHI_vicente_p_lim = {
+		name = tz_PHI_vicente_p_lim
+		portraits = { army = { large = GFX_portrait_PHI_vicente_lim small = GFX_portrait_PHI_vicente_lim_small } }
+		corps_commander = { traits = { infantry_leader infantry_expert organizer skilled_staffer trickster expert_improviser jungle_rat hill_fighter naval_invader career_officer } skill = 5 attack_skill = 5 defense_skill = 4 planning_skill = 3 logistics_skill = 3 }
+		advisor = {
+			slot = high_command
+			idea_token = PHI_vicente_p_lim
+			allowed = { original_tag = PHI }
+			ledger = army
+			traits = { army_regrouping_2 }
+			cost = 100
+		}
+	}
+
+	PHI_basilio_j_valdez = {
+		name = tz_PHI_basilio_j_valdez
+		portraits = { army = { small = GFX_portrait_PHI_basilio_j_valdez_small } }
+		advisor = {
+			slot = army_chief
+			idea_token = PHI_basilio_j_valdez
+			allowed = { original_tag = PHI }
+			available = { has_completed_focus = PHI_army_of_the_philippines }
+			ledger = army
+			traits = { army_chief_defensive_2 }
+			cost = 100
+		}
+	}
+
+	PHI_jesus_villamor = {
+		name = tz_PHI_jesus_villamor
+		portraits = { army = { small = GFX_portrait_PHI_jesus_villamor_small } }
+		advisor = {
+			slot = high_command
+			idea_token = PHI_jesus_villamor
+			allowed = { original_tag = PHI }
+			ledger = air
+			traits = { air_air_superiority_2 }
+			cost = 100
+		}
+	}
+
+	PHI_godofredo_juliano = {
+		name = tz_PHI_godofredo_juliano
+		portraits = { army = { small = GFX_portrait_PHI_godofredo_juliano_small } }
+		advisor = {
+			slot = high_command
+			idea_token = PHI_godofredo_juliano
+			allowed = { original_tag = PHI }
+			available = { has_completed_focus = PHI_coastal_artillery }
+			ledger = army
+			traits = { army_artillery_2 }
+			cost = 100
+		}
+	}
+
+	PHI_edwin_andrews = {
+		name = tz_PHI_edwin_andrews
+		portraits = { army = { small = GFX_idea_generic_air_asia_1 } }
+		advisor = {
+			slot = air_chief
+			idea_token = PHI_edwin_andrews
+			allowed = { original_tag = PHI }
+			available = { has_completed_focus = PHI_national_defense_act }
+			ledger = air
+			traits = { air_chief_reform_2 }
+			cost = 100
+		}
+	}
+
+	PHI_jose_v_andrada = {
+		name = tz_PHI_jose_v_andrada
+		portraits = { army = { large = GFX_portrait_PHI_jose_andrada small = GFX_portrait_PHI_jose_andrada_small } }
+		navy_leader = { traits = { superior_tactician } skill = 3 attack_skill = 3 defense_skill = 2 maneuvering_skill = 2 coordination_skill = 3 }
+		advisor = {
+			slot = navy_chief
+			idea_token = PHI_jose_v_andrada
+			allowed = { original_tag = PHI }
+			ledger = navy
+			traits = { navy_chief_reform_2 }
+			cost = 100
+		}
+	}
+
+	PHI_enrique_jurado = {
+		name = tz_PHI_enrique_jurado
+		portraits = { army = { large = GFX_portrait_PHI_enrique_jurado small = GFX_portrait_PHI_enrique_jurado_small } }
+		navy_leader = {
+			visible = { has_completed_focus = PHI_marine_corps }
+			traits = { spotter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			maneuvering_skill = 3
+			coordination_skill = 1
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = PHI_enrique_jurado
+			allowed = { original_tag = PHI }
+			available = { has_completed_focus = PHI_marine_corps }
+			ledger = navy
+			traits = { navy_chief_maneuver_2 }
+			cost = 100
+		}
+	}
+
+	PHI_douglas_macarthur = {
+		name = tz_PHI_douglas_macarthur
+		portraits = { army = { large = GFX_portrait_PHI_douglas_macarthur small = GFX_portrait_PHI_douglas_macarthur_small } }
+		advisor = {
+			slot = army_chief
+			idea_token = PHI_douglas_macarthur
+			allowed = { original_tag = PHI }
+			available = { has_completed_focus = PHI_appoint_macarthur }
+			ledger = army
+			traits = { army_chief_planning_2 }
+			cost = 100
+		}
+	}
+
+	PHI_jonathan_wainwright = {
+		name = tz_PHI_jonathan_wainwright
+		portraits = { army = { large = "gfx/leaders/USA/Portrait_USA_Jonathan_Wainwright.dds" small = "gfx/interface/ideas/idea_USA_jonathan_wainwright.dds" } }
+		advisor = {
+			slot = high_command
+			idea_token = PHI_jonathan_wainwright
+			allowed = { original_tag = PHI }
+			available = { has_completed_focus = PHI_subordinate_philippine_department }
+			ledger = army
+			traits = { army_infantry_2 }
+			cost = 100
+		}
+	}
+
+	PHI_thomas_hart = {
+		name = tz_PHI_thomas_hart
+		portraits = { army = { large = GFX_portrait_PHI_thomas_hart small = GFX_portrait_PHI_thomas_hart_small } }
+		navy_leader = {
+			visible = { has_completed_focus = PHI_appoint_macarthur }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			maneuvering_skill = 2
+			coordination_skill = 2
+		}
+	}
+
+	PHI_nieves_fernandez = {
+		name = tz_PHI_nieves_fernandez
+		portraits = { army = { small = GFX_portrait_PHI_nieves_fernandez_military_small } }
+		advisor = {
+			slot = high_command
+			idea_token = PHI_nieves_fernandez
+			allowed = { original_tag = PHI }
+			available = { has_completed_focus = PHI_local_resistance }
+			ledger = army
+			traits = { army_concealment_2 }
+			cost = 100
+		}
+	}
+
+	PHI_wendell_fertig = {
+		name = tz_PHI_wendell_fertig
+		portraits = { army = { small = GFX_portrait_PHI_wendell_fertig_small } }
+		advisor = {
+			slot = high_command
+			idea_token = PHI_wendell_fertig
+			allowed = { original_tag = PHI }
+			available = { has_completed_focus = PHI_soldiers_in_hiding }
+			ledger = army
+			traits = { army_logistics_2 }
+			cost = 100
+		}
+	}
+
+	PHI_russell_volckmann = {
+		name = tz_PHI_russell_volckmann
+		portraits = { army = { small = GFX_portrait_PHI_russell_volckmann_small } }
+		advisor = {
+			slot = high_command
+			idea_token = PHI_russell_volckmann
+			allowed = { original_tag = PHI }
+			available = { has_completed_focus = PHI_the_hunters }
+			ledger = army
+			traits = { army_commando_2 }
+			cost = 100
+		}
+	}
+
+	PHI_luis_taruc = {
+		name = tz_PHI_luis_taruc
+		portraits = { army = { large = GFX_portrait_PHI_luis_taruc small = GFX_portrait_PHI_luis_taruc_small } }
+		corps_commander = {
+			visible = { has_completed_focus = PHI_hukbalahap }
+			traits = { commando jungle_rat }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 1
+		}
+		advisor = {
+			slot = high_command
+			idea_token = PHI_luis_taruc
+			allowed = { original_tag = PHI }
+			available = { has_completed_focus = PHI_hukbalahap }
+			ledger = army
+			traits = { army_regrouping_2 }
+			cost = 100
+		}
+	}
+
+}

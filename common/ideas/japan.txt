@@ -19,9 +19,9 @@ ideas = {
 					small_plane_airframe = {
 					build_cost_ic = -0.1 instant = yes
 				}
-				CAS_equipment = {
-						build_cost_ic = -0.1 instant = yes
-					}
+				small_plane_cas_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
 			}
 		}
 		    JAP_island_hopping1 = {
@@ -740,7 +740,10 @@ ideas = {
 				war_support_factor = 0.1
 				mobilization_laws_cost_factor = -0.15
 				justify_war_goal_time = -0.1
-				production_speed_industrial_complex_factor = 0.1
+				production_speed_industrial_complex_factor = 0.15
+				global_building_slots_factor = 0.20
+				production_factory_efficiency_gain_factor = 0.10
+				production_factory_max_efficiency_factor = 0.05
 			}
 		}
 
@@ -1766,12 +1769,9 @@ ideas = {
 			}
 			
 			modifier = {
-				operative_slot = 1
-				enemy_operative_detection_chance_factor = 0.1
-				enemy_operative_intel_extraction_rate = 0.05
-				enemy_operative_capture_chance_factor = 0.05
-				intelligence_agency_defense = 0.05
-				drift_defence_factor = 0.15
+				drift_defence_factor = 0.3
+				stability_factor = 0.05
+				resistance_target = -0.05
 			}
 
 		}
@@ -1793,10 +1793,9 @@ ideas = {
 			}
 			
 			modifier = {
-				foreign_subversive_activites = -0.15
-				encryption_factor = 0.2
 				drift_defence_factor = 0.3
-				resistance_target = -0.03
+				stability_factor = 0.05
+				resistance_target = -0.05
 			}
 
 		}
@@ -1818,13 +1817,9 @@ ideas = {
 			}
 			
 			modifier = {
-				operative_slot = 1
-				enemy_operative_detection_chance_factor = 0.15
-				enemy_operative_intel_extraction_rate = 0.1
-				enemy_operative_capture_chance_factor = 0.05
-				intelligence_agency_defense = 0.1
-				drift_defence_factor = 0.2
-				stability_factor = 0.05
+				drift_defence_factor = 0.4
+				stability_factor = 0.1
+				resistance_target = -0.05
 				root_out_resistance_effectiveness_factor = 0.1
 			}
 
@@ -1847,11 +1842,10 @@ ideas = {
 			}
 			
 			modifier = {
-				foreign_subversive_activites = -0.2
-				encryption_factor = 0.2
 				drift_defence_factor = 0.4
+				stability_factor = 0.1
 				resistance_target = -0.05
-				stability_factor = 0.05
+				root_out_resistance_effectiveness_factor = 0.1
 			}
 
 		}
@@ -3113,12 +3107,12 @@ ideas = {
 			modifier = {
 				mobilization_speed = 0.05
 				fascism_drift = 0.02
+				army_attack_factor = 0.05
 			}
 
 			targeted_modifier = {
 				tag = SOV
 				defense_bonus_against = 0.1
-				attack_bonus_against = 0.1
 			}
 		}
 
@@ -3189,12 +3183,9 @@ ideas = {
 			}
 			
 			modifier = {
-				operative_slot = 1
-				enemy_operative_detection_chance_factor = 0.1
-				enemy_operative_intel_extraction_rate = 0.05
-				enemy_operative_capture_chance_factor = 0.05
-				intelligence_agency_defense = 0.05
+				drift_defence_factor = 0.3
 				resistance_target = -0.05
+				compliance_growth = 0.05
 			}
 
 		}
@@ -3219,10 +3210,9 @@ ideas = {
 			}
 			
 			modifier = {
-				foreign_subversive_activites = -0.15
-				encryption_factor = 0.15
 				drift_defence_factor = 0.3
 				resistance_target = -0.05
+				compliance_growth = 0.05
 			}
 
 		}

@@ -1,41 +1,154 @@
-# TzarMod 1.20 port: the mod's former doctrine technologies (common/technologies/*_doctrine.txt) ported to the doctrine system.
-# Bonus values are copied verbatim from the old techs; see tzwork/doctrine_map.md for the tech -> doctrine mapping.
+special_forces_quantity = {
+    folder = special_forces
 
-tz_special_forces = {
-	folder = special_forces
+    name = GRAND_DOCTRINE_SPECIAL_FORCES_QUANTITY
+    description = GRAND_DOCTRINE_SPECIAL_FORCES_QUANTITY_DESC
+    icon = GFX_doctrine_special_forces_1_medium
+    available = {
+        OR = {
+            has_tech = tech_mountaineers
+            has_tech = marines
+            has_tech = paratroopers
+        }
+    }
 
-	name = tz_special_forces
-	description = tz_special_forces_desc
-	icon = GFX_doctrine_special_forces_1_medium
-	available = {
-		OR = {
-			has_tech = tech_mountaineers
-			has_tech = marines
-		}
-	}
+    xp_cost = 60
+    xp_type = army
 
-	xp_cost = 1
-	xp_type = army
+    ai_will_do = {
+        base = 1
+    }
 
-	ai_will_do = {
-		base = 10
-	}
+    tracks = {
+    	special_forces_first
+    	special_forces_second
+    }
 
-	tracks = {
-		tz_sf_mountaineers_a
-		tz_sf_mountaineers_b
-		tz_sf_marines_a
-		tz_sf_marines_b
-		tz_sf_paras_a
-		tz_sf_paras_b
-	}
+    # EFFECTS
 
-	milestones = {
-		{ } # tz_sf_mountaineers_a
-		{ } # tz_sf_mountaineers_b
-		{ } # tz_sf_marines_a
-		{ } # tz_sf_marines_b
-		{ } # tz_sf_paras_a
-		{ } # tz_sf_paras_b
-	}
+    special_forces_cap = 0.01
+    special_forces_training_time_factor = -0.05
+
+    milestones = {
+        {
+        	special_forces_cap = 0.01
+            category_special_forces = {
+                soft_attack = 0.0125
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = special_forces_milestone_var
+                        }
+                    }
+                    set_variable = { special_forces_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { special_forces_milestone_var = 1 }
+                }
+            }            
+        }
+        {
+        	special_forces_cap = 0.01
+            category_special_forces = {
+                max_organisation = 1
+            }
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = special_forces_milestone_var
+                        }
+                    }
+                    set_variable = { special_forces_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { special_forces_milestone_var = 1 }
+                }
+            }                      
+        }
+    }
+}
+
+special_forces_quality = {
+    folder = special_forces
+
+    name = GRAND_DOCTRINE_SPECIAL_FORCES_QUALITY
+    description = GRAND_DOCTRINE_SPECIAL_FORCES_QUALITY_DESC
+    icon = GFX_doctrine_special_forces_2_medium
+    available = {
+        OR = {
+            has_tech = tech_mountaineers
+            has_tech = marines
+            has_tech = paratroopers
+        }
+    }
+
+    xp_cost = 60
+    xp_type = army
+
+    ai_will_do = {
+        base = 1
+    }
+
+    tracks = {
+        special_forces_first
+        special_forces_second
+    }
+
+    # EFFECTS
+
+    category_special_forces = {
+                max_organisation = 2
+
+    }
+    special_forces_no_supply_grace = 6
+
+    milestones = {
+        {
+            category_special_forces = {
+                acclimatization_hot_climate_gain_factor = 0.025
+                acclimatization_cold_climate_gain_factor = 0.025
+                soft_attack = 0.0125
+                breakthrough = 0.0125
+            }
+            special_forces_cap = 0.005
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = special_forces_milestone_var
+                        }
+                    }
+                    set_variable = { special_forces_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { special_forces_milestone_var = 1 }
+                }
+            }            
+        }
+        {
+            category_special_forces = {
+                acclimatization_hot_climate_gain_factor = 0.025
+                acclimatization_cold_climate_gain_factor = 0.025
+                soft_attack = 0.0125
+                defense = 0.0125
+            }
+            special_forces_cap = 0.005
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = special_forces_milestone_var
+                        }
+                    }
+                    set_variable = { special_forces_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { special_forces_milestone_var = 1 }
+                }
+            }            
+        }
+    }
 }

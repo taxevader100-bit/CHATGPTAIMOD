@@ -1,1189 +1,1353 @@
-focus_tree = {
+﻿focus_tree = {
 	id = siam_focus
-	
+
 	country = {
 		factor = 0
+
 		modifier = {
 			add = 10
 			tag = SIA
-		
+
 		}
 	}
-	
+
 	default = no
 
-	focus = {
-		id = sia_army_effort
-		icon = GFX_goal_generic_allies_build_infantry
-		x = 1
+	continuous_focus_position = { x = 50 y = 2500 }
+
+	inlay_window = {
+		id = sia_khana_ratsadon_inlay_window
+		position = { x = 2200 y = 300 }
+	}
+
+	initial_show_position = {
+		x = 37
 		y = 0
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			army_experience = 5
-			add_doctrine_cost_reduction = {
-				name = land_doc_bonus
-				cost_reduction = 0.5
-				uses = 1
-				category = land_doctrine
-			}
-		}
 	}
 
 	focus = {
-		id = sia_equipment_effort
-		icon = GFX_goal_generic_small_arms
-		prerequisite = { focus = sia_army_effort }
-		x = -1
-		y = 1
-		relative_position_id = sia_army_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = infantry_artillery_bonus
-				bonus = 1.0
-				uses = 1
-				category = infantry_weapons
-				category = artillery
-			}
-		}
-	}
-
-	focus = {
-		id = sia_motorization_effort
-		icon = GFX_goal_generic_army_motorized
-		prerequisite = { focus = sia_army_effort }
-		bypass = { has_tech = motorised_infantry }
-		x = 1
-		y = 1
-		relative_position_id = sia_army_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = motorized_bonus
-				bonus = 3.0
-				technology = motorised_infantry
-			}
-		}
-	}
-
-	focus = {
-		id = sia_doctrine_effort
-		icon = GFX_goal_generic_army_doctrines
-		prerequisite = { focus = sia_army_effort }
-		x = 0
-		y = 2
-		relative_position_id = sia_army_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			army_experience = 5
-			add_doctrine_cost_reduction = {
-				name = land_doc_bonus
-				cost_reduction = 0.5
-				uses = 1
-				category = land_doctrine
-			}
-		}
-	}
-
-	focus = {
-		id = sia_equipment_effort_2
-		icon = GFX_goal_generic_army_artillery
-		prerequisite = { focus = sia_equipment_effort }
-		x = 0
-		y = 2
-		relative_position_id = sia_equipment_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = infantry_artillery_bonus
-				bonus = 1.0
-				uses = 1
-				category = infantry_weapons
-				category = artillery
-			}
-		}
-	}
-
-	focus = {
-		id = sia_mechanization_effort
-		icon = GFX_goal_generic_build_tank
-		prerequisite = { focus = sia_motorization_effort }
-		x = 0
-		y = 2
-		relative_position_id = sia_motorization_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = motorized_bonus
-				ahead_reduction = 2
-				uses = 1
-				category = motorized_equipment
-			}
-		}
-	}
-
-	focus = {
-		id = sia_doctrine_effort_2
-		icon = GFX_goal_generic_army_doctrines
-		prerequisite = { focus = sia_doctrine_effort }
-		x = 0
-		y = 2
-		relative_position_id = sia_doctrine_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			army_experience = 5
-			add_doctrine_cost_reduction = {
-				name = land_doc_bonus
-				cost_reduction = 0.5
-				uses = 1
-				category = land_doctrine
-			}
-		}
-	}
-
-	focus = {
-		id = sia_equipment_effort_3
-		icon = GFX_goal_generic_army_artillery2
-		prerequisite = { focus = sia_equipment_effort_2 }
-		x = 0
-		y = 2
-		relative_position_id = sia_equipment_effort_2
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = infantry_artillery_bonus
-				ahead_reduction = 2
-				uses = 1
-				category = infantry_weapons
-				category = artillery
-			}
-		}
-	}
-
-	focus = {
-		id = sia_armor_effort
-		icon = GFX_goal_generic_army_tanks
-		prerequisite = { focus = sia_mechanization_effort }
-		x = 0
-		y = 2
-		relative_position_id = sia_mechanization_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = armor_bonus
-				bonus = 1.0
-				uses = 2
-				technology = basic_medium_tank_chassis
-				technology = improved_medium_tank_chassis
-				technology = improved_heavy_tank_chassis
-				technology = advanced_light_tank_chassis
-				technology = advanced_medium_tank_chassis
-				technology = advanced_heavy_tank_chassis
-			}
-		}
-	}
-
-	focus = {
-		id = sia_special_forces
-		icon = GFX_goal_generic_special_forces
-		prerequisite = { focus = sia_equipment_effort_3 }
-		prerequisite = { focus = sia_doctrine_effort_2 }
-		prerequisite = { focus = sia_armor_effort }
-		x = 1
-		y = 1
-		relative_position_id = sia_equipment_effort_3
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_ideas = special_forces
-			add_tech_bonus = {
-				name = special_forces_bonus
-				bonus = 1.0
-				uses = 1
-				technology = paratroopers
-				technology = paratroopers2
-				technology = marines
-				technology = marines2
-				technology = tech_mountaineers
-				technology = tech_mountaineers2
-			}
-		}
-	}
-
-	focus = {
-		id = sia_aviation_effort
-		icon = GFX_goal_generic_build_airforce
-		x = 5
+		id = SIA_the_khana_ratsadon
+		icon = GFX_focus_SIA_khana_ratsadon
+		#prerequisite = { focus = }
+		x = 2
 		y = 0
-		cost = 10
+
+		#mutually_exclusive = { focus =  focus =  }
+		cost = 1
 		ai_will_do = {
-			factor = 20000
+			factor = 10
 		}
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			air_experience = 25
-	724 = {
-				set_building_level = {
-					type = air_base
-					level = 10
-					instant_build = yes
-				}
-			}
-			add_doctrine_cost_reduction = {
-				name = air_doc_bonus
-				cost_reduction = 0.5
-				uses = 1
-				category = air_doctrine
-			}
-		}
-	}
-
-	focus = {
-		id = sia_fighter_focus
-		icon = GFX_goal_generic_air_fighter
-		prerequisite = { focus = sia_aviation_effort }
-		mutually_exclusive = { focus = sia_bomber_focus }
-		x = -1
-		y = 1
-		relative_position_id = sia_aviation_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = fighter_bonus
-				bonus = 1.0
-				uses = 2
-				technology = early_fighter
-				technology = fighter1
-				technology = improved_small_airframe
-technology = improved_medium_airframe
-				technology = advanced_small_airframe
-				technology = heavy_fighter1
-				technology = heavy_fighter2
-				technology = heavy_advanced_small_airframe
-			}
-		}
-	}
-
-	focus = {
-		id = sia_bomber_focus
-		icon = GFX_goal_generic_air_bomber
-		prerequisite = { focus = sia_aviation_effort }
-		mutually_exclusive = { focus = sia_fighter_focus }
-		x = 1
-		y = 1
-		relative_position_id = sia_aviation_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = bomber_bonus
-				bonus = 1.0
-				uses = 2
-				technology = strategic_bomber1
-				technology = strategic_bomber2
-				technology = strategic_bomber3
-				category = heavy_air
-			}
-		}
-	}
-
-	focus = {
-		id = sia_aviation_effort_2
-		icon = GFX_goal_generic_air_doctrine
-		prerequisite = { focus = sia_bomber_focus focus = sia_fighter_focus }
-		x = -1
-		y = 1
-		relative_position_id = sia_bomber_focus
-		cost = 10
-		ai_will_do = {
-			factor = 20000
-		}
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			air_experience = 25
-	289 = {
-				set_building_level = {
-					type = air_base
-					level = 10
-					instant_build = yes
-				}
-			}
-			add_doctrine_cost_reduction = {
-				name =  air_doc_bonus
-				cost_reduction = 0.5
-				uses = 1
-				category = air_doctrine
-			}
-		}
-	}
-
-	focus = {
-		id = sia_cas_bomber
-		icon = GFX_goal_generic_medium_air
-		prerequisite = { focus = sia_aviation_effort_2 }
-		prerequisite = { focus = sia_motorization_effort }
-		x = -1
-		y = 1
-		relative_position_id = sia_aviation_effort_2
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = medium_air_bonus
-				bonus = 1.0
-				ahead_reduction = 2
-				uses = 1
-				category = tactical_bomber
-			}
-		}
-	}
-
-	focus = {
-		id = sia_rocket_effort
-		icon = GFX_focus_rocketry
-		prerequisite = { focus = sia_aviation_effort_2 }
-		prerequisite = { focus = sia_infrastructure_effort }
-		x = 0
-		y = 2
-		relative_position_id = sia_aviation_effort_2
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = jet_rocket_bonus
-				ahead_reduction = 2
-				uses = 2
-				category = rocketry
-				category = jet_technology
-			}
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0.25
-				always = yes
-			}
-		}
-	}
-
-	focus = {
-		id = sia_NAV_effort
-		icon = GFX_goal_generic_air_naval_bomber
-		prerequisite = { focus = sia_aviation_effort_2 }
-		prerequisite = { focus = sia_flexible_navy }
-		x = 1
-		y = 1
-		relative_position_id = sia_aviation_effort_2
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = nav_bomber_bonus
-				bonus = 1.0
-				ahead_reduction = 2
-				uses = 1
-				category = naval_bomber
-			}
-		}
-	}
-
-	focus = {
-		id = sia_naval_effort
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 9
-		y = 0
-		cost = 5
-		ai_will_do = {
-			factor = 20000
-		}
-
-		available_if_capitulated = yes
-
-
 		available = {
-			any_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
 		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
-		complete_tooltip = {
-		
-		}
-		
 		completion_reward = {
-			navy_experience = 25
-			
-		
-				724 = {
-	
-					add_extra_state_shared_building_slots = 3
-					add_building_construction = {
-						type = dockyard
-						level = 3
-						instant_build = yes
-					}
-				}
-		
+			add_political_power = 35
+			add_ideas = idea_SIA_military_neutral
+			add_ideas = idea_SIA_civilian_neutral
+			custom_effect_tooltip = SIA_the_khana_ratsadon_tt
 		}
 	}
 
+	############################
+	#####    Civilian Wing     #
+	############################
+
+
+
+
+
+
+
+
+
+
+
+
+	############################
+	#####    Military Wing     #
+	############################
+
 	focus = {
-		id = sia_flexible_navy
-		icon = GFX_goal_generic_build_navy
-		prerequisite = { focus = sia_naval_effort }
-		x = 0
+		id = SIA_for_the_preservation_of_siamese_independence
+		icon = GFX_focus_SIA_for_the_preservation_of_siamese_independence
+		prerequisite = { focus = SIA_the_khana_ratsadon }
+		x = 11
 		y = 1
-		relative_position_id = sia_naval_effort
+		relative_position_id = SIA_the_khana_ratsadon
+		#mutually_exclusive = { focus =  focus =  }
 		cost = 5
-
-		available_if_capitulated = yes
-
-
 		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0
-				all_owned_state = {
-					OR = {
-						is_coastal = no
-						dockyard < 1
-					}
-				}
-			}
+			factor = 10
 		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			add_doctrine_cost_reduction = {
-				name = sub_op_bonus
-				cost_reduction = 0.5
-				uses = 2
-				category = naval_doctrine
-			}
+			SIA_tz_add_military_factory = yes
+			add_war_support = 0.05
+			add_political_power = 35
 		}
+
 	}
 
 	focus = {
-		id = sia_submarine_effort
-		icon = GFX_goal_generic_navy_submarine
-		prerequisite = { focus = sia_flexible_navy  }
-		x = -1
-		y = 1
-		relative_position_id = sia_flexible_navy
-		cost = 5
+		id = SIA_the_peoples_day
+		icon = GFX_focus_RAJ_enrollment_of_dali_children
 
-		available_if_capitulated = yes
-
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0
-				all_owned_state = {
-					OR = {
-						is_coastal = no
-						dockyard < 1
-					}
-				}
-			}
-		}
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = ss_bonus
-				bonus = 1.0
-				ahead_reduction = 2
-				uses = 1
-				category = ss_tech
-			}
-		}
-	}
-
-	focus = {
-		id = sia_cruiser_effort
-		icon = GFX_goal_generic_navy_cruiser
-		prerequisite = {  focus = sia_flexible_navy }
-		x = 1
-		y = 1
-		relative_position_id = sia_flexible_navy
-		cost = 5
-
-		available_if_capitulated = yes
-
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0
-				all_owned_state = {
-					OR = {
-						is_coastal = no
-						dockyard < 1
-					}
-				}
-			}
-		}
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = cr_bonus
-				bonus = 1.0
-				ahead_reduction = 2
-				uses = 1
-				category = cl_tech
-				category = ca_tech
-			}
-		}
-	}
-
-	focus = {
-		id = sia_destroyer_effort
-		icon = GFX_goal_generic_wolf_pack
-		prerequisite = { focus = sia_submarine_effort }
-		x = 0
-		y = 1
-		relative_position_id = sia_submarine_effort
-		cost = 5
-
-		available_if_capitulated = yes
-
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0
-				all_owned_state = {
-					OR = {
-						is_coastal = no
-						dockyard < 1
-					}
-				}
-			}
-		}
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = dd_bonus
-				bonus = 1.0
-				ahead_reduction = 2
-				uses = 1
-				category = dd_tech
-			}
-		}
-	}
-
-	focus = {
-		id = sia_capital_ships_effort
-		icon = GFX_goal_generic_navy_battleship
-		prerequisite = { focus = sia_cruiser_effort }
-		x = 0
-		y = 1
-		relative_position_id = sia_cruiser_effort
-		cost = 5
-
-		available_if_capitulated = yes
-
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0
-				all_owned_state = {
-					OR = {
-						is_coastal = no
-						dockyard < 1
-					}
-				}
-			}
-		}
-
-		completion_reward = {
-			navy_experience = 25
-			add_tech_bonus = {
-				name = capital_ships_bonus
-				bonus = 1.0
-				ahead_reduction = 2
-				uses = 1
-				category = bc_tech
-				category = bb_tech
-				category = cv_tech
-			}
-		}
-	}
-
-	focus = {
-		id = sia_industrial_effort
-		icon = GFX_goal_generic_production
-		x = 13
-		y = 0
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = industrial_bonus
-				bonus = 1.0
-				uses = 1
-				category = industry
-			}
-		}
-
-		ai_will_do = {
-			factor = 30000
-		}
-	}
-
-	focus = {
-		id = sia_construction_effort
-		icon = GFX_goal_generic_construct_civ_factory
-		prerequisite = { focus = sia_industrial_effort }
-		x = -1
-		y = 1
-		relative_position_id = sia_industrial_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-
-		
-		ai_will_do = {
-			factor = 20000
-		}
-
-		bypass = {
-		
-		}
-
-		complete_tooltip = {
-					
-		}
-
-		completion_reward = {
-			724 = {
-				
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = sia_production_effort
-		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = sia_industrial_effort }
-		x = 1
-		y = 1
-		relative_position_id = sia_industrial_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-
-		ai_will_do = {
-			factor = 20000			
-		}
-
-		bypass = {
-		
-		}
-
-		complete_tooltip = {
-		
-		}
-
-		completion_reward = {
-			724 = {
-			
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = sia_construction_effort_2
-		icon = GFX_goal_generic_construct_civ_factory
-		prerequisite = { focus = sia_construction_effort }
-		x = 0
-		y = 1
-		relative_position_id = sia_construction_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-
-		ai_will_do = {
-			factor = 20000
-		}
-
-		bypass = {
-			
-		}
-
-		complete_tooltip = {
-		
-		}		
-
-		completion_reward = {
-			724 = {
-			
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = sia_production_effort_2
-		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = sia_production_effort }
-		x = 0
-		y = 1
-		relative_position_id = sia_production_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-
-		ai_will_do = {
-			factor = 20000
-		}
-
-		bypass = {
-			
-		}
-
-		complete_tooltip = {
-		
-		}		
-
-		completion_reward = {
-			724 = {
-			
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = sia_infrastructure_effort
-		icon = GFX_goal_generic_construct_infrastructure
-		prerequisite = { focus = sia_construction_effort_2 }
-		x = 0
-		y = 1
-		relative_position_id = sia_construction_effort_2
-		cost = 10
-		ai_will_do = {
-			factor = 20000
-		}
-
-		available_if_capitulated = yes
-
-		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = infrastructure_effort_tt
-				all_owned_state = {			
-					free_building_slots = {
-						building = infrastructure
-						size < 1
-					}
-				}
-			}
-		}
-
-		complete_tooltip = {
-			add_building_construction = {
-				type = infrastructure
-				level = 2
-				instant_build = yes
-			}
-			add_building_construction = {
-				type = infrastructure
-				level = 2
-				instant_build = yes
-			}
-		}
-
-		completion_reward = {
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = infrastructure
-						size > 0
-					}
-					OR = {
-						is_in_home_area = yes
-						NOT = {
-							owner = {
-								any_owned_state = {
-									free_building_slots = {
-										building = infrastructure
-										size > 0
-									}
-									is_in_home_area = yes
-								}
-							}
-						}
-					}
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = infrastructure
-						size > 1
-					}
-					OR = {
-						is_in_home_area = yes
-						NOT = {
-							owner = {
-								any_owned_state = {
-									free_building_slots = {
-										building = infrastructure
-										size > 1
-									}
-									is_in_home_area = yes
-								}
-							}
-						}
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = sia_production_effort_3
-		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = sia_production_effort_2 }
-		x = 0
-		y = 1
-		relative_position_id = sia_production_effort_2
-		cost = 10
-
-		available_if_capitulated = yes
-
-
-		ai_will_do = {
-			factor = 20000
-		}
-
-		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = production_effort_tt
-				all_owned_state = {
-					free_building_slots = {
-						building = arms_factory
-						size < 1
-						include_locked = yes
-					}					
-				}
-			}
-		}
-
-		complete_tooltip = {
-			add_extra_state_shared_building_slots = 1
-			add_building_construction = {
-				type = arms_factory
-				level = 1
-				instant_build = yes
-			}
-		}		
-
-		completion_reward = {
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = arms_factory
-						size > 0
-						include_locked = yes
-					}
-					OR = {
-						is_in_home_area = yes
-						NOT = {
-							owner = {
-								any_owned_state = {
-									free_building_slots = {
-										building = arms_factory
-										size > 0
-										include_locked = yes
-									}
-									is_in_home_area = yes
-								}
-							}
-						}
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = sia_infrastructure_effort_2
-		icon = GFX_goal_generic_construct_infrastructure
-		prerequisite = { focus = sia_infrastructure_effort }
-		x = 0
-		y = 1
-		relative_position_id = sia_infrastructure_effort
-		cost = 10
-		ai_will_do = {
-			factor = 20000
-		}
-
-		available_if_capitulated = yes
-
-		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = infrastructure_effort_tt
-				all_owned_state = {			
-					free_building_slots = {
-						building = infrastructure
-						size < 1
-					}
-				}
-			}
-		}
-
-		complete_tooltip = {
-			add_building_construction = {
-				type = infrastructure
-				level = 2
-				instant_build = yes
-			}
-			add_building_construction = {
-				type = infrastructure
-				level = 3
-				instant_build = yes
-			}
-		}
-
-		completion_reward = {
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = infrastructure
-						size > 0
-					}
-					OR = {
-						is_in_home_area = yes
-						NOT = {
-							owner = {
-								any_owned_state = {
-									free_building_slots = {
-										building = infrastructure
-										size > 0
-									}
-									is_in_home_area = yes
-								}
-							}
-						}
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = infrastructure
-					level = 2
-					instant_build = yes
-				}
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = infrastructure
-						size > 1
-					}
-					OR = {
-						is_in_home_area = yes
-						NOT = {
-							owner = {
-								any_owned_state = {
-									free_building_slots = {
-										building = infrastructure
-										size > 1
-									}
-									is_in_home_area = yes
-								}
-							}
-						}
-					}
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 3
-					instant_build = yes
-				}
-			}
-		}
-	}
-	
-	
-	focus = {
-		id = sia_invite_japanese_investors
-		icon = GFX_focus_JAP_geacps
-		prerequisite = { focus = sia_infrastructure_effort}
 		x = -4
 		y = 1
-		relative_position_id = sia_infrastructure_effort
-		cost = 10
-		ai_will_do = {
-			factor = 20000
-		}
-
-		available_if_capitulated = yes
-		
-		completion_reward = { 
-		289 = { add_extra_state_shared_building_slots = 2
-		}
-		
-			724 = { add_extra_state_shared_building_slots = 1
-		}
-		add_ideas = MAN_national_defense_state
-		}
-	}
-	
-		focus = {
-		id = SIA_ijn
-		icon = GFX_focus_JAP_battlefleet
-		prerequisite = { focus = sia_invite_japanese_investors}
-		x = 0
-		y = 1
-		relative_position_id = sia_invite_japanese_investors
+		relative_position_id = SIA_for_the_preservation_of_siamese_independence
+		prerequisite = { focus = SIA_for_the_preservation_of_siamese_independence }
+		mutually_exclusive = { focus = SIA_hold_military_parades }
 		cost = 5
 		ai_will_do = {
-			factor = 20000
+			factor = 10
 		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_STABILITY }
 
-		available_if_capitulated = yes
-		
-		completion_reward = { 
-		289 = { add_extra_state_shared_building_slots = 3
-	add_building_construction = {
-						type = dockyard
-						level = 3
-						instant_build = yes
-					}
-						add_building_construction = {
-						type = naval_base
-						province = 7408
-						level = 5
-						instant_build = yes
-					}
+		completion_reward = {
+			add_stability = 0.12
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.05
+			}
+
+			custom_effect_tooltip = newline_tt
+			SIA_increase_civilian_approval = yes
+			SIA_decrease_military_approval = yes
 		}
+	}
+
+	focus = {
+		id = SIA_hold_military_parades
+		icon = GFX_focus_generic_fascist_troops
+
+		x = 2
+		y = 0
+		relative_position_id = SIA_the_peoples_day
+		prerequisite = { focus = SIA_for_the_preservation_of_siamese_independence }
+		mutually_exclusive = { focus = SIA_the_peoples_day }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.05
+			}
+
+			if = {
+				limit = {
+					SIA_plaek_phibunsongkhram = {
+						OR = {
+							is_field_marshal = yes
+							is_corps_commander = yes
+						}
+					}
+				}
+
+				SIA_plaek_phibunsongkhram = {
+					add_unit_leader_trait = media_personality
+					add_random_stat_to_general = yes
+				}
+			}
+			custom_effect_tooltip = newline_tt
+			every_unit_leader = {
+				limit = {
+					NOT = {
+						is_character = SIA_plaek_phibunsongkhram
+					}
+				}
+
+				random_select_amount = 2
+				add_random_stat_to_general = yes
+				add_unit_leader_trait = media_personality
+			}
+
+			custom_effect_tooltip = newline_tt
+			SIA_increase_military_approval = yes
+			SIA_decrease_civilian_approval = yes
+		}
+	}
+
+	focus = {
+		id = SIA_embed_technocrats_in_civilian_institutions
+		icon = GFX_focus_BRA_reach_out_to_military_dem
+
+		x = 2
+		y = 0
+		relative_position_id = SIA_hold_military_parades
+		prerequisite = { focus = SIA_for_the_preservation_of_siamese_independence }
+		mutually_exclusive = { focus = SIA_military_academies_indoctrination }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = idea_SIA_civilian_technocrats_in_institutions
+			custom_effect_tooltip = newline_tt
 
 		}
 	}
-	
 
 	focus = {
-		id = sia_construction_effort_3
-		icon = GFX_goal_generic_construct_civ_factory
-		prerequisite = { focus = sia_infrastructure_effort }
+		id = SIA_military_academies_indoctrination
+		icon = GFX_focus_generic_fascist_propaganda
+
 		x = 2
-		y = 1
-		relative_position_id = sia_infrastructure_effort
-		cost = 10
-
-		available_if_capitulated = yes
-
-
+		y = 0
+		relative_position_id = SIA_embed_technocrats_in_civilian_institutions
+		prerequisite = { focus = SIA_for_the_preservation_of_siamese_independence }
+		mutually_exclusive = { focus = SIA_embed_technocrats_in_civilian_institutions }
+		cost = 5
 		ai_will_do = {
-			factor = 20000
+			factor = 10
 		}
-
-		bypass = {
-	
+		available = {
 		}
-
-		complete_tooltip = {
-		
-		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 
 		completion_reward = {
-			724 = {
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.05
+			}
+
+			army_experience = 35
+
+			SIA_increase_military_approval = yes
+			SIA_decrease_civilian_approval = yes
+		}
+	}
+
+	focus = {
+		id = SIA_the_king_of_the_white_elephant
+		icon = GFX_focus_SIA_the_king_of_the_white_elephant
+
+		x = 1
+		y = 1
+		relative_position_id = SIA_the_peoples_day
+		prerequisite = { focus = SIA_the_peoples_day focus = SIA_hold_military_parades }
+		#mutually_exclusive = { focus = SIA_drum_up_irredentism }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.1
+			}
+
+			add_stability = 0.08
+			add_political_power = 80
+
+			custom_effect_tooltip = newline_tt
+			custom_effect_tooltip = SIA_the_king_of_the_white_elephant_tt
+
+		}
+	}
+
+	focus = {
+		id = SIA_drum_up_irredentism
+		icon = GFX_focus_POL_riot_of_37
+		x = 4
+		y = 0
+		relative_position_id = SIA_the_king_of_the_white_elephant
+		prerequisite = { focus = SIA_embed_technocrats_in_civilian_institutions focus = SIA_military_academies_indoctrination }
+		#mutually_exclusive = { focus = SIA_the_king_of_the_white_elephant }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			hidden_effect = {
+				set_rule = { can_send_volunteers = yes }
+			}
+			add_ideas = idea_SIA_thai_irredentism
+
+			custom_effect_tooltip = newline_tt
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = SIA_luang_wichitwathakan
+
+			custom_effect_tooltip = newline_tt
+			SIA_increase_military_approval = yes
+			SIA_decrease_civilian_approval = yes
+		}
+	}
+
+	focus = {
+		id = SIA_sell_privy_purse_lands
+		icon = GFX_focus_generic_turning_a_blind_eye
+		x = -2
+		y = 0
+		relative_position_id = SIA_drum_up_irredentism
+		prerequisite = { focus =  SIA_military_academies_indoctrination focus = SIA_embed_technocrats_in_civilian_institutions }
+		#mutually_exclusive = { focus = }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = idea_SIA_sold_privy_purse_lands
+				days = 270
+			}
+
+			custom_effect_tooltip = newline_tt
+			custom_effect_tooltip = SIA_sell_privy_purse_lands_tt
+
+		}
+	}
+
+	focus = {
+		id = SIA_war_fervor
+		icon = GFX_focus_SIA_war_fervor
+		x = 4
+		y = 1
+		relative_position_id = SIA_the_king_of_the_white_elephant
+		prerequisite = { focus = SIA_drum_up_irredentism }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.05
+			army_experience = 15
+		}
+	}
+
+	############################
+	#####    Monarchist    	   #
+	############################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	############################
+	#####    DEMOCRATIC    	####
+	############################
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	###############################
+	###		Phibun/Historical   ###
+	###############################
+
+	focus = {
+		id = SIA_phibuns_premiership
+		icon = GFX_focus_SIA_phibuns_premiership
+		x = -1
+		y = 3
+		relative_position_id = SIA_drum_up_irredentism
+		prerequisite = { focus =  SIA_drum_up_irredentism focus = SIA_sell_privy_purse_lands }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = { has_civil_war = no }
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+
+	  		set_politics = {
+	  			ruling_party = fascism
+	  			elections_allowed = yes
+	  		}
+	  		set_party_name = {
+	  			ideology = fascism
+	  			long_name = SIA_neutrality_party_long #This is the military branch being swapped over
+	  			name = SIA_neutrality_party
+	  		}
+
+	  		set_party_name = {
+	  			ideology = neutrality
+	  			long_name = SIA_neutrality_party_royalist_long
+	  			name = SIA_neutrality_party_royalist
+	  		}
+
+	  		promote_character = SIA_plaek_phibunsongkhram
+
+	  		custom_effect_tooltip = newline_tt
+	  		SIA_increase_military_approval = yes
+	  		SIA_decrease_civilian_approval = yes
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+
+
+
+
+
+
+	focus = {
+		id = SIA_siamese_youth_movement
+		icon = GFX_focus_RAJ_military_into_the_workforce
+		x = 6
+		y = 1
+		relative_position_id = SIA_phibuns_premiership
+		prerequisite = { focus =  SIA_phibuns_premiership }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = idea_SIA_yuvachon
+		}
+	}
+
+	focus = {
+		id = SIA_territorial_defense_student
+		icon = GFX_focus_SIA_territorial_defense_student
+		x = 0
+		y = 1
+		relative_position_id = SIA_siamese_youth_movement
+		prerequisite = { focus =  SIA_siamese_youth_movement }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			swap_ideas = { remove_idea = idea_SIA_yuvachon add_idea = idea_SIA_yuvachon_2 }
+			add_manpower = 6000
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = SIA_expand_domestic_arms_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -2
+		y = 1
+		relative_position_id = SIA_phibuns_premiership
+		prerequisite = { focus = SIA_phibuns_premiership }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			SIA_tz_add_military_factory = yes
+			add_tech_bonus = { name = SIA_expand_domestic_arms_workshops bonus = 0.5 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = SIA_look_to_european_fascism
+		icon = GFX_goal_support_fascism
+		x = 0
+		y = 1
+		relative_position_id = SIA_phibuns_premiership
+		prerequisite = { focus = SIA_phibuns_premiership }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_country_leader_trait = dictator2
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.07
+			}
+		}
+	}
+
+	focus = {
+		id = SIA_the_songsuradet_rebellion
+		icon = GFX_focus_SIA_the_songsuradet_rebellion
+		x = -1
+		y = 1
+		relative_position_id = SIA_look_to_european_fascism
+		prerequisite = { focus = SIA_look_to_european_fascism }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			country_event = { id = siam.3 hours = 2 }
+			show_ideas_tooltip = idea_SIA_cemented_control
+		}
+	}
+
+	focus = {
+		id = SIA_sue_the_king_in_exile
+		icon = GFX_focus_generic_court
+		x = -2
+		y = 1
+		relative_position_id = SIA_the_songsuradet_rebellion
+		prerequisite = { focus = SIA_the_songsuradet_rebellion }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_timed_idea = { idea = idea_SIA_sued_king_prajadhipok days = 365 }
+			add_political_power = 45
+		}
+	}
+
+	focus = {
+		id = SIA_suspend_ordinary_legal_procedures
+		icon = GFX_focus_generic_fascist_propaganda
+		x = 2
+		y = 0
+		relative_position_id = SIA_sue_the_king_in_exile
+		prerequisite = { focus = SIA_the_songsuradet_rebellion }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = { has_civil_war = no }
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			if = { limit = { has_idea = idea_SIA_cemented_control } swap_ideas = { remove_idea = idea_SIA_cemented_control add_idea = idea_SIA_cemented_control_2 } } else = { add_ideas = idea_SIA_cemented_control_2 }
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = SIA_the_duty_of_the_thai_people_during_the_war_act
+		icon = GFX_focus_SIA_the_duty_of_the_thai_people_during_the_war_act
+		x = -1
+		y = 1
+		relative_position_id = SIA_suspend_ordinary_legal_procedures
+		prerequisite = { focus = SIA_suspend_ordinary_legal_procedures }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = { has_idea = idea_SIA_cemented_control_2 }
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			swap_ideas = { remove_idea = idea_SIA_cemented_control_2 add_idea = idea_SIA_cemented_control_3 }
+			add_war_support = 0.05
+		}
+	}
+
+#	focus = {
+#		id = SIA_recognize_manchukuo
+#		icon = GFX_focus_PLACEHOLDER
+#		x = 2
+#		y = 0
+#		relative_position_id = SIA_the_duty_of_the_thai_people_during_the_war_act
+#		prerequisite = { focus = SIA_suspend_ordinary_legal_procedures }
+#		#mutually_exclusive = { focus =  }
+#		cost = 5
+#		ai_will_do = {
+#			factor = 10
+#		}
+#		available = {
+#		}
+#		#allow_branch = {
+#		#}
+#		search_filters = { }
+#
+#		completion_reward = {
+#			custom_effect_tooltip = "CM_TODO"
+#		}
+#	}
+
+	focus = {
+		id = SIA_press_censorship
+		icon = GFX_focus_generic_radio_communication
+		x = 1
+		y = 1
+		relative_position_id = SIA_suspend_ordinary_legal_procedures
+		prerequisite = { focus = SIA_suspend_ordinary_legal_procedures }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = SIA_department_of_publicity
+		icon = GFX_focus_ARG_keep_it_in_the_party
+		x = 3
+		y = 1
+		relative_position_id = SIA_look_to_european_fascism
+		prerequisite = { focus = SIA_look_to_european_fascism }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.05
+			}
+			add_political_power = 50
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = SIA_thai_cultural_mandates
+		icon = GFX_focus_SIA_thai_cultural_mandates
+		x = -1
+		y = 1
+		relative_position_id = SIA_department_of_publicity
+		prerequisite = { focus = SIA_department_of_publicity }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = SIA_thai_cultural_mandates_tt
+
+			custom_effect_tooltip = newline_tt
+			unlock_decision_tooltip = {
+				decision = SIA_mandate_1
+				show_effect_tooltip = yes # default is no
+				show_modifiers = yes # default is no
+			}
+
+		}
+	}
+
+	focus = {
+		id = SIA_relocate_the_capital_to_phetchabun
+		icon = GFX_focus_prc_infiltration
+		x = 0
+		y = 1
+		relative_position_id = SIA_thai_cultural_mandates
+		prerequisite = { focus = SIA_thai_cultural_mandates }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			controls_province = 10398
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_victory_points = { province = 10398 value = 3 }
+			289 = { if = { limit = { is_owned_by = ROOT is_controlled_by = ROOT } add_building_construction = { type = bunker province = 10398 level = 2 instant_build = yes } } }
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = SIA_radio_propaganda
+		icon = GFX_focus_SWE_radiotjanst # A thousand radios
+		x = 1
+		y = 1
+		relative_position_id = SIA_department_of_publicity
+		prerequisite = { focus = SIA_department_of_publicity }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { has_tech = electronic_mechanical_engineering }
+				}
+
+				set_technology = {
+					electronic_mechanical_engineering = 1
+					popup = no
+				}
+			}
+
+			if = {
+				limit = {
+					NOT = { has_tech = radio }
+				}
+
+				set_technology = {
+					radio = 1
+					popup = no
+				}
+			}
+			add_ideas = SIA_radio_propaganda
+		}
+	}
+
+	focus = {
+		id = SIA_sala_chaloem_thai_movie_theater
+		icon = GFX_focus_SIA_sala_chaloem_thai_movie_theater
+		x = 0
+		y = 1
+		relative_position_id = SIA_radio_propaganda
+		prerequisite = { focus = SIA_radio_propaganda }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = SIA_sala_chaloem_thai_movie_theater_tt
+			unlock_decision_tooltip = {
+				decision = SIA_thai_soldiers_blood
+				show_effect_tooltip = yes # default is no
+				show_modifiers = yes # default is no
+			}
+		}
+	}
+
+	####################
+	###	Expansionism ###
+	####################
+
+	focus = {
+		id =  SIA_pan_thaiism
+		icon = GFX_focus_SIA_pan_thaiism
+		x = 2
+		y = 7
+		relative_position_id = SIA_the_khana_ratsadon
+		prerequisite = { focus = SIA_phibuns_premiership }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 25
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = idea_SIA_pan_thaiism
+		}
+	}
+
+	focus = {
+		id = SIA_retake_lost_british_states
+		icon = GFX_focus_SIA_retake_lost_british_states
+		x = -4
+		y = 1
+		relative_position_id = SIA_pan_thaiism
+		prerequisite = { focus = SIA_pan_thaiism }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 15
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			724 = { if = { limit = { is_owned_by = ROOT is_controlled_by = ROOT } add_building_construction = { type = bunker province = 7236 level = 2 instant_build = yes } } }
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = SIA_recover_indochina
+		icon = GFX_focus_SIA_recover_indochina
+		x = 2
+		y = 0
+		relative_position_id = SIA_retake_lost_british_states
+		prerequisite = { focus = SIA_pan_thaiism }
+		cost = 5
+		ai_will_do = {
+			factor = 15
+		}
+
+		#allow_branch = {
+		#}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			868 = { if = { limit = { is_owned_by = ROOT is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			army_experience = 20
+		}
+	}
+
+		focus = {
+		id = SIA_demand_the_return_of_lost_territory
+		icon = GFX_goal_demand_sudetenland
+		x = 2
+		y = 0
+		relative_position_id = SIA_recover_indochina
+		prerequisite = { focus = SIA_pan_thaiism }
+
+		cost = 5
+		ai_will_do = {
+			factor = 15
+		}
+
+		#allow_branch = {
+		#}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 6000
+		}
+	}
+
+	focus = {
+		id = SIA_the_greater_thai_empire
+		icon = GFX_focus_SIA_the_greater_thai_empire
+		x = 1
+		y = 1
+		relative_position_id = SIA_recover_indochina
+		prerequisite = { focus = SIA_recover_indochina focus = SIA_demand_the_return_of_lost_territory }
+		#mutually_exclusive = { focus = }
+		cost = 5
+		ai_will_do = {
+			factor = 100
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_national_modernization
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = SIA_crack_down_of_foreign_merchants
+		icon = GFX_focus_SIA_crack_down_of_foreign_merchants
+		x = 4
+		y = 0
+		relative_position_id = SIA_demand_the_return_of_lost_territory
+		prerequisite = { focus = SIA_pan_thaiism }
+		#mutually_exclusive = { focus = }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_political_power = 60
+			add_ideas = idea_SIA_tz_domestic_trade
+		}
+	}
+
+	focus = {
+		id = SIA_royal_palace_bureau_directive_no_1523
+		icon = GFX_focus_generic_money_for_equipment
+		x = 0
+		y = 1
+		relative_position_id = SIA_crack_down_of_foreign_merchants
+		prerequisite = { focus = SIA_crack_down_of_foreign_merchants }
+		#mutually_exclusive = { focus = }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_tech_bonus = { name = SIA_royal_palace_bureau_directive_no_1523 bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = SIA_end_factionalism
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 1
+		relative_position_id = SIA_royal_palace_bureau_directive_no_1523
+		prerequisite = { focus = SIA_royal_palace_bureau_directive_no_1523 }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			NOT = { has_country_flag = SIA_turn_off_the_khana_ratsadon }
+			custom_trigger_tooltip = {
+				tooltip = SIA_end_factionalism_available_tt
+				has_country_flag = SIA_factionalism_overcome
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = SIA_end_factionalism_tt
+			custom_effect_tooltip = newline_tt
+
+			set_country_flag = SIA_turn_off_the_khana_ratsadon
+
+			# Both wings should be at full support per the mission, but guard against a late drop.
+			if = {
+				limit = { has_idea = idea_SIA_military_full_support }
+				remove_ideas = idea_SIA_military_full_support
+			}
+			else_if = {
+				limit = { has_idea = idea_SIA_military_slight_support }
+				remove_ideas = idea_SIA_military_slight_support
+			}
+			else_if = {
+				limit = { has_idea = idea_SIA_military_neutral }
+				remove_ideas = idea_SIA_military_neutral
+			}
+			else_if = {
+				limit = { has_idea = idea_SIA_military_opposition }
+				remove_ideas = idea_SIA_military_opposition
+			}
+			else_if = {
+				limit = { has_idea = idea_SIA_military_rebellious }
+				remove_ideas = idea_SIA_military_rebellious
+			}
+
+			if = {
+				limit = { has_idea = idea_SIA_civilian_full_support }
+				remove_ideas = idea_SIA_civilian_full_support
+			}
+			else_if = {
+				limit = { has_idea = idea_SIA_civilian_slight_support }
+				remove_ideas = idea_SIA_civilian_slight_support
+			}
+			else_if = {
+				limit = { has_idea = idea_SIA_civilian_neutral }
+				remove_ideas = idea_SIA_civilian_neutral
+			}
+			else_if = {
+				limit = { has_idea = idea_SIA_civilian_opposition }
+				remove_ideas = idea_SIA_civilian_opposition
+			}
+			else_if = {
+				limit = { has_idea = idea_SIA_civilian_rebellious }
+				remove_ideas = idea_SIA_civilian_rebellious
+			}
+			custom_effect_tooltip = newline_tt
+			add_ideas = idea_SIA_unified_khana_ratsadon
+		}
+	}
+
+	################################
+	###	Develop Greater Thailand ###
+	################################
+
+	focus = {
+		id = SIA_new_territories_administration
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 1
+		y = 1
+		relative_position_id = SIA_retake_lost_british_states
+		prerequisite = { focus = SIA_retake_lost_british_states focus = SIA_recover_indochina focus = SIA_demand_the_return_of_lost_territory }
+		#mutually_exclusive = { focus = }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = { any_owned_state = { is_core_of = ROOT is_controlled_by = ROOT } }
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			custom_effect_tooltip = SIA_tz_provincial_program_tt
+			add_political_power = 40
+		}
+	}
+
+	###############################
+	###			Economy			###
+	###############################
+
+		focus = {
+		id = SIA_industrialization_drive
+		icon = GFX_focus_generic_industry_1
+		prerequisite = { focus = SIA_the_khana_ratsadon }
+		x = 29
+		y = 0
+		relative_position_id = SIA_the_khana_ratsadon
+		#prerequisite = { focus = SIA_for_the_preservation_of_siamese_independence }
+		#mutually_exclusive = { focus = SIA_for_the_preservation_of_siamese_independence }
+		cost = 5
+		ai_will_do = {
+			factor = 15
+		}
+
+		#allow_branch = {
+		#}
+
+        offset = {
+            x = 4
+            y = 0
+            trigger = {
+                has_game_rule = {
+                    rule = obsolete_focus_branches_visibility
+                    option = HIDE
+                }
+                has_completed_focus = SIA_phibuns_premiership
+            }
+        }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			SIA_tz_add_civilian_factory = yes
+			SIA_tz_add_civilian_factory = yes
+		}
+	}
+
+	focus = {
+		id = SIA_asian_financial_compact
+		icon = GFX_focus_generic_monetary_union
+		x = -4
+		y = 1
+		relative_position_id = SIA_industrialization_drive
+		prerequisite = { focus = SIA_industrialization_drive }
+		mutually_exclusive = { focus = SIA_revision_of_unequal_treaties }
+		cost = 5
+		ai_will_do = {
+			factor = 15
+		}
+		available = {
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = { has_completed_focus = SIA_revision_of_unequal_treaties }
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			SIA_tz_add_civilian_factory = yes
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
 				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = { name = SIA_asian_financial_compact bonus = 0.5 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = SIA_revision_of_unequal_treaties
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 8
+		y = 0
+		relative_position_id = SIA_asian_financial_compact
+		prerequisite = { focus = SIA_industrialization_drive }
+		mutually_exclusive = { focus = SIA_asian_financial_compact }
+		cost = 5
+		ai_will_do = {
+			factor = 15
+		}
+		available = {
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = { has_completed_focus = SIA_asian_financial_compact }
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SIA_renegotiate_teak_control
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 2
+		y = 1
+		relative_position_id = SIA_asian_financial_compact
+		prerequisite = { focus = SIA_asian_financial_compact focus = SIA_revision_of_unequal_treaties }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			controls_state = 869
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			869 = { if = { limit = { is_owned_by = ROOT is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = SIA_a_fledgling_tobacco_industry
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 2
+		y = 0
+		relative_position_id = SIA_renegotiate_teak_control
+		prerequisite = { focus = SIA_asian_financial_compact focus = SIA_revision_of_unequal_treaties }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			SIA_tz_add_civilian_factory = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = SIA_all_weather_roads
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 2
+		y = 0
+		relative_position_id = SIA_a_fledgling_tobacco_industry
+		prerequisite = { focus = SIA_asian_financial_compact focus = SIA_revision_of_unequal_treaties }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					infrastructure < 5
+				}
+				prioritize = { 289 868 } #optional: to pick those states first if they fulfill the limit
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
-					type = industrial_complex
-					level = 2
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					infrastructure < 5
+				}
+				prioritize = { 289 868 } #optional: to pick those states first if they fulfill the limit
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1191,43 +1355,918 @@ technology = improved_medium_airframe
 	}
 
 	focus = {
-		id = sia_nuclear_effort
-		icon = GFX_focus_wonderweapons
-		prerequisite = { focus = sia_infrastructure_effort_2 }
-		x = -2
-		y = 1
-		relative_position_id = sia_infrastructure_effort_2
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = nuclear_bonus
-				ahead_reduction = 2
-				category = nuclear
+		id = SIA_the_bank_of_siam
+		icon = GFX_focus_spa_the_spanish_miracle
+		x = -1
+		y = 2
+		relative_position_id = SIA_asian_financial_compact
+		prerequisite = { focus = SIA_asian_financial_compact focus = SIA_revision_of_unequal_treaties }
+		mutually_exclusive = { focus = SIA_thai_rice_company }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = { has_completed_focus = SIA_thai_rice_company }
 			}
 		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
+		completion_reward = {
+			SIA_tz_add_civilian_factory = yes
+			add_ideas = idea_SIA_bank_of_siam
+		}
+	}
+
+	focus = {
+		id = SIA_thai_rice_company
+		icon = GFX_focus_SIA_thai_rice_company
+		x = 2
+		y = 2
+		relative_position_id = SIA_revision_of_unequal_treaties
+		prerequisite = { focus = SIA_asian_financial_compact focus = SIA_revision_of_unequal_treaties }
+		mutually_exclusive = { focus = SIA_the_bank_of_siam }
+		cost = 5
 		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0.25
-				always = yes
+			factor = 10
+		}
+		available = {
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = { has_completed_focus = SIA_the_bank_of_siam }
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			SIA_tz_add_civilian_factory = yes
+			add_ideas = idea_SIA_thai_rice_company
+		}
+	}
+
+	focus = {
+		id = SIA_send_bureaucrats_abroad
+		icon = GFX_goal_generic_positive_trade_relations
+		x = -2
+		y = 1
+		relative_position_id = SIA_the_bank_of_siam
+		prerequisite = { focus = SIA_the_bank_of_siam }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_tech_bonus = { name = SIA_send_bureaucrats_abroad bonus = 0.5 uses = 1 category = electronics }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = SIA_baht_stabilization_act
+		icon = GFX_focus_generic_currency_reforms
+		x = 2
+		y = 0
+		relative_position_id = SIA_send_bureaucrats_abroad
+		prerequisite = { focus = SIA_the_bank_of_siam }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = SIA_siamese_development_cooperative
+		icon = GFX_focus_generic_low_cost_housing
+		x = 2
+		y = 0
+		relative_position_id = SIA_baht_stabilization_act
+		prerequisite = { focus = SIA_the_bank_of_siam }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			SIA_tz_add_civilian_factory = yes
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = SIA_boon_rawd_brewery
+		icon = GFX_focus_SIA_boon_rawd_brewery
+		x = 2
+		y = 1
+		relative_position_id = SIA_siamese_development_cooperative
+		prerequisite = { focus = SIA_siamese_development_cooperative focus = SIA_reduction_of_agricultural_yield_taxes}
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			SIA_tz_add_civilian_factory = yes
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = SIA_siam_cement_group
+		icon = GFX_goal_generic_construct_civilian
+		x = 2
+		y = 0
+		relative_position_id = SIA_boon_rawd_brewery
+		prerequisite = { focus = SIA_siamese_development_cooperative focus = SIA_reduction_of_agricultural_yield_taxes }
+
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			SIA_tz_add_civilian_factory = yes
+			SIA_tz_add_civilian_factory = yes
+			add_tech_bonus = { name = SIA_siam_cement_group bonus = 0.5 uses = 1 category = construction_tech }
+		}
+	}
+
+	focus = {
+		id = SIA_national_savings_bond
+		icon = GFX_focus_SWI_issue_war_bonds
+		x = 0
+		y = 1
+		relative_position_id = SIA_baht_stabilization_act
+		prerequisite = { focus = SIA_baht_stabilization_act focus = SIA_siamese_development_cooperative focus = SIA_send_bureaucrats_abroad }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_political_power = 75
+			add_ideas = idea_SIA_nsb_volunteer_only
+		}
+	}
+
+	focus = {
+		id = SIA_deficit_spending
+		icon = GFX_focus_generic_economic_recovery
+		x = 0
+		y = 1
+		relative_position_id = SIA_national_savings_bond
+		prerequisite = { focus = SIA_national_savings_bond }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_timed_idea = { idea = idea_SIA_revision_of_unequal_treaties days = 365 }
+		}
+	}
+
+	focus = {
+		id = SIA_acquire_light_tools
+		icon = GFX_goal_generic_production2
+		x = -2
+		y = 1
+		relative_position_id = SIA_deficit_spending
+		prerequisite = { focus = SIA_deficit_spending }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			SIA_tz_add_military_factory = yes
+			add_tech_bonus = { name = SIA_acquire_light_tools bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = SIA_railway_and_port_extensions
+		icon = GFX_focus_SWE_italian_destroyers
+		x = 4
+		y = 0
+		relative_position_id = SIA_acquire_light_tools
+		prerequisite = { focus = SIA_deficit_spending }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			289 = { is_owned_and_controlled_by = ROOT }
+			controls_province = 7408
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			289 = {
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					instant_build = yes
+					province = 7408
+				}
+			}
+
+			random_core_state = {
+				limit = {
+					is_coastal = yes
+					is_controlled_by = ROOT
+					infrastructure < 5
+				}
+				prioritize = { 289 }
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+
+				}
+
+				add_extra_state_shared_building_slots = 2
+			}
+
+			if = {
+				limit = { 724 = { is_owned_and_controlled_by = ROOT } }
+				724 = {
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = 12230
+					}
+					add_extra_state_shared_building_slots = 2
+				}
+			}
+
+			random_core_state = {
+				limit = {
+					is_coastal = yes
+					is_controlled_by = ROOT
+					infrastructure < 5
+				}
+				prioritize = { 724 }
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+
+				}
 			}
 		}
 	}
 
 	focus = {
-		id = sia_extra_tech_slot
-		icon = GFX_focus_research
-		prerequisite = { focus = sia_infrastructure_effort_2 }
+		id = SIA_mechanization_of_agriculture
+		icon = GFX_focus_generic_modernizing_agriculture
+		x = -1
+		y = 1
+		relative_position_id = SIA_acquire_light_tools
+		prerequisite = { focus = SIA_acquire_light_tools }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 20
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = { name = SIA_mechanization_of_agriculture bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = SIA_irrigation
+		icon = GFX_focus_SIA_irrigation
+		x = 2
+		y = 0
+		relative_position_id = SIA_mechanization_of_agriculture
+		prerequisite = { focus = SIA_acquire_light_tools }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 20
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = ROOT is_controlled_by = ROOT }
+				add_dynamic_modifier = { modifier = idea_SIA_irrigation }
+			}
+		}
+	}
+
+	focus = {
+		id = SIA_chemical_imports
+		icon = GFX_focus_SIA_chemical_imports
+		x = 3
+		y = 0
+		relative_position_id = SIA_irrigation
+		prerequisite = { focus = SIA_railway_and_port_extensions }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_tech_bonus = { name = SIA_chemical_imports bonus = 0.5 uses = 1 category = industry }
+			add_ideas = idea_SIA_tz_agricultural_chemistry
+		}
+	}
+
+	focus = {
+		id = SIA_foreign_currency_exchange
+		icon = GFX_focus_generic_self_management
 		x = 0
 		y = 1
-		relative_position_id = sia_infrastructure_effort_2
-		cost = 10
+		relative_position_id = SIA_mechanization_of_agriculture
+		prerequisite = { focus = SIA_mechanization_of_agriculture }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 30
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
 
-		available_if_capitulated = yes
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = idea_SIA_bank_of_siam
+				add_idea = idea_SIA_bank_of_siam_2
+			}
+		}
+	}
+
+	focus = {
+		id = SIA_farmers_into_the_city
+		icon = GFX_focus_SWE_landsverk
+		x = 2
+		y = 0
+		relative_position_id = SIA_foreign_currency_exchange
+		prerequisite = { focus = SIA_irrigation  }
+		prerequisite = {focus = SIA_mechanization_of_agriculture }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 20
+		}
+		available = { controls_state = 289 }
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			289 = { if = { limit = { is_owned_by = ROOT is_controlled_by = ROOT } add_dynamic_modifier = { modifier = idea_SIA_farmers_moving_to_bangkok_good } } }
+			add_political_power = 30
+		}
+	}
+
+	focus = {
+		id = SIA_textile_mills
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 3
+		y = 1
+		relative_position_id = SIA_farmers_into_the_city
+		prerequisite = { focus = SIA_farmers_into_the_city }
+		prerequisite = { focus = SIA_chemical_imports }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 20
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			SIA_tz_add_civilian_factory = yes
+		}
+	}
+
+	focus = {
+		id = SIA_public_credit
+		icon = GFX_focus_usa_reestablish_the_gold_standard
+		x = 0
+		y = 1
+		relative_position_id = SIA_foreign_currency_exchange
+		prerequisite = { focus = SIA_foreign_currency_exchange }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 20
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = SIA_a_modern_economy
+		icon = GFX_focus_SIA_a_modern_economy
+		x = 3
+		y = 1
+		relative_position_id = SIA_public_credit
+		prerequisite = { focus = SIA_public_credit }
+		prerequisite = { focus = SIA_textile_mills }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 40
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_modern_economy
+			add_tech_bonus = { name = SIA_a_modern_economy bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = SIA_reduction_of_agricultural_yield_taxes
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = -2
+		y = 1
+		relative_position_id = SIA_thai_rice_company
+		prerequisite = { focus = SIA_thai_rice_company }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = SIA_diversity_foreign_reserves
+		icon = GFX_focus_ARG_anti_corruption_policies
+		x = 2
+		y = 1
+		relative_position_id = SIA_thai_rice_company
+		prerequisite = { focus = SIA_thai_rice_company }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+
+		completion_reward = {
+			SIA_tz_add_military_factory = yes
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = SIA_contingency_funds
+		icon = GFX_focus_mex_privatisation
+		x = 0
+		y = 2
+		relative_position_id = SIA_diversity_foreign_reserves
+		prerequisite = { focus = SIA_diversity_foreign_reserves }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+
+		enable_automatic_bypass = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 50
+			custom_effect_tooltip = SIA_tz_contingency_program_tt
+		}
+	}
+
+	focus = {
+		id = SIA_fuel_oil_act
+		icon = GFX_focus_generic_resource_extraction
+		x = 2
+		y = 1
+		relative_position_id = SIA_contingency_funds
+		prerequisite = { focus = SIA_contingency_funds }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = SIA_vanich_pananont
+			if = {
+				limit = {
+					NOT = { has_tech = fuel_silos }
+				}
+
+				set_technology = { fuel_silos = 1 popup = no }
+
+				effect_tooltip = { #Tooltip doesn't appear if fuel silos isn't unlocked with free_building_slots...
+					random_core_state = {
+						limit = {
+							is_controlled_by = ROOT
+						}
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = fuel_silo
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+			}
+
+			random_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					free_building_slots = {
+						building = fuel_silo
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+			}
+
+			add_tech_bonus = {
+				name = SIA_fuel_oil_act
+				bonus = 0.5
+				uses = 1
+				category = synth_resources
+			}
+
+			if = {
+				limit = {
+					has_dlc = "By Blood Alone"
+				}
+				add_tech_bonus = {
+					name = SIA_fuel_oil_act
+					bonus = 0.5
+					uses = 1
+					category = cat_air_engine
+				}
+			}
+
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				add_tech_bonus = {
+					name = SIA_fuel_oil_act
+					bonus = 0.5
+					uses = 1
+					category = tank_modules
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SIA_siam_electricity_company
+		icon = GFX_focus_ARG_develop_the_electricity_sector
+		x = 2
+		y = 0
+		relative_position_id = SIA_fuel_oil_act
+		prerequisite = { focus = SIA_contingency_funds }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = { name = SIA_siam_electricity_company bonus = 0.5 uses = 1 category = electronics }
+			add_ideas = idea_SIA_tz_electricity
+		}
+	}
+
+	focus = {
+		id = SIA_revise_the_taxation_system
+		icon = GFX_focus_generic_price_controls
+		x = 0
+		y = 1
+		relative_position_id = SIA_reduction_of_agricultural_yield_taxes
+		prerequisite = { focus = SIA_reduction_of_agricultural_yield_taxes }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_political_power = 65
+			add_stability = 0.05
+		}
+	}
+
+ 	focus = {
+		id = SIA_census_the_hill_tribes
+		icon = GFX_focus_ETH_freedom_at_gunpoint
+		x = 0
+		y = 1
+		relative_position_id = SIA_revise_the_taxation_system
+		prerequisite = { focus = SIA_revise_the_taxation_system }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+
+			# Est 861454 Hill Tribe population in 2002
+			# average population compound growth rate in Thailand between 2002 - 1960 was 2.10% for data that is available
+			# so 861.454 / (1.021^62) ≈ 237.485
+			# Half of those being women and werent allowed to serve during WW2 - The Hill Tribe Welfare Division's 2002 tabulation puts the ratio at 100.85:100 = 119.245 males
+			# https://doi.org/ 10.22624/AIMS/iSTEAMS-2019/V18N1P7 gives approx 33.2%+- of men in the pyramid, (assuming 18-60 all adult-serve). Skipping mobilization laws factor for simplicity yields
+			# 119245*0.332 = 39589~=40000
+
+			add_manpower = 40000
+		}
+	}
+
+	focus = {
+		id = SIA_increase_rice_exports
+		icon = GFX_focus_generic_farmland
+		x = 2
+		y = 0
+		relative_position_id = SIA_revise_the_taxation_system
+		prerequisite = { focus = SIA_reduction_of_agricultural_yield_taxes }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = idea_SIA_thai_rice_company
+		}
+	}
+
+	focus = {
+		id = SIA_pad_thai
+		icon = GFX_focus_SIA_pad_thai
+		x = 0
+		y = 1
+		relative_position_id = SIA_thai_rice_company
+		prerequisite = { focus = SIA_thai_rice_company }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = 0.05
+			add_political_power = 150
+		}
+	}
+
+	focus = {
+		id = SIA_rice_husk_steam_turbines
+		icon = GFX_focus_SIA_rice_husk_steam_turbines
+		x = 0
+		y = 1
+		relative_position_id = SIA_fuel_oil_act
+		prerequisite = { focus = SIA_fuel_oil_act }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_steam_turbines
+			add_tech_bonus = { name = SIA_rice_husk_steam_turbines bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = SIA_domestic_tin_smelters
+		icon = GFX_focus_GER_factories_for_resources
+		x = 0
+		y = 1
+		relative_position_id = SIA_siam_electricity_company
+		prerequisite = { focus = SIA_siam_electricity_company }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			724 = { if = { limit = { is_owned_by = ROOT is_controlled_by = ROOT } add_resource = { type = tungsten amount = 5 } } }
+			add_tech_bonus = { name = SIA_domestic_tin_smelters bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = SIA_use_ships_as_generators
+		icon = GFX_focus_SIA_use_ships_as_generators
+		x = 1
+		y = 1
+		relative_position_id = SIA_rice_husk_steam_turbines
+		prerequisite = { focus = SIA_domestic_tin_smelters focus = SIA_rice_husk_steam_turbines }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_auxiliary_power
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = SIA_kasetsart_university
+		icon = GFX_focus_research
+		x = 4
+		y = 1
+		relative_position_id = SIA_railway_and_port_extensions
+		prerequisite = { focus = SIA_railway_and_port_extensions focus = SIA_prepare_for_the_next_blockade }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 40
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
 			add_research_slot = 1
@@ -1235,196 +2274,979 @@ technology = improved_medium_airframe
 	}
 
 	focus = {
-		id = sia_secret_weapons
-		icon = GFX_goal_generic_secret_weapon
-		prerequisite = { focus = sia_infrastructure_effort_2 }
-		x = 2
-		y = 1
-		relative_position_id = sia_infrastructure_effort_2
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = secret_bonus
-				bonus = 1.0
-				uses = 4
-				category = electronics
-				category = rocketry
-			}
-		}
-
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0.25
-				always = yes
-			}
-		}
-	}
-
-	focus = {
-		id = sia_political_effort
-		icon = GFX_goal_generic_demand_territory
-		x = 17
-		y = 0
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_political_power = 120
-		}
-	}
-
-	focus = {
-		id = sia_collectivist_ethos
-		icon = GFX_goal_support_fascism #icon = GFX_goal_tripartite_pact
-		prerequisite = { focus = sia_political_effort }
-		available = {
-			OR = {
-				has_government = fascism
-				has_government = communism
-				has_government = neutrality
-			}
-		}
+		id = SIA_mahidol_university
+		icon = GFX_focus_research
 		x = 0
 		y = 1
-		relative_position_id = sia_political_effort
-		cost = 10
+		relative_position_id = SIA_kasetsart_university
+		prerequisite = { focus = SIA_kasetsart_university }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 40
+		}
+		available = { num_of_factories > 12 }
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_RESEARCH }
 
-		available_if_capitulated = yes
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = SIA_prepare_for_the_next_blockade
+		icon = GFX_focus_generic_cruiser_submarines
+		x = -2
+		y = 1
+		relative_position_id = SIA_contingency_funds
+		prerequisite = { focus = SIA_contingency_funds }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			any_controlled_state = {
+				is_coastal = yes
+				is_owned_by = ROOT
+			}
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_shipping_reserves
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = SIA_domestic_arms_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 0
+		relative_position_id = SIA_prepare_for_the_next_blockade
+		prerequisite = { focus = SIA_contingency_funds }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			SIA_tz_add_military_factory = yes
+			SIA_tz_add_military_factory = yes
+			add_tech_bonus = { name = SIA_domestic_arms_industry bonus = 0.5 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = SIA_war_material_substitutions
+		icon = GFX_focus_GER_factories_for_resources
+		x = 0
+		y = 1
+		relative_position_id = SIA_prepare_for_the_next_blockade
+		prerequisite = { focus = SIA_prepare_for_the_next_blockade focus = SIA_domestic_arms_industry }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = { name = SIA_war_material_substitutions bonus = 0.5 uses = 1 category = industry }
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = SIA_royal_thai_ordnance_factory
+		icon = GFX_focus_CONGO_copper_cartridges
+		x = 2
+		y = 0
+		relative_position_id = SIA_war_material_substitutions
+		prerequisite = { focus = SIA_domestic_arms_industry focus = SIA_prepare_for_the_next_blockade }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			SIA_tz_add_military_factory = yes
+			SIA_tz_add_military_factory = yes
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = SIA_built_to_withstand_every_flame
+		icon = GFX_focus_SIA_built_to_withstand_every_flame
+		x = 1
+		y = 1
+		relative_position_id = SIA_war_material_substitutions
+		prerequisite = { focus = SIA_war_material_substitutions }
+		prerequisite = { focus = SIA_royal_thai_ordnance_factory  }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
+
+		completion_reward = {
+			add_tech_bonus = { name = SIA_built_to_withstand_every_flame bonus = 0.5 uses = 1 category = industry }
+			add_ideas = idea_SIA_tz_industrial_reserves
+		}
+	}
+
+	################
+	###   ARMY   ###
+	################
+
+	focus = {
+		id = SIA_the_army_of_siam
+		icon = GFX_focus_SIA_army_of_siam
+		x = 18
+		y = 0
+		relative_position_id = SIA_industrialization_drive
+		#prerequisite = { focus = }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			set_variable = { SIA_army_of_siam_supply_consumption_factor = -0.05 }
+			add_dynamic_modifier = { modifier = idea_SIA_the_army_of_siam }
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = SIA_plan_for_a_short_war
+		icon = GFX_focus_SIA_prepare_for_a_short_war
+		x = -2
+		y = 1
+		relative_position_id = SIA_the_army_of_siam
+		prerequisite = { focus = SIA_the_army_of_siam }
+		mutually_exclusive = { focus = SIA_intermediate_war_preparation focus = SIA_prepare_for_a_long_war }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_offensive_doctrine
+			army_experience = 20
+			add_doctrine_cost_reduction = { name = land_doc_bonus cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = SIA_intermediate_war_preparation
+		icon = GFX_focus_SIA_intermediate_war_preparation
+		x = 2
+		y = 0
+		relative_position_id = SIA_plan_for_a_short_war
+		prerequisite = { focus = SIA_the_army_of_siam }
+		mutually_exclusive = { focus = SIA_plan_for_a_short_war focus = SIA_prepare_for_a_long_war }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_balanced_doctrine
+			army_experience = 20
+			add_doctrine_cost_reduction = { name = land_doc_bonus cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = SIA_prepare_for_a_long_war
+		icon = GFX_focus_SIA_prepare_for_a_long_war
+		x = 2
+		y = 0
+		relative_position_id = SIA_intermediate_war_preparation
+		prerequisite = { focus = SIA_the_army_of_siam }
+		mutually_exclusive = { focus = SIA_plan_for_a_short_war focus = SIA_intermediate_war_preparation }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_defensive_doctrine
+			army_experience = 20
+			add_doctrine_cost_reduction = { name = land_doc_bonus cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = SIA_specialized_warfare
+		icon = GFX_focus_GER_afrikakorps
+		x = -2
+		y = 0
+		relative_position_id = SIA_plan_for_a_short_war
+		prerequisite = { focus = SIA_the_army_of_siam }
+		mutually_exclusive = { focus = SIA_artillery_reigns_supreme }
+		cost = 5
+		ai_will_do = {
+			factor = 15
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			army_experience = 20
+			add_doctrine_cost_reduction = { name = land_doc_bonus cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			custom_effect_tooltip = idea_SIA_the_army_of_siam_tt
+			add_to_variable = { SIA_army_of_siam_supply_consumption_factor = -0.03 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { SIA_army_of_siam_no_supply_grace = 30 tooltip = SIA_no_supply_grace_tt }
+			add_to_variable = { SIA_army_of_siam_land_night_attack = 0.10 tooltip = land_night_attack_tt }
+			add_tech_bonus = { name = SIA_steel_arteries bonus = 0.5 uses = 1 category = industry }
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = SIA_artillery_reigns_supreme
+		icon = GFX_focus_SWE_let_fly_all_guns
+		x = -2
+		y = 0
+		relative_position_id = SIA_specialized_warfare
+		prerequisite = { focus = SIA_the_army_of_siam }
+		mutually_exclusive = { focus = SIA_specialized_warfare }
+		cost = 5
+		ai_will_do = {
+			factor = 20
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = { name = SIA_artillery_reigns_supreme bonus = 0.5 uses = 2 category = artillery }
+			add_tech_bonus = { name = SIA_the_thunder_at_the_gates bonus = 0.5 uses = 2 category = artillery }
+			add_tech_bonus = { name = SIA_steel_arteries bonus = 0.5 uses = 1 category = industry }
+			add_command_power = 20
+			army_experience = 45
+		}
+	}
+	focus = {
+		id = SIA_prepare_northern_infrastructure_for_war
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 0
+		y = 1
+		relative_position_id = SIA_intermediate_war_preparation
+		prerequisite = { focus = SIA_plan_for_a_short_war focus = SIA_intermediate_war_preparation focus = SIA_prepare_for_a_long_war }
+		#mutually_exclusive = { }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			869 = { if = { limit = { is_owned_by = ROOT is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			868 = { if = { limit = { is_owned_by = ROOT is_controlled_by = ROOT } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = SIA_yield_the_air_war
+		icon = GFX_goal_generic_radar
+		x = -2
+		y = 2
+		relative_position_id = SIA_prepare_northern_infrastructure_for_war
+		prerequisite = { focus = SIA_prepare_northern_infrastructure_for_war }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_tech_bonus = { name = SIA_yield_the_air_war bonus = 0.5 uses = 1 category = artillery }
+			add_to_variable = { SIA_army_of_siam_cas_damage_reduction = 0.05 }
+			army_experience = 10
+		}
+	}
 
 
+
+
+
+
+	### Defensive air path (Air Defense of the Kra) ###
+
+
+	### Offensive air path (mutually exclusive with the Kra defensive path) ###
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	focus = {
+		id = SIA_unconventional_tank_construction
+		icon = GFX_focus_generic_tank_assembly
+		x = 53
+		y = 4
+		prerequisite = { focus = SIA_royal_armored_corps }
+		mutually_exclusive = { focus = SIA_conventional_tank_construction }
+		cost = 5
+		ai_will_do = {
+			factor = 20
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_tech_bonus = { name = SIA_unconventional_tank_construction bonus = 0.5 uses = 1 category = armor }
+			add_tech_bonus = { name = SIA_jungle_armor bonus = 0.5 uses = 1 category = armor }
+			add_doctrine_cost_reduction = { name = land_doc_bonus cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			add_tech_bonus = { name = SIA_tankettes bonus = 0.5 uses = 1 category = armor }
+			army_experience = 70
+		}
+	}
+
+	focus = {
+		id = SIA_conventional_tank_construction
+		icon = GFX_focus_generic_tank_production
+		x = 55
+		y = 4
+		prerequisite = { focus = SIA_royal_armored_corps }
+		mutually_exclusive = { focus = SIA_unconventional_tank_construction }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_tech_bonus = { name = SIA_conventional_tank_construction bonus = 0.5 uses = 1 category = armor }
+			add_tech_bonus = { name = SIA_reverse_engineer_allied_tanks bonus = 0.5 uses = 2 category = armor }
+			add_tech_bonus = { name = SIA_tankettes bonus = 0.5 uses = 1 category = armor }
+			army_experience = 50
+		}
+	}
+
+
+
+
+
+	#########################
+	###   Submit or Die   ###
+	#########################
+
+	focus = {
+		id = SIA_reluctant_submission
+		icon = GFX_focus_generic_surrender
+		prerequisite = { focus = SIA_phibuns_premiership }
+		x = 15
+		y = 0
+		relative_position_id = SIA_the_army_of_siam
+		#prerequisite = { focus = }
+
+		cost = 5
+		ai_will_do = { factor = 15 modifier = { factor = 20 is_historical_focus_on = yes } }
+		available = {
+			date > 1940.12.31
+			has_country_leader = { ruling_only = yes character = SIA_plaek_phibunsongkhram }
+			JAP = { exists = yes is_faction_leader = yes }
+			NOT = { has_war_with = JAP }
+			is_in_faction = no
+			has_civil_war = no
+		}
+		bypass = {
+			is_in_faction_with = JAP
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			if = {
+				limit = {
+					is_in_faction = no
+					has_civil_war = no
+					has_country_leader = { ruling_only = yes character = SIA_plaek_phibunsongkhram }
+					NOT = { has_war_with = JAP }
+					JAP = { exists = yes is_faction_leader = yes }
+				}
+				set_rule = { can_join_factions = yes }
+				JAP = { add_to_faction = ROOT }
+				set_rule = { can_join_factions = no }
+			}
+			add_war_support = 0.05
+		}
+	}
+
+
+
+
+
+
+
+
+
+	focus = {
+		id = SIA_the_phayap_army
+		icon = GFX_focus_generic_army_attack
+		x = 64
+		y = 1
+		relative_position_id = SIA_the_khana_ratsadon
+		prerequisite = { focus = SIA_reluctant_submission }
+		cost = 5
 		ai_will_do = {
 			factor = 5
-			modifier = {
-				factor = 0
-				OR = {
-					AND = {
-						is_historical_focus_on = yes
-						has_government = neutrality
-					}
-					has_idea = neutrality_idea
-				}
-			}
 		}
-
-		completion_reward = {
-			add_timed_idea = { idea = collectivist_ethos_focus days = 1095 }
-				add_timed_idea = {
-				idea = nationalism
-				days = 720
-			}
-		}
-	}
-
-	focus = {
-		id = sia_militarism
-		icon = GFX_goal_generic_political_pressure
-		prerequisite = { focus = sia_collectivist_ethos }
-		x = 0
-		y = 1
-		relative_position_id = sia_collectivist_ethos
-		cost = 5
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			if = {
-				limit = { has_idea = neutrality_idea }
-				remove_ideas = neutrality_idea
-			}			
-			add_ideas = militarism_focus
-			army_experience = 20
-			set_rule = { can_send_volunteers = yes }
-		}
-	}
-
-	focus = {
-		id = sia_military_youth
-		icon = GFX_goal_generic_more_territorial_claims
-		prerequisite = { focus = sia_militarism }
-		x = 0
-		y = 1
-		relative_position_id = sia_militarism
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_ideas = military_youth_focus
-			if = {
-				limit = { has_government = fascism }
-				add_popularity = {
-					ideology = fascism
-					popularity = 0.2
-				}
-			}
-			if = {
-				limit = { has_government = communism }
-				add_popularity = {
-					ideology = communism
-					popularity = 0.2
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = sia_ideological_fanaticism
-		icon = GFX_goal_generic_demand_territory
-		prerequisite = { focus = sia_military_youth }
-		x = 0
-		y = 1
-		relative_position_id = sia_military_youth
-		cost = 10
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-		add_ideas = paramilitarism_focus
-			add_ideas = ideological_fanaticism_focus
-		}
-	}
-
-	focus = {
-		id = sia_technology_sharing
-		icon = GFX_goal_generic_scientific_exchange
-		prerequisite = { focus = sia_ideological_fanaticism }
 		available = {
-			has_war = yes
-			is_in_faction = yes
-		}		
-		x = 0
-		y = 1
-		relative_position_id = sia_ideological_fanaticism
-		cost = 10
-
-		available_if_capitulated = yes
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-				add_tech_bonus = {
-					name = electronics_bonus
-					bonus = 1.0
-					uses = 1
-					category = electronics
-				}
-				add_tech_bonus = {
-					name = industrial_bonus
-					bonus = 1.0
-					uses = 1
-					category = industry
-				}	
-				add_tech_bonus = {
-					name = infantry_artillery_bonus #@#
-					bonus = 1.0
-					uses = 1
-					category = infantry_weapons
-					category = artillery
-				}				
+			add_tech_bonus = { name = SIA_the_phayap_army bonus = 0.5 uses = 1 category = infantry_weapons }
+			army_experience = 25
+			add_manpower = 7000
 		}
-	}	
+	}
 
+	focus = {
+		id = SIA_securing_the_rubber_islands
+		icon = GFX_focus_generic_rubber
+		x = -1
+		y = 1
+		relative_position_id = SIA_the_phayap_army
+		prerequisite = { focus = SIA_the_phayap_army }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_rubber_supply
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = SIA_breaking_the_burmese_line
+		icon = GFX_focus_generic_jungle_training
+		x = -1
+		y = 1
+		relative_position_id = SIA_securing_the_rubber_islands
+		prerequisite = { focus = SIA_securing_the_rubber_islands }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_western_approaches
+			army_experience = 20
+		}
+	}
+
+
+	focus = {
+		id = SIA_joint_asian_military_command
+		icon = GFX_goal_generic_military_sphere
+		x = 2
+		y = 1
+		relative_position_id = SIA_the_phayap_army
+		prerequisite = { focus = SIA_the_phayap_army }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_japanese_liaison
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = SIA_demand_repatriation
+		icon = GFX_goal_generic_demand_territory
+		x = 0
+		y = 1
+		relative_position_id = SIA_joint_asian_military_command
+		prerequisite = { focus = SIA_joint_asian_military_command }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 200
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			army_experience = 30
+			add_doctrine_cost_reduction = { name = land_doc_bonus cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = SIA_standing_our_ground
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = SIA_the_army_of_siam }
+		x = 8
+		y = 0
+		relative_position_id = SIA_reluctant_submission
+		#prerequisite = { focus = }
+
+		cost = 5
+		ai_will_do = { factor = 3 }
+		available = { has_war_support > 0.04 }
+
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_coastal_preparations
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = SIA_ask_for_the_release_of_american_commodities
+		icon = GFX_goal_generic_trade
+		x = -1
+		y = 1
+		relative_position_id = SIA_standing_our_ground
+		prerequisite = { focus = SIA_standing_our_ground }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			SIA_tz_add_civilian_factory = yes
+			add_political_power = 25
+		}
+	}
+
+
+	focus = {
+		id = SIA_get_off_our_shores
+		icon = GFX_focus_ARG_establish_the_free_association
+		x = 75
+		y = 1
+		prerequisite = { focus = SIA_standing_our_ground }
+		#mutually_exclusive = { focus = }
+		cost = 1
+		ai_will_do = {
+			factor = 10
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_manpower = 6000
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = SIA_singaporean_reinforcements
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 0
+		y = 1
+		relative_position_id = SIA_ask_for_the_release_of_american_commodities
+		prerequisite = { focus = SIA_ask_for_the_release_of_american_commodities }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_RESEARCH }
+
+		completion_reward = {
+			add_manpower = 8000
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = SIA_aid_for_resources
+		icon = GFX_focus_GER_factories_for_resources
+		x = 73
+		y = 1
+		prerequisite = { focus = SIA_standing_our_ground }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			add_ideas = idea_SIA_tz_resources_council
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = SIA_how_quickly_the_tables_turn
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 1
+		relative_position_id = SIA_singaporean_reinforcements
+		prerequisite = { focus = SIA_singaporean_reinforcements focus = SIA_aid_for_resources }
+		#mutually_exclusive = { focus =  }
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+
+		#allow_branch = {
+		#}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 50
+		}
+	}
+
+	##############
+	###  Navy  ###
+	##############
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	### Military expansion ###
+	focus = {
+		id = SIA_royal_armored_corps
+		icon = GFX_focus_SIA_jungle_tanks
+		x = 54
+		y = 3
+		prerequisite = { focus = SIA_prepare_northern_infrastructure_for_war }
+		mutually_exclusive = { focus = SIA_thahan_phran }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = idea_SIA_tz_armored_corps
+			add_mastery = { amount = 100 track = armor }
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = SIA_armored_spearhead
+		icon = GFX_focus_JAP_armor
+		x = 54
+		y = 5
+		prerequisite = { focus = SIA_unconventional_tank_construction focus = SIA_conventional_tank_construction }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			swap_ideas = { remove_idea = idea_SIA_tz_armored_corps add_idea = idea_SIA_tz_armored_corps_2 }
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = SIA_tank_crew_school
+		icon = GFX_focus_SIA_reverse_engineer_allied_tanks
+		x = 54
+		y = 6
+		prerequisite = { focus = SIA_armored_spearhead }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = SIA_tank_crew_school bonus = 0.5 uses = 2 category = armor }
+			add_doctrine_cost_reduction = { name = SIA_tank_crew_school cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = SIA_thahan_phran
+		icon = GFX_focus_PER_special_forces_program
+		x = 59
+		y = 3
+		prerequisite = { focus = SIA_prepare_northern_infrastructure_for_war }
+		mutually_exclusive = { focus = SIA_royal_armored_corps }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = idea_SIA_tz_thahan_phran
+			if = { limit = { has_dlc = "Arms Against Tyranny" } add_potential_special_forces_tree = yes }
+			add_doctrine_cost_reduction = { name = SIA_thahan_phran cost_reduction = 0.5 uses = 2 category = special_forces_doctrine }
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = SIA_jungle_rangers
+		icon = GFX_focus_generic_jungle_troops
+		x = 58
+		y = 4
+		prerequisite = { focus = SIA_thahan_phran }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = SIA_jungle_rangers bonus = 1.0 uses = 1 category = mountaineers_tech }
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = SIA_royal_thai_marines
+		icon = GFX_focus_BEL_belgian_special_forces
+		x = 60
+		y = 4
+		prerequisite = { focus = SIA_thahan_phran }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = SIA_royal_thai_marines bonus = 1.0 uses = 1 category = marine_tech }
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = SIA_ranger_regiments
+		icon = GFX_focus_CHI_guerrilla_warfare
+		x = 59
+		y = 5
+		prerequisite = { focus = SIA_jungle_rangers }
+		prerequisite = { focus = SIA_royal_thai_marines }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			swap_ideas = { remove_idea = idea_SIA_tz_thahan_phran add_idea = idea_SIA_tz_thahan_phran_2 }
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = SIA_commando_school
+		icon = GFX_focus_eng_special_air_service
+		x = 59
+		y = 6
+		prerequisite = { focus = SIA_ranger_regiments }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = SIA_commando_school cost_reduction = 0.5 uses = 1 category = special_forces_doctrine }
+			army_experience = 30
+		}
+	}
+	focus = {
+		id = SIA_infantry_modernization
+		icon = GFX_focus_CZE_build_infantry
+		x = 43
+		y = 3
+		prerequisite = { focus = SIA_artillery_reigns_supreme focus = SIA_specialized_warfare }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = SIA_infantry_modernization bonus = 0.5 uses = 2 category = infantry_weapons }
+			add_tech_bonus = { name = SIA_infantry_modernization_support bonus = 0.5 uses = 1 category = support_tech }
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = SIA_conscription_reform
+		icon = GFX_focus_SIA_army_of_siam
+		x = 45
+		y = 3
+		prerequisite = { focus = SIA_artillery_reigns_supreme focus = SIA_specialized_warfare }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = idea_SIA_tz_conscription_reform
+			add_manpower = 10000
+		}
+	}
+	focus = {
+		id = SIA_jungle_logistics
+		icon = GFX_focus_SIA_night_time_training
+		x = 45
+		y = 4
+		prerequisite = { focus = SIA_conscription_reform }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = idea_SIA_the_army_of_siam_tt
+			add_to_variable = { SIA_army_of_siam_supply_consumption_factor = -0.10 tooltip = supply_consumption_factor_tt }
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = SIA_officer_corps_reform
+		icon = GFX_focus_SIA_intermediate_war_preparation
+		x = 49
+		y = 4
+		prerequisite = { focus = SIA_prepare_northern_infrastructure_for_war }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 40
+			add_command_power = 25
+		}
+	}
+	focus = {
+		id = SIA_border_fortifications
+		icon = GFX_focus_SIA_built_to_withstand_every_flame
+		x = 51
+		y = 3
+		prerequisite = { focus = SIA_prepare_northern_infrastructure_for_war }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = idea_SIA_tz_border_fortifications
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = SIA_total_mobilization_of_siam
+		icon = GFX_focus_SIA_prepare_for_a_long_war
+		x = 47
+		y = 6
+		prerequisite = { focus = SIA_yield_the_air_war }
+		prerequisite = { focus = SIA_officer_corps_reform }
+		prerequisite = { focus = SIA_jungle_logistics }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			army_experience = 50
+			add_war_support = 0.05
+		}
+	}
 }

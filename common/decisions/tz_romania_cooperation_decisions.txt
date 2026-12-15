@@ -1,0 +1,1408 @@
+# Restored Romanian cooperation decisions from vanilla 1.20 ROM.txt.
+# The mod replaces common/decisions, so these partner actions did not load.
+# Not restored: faction invitations, guarantee demands, harvest sales (their ideas are not loaded),
+# and seizing German or Italian assets. Hungary, Bulgaria and the USSR stay blocked.
+ROM_diplomacy_category = {
+	ROM_diplo_contract_foreign_labor = {
+		icon = GFX_decision_generic_merge_plant_materiel
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			has_completed_focus = ROM_balkan_industrialist
+			FROM = {
+				is_major = no
+			}
+		}
+		
+		available = {
+			has_war = no
+			NOT = { has_country_flag = ROM_contract_foreign_labor_flag }
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 4 }
+				FROM = { check_variable = { ROM_relation_var > 3.5 } }
+			}
+		}
+
+		cost = 35
+		fire_only_once = yes
+		days_remove = 200
+
+		modifier = {
+			consumer_goods_factor = 0.075
+			production_speed_buildings_factor = 0.10
+		}
+
+		complete_effect = {
+			set_country_flag = ROM_contract_foreign_labor_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = ROM_contract_foreign_labor_flag
+		}		
+	}
+	ROM_diplo_negotiate_industrial_exports = {
+		icon = GFX_decision_generic_factory
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			has_completed_focus = ROM_balkan_industrialist
+			FROM = {
+				OR = {
+					is_major = yes
+					original_tag = CZE
+					original_tag = POL
+				}
+			}
+		}
+		
+		available = {
+			NOT = { has_country_flag = ROM_negotiate_industrial_exports_flag }
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 3 }
+				FROM = { check_variable = { ROM_relation_var > 2.5 } }
+			}
+		}
+
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		custom_cost_text = decision_cost_civ_factory_3
+
+	#	cost = 25
+		fire_only_once = yes
+		days_remove = 240
+
+		modifier = {
+			civilian_factory_use = 3
+			production_factory_efficiency_gain_factor = 0.15
+			production_factory_max_efficiency_factor = 0.05
+		}
+
+		complete_effect = {
+			set_country_flag = ROM_negotiate_industrial_exports_flag
+			custom_effect_tooltip = ROM_diplo_negotiate_industrial_exports_tt
+			hidden_effect = {
+				FROM = {
+					add_offsite_building = { type = industrial_complex level = 3 }
+				}
+			}
+		}
+		
+		remove_effect = {
+			clr_country_flag = ROM_negotiate_industrial_exports_flag
+			hidden_effect = {
+				FROM = {
+					add_offsite_building = { type = industrial_complex level = -3 }
+				}
+			}
+		}
+	}
+	ROM_diplo_joint_border_infrastructure = {
+		icon = GFX_decision_generic_electricity
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			has_completed_focus = ROM_balkan_industrialist
+			FROM = {
+				is_neighbor_of = ROOT
+			}
+		}
+		
+		available = {
+			NOT = { has_country_flag = ROM_joint_border_infrastructure_flag }
+			any_owned_state = {
+				is_fully_controlled_by = ROOT
+				any_neighbor_state = {
+					is_owned_by = FROM
+					is_fully_controlled_by = FROM
+				}
+			}
+			OR = {
+				is_in_faction_with = FROM
+				custom_trigger_tooltip = {
+					tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 5 }
+					FROM = { check_variable = { ROM_relation_var > 4.5 } }
+				}
+			}
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			#This is to lock the decision so that you don't spam it...
+			set_country_flag = {
+				flag = ROM_joint_border_infrastructure_flag
+				days = 180
+				value = 1
+			}			
+			every_owned_state = {
+				limit = {
+					any_neighbor_state = {
+						is_owned_by = FROM
+						is_fully_controlled_by = FROM
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = ROM_border_infrastructure
+					days = 180
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			FROM = {
+				every_owned_state = {
+					limit = {
+						any_neighbor_state = {
+							is_owned_by = ROOT
+							is_fully_controlled_by = ROOT
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = ROM_border_infrastructure
+						days = 180
+					}
+				}
+			}
+			
+		}
+	}
+	ROM_diplo_seize_military = {
+		icon = GFX_decision_generic_fundraising
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_seizure_of_royalist_assets
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = CZE
+					original_tag = POL
+				}
+			}
+		}
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		cost = 55
+		fire_only_once = yes
+		days_remove = 25
+		modifier = {
+			stability_weekly = -0.01
+		}		
+		remove_effect = {
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+	ROM_diplo_seize_civilian = {
+		icon = GFX_decision_generic_fundraising
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_encourage_foreign_investments
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = ENG
+					original_tag = FRA
+				}
+			}
+		}
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		cost = 60
+		fire_only_once = yes
+		days_remove = 30
+		modifier = {
+			stability_weekly = -0.02
+		}		
+		remove_effect = {
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}
+	ROM_diplo_import_skoda_artillery = {
+		icon = GFX_decision_generic_military_equipment
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			FROM = { original_tag = CZE }
+			has_completed_focus = ROM_balkan_industrialist
+		}
+		
+		available = {
+			has_war = no
+			FROM = { has_war = no }
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 5 }
+				FROM = { check_variable = { ROM_relation_var > 4.5 } }
+			}
+		}
+
+		cost = 50
+		days_remove = 60
+		days_re_enable = 360 
+		
+		modifier = {
+			civilian_factory_use = 2
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1 
+				amount = 200
+				producer = FROM
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 250
+				producer = FROM
+			}
+		}
+	}
+	ROM_diplo_invite_brno_engineers = {
+		icon = GFX_decision_generic_industry_investment
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			FROM = { original_tag = CZE }
+			has_completed_focus = ROM_balkan_industrialist
+		}
+		
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 4 }
+				FROM = { check_variable = { ROM_relation_var > 3.5 } }
+			}
+		}
+
+		cost = 75
+		fire_only_once = yes
+		
+		days_remove = 365
+		
+		modifier = {
+			production_factory_efficiency_gain_factor = 0.15
+			industrial_capacity_factory = 0.05
+		}
+
+		complete_effect = {
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				mio:ROM_cugir_organization = {
+					add_mio_funds = 500
+				}
+				mio:ROM_resita_works_organization = {
+					add_mio_funds = 500
+				}
+			}
+		}
+	}
+	ROM_diplo_invite_french_military_mission = {
+		icon = GFX_decision_generic_army_support
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			FROM = { original_tag = FRA }
+			has_completed_focus = ROM_encourage_foreign_investments
+		}
+		
+		available = {
+			NOT = {
+				FROM = {
+					has_war_with = ROOT
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 4 }
+				FROM = { check_variable = { ROM_relation_var > 3.5 } }
+			}
+			NOT = { has_country_flag = ROM_french_military_mission_active_flag }
+		}
+
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = decision_cost_CP_25
+		
+
+		days_remove = 180
+		days_re_enable = 360
+
+		modifier = {
+			experience_gain_army = 0.10
+			experience_gain_air = 0.10
+			max_planning = 0.10			
+		}
+
+		complete_effect = {
+			set_country_flag = ROM_french_military_mission_active_flag
+			hidden_effect = {
+				add_command_power = -25
+			}			
+		}
+
+		remove_effect = {
+			clr_country_flag = ROM_french_military_mission_active_flag
+		}
+	}
+	ROM_diplo_french_capital_in_romanian_oil = {
+		icon = GFX_decision_generic_industry_investment
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			FROM = { original_tag = FRA }
+			has_completed_focus = ROM_encourage_foreign_investments
+		}
+		
+		available = {
+			NOT = {
+				FROM = {
+					has_war_with = ROOT
+				}
+			}			
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 5 }
+				FROM = { check_variable = { ROM_relation_var > 4.5 } }
+			}
+			46 = { # Muntenia (Ploiesti)
+				is_owned_and_controlled_by = ROOT
+			}
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = {
+			46 = {
+				add_resource = {
+					type = oil
+					amount = 8
+				}
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+			FROM = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+	}
+	ROM_diplo_visit_pzl_factory = {
+		icon = GFX_decision_generic_air_research
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			FROM = { original_tag = POL }
+			has_completed_focus = ROM_the_iar_80_and_iar_81
+		}
+		
+		available = {
+			has_war = no
+			FROM = { has_war = no }
+		
+
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 4 }
+				FROM = { check_variable = { ROM_relation_var > 3.5 } }
+			}
+		}
+
+		cost = 35
+		fire_only_once = yes
+		days_remove = 10
+
+		remove_effect = {
+			air_experience = 25
+			add_tech_bonus = {
+				name = ROM_visit_pzl_factory_bonus
+				bonus = 0.50
+				uses = 1
+				category = air_equipment
+			}
+		}
+	}
+	ROM_grant_tax_exemptions = {
+		icon = GFX_decision_generic_fundraising
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			has_idea = ROM_tax_reforms_2
+		}
+		
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 3 }
+				FROM = { check_variable = { ROM_relation_var > 2.5 } }
+			}
+		}
+
+		cost = 40
+		fire_only_once = yes
+		days_remove = 365 
+		
+		cancel_trigger = {
+			NOT = {
+				has_idea = ROM_tax_reforms_2
+			}
+		}
+
+		complete_effect = {
+			FROM = {
+				add_ideas = ROM_tax_exemption_modifier
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		
+		remove_effect = {
+			hidden_effect = {
+				FROM = {
+					remove_ideas = ROM_tax_exemption_modifier
+				}				
+			}
+			custom_effect_tooltip = ROM_tax_exemption_applied_tt			
+		}
+	}
+	ROM_diplo_royal_state_visit = {
+		icon = GFX_decision_generic_political_discourse
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			FROM = {
+				is_in_faction_with = ROOT
+			}
+			has_completed_focus = ROM_relax_the_royal_dictatorship
+		}
+
+	#	available = {
+	#		custom_trigger_tooltip = {
+	#			tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 1 }
+	#			FROM = { check_variable = { ROM_relation_var > 0.5 } }
+	#		}
+	#	}
+
+		cost = 40
+		days_re_enable = 365
+		fire_only_once = no
+
+		complete_effect = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			FROM = {
+				if = {
+					limit = {
+						has_government = democratic
+					}
+					add_popularity = {
+						ideology = democratic
+						popularity = 0.05
+					}
+				}
+				if = {
+					limit = {
+						has_government = neutrality
+					}
+					add_popularity = {
+						ideology = neutrality
+						popularity = 0.05
+					}
+				}				
+				add_stability = 0.05
+				if = {
+					limit = {
+						NOT = {
+							check_variable = { ROM_relation_var > 3.5 }
+						}
+					}
+					custom_effect_tooltip = ROM_increase_relation_with_two_tt
+					FROM = { add_to_variable = { ROM_relation_var = 2 } }
+				}
+				else_if = {
+					limit = {
+						NOT = {
+							check_variable = { ROM_relation_var > 4.5 }
+						}
+					}
+					custom_effect_tooltip = ROM_increase_relation_with_one_tt
+					FROM = { add_to_variable = { ROM_relation_var = 1 } }
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100
+			modifier = { factor = 0 has_political_power < 100 }
+		}
+	}
+	ROM_diplo_joint_military_maneuvers = {
+		icon = GFX_decision_generic_operation
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			FROM = { is_in_faction_with = ROOT }
+			ROM = { has_completed_focus = ROM_relax_the_royal_dictatorship }			
+		}
+		
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 3 }
+				FROM = { check_variable = { ROM_relation_var > 2.5 } }
+			}
+		}
+
+		custom_cost_trigger = {
+			command_power > 24
+			has_political_power > 24
+		}
+		custom_cost_text = decision_cost_CP_25_pp_25
+
+		days_re_enable = 180
+		fire_only_once = no
+
+		complete_effect = {
+			hidden_effect = {
+				add_command_power = -25
+				add_political_power = -25
+			}
+			army_experience = 25
+			air_experience = 10
+			FROM = {
+				army_experience = 15
+				air_experience = 10
+			}
+		}
+		
+		ai_will_do = {
+			factor = 80
+			modifier = { factor = 0 has_war = yes }
+		}
+	}
+	ROM_diplo_economic_integration = {
+		icon = GFX_decision_generic_industry_investment
+		target_array = global.rom_diplomacy_partners
+		
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = { tag = FROM }
+			FROM = { is_in_faction_with = ROOT }
+			ROM = { has_completed_focus = ROM_relax_the_royal_dictatorship }
+		}
+		
+		available = {
+			NOT = {
+				has_country_flag = ROM_action_in_progress_flag
+			}			
+			custom_trigger_tooltip = {
+				tooltip = { localization_key = ROM_has_relation_target_higher TARGET = FROM AMOUNT = 4 }
+				FROM = { check_variable = { ROM_relation_var > 3.5 } }
+			}
+		}
+
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 2
+		}
+		custom_cost_text = decision_cost_civ_factory_3
+
+		days_remove = 60
+		modifier = { civilian_factory_use = 3 political_power_gain = -0.1 }
+		fire_only_once = no 
+		days_re_enable = 240
+
+		complete_effect = {
+			set_country_flag = ROM_action_in_progress_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = ROM_action_in_progress_flag
+			add_offsite_building = { type = arms_factory level = 1 }
+			FROM = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		
+		ai_will_do = {
+			factor = 50
+			modifier = { factor = 0 has_war = yes }
+		}
+	}
+	ROM_create_trade_treaty = {	#basic generic decision to demonstrate how the system works
+		icon = GFX_decision_eng_trade_unions_support
+		target_array = global.rom_diplomacy_partners
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		cost = 20
+		fire_only_once = yes	#I guess?
+		days_remove = 7
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 2
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 1.5 }
+				}
+			}
+		}
+		remove_effect = {
+			FROM = {	#reverse trade idea with meta effect?
+				add_ideas = ROM_trade_agreement
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				if = {
+					limit = {
+						FROM = {
+							OR = {
+								original_tag = GER
+								original_tag = FRA
+								original_tag = POL
+							}
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					add_equipment_subsidy = {
+						cic = 100
+						equipment_type = small_plane_airframe
+						seller_tags = { FROM }
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							original_tag = CZE
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					add_equipment_subsidy = {
+						cic = 100
+						equipment_type = infantry_equipment
+						seller_tags = { CZE }
+					}
+				}
+				if = {
+					limit = {
+						FROM = {
+							OR = {
+								original_tag = FRA
+								original_tag = CZE
+							}
+						}
+					}
+					add_equipment_subsidy = {
+						cic = 100
+						equipment_type = light_tank_chassis
+						seller_tags = { FROM }
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							original_tag = GER
+							OR = {
+								NOT = {
+									has_dlc = "No Step Back"
+								}
+								has_design_based_on = medium_tank_chassis
+							}
+						}
+					}
+					add_equipment_subsidy = {
+						cic = 100
+						equipment_type = medium_tank_chassis
+						seller_tags = { GER }
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				else_if = {
+					limit = {
+						FROM = {
+							OR = {
+								original_tag = GER
+								original_tag = POL
+							}
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+			}
+			add_opinion_modifier = {
+				target = FROM
+				modifier = generic_small_trade_agreement
+			}
+			reverse_add_opinion_modifier = {
+				target = FROM
+				modifier = generic_small_trade_agreement
+			}
+		}
+	}
+	ROM_purchase_light_tanks_from_AXIS = {
+		icon = GFX_decision_generic_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_procure_axis_equipment
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+
+			}
+		}
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 2
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 1.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = light_tank_chassis
+			}
+		}
+		days_re_enable = 180
+		days_remove = 30
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			FROM = {
+				set_country_flag = ROM_bought_our_tanks_flag
+			}
+			add_equipment_to_stockpile = {
+				type = light_tank_chassis
+				amount = 100
+				producer = FROM
+			}
+		}
+	}
+	ROM_purchase_medium_tanks_from_AXIS = {
+		icon = GFX_decision_generic_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_procure_axis_equipment
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+
+			}
+		}
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 2
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 1.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = medium_tank_chassis
+			}
+		}
+		days_re_enable = 180
+		days_remove = 30
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			FROM = {
+				set_country_flag = ROM_bought_our_tanks_flag
+			}
+			add_equipment_to_stockpile = {
+				type = medium_tank_chassis
+				amount = 100
+				producer = FROM
+			}
+		}
+	}
+	ROM_purchase_heavy_tanks_from_AXIS = {
+		icon = GFX_decision_generic_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_procure_axis_equipment
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+			}
+		}
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 2
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 1.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = heavy_tank_chassis
+			}
+		}
+		days_re_enable = 180
+		days_remove = 30
+		modifier = {
+			civilian_factory_use = 2
+		}
+		remove_effect = {
+			FROM = {
+				set_country_flag = ROM_bought_our_tanks_flag
+			}
+			add_equipment_to_stockpile = {
+				type = heavy_tank_chassis
+				amount = 100
+				producer = FROM
+			}
+		}
+	}
+	ROM_set_up_production_of_AXIS_light_tanks = {
+		icon = GFX_decision_generic_merge_plant_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_procure_axis_equipment
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+			}
+		}
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 3
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 2.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = light_tank_chassis
+			}
+		}
+		days_re_enable = 365
+		days_remove = 60
+		remove_effect = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				if = {
+					limit = {
+						FROM = {
+							has_design_based_on = light_tank_chassis
+						}
+					}
+					if = {
+						limit = {
+							FROM = {
+								has_tech = advanced_light_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = light_tank_chassis_3
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = improved_light_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = light_tank_chassis_2
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = basic_light_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = light_tank_chassis_1
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else = {
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = light_tank_chassis_0
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	ROM_set_up_production_of_AXIS_medium_tanks = {
+		icon = GFX_decision_generic_merge_plant_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_procure_axis_equipment
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+			}
+		}
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 3
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 2.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = medium_tank_chassis
+			}
+		}
+		days_re_enable = 365
+		days_remove = 60
+		remove_effect = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				if = {
+					limit = {
+						FROM = {
+							has_design_based_on = medium_tank_chassis
+						}
+					}
+					if = {
+						limit = {
+							FROM = {
+								has_tech = advanced_medium_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = medium_tank_chassis_3
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = improved_medium_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = medium_tank_chassis_2
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = basic_medium_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = medium_tank_chassis_1
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else = {
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = medium_tank_chassis_0
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	ROM_set_up_production_of_AXIS_heavy_tanks = {
+		icon = GFX_decision_generic_merge_plant_tank
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_procure_axis_equipment
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GER
+					original_tag = ITA
+				}
+			}
+		}
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		custom_cost_trigger = {
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		custom_cost_text = decision_cost_civ_factory_2
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 3
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 2.5 }
+				}
+			}
+			FROM = {
+				has_design_based_on = heavy_tank_chassis
+			}
+		}
+		days_re_enable = 365
+		days_remove = 60
+		remove_effect = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				if = {
+					limit = {
+						FROM = {
+							has_design_based_on = heavy_tank_chassis
+						}
+					}
+					if = {
+						limit = {
+							FROM = {
+								has_tech = advanced_heavy_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = heavy_tank_chassis_3
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = improved_heavy_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = heavy_tank_chassis_2
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_tech = basic_heavy_tank_chassis
+							}
+						}
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = heavy_tank_chassis_1
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+					else = {
+						FROM = {
+							create_production_license = {
+								target = ROOT
+								equipment = {
+									type = heavy_tank_chassis_0
+									version = 0
+								}
+								cost_factor = 0
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	ROM_investments_military_generic = {
+		icon = GFX_decision_generic_fundraising
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_encourage_foreign_investments
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = ENG
+					original_tag = CZE
+					original_tag = FRA
+					original_tag = POL
+				}
+			}
+		}
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 3
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 2.5 }
+				}
+			}
+		}
+		cost = 45
+		fire_only_once = yes
+		days_remove = 45
+		modifier = {
+			military_industrial_organization_funds_gain = 1
+		}		
+		remove_effect = {
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+	ROM_investments_civilian_generic = {
+		icon = GFX_decision_generic_fundraising
+		target_array = global.rom_diplomacy_partners
+		target_root_trigger = {
+			has_completed_focus = ROM_encourage_foreign_investments
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					original_tag = GRE
+					original_tag = YUG
+					original_tag = TUR
+				}
+			}
+		}
+		visible = {
+			NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+			has_variable = ROM_diplo_selected_country
+			var:ROM_diplo_selected_country = {
+				tag = FROM
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = {
+					localization_key = ROM_has_relation_target_higher
+					TARGET = FROM
+					AMOUNT = 4
+				}
+				FROM = {
+					check_variable = { ROM_relation_var > 3.5 }
+				}
+			}
+		}
+		cost = 45
+		fire_only_once = yes
+		days_remove = 45
+		modifier = {
+			stability_weekly = 0.01
+		}		
+		remove_effect = {
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}
+}

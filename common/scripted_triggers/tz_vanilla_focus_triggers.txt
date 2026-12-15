@@ -1,0 +1,190 @@
+JAP_army_faction_is_at_least_influential = {
+	custom_trigger_tooltip = {
+		tooltip = JAP_army_faction_is_at_least_influential_tt
+		OR = {
+			has_idea = JAP_army_faction_tier_3_equal_navy
+			has_idea = JAP_army_faction_tier_3_greater_1
+			has_idea = JAP_army_faction_tier_3_greater_2
+			has_idea = JAP_army_faction_tier_3_lesser_1
+			has_idea = JAP_army_faction_tier_3
+			has_idea = JAP_army_faction_tier_4_greater_1
+			has_idea = JAP_army_faction_tier_4_greater_2
+			has_idea = JAP_army_faction_tier_4_greater_3
+			has_idea = JAP_army_faction_tier_4
+		}
+	}
+}
+
+JAP_civilian_government_faction_is_at_least_influential = {
+	custom_trigger_tooltip = {
+		tooltip = JAP_civilian_government_is_at_least_influential_tt
+		OR = {
+			has_idea = JAP_government_faction_tier_3
+			has_idea = JAP_government_faction_tier_4 
+		}
+	}
+}
+
+JAP_naval_faction_is_at_least_influential = {
+	custom_trigger_tooltip = {
+		tooltip = JAP_naval_faction_is_at_least_influential_tt
+		OR = {
+			has_idea = JAP_naval_faction_tier_3_equal_army
+			has_idea = JAP_naval_faction_tier_3_greater_1
+			has_idea = JAP_naval_faction_tier_3_greater_2
+			has_idea = JAP_naval_faction_tier_3_lesser_1
+			has_idea = JAP_naval_faction_tier_3
+			has_idea = JAP_naval_faction_tier_4_greater_1
+			has_idea = JAP_naval_faction_tier_4_greater_2
+			has_idea = JAP_naval_faction_tier_4_greater_3
+			has_idea = JAP_naval_faction_tier_4
+		}
+	}
+}
+
+
+
+JAP_civilian_government_faction_is_not_subdued = {
+	custom_trigger_tooltip = {
+		tooltip = JAP_civilian_government_faction_is_not_subdued_tt
+		NOT = {
+			has_idea = JAP_government_faction_tier_1
+		}
+	}
+}
+
+JAP_zaibatsu_faction_is_not_subdued = {
+	custom_trigger_tooltip = {
+		tooltip = JAP_zaibatsu_faction_is_not_subdued_tt
+		NOT = {
+			has_idea = JAP_zaibatsu_faction_tier_1
+		}
+	}
+}
+
+JAP_zaibatsu_faction_is_at_least_influential = {
+	custom_trigger_tooltip = {
+		tooltip = JAP_zaibatsu_faction_is_at_least_influential_tt
+		OR = {
+			has_idea = JAP_zaibatsu_faction_tier_3
+			has_idea = JAP_zaibatsu_faction_tier_4
+		}
+	}
+}
+
+JAP_naval_faction_is_same_as_army = {
+	custom_trigger_tooltip = {
+		tooltip = JAP_naval_faction_is_same_as_army_tt
+		OR = {
+			has_idea = JAP_naval_faction_tier_1_equal_army
+			has_idea = JAP_naval_faction_tier_2_equal_army
+			has_idea = JAP_naval_faction_tier_3_equal_army
+			has_idea = JAP_naval_faction_tier_3
+		}
+	}
+}
+
+FIN_is_lone_wolf_finland = {
+	original_tag = FIN
+	has_idea = FIN_the_lone_wolf
+}
+
+ITA_is_alt_fascist_balbo_ai = {
+	has_country_flag = ITA_AI_RANDOM_FASCIST_BALBO
+}
+
+# Romanian international relations (vanilla ROM_scripted_triggers.txt).
+ROM_is_improving_relations = {
+	OR = {
+		has_country_flag = ROM_improving_relations
+		has_country_flag = ROM_maintaining_relations_high	#discounted version at maxed relation
+	}
+}
+
+# Used by the Balkan on_startup hook (vanilla BUL_scripted_triggers.txt).
+BUL_is_balkan_nation = {
+	custom_trigger_tooltip = {
+		tooltip = BUL_is_balkan_nation_tt
+		OR = {
+			original_tag = BUL
+			original_tag = GRE
+			original_tag = YUG
+			original_tag = ALB
+			original_tag = ROM
+			original_tag = TUR
+			original_tag = SLV
+			original_tag = BOS
+			original_tag = HRZ
+			original_tag = MAC
+			original_tag = SER
+			original_tag = CRO
+			original_tag = KOS
+			original_tag = MNT
+			original_tag = TRA
+		}
+	}
+}
+
+TZ_can_use_generic_faction_diplomacy = {
+	has_rule = can_join_factions
+	NOT = { original_tag = SIA original_tag = PHI }
+}
+
+TZ_JAP_has_advanced_last_stand = {
+	OR = {
+		has_completed_focus = JAP_indoctrination_in_the_military_academy
+		has_completed_focus = JAP_issue_the_senjinkun_military_code
+	}
+}
+
+TZ_JAP_holds_papuan_anchorages = {
+	523 = {
+		controller = {
+			OR = { tag = JAP is_subject_of = JAP }
+			has_full_control_of_state = 523
+		}
+	}
+	669 = {
+		controller = {
+			OR = { tag = JAP is_subject_of = JAP }
+			has_full_control_of_state = 669
+		}
+	}
+}
+
+TZ_JAP_southern_offensive_ready = {
+	is_subject = no
+	has_capitulated = no
+	OR = {
+		AND = {
+			has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
+			NOT = { date < 1941.5.1 }
+		}
+		AND = {
+			has_completed_focus = JAP_sea_purge_the_kodoha_faction
+			NOT = { date < 1941.1.1 }
+		}
+	}
+}
+
+# Every member of the Western Allies, whether or not it is already at war with Japan.
+TZ_JAP_is_opposing_allied_country = {
+	NOT = { is_in_faction_with = ROOT is_subject_of = ROOT tag = ROOT }
+	OR = {
+		normally_played_allies = yes
+		original_tag = FRF
+		original_tag = PHI
+		is_in_faction_with = ENG
+		is_in_faction_with = USA
+		is_in_faction_with = FRF
+	}
+}
+
+has_naval_treaty_trigger = {
+	OR = {
+		has_idea = MTG_naval_treaty_adherent
+		has_idea = MTG_naval_treaty_cheating
+		has_idea = MTG_naval_treaty_adherent_reduced
+		has_idea = MTG_naval_treaty_cheating_reduced
+	}
+}

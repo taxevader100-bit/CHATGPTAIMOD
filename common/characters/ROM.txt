@@ -1,4 +1,40 @@
 characters={
+	ROM_grigore_georgescu = {
+		name = ROM_grigore_georgescu
+		portraits = {
+			army = {
+				large = "GFX_portrait_ROM_grigore_georgescu"
+				small = "GFX_idea_portrait_ROM_grigore_georgescu_small"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = ROM_grigore_georgescu
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_modernize_the_land_forces }
+			traits = { army_chief_drill_3 }
+			cost = 150
+		}
+	}
+
+	ROM_petre_barbureanu = {
+		name = ROM_petre_barbureanu
+		portraits = {
+			army = {
+				large = "GFX_portrait_ROM_petre_barbureanu"
+				small = "GFX_idea_portrait_ROM_petre_barbureanu_small"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = ROM_petre_barbureanu
+			allowed = { original_tag = ROM }
+			available = { has_completed_focus = ROM_found_the_ministry_of_air_and_navy }
+			traits = { navy_chief_commerce_raiding_2 }
+			cost = 100
+		}
+	}
+
 	
 	ROM_octavian_goga={
 		name="Octavian Goga"
@@ -13,6 +49,17 @@ characters={
 			expire="1965.1.1.1"
 			id=-1
 		}
+		advisor = {
+			can_be_fired = no
+			slot = political_advisor
+			idea_token = ROM_octavian_goga
+			allowed = { original_tag = ROM }
+			visible = {
+				has_completed_focus = ROM_the_general_election
+				NOT = { has_completed_focus = ROM_constitutional_reform }
+			}
+			traits = { ROM_incompetent_prime_minister }
+		}
 	}
 	
 	ROM_horia_sima={
@@ -21,8 +68,239 @@ characters={
 			civilian={
 				large="gfx/leaders/ROM/r56_portrait_ROM_Horia_Sima.dds"
 			}
+			army = {
+				small = "GFX_idea_portrait_ROM_horia_sima"
+			}
 		}
-		
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_horia_sima
+			allowed = {
+				original_tag = ROM
+			}
+			available = {
+				OR = {
+					has_completed_focus = ROM_propagate_anti_monarchial_ideas
+					has_completed_focus = ROM_strengthen_german_relations
+				}
+				NOT = {
+					OR = {
+						has_government = communism
+						has_country_flag = ROM_legionary_rebellion_crushed_flag
+					}
+				}
+			}
+			cost = 150
+			traits = { ROM_legionary_commander_trait }
+		}
+	}
+
+	ROM_nae_ionescu = {
+		name = ROM_nae_ionescu
+		portraits = {
+			civilian = {
+				small = GFX_idea_portrait_ROM_nae_ionescu
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_nae_ionescu
+			allowed = {
+				original_tag = ROM
+			}
+			available = {
+				has_completed_focus = ROM_increase_iron_guard_recruitment
+			}
+			cost = 150
+			traits = {
+				ROM_agitator
+			}
+		}
+	}
+
+	ROM_miron_cristea = {
+		name = ROM_miron_cristea
+		portraits = {
+			civilian = {
+				small = GFX_idea_portrait_ROM_miron_cristea_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_miron_cristea
+			allowed = {
+				original_tag = ROM
+			}
+			available = {
+				NOT = {
+					has_government = communism
+				}
+				OR = {
+					has_completed_focus = ROM_expand_clerical_authority
+					has_completed_focus = ROM_puppeteer_the_church
+				}
+			}
+			visible = {
+				NOT = {
+					has_country_flag = ROM_miron_cristea_has_passed_away_flag
+				}
+			}
+			cost = 150
+			traits = {
+				ROM_patriarch_of_romania_1
+			}
+		}
+	}
+
+	ROM_nicodim_munteanu = {
+		name = ROM_nicodim_munteanu
+		portraits = {
+			civilian = {
+				small = GFX_idea_portrait_ROM_nicodim_munteanu
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_nicodim_munteanu
+			allowed = {
+				original_tag = ROM
+			}
+			available = {
+				NOT = {
+					has_government = communism
+				}
+				OR = {
+					has_completed_focus = ROM_expand_clerical_authority
+					has_completed_focus = ROM_puppeteer_the_church
+				}
+			}
+			visible = {
+				has_country_flag = ROM_miron_cristea_has_passed_away_flag
+			}
+			cost = 150
+			traits = {
+				ROM_patriarch_of_romania_2
+			}
+		}
+	}
+
+	ROM_gheorghe_alexianu = {
+		name = ROM_gheorghe_alexianu
+		portraits = {
+			civilian = {
+				small = "GFX_idea_portrait_ROM_gheorghe_alexianu"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_gheorghe_alexianu
+			allowed = {
+				original_tag = ROM
+			}
+			cost = 150
+			traits = {
+				ROM_party_governor
+			}
+			available = {
+				has_country_flag = ROM_alexianu_unlocked_flag
+				NOT = {
+					OR = {
+						has_government = communism
+						has_country_flag = ROM_antonescu_gang_arrested
+					}
+				}
+			}
+		}
+	}
+
+	ROM_mihai_antonescu = {
+		name = ROM_mihai_antonescu
+		portraits = {
+			civilian = {
+				small = "GFX_idea_portrait_ROM_mihai_antonescu"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_mihai_antonescu
+			allowed = {
+				original_tag = ROM
+			}
+			cost = 150
+			traits = {
+				ROM_party_secretary
+			}
+			available = {
+				has_government = fascism
+				NOT = {
+					has_country_flag = ROM_antonescu_gang_arrested
+				}
+			}
+		}
+	}
+
+	ROM_barbu_stirbey = {
+		name = ROM_barbu_stirbey
+		portraits = { civilian = { small = "GFX_idea_portrait_ROM_barbu_stirbey" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_barbu_stirbey
+			allowed = { original_tag = ROM }
+			visible = {
+				has_country_flag = ROM_barbu_stirbey_recalled_flag
+			}
+			available = {
+				has_country_flag = ROM_barbu_stirbey_recalled_flag
+				NOT = {
+					OR = {
+						has_government = fascism
+						has_government = communism
+						has_idea = ROM_nicolae_titulescu
+					}
+				}
+			}
+			cost = 150
+			on_add = {
+				subtract_from_variable = { ROM_one_country_relations_boosting_cost = 0.05 }
+				subtract_from_variable = { ROM_one_country_relations_maintain_cost = 0.05 }
+				ROM_recalculate_foreign_relations_political_power_cost = yes
+			}
+			on_remove = {
+				add_to_variable = { ROM_one_country_relations_boosting_cost = 0.05 }
+				add_to_variable = { ROM_one_country_relations_maintain_cost = 0.05 }
+				ROM_recalculate_foreign_relations_political_power_cost = yes
+			}
+			traits = { ROM_the_white_prince }
+		}
+	}
+
+	ROM_queen_elena = {
+		name = ROM_queen_elena
+		portraits = {
+			civilian = {
+				small = "GFX_idea_portrait_ROM_queen_elena"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_queen_elena
+			allowed = {
+				original_tag = ROM
+			}
+			visible = {
+				has_country_flag = ROM_queen_helen_recalled_flag
+			}
+			available = {
+				has_country_flag = ROM_queen_helen_recalled_flag
+				NOT = { has_cosmetic_tag = ROM_republic }
+				NOT = { has_country_flag = ROM_republic_flag }
+				NOT = { has_country_leader = { character = ROM_regency_council ruling_only = yes } }
+			}
+			cost = 150
+			traits = {
+				ROM_queen_mother_trait
+			}
+		}
 	}
 	
 	ROM_corneliu_codreanu={
@@ -35,7 +313,7 @@ characters={
 		
 	}
 	
-	ROM_carol_2={
+	ROM_carol_ii={
 		name="Carol II"
 		portraits={
 			civilian={
@@ -99,6 +377,23 @@ characters={
 					army_chief_offensive_2 
 				}
 				cost = 150.000
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ROM_ion_antonescu_advisor
+			allowed = {
+				original_tag = ROM
+			}
+			visible = {
+				has_completed_focus = ROM_bring_back_antonescu_and_his_allies
+			}
+			traits = {
+				ROM_the_marshal
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1
+			}
 		}
 		portraits={
 			army={

@@ -1,0 +1,18 @@
+on_actions = {
+	# When Italy enters its first war, Italian troops get nothing out of East Africa for 120 days.
+	# on_war fires for the country going to war, whether it attacks or is attacked.
+	on_war = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = ITA
+					country_exists = SOM
+					NOT = { has_global_flag = SOM_italy_east_africa_lockout_started }
+				}
+				set_global_flag = SOM_italy_east_africa_lockout_started
+				set_global_flag = { flag = SOM_italy_east_africa_lockout days = 120 }
+				country_event = { id = tz_somalia.1 }
+			}
+		}
+	}
+}

@@ -1,0 +1,76 @@
+division_template = {
+	name = "Divisao de Infantaria"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+}
+
+units = {
+	division = {
+		name = "1a Divisao de Infantaria - Rio de Janeiro"
+		location = 10980
+		division_template = "Divisao de Infantaria"
+		start_experience_factor = 1.0
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2a Divisao de Infantaria - Sao Paulo"
+		location = 10513
+		division_template = "Divisao de Infantaria"
+		start_experience_factor = 1.0
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3a Divisao de Infantaria - Porto Alegre"
+		location = 10447
+		division_template = "Divisao de Infantaria"
+		start_experience_factor = 1.0
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4a Divisao de Infantaria - Recife"
+		location = 5168
+		division_template = "Divisao de Infantaria"
+		start_experience_factor = 1.0
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5a Divisao de Infantaria - Florianopolis"
+		location = 12466
+		division_template = "Divisao de Infantaria"
+		start_experience_factor = 1.0
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6a Divisao de Infantaria - Salvador"
+		location = 10946
+		division_template = "Divisao de Infantaria"
+		start_experience_factor = 1.0
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7a Divisao de Infantaria - Belem"
+		location = 10999
+		division_template = "Divisao de Infantaria"
+		start_experience_factor = 1.0
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8a Divisao de Infantaria - Natal"
+		location = 5107
+		division_template = "Divisao de Infantaria"
+		start_experience_factor = 1.0
+		start_equipment_factor = 1.0
+	}
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2000 producer = BRA }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 producer = BRA }
+}

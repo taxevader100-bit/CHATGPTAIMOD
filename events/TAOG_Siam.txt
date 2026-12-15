@@ -1,0 +1,844 @@
+add_namespace = siam
+
+add_namespace = TAOG_siam_movie_campaign_events
+
+add_namespace = siam_dem
+
+country_event = {
+	id = siam.1
+	title = siam.1.t
+	desc = siam.1.desc
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = siam.1.a
+		if = {
+			limit = {
+				has_country_leader = {
+					ruling_only = yes
+					character = SIA_phraya_phahon
+				}
+			}
+			add_country_leader_trait = SIA_embroiled_in_political_scandal
+		}
+	}
+}
+
+news_event = {
+	id = siam.2
+	title = siam.2.t
+	desc = siam.2.desc
+	picture = GFX_report_event_fascist_speech
+
+	fire_only_once = yes
+	mean_time_to_happen	= { days = 30 }
+	trigger = {
+		original_tag = SIA
+		has_country_leader = {
+
+			character = SIA_plaek_phibunsongkhram
+		}
+	}
+
+	option = {
+		name = siam.2.a
+
+	}
+}
+
+country_event = {
+	id = siam.3
+	title = siam.3.t
+	desc = siam.3.desc
+	picture = GFX_report_event_DEN_danish_troops
+
+	is_triggered_only = yes
+
+	option = {
+		name = siam.3.a
+		retire_character = SIA_phraya_songsuradet
+		hidden_effect = {
+			country_event = {
+				id = siam.4
+				days = 14
+				random_days = 7
+			}
+		}
+	}
+}
+
+country_event = {
+	id = siam.4
+	title = siam.4.t
+	desc = siam.4.desc
+	picture = GFX_report_event_NOR_quisling_speech
+
+	is_triggered_only = yes
+
+	option = {
+		name = siam.4.a
+
+		hidden_effect = {
+			country_event = {
+				id = siam.5
+				days = 14
+				random_days = 7
+			}
+		}
+	}
+}
+
+country_event = {
+	id = siam.5
+	title = siam.5.t
+	desc = siam.5.desc
+	picture = GFX_report_event_SWI_assembly_hall
+
+	is_triggered_only = yes
+
+	option = {
+		name = siam.5.a
+		add_timed_idea = { idea = idea_SIA_purged_senior_military days = var:SIA_purged_military_timer }
+		retire_character = SIA_rangsit_prayurasakdi
+	}
+}
+
+country_event = {
+	id = siam.6
+	title = siam.6.t
+	desc = siam.6.desc
+	picture = GFX_report_event_SOV_cossack_cavalry #TODO_CM Replace
+
+	is_triggered_only = yes
+
+	#Do not back from, continue to antagonize Songsuradet clique
+	option = {
+		name = siam.6.a
+
+		ai_chance = {
+			base = 1
+
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+		}
+
+		random_list = {
+			seed = random
+			2 = {
+				modifier = {
+					num_of_naval_factories > 7
+					factor = 0
+				}
+
+				modifier = {
+					AND = {
+						OR = {
+							has_war_support < 0.25
+							has_stability < 0.49
+							fascism < 0.6
+						}
+					}
+
+					factor = 1.5
+				}
+
+				modifier = {
+					has_country_flag = debug_force_songsuradet_cw #for testing
+					add = 10000
+				}
+
+				country_event = { id = siam.7 days = 7 random_days = 14 }
+			}
+
+			7 = {
+				SIA_increase_military_approval = yes
+				add_timed_idea = { idea = idea_SIA_purged_senior_military days = var:SIA_purged_military_timer }
+
+				retire_character = SIA_phraya_songsuradet
+				retire_character = SIA_rangsit_prayurasakdi
+			}
+		}
+	}
+
+	#Back Down
+	option = {
+		name = siam.6.b
+
+		ai_chance = { base = 2 }
+		SIA_decrease_military_approval = yes
+		add_timed_idea = { idea = idea_SIA_songsuradet_ascendant_0 days = 720 }
+	}
+}
+
+country_event = {
+	id = siam.7
+	title = siam.7.t
+	desc = siam.7.desc
+	picture = GFX_report_event_SWE_psilander_affair
+
+	is_triggered_only = yes
+
+	#Dont back down
+	option = {
+		name = siam.7.a
+
+		ai_chance = { base = 1 }
+
+		random_list = {
+			seed = random
+			1.5 = {
+				if = {
+					limit = { has_country_flag = debug_force_songsuradet_cw }
+
+					country_event = { id = siam.8 days = 1 }
+				}
+				else = {
+					country_event = { id = siam.8 days = 180 random_days = 90  }
+				}
+
+				modifier = {
+					has_country_flag = debug_force_songsuradet_cw #for testing
+					add = 10000
+				}
+			}
+			1 = {
+				SIA_increase_military_approval = yes
+				add_timed_idea = { idea = idea_SIA_purged_senior_military days = var:SIA_purged_military_timer }
+				retire_character = SIA_phraya_songsuradet
+				retire_character = SIA_rangsit_prayurasakdi
+			}
+		}
+	}
+
+	#Back Down
+	option = {
+		name = siam.7.b
+		ai_chance = { base = 1.5 }
+		SIA_decrease_military_approval = yes
+		add_timed_idea = { idea = idea_SIA_songsuradet_ascendant_1 days = 720 }
+	}
+}
+
+country_event = {
+	id = siam.8
+	title = siam.8.t
+	desc = siam.8.desc
+	picture = GFX_report_event_ANZAC_day
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { num_divisions < 7 }
+				set_country_flag = SIA_low_division_count_in_cw
+			}
+		}
+	}
+
+	option = {
+		name = siam.8.a
+		ai_chance = { base = 1 }
+
+		if = {
+			limit = {
+				is_subject = no
+				has_capitulated = no
+			}
+
+			start_civil_war = {
+				ideology = neutrality
+				ruling_party = fascism
+				size = 0.6
+				navy_ratio = 1
+				states = { 724 289 869 289 }
+				keep_all_characters = yes
+			}
+		}
+
+		hidden_effect = {
+			every_other_country = {
+				limit = {
+					original_tag = SIA
+					has_civil_war = yes
+				}
+
+				SIA = {
+					SIA_phraya_songsuradet = {
+						set_nationality = PREV.PREV
+					}
+
+					SIA_rangsit_prayurasakdi = {
+						set_nationality = PREV.PREV
+					}
+				}
+
+				if = {
+					limit = {
+						has_country_leader_ideology = despotism
+					}
+					retire_country_leader = yes
+				}
+
+				SIA_phraya_songsuradet = {
+					add_country_leader_role = {
+						promote_leader = yes
+						country_leader = {
+							ideology = despotism
+						}
+					}
+				}
+
+				if = {
+					limit = {
+						SIA = {
+							has_country_flag = SIA_low_division_count_in_cw
+						}
+					}
+					division_template = {
+						name = "Royal Navy Sailors"
+						is_locked = no
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 1 }
+
+						}
+						support = {
+
+						}
+					}
+
+					random_owned_controlled_state = {
+						limit = {
+							is_fully_controlled_by = PREV
+						}
+						create_unit = {
+							division = "name = \"Royal Navy Sailors\" division_template = \"Royal Navy Sailors\" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 1"
+							owner = PREV
+
+							count = 5
+						}
+					}
+				}
+			}
+		}
+
+		hidden_effect = { clr_country_flag = SIA_low_division_count_in_cw }
+	}
+}
+
+country_event = {
+	id = siam.9
+	title = siam.9.t
+	desc = siam.9.desc
+	picture = GFX_report_event_SWE_psilander_affair
+
+	is_triggered_only = yes
+
+	#Dont back down
+	option = {
+		name = siam.9.a
+		add_timed_idea = {
+			idea = idea_SIA_rebuilding_after_civil_war
+			days = 120
+		}
+
+		add_timed_idea = {
+			idea = idea_SIA_purged_senior_military
+			days = var:SIA_purged_military_timer
+		}
+
+	}
+}
+
+country_event = {
+	id = siam.25
+	title = siam.25.t
+	desc = siam.25.desc
+	picture = GFX_report_event_generic_funeral
+
+	fire_only_once = yes
+	trigger = {
+		original_tag = SIA
+		NOT = { has_country_flag = prajadhipok_has_died }
+		date > 1941.05.29
+		has_civil_war = no
+	}
+	mean_time_to_happen = { days = 7 }
+	option = {
+		name = siam.25.a
+		trigger = {
+			has_country_leader = {
+				ruling_only = yes
+				character = SIA_prajadhipok
+			}
+		}
+		set_country_flag = prajadhipok_has_died
+		kill_country_leader = yes
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_completed_focus = SIA_the_regency_of_boworadet  }
+					NOT = { has_completed_focus = SIA_the_regency_of_songsuradet }
+					NOT = { has_completed_focus = SIA_the_regency_of_rangsit }
+				}
+			}
+
+			SIA_rambai_barni = {
+				add_country_leader_role = {
+					promote_leader = yes
+					country_leader = {
+						ideology = despotism
+						expire = "1965.1.1.1"
+						traits = { SIA_queen_consort }
+						id = -1
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = siam.25.a
+		trigger = {
+			NOT = {
+				has_country_leader = {
+					ruling_only = yes
+					character = SIA_prajadhipok
+				}
+			}
+		}
+		set_country_flag = prajadhipok_has_died
+	}
+}
+
+country_event = {
+	id = siam.26
+
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		add_to_variable = { SIA_anandas_age = 1 }
+		country_event = {
+			id = siam.26
+			days = 365
+		}
+
+		if = {
+			limit = {
+				has_completed_focus = SIA_to_forge_a_king
+				check_variable = { SIA_ananda_lesson_expected < 3 }
+			}
+			add_to_variable = { SIA_ananda_lesson_expected = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = siam.27
+	title = siam.27.t
+	desc = siam.27.desc
+	picture = GFX_report_event_generic_read_write
+	mean_time_to_happen = { months = 1 } #to stop erroneous error spam
+	trigger = {
+		original_tag = SIA
+		has_completed_focus = SIA_to_forge_a_king
+		check_variable = { SIA_ananda_lesson_actual < SIA_ananda_lesson_expected }
+		NOT = { has_country_flag = siam_27_event_active }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = siam_27_event_active
+		}
+	}
+
+	option = {  #Scholar
+		name = siam.27.a
+		add_to_variable = { SIA_ananda_title_x = -1 }
+		add_to_variable = { SIA_ananda_lesson_actual = 1 }
+		clr_country_flag = siam_27_event_active
+		custom_effect_tooltip = SIA_ananda_trait_tt
+		if = {
+			limit = { check_variable = { SIA_ananda_scholar = 0 }}
+			effect_tooltip = {
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_scholar_1
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SIA_ananda_scholar = 1 }}
+			effect_tooltip = {
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_scholar_2
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SIA_ananda_scholar = 2 }}
+			effect_tooltip = {
+				add_research_slot = 1
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_scholar_2
+				}
+			}
+		}
+#
+		add_to_variable = { SIA_ananda_scholar = 1 }
+	}
+
+	option = {  #Militarily
+		name = siam.27.b
+		add_to_variable = { SIA_ananda_title_y = -1 }
+		add_to_variable = { SIA_ananda_lesson_actual = 1 }
+		clr_country_flag = siam_27_event_active
+
+		custom_effect_tooltip = SIA_ananda_trait_tt
+		if = {
+			limit = { check_variable = { SIA_ananda_military = 0 }}
+			effect_tooltip = {
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_military_1
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SIA_ananda_military = 1 }}
+			effect_tooltip = {
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_military_2
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SIA_ananda_military = 2 }}
+			effect_tooltip = {
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_military_3
+				}
+			}
+		}
+		add_to_variable = { SIA_ananda_military = 1 }
+	}
+
+	option = {  #Supply/Administraotr
+		name = siam.27.c
+		add_to_variable = { SIA_ananda_title_y = 1 }
+		add_to_variable = { SIA_ananda_lesson_actual = 1 }
+		clr_country_flag = siam_27_event_active
+
+		custom_effect_tooltip = SIA_ananda_trait_tt
+		if = {
+			limit = { check_variable = { SIA_ananda_administrator = 0 }}
+			effect_tooltip = {
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_administrator_1
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SIA_ananda_administrator = 1 }}
+			effect_tooltip = {
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_administrator_2
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SIA_ananda_administrator = 2 }}
+			effect_tooltip = {
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_administrator_3
+				}
+			}
+		}
+		add_to_variable = { SIA_ananda_administrator = 1 }
+	}
+
+	option = {  #Industry
+		name = siam.27.d
+		add_to_variable = { SIA_ananda_title_x = 1 }
+		add_to_variable = { SIA_ananda_lesson_actual = 1 }
+		clr_country_flag = siam_27_event_active
+
+		custom_effect_tooltip = SIA_ananda_trait_tt
+		if = {
+			limit = { check_variable = { SIA_ananda_industry = 0 }}
+			effect_tooltip = {
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_industry_1
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SIA_ananda_industry = 1 }}
+			effect_tooltip = {
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_industry_2
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { SIA_ananda_industry = 2 }}
+			effect_tooltip = {
+				add_trait = {
+					character = SIA_ananda_mahidol
+					trait = SIA_ananda_industry_3
+				}
+			}
+		}
+		add_to_variable = { SIA_ananda_industry = 1 }
+	}
+}
+
+country_event = {
+	id = TAOG_siam_movie_campaign_events.101
+	title = TAOG_siam_movie_campaign_events.101.t
+	desc = TAOG_siam_movie_campaign_events.101.desc
+
+	is_triggered_only = yes
+
+	trigger = {
+		check_variable = { SIA_propaganda_left_poster_to_age = SIA_poster_left_icon_frame } #So that this does not happen if a propaganda is cancelled, breaking everything
+	}
+
+	hidden = yes
+
+	immediate = {
+		set_country_flag = SIA_propaganda_left_slot_is_old_flag
+		#log = "I AM HERE: LEFT FRAME IS [?SIA_poster_left_icon_frame] // POSTER TO AGE IS [?SIA_propaganda_left_poster_to_age]" #Debug
+	}
+}
+
+country_event = {
+	id = TAOG_siam_movie_campaign_events.102
+	title = TAOG_siam_movie_campaign_events.102.t
+	desc = TAOG_siam_movie_campaign_events.102.desc
+
+	is_triggered_only = yes
+
+	trigger = {
+		check_variable = { SIA_propaganda_center_poster_to_age = SIA_poster_center_icon_frame } #So that this does not happen if a propaganda is cancelled, breaking everything
+	}
+
+	hidden = yes
+
+	immediate = {
+		set_country_flag = SIA_propaganda_center_slot_is_old_flag
+		#log = "I AM HERE: CENTER FRAME IS [?SIA_poster_center_icon_frame] // POSTER TO AGE IS [?SIA_propaganda_center_poster_to_age]" #Debug
+	}
+}
+
+country_event = {
+	id = TAOG_siam_movie_campaign_events.103
+	title = TAOG_siam_movie_campaign_events.103.t
+	desc = TAOG_siam_movie_campaign_events.103.desc
+
+	is_triggered_only = yes
+
+	trigger = {
+		check_variable = { SIA_propaganda_right_poster_to_age = SIA_poster_right_icon_frame } #So that this does not happen if a propaganda is cancelled, breaking everything
+	}
+
+	hidden = yes
+
+	immediate = {
+		set_country_flag = SIA_propaganda_right_slot_is_old_flag
+		#log = "I AM HERE: RIGHT FRAME IS [?SIA_poster_right_icon_frame] // POSTER TO AGE IS [?SIA_propaganda_right_poster_to_age]" #Debug
+	}
+}
+
+country_event = {
+	id = siam_dem.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				check_variable = { SIA_dem_event_count < 1 }
+				NOT = { has_completed_focus = SIA_and_spring_the_trap }
+			}
+
+			add_to_variable = { SIA_dem_event_count = 0.1 }
+			SIA_calc_dem_cw = yes
+			set_variable_to_random = {
+				var = SIA_dem_stability_hit
+				min = -0.05
+				max = -0.01
+				integer = no
+			}
+			random_list = {
+				1 = { country_event = { id = siam_dem.2 } } #Military critiques in the
+				1 = { country_event = { id = siam_dem.3 } } #Slanderous paper
+				1 = { country_event = { id = siam_dem.4 } } #Phibus denounce
+			}
+		}
+	}
+}
+
+country_event = {
+	id = siam_dem.2
+	is_triggered_only = yes
+	title = siam_dem.2.t
+	desc = siam_dem.2.desc
+	picture = GFX_report_event_journalists_speech
+
+	immediate = {
+
+	}
+	option = {
+		name = siam_dem.2.a
+		if = {
+			limit = {
+				NOT = { has_completed_focus = SIA_and_spring_the_trap }
+			}
+
+			add_stability = var:SIA_dem_stability_hit
+			hidden_effect = {
+				country_event = { id = siam_dem.1 days = 30 random_days = 15 }
+			}
+
+		}
+
+		custom_effect_tooltip = SIA_dem_event_count_cw_scale_tt
+	}
+}
+
+country_event = {
+	id = siam_dem.3
+	title = siam_dem.3.t
+	desc = siam_dem.3.desc
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+
+	immediate = {
+
+	}
+	option = {
+		name = siam_dem.3.a
+		if = {
+			limit = {
+				NOT = { has_completed_focus = SIA_and_spring_the_trap }
+			}
+
+			add_stability = var:SIA_dem_stability_hit
+			hidden_effect = {
+				country_event = { id = siam_dem.1 days = 30 random_days = 15 }
+			}
+
+		}
+
+		custom_effect_tooltip = SIA_dem_event_count_cw_scale_tt
+	}
+}
+
+country_event = {
+	id = siam_dem.4
+	title = siam_dem.4.t
+	desc = siam_dem.4.desc
+	picture = GFX_report_event_fascist_speech
+	is_triggered_only = yes
+
+	immediate = {
+
+	}
+	option = {
+		name = siam_dem.4.a
+		if = {
+			limit = {
+				NOT = { has_completed_focus = SIA_and_spring_the_trap }
+			}
+
+			add_stability = var:SIA_dem_stability_hit
+			hidden_effect = {
+				country_event = { id = siam_dem.1 days = 30 random_days = 15 }
+			}
+
+		}
+
+		custom_effect_tooltip  = SIA_dem_event_count_cw_scale_tt
+	}
+}
+
+country_event = {
+	id = siam_dem.5
+	title = siam_dem.5.t
+	desc = siam_dem.5.desc
+	picture = GFX_report_event_asian_politicians
+	is_triggered_only = yes
+
+	immediate = {
+		set_politics = {
+			ruling_party = democratic
+			elections_allowed = yes
+		}
+	}
+
+	option = {
+		name = siam_dem.5.a
+		trigger = { has_character = SIA_pridi_banomyong }
+		ai_chance = {
+			factor = 5
+			modifier = {
+				OR = {
+					has_country_flag = SIA_AI_RANDOM_DEMOCRATIC
+					has_game_rule = { rule = SIA_ai_behavior option = DEMOCRATIC }
+				}
+				factor = 10
+			}
+		}
+		promote_character = SIA_pridi_banomyong
+		SIA_increase_civilian_approval = yes
+	}
+
+	option = {
+		name = siam_dem.5.b
+		trigger = { has_character = SIA_kuang_abhayavongsa }
+		ai_chance = { factor = 10 }
+		add_country_leader_role = {
+			character = SIA_kuang_abhayavongsa
+			promote_leader = yes
+			country_leader = {
+				ideology = conservatism
+				traits = { SIA_the_inoffensive_choice }
+			}
+		}
+		SIA_increase_civilian_approval = yes
+	}
+
+	option = {
+		name = siam_dem.5.c
+		trigger = { has_character = SIA_phin_choonhavan }
+		ai_chance = { factor = 5 }
+		add_country_leader_role = {
+			character = SIA_phin_choonhavan
+			promote_leader = yes
+			country_leader = {
+				ideology = conservatism
+				traits = { SIA_the_generals_mandate }
+			}
+		}
+		SIA_increase_military_approval = yes
+	}
+}

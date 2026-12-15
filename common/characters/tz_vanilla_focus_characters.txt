@@ -1,0 +1,593 @@
+characters = {
+	ROM_radu_baldescu = {
+			name = ROM_radu_baldescu
+			portraits = {
+				army = { small = "GFX_idea_portrait_ROM_radu_baldescu" }
+			}
+			advisor = {
+				slot = theorist
+				ledger = army
+				idea_token = ROM_radu_baldescu
+				allowed = { original_tag = ROM }
+				available = {
+					has_completed_focus = ROM_funding_for_the_academies 
+				}
+				cost = 100
+				traits = { grand_battle_plan_expert }
+			}
+		}
+	
+	ROM_constantin_atanasescu = {
+			name=ROM_constantin_atanasescu
+			portraits={
+				army={
+					large="GFX_portrait_ROM_constantin_atanasescu"
+					small="GFX_idea_portrait_ROM_constantin_atanasescu"
+				}
+			}
+			corps_commander={
+				traits={ cavalry_officer }
+				skill=2
+				attack_skill=3
+				defense_skill=3
+				planning_skill=2
+				logistics_skill=2
+				legacy_id=-1
+				visible = {
+					has_completed_focus = ROM_learn_from_the_past
+				}
+			}
+		}
+	
+	ROM_ernest_urdarianu = {
+			name = ROM_ernest_urdarianu
+			portraits={
+				army={
+					small=GFX_idea_portrait_ROM_ernest_urdarianu
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = ROM_ernest_urdarianu
+				can_be_fired = no
+				visible = {
+					has_completed_focus = ROM_constitutional_reform
+					NOT = { has_completed_focus = ROM_purge_the_carlists }
+				}
+				allowed  = {
+					has_dlc = "To The Bitter End"
+					original_tag  = ROM
+				}
+				traits  = {
+					ROM_camarilla_council_member_1
+				}
+				ai_will_do = {
+					factor = 1
+				}
+			}
+		}
+	
+	ROM_armand_calinescu={
+			instance = {
+				allowed = {
+					has_dlc = "To The Bitter End"
+				}
+				name=ROM_armand_calinescu
+				portraits={
+					civilian={
+						large="GFX_Portrait_romania_armand_calinescu"
+					}
+					army={
+						small="GFX_idea_ROM_armand_calinescu"
+					}
+				}
+				advisor={
+					can_be_fired = no
+					visible = {
+						has_completed_focus = ROM_constitutional_reform
+						NOT = {
+							has_country_flag = ROM_armand_calinescu_assassinated
+						}
+					}
+					available = {
+						NOT = {
+							has_character_flag = ROM_advisor_may_die_tt
+						}
+					}				
+					slot = political_advisor
+					idea_token = ROM_armand_calinescu
+					allowed = {
+						original_tag = ROM
+					}
+					traits = {
+						ROM_prince_of_terror
+					}
+				}
+		
+				# country_leader={
+				# 	ideology=centrism
+				# 	expire="1965.1.1.1"
+				# 	id=-1
+				# }
+			}
+			instance = {
+				allowed = {
+					NOT = { has_dlc = "To The Bitter End" }
+				}
+				name=ROM_armand_calinescu
+				portraits={
+					civilian={
+						large="GFX_Portrait_romania_armand_calinescu"
+					}
+					army={
+						small="GFX_idea_ROM_armand_calinescu"
+					}
+				}
+				advisor={
+					slot = political_advisor
+					idea_token = ROM_armand_calinescu
+					allowed = {
+						original_tag = ROM
+					}
+					traits = {
+						prince_of_terror 
+					}
+				}
+		
+				country_leader={
+					ideology=centrism
+					expire="1965.1.1.1"
+					id=-1
+				}
+			}
+		}
+	
+	ROM_grigore_gafencu = {
+			name = ROM_grigore_gafencu
+			portraits = {
+				civilian = {
+					small = GFX_idea_portrait_ROM_grigore_gafencu
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = ROM_grigore_gafencu
+				allowed = {
+					original_tag = ROM
+				}
+				can_be_fired = no
+				visible = {
+					has_completed_focus = ROM_constitutional_reform
+					NOT = { has_completed_focus = ROM_purge_the_carlists }				
+				}	
+				
+				available = {
+					NOT = { has_idea = ROM_nicolae_titulescu }
+				}
+	
+				on_add = {
+					subtract_from_variable = { ROM_one_country_relations_boosting_cost = 0.05 }
+					subtract_from_variable = { ROM_one_country_relations_maintain_cost = 0.02 }
+					ROM_recalculate_foreign_relations_political_power_cost= yes
+				}
+				on_remove = {
+					add_to_variable = { ROM_one_country_relations_boosting_cost = 0.05 }
+					add_to_variable = { ROM_one_country_relations_maintain_cost = 0.02 }
+					ROM_recalculate_foreign_relations_political_power_cost= yes
+				}
+	
+				cost = 150
+				traits = {
+					ROM_camarilla_council_member_2
+				}
+			}
+		}
+	
+	ROM_king_michael={
+			name=ROM_king_michael
+			portraits={
+				civilian={
+					large="GFX_Portrait_romania_michael_i"
+				}
+			}
+			country_leader={
+				ideology=liberalism
+				expire="2017.1.1.1"
+				id=-1
+			}
+			country_leader={
+				ideology=despotism
+				expire="2017.1.1.1" #yeh
+				id=-1
+				traits = { ROM_dignified }
+			}
+		}
+	
+	ROM_mihail_moruzov = {
+			name = ROM_mihail_moruzov
+			portraits={
+				army={
+					small=GFX_idea_portrait_ROM_mihail_moruzov
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = ROM_mihail_moruzov
+				allowed  = {
+					has_dlc = "La Resistance"
+					original_tag  = ROM
+				}
+				available  = {
+					has_intelligence_agency  = yes
+					NOT = {
+						has_character_flag = ROM_advisor_may_die_tt				
+						has_government = fascism
+						has_idea = ROM_eugen_cristescu
+					}
+				}
+				traits  = {
+					well_connected_spymaster
+				}
+				ai_will_do = {
+					factor = 1
+				}
+			}
+		}
+	
+	JAP_mitsumasa_yonai = {
+	
+			instance = {
+				allowed = {
+					NOT = {
+						has_dlc = "No Compromise, No Surrender"
+					}
+				}
+				name = JAP_mitsumasa_yonai
+	
+				portraits = {
+					army = {
+						large = GFX_portrait_JAP_mitsumasa_yonai
+						small = GFX_portrait_JAP_mitsumasa_yonai_military_small
+					}
+					civilian = {
+						small = GFX_portrait_JAP_mitsumasa_yonai_civilian_small
+						# GFX_portrait_JAP_mitsumasa_yonai_civilian_imprisoned
+					}
+				}
+	
+				navy_leader = {
+					traits = { gentlemanly naval_lineage }
+					skill = 2
+					attack_skill = 2
+					defense_skill = 1
+					maneuvering_skill = 2
+					coordination_skill = 2
+					legacy_id = -1 
+					visible = {
+						has_completed_focus = JAP_sea_unify_the_air_forces
+						NOT = {
+							has_global_flag = JAP_yonai_replaced_by_kenzo
+						}
+					}
+				}
+	
+				advisor = {
+					slot = political_advisor
+					idea_token = JAP_mitsumasa_yonai
+					allowed = {
+						original_tag = JAP
+					}
+					visible = {
+						NOT = {
+							has_government = democratic
+							has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
+						}
+					}
+					available = {
+						has_completed_focus = JAP_konoes_first_cabinet
+					}
+					traits = {
+						silent_workhorse 
+					}
+					ai_will_do = {
+						base = 3
+					}
+				}
+	
+			}
+			instance = {
+				allowed = {
+					has_dlc = "No Compromise, No Surrender"
+				}
+				name = JAP_mitsumasa_yonai
+	
+				portraits = {
+					army = {
+						large = GFX_portrait_JAP_mitsumasa_yonai
+						small = GFX_portrait_JAP_mitsumasa_yonai_military_small
+					}
+					civilian = {
+						small = GFX_portrait_JAP_mitsumasa_yonai_civilian_small
+					}
+				}
+	
+				navy_leader = {
+					traits = { gentlemanly naval_lineage }
+					skill = 2
+					attack_skill = 2
+					defense_skill = 1
+					maneuvering_skill = 2
+					coordination_skill = 2
+					legacy_id = -1 
+					visible = {
+						OR = {
+							has_completed_focus = JAP_sea_unify_the_air_forces
+							has_completed_focus = JAP_sea_unify_the_air_forces
+						}
+					}
+				}
+	
+				advisor = {
+					slot = political_advisor
+					idea_token = JAP_mitsumasa_yonai
+					allowed = {
+						original_tag = JAP
+					}
+					visible = {
+						NOT = {
+							#has_completed_focus = JAP_sea_purge_the_kodoha_faction
+							has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
+						}
+					}
+					available = {
+						NOT = {
+							has_country_leader = {
+								ruling_only = yes
+								character = JAP_mitsumasa_yonai
+							}	
+						}
+						OR = {
+							has_completed_focus = JAP_sea_unify_the_air_forces
+							has_completed_focus = JAP_konoes_first_cabinet
+						}
+						NOT = {
+							has_country_flag = JAP_IJA_arrested_advisors_flag
+						}
+					}
+					traits = {
+						silent_workhorse 
+					}
+					ai_will_do = {
+						base = 1
+					}
+				}
+	
+				# Potential Democratic Country Leader
+				#country_leader = {
+				#	ideology = conservatism
+				#	expire = "1989.1.1.1"
+				#	id = -1
+				#}
+	
+			}
+			
+	
+		}
+	
+	ROM_constantin_prezan = {
+			name = ROM_constantin_prezan
+			portraits={
+				army={
+					large="GFX_portrait_ROM_constantin_prezan"
+					small="GFX_idea_portrait_ROM_constantin_prezan"
+				}
+			}
+			field_marshal = {
+				traits = { war_hero defensive_doctrine }
+				skill = 5
+				attack_skill = 4
+				defense_skill = 5
+				planning_skill = 4
+				logistics_skill = 3
+				visible = {
+					has_country_flag = ROM_recalled_prezan
+				}
+			}
+		}
+	
+	ROM_constantin_bratianu = {	
+			name=ROM_constantin_bratianu
+			portraits={
+				civilian={
+					large="GFX_portrait_ROM_constantin_bratiunu"
+				}
+				army = { 
+					small = "GFX_idea_portrait_ROM_constantin_bratianu" 
+				}
+			}
+			country_leader={
+				ideology=liberalism
+				expire="1965.1.1.1"
+				id=-1
+				traits = { ROM_liberal_capitalist  }	#ROM_veteran_liberal_trait gained later
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = ROM_constantin_bratianu
+				allowed = { original_tag = ROM }
+				available = { 
+					NOT = { 
+						OR = {
+							has_government = fascism 
+							has_government = communism 
+						}
+					}
+					NOT = {
+						has_country_leader = {
+							character = ROM_constantin_bratianu
+							ruling_only = yes
+						}
+					}
+					if = {
+						limit = {
+							has_dlc = "Man the Guns"
+						}
+						NOT = {
+							has_autonomy_state = autonomy_supervised_state
+						}
+					}
+				}
+				cost = 150
+				traits = { ROM_veteran_liberal_trait }
+			}	
+		}
+	
+	ROM_nicolae_radescu = {
+			name = ROM_nicolae_radescu
+			portraits={
+				army={
+					large="GFX_portrait_ROM_nicolae_radescu"
+					small = "GFX_idea_portrait_ROM_nicolae_radescu"
+				}
+			}
+			corps_commander = {
+				traits = { war_hero cavalry_officer }
+				skill = 4
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 4
+				visible = {
+					OR = {
+						has_country_flag = ROM_recalled_radescu
+						has_completed_focus = ROM_institute_a_royal_dictatorship
+					}
+				}
+			}
+			advisor = {
+				slot = high_command
+				idea_token = ROM_nicolae_radescu_advisor
+				ledger = army
+				allowed = {
+					original_tag = ROM
+				}
+				cost = 150
+				traits = {
+					army_cavalry_2
+				}
+			}		
+		}
+	
+	ROM_nicolae_iorga = {
+			name = ROM_nicolae_iorga
+			portraits = {
+				civilian = {
+					small = GFX_idea_portrait_ROM_nicolae_iorga_small
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = ROM_nicolae_iorga
+				allowed = {
+					original_tag = ROM
+				}
+				available = {
+					NOT = {
+						OR = {
+							has_government = fascism
+							has_government = communism
+						}
+						has_character_flag = ROM_advisor_may_die_tt
+					}				
+				}			
+				cost = 150
+				traits = {
+					ROM_cultural_colossus
+				}
+				ai_will_do = {
+					base = 0
+				}
+			}
+		}
+	
+	ROM_virgil_madgearu = {
+			name = ROM_virgil_madgearu
+			portraits = {
+				civilian = {
+					small = GFX_idea_portrait_ROM_virgil_madgearu_small
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = ROM_virgil_madgearu
+				allowed = {
+					original_tag = ROM
+				}
+				available = {
+					NOT = {
+						OR = {
+							has_government = fascism
+							has_government = communism
+						}
+						has_character_flag = ROM_advisor_may_die_tt
+					}				
+				}
+				cost = 150
+				traits = {
+					ROM_agrarian_economist
+				}
+			}
+		}
+
+ROM_regency_council = {
+		name = ROM_regency_council
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_ROM_regency_council"
+			}
+		}
+	}
+
+ROM_nicolae_titulescu = {
+		name = ROM_nicolae_titulescu
+		portraits = {
+			army = {
+				small = GFX_idea_portrait_ROM_nicolae_titulescu
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = ROM_nicolae_titulescu
+			allowed = {
+				original_tag = ROM
+			}
+			available = {
+				NOT = { 
+					OR = {
+						has_idea = ROM_grigore_gafencu 
+						has_country_flag = ROM_titulescu_exiled_flag
+					}
+				}
+				OR = {
+					has_government = democratic
+					has_government = neutrality
+					has_country_flag = ROM_titulescu_recalled_flag
+				}
+			}
+			on_add = {
+				subtract_from_variable = { ROM_one_country_relations_boosting_cost = 0.05 }
+				subtract_from_variable = { ROM_one_country_relations_maintain_cost = 0.02 }
+				ROM_recalculate_foreign_relations_political_power_cost= yes
+			}
+			on_remove = {
+				add_to_variable = { ROM_one_country_relations_boosting_cost = 0.05 }
+				add_to_variable = { ROM_one_country_relations_maintain_cost = 0.02 }
+				ROM_recalculate_foreign_relations_political_power_cost= yes
+			}
+			cost = 150
+			traits = {
+				ROM_pragmatic_diplomat
+			}
+		}
+	}
+}

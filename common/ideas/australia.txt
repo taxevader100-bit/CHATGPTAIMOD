@@ -62,8 +62,12 @@ ideas = {
 			allowed_civil_war = {
 				always = yes
 			}
-			cancel={
-				has_global_flag = unified_east
+			cancel = {
+				OR = {
+					has_global_flag = unified_east
+					TZ_JAP_holds_papuan_anchorages = yes
+					NOT = { has_war_with = JAP }
+				}
 			}
 			
 			removal_cost = -1

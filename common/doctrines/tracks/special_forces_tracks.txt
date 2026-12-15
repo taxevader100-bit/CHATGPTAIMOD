@@ -1,86 +1,34 @@
-# TzarMod 1.20 port: the mod's former doctrine technologies (common/technologies/*_doctrine.txt) ported to the doctrine system.
-# Bonus values are copied verbatim from the old techs; see tzwork/doctrine_map.md for the tech -> doctrine mapping.
+# Progress comes from TZARMOD’s fixed monthly mastery pulse.
+special_forces_first = {
+    name = DOCTRINE_TRACK_SPECIAL_FORCES
+    background = "GFX_paratroopers_bg"
+    icon = "GFX_doctrine_milestone_special_forces"
+    icon_frame = "GFX_doctrine_decor_special_forces"
 
-tz_sf_mountaineers_a = {
-	name = tz_sf_mountaineers_a
-	background = "GFX_mountaineers_bg"
-	icon = "GFX_doctrine_milestone_special_forces"
-	icon_frame = "GFX_doctrine_decor_special_forces"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
+    # SF mastery is sourced per-subdoctrine (each doctrine levels only from its own unit type); the subdoctrine override replaces these track conditions, so no track multiplier needs to be set here, but for the training and banking purposes we are going to plaster multiplier here as well.
+    mastery = {
+        multiplier = 0.0
+        categories = {
+            category_special_forces
+        }
+    }
 }
 
-tz_sf_mountaineers_b = {
-	name = tz_sf_mountaineers_b
-	background = "GFX_mountaineers_bg"
-	icon = "GFX_doctrine_milestone_special_forces"
-	icon_frame = "GFX_doctrine_decor_special_forces"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
-}
+special_forces_second = {
+    name = DOCTRINE_TRACK_SPECIAL_FORCES
+    background = "GFX_marine_bg"
+    icon = "GFX_doctrine_milestone_special_forces"
+    icon_frame = "GFX_doctrine_decor_special_forces"
 
-tz_sf_marines_a = {
-	name = tz_sf_marines_a
-	background = "GFX_marine_bg"
-	icon = "GFX_doctrine_milestone_special_forces"
-	icon_frame = "GFX_doctrine_decor_special_forces"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
-}
+    active = {
+        can_unlock_second_track_of_sf_doctrine = yes
+    }
 
-tz_sf_marines_b = {
-	name = tz_sf_marines_b
-	background = "GFX_marine_bg"
-	icon = "GFX_doctrine_milestone_special_forces"
-	icon_frame = "GFX_doctrine_decor_special_forces"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
-}
-
-tz_sf_paras_a = {
-	name = tz_sf_paras_a
-	background = "GFX_paratroopers_bg"
-	icon = "GFX_doctrine_milestone_special_forces"
-	icon_frame = "GFX_doctrine_decor_special_forces"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
-}
-
-tz_sf_paras_b = {
-	name = tz_sf_paras_b
-	background = "GFX_paratroopers_bg"
-	icon = "GFX_doctrine_milestone_special_forces"
-	icon_frame = "GFX_doctrine_decor_special_forces"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
+     # SF mastery is sourced per-subdoctrine (each doctrine levels only from its own unit type); the subdoctrine override replaces these track conditions, so no track multiplier needs to be set here, but for the training and banking purposes we are going to plaster multiplier here as well.
+    mastery = {
+        multiplier = 0.0
+        categories = {
+            category_special_forces
+        }
+    }
 }

@@ -1,0 +1,1822 @@
+focus_tree = {
+	id = philippines_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = PHI
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 2200 }
+	initial_show_position = { focus = PHI_commonwealth_of_the_philippines }
+
+	# Commonwealth government and economic development
+
+	focus = {
+		id = PHI_commonwealth_of_the_philippines
+		icon = GFX_focus_PHI_commonwealth_of_the_philippines
+		x = 21
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = PHI_align_with_the_usa
+		icon = GFX_focus_generic_befriend_usa
+		prerequisite = { focus = PHI_commonwealth_of_the_philippines }
+		relative_position_id = PHI_commonwealth_of_the_philippines
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = PHI_peg_the_peso_to_the_dollar
+		icon = GFX_focus_PHI_uncouple_the_peso_and_dollar
+		overlay = GFX_focus_fast_overlay_america
+		prerequisite = { focus = PHI_align_with_the_usa }
+		relative_position_id = PHI_align_with_the_usa
+		mutually_exclusive = { focus = PHI_leverage_the_peso }
+		x = -6
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			327 = { tz_PHI_award_civ = yes }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_leverage_the_peso
+		icon = GFX_focus_generic_currency_reforms
+		prerequisite = { focus = PHI_align_with_the_usa }
+		relative_position_id = PHI_align_with_the_usa
+		mutually_exclusive = { focus = PHI_peg_the_peso_to_the_dollar }
+		x = 4
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = {
+			627 = { tz_PHI_award_civ = yes }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_quezon_city
+		icon = GFX_focus_SWE_hygienic_housing
+		prerequisite = { focus = PHI_peg_the_peso_to_the_dollar focus = PHI_leverage_the_peso }
+		relative_position_id = PHI_peg_the_peso_to_the_dollar
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			327 = { tz_PHI_award_civ = yes }
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = PHI_unicameral_legislature
+		icon = GFX_focus_generic_improve_the_administration
+		prerequisite = { focus = PHI_peg_the_peso_to_the_dollar focus = PHI_leverage_the_peso }
+		relative_position_id = PHI_peg_the_peso_to_the_dollar
+		x = 4
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = PHI_national_fiscal_policy
+		icon = GFX_focus_generic_currency_reforms
+		prerequisite = { focus = PHI_peg_the_peso_to_the_dollar focus = PHI_leverage_the_peso }
+		relative_position_id = PHI_peg_the_peso_to_the_dollar
+		x = 6
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = PHI_national_fiscal_policy bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_agricultural_migrants_to_hawaii
+		icon = GFX_focus_PHI_agricultural_migrants_to_hawaii
+		prerequisite = { focus = PHI_peg_the_peso_to_the_dollar focus = PHI_leverage_the_peso }
+		relative_position_id = PHI_peg_the_peso_to_the_dollar
+		x = 8
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 50
+			add_manpower = 5000
+		}
+	}
+
+	focus = {
+		id = PHI_encourage_foreign_investment
+		icon = GFX_focus_RAJ_issue_bonds_on_the_stock_market
+		prerequisite = { focus = PHI_leverage_the_peso }
+		relative_position_id = PHI_leverage_the_peso
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = PHI_encourage_foreign_investment bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_quezon_city_campus
+		icon = GFX_focus_research
+		prerequisite = { focus = PHI_quezon_city }
+		relative_position_id = PHI_quezon_city
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = PHI_quezon_city_campus bonus = 0.5 uses = 2 category = electronics }
+		}
+	}
+
+	focus = {
+		id = PHI_reduce_unneccessary_expenditure
+		icon = GFX_focus_generic_reduce_unneccessary_expenditure
+		prerequisite = { focus = PHI_national_fiscal_policy }
+		relative_position_id = PHI_national_fiscal_policy
+		x = -2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 75
+			remove_ideas = tz_PHI_depression
+		}
+	}
+
+	focus = {
+		id = PHI_subsidies
+		icon = GFX_focus_mex_privatisation
+		prerequisite = { focus = PHI_national_fiscal_policy }
+		relative_position_id = PHI_national_fiscal_policy
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_timed_idea = { idea = tz_PHI_productive_credit days = 365 }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_basic_welfare
+		icon = GFX_focus_generic_welfare
+		prerequisite = { focus = PHI_national_fiscal_policy }
+		relative_position_id = PHI_national_fiscal_policy
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 7000
+		}
+	}
+
+	focus = {
+		id = PHI_encourage_asian_trade
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = PHI_encourage_foreign_investment }
+		relative_position_id = PHI_encourage_foreign_investment
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		completion_reward = {
+			add_tech_bonus = { name = PHI_encourage_asian_trade bonus = 0.5 uses = 1 category = industry }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = PHI_pro_hacendados
+		icon = GFX_focus_PHI_pro_hacendados
+		overlay = GFX_focus_fast_overlay_america
+		prerequisite = { focus = PHI_quezon_city_campus focus = PHI_reduce_unneccessary_expenditure focus = PHI_subsidies focus = PHI_basic_welfare focus = PHI_encourage_asian_trade }
+		relative_position_id = PHI_peg_the_peso_to_the_dollar
+		mutually_exclusive = { focus = PHI_anti_hacendados }
+		x = 0
+		y = 3
+		cost = 5
+		available = {
+			count_triggers = {
+				amount = 3
+				has_completed_focus = PHI_quezon_city
+				has_completed_focus = PHI_unicameral_legislature
+				has_completed_focus = PHI_national_fiscal_policy
+				has_completed_focus = PHI_agricultural_migrants_to_hawaii
+				has_completed_focus = PHI_quezon_city_campus
+				has_completed_focus = PHI_reduce_unneccessary_expenditure
+				has_completed_focus = PHI_subsidies
+				has_completed_focus = PHI_basic_welfare
+				has_completed_focus = PHI_encourage_asian_trade
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			624 = { tz_PHI_award_civ = yes }
+			628 = { tz_PHI_award_civ = yes }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_anti_hacendados
+		icon = GFX_focus_PHI_anti_hacendados
+		prerequisite = { focus = PHI_quezon_city_campus focus = PHI_reduce_unneccessary_expenditure focus = PHI_subsidies focus = PHI_basic_welfare focus = PHI_encourage_asian_trade }
+		relative_position_id = PHI_leverage_the_peso
+		mutually_exclusive = { focus = PHI_pro_hacendados }
+		x = 0
+		y = 3
+		cost = 5
+		available = {
+			count_triggers = {
+				amount = 3
+				has_completed_focus = PHI_quezon_city
+				has_completed_focus = PHI_unicameral_legislature
+				has_completed_focus = PHI_national_fiscal_policy
+				has_completed_focus = PHI_agricultural_migrants_to_hawaii
+				has_completed_focus = PHI_quezon_city_campus
+				has_completed_focus = PHI_reduce_unneccessary_expenditure
+				has_completed_focus = PHI_subsidies
+				has_completed_focus = PHI_basic_welfare
+				has_completed_focus = PHI_encourage_asian_trade
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = {
+			623 = { tz_PHI_award_mil = yes }
+			627 = { tz_PHI_award_mil = yes }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_sugar_barons
+		icon = GFX_focus_BRA_support_sugar_barons
+		prerequisite = { focus = PHI_pro_hacendados focus = PHI_anti_hacendados }
+		relative_position_id = PHI_pro_hacendados
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			624 = { tz_PHI_award_civ = yes }
+			if = {
+				limit = { 624 = { is_owned_and_controlled_by = ROOT } }
+				624 = { add_resource = { type = steel amount = 4 } }
+			}
+		}
+	}
+
+	focus = {
+		id = PHI_luzon_transport
+		icon = GFX_focus_PHI_luzon_transport
+		prerequisite = { focus = PHI_pro_hacendados focus = PHI_anti_hacendados }
+		relative_position_id = PHI_pro_hacendados
+		x = 4
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { 623 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = infrastructure size > 0 } } }
+				623 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = infrastructure size > 0 } } }
+				327 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PHI_expand_gold_mining
+		icon = GFX_focus_generic_expand_gold_mining
+		prerequisite = { focus = PHI_pro_hacendados focus = PHI_anti_hacendados }
+		relative_position_id = PHI_pro_hacendados
+		x = 6
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 75
+			add_tech_bonus = { name = PHI_expand_gold_mining bonus = 0.5 uses = 1 category = excavation_tech }
+		}
+	}
+
+	focus = {
+		id = PHI_mindanao_transport
+		icon = GFX_focus_PHI_mindanao_transport
+		prerequisite = { focus = PHI_pro_hacendados focus = PHI_anti_hacendados }
+		relative_position_id = PHI_pro_hacendados
+		x = 8
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { 627 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = infrastructure size > 0 } } }
+				627 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { 628 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = infrastructure size > 0 } } }
+				628 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = PHI_land_reform
+		icon = GFX_focus_generic_farmland
+		prerequisite = { focus = PHI_pro_hacendados focus = PHI_anti_hacendados }
+		relative_position_id = PHI_pro_hacendados
+		x = 10
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.05
+			add_manpower = 6000
+		}
+	}
+
+	focus = {
+		id = PHI_san_miguel
+		icon = GFX_focus_PHI_san_miguel
+		prerequisite = { focus = PHI_sugar_barons }
+		relative_position_id = PHI_sugar_barons
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			327 = { tz_PHI_award_civ = yes }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_textile_mills
+		icon = GFX_focus_CHL_enlarge_the_textile_industries
+		prerequisite = { focus = PHI_luzon_transport }
+		relative_position_id = PHI_luzon_transport
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			623 = { tz_PHI_award_mil = yes }
+			add_tech_bonus = { name = PHI_textile_mills bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = PHI_encourage_gold_exports
+		icon = GFX_focus_usa_reestablish_the_gold_standard
+		prerequisite = { focus = PHI_expand_gold_mining }
+		relative_position_id = PHI_expand_gold_mining
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 75
+			if = {
+				limit = { 623 = { is_owned_and_controlled_by = ROOT } }
+				623 = { add_resource = { type = chromium amount = 6 } }
+			}
+		}
+	}
+
+	focus = {
+		id = PHI_mineral_prospecting
+		icon = GFX_focus_generic_mineral_prospecting
+		prerequisite = { focus = PHI_mindanao_transport }
+		relative_position_id = PHI_mindanao_transport
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { 627 = { is_owned_and_controlled_by = ROOT } }
+				627 = { add_resource = { type = steel amount = 8 } }
+			}
+			if = {
+				limit = { 626 = { is_owned_and_controlled_by = ROOT } }
+				626 = { add_resource = { type = rubber amount = 4 } }
+			}
+		}
+	}
+
+	focus = {
+		id = PHI_bill_of_rights
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = PHI_land_reform }
+		relative_position_id = PHI_land_reform
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_nationality_act
+		icon = GFX_focus_usa_recruit_the_free_corps
+		overlay = GFX_focus_fast_overlay_america
+		prerequisite = { focus = PHI_san_miguel focus = PHI_textile_mills focus = PHI_encourage_gold_exports focus = PHI_mineral_prospecting focus = PHI_bill_of_rights }
+		relative_position_id = PHI_pro_hacendados
+		mutually_exclusive = { focus = PHI_open_borders }
+		x = 0
+		y = 3
+		cost = 5
+		available = {
+			count_triggers = {
+				amount = 4
+				has_completed_focus = PHI_sugar_barons
+				has_completed_focus = PHI_luzon_transport
+				has_completed_focus = PHI_expand_gold_mining
+				has_completed_focus = PHI_mindanao_transport
+				has_completed_focus = PHI_land_reform
+				has_completed_focus = PHI_san_miguel
+				has_completed_focus = PHI_textile_mills
+				has_completed_focus = PHI_encourage_gold_exports
+				has_completed_focus = PHI_mineral_prospecting
+				has_completed_focus = PHI_bill_of_rights
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = PHI_open_borders
+		icon = GFX_focus_PHI_open_borders
+		prerequisite = { focus = PHI_san_miguel focus = PHI_textile_mills focus = PHI_encourage_gold_exports focus = PHI_mineral_prospecting focus = PHI_bill_of_rights }
+		relative_position_id = PHI_anti_hacendados
+		mutually_exclusive = { focus = PHI_nationality_act }
+		x = 0
+		y = 3
+		cost = 5
+		available = {
+			count_triggers = {
+				amount = 4
+				has_completed_focus = PHI_sugar_barons
+				has_completed_focus = PHI_luzon_transport
+				has_completed_focus = PHI_expand_gold_mining
+				has_completed_focus = PHI_mindanao_transport
+				has_completed_focus = PHI_land_reform
+				has_completed_focus = PHI_san_miguel
+				has_completed_focus = PHI_textile_mills
+				has_completed_focus = PHI_encourage_gold_exports
+				has_completed_focus = PHI_mineral_prospecting
+				has_completed_focus = PHI_bill_of_rights
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+		completion_reward = {
+			add_manpower = 10000
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = PHI_philippine_american_educational_foundation
+		icon = GFX_focus_research
+		prerequisite = { focus = PHI_nationality_act }
+		relative_position_id = PHI_nationality_act
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = PHI_government_filipinization
+		icon = GFX_focus_PHI_commonwealth_of_the_philippines
+		prerequisite = { focus = PHI_nationality_act focus = PHI_open_borders }
+		relative_position_id = PHI_nationality_act
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
+		completion_reward = {
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = PHI_bicameral_legislature
+		icon = GFX_focus_generic_improve_the_administration_2
+		prerequisite = { focus = PHI_nationality_act focus = PHI_open_borders }
+		relative_position_id = PHI_nationality_act
+		x = 3
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = PHI_uncouple_the_peso_and_dollar
+		icon = GFX_focus_PHI_uncouple_the_peso_and_dollar
+		prerequisite = { focus = PHI_nationality_act focus = PHI_open_borders }
+		relative_position_id = PHI_nationality_act
+		x = 5
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 75
+			add_tech_bonus = { name = PHI_uncouple_the_peso_and_dollar bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = PHI_increase_sugar_exports
+		icon = GFX_focus_AFG_sugar_factory
+		prerequisite = { focus = PHI_nationality_act focus = PHI_open_borders }
+		relative_position_id = PHI_nationality_act
+		x = 7
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			624 = { tz_PHI_award_civ = yes }
+			if = {
+				limit = { 624 = { is_owned_and_controlled_by = ROOT } }
+				624 = { add_resource = { type = steel amount = 4 } }
+			}
+		}
+	}
+
+	focus = {
+		id = PHI_break_chinese_monopoly
+		icon = GFX_focus_BEL_government_resigns
+		prerequisite = { focus = PHI_nationality_act focus = PHI_open_borders }
+		relative_position_id = PHI_nationality_act
+		mutually_exclusive = { focus = PHI_encourage_chinese_immigration }
+		x = 9
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = PHI_encourage_chinese_immigration
+		icon = GFX_focus_PHI_encourage_chinese_immigration
+		prerequisite = { focus = PHI_nationality_act focus = PHI_open_borders }
+		relative_position_id = PHI_nationality_act
+		mutually_exclusive = { focus = PHI_break_chinese_monopoly }
+		x = 11
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_manpower = 8000
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = PHI_treaty_of_manila
+		icon = GFX_focus_PHI_commonwealth_of_the_philippines
+		prerequisite = { focus = PHI_government_filipinization focus = PHI_bicameral_legislature focus = PHI_uncouple_the_peso_and_dollar focus = PHI_increase_sugar_exports focus = PHI_break_chinese_monopoly focus = PHI_encourage_chinese_immigration }
+		relative_position_id = PHI_uncouple_the_peso_and_dollar
+		x = 1
+		y = 2
+		cost = 5
+		available = {
+			count_triggers = {
+				amount = 3
+				has_completed_focus = PHI_government_filipinization
+				has_completed_focus = PHI_bicameral_legislature
+				has_completed_focus = PHI_uncouple_the_peso_and_dollar
+				has_completed_focus = PHI_increase_sugar_exports
+				has_completed_focus = PHI_break_chinese_monopoly
+				has_completed_focus = PHI_encourage_chinese_immigration
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			remove_ideas = tz_PHI_depression
+			add_ideas = tz_PHI_commonwealth_recovery
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = PHI_universal_sufferage
+		icon = GFX_focus_generic_universal_suffrage
+		prerequisite = { focus = PHI_treaty_of_manila }
+		relative_position_id = PHI_treaty_of_manila
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = PHI_modernization
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = PHI_treaty_of_manila }
+		relative_position_id = PHI_treaty_of_manila
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = PHI_modernization bonus = 0.5 uses = 2 category = industry }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_bill_of_rights_for_veterans
+		icon = GFX_focus_PHI_bill_of_rights_for_veterans
+		prerequisite = { focus = PHI_universal_sufferage }
+		relative_position_id = PHI_universal_sufferage
+		x = -3
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.05
+			add_manpower = 7000
+		}
+	}
+
+	focus = {
+		id = PHI_revision_of_taxation_laws
+		icon = GFX_focus_generic_economic_recovery
+		prerequisite = { focus = PHI_universal_sufferage }
+		relative_position_id = PHI_universal_sufferage
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = PHI_rehabilitation_finance_corporation
+		icon = GFX_focus_RAJ_special_economic_zones
+		prerequisite = { focus = PHI_modernization }
+		relative_position_id = PHI_modernization
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			627 = { tz_PHI_award_civ = yes }
+			add_tech_bonus = { name = PHI_rehabilitation_finance_corporation bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = PHI_department_of_foreign_affairs
+		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus = PHI_modernization }
+		relative_position_id = PHI_modernization
+		x = 3
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = PHI_economic_nationalism
+		icon = GFX_focus_PHI_economic_nationalism
+		prerequisite = { focus = PHI_revision_of_taxation_laws }
+		prerequisite = { focus = PHI_bill_of_rights_for_veterans }
+		prerequisite = { focus = PHI_rehabilitation_finance_corporation }
+		prerequisite = { focus = PHI_department_of_foreign_affairs }
+		relative_position_id = PHI_revision_of_taxation_laws
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_INTERNATIONAL_TRADE }
+		completion_reward = {
+			623 = { tz_PHI_award_mil = yes }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = PHI_bell_trade_act
+		icon = GFX_focus_PHI_bell_trade_act
+		prerequisite = { focus = PHI_revision_of_taxation_laws }
+		prerequisite = { focus = PHI_bill_of_rights_for_veterans }
+		prerequisite = { focus = PHI_rehabilitation_finance_corporation }
+		prerequisite = { focus = PHI_department_of_foreign_affairs }
+		relative_position_id = PHI_revision_of_taxation_laws
+		x = 3
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_INTERNATIONAL_TRADE }
+		completion_reward = {
+			add_tech_bonus = { name = PHI_bell_trade_act bonus = 0.5 uses = 2 category = industry }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = PHI_pearl_of_the_orient_seas
+		icon = GFX_focus_PHI_pearl_of_the_orient_seas
+		prerequisite = { focus = PHI_economic_nationalism }
+		prerequisite = { focus = PHI_bell_trade_act }
+		relative_position_id = PHI_economic_nationalism
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			swap_ideas = { remove_idea = tz_PHI_commonwealth_recovery add_idea = tz_PHI_pacific_recovery }
+			add_stability = 0.05
+		}
+	}
+
+	# American defense cooperation
+
+	focus = {
+		id = PHI_united_states_army_forces_in_the_far_east
+		icon = GFX_focus_PHI_united_states_army_forces_in_the_far_east
+		x = 8
+		y = 1
+		cost = 5
+		available = {
+			OR = { is_subject_of = USA is_in_faction_with = USA }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 15
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = PHI_appoint_macarthur
+		icon = GFX_focus_PHI_appoint_macarthur
+		prerequisite = { focus = PHI_united_states_army_forces_in_the_far_east }
+		relative_position_id = PHI_united_states_army_forces_in_the_far_east
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			show_ideas_tooltip = PHI_douglas_macarthur
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_bring_in_eisenhower
+		icon = GFX_focus_PHI_bring_in_eisenhower
+		prerequisite = { focus = PHI_appoint_macarthur }
+		relative_position_id = PHI_appoint_macarthur
+		x = -5
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_HISTORICAL }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = PHI_bring_in_eisenhower cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = PHI_subordinate_philippine_department
+		icon = GFX_focus_PHI_subordinate_philippine_department
+		prerequisite = { focus = PHI_bring_in_eisenhower }
+		relative_position_id = PHI_bring_in_eisenhower
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			show_ideas_tooltip = PHI_jonathan_wainwright
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_usaffe_headquarters
+		icon = GFX_focus_PHI_usaffe_headquarters
+		prerequisite = { focus = PHI_subordinate_philippine_department }
+		relative_position_id = PHI_subordinate_philippine_department
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			army_experience = 20
+			add_doctrine_cost_reduction = { name = PHI_usaffe_headquarters cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = PHI_utang_na_loob
+		icon = GFX_focus_PHI_utang_na_loob
+		prerequisite = { focus = PHI_usaffe_headquarters }
+		relative_position_id = PHI_usaffe_headquarters
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = PHI_police_chief_eisenhower
+		icon = GFX_focus_PHI_national_defense_act
+		prerequisite = { focus = PHI_bring_in_eisenhower }
+		prerequisite = { focus = PHI_utang_na_loob }
+		relative_position_id = PHI_utang_na_loob
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = PHI_military_requisitions
+		icon = GFX_focus_PHI_military_requisitions
+		prerequisite = { focus = PHI_appoint_macarthur }
+		relative_position_id = PHI_appoint_macarthur
+		x = 0
+		y = 1
+		cost = 4
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 10
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = PHI_small_arms_and_artillery_requisition
+		icon = GFX_focus_PHI_small_arms_and_artillery_requisition
+		prerequisite = { focus = PHI_military_requisitions }
+		relative_position_id = PHI_military_requisitions
+		x = -2
+		y = 1
+		cost = 4
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_attack_factor = 0.03 tooltip = army_attack_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+		}
+	}
+
+	focus = {
+		id = PHI_trucks_and_transport_requisition
+		icon = GFX_focus_PHI_trucks_and_transport_requisition
+		prerequisite = { focus = PHI_small_arms_and_artillery_requisition }
+		relative_position_id = PHI_small_arms_and_artillery_requisition
+		x = 0
+		y = 2
+		cost = 4
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_morale_factor = 0.03 tooltip = army_morale_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 15
+		}
+	}
+
+
+
+
+
+
+
+
+	focus = {
+		id = PHI_american_capital_injection
+		icon = GFX_focus_generic_american_investments
+		prerequisite = { focus = PHI_peg_the_peso_to_the_dollar }
+		relative_position_id = PHI_peg_the_peso_to_the_dollar
+		x = -2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_timed_idea = { idea = tz_PHI_productive_credit days = 365 }
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_filipino_repatriation_act
+		icon = GFX_focus_generic_full_employment
+		prerequisite = { focus = PHI_american_capital_injection }
+		relative_position_id = PHI_american_capital_injection
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 7500
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = PHI_investment_fund
+		icon = GFX_focus_PHI_investment_fund
+		prerequisite = { focus = PHI_pro_hacendados }
+		relative_position_id = PHI_pro_hacendados
+		x = -2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			if = {
+				limit = { 628 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = infrastructure size > 0 } } }
+				628 = {
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = PHI_investment_fund bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = PHI_luce_celler_act
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = PHI_nationality_act }
+		relative_position_id = PHI_nationality_act
+		x = -2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 75
+			add_tech_bonus = { name = PHI_luce_celler_act bonus = 0.5 uses = 1 category = electronics }
+		}
+	}
+
+	# Pacific war: the exile entry is independent of unfinished homeland defenses.
+
+	focus = {
+		id = PHI_subject_surrender
+		icon = GFX_focus_generic_surrender
+		relative_position_id = PHI_the_concrete_battleship
+		x = 0
+		y = 1
+		cost = 3
+		available = { has_capitulated = yes }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 400000
+			add_ideas = tz_PHI_resistance_network
+			add_command_power = 30
+		}
+	}
+
+	focus = {
+		id = PHI_i_shall_return
+		icon = GFX_focus_PHI_i_shall_return
+		prerequisite = { focus = PHI_subject_surrender }
+		relative_position_id = PHI_subject_surrender
+		x = -3
+		y = 1
+		available_if_capitulated = yes
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 10000
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = PHI_soldiers_in_hiding
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = PHI_subject_surrender }
+		relative_position_id = PHI_subject_surrender
+		x = -1
+		y = 1
+		available_if_capitulated = yes
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			show_ideas_tooltip = PHI_wendell_fertig
+			add_manpower = 7000
+			686 = { tz_PHI_award_mil = yes }
+		}
+	}
+
+	focus = {
+		id = PHI_hukbalahap
+		icon = GFX_focus_GER_the_peoples_victory
+		prerequisite = { focus = PHI_subject_surrender }
+		relative_position_id = PHI_subject_surrender
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			show_unit_leaders_tooltip = PHI_luis_taruc
+			show_ideas_tooltip = PHI_luis_taruc
+			army_experience = 15
+			add_manpower = 7000
+		}
+	}
+
+	focus = {
+		id = PHI_local_resistance
+		icon = GFX_focus_GER_support_the_proletarian_uprising
+		prerequisite = { focus = PHI_subject_surrender }
+		relative_position_id = PHI_subject_surrender
+		x = 3
+		y = 1
+		available_if_capitulated = yes
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			show_ideas_tooltip = PHI_nieves_fernandez
+			army_experience = 15
+			add_manpower = 7000
+		}
+	}
+
+
+	focus = {
+		id = PHI_the_hunters
+		icon = GFX_focus_FIN_the_cold_front
+		prerequisite = { focus = PHI_soldiers_in_hiding }
+		relative_position_id = PHI_soldiers_in_hiding
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			show_ideas_tooltip = PHI_russell_volckmann
+			army_experience = 20
+			add_doctrine_cost_reduction = { name = PHI_the_hunters cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = PHI_the_cry
+		icon = GFX_focus_generic_home_defense
+		prerequisite = { focus = PHI_hukbalahap }
+		relative_position_id = PHI_hukbalahap
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_war_support = 0.05
+			add_command_power = 25
+		}
+	}
+
+	focus = {
+		id = PHI_juramentado
+		icon = GFX_focus_PHI_juramentado
+		prerequisite = { focus = PHI_local_resistance }
+		relative_position_id = PHI_local_resistance
+		x = 0
+		y = 1
+		available_if_capitulated = yes
+		cost = 5
+		completion_reward = {
+			add_command_power = 25
+			add_manpower = 8000
+		}
+	}
+
+	focus = {
+		id = PHI_exile_support
+		icon = GFX_focus_generic_government_in_exile
+		prerequisite = { focus = PHI_the_concrete_battleship focus = PHI_the_hunters }
+		x = 38
+		y = 10
+		available = {
+			OR = { has_war_with = JAP has_completed_focus = PHI_subject_surrender }
+		}
+		available_if_capitulated = yes
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = tz_PHI_commonwealth_lifeline
+			686 = { tz_PHI_award_civ = yes }
+		}
+	}
+
+	focus = {
+		id = PHI_grassroot_guerillas
+		icon = GFX_focus_SWE_lottakoren
+		prerequisite = { focus = PHI_the_cry focus = PHI_juramentado focus = PHI_the_hunters }
+		relative_position_id = PHI_the_cry
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = tz_PHI_provincial_resistance
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_reconquista
+		icon = GFX_focus_PHI_reconquista
+		prerequisite = { focus = PHI_exile_support }
+		prerequisite = { focus = PHI_grassroot_guerillas }
+		relative_position_id = PHI_exile_support
+		x = 2
+		y = 1
+		available_if_capitulated = yes
+		cost = 5
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = tz_PHI_liberation
+			army_experience = 20
+		}
+	}
+
+	# Inter-island shipping and Pacific defense
+
+
+
+
+
+
+
+
+
+
+	# Army modernization and coastal defense
+
+	focus = {
+		id = PHI_national_defense_act
+		icon = GFX_focus_PHI_national_defense_act
+		overlay = GFX_focus_fast_overlay_generic_clock
+		x = 46
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			remove_ideas = tz_PHI_developing_army
+			army_experience = 20
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = PHI_war_plan_orange
+		icon = GFX_focus_PHI_war_plan_orange
+		prerequisite = { focus = PHI_national_defense_act }
+		relative_position_id = PHI_national_defense_act
+		x = -7
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_max_dig_in = 3 tooltip = max_dig_in_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_beach_defense_strategy
+		icon = GFX_focus_PHI_beach_defense_strategy
+		prerequisite = { focus = PHI_national_defense_act }
+		relative_position_id = PHI_war_plan_orange
+		x = 2
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_dig_in_speed_factor = 0.25 tooltip = dig_in_speed_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_fortify_corregidor
+		icon = GFX_focus_PHI_fortify_corregidor
+		prerequisite = { focus = PHI_war_plan_orange focus = PHI_beach_defense_strategy }
+		relative_position_id = PHI_war_plan_orange
+		x = 1
+		y = 1
+		cost = 5
+		available = {
+			controls_province = 10265
+		}
+		completion_reward = {
+			if = {
+				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 1 province = 10265 } } controls_province = 10265 }
+				327 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 10265 }
+				}
+			}
+			if = {
+				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = coastal_bunker size > 1 province = 10265 } } controls_province = 10265 }
+				327 = {
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 10265 }
+				}
+			}
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = PHI_coastal_artillery
+		icon = GFX_focus_FIN_coastal_defense
+		prerequisite = { focus = PHI_fortify_corregidor }
+		relative_position_id = PHI_fortify_corregidor
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_attack_factor = 0.03 tooltip = army_attack_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			show_ideas_tooltip = PHI_godofredo_juliano
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_bastion_bataan
+		icon = GFX_goal_fortify_the_westwall
+		prerequisite = { focus = PHI_coastal_artillery }
+		relative_position_id = PHI_coastal_artillery
+		x = 0
+		y = 1
+		cost = 5
+		completion_reward = {
+			if = {
+				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 1 province = 7351 } } controls_province = 7351 }
+				327 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 7351 }
+				}
+			}
+			if = {
+				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 0 province = 10165 } } controls_province = 10165 }
+				327 = {
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = 10165 }
+				}
+			}
+			if = {
+				limit = { 623 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 0 province = 4423 } } controls_province = 4423 }
+				623 = {
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = 4423 }
+				}
+			}
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = PHI_the_concrete_battleship
+		icon = GFX_focus_PHI_the_concrete_battleship
+		prerequisite = { focus = PHI_bastion_bataan }
+		relative_position_id = PHI_bastion_bataan
+		x = 0
+		y = 1
+		cost = 5
+		completion_reward = {
+			if = {
+				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = coastal_bunker size > 1 province = 7351 } } controls_province = 7351 }
+				327 = {
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 7351 }
+				}
+			}
+			if = {
+				limit = { 623 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = coastal_bunker size > 1 province = 1415 } } controls_province = 1415 }
+				623 = {
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 1415 }
+				}
+			}
+			add_ideas = tz_PHI_harbor_defense
+		}
+	}
+
+	focus = {
+		id = PHI_philippine_scouts
+		icon = GFX_focus_PHI_philippine_scouts
+		prerequisite = { focus = PHI_national_defense_act }
+		relative_position_id = PHI_national_defense_act
+		x = -2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_training_time_factor = -0.12 tooltip = training_time_factor_tt }
+			add_to_variable = { tz_PHI_af_heat_attrition_factor = -0.12 tooltip = heat_attrition_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			add_doctrine_cost_reduction = { name = PHI_philippine_scouts cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_militarize_the_constabulary
+		icon = GFX_focus_PHI_militarize_the_constabulary
+		prerequisite = { focus = PHI_national_defense_act }
+		relative_position_id = PHI_philippine_scouts
+		x = 4
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_manpower = 10000
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_philippine_army_orchestra
+		icon = GFX_focus_PHI_philippine_army_orchestra
+		prerequisite = { focus = PHI_philippine_scouts }
+		relative_position_id = PHI_philippine_scouts
+		x = 0
+		y = 1
+		cost = 5
+		completion_reward = {
+			add_war_support = 0.05
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = PHI_philippine_military_academy
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = PHI_philippine_scouts }
+		prerequisite = { focus = PHI_militarize_the_constabulary }
+		relative_position_id = PHI_philippine_scouts
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_philippine_division
+		icon = GFX_focus_PHI_philippine_division
+		prerequisite = { focus = PHI_militarize_the_constabulary }
+		relative_position_id = PHI_militarize_the_constabulary
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			army_experience = 20
+			add_doctrine_cost_reduction = { name = PHI_philippine_division cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	focus = {
+		id = PHI_10_year_training_plan
+		icon = GFX_focus_PHI_10_year_training_plan
+		prerequisite = { focus = PHI_philippine_army_orchestra }
+		prerequisite = { focus = PHI_philippine_military_academy }
+		prerequisite = { focus = PHI_philippine_division }
+		relative_position_id = PHI_philippine_military_academy
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = tz_PHI_reserve_training
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_battalion_combat_teams
+		icon = GFX_focus_PHI_battalion_combat_teams
+		prerequisite = { focus = PHI_10_year_training_plan }
+		relative_position_id = PHI_10_year_training_plan
+		x = -2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_max_planning_factor = 0.12 tooltip = max_planning_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = PHI_mandatory_conscription
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = PHI_10_year_training_plan }
+		relative_position_id = PHI_10_year_training_plan
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 15000
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = PHI_self_reliance_defense
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus = PHI_10_year_training_plan }
+		relative_position_id = PHI_10_year_training_plan
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_defence_factor = 0.03 tooltip = army_defence_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			623 = { tz_PHI_award_mil = yes }
+		}
+	}
+
+	focus = {
+		id = PHI_army_of_the_philippines
+		icon = GFX_focus_PHI_army_of_the_philippines
+		prerequisite = { focus = PHI_battalion_combat_teams }
+		prerequisite = { focus = PHI_mandatory_conscription }
+		prerequisite = { focus = PHI_self_reliance_defense }
+		relative_position_id = PHI_mandatory_conscription
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			show_ideas_tooltip = PHI_basilio_j_valdez
+			add_ideas = tz_PHI_commonwealth_army
+			add_doctrine_cost_reduction = { name = PHI_army_of_the_philippines cost_reduction = 0.5 uses = 1 category = land_doctrine }
+		}
+	}
+
+	# Army Air Corps
+
+
+
+
+
+
+
+
+	# Offshore Patrol
+
+
+	focus = {
+		id = PHI_marine_corps
+		icon = GFX_focus_PHI_marine_corps
+		prerequisite = { focus = PHI_philippine_rangers }
+		x = 50
+		y = 8
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			show_unit_leaders_tooltip = PHI_enrique_jurado
+			show_ideas_tooltip = PHI_enrique_jurado
+			army_experience = 25
+		}
+	}
+
+
+
+
+
+
+
+
+
+	### Military expansion ###
+	focus = {
+		id = PHI_reserve_officers_training_corps
+		icon = GFX_focus_PHI_10_year_training_plan
+		x = 51
+		y = 2
+		prerequisite = { focus = PHI_national_defense_act }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = tz_PHI_rotc
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = PHI_provincial_reserve_divisions
+		icon = GFX_focus_PHI_10_year_training_plan
+		x = 51
+		y = 3
+		prerequisite = { focus = PHI_reserve_officers_training_corps }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = tz_PHI_provincial_reserves
+			add_manpower = 10000
+		}
+	}
+	focus = {
+		id = PHI_jungle_logistics
+		icon = GFX_focus_PHI_trucks_and_transport_requisition
+		x = 53
+		y = 3
+		prerequisite = { focus = PHI_reserve_officers_training_corps }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = tz_PHI_jungle_logistics
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = PHI_commonwealth_artillery
+		icon = GFX_focus_PHI_small_arms_and_artillery_requisition
+		x = 51
+		y = 4
+		prerequisite = { focus = PHI_provincial_reserve_divisions }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_attack_factor = 0.03 tooltip = army_attack_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = PHI_defense_of_luzon
+		icon = GFX_focus_PHI_fortify_corregidor
+		x = 53
+		y = 4
+		prerequisite = { focus = PHI_jungle_logistics }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = tz_PHI_defense_of_luzon
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = PHI_total_island_defense
+		icon = GFX_focus_PHI_army_of_the_philippines
+		x = 52
+		y = 5
+		prerequisite = { focus = PHI_commonwealth_artillery }
+		prerequisite = { focus = PHI_defense_of_luzon }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			army_experience = 50
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = PHI_usaffe_reinforcements
+		icon = GFX_focus_PHI_appoint_macarthur
+		x = 10
+		y = 4
+		prerequisite = { focus = PHI_military_requisitions }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 10000
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = PHI_provisional_tank_group
+		icon = GFX_focus_generic_tank_production
+		x = 45
+		y = 7
+		prerequisite = { focus = PHI_army_of_the_philippines }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_command_power_gain_mult = 0.12 tooltip = command_power_gain_mult_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = PHI_tank_battalions
+		icon = GFX_focus_JAP_armor
+		x = 44
+		y = 8
+		prerequisite = { focus = PHI_provisional_tank_group }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_experience_gain_army_factor = 0.25 tooltip = experience_gain_army_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = PHI_armored_doctrine_studies
+		icon = GFX_focus_usa_tank_destroyer_doctrine
+		x = 46
+		y = 8
+		prerequisite = { focus = PHI_provisional_tank_group }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			add_doctrine_cost_reduction = { name = PHI_armored_doctrine_studies cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = PHI_armored_reserve_of_bataan
+		icon = GFX_focus_generic_heavy_tank
+		x = 45
+		y = 9
+		prerequisite = { focus = PHI_tank_battalions }
+		prerequisite = { focus = PHI_armored_doctrine_studies }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_defence_factor = 0.03 tooltip = army_defence_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = PHI_philippine_rangers
+		icon = GFX_focus_PHI_philippine_scouts
+		x = 49
+		y = 7
+		prerequisite = { focus = PHI_army_of_the_philippines }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_org_factor = 0.08 tooltip = army_org_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 20
+		}
+	}
+	focus = {
+		id = PHI_jungle_warfare_school
+		icon = GFX_focus_generic_jungle_troops
+		x = 48
+		y = 8
+		prerequisite = { focus = PHI_philippine_rangers }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_defence_factor = 0.03 tooltip = army_defence_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = PHI_alamo_scouts
+		icon = GFX_focus_eng_special_air_service
+		x = 49
+		y = 9
+		prerequisite = { focus = PHI_jungle_warfare_school }
+		prerequisite = { focus = PHI_marine_corps }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_attack_factor = 0.03 tooltip = army_attack_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 25
+		}
+	}
+}

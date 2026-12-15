@@ -9,7 +9,17 @@ country_event = {
 	
 	is_triggered_only = yes
 
-	option = {# Germany
+	option = { # Germany
 		name = DOD_romania.120.b
+		add_relation_modifier = { target = GER modifier = ROM_license_german_equipment }
+		if = {
+			limit = { has_dlc = "Arms Against Tyranny" }
+			custom_effect_tooltip = available_mio_tt
+			show_mio_tooltip = ROM_opel_organization
+		}
+		else = {
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = ROM_opel
+		}
 	}
 }

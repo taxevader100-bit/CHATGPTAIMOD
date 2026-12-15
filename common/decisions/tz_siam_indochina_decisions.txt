@@ -1,0 +1,86 @@
+tz_SIA_indochina_category = {
+	tz_SIA_request_indochina_from_japan = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		highlight_states = {
+			highlight_state_targets = {
+				state = 670
+				state = 671
+				state = 286
+				state = 741
+			}
+		}
+		visible = {
+			original_tag = SIA
+			country_exists = JAP
+			OR = { 670 = { is_owned_by = JAP } 671 = { is_owned_by = JAP } 286 = { is_owned_by = JAP } 741 = { is_owned_by = JAP } }
+		}
+		available = {
+			NOT = { has_war_with = JAP }
+			NOT = { has_country_flag = tz_SIA_indochina_request_pending }
+		}
+		days_re_enable = 60
+		complete_effect = {
+			set_country_flag = { flag = tz_SIA_indochina_request_pending days = 30 }
+			JAP = { country_event = { id = tz_sia_indochina.1 hours = 6 } }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	tz_SIA_integrate_indochina = {
+		icon = GFX_decision_generic_nationalism
+		cost = 50
+		highlight_states = {
+			highlight_state_targets = {
+				state = 670
+				state = 671
+				state = 286
+				state = 741
+			}
+		}
+		visible = {
+			original_tag = SIA
+			OR = { 670 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } 671 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } 286 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } 741 = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } }
+		}
+		available = {
+			670 = { is_owned_and_controlled_by = ROOT } 671 = { is_owned_and_controlled_by = ROOT } 286 = { is_owned_and_controlled_by = ROOT } 741 = { is_owned_and_controlled_by = ROOT }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			670 = { add_core_of = ROOT } 671 = { add_core_of = ROOT } 286 = { add_core_of = ROOT } 741 = { add_core_of = ROOT }
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	tz_SIA_form_greater_thai_empire = {
+		icon = GFX_decision_generic_form_nation
+		cost = 100
+		highlight_states = {
+			highlight_state_targets = {
+				state = 670
+				state = 671
+				state = 286
+				state = 741
+			}
+		}
+		visible = {
+			original_tag = SIA
+			NOT = { has_country_flag = tz_SIA_formed_greater_thai_empire }
+		}
+		available = {
+			has_war = no
+			670 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT } 671 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT } 286 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT } 741 = { is_owned_and_controlled_by = ROOT is_core_of = ROOT }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = tz_SIA_formed_greater_thai_empire
+			drop_cosmetic_tag = yes
+			set_cosmetic_tag = SIA_great_thai_empire
+			add_stability = 0.10
+			add_war_support = 0.05
+			add_political_power = 150
+			add_ideas = tz_SIA_greater_thai_empire
+		}
+		ai_will_do = { factor = 100 }
+	}
+}

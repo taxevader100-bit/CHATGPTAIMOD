@@ -1,0 +1,62 @@
+on_actions = {
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = { tag = PHI FROM = { tag = JAP } }
+						AND = { tag = JAP FROM = { tag = PHI } }
+					}
+				}
+				PHI = { tz_PHI_evacuate_industry = yes }
+			}
+		}
+	}
+
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = { tag = PHI 686 = { is_owned_and_controlled_by = PHI } }
+				686 = { set_state_flag = prevent_auto_flip_after_capitulation }
+			}
+		}
+	}
+
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = { tag = PHI }
+				add_ideas = tz_PHI_exile_manpower
+			}
+		}
+	}
+
+	on_uncapitulation = {
+		effect = {
+			if = {
+				limit = { tag = PHI }
+				remove_ideas = tz_PHI_exile_manpower
+				686 = { clr_state_flag = prevent_auto_flip_after_capitulation }
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = { FROM.FROM = { state = 686 } }
+				if = {
+					limit = { FROM = { tag = PHI } }
+					686 = { clr_state_flag = prevent_auto_flip_after_capitulation }
+				}
+				PHI = { tz_PHI_update_puerto_rico_offsite = yes }
+			}
+		}
+	}
+
+	on_peaceconference_ended = {
+		effect = {
+			PHI = { tz_PHI_update_puerto_rico_offsite = yes }
+		}
+	}
+}

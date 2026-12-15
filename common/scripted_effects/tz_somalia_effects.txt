@@ -1,0 +1,86 @@
+# Each building comes with its own extra shared slot.
+SOM_add_civilian_factory = {
+	random_owned_controlled_state = {
+		limit = { is_core_of = ROOT }
+		prioritize = { 559 835 }
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+}
+
+SOM_add_military_factory = {
+	random_owned_controlled_state = {
+		limit = { is_core_of = ROOT }
+		prioritize = { 835 559 }
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+
+SOM_add_building_slots = {
+	every_owned_state = {
+		limit = { is_core_of = ROOT is_controlled_by = ROOT }
+		add_extra_state_shared_building_slots = 1
+	}
+}
+
+# Capitulated Somalia leaves Italy and the Axis, makes peace, renames itself and joins Britain's side.
+SOM_join_the_allies_as_british_somalia_effect = {
+	set_country_flag = SOM_became_british_somalia
+	if = {
+		limit = { is_subject = yes }
+		overlord = { end_puppet = ROOT }
+	}
+	if = {
+		limit = { is_in_faction = yes }
+		leave_faction = yes
+	}
+	every_country = {
+		limit = { has_war_with = ROOT }
+		ROOT = { white_peace = PREV }
+	}
+	set_cosmetic_tag = SOM_british_somalia
+	if = {
+		limit = { ENG = { is_faction_leader = yes } }
+		ENG = { add_to_faction = ROOT }
+	}
+	else_if = {
+		limit = { ENG = { is_in_faction = yes } }
+		random_country = {
+			limit = {
+				is_faction_leader = yes
+				is_in_faction_with = ENG
+			}
+			add_to_faction = ROOT
+		}
+	}
+	else = {
+		ENG = {
+			create_faction = "Allies"
+			add_to_faction = ROOT
+		}
+	}
+	every_country = {
+		limit = {
+			NOT = { tag = ROOT }
+			has_war_with = ENG
+		}
+		ROOT = {
+			add_to_war = {
+				targeted_alliance = ENG
+				enemy = PREV
+				hostility_reason = asked_to_join
+			}
+		}
+	}
+	every_owned_state = {
+		limit = {
+			NOT = { is_controlled_by = ROOT }
+			controller = { is_in_faction_with = ROOT }
+		}
+		set_state_controller_to = ROOT
+	}
+	add_stability = 0.10
+	add_war_support = 0.10
+	add_manpower = 10000
+}

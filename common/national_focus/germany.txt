@@ -129,7 +129,7 @@ focus_tree = {
 		relative_position_id = GER_Schact_Plan
 		mutually_exclusive = {focus = ITA_befriend_japan}
 		available = {
-			OR ={ NOT = {JAP = {has_completed_focus = JAP_intervene_in_china} }
+			OR ={ NOT = {JAP = {has_completed_focus = JAP_reinforce_the_beijing_garrison} }
 			date<1937.7.1}}
 		x = 0
 		y = 1
@@ -270,7 +270,7 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			OR = {JAP = {has_completed_focus = JAP_intervene_in_china} 
+			OR = {JAP = {has_completed_focus = JAP_reinforce_the_beijing_garrison} 
 			date>1937.7.1}
 		}
 
@@ -2166,7 +2166,6 @@ focus_tree = {
 				HUN = { army_experience = 150 }	
 				BUL = { army_experience = 150 }
 				IF = { limit = { country_exists = YUG } YUG = { army_experience = 100 } }
-				IF = { limit = { country_exists = YUG } SIA = { army_experience = 1000 air_experience  = 1000 } }
 				IF = { limit = { country_exists = YUG } MIN = { army_experience = 1000 air_experience  = 1000 } }
 			}
 			if = {
@@ -2335,7 +2334,7 @@ focus_tree = {
 				limit = {
 					ROM = {
 						NOT = {
-							has_completed_focus = ROM_codreanus_iron_guard
+							has_completed_focus = ROM_codreanu_ascendant
 						}
 					}
 				}

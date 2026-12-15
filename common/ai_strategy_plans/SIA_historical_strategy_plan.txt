@@ -1,0 +1,102 @@
+SIA_historical = {
+	name = "Siam historical plan"
+	desc = ""
+
+	allowed = {
+		original_tag = SIA
+		always = yes
+	}
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = SIA_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_country_flag = SIA_AI_RANDOM_HISTORICAL
+			has_game_rule = {
+				rule = SIA_ai_behavior
+				option = HISTORICAL
+			}
+		}
+	}
+	abort = {
+
+	}
+
+	ai_national_focuses = {
+		SIA_the_khana_ratsadon
+		SIA_for_the_preservation_of_siamese_independence
+		SIA_military_academies_indoctrination
+		SIA_hold_military_parades
+		SIA_the_army_of_siam
+		SIA_intermediate_war_preparation
+		SIA_industrialization_drive
+		SIA_revision_of_unequal_treaties
+		SIA_thai_rice_company
+		SIA_diversity_foreign_reserves
+		SIA_contingency_funds
+		SIA_all_weather_roads
+		SIA_reduction_of_agricultural_yield_taxes
+		SIA_sell_privy_purse_lands
+		SIA_a_fledgling_tobacco_industry
+		SIA_drum_up_irredentism
+		SIA_siam_cement_group
+		SIA_boon_rawd_brewery
+		SIA_revise_the_taxation_system
+		SIA_prepare_northern_infrastructure_for_war
+		SIA_phibuns_premiership
+		SIA_look_to_european_fascism
+		SIA_the_songsuradet_rebellion
+		SIA_expand_domestic_arms_workshops
+		SIA_siamese_youth_movement
+		SIA_territorial_defense_student
+		SIA_pan_thaiism
+		SIA_domestic_arms_industry
+		SIA_crack_down_of_foreign_merchants
+		SIA_royal_thai_ordnance_factory
+		SIA_prepare_for_the_next_blockade
+		SIA_war_material_substitutions
+		SIA_recover_indochina
+		SIA_reluctant_submission
+		SIA_the_phayap_army
+		SIA_joint_asian_military_command
+		SIA_new_territories_administration
+		SIA_royal_armored_corps
+		SIA_conscription_reform
+		SIA_officer_corps_reform
+		SIA_census_the_hill_tribes
+	}
+
+	research = {
+		industry = 20.0
+		infantry_tech = 15.0
+		artillery = 8.0
+		support_tech = 6.5
+	}
+
+	ideas = {
+
+	}
+
+	traits = {
+		captain_of_industry = 5
+		war_industrialist = 5
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+	focus_factors = {
+
+	}
+
+}

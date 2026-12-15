@@ -1,5 +1,25 @@
 foreign_politics = { 
 
+	USA_annex_the_philippines = {
+		targets = { PHI }
+		allowed = { tag = USA }
+		visible = { country_exists = PHI }
+		available = {
+			is_ai = no
+			PHI = { exists = yes is_ai = yes }
+		}
+		cost = 0
+		fire_only_once = yes
+
+		complete_effect = {
+			annex_country = { target = PHI transfer_troops = yes }
+			every_owned_state = {
+				limit = { is_core_of = PHI }
+				set_compliance = 100
+			}
+		}
+	}
+
 
 USA_landon_ll_to_eng = {
 		icon =generic_industry

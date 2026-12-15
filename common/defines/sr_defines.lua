@@ -252,6 +252,16 @@ NDefines.NMilitary.MAX_DIVISION_SUPPORT_HEIGHT = 8 -- Number of support companie
 NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 4.5 -- (4.5)
 NDefines.NProduction.BASE_FACTORY_SPEED_NAV = 3.5
 
+-- Use the same industrial output regardless of coal supply.
+NDefines.NProduction.RESOURCE_TO_ENERGY_COEFFICIENT = 0
+NDefines.NProduction.BASE_ENERGY_COST = 0
+NDefines.NProduction.ENERGY_SCALING_COST_BY_FACTORY_COUNT = 0
+NDefines.NProduction.ENERGY_COST_CAP = 0
+NDefines.NProduction.ENERGY_SCALE_PER_TRADE_FACTORY_EXPORT = 0
+NDefines.NProduction.POWERED_FACTORY_SPEED = NDefines.NProduction.BASE_FACTORY_SPEED
+NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = NDefines.NProduction.BASE_FACTORY_SPEED_MIL
+NDefines.NProduction.POWERED_FACTORY_SPEED_NAV = NDefines.NProduction.BASE_FACTORY_SPEED_NAV
+
 -- 1.20: LAND_COMBAT_COLLATERAL_FACTOR (mod 0.0013 vs old vanilla 0.005, x0.26) was split; same ratio applied to both
 NDefines.NMilitary.LAND_COMBAT_COLLATERAL_FORT_FACTOR = 0.0013 -- (0.005)
 NDefines.NMilitary.LAND_COMBAT_COLLATERAL_INFRA_FACTOR = 0.00057 -- (0.0022)
@@ -714,10 +724,12 @@ NDefines.NDiplomacy.VOLUNTEERS_PER_TARGET_PROVINCE = 0
 NDefines.NDiplomacy.VOLUNTEERS_PER_COUNTRY_ARMY = 0
 -- removed in 1.20 (no equivalent) NDefines.NDiplomacy.DIPLOMACY_SEND_MAX_FACTION = 0
 ---------------------------------------------------------------
--- TzarMod 1.20 doctrine port: doctrine mastery comes only from the fixed monthly gain (tz_monthly_doctrine_mastery)
-NDefines.NDoctrines.TRAINING_MASTERY_GAIN_FACTOR = 0					-- WAS 0.1
-NDefines.NDoctrines.MILITARY_ATTACHE_MASTERY_TRANSFER_FACTOR = 0		-- WAS 0.1
-NDefines.NDoctrines.THEATER_COMMANDER_UNITS_MASTERY_GAIN_FACTOR_PER_SKILL = 0	-- WAS 0.01
+-- Doctrine mastery comes from the fixed monthly pulse and explicit scripted awards.
+NDefines.NDoctrines.TRAINING_MASTERY_GAIN_FACTOR = 0
+NDefines.NDoctrines.MILITARY_ATTACHE_MASTERY_TRANSFER_FACTOR = 0
+NDefines.NDoctrines.THEATER_COMMANDER_UNITS_MASTERY_GAIN_FACTOR_PER_SKILL = 0
+NDefines.NFactions.DOCTRINE_SHARING_BASE_MASTERY_GAIN_MONTHLY = 0
+NDefines.NFactions.DOCTRINE_SHARING_MONTHLY_MASTERY_GAIN_PER_COMMANDER = 0
 
 -- This mod ships short-term faction goals only. Do not expose slots for empty catalogs.
 NDefines.NFactions.MAX_NUM_MEDIUM_TERM_GOALS = 0

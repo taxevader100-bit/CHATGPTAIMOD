@@ -55,16 +55,6 @@ ai_manchukuo_effect = {
 		# }
 	}
 }
-ai_siam_effect = {
-	if = { limit = { SIA = { is_ai = yes } } 
-		SIA = { set_equipment_fraction = 0.0 }
-		JAP = { annex_country = { target = SIA transfer_troops = yes } }
-		every_state = { limit = { AND = { is_core_of = SIA NOT = { is_core_of = RAJ } } } set_compliance = 100 remove_core_of = SIA add_core_of = SWE }
-		289 = { remove_building = { type = industrial_complex level = 4 } }
-		289 = { remove_building = { type = arms_factory level = 1 } }
-	}
-}
-
 startup_events = {
 	#Annexation of AI SAF into Canada for SR No Asia
 		if = {
@@ -138,8 +128,6 @@ startup_ideas = {
 	#Remove ai production to decrease savegame bloat
 	#if = { limit = { SIA = { is_ai = yes } } SIA = { add_ideas = no_production set_equipment_fraction = 0.0 } }
 	#if = { limit = { MEX = { is_ai = yes } } MEX = { add_ideas = no_production set_equipment_fraction = 0.0 } }
-	#if = { limit = { BRA = { is_ai = yes } } BRA = { add_ideas = no_production set_equipment_fraction = 0.0 } }
-	3if = { limit = { IRE = { is_ai = yes } } IRE = { add_ideas = no_production set_equipment_fraction = 0.0 } }
 	#BEL = { add_ideas = no_production }  GRE = { add_ideas = no_production } #ALB = { add_ideas = no_production }
 	#HOL = { add_ideas = no_production }  CHI = { add_ideas = no_production }
 	#DEN = { add_ideas = no_production }  LAT = { add_ideas = no_production } SWE = { add_ideas = no_production }
@@ -154,10 +142,9 @@ startup_ideas = {
 	CAN = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
 	NZL = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
 	RAJ = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
+	PHI = { add_ideas = prewar_training }
 	ENG = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
-	IRE = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
 	MEX = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
-	BRA = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
 	SOV = { add_ideas = prewar_training }
 	#Axis
 	GER = { add_ideas = prewar_training }
@@ -213,7 +200,6 @@ tz_remove_state_industry = {
 
 startup_on_actions = {
 	simulate_pop_growth = yes
-	ai_siam_effect = yes
 	#startup_events = yes
 	startup_ideas = yes
 	croatia_player = yes

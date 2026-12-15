@@ -24,7 +24,7 @@ naval = {
 
 air = {
     allowed = {
-        always = no # TzarMod: the mod has no air doctrines
+        always = yes
     }
     name = "air_doctrine_folder"
     ledger = air
@@ -36,7 +36,10 @@ air = {
 
 special_forces = {
     allowed = {
-        always = yes # TzarMod: the mod's special forces doctrines have no DLC gate
+    	OR = {
+	    has_dlc = "No Compromise, No Surrender"
+	    has_dlc = "Arms Against Tyranny"
+    	}
     }
     name = "OFFICER_CORP_SPECIAL_FORCES_DOCTRINE"
     ledger = army

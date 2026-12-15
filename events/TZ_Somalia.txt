@@ -1,0 +1,22 @@
+add_namespace = tz_somalia
+
+# Daily pulse for the first 120 days after Italy enters its first war.
+# Every Italian division in East Africa is sent back to Italy's capital.
+country_event = {
+	id = tz_somalia.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = SOM_italy_east_africa_lockout }
+			every_state = {
+				limit = { SOM_is_east_african_state = yes }
+				teleport_armies = {
+					limit = { original_tag = ITA }
+				}
+			}
+			country_event = { id = tz_somalia.1 days = 1 }
+		}
+	}
+}

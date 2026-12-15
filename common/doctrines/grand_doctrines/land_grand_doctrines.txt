@@ -1,200 +1,514 @@
-# TzarMod 1.20 port: the mod's former doctrine technologies (common/technologies/*_doctrine.txt) ported to the doctrine system.
-# Bonus values are copied verbatim from the old techs; see tzwork/doctrine_map.md for the tech -> doctrine mapping.
+new_mobile_warfare = {
+    folder = land
 
-mobile_warfare = {
-	folder = land
+    name = GRAND_DOCTRINE_MOBILE_WARFARE
+    description = GRAND_DOCTRINE_MOBILE_WARFARE_DESC
+    icon = GFX_doctrine_mobile_warfare_medium
+    available = {
+        always = yes
+    }
 
-	name = mobile_warfare
-	description = mobile_warfare_desc
-	icon = GFX_doctrine_mobile_warfare_medium
-	available = { always = yes }
+    xp_cost = 100
+    xp_type = army
 
-	xp_cost = 1
-	xp_type = army
+    ai_will_do = {
+        base = 1
 
-	ai_will_do = {
-		base = 20
-		modifier = {
-			not = {
-				has_army_experience > 120
-			}
-			factor = 0.8
-		}
-	}
+        modifier = {
+            factor = 0
+            is_major = no
+        }
+    }
 
-	tracks = {
-		tz_mw_core
-		tz_mw_branch_a
-		tz_mw_branch_b
-	}
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
 
-	# EFFECTS
-	category_all_armor = {
-		breakthrough = 0.20
-		# max_strength = 2.00
-	}
-	additional_brigade_column_size = 1
+    # EFFECTS
 	planning_speed = 0.375
 	army_speed_factor = 0.075
 	enable_tactic = tactic_unexpected_thrust
-	org_loss_when_moving = -0.15
-	cas_damage_reduction = 0.15
+	
 
-	milestones = {
-		{ } # tz_mw_core
-		{ # tz_mw_branch_a: kampfgruppe
-			category_all_infantry = {
-				default_morale = 0.1
-				max_organisation = 10
-			}
-			motorized = {
-				default_morale = 0.1
-			}
-			mechanized = {
-				default_morale = 0.1
-			}
-			amphibious_mechanized = {
-				default_morale = 0.1
-			}
-			mot_artillery_brigade = {
-				default_morale = 0.2
-				max_organisation = 10
-			}
-			mot_anti_tank_brigade = {
-				default_morale = 0.2
-				max_organisation = 10
-			}
-			mot_anti_air_brigade = {
-				default_morale = 0.2
-				max_organisation = 10
-			}
-			land_reinforce_rate = 0.07
-			planning_speed = 0.2
-			field_hospital = {
-				casualty_trickleback = 0.1
-				experience_loss_factor = -0.1
-				max_organisation = 15
-				#max_strength = 10
-			}
-			enable_tactic = tactic_overwhelming_fire
-			enable_tactic = tactic_breakthrough
-		}
-		{ } # tz_mw_branch_b
-	}
+    additional_brigade_column_size = 1
+    category_all_armor = { breakthrough = 0.20 }
+    org_loss_when_moving = -0.15
+    cas_damage_reduction = 0.15
+
+    milestones = {
+        {
+            #Infantry
+            land_reinforce_rate = 0.03
+            enable_tactic = tactic_delay
+
+            category_all_infantry = { max_organisation = 4 default_morale = 0.05 }
+            field_hospital = { casualty_trickleback = 0.05 experience_loss_factor = -0.05 max_organisation = 5 }
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = infantry_milestone_var
+                        }
+                    }
+                    set_variable = { infantry_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Artillery/Support
+	        planning_speed = 0.075
+            org_loss_at_low_org_factor = -0.05
+            enable_tactic = tactic_overwhelming_fire
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = support_milestone_var
+                        }
+                    }
+                    set_variable = { support_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Armor
+            category_army = {
+                breakthrough = 0.05
+            }
+            enable_tactic = tactic_blitz
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = armor_milestone_var
+                        }
+                    }
+                    set_variable = { armor_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Operations
+	        planning_speed = 0.125
+            category_regimental_support_battalions = {
+                max_organisation = 5
+                breakthrough = 0.05
+            }
+            enable_tactic = tactic_backhand_blow   
+
+            land_reinforce_rate = 0.02
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = operations_milestone_var
+                        }
+                    }
+                    set_variable = { operations_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 }
+                }
+            }
+        }
+    }
 }
-
 superior_firepower = {
-	folder = land
+    folder = land
 
-	name = superior_firepower
-	description = superior_firepower_desc
-	icon = GFX_doctrine_superior_firepower_medium
-	available = { always = yes }
+    name = GRAND_DOCTRINE_SUPERIOR_FIREPOWER
+    description = GRAND_DOCTRINE_SUPERIOR_FIREPOWER_DESC
+    icon = GFX_doctrine_superior_firepower_medium
+    available = {
+        always = yes
+    }
 
-	xp_cost = 1
-	xp_type = army
+    xp_cost = 100
+    xp_type = army
 
-	ai_will_do = {
-		base = 20
-		modifier = {
-			not = {
-				has_army_experience > 120
-			}
-			factor = 0.8
-		}
-	}
+    ai_will_do = {
+        base = 1
 
-	tracks = {
-		tz_sf_core
-		tz_sf_branch_a
-		tz_sf_branch_b
-	}
+        modifier = {
+            factor = 0
+            is_major = no
+        }
+    }
 
-	# EFFECTS
-	category_front_line = {
-		 soft_attack = 0.15
-	}
-	additional_brigade_column_size = 1
-	enable_tactic = tactic_barrage
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
 
-	milestones = {
-		{ } # tz_sf_core
-		{ # tz_sf_branch_a: sup_mechanized_offensive
-			category_tanks = {
-				breakthrough = 0.10
-				max_organisation = 4.5
-				default_morale = 0.045
-			}
-			enable_tactic = tactic_blitz
-		}
-		{ } # tz_sf_branch_b
-	}
+    # EFFECTS
+    enable_tactic = tactic_overwhelming_fire
+    category_line_artillery = {
+        soft_attack = 0.04
+    }
+    category_support_artillery = {
+        soft_attack = 0.025
+    }
+
+
+    additional_brigade_column_size = 1
+    category_front_line = { soft_attack = 0.15 }
+
+    milestones = {
+        {
+            #Infantry
+            enable_tactic = tactic_elastic_defense
+            supply_consumption_factor = -0.1
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = infantry_milestone_var
+                        }
+                    }
+                    set_variable = { infantry_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Artillery/Support
+            category_support_battalions = {
+                max_organisation = 6
+            }
+            planning_decay_rate_factor = -0.1
+            enable_tactic = tactic_barrage
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = support_milestone_var
+                        }
+                    }
+                    set_variable = { support_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 }
+                }
+            }
+
+        }
+        {
+            #Armor
+            enable_tactic = tactic_delay
+            category_army = {
+                default_morale = 0.05
+            }
+            category_regimental_support_battalions = {
+                soft_attack = 0.05
+                hard_attack = 0.05
+            }
+
+            category_tanks = { breakthrough = 0.10 max_organisation = 4.5 default_morale = 0.045 }
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = armor_milestone_var
+                        }
+                    }
+                    set_variable = { armor_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Operations
+            enable_tactic = tactic_tactical_withdrawal
+            category_army = {
+                default_morale = 0.075
+            }
+            planning_decay_rate_factor = -0.1
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = operations_milestone_var
+                        }
+                    }
+                    set_variable = { operations_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 }
+                }
+            }
+        }
+
+    }
 }
 
-trench_warfare = {
-	folder = land
+grand_battleplan = {
+    folder = land
 
-	name = trench_warfare
-	description = trench_warfare_desc
-	icon = GFX_doctrine_grand_battleplan_medium
-	available = { always = yes }
+    name = GRAND_DOCTRINE_GRAND_BATTLEPLAN
+    description = GRAND_DOCTRINE_GRAND_BATTLEPLAN_DESC
+    icon = GFX_doctrine_grand_battleplan_medium
+    available = {
+        always = yes
+    }
 
-	xp_cost = 1
-	xp_type = army
+    xp_cost = 100
+    xp_type = army
 
-	ai_will_do = {
-		modifier = {
-			not = {
-				has_army_experience > 120
-			}
-			factor = 0.8
-		}
-		base = 20
-	}
+    ai_will_do = {
+        base = 2
+    }
 
-	tracks = {
-		tz_tw_core
-		tz_tw_branch_a
-	}
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
 
-	# EFFECTS
-	max_dig_in = 6
-	additional_brigade_column_size = 1
+    # EFFECTS
+    enable_tactic = tactic_planned_attack
+    
+    max_planning = 0.1
+    command_power_gain = 0.15
 
-	milestones = {
-		{ } # tz_tw_core
-		{ } # tz_tw_branch_a
-	}
+    additional_brigade_column_size = 1
+    max_dig_in = 6
+
+    milestones = {
+        {
+            #Infantry 
+            enable_tactic = tactic_elastic_defense
+            max_dig_in_factor = 0.05
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = infantry_milestone_var
+                        }
+                    }
+                    set_variable = { infantry_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Artillery/Support
+            coordination_bonus = 0.05
+            category_regimental_support_battalions = {
+                defense = 0.05
+                entrenchment = 0.10
+            }
+            enable_tactic = tactic_overwhelming_fire
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = support_milestone_var
+                        }
+                    }
+                    set_variable = { support_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Armor
+            land_reinforce_rate = 0.02
+            enable_tactic = tactic_breakthrough
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = armor_milestone_var
+                        }
+                    }
+                    set_variable = { armor_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 }
+                }
+            }
+            
+        }
+        {
+            #Operations
+            coordination_bonus = 0.05
+            max_command_power = 20
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = operations_milestone_var
+                        }
+                    }
+                    set_variable = { operations_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 }
+                }
+            }
+        }
+    }
 }
 
 mass_assault = {
-	folder = land
+    folder = land
 
-	name = mass_assault
-	description = mass_assault_desc
-	icon = GFX_doctrine_mass_assault_medium
-	available = { always = yes }
+    name = GRAND_DOCTRINE_MASS_ASSAULT
+    description = GRAND_DOCTRINE_MASS_ASSAULT_DESC
+    icon = GFX_doctrine_mass_assault_medium
+    available = {
+        always = yes
+    }
 
-	xp_cost = 1
-	xp_type = army
+    xp_cost = 100
+    xp_type = army
 
-	ai_will_do = {
-		base = 20
-	}
+    ai_will_do = {
+        base = 1
+        modifier = {
+            factor = 100
+            original_tag = ROM
+        }
+    }
 
-	tracks = {
-		tz_ma_core
-		tz_ma_branch_a
-	}
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
 
-	# EFFECTS
-	additional_brigade_column_size = 1
-	land_reinforce_rate = 0.04
-	minimum_training_level = -0.2
-	army_speed_factor = 0.1
+    # EFFECTS
+    no_supply_grace = 24
+    out_of_supply_factor = -0.10
+    enable_tactic = tactic_relentless_assault
+    
 
-	milestones = {
-		{ } # tz_ma_core
-		{ } # tz_ma_branch_a
-	}
+    additional_brigade_column_size = 1
+    minimum_training_level = -0.20
+    land_reinforce_rate = 0.04
+    army_speed_factor = 0.10
+
+    milestones = {
+        {
+            #Infantry
+            enable_tactic = tactic_human_wave_tactics
+            #additional_brigade_column_size = 1
+            infantry = {
+                combat_width = -0.15
+            }
+            category_regimental_support_battalions = {
+                supply_consumption = -0.02
+                default_morale = 0.1
+            }
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = infantry_milestone_var
+                        }
+                    }
+                    set_variable = { infantry_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Artillery/Support
+            enable_tactic = tactic_elastic_defense
+            #out_of_supply_factor = -0.05
+            land_reinforce_rate = 0.01
+            #minimum_training_level = -0.05
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = support_milestone_var
+                        }
+                    }
+                    set_variable = { support_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Armor
+            land_reinforce_rate = 0.01
+            enable_tactic = tactic_overwhelming_fire
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = armor_milestone_var
+                        }
+                    }
+                    set_variable = { armor_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 }
+                }
+            }
+        }
+        {
+            #Operations
+            enable_tactic = tactic_backhand_blow
+            weekly_casualties_war_support = 0.001
+            supply_consumption_factor = -0.10
+            #dig_in_speed_factor = 0.05
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = operations_milestone_var
+                        }
+                    }
+                    set_variable = { operations_milestone_var = 1 }
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 }
+                }
+            }
+        }
+    }
 }

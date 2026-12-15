@@ -1,23 +1,14 @@
-# TzarMod 1.20 doctrine port: fixed monthly doctrine mastery.
-# Mastery from units, training, attaches and theater commanders is disabled (tz_ tracks use mastery multiplier 0
-# and NDoctrines overrides in common/defines/sr_defines.lua). Every country instead gains a fixed amount of
-# mastery each month in all of its active doctrine tracks. Fired from common/on_actions/tz_doctrine_on_actions.txt.
-#
-# Monthly mastery per country (tune here):
-#	GER                     25
-#	FRA                     25
-#	SOV ENG USA JAP ITA     15
-#	other majors            12
-#	everyone else           10
-# (Default reward cost is NDefines.NDoctrines.DEFAULT_REWARD_MASTERY = 100.)
+# Country-scope monthly pulse. Unselected or locked tracks do not receive
+# progress; explicit history and focus awards use add_mastery separately.
 
 tz_monthly_doctrine_mastery = {
 	if = {
-		limit = { original_tag = GER }
-		add_mastery = { amount = 25 }
-	}
-	else_if = {
-		limit = { original_tag = FRA }
+		limit = {
+			OR = {
+				original_tag = GER
+				original_tag = FRA
+			}
+		}
 		add_mastery = { amount = 25 }
 	}
 	else_if = {

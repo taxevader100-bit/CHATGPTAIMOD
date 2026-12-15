@@ -52,7 +52,7 @@ if = { limit = { country_exists = CRO }
 set_research_slots = 3
 set_stability = 0.45
 set_war_support = 0.6
-set_rule = { can_be_spymaster = no }
+set_rule = { can_be_spymaster = no can_create_factions = no }
 
 
 set_variable = {
@@ -163,9 +163,52 @@ set_popularities = {
 	communism = 2
 	neutrality = 20
 }
-recruit_character = ROM_carol_2
+recruit_character = ROM_carol_ii
+
+if = {
+	limit = { has_dlc = "To The Bitter End" }
+	recruit_character = ROM_king_michael
+	recruit_character = ROM_regency_council
+	recruit_character = ROM_nicolae_titulescu
+	recruit_character = ROM_radu_baldescu
+	recruit_character = ROM_constantin_atanasescu
+	recruit_character = ROM_ernest_urdarianu
+	recruit_character = ROM_armand_calinescu
+	recruit_character = ROM_grigore_gafencu
+	recruit_character = ROM_mihail_moruzov
+	recruit_character = ROM_constantin_prezan
+	recruit_character = ROM_constantin_bratianu
+	recruit_character = ROM_nicolae_radescu
+	recruit_character = ROM_nicolae_iorga
+	recruit_character = ROM_virgil_madgearu
+	recruit_character = ROM_queen_elena
+	recruit_character = ROM_gheorghe_alexianu
+	recruit_character = ROM_mihai_antonescu
+	recruit_character = ROM_barbu_stirbey
+	recruit_character = ROM_miron_cristea
+	recruit_character = ROM_nicodim_munteanu
+	recruit_character = ROM_nae_ionescu
+
+	# The DLC tracks grow from the existing TZARMOD starting balance.
+	set_variable = { ROM_arms_industry_production_speed_arms_factory_factor = 0 }
+	set_variable = { ROM_license_production_speed = 0 }
+	set_variable = { ROM_planning_speed = 0 }
+	set_variable = { ROM_army_strength_factor = 0 }
+	set_variable = { ROM_conscription_factor = 0 }
+	add_dynamic_modifier = { modifier = ROM_underdeveloped_arms_industry }
+	add_dynamic_modifier = { modifier = ROM_armed_forces }
+	set_variable = { ROM_balkan_industry_production_speed_industrial_complex_factor = 0.05 }
+	set_variable = { ROM_breadbasket_of_europe_production_speed_arms_factory_factor = -0.1 }
+	set_variable = { ROM_breadbasket_of_europe_production_speed_infrastructure_factor = 0.05 }
+	set_variable = { ROM_breadbasket_of_europe_production_speed_rail_way_factor = 0.05 }
+	set_variable = { ROM_breadbasket_of_europe_production_speed_industrial_complex_factor = 0.05 }
+	set_variable = { ROM_breadbasket_of_europe_monthly_population = 0.05 }
+	set_variable = { ROM_breadbasket_of_europe_consumer_goods_factor = -0.1 }
+}
 # recruit_character = ROM_constantin_sanatescu
 recruit_character = ROM_ion_antonescu
+recruit_character = ROM_grigore_georgescu
+recruit_character = ROM_petre_barbureanu
 recruit_character = ROM_horia_macellariu
 recruit_character = ROM_gheorghe_avramescu
 recruit_character = ROM_gheorghe_tatarescu

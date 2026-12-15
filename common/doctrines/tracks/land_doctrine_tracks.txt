@@ -1,142 +1,66 @@
-# TzarMod 1.20 port: the mod's former doctrine technologies (common/technologies/*_doctrine.txt) ported to the doctrine system.
-# Bonus values are copied verbatim from the old techs; see tzwork/doctrine_map.md for the tech -> doctrine mapping.
-
-tz_mw_core = {
-	name = tz_mw_core
-	background = "GFX_mob_warfare_bg"
-	icon = "GFX_doctrine_milestone_infantry_land"
-	icon_frame = "GFX_doctrine_decor_land"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
+# Progress comes from TZARMOD’s fixed monthly mastery pulse.
+infantry = {
+    name = DOCTRINE_TRACK_INFANTRY
+    background = "GFX_grand_battleplan_bg"
+    icon = "GFX_doctrine_milestone_infantry_land"
+    icon_frame = "GFX_doctrine_decor_land"
+    mastery = {
+        multiplier = 0.0
+        categories = {
+            category_all_infantry
+            category_cavalry
+        }
+    }
 }
 
-tz_mw_branch_a = {
-	name = tz_mw_branch_a
-	background = "GFX_mob_warfare_bg"
-	icon = "GFX_doctrine_milestone_armored_land"
-	icon_frame = "GFX_doctrine_decor_land"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
+combat_support = {
+    name = DOCTRINE_TRACK_COMBAT_SUPPORT
+    background = "GFX_sup_firepower_bg"
+    icon = "GFX_doctrine_milestone_artillery_land"
+     icon_frame = "GFX_doctrine_decor_land"
+    mastery = {
+        multiplier = 0.0
+        categories = {
+	        category_line_artillery
+	        category_artillery
+            category_support_battalions
+        }
+    }
 }
 
-tz_mw_branch_b = {
-	name = tz_mw_branch_b
-	background = "GFX_mob_warfare_bg"
-	icon = "GFX_doctrine_milestone_operations_land"
-	icon_frame = "GFX_doctrine_decor_land"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
+armor = {
+    name = DOCTRINE_TRACK_ARMOR
+    background = "GFX_mob_warfare_bg"
+    icon = "GFX_doctrine_milestone_armored_land"
+    icon_frame = "GFX_doctrine_decor_land"
+    mastery = {
+        multiplier = 0.0
+        categories = {
+	        category_tanks
+	        category_all_armor
+            
+        }
+        sub_units = {
+            armored_car
+        }
+    }
 }
 
-tz_sf_core = {
-	name = tz_sf_core
-	background = "GFX_sup_firepower_bg"
-	icon = "GFX_doctrine_milestone_infantry_land"
-	icon_frame = "GFX_doctrine_decor_land"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
-}
-
-tz_sf_branch_a = {
-	name = tz_sf_branch_a
-	background = "GFX_sup_firepower_bg"
-	icon = "GFX_doctrine_milestone_armored_land"
-	icon_frame = "GFX_doctrine_decor_land"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
-}
-
-tz_sf_branch_b = {
-	name = tz_sf_branch_b
-	background = "GFX_sup_firepower_bg"
-	icon = "GFX_doctrine_milestone_operations_land"
-	icon_frame = "GFX_doctrine_decor_land"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
-}
-
-tz_tw_core = {
-	name = tz_tw_core
-	background = "GFX_grand_battleplan_bg"
-	icon = "GFX_doctrine_milestone_infantry_land"
-	icon_frame = "GFX_doctrine_decor_land"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
-}
-
-tz_tw_branch_a = {
-	name = tz_tw_branch_a
-	background = "GFX_grand_battleplan_bg"
-	icon = "GFX_doctrine_milestone_armored_land"
-	icon_frame = "GFX_doctrine_decor_land"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
-}
-
-tz_ma_core = {
-	name = tz_ma_core
-	background = "GFX_mass_assault_bg"
-	icon = "GFX_doctrine_milestone_infantry_land"
-	icon_frame = "GFX_doctrine_decor_land"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
-}
-
-tz_ma_branch_a = {
-	name = tz_ma_branch_a
-	background = "GFX_mass_assault_bg"
-	icon = "GFX_doctrine_milestone_armored_land"
-	icon_frame = "GFX_doctrine_decor_land"
-	# TzarMod: mastery comes only from the scripted monthly gain (tz_monthly_doctrine_mastery), not from units
-	mastery = {
-		multiplier = 0.0
-		categories = {
-			category_army
-		}
-	}
+operations = {
+    name = DOCTRINE_TRACK_OPERATIONS
+    background = "GFX_tac_operation_bg"
+    icon = "GFX_doctrine_milestone_operations_land"
+    icon_frame = "GFX_doctrine_decor_land"
+    mastery = {
+        multiplier = 0.0
+        categories = {
+            category_army #THIS CATEGORY IS MUCH MORE ROBUST AND LESS SCARY OF A LIST
+            #category_all_infantry
+            #category_cavalry
+	        #category_line_artillery
+	        #category_artillery
+	        #category_tanks
+	        #category_all_armor
+        }
+    }
 }

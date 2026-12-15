@@ -1,0 +1,1097 @@
+ROM_diplomacy_category = {
+	ROM_purchase_tanks_to_analyze = {
+			icon = GFX_decision_generic_tank
+			target_array = global.rom_diplomacy_partners
+			target_root_trigger = {
+				has_completed_focus = ROM_study_foreign_tank_designs
+			}
+			target_trigger = {
+				FROM = {
+					OR = {
+						original_tag = FRA
+						original_tag = POL
+						original_tag = SOV
+						original_tag = CZE
+					}
+				}
+			}
+			visible = {
+				has_variable = ROM_diplo_selected_country
+				var:ROM_diplo_selected_country = {
+					tag = FROM
+				}
+			}
+			custom_cost_trigger = {
+				num_of_civilian_factories_available_for_projects > 1
+			}
+			custom_cost_text = decision_cost_civ_factory_2
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = {
+						localization_key = ROM_has_relation_target_higher
+						TARGET = FROM
+						AMOUNT = 2
+					}
+					FROM = {
+						check_variable = { ROM_relation_var > 1.5 }
+					}
+				}
+			}
+			fire_only_once = yes
+			days_remove = 30
+			modifier = {
+				civilian_factory_use = 2
+			}
+			remove_effect = {
+				FROM = {
+					set_country_flag = ROM_bought_our_tanks_flag
+				}
+				if = {
+					limit = {
+						FROM = {
+							original_tag = FRA
+						}
+					}
+					add_equipment_to_stockpile = {
+						type = heavy_tank_chassis	#automatically gives newest, otherwise would be _1
+						amount = 40
+						producer = FROM
+					}
+					add_tech_bonus = {
+						name = ROM_study_foreign_tank_designs
+						bonus = 0.5
+						uses = 1
+						category = cat_heavy_armor
+					}
+					FROM = {
+						set_country_flag = ROM_trialed_our_heavy_tanks
+					}
+				}
+				else_if = {
+					limit = {	#T-34 develop for example? Give them that!
+						FROM = {
+							OR = {
+								AND = {
+									has_tech = basic_medium_tank_chassis
+									has_design_based_on = basic_medium_tank_chassis
+								}
+								has_tech = basic_medium_tank
+								AND = {
+									original_tag = SOV
+									ROOT = {
+										has_country_flag = ROM_has_studied_light_tanks
+									}
+								}
+							}
+						}
+					}
+					add_equipment_to_stockpile = {
+						type = medium_tank_chassis
+						amount = 50
+						producer = FROM
+					}
+					add_tech_bonus = {
+						name = ROM_study_foreign_tank_designs
+						bonus = 0.5
+						uses = 1
+						category = cat_medium_armor
+					}
+					FROM = {
+						set_country_flag = ROM_trialed_our_medium_tanks
+					}
+				}
+				else = {
+					# limit = {
+					# 	FROM = {
+					# 		OR = {
+					# 			original_tag = CZE
+					# 			original_tag = POL
+					# 			original_tag = SOV
+					# 		}
+					# 	}
+					# }
+					add_equipment_to_stockpile = {
+						type = light_tank_chassis #automatically gives newest, otherwise would be _2 from CZE
+						amount = 60
+						producer = FROM
+					}
+					add_tech_bonus = {
+						name = ROM_study_foreign_tank_designs
+						bonus = 0.5
+						uses = 1
+						category = cat_light_armor
+					}
+					set_country_flag = ROM_has_studied_light_tanks
+					FROM = {
+						set_country_flag = ROM_trialed_our_light_tanks
+					}
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = ROM_unlock_diplo_cat_decisions_tt
+				activate_targeted_decision = {
+					target = FROM
+					decision = ROM_set_up_production_of_FROM_tanks
+				}
+			}
+		}
+
+	ROM_set_up_production_of_FROM_tanks = {
+			icon = GFX_decision_generic_merge_plant_tank
+			target_array = global.rom_diplomacy_partners
+			target_root_trigger = {
+				has_completed_focus = ROM_study_foreign_tank_designs
+			}
+			target_trigger = {
+				FROM = {
+					OR = {
+						original_tag = FRA
+						original_tag = POL
+						original_tag = SOV
+						original_tag = CZE
+					}
+				}
+			}
+			visible = {
+				has_variable = ROM_diplo_selected_country
+				var:ROM_diplo_selected_country = {
+					tag = FROM
+				}
+				FROM = {
+					has_country_flag = ROM_bought_our_tanks_flag
+				}
+			}
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = {
+						localization_key = ROM_has_relation_target_higher
+						TARGET = FROM
+						AMOUNT = 3
+					}
+					FROM = {
+						check_variable = { ROM_relation_var > 2.5 }
+					}
+				}
+			}
+			fire_only_once = yes
+			days_remove = 60
+			remove_effect = {
+				if = {
+					limit = {
+						has_dlc = "No Step Back"
+					}
+					if = {
+						limit = {
+							FROM = {
+								has_country_flag = ROM_trialed_our_heavy_tanks
+								has_design_based_on = heavy_tank_chassis
+							}
+						}
+						if = {
+							limit = {
+								FROM = {
+									has_tech = basic_heavy_tank_chassis
+								}
+							}
+							FROM = {
+								create_production_license = {
+									target = ROOT
+									equipment = {
+										type = heavy_tank_chassis_1
+										version = 0
+									}
+									cost_factor = 0
+								}
+							}
+						}
+						else = {
+							FROM = {
+								create_production_license = {
+									target = ROOT
+									equipment = {
+										type = heavy_tank_chassis_0
+										version = 0
+									}
+									cost_factor = 0
+								}
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								has_country_flag = ROM_trialed_our_medium_tanks
+								has_design_based_on = medium_tank_chassis
+							}
+						}
+						if = {
+							limit = {
+								FROM = {
+									has_tech = basic_medium_tank_chassis
+								}
+							}
+							FROM = {
+								create_production_license = {
+									target = ROOT
+									equipment = {
+										type = medium_tank_chassis_1
+										version = 0
+									}
+									cost_factor = 0
+								}
+							}
+						}
+						else = {
+							FROM = {
+								create_production_license = {
+									target = ROOT
+									equipment = {
+										type = medium_tank_chassis_0
+										version = 0
+									}
+									cost_factor = 0
+								}
+							}
+						}
+					}
+					else_if = {
+						limit = {
+							FROM = {
+								#has_country_flag = ROM_trialed_our_light_tanks		#this is the backup option so we'll ignore whether lights were actually the ones trialed
+								has_design_based_on = light_tank_chassis
+							}
+						}
+						if = {
+							limit = {
+								FROM = {
+									has_tech = improved_light_tank_chassis
+									OR = {
+										original_tag = CZE
+										original_tag = SOV
+										#the above start with a design, France for example doesnt and could license invalid designs
+										has_equipment = {
+											light_tank_chassis_2 > 0
+										}
+									}
+								}
+							}
+							FROM = {
+								create_production_license = {
+									target = ROOT
+									equipment = {
+										type = light_tank_chassis_2
+										version = 0
+									}
+									cost_factor = 0
+								}
+							}
+						}
+						else_if = {
+							limit = {
+								FROM = {
+									has_tech = basic_light_tank_chassis
+								}
+							}
+							FROM = {
+								create_production_license = {
+									target = ROOT
+									equipment = {
+										type = light_tank_chassis_1
+										version = 0
+									}
+									cost_factor = 0
+								}
+							}
+						}
+						else = {
+							FROM = {
+								create_production_license = {
+									target = ROOT
+									equipment = {
+										type = light_tank_chassis_0
+										version = 0
+									}
+									cost_factor = 0
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+}
+
+political_actions = {
+	ROM_further_funding_for_the_academies = {
+			allowed = {
+				original_tag = ROM
+				has_dlc = "To The Bitter End"
+			}
+	
+			icon = GFX_decision_generic_army_support
+	
+			priority = 100
+	
+			fire_only_once = yes
+	
+			visible = {
+				has_completed_focus = ROM_funding_for_the_academies
+			}
+			
+			days_remove = 90
+	
+			remove_effect = {
+				custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
+				add_to_variable = {
+					ROM_army_leader_start_attack_level = 1
+					tooltip = army_leader_start_attack_level_tt
+				}
+				add_to_variable = {
+					ROM_army_leader_start_planning_level = 1
+					tooltip = army_leader_start_planning_level_tt
+				}
+				add_to_variable = {
+					ROM_army_leader_start_defense_level = 1
+					tooltip = army_leader_start_defense_level_tt
+				}
+				add_to_variable = {
+					ROM_field_officer_promotion_penalty = -0.5
+					tooltip = field_officer_promotion_penalty_tt
+				}
+				hidden_effect = {
+					if = {
+						limit = { is_ai = yes }
+						army_experience = 50
+					}
+				}
+	
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = ROM_war_college_tt
+				hidden_effect = {
+					create_corps_commander = { 
+						name = "Barbu Paraianu"
+						gfx = GFX_Portrait_romania_barbu_paraianu
+						traits = { infantry_officer }
+						skill = 2
+						attack_skill = 1
+						defense_skill = 1
+						planning_skill = 3
+						logistics_skill = 2
+					}
+				}
+			}
+		}
+
+	ROM_recall_constantin_prezan = {
+			allowed = {
+				original_tag = ROM
+				has_dlc = "To The Bitter End"
+			}
+	
+			icon = GFX_decision_generic_army_support
+	
+			priority = 100
+	
+			fire_only_once = yes
+	
+			available = {
+				has_defensive_war = yes
+				date < 1943.03.01
+			}
+			visible = {
+				has_completed_focus = ROM_funding_for_the_academies
+				date < 1943.03.01
+			}
+	
+			days_remove = 15
+	
+			custom_cost_trigger = {
+				command_power > 24
+				has_political_power > 24
+			}
+			custom_cost_text = decision_cost_CP_25_pp_25
+	
+			remove_effect = {
+			custom_effect_tooltip = ROM_prezan_warning_tt		
+				hidden_effect = {
+					add_political_power = -25
+					add_command_power = -25
+					country_event = {
+						id = BA_romania_flavour.4
+					}
+				}
+				set_country_flag = ROM_recalled_prezan
+				show_unit_leaders_tooltip = ROM_constantin_prezan
+			}
+		}
+
+	ROM_recall_nicolae_titulescu = {
+			icon = GFX_decision_generic_political_discourse
+			
+			allowed = {
+				original_tag = ROM
+				has_dlc = "To The Bitter End"
+			}
+	
+			visible = {
+				has_completed_focus = ROM_relax_the_royal_dictatorship
+				has_country_flag = ROM_titulescu_exiled_flag
+				date < 1941.2.1
+			}
+	
+			available = {
+				date < 1941.2.1
+			}
+	
+			cost = 75
+			
+			fire_only_once = yes
+	
+			complete_effect = {
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = ROM_nicolae_titulescu	
+				custom_effect_tooltip = generic_skip_one_line_tt		
+				clr_country_flag = ROM_titulescu_exiled_flag
+				set_country_flag = ROM_titulescu_recalled_flag
+				custom_effect_tooltip = ROM_titulescu_returns_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
+				country_event = {
+					id = BA_romania_flavour.15
+				}
+			}
+		}
+}
+
+ROM_iron_guard_agitation_category = {
+	ROM_iron_guard_anti_government_rally = {
+			icon = GFX_decision_eng_blackshirt_march
+			allowed = {
+				original_tag = ROM
+			}
+			available = {
+				hidden_trigger = {
+					always = no
+				}
+			}
+			cancel_trigger = {
+				has_country_flag = ROM_corneliu_dealt_with
+			}
+			activation = {
+				has_completed_focus = ROM_anti_extremist_laws
+				NOT = {
+					has_country_flag = ROM_corneliu_dealt_with
+				}
+			}
+			#icon = mission_icon     # For GFX_decision_mission_icon
+			is_good = no
+			days_mission_timeout = 105
+			selectable_mission = no
+			complete_effect = {
+	
+			}
+			timeout_effect = {
+				custom_effect_tooltip = ROM_iron_guard_anti_government_rally_tt
+				hidden_effect = {
+					activate_mission = ROM_iron_guard_anti_government_rally
+					random_owned_controlled_state = {
+						limit = {
+							is_core_of = ROOT
+							arms_factory > 0
+							industrial_complex > 0
+							infrastructure > 0
+						}
+						random_list = {
+							10 = {
+								set_state_flag = ROM_combat_iron_guard_infrastructure_damage
+								ROM = {
+									country_event = {
+										id = BA_romania_combat_iron_guard.1 hours = 6
+									}
+								}
+							}
+							10 = {
+								set_state_flag = ROM_combat_iron_guard_industrial_complex_damage
+								ROM = {
+									country_event = {
+										id = BA_romania_combat_iron_guard.2 hours = 6
+									}
+								}
+							}
+							10 = {
+								set_state_flag = ROM_combat_iron_guard_arms_factory_damage
+								ROM = {
+									country_event = {
+										id = BA_romania_combat_iron_guard.3 hours = 6
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+	ROM_raid_iron_guard_hideouts = {
+			icon = GFX_decision_oppression
+			visible = {
+				has_completed_focus = ROM_combat_the_iron_guard
+				NOT = {
+					has_country_flag = ROM_corneliu_dealt_with_1939_start
+				}
+			}
+	
+			available = {
+				NOT = {
+					has_country_flag = ROM_combating_iron_guard
+				}
+			}
+	
+			modifier = {
+				stability_weekly = 0.01
+			}
+	
+			fire_only_once = yes
+	
+			cost = 25
+	
+			days_remove = 35
+	
+			complete_effect = {
+				set_country_flag = ROM_combating_iron_guard
+			}
+	
+			remove_effect = {
+				clr_country_flag = ROM_combating_iron_guard
+				set_country_flag = ROM_raid_iron_guard_hideouts
+				add_days_mission_timeout = {
+					mission = ROM_iron_guard_anti_government_rally
+					days = 30
+				}
+			}
+			ai_will_do = {
+				factor = 100
+			}
+		}
+
+	ROM_denounce_the_iron_guard = {
+			icon = GFX_decision_eng_propaganda_campaigns
+			visible = {
+				has_completed_focus = ROM_combat_the_iron_guard
+				NOT = {
+					has_country_flag = ROM_corneliu_dealt_with_1939_start
+				}
+			}
+	
+			available = {
+				NOT = {
+					has_country_flag = ROM_combating_iron_guard
+				}
+			}
+	
+			modifier = {
+				war_support_weekly = 0.01
+			}
+	
+			fire_only_once = yes
+	
+			cost = 25
+	
+			days_remove = 35
+	
+			complete_effect = {
+				set_country_flag = ROM_combating_iron_guard
+			}
+	
+			remove_effect = {
+				clr_country_flag = ROM_combating_iron_guard
+				set_country_flag = ROM_denounced_iron_guard
+				add_days_mission_timeout = {
+					mission = ROM_iron_guard_anti_government_rally
+					days = 30
+				}
+			}
+			ai_will_do = {
+				factor = 100
+			}
+		}
+
+	ROM_deal_with_codreanu = {
+			icon = GFX_decision_generic_assassination
+			visible = {
+				has_completed_focus = ROM_combat_the_iron_guard
+				NOT = {
+					has_country_flag = ROM_corneliu_dealt_with_1939_start
+				}
+			}
+	
+			available = {
+				has_country_flag = ROM_denounced_iron_guard
+				has_country_flag = ROM_raid_iron_guard_hideouts
+			}
+	
+			fire_only_once = yes
+	
+			cost = 25
+	
+			days_remove = 70
+	
+			remove_effect = {
+				retire_character = ROM_corneliu_codreanu
+				set_country_flag = ROM_corneliu_dealt_with
+				country_event = { id = BA_romania_flavour.38 hours = 6 }
+				activate_mission = ROM_iron_guard_retaliation
+			}
+			ai_will_do = {
+				factor = 100
+			}
+		}
+
+	ROM_iron_guard_retaliation = {
+			icon = GFX_decision_generic_ignite_civil_war
+			allowed = {
+				original_tag = ROM
+			}
+	
+			available = {
+				hidden_trigger = {
+					always = no
+				}
+			}
+	
+			visible = {
+				has_country_flag = ROM_corneliu_dealt_with
+				NOT = {
+					has_country_flag = ROM_armand_calinescu_assassinated
+				}
+			}
+	
+			activation = {
+				has_country_flag = ROM_corneliu_dealt_with
+				NOT = {
+					has_country_flag = ROM_armand_calinescu_assassinated
+				}
+			}
+	
+			#fire_only_once = yes
+			is_good = no
+			days_mission_timeout = 30
+			selectable_mission = no
+			complete_effect = {	}
+			timeout_effect = {
+				country_event = {
+					id = BA_romania_flavour.3
+				}
+			}
+		}
+}
+
+ROM_operation_barbarossa_category = {
+	# Stage 1: liberate Bessarabia and Southern Bessarabia
+	ROM_seize_odessa_mission = {
+		allowed = {
+			original_tag = ROM
+		}
+		activation = {
+			has_country_flag = ROM_activated_odessa_mission
+			has_completed_focus = ROM_to_reclaim_our_land
+			NOT = { has_country_flag = ROM_seized_odessa }
+			NOT = { has_country_flag = ROM_failed_operational_timeline_goal }
+		}
+		available = {
+			has_war_with = SOV
+			78 = { is_controlled_by_ROOT_or_ally = yes }
+			766 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 78
+				state = 766
+			}
+		}
+		is_good = no
+		days_mission_timeout = 365
+		selectable_mission = no
+		complete_effect = {
+			if = {
+				limit = { has_idea = ROM_the_war_in_the_east_idea }
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 120
+				}
+			}
+			ROM_add_national_programme = yes
+			add_to_variable = { ROM_np_war_support_factor = 0.05 tooltip = war_support_factor_tt }
+			activate_mission = ROM_seize_sevastopol_mission
+			clr_country_flag = ROM_activated_odessa_mission
+			set_country_flag = ROM_seized_odessa
+		}
+		timeout_effect = {
+			clr_country_flag = ROM_activated_odessa_mission
+			set_country_flag = ROM_failed_operational_timeline_goal
+		}
+	}
+
+	# Stage 2: liberate Northern Bukovina
+	ROM_seize_sevastopol_mission = {
+		allowed = {
+			original_tag = ROM
+		}
+		activation = {
+			has_country_flag = ROM_seized_odessa
+			NOT = { has_country_flag = ROM_seized_sevastopol }
+			NOT = { has_country_flag = ROM_failed_operational_timeline_goal }
+		}
+		available = {
+			has_war_with = SOV
+			80 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 80
+			}
+		}
+		is_good = no
+		days_mission_timeout = 365
+		selectable_mission = no
+		complete_effect = {
+			if = {
+				limit = { has_idea = ROM_the_war_in_the_east_idea }
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 120
+				}
+			}
+			ROM_add_national_programme = yes
+			add_to_variable = { ROM_np_stability_factor = 0.05 tooltip = stability_factor_tt }
+			set_country_flag = ROM_seized_sevastopol
+		}
+		timeout_effect = {
+			set_country_flag = ROM_failed_operational_timeline_goal
+		}
+	}
+
+	# Final stage: hold all of Romania's eastern and central lands while pushing the Soviets back
+	ROM_envelop_the_black_sea_mission = {
+		allowed = {
+			original_tag = ROM
+		}
+		activation = {
+			has_country_flag = ROM_envelop_black_sea_flag
+			has_completed_focus = ROM_envelop_the_black_sea
+			NOT = { has_country_flag = ROM_envelopped_black_sea }
+			NOT = { has_country_flag = ROM_failed_operational_timeline_goal_black_sea }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 46
+				state = 78
+				state = 79
+				state = 80
+				state = 766
+			}
+		}
+		available = {
+			has_war_with = SOV
+			SOV = { surrender_progress > 0.1 }
+			46 = { is_controlled_by_ROOT_or_ally = yes }
+			78 = { is_controlled_by_ROOT_or_ally = yes }
+			79 = { is_controlled_by_ROOT_or_ally = yes }
+			80 = { is_controlled_by_ROOT_or_ally = yes }
+			766 = { is_controlled_by_ROOT_or_ally = yes }
+		}
+		is_good = no
+		days_mission_timeout = 730
+		selectable_mission = no
+		complete_effect = {
+			add_command_power = 50
+			add_political_power = 50
+			add_war_support = 0.1
+			set_country_flag = ROM_envelopped_black_sea
+			if = {
+				limit = { has_idea = ROM_the_war_in_the_east_idea }
+				modify_timed_idea = {
+					idea = ROM_the_war_in_the_east_idea
+					days = 120
+				}
+			}
+		}
+		timeout_effect = {
+			set_country_flag = ROM_failed_operational_timeline_goal_black_sea
+		}
+	}
+}
+
+ROM_restoration_of_order_category = {
+	ROM_crack_down_on_communist_militias = {
+			allowed = {
+				original_tag = ROM
+			}
+			
+			visible = {
+				has_country_flag = ROM_communist_militias_threaten_stability
+			}
+	
+			available = {
+				NOT = {
+					has_country_flag = ROM_cracking_down_on_disorder
+				}
+			}
+	
+			fire_only_once = yes
+	
+			cost = 25
+	
+			days_remove = 35
+	
+			complete_effect = {
+				set_country_flag = ROM_cracking_down_on_disorder
+			}
+	
+			remove_effect = {
+				clr_country_flag = ROM_cracking_down_on_disorder
+				remove_ideas = ROM_communist_militias
+				if = {
+					limit = {
+						NOT = {
+							has_idea = ROM_pro_democratic_rebels
+							has_idea = ROM_monarchist_paramilitaries
+						}
+					}
+					country_event = {
+						id = BA_romania_demand_referendum.3
+						hours = 6
+					}
+				}
+			}
+			ai_will_do = {
+				factor = 100
+			}		
+		}
+
+	ROM_crack_down_on_monarchist_paramilitaries = {
+			allowed = {
+				original_tag = ROM
+			}
+			
+			visible = {
+				has_country_flag = ROM_monarchist_paramilitaries_threaten_stability
+			}
+	
+			available = {
+				NOT = {
+					has_country_flag = ROM_cracking_down_on_disorder
+				}
+			}
+	
+			fire_only_once = yes
+	
+			cost = 25
+	
+			days_remove = 35
+	
+			complete_effect = {
+				set_country_flag = ROM_cracking_down_on_disorder
+			}
+	
+			remove_effect = {
+				clr_country_flag = ROM_cracking_down_on_disorder
+				remove_ideas = ROM_monarchist_paramilitaries
+				if = {
+					limit = {
+						NOT = {
+							has_idea = ROM_pro_democratic_rebels
+							has_idea = ROM_communist_militias
+						}
+					}
+					country_event = {
+						id = BA_romania_demand_referendum.3
+						hours = 6
+					}
+				}
+			}
+			ai_will_do = {
+				factor = 100
+			}		
+		}
+
+	ROM_crack_down_on_democratic_rebels = {
+			allowed = {
+				original_tag = ROM
+			}
+			
+			visible = {
+				has_country_flag = ROM_democratic_rebels_threaten_stability
+			}
+	
+			available = {
+				NOT = {
+					has_country_flag = ROM_cracking_down_on_disorder
+				}
+			}
+	
+			fire_only_once = yes
+	
+			cost = 25
+	
+			days_remove = 35
+	
+			complete_effect = {
+				set_country_flag = ROM_cracking_down_on_disorder
+			}
+	
+			remove_effect = {
+				clr_country_flag = ROM_cracking_down_on_disorder
+				remove_ideas = ROM_pro_democratic_rebels
+				if = {
+					limit = {
+						NOT = {
+							has_idea = ROM_monarchist_paramilitaries
+							has_idea = ROM_communist_militias
+						}
+					}
+					country_event = {
+						id = BA_romania_demand_referendum.3
+						hours = 6
+					}
+				}
+			}
+			ai_will_do = {
+				factor = 100
+			}		
+		}
+}
+
+ROM_sideline_codreanu_category = {
+	ROM_bribe_police_officers = {
+			allowed = {
+				original_tag = ROM
+			}
+	
+			fire_only_once = yes
+	
+			available = {
+				NOT = {
+					has_country_flag = ROM_making_subversive_preparations
+				}
+			}
+	
+			fire_only_once = yes
+	
+			cost = 25
+	
+			days_remove = 14
+	
+			complete_effect = {
+				set_country_flag = ROM_making_subversive_preparations
+			}
+	
+			modifier = {
+				political_power_cost = 0.1
+			}
+	
+			remove_effect = {
+				clr_country_flag = ROM_making_subversive_preparations
+				set_country_flag = ROM_bribed_police_officials
+			}
+		}
+
+	ROM_prepare_to_delay_ambulance_attention = {
+			allowed = {
+				original_tag = ROM
+			}
+	
+			fire_only_once = yes
+	
+			available = {
+				NOT = {
+					has_country_flag = ROM_making_subversive_preparations
+				}
+			}
+	
+			fire_only_once = yes
+	
+			cost = 25
+	
+			days_remove = 28
+	
+			complete_effect = {
+				set_country_flag = ROM_making_subversive_preparations
+			}
+	
+			remove_effect = {
+				add_equipment_to_stockpile = {
+					type = motorized_equipment_1
+					amount = -1
+					producer = ROM
+				}
+				add_stability = -0.01
+				clr_country_flag = ROM_making_subversive_preparations
+				set_country_flag = ROM_delayed_ambulance_attention
+			}
+		}
+
+	ROM_arrange_for_goga_to_arrive_earlier = {
+			allowed = {
+				original_tag = ROM
+			}
+	
+			fire_only_once = yes
+	
+			available = {
+				NOT = {
+					has_country_flag = ROM_making_subversive_preparations
+				}
+			}
+	
+			fire_only_once = yes
+	
+			cost = 25
+	
+			days_remove = 7
+	
+			complete_effect = {
+				set_country_flag = ROM_making_subversive_preparations
+			}
+	
+			modifier = {
+				political_power_cost = 0.1
+			}
+	
+			remove_effect = {
+				clr_country_flag = ROM_making_subversive_preparations
+				set_country_flag = ROM_goga_arrangement_made
+			}
+		}
+
+	ROM_set_the_plan_in_motion = {
+			allowed = {
+				original_tag = ROM
+			}
+	
+			fire_only_once = yes
+	
+			available = {
+				NOT = {
+					has_country_flag = ROM_making_subversive_preparations
+				}
+				has_country_flag = ROM_goga_arrangement_made
+				has_country_flag = ROM_delayed_ambulance_attention
+				has_country_flag = ROM_bribed_police_officials
+			}
+	
+			fire_only_once = yes
+	
+			days_remove = 30
+	
+			remove_effect = {
+				clr_country_flag = ROM_making_subversive_preparations
+				clr_country_flag = ROM_bribed_police_officials
+				clr_country_flag = ROM_delayed_ambulance_attention
+				clr_country_flag = ROM_goga_arrangement_made
+				country_event = {
+					id = BA_romania_sideline_codreanu.1
+					hours = 6
+				}
+			}
+		}
+}

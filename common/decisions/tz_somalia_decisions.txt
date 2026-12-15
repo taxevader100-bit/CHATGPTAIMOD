@@ -1,0 +1,100 @@
+SOM_missioni_del_corno_category = {
+	SOM_mission_somaliland_italiana = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOM }
+		visible = {
+			has_completed_focus = SOM_missioni_del_corno
+			NOT = { has_country_flag = SOM_secured_somaliland_flag }
+			269 = { NOT = { is_owned_by = ROOT } }
+		}
+		available = {
+			has_capitulated = no
+			269 = {
+				NOT = { is_owned_by = ROOT }
+				owner = { NOT = { has_war_with = ROOT } }
+			}
+		}
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = SOM_secured_somaliland_flag
+		}
+		remove_effect = {
+			if = {
+				limit = { 269 = { NOT = { is_owned_by = ROOT } } }
+				ROOT = { transfer_state = 269 }
+			}
+			add_state_core = 269
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	SOM_mission_cote_francaise_des_somalis = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOM }
+		visible = {
+			has_completed_focus = SOM_missioni_del_corno
+			NOT = { has_country_flag = SOM_secured_djibouti_flag }
+		}
+		available = {
+			has_capitulated = no
+			268 = {
+				NOT = { is_owned_by = ROOT }
+				owner = { NOT = { has_war_with = ROOT } }
+			}
+		}
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = SOM_secured_djibouti_flag
+		}
+		remove_effect = {
+			if = {
+				limit = { 268 = { NOT = { is_owned_by = ROOT } } }
+				ROOT = { transfer_state = 268 }
+			}
+			add_state_core = 268
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
+
+SOM_casa_abadi_category = {
+	SOM_the_legacy_of_the_house_of_abadi = {
+		icon = GFX_decision_generic_research
+		allowed = { original_tag = SOM }
+		visible = { NOT = { has_idea = SOM_eredita_della_casa_abadi } }
+		available = { has_capitulated = no }
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+		remove_effect = {
+			add_ideas = SOM_eredita_della_casa_abadi
+			add_research_slot = 1
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
+
+SOM_somalia_britannica_category = {
+	SOM_join_the_allies_as_british_somalia = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = SOM }
+		visible = {
+			has_capitulated = yes
+			NOT = { has_country_flag = SOM_became_british_somalia }
+		}
+		available = {
+			has_capitulated = yes
+			country_exists = ENG
+			ENG = { has_capitulated = no }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			SOM_join_the_allies_as_british_somalia_effect = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

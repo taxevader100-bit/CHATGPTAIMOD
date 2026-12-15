@@ -18,7 +18,7 @@ ROM_leonidas_works_organization = {
 		has_dlc = "Death or Dishonor"
 	}
 	available = {
-		#FROM = { has_completed_focus = ROM_mobile_tank_destroyers }
+		FROM = { has_completed_focus = ROM_repurpose_car_repair_workshops }
 	}
 	initial_trait = {
 		name = ROM_mio_trait_mobile_tank_destroyers
@@ -61,7 +61,7 @@ ROM_galati_shipyard_organization = {
 		has_dlc = "Death or Dishonor"
 	}
 	available = {
-		FROM = { has_completed_focus = ROM_coastal_defense_navy }
+		FROM = { has_completed_focus = ROM_expand_torpedo_boat_fleet }
 	}
 	initial_trait = {
 		name = ROM_mio_trait_coastal_defense_production
@@ -84,7 +84,7 @@ ROM_Braila_organization = {
 		has_dlc = "Death or Dishonor"
 	}
 	available = {
-		FROM = { has_completed_focus = ROM_black_sea_dominance }
+		FROM = { has_completed_focus = ROM_kickstart_naval_expansion_plan }
 	}
 }
 
@@ -109,7 +109,7 @@ ROM_iar_organization = {
 			limit = {
 				has_dlc = "Death or Dishonor"
 			}
-			FROM = { has_completed_focus = ROM_invest_in_the_iar }
+			FROM = { has_completed_focus = ROM_new_iar_production_facilities }
 		}
 	}
 
@@ -126,7 +126,7 @@ ROM_iar_organization = {
 		}
 
 		available = {
-			FROM = { has_completed_focus = ROM_invest_in_the_iar }
+			FROM = { has_completed_focus = ROM_new_iar_production_facilities }
 		}
 
 		equipment_bonus = {
@@ -200,4 +200,34 @@ ROM_malaxa_organization = {
 
 ### USA_ford_organization -> see USA_organizations.txt
 
-### GER_opel_organization -> see GER_organizations.txt
+ROM_malaxa_organization_2 = {
+	include = generic_infantry_equipment_organization
+	icon = GFX_idea_ROM_malaxa
+	allowed = { original_tag = ROM }
+	available = {
+		FROM = { has_completed_focus = ROM_diversify_malaxa }
+	}
+}
+
+ROM_astra_works_organization = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_1
+	allowed = { original_tag = ROM }
+	available = {
+		FROM = { has_completed_focus = ROM_invest_in_the_resita_group }
+	}
+}
+
+ROM_opel_organization = {
+	name = GER_opel_organization
+	include = generic_motorized_mechanized_organization
+	icon = GFX_idea_opel
+	allowed = { original_tag = ROM }
+	available = {
+		FROM = {
+			has_completed_focus = ROM_procure_axis_equipment
+			country_exists = GER
+			NOT = { has_war_with = GER }
+		}
+	}
+}

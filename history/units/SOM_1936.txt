@@ -1,0 +1,47 @@
+division_template = {
+	name = "Divisione Coloniale"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "1a Divisione Ascari - Muqdisho"
+		location = 12991
+		division_template = "Divisione Coloniale"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2a Divisione Ascari - Kismaayo"
+		location = 12991
+		division_template = "Divisione Coloniale"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3a Divisione Ascari - Harar"
+		location = 13249
+		division_template = "Divisione Coloniale"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4a Divisione Ascari - Berbera"
+		location = 10833
+		division_template = "Divisione Coloniale"
+		start_experience_factor = 0.5
+		start_equipment_factor = 1.0
+	}
+}
+
+instant_effect = {
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1500 producer = SOM }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = SOM }
+}
