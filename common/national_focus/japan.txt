@@ -1853,17 +1853,18 @@ focus_tree = {
 					}
 					annex_country = { target = CHI transfer_troops = no }
 				}
-				every_controlled_state = {
+				every_state = {
 					limit = {
-						is_core_of = CHI
+						OR = { is_core_of = CHI state = 601 state = 752 }
 						NOT = { is_core_of = ROOT }
 						OR = {
-							is_owned_by = CHI
 							is_owned_by = ROOT
+							is_controlled_by = ROOT
 						}
 					}
 					set_compliance = 100
 				}
+				country_event = { id = tz_jap_china.1 days = 1 }
 			}
 		}
 	}
