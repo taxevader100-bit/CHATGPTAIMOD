@@ -670,60 +670,7 @@ war_measures = {
 		}
 	}
 
-	emergency_factory_conversion_offensive = {
-
-		icon = generic_industry
-
-		available = {
-			num_of_civilian_factories > 5 #Change this if amount of factories change
-		}
-		
-			allowed = { 
-		OR = { 
-		tag = SOV
-		tag = SIA 
-		tag = RAJ
-		tag = GER
-			tag = EFR 
-			tag = FRF
-
-		tag = ITA
-		tag = AST
-		tag = NZL
-		tag = BUL
-		tag = ROM
-		tag = HUN
-		tag = SPR
-		tag = ENG
-		tag = IRE
-		tag = SAF
-		tag = FIN 
-		tag = USA
-		tag = CAN
-		tag = BRA
-		tag = MEX
-		tag = FRA
-		tag = NOR  }
-		}
-
-		visible = {
-			has_offensive_war = yes
-		}
-
-		fire_only_once = no
-
-		days_re_enable = 90
-
-		cost = 100
-
-		complete_effect = {
-			replace_civ_with_arms_factories = yes
-			add_war_support = -0.05
-		}
-		ai_will_do = {
-			factor = 0
-		}
-	}
+	# Duplicate emergency_factory_conversion_offensive removed (defined below)
 
 	desperate_defense = {
 

@@ -4,6 +4,7 @@
 ###########################
 
 add_namespace = panay_incident
+add_namespace = usa
 
 #Hidden event to trigger synchronised Panay events for USA and ENG
 country_event = {
@@ -125,6 +126,13 @@ country_event = {
 	picture = GFX_report_event_usa_election_generic
 
 	is_triggered_only = yes
+
+	trigger = {
+		tag = USA
+		democratic > 0.5
+		date > 1936.1.1
+		date < 1937.1.1
+	}
 
 	immediate = {
 		hidden_effect = {

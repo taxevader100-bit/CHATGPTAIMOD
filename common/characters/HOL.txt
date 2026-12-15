@@ -1,5 +1,37 @@
 characters={
 
+	HOL_dirk_jan_de_geer = {
+		name = HOL_dirk_jan_de_geer
+		country_leader = {
+			expire = "1965.1.1"
+			ideology = conservatism
+			traits = {
+				defeatist
+			}
+		}
+		portraits = {
+			civilian = {
+				large = "GFX_Portrait_Netherlands_Dirk_Jan_de_Geer"
+			}
+		}
+	}
+
+	HOL_pieter_sjoerds_gerbrandy = {
+		name = HOL_pieter_sjoerds_gerbrandy
+		country_leader = {
+			expire = "1965.1.1"
+			ideology = conservatism
+			traits = {
+				little_churchill
+			}
+		}
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_HOL_pieter_sjoerds_gerbrandy"
+			}
+		}
+	}
+
   HOL_anthony_fokker = {
 		name = HOL_anthony_fokker
 		portraits = {
@@ -58,7 +90,7 @@ HOL_george_patton={
 			}
 		}
 						corps_commander={ 
-				visible = { any_country =  { OR = { has_completed_focus = USA_overlord has_completed_focus = ENG_overlord_states }  }   }
+				visible = { any_country =  { OR = { always = no always = no }  }   }
 	traits = {  trickster panzer_leader panzer_expert trait_reckless  urban_assault_specialist adaptable expert_improviser }
 	skill = 9
 	attack_skill = 9
@@ -77,7 +109,7 @@ HOL_dwight_eisenhower={
 			}
 		}
 		field_marshal = {
-				visible = { any_country =  { OR = { has_completed_focus = USA_overlord has_completed_focus = ENG_overlord_states }  }   }
+				visible = { any_country =  { OR = { always = no always = no }  }   }
 	traits = { logistics_wizard skilled_staffer organizer fast_planner offensive_doctrine inspirational_leader organisational_leader trait_cautious panzer_leader panzer_expert  }
 	skill = 9
 	attack_skill = 8
@@ -95,7 +127,7 @@ HOL_dwight_eisenhower={
 			}
 		}
 					corps_commander={ 
-				visible = { any_country =  { OR = { has_completed_focus = USA_overlord has_completed_focus = ENG_overlord_states }  }   }
+				visible = { any_country =  { OR = { always = no always = no }  }   }
 	traits = {  trait_engineer fortress_buster fake_skilled_staffer trait_cautious brilliant_strategist ranger harsh_leader infantry_leader infantry_expert }
 	skill = 9
 	attack_skill = 8
@@ -117,7 +149,7 @@ HOL_dwight_eisenhower={
 		}
 		
 			field_marshal = { 
-				visible = { any_country =  { OR = { has_completed_focus = USA_overlord has_completed_focus = ENG_overlord_states }  }   }
+				visible = { any_country =  { OR = { always = no always = no }  }   }
 		traits = { organizer fake_skilled_staffer logistics_wizard fast_planner infantry_leader infantry_expert trickster expert_improviser offensive_doctrine brilliant_strategist aggressive_assaulter  }
 	skill = 9
 
@@ -138,7 +170,7 @@ HOL_dwight_eisenhower={
 			}
 		}
 				field_marshal={ 
-				visible = { any_country =  { OR = { has_completed_focus = USA_overlord has_completed_focus = ENG_overlord_states }  }   }
+				visible = { any_country =  { OR = { always = no always = no }  }   }
 		traits = { logistics_wizard trait_cautious inflexible_strategist panzer_leader infantry_leader infantry_expert panzer_expert unyielding_defender inspirational_leader organisational_leader }
 	skill = 9
 	attack_skill = 7
@@ -156,7 +188,7 @@ HOL_dwight_eisenhower={
 			}
 		}
 		 corps_commander = { 
-			visible = { any_country =  { has_completed_focus = SOV_preemptive_invasion_of_iran } }
+			visible = { any_country =  { always = no } }
 		traits = { trait_engineer urban_assault_specialist trickster infantry_leader infantry_expert organizer trait_mountaineer desert_fox   }
 		skill = 7
 		attack_skill = 6 
@@ -173,7 +205,7 @@ HOL_dwight_eisenhower={
 			}
 		} #Point Value:
 		field_marshal = { 
-			visible = { any_country =  { has_completed_focus = SOV_preemptive_invasion_of_iran } } 
+			visible = { any_country =  { always = no } } 
 		traits = { offensive_doctrine organisational_leader trickster infantry_leader infantry_expert organizer thorough_planner logistics_wizard  trait_mountaineer desert_fox   }
 		skill = 7
 		attack_skill = 6
@@ -190,7 +222,7 @@ HOL_dwight_eisenhower={
 			}
 		} #Point Value:
 		corps_commander = { 
-			visible = { any_country =  { has_completed_focus = SOV_preemptive_invasion_of_iran } }  
+			visible = { any_country =  { always = no } }  
 		traits = {  panzer_leader panzer_expert trait_mountaineer expert_improviser desert_fox urban_assault_specialist trait_engineer fortress_buster harsh_leader }
 		skill = 7 
 		attack_skill = 6
@@ -203,11 +235,11 @@ HOL_dwight_eisenhower={
 		name = "John Dill"
 		portraits={
 			army={
-				large="gfx/leaders/ENG/Portrait_Britain_John_Dill.dds"
+				large="gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds"
 			}
 		}
 		corps_commander = { #17
-				visible = { any_country =  { has_completed_focus = SOV_preemptive_invasion_of_iran } } 
+				visible = { any_country =  { always = no } } 
 			traits = { old_guard war_hero combined_arms_expert cavalry_leader desert_fox hill_fighter urban_assault_specialist expert_improviser   }
     skill = 7
     attack_skill = 5
@@ -343,7 +375,7 @@ HOL_dwight_eisenhower={
 				small="gfx/interface/ideas/idea_europe_generic_land_4.dds"
 			}
 			army={
-				large="gfx/leaders/BRA/portrait_BRA_Joao_Baptista_de_Mattos.dds"
+				large="gfx/leaders/South America/Portrait_South_America_Generic_land_1.dds"
 			}
 		}
 		field_marshal={ #12/12
@@ -423,7 +455,7 @@ HOL_dwight_eisenhower={
 				small="gfx/interface/ideas/idea_europe_generic_land_4.dds"
 			}
 			army={
-				large="gfx/leaders/NOR/portrait_norway_haakon_vii.tga"
+				large="gfx/leaders/Europe/Portrait_Europe_Generic_1.dds"
 			}
 		}
 		field_marshal={ #12.5/12
@@ -565,7 +597,7 @@ HOL_dwight_eisenhower={
 				small="gfx/interface/ideas/idea_europe_generic_land_4.dds"
 			}
 			army={
-				large="gfx/leaders/BRA/Eurico_Gaspar_Dutra.tga"
+				large="GFX_portrait_BRA_eurico_gaspar_dutra"
 			}
 		}
 		corps_commander={ #15/15
@@ -645,7 +677,7 @@ HOL_dwight_eisenhower={
 				small="gfx/interface/ideas/idea_europe_generic_land_4.dds"
 			}
 			army={
-				large="gfx/leaders/BRA/Mascarenhas_de_Morais.tga"
+				large="GFX_portrait_BRA_mascarenhas_de_morais"
 			}
 		}
 		corps_commander={ #15/15
@@ -665,7 +697,7 @@ HOL_dwight_eisenhower={
 				small="gfx/interface/ideas/idea_europe_generic_land_4.dds"
 			}
 			army={
-				large="gfx/leaders/NOR/portrait_norway_carl_gustav_flesicher.tga"
+				large="GFX_portrait_NOR_carl_gustav_fleischer"
 			}
 		}
 		corps_commander={ #15/15
@@ -685,7 +717,7 @@ HOL_dwight_eisenhower={
 				small="gfx/interface/ideas/idea_europe_generic_land_4.dds"
 			}
 			army={
-				large="gfx/leaders/NOR/portrait_norway_ruge.dds"
+				large="GFX_portrait_NOR_otto_ruge"
 			}
 		}
 		corps_commander={ #15/15
@@ -725,7 +757,7 @@ HOL_dwight_eisenhower={
 				small="gfx/interface/ideas/idea_europe_generic_land_4.dds"
 			}
 			army={
-				large="gfx/leaders/NOR/portrait_norway_Kristian_Laake.dds"
+				large="GFX_portrait_NOR_kristian_laake"
 			}
 		}
 		corps_commander={ #15/15
@@ -936,7 +968,7 @@ HOL_dwight_eisenhower={
 					has_dlc = "Man the Guns"
 				}
 				available  = {
-					has_completed_focus  = HOL_binnenlands
+					always = no
 				}
 				traits  = {
 					adventurous_daredevil 

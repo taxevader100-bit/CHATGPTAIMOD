@@ -1,0 +1,42 @@
+# Visibility triggers matching hide_if_missing_tech / dlc_allowed on shared buildings in common/buildings/00_buildings.txt
+
+tz_has_stronghold_network = {
+	has_dlc = "Gotterdammerung"
+	has_tech = stronghold_network_tech
+}
+
+tz_has_synth = {
+	has_tech = synth_oil_experiments
+}
+
+tz_has_mega_gun = {
+	has_dlc = "Gotterdammerung"
+	has_tech = land_multi_charge_large_caliber_gun_tech
+}
+
+tz_has_nuke_reactor = {
+	has_tech = nuclear_reactor
+}
+
+tz_has_heavy_water_reactor = {
+	has_tech = nuclear_reactor_heavy_water
+}
+
+tz_has_comm_reactor = {
+	has_dlc = "Gotterdammerung"
+	has_tech = commercial_nuclear_reactor_tech
+}
+
+# 5 always-visible shared buildings + 1 convert_ic button = 6 base items.
+# With >= 3 optional buildings unlocked, shared_item_grid reaches 9+ items (3 rows instead of 2).
+tz_shared_has_3_rows = {
+	count_triggers = {
+		amount = 3
+		tz_has_stronghold_network = yes
+		tz_has_synth = yes
+		tz_has_mega_gun = yes
+		tz_has_nuke_reactor = yes
+		tz_has_heavy_water_reactor = yes
+		tz_has_comm_reactor = yes
+	}
+}

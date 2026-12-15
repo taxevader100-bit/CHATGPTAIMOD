@@ -33,7 +33,7 @@ sp_air_bouncing_bomb = {
 		else = {
 			OR = {
 				FROM = {  }
-				FROM = { has_tech = strategic_bomber2 }
+				FROM = { has_tech = improved_large_airframe }
 			}
 		}
 	}
@@ -209,7 +209,7 @@ sp_air_earthshaker_bomb = {
 		}
 		else = {
 			FROM = {
-				has_tech = strategic_bomber2
+				has_tech = improved_large_airframe
 			}
 		}
 	}
@@ -405,7 +405,7 @@ sp_air_intercontinental_bomber = {
 				has_tech = improved_large_airframe
 			}
 			else = {
-				has_tech = strategic_bomber2
+				has_tech = improved_large_airframe
 			}
 		}
 	}
@@ -707,9 +707,7 @@ sp_air_jet_engine = {
 			limit = { has_dlc = "By Blood Alone" }
 			jet_engine_1x
 			jet_engine_2x
-			jet_engine_3x
 			jet_engine_4x
-			jet_engine_6x
 		}
 		
 		enable_equipment_modules = {
@@ -895,8 +893,8 @@ sp_air_axial_jet_engine = {
 			}
 			else = {
 				OR = {
-					has_tech = jet_fighter1
-					has_tech = jet_tactical_bomber1
+					has_tech = modern_small_airframe
+					has_tech = modern_medium_airframe
 				}
 			}	
 		}
@@ -999,11 +997,7 @@ sp_air_axial_jet_engine = {
 
 		enable_equipment_modules = {
 			limit = { has_dlc = "By Blood Alone"}
-			jet_engine_axial_1x
-			jet_engine_axial_2x
-			jet_engine_axial_3x
-			jet_engine_axial_4x
-			jet_engine_axial_6x
+			# jet_engine_axial_1x..6x not defined in mod equipment modules
 		}
 	}
 
@@ -1199,7 +1193,7 @@ sp_air_supersonic_jet = {
 					name = sp_air_supersonic_jet_fighter_free_design
 					uses = 1
 					cost_factor = 1
-					equipment = small_plane_airframe_5
+					equipment = small_plane_airframe_4
 				}
 			}
 		}	
@@ -1208,14 +1202,14 @@ sp_air_supersonic_jet = {
 			limit = {
 				has_dlc = "By Blood Alone"
 			}
-			small_plane_airframe_5 
+			# small_plane_airframe_4 not defined in mod
 		}
 
 		enable_equipments = {
 			limit = {
 				NOT = { has_dlc = "By Blood Alone" }
 			}
-			supersonic_fighter_equipment_1 
+			# supersonic_fighter_equipment_1 not defined in mod
 		}	
 	}
 
@@ -1259,7 +1253,7 @@ sp_air_supersonic_jet = {
 							add_equipment_bonus = {
 								name = sp_air_supersonic_jet_cost_reduction
 								bonus = {
-									small_plane_airframe_5 = {
+									small_plane_airframe_4 = {
 										air_range = -0.05
 										maximum_speed = -0.05
 										reliability = -0.1
@@ -1272,12 +1266,7 @@ sp_air_supersonic_jet = {
 							add_equipment_bonus = {
 								name = sp_air_supersonic_jet_cost_reduction
 								bonus = {
-									supersonic_fighter_equipment_1 = {
-										air_range = -0.05
-										maximum_speed = -0.05
-										reliability = -0.1
-										build_cost_ic = -0.1
-									}
+									# removed non-BBA supersonic_fighter_equipment_1
 								}
 							}						
 						}
@@ -1296,7 +1285,7 @@ sp_air_supersonic_jet = {
 							add_equipment_bonus = {
 								name = sp_air_supersonic_jet_compromise
 								bonus = {
-									small_plane_airframe_5 = {
+									small_plane_airframe_4 = {
 										reliability = 0.03
 									}
 								}
@@ -1306,9 +1295,7 @@ sp_air_supersonic_jet = {
 							add_equipment_bonus = {
 								name = sp_air_supersonic_jet_compromise
 								bonus = {
-									supersonic_fighter_equipment_1 = {
-										reliability = 0.05
-									}
+									# removed non-BBA supersonic_fighter_equipment_1
 								}
 							}						
 						}
@@ -1326,7 +1313,7 @@ sp_air_supersonic_jet = {
 							add_equipment_bonus = {
 								name = sp_air_supersonic_jet_cost_increase
 								bonus = {
-									small_plane_airframe_5 = {
+									small_plane_airframe_4 = {
 										reliability = 0.05
 										build_cost_ic = 0.1
 										air_agility = 0.05
@@ -1339,12 +1326,7 @@ sp_air_supersonic_jet = {
 							add_equipment_bonus = {
 								name = sp_air_supersonic_jet_cost_increase
 								bonus = {
-									supersonic_fighter_equipment_1 = {
-										reliability = 0.05
-										build_cost_ic = 0.1
-										air_agility = 0.05
-										air_defence = 0.05
-									}
+									# removed non-BBA supersonic_fighter_equipment_1
 								}
 							}						
 						}
@@ -1415,7 +1397,6 @@ sp_air_helicopter = {
 
 		enable_equipments = {
 			helicopter_equipment_1 
-			lc_helipad
 		}
 
 		enable_subunits = { 

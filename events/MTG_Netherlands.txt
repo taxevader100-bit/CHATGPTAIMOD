@@ -1,4 +1,4 @@
-﻿add_namespace = mtg_netherlands
+add_namespace = mtg_netherlands
 
 # Venezuela offers to 'protect' Curacao
 country_event = {
@@ -13,18 +13,18 @@ country_event = {
 	option = {
 		name = mtg_netherlands.1.a
 		effect_tooltip = {
-			VEN = { transfer_state = 695 }
+			# removed dead scope (VEN)
 		}
-		VEN = { country_event = { id = mtg_netherlands.2 days = 1 random_days = 3 } }
+		# removed dead scope (VEN)
 	}
 
 	# They're just trying to get the islands for themselves...
 	option = {
 		name = mtg_netherlands.1.b
 		effect_tooltip = {
-			VEN = { add_state_claim = 695 }
+			# removed dead scope (VEN)
 		}
-		VEN = { country_event = { id = mtg_netherlands.3 days = 1 random_days = 3 } }
+		# removed dead scope (VEN)
 		set_global_flag = ven_claims_abc_islands
 	}
 
@@ -142,18 +142,18 @@ country_event = {
 	option = {
 		name = mtg_netherlands.6.a
 		effect_tooltip = {
-			VEN = { transfer_state = 695 }
+			# removed dead scope (VEN)
 		}
-		VEN = { country_event = { id = mtg_netherlands.2 days = 1 random_days = 3 } }
+		# removed dead scope (VEN)
 	}
 
 	# We won't give it up!
 	option = {
 		name = mtg_netherlands.6.b
 		effect_tooltip = {
-			VEN = { add_state_claim = 695 }
+			# removed dead scope (VEN)
 		}
-		VEN = { country_event = { id = mtg_netherlands.3 days = 1 random_days = 3 } }
+		# removed dead scope (VEN)
 		set_global_flag = ven_claims_abc_islands
 	}
 }
@@ -176,8 +176,8 @@ country_event = {
 				set_technology = {
 					basic_ship_hull_heavy = 1
 					antiair2 = 1
-					improved_fire_control_system = 1
-					improved_dp_light_battery = 1
+					fire_control_methods_2 = 1
+					improved_light_battery = 1
 				}
 				create_equipment_variant = {
 					name = "Design 1047 Battlecruiser"
@@ -229,8 +229,8 @@ country_event = {
 		set_technology = {
 			basic_ship_hull_heavy = 1
 			antiair2 = 1
-			improved_fire_control_system = 1
-			improved_dp_light_battery = 1
+			fire_control_methods_2 = 1
+			improved_light_battery = 1
 		}
 		create_equipment_variant = {
 			name = "Design 1047 Battlecruiser"
@@ -324,20 +324,14 @@ country_event = {
 			if = {
 				limit = {
 					country_exists = INS
-					INS = { is_subject_of = HOL }
+					always = no # removed dead tag trigger (INS)
 					672 = { is_owned_and_controlled_by = INS }
 					335 = { is_owned_and_controlled_by = INS }
 					334 = { is_owned_and_controlled_by = INS }
 					673 = { is_owned_and_controlled_by = INS }
 					667 = { is_owned_and_controlled_by = INS }
 				}
-				INS = {
-					give_resource_rights = { receiver = JAP state = 672 }
-					give_resource_rights = { receiver = JAP state = 335 }
-					give_resource_rights = { receiver = JAP state = 334 }
-					give_resource_rights = { receiver = JAP state = 673 }
-					give_resource_rights = { receiver = JAP state = 667 }
-				}
+				# removed dead scope (INS)
 			}
 			else_if = {
 				limit = {
@@ -411,20 +405,14 @@ country_event = {
 			if = {
 				limit = {
 					country_exists = INS
-					INS = { is_subject_of = HOL }
+					always = no # removed dead tag trigger (INS)
 					672 = { is_owned_and_controlled_by = INS }
 					335 = { is_owned_and_controlled_by = INS }
 					334 = { is_owned_and_controlled_by = INS }
 					673 = { is_owned_and_controlled_by = INS }
 					667 = { is_owned_and_controlled_by = INS }
 				}
-				INS = {
-					give_resource_rights = { receiver = JAP state = 672 }
-					give_resource_rights = { receiver = JAP state = 335 }
-					give_resource_rights = { receiver = JAP state = 334 }
-					give_resource_rights = { receiver = JAP state = 673 }
-					give_resource_rights = { receiver = JAP state = 667 }
-				}
+				# removed dead scope (INS)
 			}
 			else_if = {
 				limit = {
@@ -503,7 +491,7 @@ country_event = {
 	option = {
 		name = mtg_netherlands.15.a
 		BEL = { country_event = { id = mtg_netherlands.18 } }
-		LUX = { country_event = { id = mtg_netherlands.18 } }
+		# removed dead scope (LUX)
 		FROM = { country_event = { id = mtg_netherlands.16 days = 1 random_days = 3 } }
 	}
 
@@ -537,15 +525,8 @@ country_event = {
 		    transfer_troops = yes
 		}
 		#ENG = { end_exile = BEL }
-		LUX = {
-			every_unit_leader = {
-				set_nationality = ROOT
-			}
-		}
-		annex_country = {
-		    target = LUX
-		    transfer_troops = yes
-		}
+		# removed dead scope (LUX)
+		# removed dead annex_country (LUX)
 		#ENG = { end_exile = LUX }
 		hidden_effect = { news_event = { id = mtg_news.51 days = 1 } }
 	}
@@ -740,20 +721,14 @@ country_event = {
 		if = {
 			limit = {
 				country_exists = INS
-				INS = { is_subject_of = HOL }
+				always = no # removed dead tag trigger (INS)
 				672 = { is_owned_and_controlled_by = INS }
 				335 = { is_owned_and_controlled_by = INS }
 				334 = { is_owned_and_controlled_by = INS }
 				673 = { is_owned_and_controlled_by = INS }
 				667 = { is_owned_and_controlled_by = INS }
 			}
-			INS = {
-				give_resource_rights = { receiver = JAP state = 672 }
-				give_resource_rights = { receiver = JAP state = 335 }
-				give_resource_rights = { receiver = JAP state = 334 }
-				give_resource_rights = { receiver = JAP state = 673 }
-				give_resource_rights = { receiver = JAP state = 667 }
-			}
+			# removed dead scope (INS)
 		}
 		else_if = {
 			limit = {
@@ -818,20 +793,14 @@ country_event = {
 			if = {
 				limit = {
 					country_exists = INS
-					INS = { is_subject_of = HOL }
+					always = no # removed dead tag trigger (INS)
 					672 = { is_owned_and_controlled_by = INS }
 					335 = { is_owned_and_controlled_by = INS }
 					334 = { is_owned_and_controlled_by = INS }
 					673 = { is_owned_and_controlled_by = INS }
 					667 = { is_owned_and_controlled_by = INS }
 				}
-				INS = {
-					give_resource_rights = { receiver = JAP state = 672 }
-					give_resource_rights = { receiver = JAP state = 335 }
-					give_resource_rights = { receiver = JAP state = 334 }
-					give_resource_rights = { receiver = JAP state = 673 }
-					give_resource_rights = { receiver = JAP state = 667 }
-				}
+				# removed dead scope (INS)
 			}
 			else_if = {
 				limit = {
@@ -948,9 +917,9 @@ country_event = {
 				has_government = fascism
 				OR = {
 					NOT = {
-						HOL = { has_completed_focus = HOL_cave_to_the_germans }
+						HOL = { always = no }
 					}
-					HOL = { has_completed_focus = HOL_the_netherlands_first }
+					HOL = { always = no }
 				}
 			}
 			modifier = {
@@ -965,7 +934,7 @@ country_event = {
 				factor = 0
 				original_tag = ENG
 				NOT = { has_government = neutrality }
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
@@ -982,12 +951,12 @@ country_event = {
 				factor = 0
 				original_tag = FRA
 				has_government = democratic
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
 				original_tag = FRA
-				HOL = { has_completed_focus = HOL_the_netherlands_first }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0.1
@@ -1029,9 +998,9 @@ country_event = {
 				has_government = fascism
 				OR = {
 					NOT = {
-						HOL = { has_completed_focus = HOL_cave_to_the_germans }
+						HOL = { always = no }
 					}
-					HOL = { has_completed_focus = HOL_the_netherlands_first }
+					HOL = { always = no }
 				}
 			}
 			modifier = {
@@ -1046,7 +1015,7 @@ country_event = {
 				factor = 0
 				original_tag = ENG
 				NOT = { has_government = neutrality }
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
@@ -1063,12 +1032,12 @@ country_event = {
 				factor = 0
 				original_tag = FRA
 				has_government = democratic
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
 				original_tag = FRA
-				HOL = { has_completed_focus = HOL_the_netherlands_first }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0.1
@@ -1110,9 +1079,9 @@ country_event = {
 				has_government = fascism
 				OR = {
 					NOT = {
-						HOL = { has_completed_focus = HOL_cave_to_the_germans }
+						HOL = { always = no }
 					}
-					HOL = { has_completed_focus = HOL_the_netherlands_first }
+					HOL = { always = no }
 				}
 			}
 			modifier = {
@@ -1127,7 +1096,7 @@ country_event = {
 				factor = 0
 				original_tag = ENG
 				NOT = { has_government = neutrality }
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
@@ -1144,12 +1113,12 @@ country_event = {
 				factor = 0
 				original_tag = FRA
 				has_government = democratic
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
 				original_tag = FRA
-				HOL = { has_completed_focus = HOL_the_netherlands_first }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0.1
@@ -1292,9 +1261,9 @@ country_event = {
 				has_government = fascism
 				OR = {
 					NOT = {
-						HOL = { has_completed_focus = HOL_cave_to_the_germans }
+						HOL = { always = no }
 					}
-					HOL = { has_completed_focus = HOL_the_netherlands_first }
+					HOL = { always = no }
 				}
 			}
 			modifier = {
@@ -1309,7 +1278,7 @@ country_event = {
 				factor = 0
 				original_tag = ENG
 				NOT = { has_government = neutrality }
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
@@ -1326,12 +1295,12 @@ country_event = {
 				factor = 0
 				original_tag = FRA
 				has_government = democratic
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
 				original_tag = FRA
-				HOL = { has_completed_focus = HOL_the_netherlands_first }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0.1
@@ -1375,7 +1344,7 @@ country_event = {
 			modifier = {
 				factor = 0
 				original_tag = GER
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 				ENG = {
 					focus_progress = {
 						focus = ENG_benelux_intervention
@@ -1387,7 +1356,7 @@ country_event = {
 				factor = 0
 				original_tag = FRA
 				has_government = communism
-				HOL = { has_completed_focus = HOL_join_the_french }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
@@ -1401,7 +1370,7 @@ country_event = {
 						progress > 0
 					}
 				}
-				NOT = { HOL = { has_completed_focus = HOL_cave_to_the_germans } }
+				NOT = { HOL = { always = no } }
 			}
 			modifier = {
 				factor = 0
@@ -1488,9 +1457,9 @@ country_event = {
 				has_government = fascism
 				OR = {
 					NOT = {
-						HOL = { has_completed_focus = HOL_cave_to_the_germans }
+						HOL = { always = no }
 					}
-					HOL = { has_completed_focus = HOL_the_netherlands_first }
+					HOL = { always = no }
 				}
 			}
 			modifier = {
@@ -1505,7 +1474,7 @@ country_event = {
 				factor = 0
 				original_tag = ENG
 				NOT = { has_government = neutrality }
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
@@ -1522,12 +1491,12 @@ country_event = {
 				factor = 0
 				original_tag = FRA
 				has_government = democratic
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
 				original_tag = FRA
-				HOL = { has_completed_focus = HOL_the_netherlands_first }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0.1
@@ -1598,7 +1567,7 @@ country_event = {
 			modifier = {
 				factor = 0
 				original_tag = GER
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 				ENG = {
 					focus_progress = {
 						focus = ENG_benelux_intervention
@@ -1610,7 +1579,7 @@ country_event = {
 				factor = 0
 				original_tag = FRA
 				has_government = communism
-				HOL = { has_completed_focus = HOL_join_the_french }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
@@ -1624,7 +1593,7 @@ country_event = {
 						progress > 0
 					}
 				}
-				NOT = { HOL = { has_completed_focus = HOL_cave_to_the_germans } }
+				NOT = { HOL = { always = no } }
 			}
 			modifier = {
 				factor = 0
@@ -1716,9 +1685,9 @@ country_event = {
 				has_government = fascism
 				OR = {
 					NOT = {
-						HOL = { has_completed_focus = HOL_cave_to_the_germans }
+						HOL = { always = no }
 					}
-					HOL = { has_completed_focus = HOL_the_netherlands_first }
+					HOL = { always = no }
 				}
 			}
 			modifier = {
@@ -1733,7 +1702,7 @@ country_event = {
 				factor = 0
 				original_tag = ENG
 				NOT = { has_government = neutrality }
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
@@ -1750,12 +1719,12 @@ country_event = {
 				factor = 0
 				original_tag = FRA
 				has_government = democratic
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
 				original_tag = FRA
-				HOL = { has_completed_focus = HOL_the_netherlands_first }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0.1
@@ -1808,7 +1777,7 @@ country_event = {
 			modifier = {
 				factor = 0
 				original_tag = GER
-				HOL = { has_completed_focus = HOL_cave_to_the_germans }
+				HOL = { always = no }
 				ENG = {
 					focus_progress = {
 						focus = ENG_benelux_intervention
@@ -1820,7 +1789,7 @@ country_event = {
 				factor = 0
 				original_tag = FRA
 				has_government = communism
-				HOL = { has_completed_focus = HOL_join_the_french }
+				HOL = { always = no }
 			}
 			modifier = {
 				factor = 0
@@ -1834,7 +1803,7 @@ country_event = {
 						progress > 0
 					}
 				}
-				NOT = { HOL = { has_completed_focus = HOL_cave_to_the_germans } }
+				NOT = { HOL = { always = no } }
 			}
 			modifier = {
 				factor = 0
@@ -2836,7 +2805,7 @@ country_event = {
 	trigger = {
 		original_tag = HOL
 		has_government = neutrality
-		has_completed_focus = HOL_wilhelminism
+		always = no
 		NOT = {
 			any_country = {
 				original_tag = GER
@@ -2930,45 +2899,18 @@ country_event = {
 					HOL = { NOT = { has_country_flag = HOL_wilhelm_ii_died } }
 				}
 				GER = {
-					GER_wilhelm_ii = {
-						set_nationality = PREV.PREV
-					}
+					# removed dead scope (GER_wilhelm_ii)
 				}
-				GER_wilhelm_ii = {
-					add_country_leader_role = {
-						country_leader = {
-							expire = "1965.1.1"
-							ideology = despotism
-							traits = {
-								anti_democrat
-								imperial_connections
-							}
-						}
-						promote_leader = yes
-					}
-				}
+				# removed dead scope (GER_wilhelm_ii)
 			}
 			if = {
 				limit = {
 					HOL = { has_country_flag = HOL_wilhelm_ii_died }
 				}
 				GER = {
-					GER_wilhelm_iii = {
-						set_nationality = PREV.PREV
-					}
+					# removed dead scope (GER_wilhelm_iii)
 				}
-				GER_wilhelm_iii = {
-					add_country_leader_role = {
-						country_leader = {
-							expire = "1965.1.1"
-							ideology = despotism
-							traits = {
-								popular_figurehead2
-							}
-						}
-						promote_leader = yes
-					}
-				}				
+				# removed dead scope (GER_wilhelm_iii)				
 			}
 		}
 	}
@@ -2986,7 +2928,7 @@ country_event = {
 	trigger = {
 		original_tag = HOL
 		has_government = neutrality
-		has_completed_focus = HOL_wilhelminism
+		always = no
 		NOT = { has_war_with = GER }
 		is_in_faction = no
 		any_country = {
@@ -3164,11 +3106,7 @@ country_event = {
 					set_nationality = ROOT
 				}
 			}
-			LUX = {
-				every_unit_leader = {
-					set_nationality = ROOT
-				}
-			}
+			# removed dead scope (LUX)
 			every_country = {
 				limit = {
 					is_subject_of = BEL
@@ -3199,10 +3137,7 @@ country_event = {
 			    target = BEL
 			    transfer_troops = yes
 			}
-			annex_country = {
-			    target = LUX
-			    transfer_troops = yes
-			}
+			# removed dead annex_country (LUX)
 			every_state = {
 				limit = {
 					OR = {

@@ -183,7 +183,7 @@ CHI_highered_armored_production = {
 }
 
 CHI_prio_military_even_at_peace = {
-	allowed = { original_original_tag = CHI }
+	allowed = { original_tag = CHI }
 	enable = {
 		always = yes
 	}
@@ -215,7 +215,7 @@ CHI_dont_mess_with_the_soviets = {
 }
 CHI_dont_mess_with_the_mon = {
 
-	allowed = { original_original_tag = CHI }
+	allowed = { original_tag = CHI }
 	enable = {	
 		NOT = { has_war_with = SOV }
 	}
@@ -349,8 +349,7 @@ CHI_garrison = {
 	abort_when_not_enabled = yes
 	
 	ai_strategy = {
-    type = garrison_reinforcement_priority
-   	 value = 100
+		type = put_unit_buffers
 		states = {
 			597 #Mainland china, without coast. This should slow down japanese advance due to tendency for china to retreat in disarray.
 			743
@@ -364,10 +363,10 @@ CHI_garrison = {
 		subtract_invasions_from_need = no
 		subtract_fronts_from_need = no
 	}
-}
-ai_strategy = {
-    type = garrison_reinforcement_priority
-    value = 100
+	ai_strategy = {
+		type = garrison_reinforcement_priority
+		value = 100
+	}
 }
 CHI_hunker_down_now  = {
 	allowed = {

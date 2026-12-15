@@ -467,7 +467,7 @@ ideas = {
 		name = "Neutrality in The World War"
 
 		allowed = {
-			always = yse
+			always = yes
 		}
 
 		allowed_civil_war = {
@@ -502,7 +502,7 @@ ideas = {
 		
 
 		allowed = {
-			always = yse
+			always = yes
 		}
 
 		allowed_civil_war = {
@@ -520,7 +520,7 @@ ideas = {
 		
 
 		allowed = {
-			always = yse
+			always = yes
 		}
 
 		allowed_civil_war = {
@@ -562,10 +562,6 @@ ideas = {
 		targeted_modifier = {
 		TAG = SPR
 		trade_cost_for_target_factor = -0.6
-		}
-		targeted_modifier = {
-			tag = SLO
-			trade_cost_for_target_factor = -0.8
 		}
 	}
 	
@@ -853,7 +849,7 @@ ideas = {
 			small_plane_airframe = {
 				build_cost_ic = -0.05 instant = yes
 			}
-			CAS_equipment = {
+			small_plane_cas_airframe = {
 					build_cost_ic = -0.15 instant = yes
 				}
 		}
@@ -1392,7 +1388,7 @@ ideas = {
 			picture = strategic_bombing_focus
 	
 			equipment_bonus = {
-				CAS_equipment = {
+				small_plane_cas_airframe = {
 					air_ground_attack = 0.1
 				}
 			}
@@ -1436,7 +1432,7 @@ ideas = {
 			}
 			
 			equipment_bonus = {
-				CAS_equipment = {
+				small_plane_cas_airframe = {
 					air_ground_attack = 0.1
 				}
 				small_plane_airframe = {
@@ -1750,16 +1746,16 @@ ideas = {
 				small_plane_airframe = {
 					build_cost_ic = -0.25 instant = yes
 				}
-				CAS_equipment = {
+				small_plane_cas_airframe = {
 					build_cost_ic = 0.25 instant = yes
 				}
-				tac_bomber_equipment = {
+				medium_plane_airframe = {
 					build_cost_ic = 0.25 instant = yes
 				}
-				strat_bomber_equipment = {
+				large_plane_airframe = {
 					build_cost_ic = 0.25 instant = yes
 				}
-				nav_bomber_equipment = {
+				small_plane_naval_bomber_airframe = {
 					build_cost_ic = 0.25 instant = yes
 				}
 			}
@@ -2371,7 +2367,7 @@ ideas = {
 
 		}
 		porsche_cze = {
-			text = "Porsche"
+			name = "Porsche"
 			picture = vauxhall
 			cost = 75
 			
@@ -2552,9 +2548,6 @@ ideas = {
 			equipment_bonus = {
 				
 			}
-			modifier = {
-			aircraft_manufacturer_cost_factor = -1
-			}
 			ai_will_do = {
 				factor = 1
 			}
@@ -2653,7 +2646,7 @@ ideas = {
 	
 	industrial_concern = {
 		
-		ig_faben = {
+		ig_farben = {
 			
 			allowed = {
 				OR = { original_tag = GER original_tag = SPR  original_tag = ITA original_tag = BUL original_tag = ROM original_tag = YUG }

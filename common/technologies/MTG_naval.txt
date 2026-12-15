@@ -125,10 +125,7 @@ technologies = {
 	advanced_ship_hull_light = {
 			special_project_specialization = { specialization_naval }
 	allow = { 
-	has_game_rule = {
-				rule = horst_allow_ship4
-				option = HORST_ENABLE_SHIP4
-			}
+	always = no
 	}
 
 		enable_equipments = { 
@@ -504,10 +501,7 @@ technologies = {
 	advanced_ship_hull_cruiser = {
 				special_project_specialization = { specialization_naval }
 		allow = { 
-		has_game_rule = {
-					rule = horst_allow_ship4
-					option = HORST_ENABLE_SHIP4
-				}
+		always = no
 		}
 		enable_equipments = {
 			ship_hull_cruiser_4
@@ -793,10 +787,7 @@ technologies = {
 	advanced_ship_hull_heavy = {
 				special_project_specialization = { specialization_naval }
 		allow = { 
-			has_game_rule = {
-				rule = horst_allow_ship4
-				option = HORST_ENABLE_SHIP4
-			}
+			always = no
 	}
 		enable_equipments = {
 			ship_hull_heavy_4
@@ -986,10 +977,7 @@ early_ship_hull_carrier = {
 	advanced_ship_hull_carrier = {
 				special_project_specialization = { specialization_naval }
 		allow = { 
-			has_game_rule = {
-				rule = horst_allow_ship4
-				option = HORST_ENABLE_SHIP4
-			}
+			always = no
 		}
 		enable_equipments = {
 			ship_hull_carrier_3
@@ -1339,14 +1327,8 @@ early_ship_hull_carrier = {
 		
 		allow = {
 			OR = { 
-				has_game_rule = {
-					rule = horst_sub_options
-					option = HORST_ENABLE_ALL_SUB
-				}
-				has_game_rule = {
-					rule = horst_sub_options
-					option = HORST_ENABLE_SUB3_ONLY
-				}
+				always = no
+				always = no
 			}
 		}
 		
@@ -1378,14 +1360,8 @@ early_ship_hull_carrier = {
 		
 		allow = {
 			AND = { 
-				has_game_rule = {
-					rule = horst_sub_options
-					option = HORST_ENABLE_ALL_SUB
-				}
-				has_game_rule = {
-					rule = horst_allow_ship4
-					option = HORST_ENABLE_SHIP4
-				}
+				always = no
+				always = no
 			}
 		}
 		
@@ -1446,10 +1422,7 @@ early_ship_hull_carrier = {
 		}
 		
 		allow = {
-			has_game_rule = {
-				rule = horst_snorkel_options
-				option = HORST_ENABLE_SNORKEL2
-			}
+			always = no
 		}
 		
 		xp_research_type = navy

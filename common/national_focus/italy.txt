@@ -4164,7 +4164,7 @@ completion_reward = {
 
 			if = {
 				limit = {
-					NOT = { has_completed_focus = ITA_strengthen_ascari_corps }
+					NOT = { always = no }
 					NOT = { has_completed_focus = ITA_forza_navale_especiale }
 				}
 				custom_effect_tooltip = ITA_strengthen_ascari_corps_ibrahim_farag_mohammed_tt
@@ -4250,7 +4250,7 @@ completion_reward = {
 
 			show_unit_leaders_tooltip = ITA_junio_valerio_borghese
 
-			unlock_decision_tooltip = ITA_human_torpedo_raid
+# removed invalid decision: unlock_decision_tooltip = ITA_human_torpedo_raid
 
 			#TODO_Manu: Nice to have -> New Operation for damaging enemy ships docked in nearby docks with human torpedoes
 		}
@@ -4439,7 +4439,7 @@ completion_reward = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				set_technology = { midget_submarines = 1 }
+				# set_technology = { midget_submarines = 1 } # submarines disabled in this mod
 
 				create_equipment_variant = {
 					name = "CB Class"
@@ -4489,7 +4489,7 @@ completion_reward = {
 					limit = {
 						has_completed_focus = ITA_cooperation_programs
 					}
-					unlock_decision_tooltip = ITA_export_midget_submarines
+# removed invalid decision: unlock_decision_tooltip = ITA_export_midget_submarines
 				}
 				else = {
 					custom_effect_tooltip = ITA_midget_submarines_decision_tt
@@ -4551,7 +4551,7 @@ completion_reward = {
 				#Equipment Variant
 				if = {
 					limit = {
-						has_tech = basic_dp_light_battery
+						has_tech = basic_light_battery
 					}
 					create_equipment_variant = {
 						name = "Comandanti Medaglie d'Oro Class"
@@ -5735,7 +5735,7 @@ completion_reward = {
 			add_stability = 0.05
 			add_political_power = 50
 
-			unlock_decision_category_tooltip = ETH_italian_occupation_category
+			# unlock_decision_category_tooltip = ETH_italian_occupation_category # ETH removed in this mod
 
 			hidden_effect = {
 				every_controlled_state = {
@@ -5753,7 +5753,7 @@ completion_reward = {
 				}
 				if = {
 					limit = {
-						NOT = { has_completed_focus = ITA_defy_the_duce	}
+						NOT = { always = no	}
 					}
 					ITA_initiate_balance_of_power_effect = yes
 				}
@@ -5777,10 +5777,10 @@ completion_reward = {
 
 			if = {
 				limit = {
-					has_completed_focus = ITA_solid_progress
+					always = no
 				}
-				unlock_decision_tooltip = ITA_bop_slander_the_duce
-				unlock_decision_tooltip = ITA_bop_criticize_the_war
+# removed invalid decision: unlock_decision_tooltip = ITA_bop_slander_the_duce
+# removed invalid decision: unlock_decision_tooltip = ITA_bop_criticize_the_war
 			}
 		}
 	}
@@ -6539,10 +6539,10 @@ completion_reward = {
 	focus = {
 		id = ITA_the_papacy_reborn
 		icon = GFX_focus_generic_vatican_state
-		prerequisite = { focus = ITA_strengthen_the_papacy }
+		# prerequisite = { focus = ITA_strengthen_the_papacy }
 		x = 0
-		y = 3
-		relative_position_id = ITA_strengthen_the_papacy
+		y = 0
+		# relative_position_id = ITA_strengthen_the_papacy
 		cost = 5
 
 		allow_branch = {
@@ -6979,7 +6979,7 @@ completion_reward = {
 						105 = { is_fully_controlled_by = CRO }
 					}
 				}
-				activate_targeted_decision = { target = CRO decision = ITA_send_ultimatum_to_country_balkan }
+				
 			}
 			if = {
 				limit = {
@@ -6989,7 +6989,7 @@ completion_reward = {
 						105 = { is_fully_controlled_by = MNT }
 					}
 				}
-				activate_targeted_decision = { target = MNT decision = ITA_send_ultimatum_to_country_balkan }
+				
 			}
 			if = {
 				limit = {
@@ -6999,7 +6999,7 @@ completion_reward = {
 						105 = { is_fully_controlled_by = YUG }
 					}
 				}
-				activate_targeted_decision = { target = YUG decision = ITA_send_ultimatum_to_country_balkan }
+				
 			}	
 		}
 	}
@@ -7116,7 +7116,7 @@ completion_reward = {
 		completion_reward = {
 			if = {
 				limit = {
-					NOT = { has_completed_focus = ITA_regional_development }
+					NOT = { always = no }
 				}
 				custom_effect_tooltip = ITA_albanian_fascist_militia_occupation_law_full_tt
 				show_ideas_tooltip = ITA_fake_colonial_police_law

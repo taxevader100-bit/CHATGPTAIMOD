@@ -1,4 +1,4 @@
-﻿###########################
+###########################
 # Mexico Events
 # By Tristan 'Enjoy' Edge, aged 30 and 2 months
 ###########################
@@ -916,7 +916,7 @@ country_event = {
 			}
 			modifier = {
 				factor = 10
-				has_active_mission = MEX_mission_second_cristiada
+				always = no # MEX_mission_second_cristiada removed
 			}
 			modifier = {
 				factor = 10
@@ -941,7 +941,7 @@ country_event = {
 			}
 			modifier = {
 				factor = 10
-				has_active_mission = MEX_mission_second_revolution
+				always = no # MEX_mission_second_revolution removed
 			}
 			modifier = {
 				factor = 10
@@ -1101,25 +1101,13 @@ country_event = {
 			modifier = {
 				add = 100
 				OR = {
-					has_game_rule = {
-						rule = MEX_ai_behavior
-						option = DEFAULT
-					}
+					always = no
 					has_country_flag = MEX_AI_SECULAR_REPUBLIC 
-					has_game_rule = {
-						rule = MEX_ai_behavior
-						option = SECULAR_REPUBLIC
-					}
+					always = no
 					has_country_flag = MEX_AI_SOCIAL_CATHOLICISM 
-					has_game_rule = {
-						rule = MEX_ai_behavior
-						option = SOCIAL_CATHOLICISM
-					}
+					always = no
 					has_country_flag = MEX_AI_FASCIST_DICTATORSHIP 
-					has_game_rule = {
-						rule = MEX_ai_behavior
-						option = FASCIST_DICTATORSHIP
-					}
+					always = no
 				}
 			}
 			
@@ -1129,20 +1117,11 @@ country_event = {
 				NOT = {
 					OR = {
 						has_country_flag = MEX_AI_THEOCRATIC_ORDER 
-						has_game_rule = {
-							rule = MEX_ai_behavior
-							option = THEOCRATIC_ORDER
-						}
+						always = no
 						has_country_flag = MEX_AI_SOVIET_REPUBLIC 
-						has_game_rule = {
-							rule = MEX_ai_behavior
-							option = SOVIET_REPUBLIC
-						}
+						always = no
 						has_country_flag = MEX_AI_CARDENISMO 
-						has_game_rule = {
-							rule = MEX_ai_behavior
-							option = CARDENISMO
-						}
+						always = no
 					}
 				}
 			}
@@ -1394,7 +1373,7 @@ country_event = {
 		name = mexico.19.e
 		
 		trigger = {
-			has_completed_focus = MEX_focus_confederation_of_mexican_workers
+			always = no
 			NOT = {
 				has_country_leader = {
 					character = MEX_vicente_lombardo
@@ -1567,7 +1546,7 @@ country_event = {
 		name = mexico.19.i
 		
 		trigger = {
-			has_completed_focus = MEX_focus_confederation_of_mexican_workers
+			always = no
 			NOT = {
 				has_country_leader = {
 					character = MEX_vicente_lombardo
@@ -1626,7 +1605,7 @@ country_event = {
 
 			has_government = communism
 			NOT = {
-				has_completed_focus = MEX_focus_communist_revolution
+				always = no
 			}			
 			NOT = {
 				has_global_flag = flag_mexico_invited_trotsky_to_government
@@ -1758,7 +1737,7 @@ country_event = {
 		name = mexico.19.p
 		
 		trigger = {
-			has_completed_focus = MEX_focus_legion_of_christ
+			always = no
 			NOT = {
 				has_country_leader = {
 					character = MEX_jesus_degollado_guizar
@@ -2029,7 +2008,7 @@ country_event = {
 		
 		modifier = {
 			factor = 0.5
-			has_mastery_level = { sub_doctrine = convoy_interdiction_ti amount = 1 }
+			has_doctrine = new_convoy_raiding
 		}
 	}
 	
@@ -2289,7 +2268,7 @@ country_event = {
 			}
 			modifier = {
 				factor = 10
-				has_active_mission = MEX_mission_second_cristiada
+				always = no # MEX_mission_second_cristiada removed
 			}
 			modifier = {
 				factor = 10
@@ -2314,7 +2293,7 @@ country_event = {
 			}
 			modifier = {
 				factor = 10
-				has_active_mission = MEX_mission_second_revolution
+				always = no # MEX_mission_second_revolution removed
 			}
 			modifier = {
 				factor = 10
@@ -2938,7 +2917,7 @@ country_event = {
 			}
 			modifier = {
 				factor = 10
-				has_active_mission = MEX_mission_second_revolution
+				always = no # MEX_mission_second_revolution removed
 			}
 			modifier = {
 				factor = 10
@@ -4240,13 +4219,7 @@ country_event = {
 				has_full_control_of_state = 686
 			}
 			release = PUE
-			PUE = {
-				add_timed_idea = {
-					idea = MEX_bolivarian_agitation
-					days = 720
-				}			
-				set_country_flag = received_MEX_bolivarian_agitation
-			}
+			# removed dead scope (PUE)
 		}
 		if = {
 			limit = {
@@ -4255,13 +4228,7 @@ country_event = {
 				has_full_control_of_state = 695
 			}
 			release = CRC
-			CRC = {
-				add_timed_idea = {
-					idea = MEX_bolivarian_agitation
-					days = 720
-				}
-				set_country_flag = received_MEX_bolivarian_agitation
-			}
+			# removed dead scope (CRC)
 		}
 		if = {
 			limit = {
@@ -4270,13 +4237,7 @@ country_event = {
 				has_full_control_of_state = 309
 			}
 			release = SUR
-			SUR = {
-				add_timed_idea = {
-					idea = MEX_bolivarian_agitation
-					days = 720
-				}			
-				set_country_flag = received_MEX_bolivarian_agitation
-			}
+			# removed dead scope (SUR)
 		}
 		if = {
 			limit = {
@@ -4285,13 +4246,7 @@ country_event = {
 				has_full_control_of_state = 694
 			}
 			release = GDL
-			GDL = {
-				add_timed_idea = {
-					idea = MEX_bolivarian_agitation
-					days = 720
-				}
-				set_country_flag = received_MEX_bolivarian_agitation
-			}
+			# removed dead scope (GDL)
 		}
 		if = {
 			limit = {
@@ -4300,13 +4255,7 @@ country_event = {
 				has_full_control_of_state = 310
 			}
 			release = CAY
-			CAY = {
-				add_timed_idea = {
-					idea = MEX_bolivarian_agitation
-					days = 720
-				}
-				set_country_flag = received_MEX_bolivarian_agitation
-			}
+			# removed dead scope (CAY)
 		}
 		if = {
 			limit = {
@@ -4315,13 +4264,7 @@ country_event = {
 				has_full_control_of_state = 687
 			}
 			release = GYA
-			GYA = {
-				add_timed_idea = {
-					idea = MEX_bolivarian_agitation
-					days = 720
-				}			
-				set_country_flag = received_MEX_bolivarian_agitation
-			}
+			# removed dead scope (GYA)
 		}
 		if = {
 			limit = {
@@ -4330,13 +4273,7 @@ country_event = {
 				has_full_control_of_state = 689
 			}
 			release = JAM
-			JAM = {
-				add_timed_idea = {
-					idea = MEX_bolivarian_agitation
-					days = 720
-				}			
-				set_country_flag = received_MEX_bolivarian_agitation
-			}
+			# removed dead scope (JAM)
 		}		
 		if = {
 			limit = {
@@ -4345,13 +4282,7 @@ country_event = {
 				has_full_control_of_state = 691
 			}
 			release = TRI
-			TRI = {
-				add_timed_idea = {
-					idea = MEX_bolivarian_agitation
-					days = 720
-				}			
-				set_country_flag = received_MEX_bolivarian_agitation
-			}
+			# removed dead scope (TRI)
 		}
 		if = {
 			limit = {
@@ -4362,13 +4293,7 @@ country_event = {
 				has_full_control_of_state = 308				
 			}
 			release = BAS
-			BAS = {
-				add_timed_idea = {
-					idea = MEX_bolivarian_agitation
-					days = 720
-				}			
-				set_country_flag = received_MEX_bolivarian_agitation
-			}
+			# removed dead scope (BAS)
 		}
 		if = {
 			limit = {
@@ -4379,13 +4304,7 @@ country_event = {
 				has_full_control_of_state = 693				
 			}
 			release = BAH
-			BAH = {
-				add_timed_idea = {
-					idea = MEX_bolivarian_agitation
-					days = 720
-				}			
-				set_country_flag = received_MEX_bolivarian_agitation
-			}
+			# removed dead scope (BAH)
 		}								
 		FROM = { country_event = { id = mexico.55 hours = 6 } }
 	}

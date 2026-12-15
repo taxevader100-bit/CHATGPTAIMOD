@@ -141,6 +141,54 @@ leader_traits = {
 
 	}
 
+	trait_SOV_stalinist = {
+		type = { land navy }
+		trait_type = personality_trait
+		allowed = {
+			FROM = { original_tag = SOV }
+		}
+		new_commander_weight = {
+			factor = 0
+			modifier = {
+				add = 1
+				FROM = { has_country_flag = SOV_stalinist_military_flag }
+			}
+		}
+	}
+
+	trait_SOV_trotskyist = {
+		type = { land navy }
+		trait_type = personality_trait
+		allowed = {
+			FROM = { original_tag = SOV }
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	trait_SOV_bukharinist = {
+		type = { land navy }
+		trait_type = personality_trait
+		allowed = {
+			FROM = { original_tag = SOV }
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	trait_SOV_foreign_military_advisor = {
+		type = { land navy }
+		trait_type = personality_trait
+		allowed = {
+			always = yes
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
 
 }
 

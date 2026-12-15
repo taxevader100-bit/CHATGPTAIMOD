@@ -67,8 +67,6 @@ country_event = {
 
 		option = { # Armistice!
 		name = france.14.a
-		
-		trigger = { has_game_rule = { rule = horst_vichy_france option = HORST_ENABLE_VICHY_FRANCE }  }
 	}
 
 	# option = { # Conquer everything!
@@ -93,7 +91,7 @@ country_event = {
 	
 	option = {
 		name = france.15.a
-				trigger = { has_game_rule = { rule = horst_vichy_france option = HORST_DISABLE_VICHY_FRANCE }  }
+				trigger = { always = no }
 
 		FRA = {
 			country_event = { hours = 3 id = france.16 }
@@ -116,7 +114,7 @@ country_event = {
 
 	option = {
 		name = france.16.a
-				trigger = { has_game_rule = { rule = horst_vichy_france option = HORST_DISABLE_VICHY_FRANCE }  }
+				trigger = { always = no }
 
 		hidden_effect = {
 					POR = { country_event = wtt_britain_lease_azores.1 }

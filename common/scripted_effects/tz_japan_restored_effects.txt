@@ -150,7 +150,7 @@ JAP_setup_faction_wide_aoe_effects_from = {
 			}
 			FROM = {
 				original_tag = JAP
-				has_completed_focus = JAP_the_flying_geese
+				always = no
 				is_in_tech_sharing_group = jap_geacps_research
 			}
 			ROOT = {
@@ -168,8 +168,8 @@ JAP_setup_faction_wide_aoe_effects_from = {
 			FROM = {
 				original_tag = JAP
 				OR = {
-					has_completed_focus = JAP_develop_the_yen_bloc
-					has_completed_focus = JAP_a_common_currency_for_all_of_asia
+					always = no
+					always = no
 				}
 			}
 			ROOT = {
@@ -186,7 +186,7 @@ JAP_setup_faction_wide_aoe_effects_from = {
 		limit = {
 			FROM = {
 				original_tag = JAP
-				has_completed_focus = JAP_ministry_of_greater_east_asia
+				always = no
 			}
 			ROOT = {
 				NOT = {
@@ -202,7 +202,7 @@ JAP_setup_faction_wide_aoe_effects_from = {
 		limit = {
 			FROM = {
 				original_tag = JAP
-				has_completed_focus = JAP_the_minitry_of_pan_asian_development
+				always = no
 			}
 			ROOT = {
 				NOT = {
@@ -225,7 +225,7 @@ JAP_setup_faction_wide_aoe_effects_root = {
 					has_dlc = "No Compromise, No Surrender"
 				}
 				original_tag = JAP
-				has_completed_focus = JAP_the_flying_geese
+				always = no
 				is_in_tech_sharing_group = jap_geacps_research
 			}
 			FROM = {
@@ -245,8 +245,8 @@ JAP_setup_faction_wide_aoe_effects_root = {
 			ROOT = {
 				original_tag = JAP
 				OR = {
-					has_completed_focus = JAP_develop_the_yen_bloc
-					has_completed_focus = JAP_a_common_currency_for_all_of_asia
+					always = no
+					always = no
 				}
 			}
 			FROM = {
@@ -265,7 +265,7 @@ JAP_setup_faction_wide_aoe_effects_root = {
 		limit = {
 			ROOT = {
 				original_tag = JAP
-				has_completed_focus = JAP_ministry_of_greater_east_asia
+				always = no
 			}
 			FROM = {
 				NOT = {
@@ -283,7 +283,7 @@ JAP_setup_faction_wide_aoe_effects_root = {
 		limit = {
 			ROOT = {
 				original_tag = JAP
-				has_completed_focus = JAP_the_minitry_of_pan_asian_development
+				always = no
 			}
 			FROM = {
 				NOT = {
@@ -307,7 +307,7 @@ JAP_setup_faction_wide_aoe_effects_JAP = {
 				has_dlc = "No Compromise, No Surrender"
 			}
 			JAP = {
-				has_completed_focus = JAP_the_flying_geese
+				always = no
 				is_in_tech_sharing_group = jap_geacps_research
 			}
 			ROOT = {
@@ -326,8 +326,8 @@ JAP_setup_faction_wide_aoe_effects_JAP = {
 		limit = {
 			JAP = {
 				OR = {
-					has_completed_focus = JAP_develop_the_yen_bloc
-					has_completed_focus = JAP_a_common_currency_for_all_of_asia
+					always = no
+					always = no
 				}
 			}
 			ROOT = {
@@ -345,7 +345,7 @@ JAP_setup_faction_wide_aoe_effects_JAP = {
 	IF = {
 		limit = {
 			JAP = {
-				has_completed_focus = JAP_ministry_of_greater_east_asia
+				always = no
 			}
 			ROOT = {
 				NOT = {
@@ -362,7 +362,7 @@ JAP_setup_faction_wide_aoe_effects_JAP = {
 	IF = {
 		limit = {
 			JAP = {
-				has_completed_focus = JAP_the_minitry_of_pan_asian_development
+				always = no
 			}
 			ROOT = {
 				NOT = {
@@ -386,7 +386,7 @@ JAP_setup_faction_wide_aoe_effects_root_this = {
 				has_dlc = "No Compromise, No Surrender"
 			}
 			ROOT = {
-				has_completed_focus = JAP_the_flying_geese
+				always = no
 				is_in_tech_sharing_group = jap_geacps_research
 			}
 			THIS = {
@@ -405,8 +405,8 @@ JAP_setup_faction_wide_aoe_effects_root_this = {
 		limit = {
 			ROOT = {
 				OR = {
-					has_completed_focus = JAP_develop_the_yen_bloc
-					has_completed_focus = JAP_a_common_currency_for_all_of_asia
+					always = no
+					always = no
 				}
 			}
 			THIS = {
@@ -424,7 +424,7 @@ JAP_setup_faction_wide_aoe_effects_root_this = {
 	IF = {
 		limit = {
 			ROOT = {
-				has_completed_focus = JAP_ministry_of_greater_east_asia
+				always = no
 			}
 			THIS = {
 				NOT = {
@@ -441,7 +441,7 @@ JAP_setup_faction_wide_aoe_effects_root_this = {
 	IF = {
 		limit = {
 			ROOT = {
-				has_completed_focus = JAP_the_minitry_of_pan_asian_development
+				always = no
 			}
 			THIS = {
 				NOT = {
@@ -3439,4 +3439,79 @@ JAP_faction_demand_add_to_successful_missions = {
 
 JAP_faction_demand_add_to_failed_missions = {
 	add_to_variable = { JAP_faction_demand_failed_missions = 1 }
+}
+
+JAP_one_more_member_increase_peasants_education_strength = {
+	add_to_variable = {
+		JAP_educating_the_peasants_modifier_allies_count = 1
+	}
+	IF = {
+		limit = {
+			check_variable = {
+				var = JAP_educating_the_peasants_modifier_allies_count
+				value = 11
+				compare = less_than
+			}
+		}
+		add_to_variable = {
+			JAP_educating_the_peasants_modifier_research_speed_factor = 0.01
+		}
+	}
+}
+
+JAP_one_less_member_decrease_peasants_education_strength = {
+	subtract_from_variable = {
+		JAP_educating_the_peasants_modifier_allies_count = 1
+	}
+	IF = {
+		limit = {
+			check_variable = {
+				var = JAP_educating_the_peasants_modifier_allies_count
+				value = 1
+				compare = greater_than
+			}
+			check_variable = {
+				var = JAP_educating_the_peasants_modifier_allies_count
+				value = 10
+				compare = less_than
+			}
+		}
+		add_to_variable = {
+			JAP_educating_the_peasants_modifier_research_speed_factor = -0.01
+		}
+	}
+}
+
+JAP_takasago_volunteers_landing_check = {
+	if = {
+		limit = {
+			state = 524
+			is_owned_by = JAP
+			ROOT = { has_war_with = JAP }
+			NOT = { has_state_flag = JAP_takasago_volunteers_raised }
+		}
+		set_state_flag = JAP_takasago_volunteers_raised
+		JAP = { country_event = { id = SEA_japan.2 hours = 0 } }
+	}
+}
+
+JAP_home_islands_landing_check = {
+	if = {
+		limit = {
+			JAP_is_home_islands_state = yes
+			is_owned_by = JAP
+			ROOT = {
+				has_war_with = JAP
+				NOT = { original_tag = JAP }
+			}
+			JAP = {
+				NOT = { has_government = democratic }
+				NOT = { has_country_flag = JAP_home_islands_invaded }
+			}
+		}
+		JAP = {
+			set_country_flag = JAP_home_islands_invaded
+			country_event = { id = SEA_japan.3 hours = 0 }
+		}
+	}
 }

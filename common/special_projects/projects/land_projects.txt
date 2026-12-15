@@ -146,7 +146,6 @@ sp_land_stronghold_network = {
 							name = sp_land_reward_stronghold_network_underground_rail_systems
 							bonus = 0.1
 							uses = 1
-							category = cat_fortification
 							category = engineers_tech
 						}
 
@@ -204,7 +203,6 @@ sp_land_stronghold_network = {
 							name = sp_land_reward_stronghold_network_communication_system_overhaul
 							bonus = 0.25
 							uses = 1
-							category = cat_fortification
 							category = construction_tech
 						}
 					}
@@ -301,7 +299,6 @@ sp_land_stronghold_network = {
 							name = sp_land_reward_stronghold_network_breakthrough_in_concrete_reinforcement_01
 							bonus = 0.5
 							uses = 1
-							category = cat_fortification
 							category = construction_tech
 						}
 
@@ -356,7 +353,6 @@ sp_land_stronghold_network = {
 							name = sp_land_reward_stronghold_network_breakthrough_in_concrete_reinforcement_01 #Intentional 01
 							bonus = 0.75
 							uses = 1
-							category = cat_fortification
 							category = construction_tech
 						}
 
@@ -728,20 +724,7 @@ sp_land_land_cruiser = {
 				}
 			}
 			else = {
-				add_equipment_to_stockpile = { 
-					type = land_cruiser_equipment_1
-					amount = 1
-				}
-
-				add_equipment_production = {
-					equipment = {
-						type = land_cruiser_equipment_1
-					}
-					requested_factories = 1 #optional
-					progress = 0.35 #optional
-					amount = 1
-					efficiency = 30
-				}
+				# land_cruiser_equipment_1 not defined in mod (NSB chassis used)
 			}
 
 			custom_effect_tooltip = {
@@ -781,6 +764,19 @@ sp_land_land_cruiser = {
 				has_dlc = "No Step Back"
 			}
 			land_cruiser_chassis_1
+		}
+
+		enable_equipments = {
+			limit = {
+				NOT = { has_dlc = "No Step Back" }
+			}
+			# land_cruiser_equipment_1 not defined in mod
+		}
+
+		enable_equipment_modules = {
+			limit = {
+				has_dlc = "No Step Back"
+			}
 			lc_aircraft_catapult
 			lc_smoke_generators
 			lc_obstacle_clearance_gear
@@ -796,26 +792,11 @@ sp_land_land_cruiser = {
 			lc_super_heavy_howitzer
 			lc_medium_naval_guns
 			lc_heavy_anti_air_platform
-		}
-
-		enable_equipments = {
-			limit = {
-				NOT = { has_dlc = "No Step Back" }
-			}
-			land_cruiser_equipment_1
-		}
-
-		enable_equipment_modules = {
-			limit = {
-				has_dlc = "No Step Back"
-			}
 			lc_heavy_naval_guns
 			#lc_super_heavy_railway_gun #SP: SH RWG
 			#lc_high_impact_obliterator_cannon #SP Tech: Obliterator Cannon
 			#lc_heavy_anti_air_platform #Tech: AA III (last AA tech)
-			lc_medium_naval_guns
 			#lc_hull_mounted_railway_gun #Tech: RWG
-			lc_super_heavy_howitzer
 			#lc_heavy_high_velocity_cannons #Tech: AT III (Last AT tech)
 			#lc_heavy_anti_air_battery #Tech: AA II (Second AA eq. tech)
 			#lc_medium_cannon_turret #Tech: Arty II (Second Arty eq. Tech)
@@ -829,16 +810,10 @@ sp_land_land_cruiser = {
 			#lc_radio_3 #Tech: Radio III
 			#lc_command_center #SP Tech: Armored Signal Company
 			#lc_radar #SP: Radar
-			lc_aircraft_catapult
 			#lc_helipad #SP: Helicopter
 			#lc_armored_skirts #Tech: Tank Armor III
 			#lc_bunker_emplacement #Tech: Improved Forts (II)
 			#lc_obstacle_clearance_gear #Tech: Engineers II
-			lc_internal_fuel_tanks
-			lc_internal_ammunition_compartments
-			lc_wet_ammunition_storage
-			lc_smoke_generators
-			lc_stabilizers
 		}
 
 		#MM: List of all modules for Debug purposes
@@ -1570,10 +1545,10 @@ sp_land_self_propelled_super_heavy_howitzer = {
 	
 	project_output = {
 		country_effects = {
-			custom_effect_tooltip = {
-				#localization_key = SP_UNLOCK_TECH
-				#TECH = sp_artillery_purpose_built_gun_motor_carriages_tech
-			}
+			# custom_effect_tooltip = {
+			# 	localization_key = SP_UNLOCK_TECH
+			# 	TECH = sp_artillery_purpose_built_gun_motor_carriages_tech
+			# }
 		}
 		
 		enable_subunits = {

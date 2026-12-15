@@ -18,7 +18,34 @@ ideas = {
 			}
 		}
 
+		tz_inactive_neutral = {
+			allowed = {
+				always = no
+			}
 
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				is_ai = no
+			}
+
+			removal_cost = -1
+
+			rule = {
+				can_access_market = no
+				can_send_volunteers = no
+			}
+
+			modifier = {
+				political_power_factor = -1.05
+				conscription_factor = -1.0
+				training_time_factor = 100
+				ai_join_ally_desire_factor = -1000
+				ai_get_ally_desire_factor = -1000
+			}
+		}
 		
 	}
 
@@ -41,7 +68,7 @@ ideas = {
 						AND = { tag = DEN GER = { has_completed_focus = GER_demand_sudetenland }}
 						AND = { tag = POL GER = { has_completed_focus = GER_demand_sudetenland }}
 						AND = { tag = POR GER = { has_completed_focus = GER_demand_sudetenland }}
-						AND = { tag = GRE ITA = { has_completed_focus = ITA_slovenia_dalmatia_claims }}
+						AND = { tag = GRE ITA = { always = no }}
 					}	
 				}
 			}

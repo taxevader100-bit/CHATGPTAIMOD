@@ -334,22 +334,15 @@ characters={
 			}
 		}
 		advisor={
+			slot = theorist
+			ledger = air
 			idea_token = CZE_karel_janousek
 			allowed = {
 				original_tag = CZE
 			}
-				advisor={
-			cost = 150
-			slot = theorist
-			idea_token = manstein
-			ledger = army
-			allowed = {
-				original_tag = GER
-			}
 			traits = {
-				mobile_warfare_expert
+				air_warfare_theorist
 			}
-		}
 			cost = 100
 			ai_will_do = {
 				factor = 1.000
@@ -590,10 +583,7 @@ characters={
 					add = 20
 					OR = {
 						has_country_flag = CZE_AI_RANDOM_COMMUNIST
-						has_game_rule = {
-							rule = CZE_ai_behavior
-							option = COMMUNIST
-						}
+						always = no
 					}
 				}
 			}
@@ -624,10 +614,7 @@ characters={
 					add = 20
 					OR = {
 						has_country_flag = CZE_AI_RANDOM_FASCIST
-						has_game_rule = {
-							rule = CZE_ai_behavior
-							option = FASCIST
-						}
+						always = no
 					}
 				}
 			}

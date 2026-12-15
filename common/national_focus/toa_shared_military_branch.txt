@@ -36,7 +36,7 @@ shared_focus = {
 	x = 0
 	y = 0
 	offset = {
-		x = 26
+		x = 34
 		y = 0
 		trigger = {
 			tag = BRA
@@ -83,7 +83,7 @@ shared_focus = {
 				option = HIDE
 			}
 			tag = CHL
-			has_completed_focus = CHL_look_to_tradition
+			always = no
 		}	
 	}
 
@@ -96,7 +96,7 @@ shared_focus = {
 				option = HIDE
 			}
 			tag = CHL
-			has_completed_focus = CHL_address_the_mapuche_conflict
+			always = no
 		}
 	}
 
@@ -108,7 +108,7 @@ shared_focus = {
 				rule = obsolete_focus_branches_visibility
 				option = HIDE
 			}
-			has_completed_focus = CHL_endorse_the_constitution
+			always = no
 		}
 	}
 
@@ -120,7 +120,7 @@ shared_focus = {
 				rule = obsolete_focus_branches_visibility
 				option = HIDE
 			}
-			has_completed_focus = CHL_denounce_the_anarchy
+			always = no
 		}
 	}
 
@@ -132,7 +132,7 @@ shared_focus = {
 				rule = obsolete_focus_branches_visibility
 				option = HIDE
 			}
-			has_completed_focus = CHL_rule_by_decree
+			always = no
 		}
 	}
 
@@ -148,17 +148,7 @@ shared_focus = {
 		}	
 	}
 
-	offset = {
-		x = -15
-		y = 0
-		trigger = {
-			has_game_rule = {
-				rule = obsolete_focus_branches_visibility
-				option = HIDE
-			}
-			has_completed_focus = BRA_end_the_state_of_emergency
-		}	
-	}
+	# Removed stale x = -15 BRA_end_the_state_of_emergency HIDE offset (Estado Novo does not hide in this mod)
 
 	offset = {
 			x = -21
@@ -168,7 +158,7 @@ shared_focus = {
 					rule = obsolete_focus_branches_visibility
 					option = HIDE
 				}
-				has_completed_focus = ARG_the_clean_election 
+				always = no 
 			}
 		}
 
@@ -180,7 +170,7 @@ shared_focus = {
 					rule = obsolete_focus_branches_visibility
 					option = HIDE
 				}
-				has_completed_focus = ARG_a_call_to_reform 
+				always = no 
 			}
 		}
 
@@ -2415,7 +2405,7 @@ shared_focus = {
 	dynamic = yes
 
 	offset = {
-		x = 4
+		x = 3
 		y = 0
 		trigger = {
 			tag = BRA
@@ -3794,7 +3784,7 @@ shared_focus = {
 	icon = GFX_focus_POL_develop_polish_shipbuilding
 	prerequisite = { focus = SMB_construct_naval_bases }
 	relative_position_id = SMB_construct_naval_bases
-	x = 3
+	x = 4
 	y = 1
 
 	cost = 5

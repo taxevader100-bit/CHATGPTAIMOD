@@ -62,33 +62,6 @@ characters={
 	}
 	
 	HUN_miklos_horthy = {
-
-			name = HUN_miklos_horthy
-			portraits = {
-				navy = { #Can become Navy leader and therefore navy advisor
-					large = "GFX_Portrait_hungary_miklos_horthy_admiral"
-					small = "GFX_idea_HUN_miklos_horthy_admiral"
-				}
-				civilian = {
-					large = "GFX_Portrait_hungary_miklos_horthy"
-				}
-			}
-			country_leader = {
-				ideology = oligarchism
-				traits = { fascist_sympathies anti_communist }
-				expire = "1965.1.1.1"
-				id = 500
-			}
-			country_leader = {
-				ideology = fascism_ideology
-				traits = { anti_communist }
-				expire = "1965.1.1.1"
-				id = 503
-			}
-		
-		
-		
-
 			name = HUN_miklos_horthy
 
 			portraits = {
@@ -100,6 +73,13 @@ characters={
 					large = GFX_portrait_HUN_miklos_horthy
 					small = GFX_portrait_HUN_miklos_horthy_small
 				}
+			}
+
+			country_leader = {
+				ideology = fascism_ideology
+				traits = { anti_communist }
+				expire = "1965.1.1.1"
+				id = 503
 			}
 
 			country_leader = {
@@ -137,7 +117,7 @@ characters={
 				visible = {
 					OR = {
 						has_completed_focus = wuw_HUN_strengthen_horthys_reign
-						has_completed_focus = wuw_HUN_end_the_regency
+						always = no
 					}
 				}		
 			}
@@ -203,8 +183,8 @@ characters={
 			visible = {
 				NOT = {
 					OR = {
-						has_completed_focus = wuw_HUN_end_the_regency
-						has_completed_focus = wuw_HUN_end_the_white_terror
+						always = no
+						always = no
 						has_completed_focus = wuw_HUN_undermine_the_admiral
 					}
 				}
@@ -255,8 +235,8 @@ characters={
 				visible = {
 					NOT = {
 						OR = {
-							has_completed_focus = wuw_HUN_end_the_regency
-							has_completed_focus = wuw_HUN_end_the_white_terror
+							always = no
+							always = no
 							has_completed_focus = wuw_HUN_undermine_the_admiral
 						}
 					}

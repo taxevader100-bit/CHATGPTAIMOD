@@ -62,7 +62,7 @@ sp_naval_cruiser_submarine = {
 			limit = {
 				not = { has_dlc = "Man the Guns" }
 			}
-			cruiser_submarine
+			# submarine not defined in mod
 		}
 		
 		country_effects = {
@@ -122,7 +122,7 @@ sp_naval_cruiser_submarine = {
 							add_equipment_bonus = {
 								name = sp_cruiser_submarine_eq_bonus_range
 								bonus = {
-									cruiser_submarine = {
+									submarine = {
 										naval_range = 0.1
 									}
 								}
@@ -151,7 +151,7 @@ sp_naval_cruiser_submarine = {
 							add_equipment_bonus = {
 								name = sp_cruiser_submarine_eq_bonus_raiding
 								bonus = {
-									cruiser_submarine = {
+									submarine = {
 										torpedo_attack = 0.1
 									}
 								}
@@ -955,7 +955,7 @@ sp_naval_nuclear_torpedo = {
 			
 		}
 		enable_equipment_modules = {
-			ship_torpedo_sub_nuclear
+			# ship_torpedo_sub_nuclear not defined in mod
 		}
 		
 	}
@@ -2232,7 +2232,7 @@ sp_naval_modern_battleship = {
 					name = sp_naval_modern_battleship_free_design
 					uses = 1
 					cost_factor = 1
-					equipment = ship_hull_heavy_modern
+					equipment = ship_hull_heavy_4
 				}
 			}
 		}
@@ -2241,13 +2241,13 @@ sp_naval_modern_battleship = {
 			limit = {
 				has_dlc = "Man the Guns"
 			}
-				ship_hull_heavy_modern
+			# ship_hull_heavy_4 not defined in mod
 		}
 		enable_equipments = {	
 			limit = {
 				not = {has_dlc = "Man the Guns"}
 			}
-				modern_battleship
+			# modern_battleship not defined in mod
 		}
 		enable_equipment_modules = {
 			 
@@ -2305,7 +2305,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_heavy_attack
 								bonus = {
-									ship_hull_heavy_modern = {
+									ship_hull_heavy_4 = {
 										naval_heavy_gun_hit_chance_factor = 0.2
 										hg_attack = 0.15
 										hg_armor_piercing = 0.15									
@@ -2317,11 +2317,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_heavy_attack
 								bonus = {
-									modern_battleship = {
-										naval_heavy_gun_hit_chance_factor = 0.2
-										hg_attack = 0.15
-										hg_armor_piercing = 0.15									
-									}
+									# removed non-MTG modern_battleship
 								}
 							}						
 						}
@@ -2341,7 +2337,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_speed
 								bonus = {
-									ship_hull_heavy_modern = {
+									ship_hull_heavy_4 = {
 										naval_speed = 0.1
 										surface_detection = 0.15
 										surface_visibility = -0.07									
@@ -2353,11 +2349,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_speed
 								bonus = {
-									modern_battleship = {
-										naval_speed = 0.1
-										surface_detection = 0.15
-										surface_visibility = -0.07									
-									}
+									# removed non-MTG modern_battleship
 								}
 							}						
 						}
@@ -2376,7 +2368,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_light_attack
 								bonus = {
-									ship_hull_heavy_modern = {
+									ship_hull_heavy_4 = {
 										naval_light_gun_hit_chance_factor = 0.1
 										lg_attack = 0.1
 										lg_armor_piercing = 0.15									
@@ -2388,11 +2380,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_light_attack
 								bonus = {
-									modern_battleship = {
-										naval_light_gun_hit_chance_factor = 0.1
-										lg_attack = 0.1
-										lg_armor_piercing = 0.15									
-									}
+									# removed non-MTG modern_battleship
 								}
 							}						
 						}
@@ -2425,7 +2413,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_armor
 								bonus = {
-									ship_hull_heavy_modern = {
+									ship_hull_heavy_4 = {
 										armor_value = 0.15
 										max_strength = 0.1 									
 									}
@@ -2436,10 +2424,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_armor
 								bonus = {
-									modern_battleship = {
-										armor_value = 0.15
-										max_strength = 0.1 									
-									}
+									# removed non-MTG modern_battleship
 								}
 							}						
 						}
@@ -2458,7 +2443,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_anti_air
 								bonus = {
-									ship_hull_heavy_modern = {
+									ship_hull_heavy_4 = {
 										anti_air_attack = 0.25
 										reliability = 0.07									
 									}
@@ -2469,10 +2454,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_anti_air
 								bonus = {
-									modern_battleship = {
-										anti_air_attack = 0.25
-										reliability = 0.07									
-									}
+									# removed non-MTG modern_battleship
 								}
 							}						
 						}
@@ -2491,7 +2473,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_anti_torpedo
 								bonus = {
-									ship_hull_heavy_modern = {
+									ship_hull_heavy_4 = {
 										naval_torpedo_enemy_critical_chance_factor = 0.15
 										naval_torpedo_damage_reduction_factor = 0.2									
 									}
@@ -2502,10 +2484,7 @@ sp_naval_modern_battleship = {
 							add_equipment_bonus = {
 								name = sp_modern_battleship_eq_bonus_anti_torpedo
 								bonus = {
-									modern_battleship = {
-										naval_torpedo_enemy_critical_chance_factor = 0.15
-										naval_torpedo_damage_reduction_factor = 0.2									
-									}
+									# removed non-MTG modern_battleship
 								}
 							}						
 						}
@@ -2574,7 +2553,7 @@ sp_naval_modern_carrier = {
 					name = sp_naval_modern_carrier_free_design
 					uses = 1
 					cost_factor = 1
-					equipment = ship_hull_carrier_modern
+					equipment = ship_hull_carrier_3
 				}
 			}
 		}
@@ -2583,7 +2562,7 @@ sp_naval_modern_carrier = {
 			limit = {
 				has_dlc = "Man the Guns"
 			}
-			ship_hull_carrier_modern
+			# ship_hull_carrier_3 not defined in mod
 		}
 
 		enable_equipments = {
@@ -2644,7 +2623,7 @@ unique_prototype_rewards = {
 							add_equipment_bonus = {
 								name = sp_modern_carrier_eq_bonus_detection
 								bonus = {
-									ship_hull_carrier_modern = {
+									ship_hull_carrier_3 = {
 										surface_detection = 0.2
 										sub_detection = 0.2
 									}
@@ -2677,7 +2656,7 @@ unique_prototype_rewards = {
 							add_equipment_bonus = {
 								name = sp_modern_carrier_eq_bonus_speed
 								bonus = {
-									ship_hull_carrier_modern = {
+									ship_hull_carrier_3 = {
 										naval_speed = 0.1
 										naval_weather_penalty_factor = -0.25
 									}
@@ -2710,7 +2689,7 @@ unique_prototype_rewards = {
 							add_equipment_bonus = {
 								name = sp_modern_carrier_eq_bonus_light_attack
 								bonus = {
-									ship_hull_carrier_modern = {
+									ship_hull_carrier_3 = {
 										naval_light_gun_hit_chance_factor = 0.1
 										lg_attack = 0.15
 										lg_armor_piercing = 0.15
@@ -2759,7 +2738,7 @@ unique_prototype_rewards = {
 							add_equipment_bonus = {
 								name = sp_modern_carrier_eq_bonus_armor
 								bonus = {
-									ship_hull_carrier_modern = {
+									ship_hull_carrier_3 = {
 										armor_value = 0.15
 										max_strength = 0.1 
 									}
@@ -2792,7 +2771,7 @@ unique_prototype_rewards = {
 							add_equipment_bonus = {
 								name = sp_modern_carrier_eq_bonus_anti_air
 								bonus = {
-									ship_hull_carrier_modern = {
+									ship_hull_carrier_3 = {
 										anti_air_attack = 0.25
 										reliability = 0.07
 									}
@@ -2825,7 +2804,7 @@ unique_prototype_rewards = {
 							add_equipment_bonus = {
 								name = sp_modern_carrier_eq_bonus_anti_torpedo
 								bonus = {
-									ship_hull_carrier_modern = {
+									ship_hull_carrier_3 = {
 										naval_torpedo_enemy_critical_chance_factor = 0.15
 										naval_torpedo_damage_reduction_factor = 0.2
 									}
@@ -2907,7 +2886,7 @@ sp_naval_ice_carrier = {
 					name = sp_naval_ice_carrier_free_design
 					uses = 1
 					cost_factor = 0.5
-					equipment = ship_hull_mega_carrier
+					equipment = ship_hull_carrier_3
 				}
 				SP_create_variant_of_habakkuk_for_production_line = yes
 				custom_effect_tooltip = {
@@ -2916,7 +2895,7 @@ sp_naval_ice_carrier = {
 				}
 				add_equipment_production =	{
 					equipment = {
-						type = ship_hull_mega_carrier
+						type = ship_hull_carrier_3
 						version_name = "Habakkuk"
 					}
 					requested_factories = 1
@@ -2942,7 +2921,7 @@ sp_naval_ice_carrier = {
 			limit = {
 				has_dlc = "Man the Guns"
 			}
-			ship_hull_mega_carrier
+			# ship_hull_carrier_3 not defined in mod
 		}
 		enable_equipments = {
 			limit = {
@@ -2999,7 +2978,7 @@ sp_naval_ice_carrier = {
 							add_equipment_bonus = {
 								name = sp_mega_carrier_eq_bonus_weather
 								bonus = {
-									ship_hull_mega_carrier = {
+									ship_hull_carrier_3 = {
 										naval_weather_penalty_factor = -0.15
 										instant = yes
 									}
@@ -3032,7 +3011,7 @@ sp_naval_ice_carrier = {
 							add_equipment_bonus = {
 								name = sp_mega_carrier_eq_bonus_strength
 								bonus = {
-									ship_hull_mega_carrier = {
+									ship_hull_carrier_3 = {
 										build_cost_ic = 0.05
 										max_strength = 0.1
 										instant = yes

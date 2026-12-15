@@ -1,289 +1,400 @@
 guiTypes = {
-	
-	containerWindowType = {
-		name = "cons_speed_opener_container"
-		position = { x = 100 y = 100 }
-		size = { width = 267 height = 962 }
-		
-		buttonType = {
-			name = "construction_speed_open"
-			quadTextureSprite = "GFX_quick_add_button"
-			position = { x = 380 y = -91 }
-			shortcut = "c"
-			pdx_tooltip = construction_speed_open_tt
-			clicksound = click_ok
-			oversound = ui_menu_over
-		}
-	}
-	
+
+	# Always-on construction speed overlay for State Buildings and Shared Buildings
+	# Grid geometry (countryconstructionsview.gui):
+	#   possible_constructions: x = 433, y = 40
+	#   grid: x = 28, y = 52, slotsize = { width = 46 height = 62 }, max_slots_horizontal = 4
+	#   Column X positions (centered over 45px icons): 461, 507, 553, 599
+	#   State row 0 Y: 143 | Shared row 0/1/2 Y: 253, 315, 377
 	containerWindowType = {
 		name = "cons_speed_container"
-		position = { x = 50 y = 201 }
-		size = { width = 267 height = 962 }
-		
+		position = { x = 0 y = 0 }
+		size = { width = 1 height = 1 }
+		clipping = no
+
+		# === STATE BUILDINGS (1 row, fixed) ===
 		instantTextBoxType = {
 			name = "infrastructure_speed"
-			position = { x = 400 y = -58 }
+			position = { x = 461 y = 143 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_infrastructure_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
 			name = "air_base_speed"
-			position = { x = 445 y = -58 }
+			position = { x = 507 y = 143 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_air_base_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
 			name = "anti_air_building_speed"
-			position = { x = 490 y = -58 }
+			position = { x = 553 y = 143 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_anti_air_building_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
 			name = "radar_station_speed"
-			position = { x = 535 y = -60 }
+			position = { x = 599 y = 143 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_radar_station_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
+		# === SHARED BUILDINGS (dynamic slots 0..10, matching visible unlocked buildings) ===
+		# Row 0 (Y = 253)
 		instantTextBoxType = {
-			name = "arms_factory_speed"
-			position = { x = 400 y = 52 }
+			name = "shared_slot_0_speed"
+			position = { x = 461 y = 253 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_arms_factory_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
-			name = "industrial_complex_speed"
-			position = { x = 445 y = 52 }
+			name = "shared_slot_1_speed"
+			position = { x = 507 y = 253 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_industrial_complex_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
-			alwaystransparent = yes
-		}
-		
-		instantTextBoxType = {
-			name = "stronghold_network_speed"
-			position = { x = 490 y = 52 }
-			font = "cg_16b"
-			text = "[?modifier@production_speed_stronghold_network_factor|%0=+]"
-			maxWidth = 50
-			maxHeight = 20
-			format = right
-			alwaystransparent = yes
-		}
-		
-		instantTextBoxType = {
-			name = "dockyard_speed"
-			position = { x = 535 y = 52 }
-			font = "cg_16b"
-			text = "[?modifier@production_speed_dockyard_factor|%0=+]"
-			maxWidth = 50
-			maxHeight = 20
-			format = right
-			alwaystransparent = yes
-		}
-		
-		instantTextBoxType = {
-			name = "synthetic_refinery_speed"
-			position = { x = 400 y = 114 }
-			font = "cg_16b"
-			text = "[?modifier@production_speed_synthetic_refinery_factor|%0=+]"
-			maxWidth = 50
-			maxHeight = 20
-			format = right
-			alwaystransparent = yes
-		}
-		
-		instantTextBoxType = {
-			name = "fuel_silo_speed"
-			position = { x = 445 y = 114 }
-			font = "cg_16b"
-			text = "[?modifier@production_speed_fuel_silo_factor|%0=+]"
-			maxWidth = 50
-			maxHeight = 20
-			format = right
-			alwaystransparent = yes
-		}
-		
-		instantTextBoxType = {
-			name = "mega_gun_emplacement_speed"
-			position = { x = 490 y = 114 }
-			font = "cg_16b"
-			text = "[?modifier@production_speed_mega_gun_emplacement_factor|%0=+]"
-			maxWidth = 50
-			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
 
 		instantTextBoxType = {
-			name = "rocket_site_speed"
-			position = { x = 535 y = 114 }
+			name = "shared_slot_2_speed"
+			position = { x = 553 y = 253 }
 			font = "cg_16b"
-			text = "[?modifier@production_speed_rocket_site_factor|%0=+]"
-			maxWidth = 50
+			text = "[GetSharedSlot2Speed]"
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
-			name = "nuclear_reactor_speed"
-			position = { x = 400 y = 176 }
+			name = "shared_slot_3_speed"
+			position = { x = 599 y = 253 }
 			font = "cg_16b"
-			text = "[?modifier@production_speed_nuclear_reactor_factor|%0=+]"
-			maxWidth = 50
+			text = "[GetSharedSlot3Speed]"
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
+		# Row 1 (Y = 315)
 		instantTextBoxType = {
-			name = "nuclear_reactor_heavy_water_speed"
-			position = { x = 445 y = 176 }
+			name = "shared_slot_4_speed"
+			position = { x = 461 y = 315 }
 			font = "cg_16b"
-			text = "[?modifier@production_speed_nuclear_reactor_factor|%0=+]"
-			maxWidth = 50
+			text = "[GetSharedSlot4Speed]"
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
-		#sp_commercial_nuclear_reactor_speed_factor
-		
+
 		instantTextBoxType = {
-			name = "commercial_nuclear_reactor_speed"
-			position = { x = 490 y = 176 }
+			name = "shared_slot_5_speed"
+			position = { x = 507 y = 315 }
 			font = "cg_16b"
-			text = "[?modifier@production_speed_commercial_nuclear_reactor_factor|%0=+]"
-			maxWidth = 50
+			text = "[GetSharedSlot5Speed]"
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
-			name = "supply_node_speed"
-			position = { x = 400 y = 288 }
+			name = "shared_slot_6_speed"
+			position = { x = 553 y = 315 }
+			font = "cg_16b"
+			text = "[GetSharedSlot6Speed]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "shared_slot_7_speed"
+			position = { x = 599 y = 315 }
+			font = "cg_16b"
+			text = "[GetSharedSlot7Speed]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		# Row 2 (Y = 377) - slots only show text when enough optional shared buildings are unlocked
+		instantTextBoxType = {
+			name = "shared_slot_8_speed"
+			position = { x = 461 y = 377 }
+			font = "cg_16b"
+			text = "[GetSharedSlot8Speed]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "shared_slot_9_speed"
+			position = { x = 507 y = 377 }
+			font = "cg_16b"
+			text = "[GetSharedSlot9Speed]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "shared_slot_10_speed"
+			position = { x = 553 y = 377 }
+			font = "cg_16b"
+			text = "[GetSharedSlot10Speed]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+	}
+
+	# Province & Facility Buildings when Shared Buildings occupies 2 rows
+	# Province row 0/1 Y: 427, 489 | Facility row 0 Y: 601
+	containerWindowType = {
+		name = "cons_speed_lower_2rows_container"
+		position = { x = 0 y = 0 }
+		size = { width = 1 height = 1 }
+		clipping = no
+
+		instantTextBoxType = {
+			name = "supply_node_speed_2r"
+			position = { x = 461 y = 427 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_supply_node_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
-			alwaystransparent = yes
-		}
-		
-		instantTextBoxType = {
-			name = "rail_way_speed"
-			position = { x = 445 y = 288 }
-			font = "cg_16b"
-			text = "[?modifier@production_speed_rail_way_factor|%0=+]"
-			maxWidth = 50
-			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
 
 		instantTextBoxType = {
-			name = "naval_base_speed"
-			position = { x = 490 y = 288 }
+			name = "rail_way_speed_2r"
+			position = { x = 507 y = 427 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_rail_way_factor|%0=+]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "naval_base_speed_2r"
+			position = { x = 553 y = 427 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_naval_base_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
-			name = "bunker_speed"
-			position = { x = 535 y = 288 }
+			name = "bunker_speed_2r"
+			position = { x = 599 y = 427 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_bunker_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
-			name = "coastal_bunker_speed"
-			position = { x = 400 y = 350 }
+			name = "coastal_bunker_speed_2r"
+			position = { x = 461 y = 489 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_coastal_bunker_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
-			name = "naval_facility_speed"
-			position = { x = 400 y = 462 }
+			name = "naval_facility_speed_2r"
+			position = { x = 461 y = 601 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_facility_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
-			name = "nuclear_facility_speed"
-			position = { x = 445 y = 462 }
+			name = "nuclear_facility_speed_2r"
+			position = { x = 507 y = 601 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_facility_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
-			name = "air_facility_speed"
-			position = { x = 490 y = 462 }
+			name = "air_facility_speed_2r"
+			position = { x = 553 y = 601 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_facility_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
 			alwaystransparent = yes
 		}
-		
+
 		instantTextBoxType = {
-			name = "land_facility_speed"
-			position = { x = 535 y = 462 }
+			name = "land_facility_speed_2r"
+			position = { x = 599 y = 601 }
 			font = "cg_16b"
 			text = "[?modifier@production_speed_facility_factor|%0=+]"
-			maxWidth = 50
+			maxWidth = 46
 			maxHeight = 20
-			format = right
+			format = center
+			alwaystransparent = yes
+		}
+	}
+
+	# Province & Facility Buildings when Shared Buildings occupies 3 rows (+62px lower)
+	# Province row 0/1 Y: 489, 551 | Facility row 0 Y: 663
+	containerWindowType = {
+		name = "cons_speed_lower_3rows_container"
+		position = { x = 0 y = 0 }
+		size = { width = 1 height = 1 }
+		clipping = no
+
+		instantTextBoxType = {
+			name = "supply_node_speed_3r"
+			position = { x = 461 y = 489 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_supply_node_factor|%0=+]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rail_way_speed_3r"
+			position = { x = 507 y = 489 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_rail_way_factor|%0=+]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "naval_base_speed_3r"
+			position = { x = 553 y = 489 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_naval_base_factor|%0=+]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "bunker_speed_3r"
+			position = { x = 599 y = 489 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_bunker_factor|%0=+]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "coastal_bunker_speed_3r"
+			position = { x = 461 y = 551 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_coastal_bunker_factor|%0=+]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "naval_facility_speed_3r"
+			position = { x = 461 y = 663 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_facility_factor|%0=+]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "nuclear_facility_speed_3r"
+			position = { x = 507 y = 663 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_facility_factor|%0=+]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "air_facility_speed_3r"
+			position = { x = 553 y = 663 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_facility_factor|%0=+]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "land_facility_speed_3r"
+			position = { x = 599 y = 663 }
+			font = "cg_16b"
+			text = "[?modifier@production_speed_facility_factor|%0=+]"
+			maxWidth = 46
+			maxHeight = 20
+			format = center
 			alwaystransparent = yes
 		}
 	}

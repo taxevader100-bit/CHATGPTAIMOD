@@ -83,19 +83,19 @@ debug_decisions = { #TODO_Manu: Comment these out
 				limit = {
 					is_on_continent = europe
 				}
-				LUX = { transfer_state = PREV }
+				# removed dead scope (LUX)
 			}
 			every_state = {
 				limit = {
 					is_on_continent = middle_east
 				}
-				YEM = { transfer_state = PREV }
+				# removed dead scope (YEM)
 			}
 			every_state = {
 				limit = {
 					is_on_continent = africa
 				}
-				ETH = { transfer_state = PREV }
+				# removed dead scope (ETH)
 			}
 			every_state = {
 				limit = {
@@ -2621,7 +2621,6 @@ SOV_propaganda_campaigns = {
 
 		modifier = {
 			army_armor_attack_factor = 0.025
-			army_armor_attack_factor = 0.025
 		}
 
 		complete_effect = {
@@ -3284,8 +3283,8 @@ SOV_gosproyektstroy_decision_category = {
 			base = 0.5
 			modifier = {
 				factor = 2
-				has_completed_focus = SOV_pc_of_the_ussr_navy
-				has_completed_focus = SOV_expand_shipbuilding_plants
+				always = no
+				always = no
 			}
 		}
 
@@ -3394,7 +3393,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 
 		visible = {
 			is_debug = yes
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = {
 				has_country_flag = SOV_debug_fast_national_academy_of_sicences_flag
 			}
@@ -3424,7 +3423,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 
 		visible = {
 			is_debug = yes
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			has_country_flag = SOV_debug_fast_national_academy_of_sicences_flag
 		}
 
@@ -3461,7 +3460,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			country_exists = FROM
 			FROM = {
 				SOV_is_valid_academy_of_sciences_target = yes
@@ -3513,7 +3512,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_BLR_flag }
 			NOT = { country_exists = BLR }
 		}
@@ -3529,7 +3528,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			BLR = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (BLR) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_BLR_flag
 		}
 	}
@@ -3555,7 +3554,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_UKR_flag }
 			NOT = { country_exists = UKR }
 		}
@@ -3571,7 +3570,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			UKR = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (UKR) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_UKR_flag
 		}
 	}
@@ -3597,7 +3596,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_KAZ_flag }
 			NOT = { country_exists = KAZ }
 		}
@@ -3639,7 +3638,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_GEO_flag }
 			NOT = { country_exists = GEO }
 		}
@@ -3655,7 +3654,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			GEO = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (GEO) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_GEO_flag
 		}
 	}
@@ -3681,7 +3680,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_ARM_flag }
 			NOT = { country_exists = ARM }
 		}
@@ -3697,7 +3696,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			ARM = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (ARM) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_ARM_flag
 		}
 	}
@@ -3723,7 +3722,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_AZR_flag }
 			NOT = { country_exists = AZR }
 		}
@@ -3739,7 +3738,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			AZR = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (AZR) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_AZR_flag
 		}
 	}
@@ -3765,7 +3764,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_UZB_flag }
 			NOT = { country_exists = UZB }
 		}
@@ -3781,7 +3780,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			UZB = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (UZB) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_UZB_flag
 		}
 	}
@@ -3807,7 +3806,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_TMS_flag }
 			NOT = { country_exists = TMS }
 		}
@@ -3823,7 +3822,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			TMS = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (TMS) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_TMS_flag
 		}
 	}
@@ -3849,7 +3848,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_KYR_flag }
 			NOT = { country_exists = KYR }
 		}
@@ -3865,7 +3864,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			KYR = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (KYR) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_KYR_flag
 		}
 	}
@@ -3891,7 +3890,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_TAJ_flag }
 			NOT = { country_exists = TAJ }
 		}
@@ -3907,7 +3906,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			TAJ = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (TAJ) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_TAJ_flag
 		}
 	}
@@ -3936,7 +3935,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_EST_flag }
 			NOT = { country_exists = EST }
 		}
@@ -3952,7 +3951,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			EST = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (EST) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_EST_flag
 		}
 	}
@@ -3978,7 +3977,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_LAT_flag }
 			NOT = { country_exists = LAT }
 		}
@@ -3994,7 +3993,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			LAT = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (LAT) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_LAT_flag
 		}
 	}
@@ -4020,7 +4019,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_LIT_flag }
 			NOT = { country_exists = LIT }
 		}
@@ -4036,7 +4035,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			LIT = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (LIT) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_LIT_flag
 		}
 	}
@@ -4062,7 +4061,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_POL_flag }
 			NOT = { country_exists = POL }
 		}
@@ -4104,7 +4103,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_FIN_flag }
 			NOT = { country_exists = FIN }
 		}
@@ -4146,7 +4145,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_TAN_flag }
 			NOT = { country_exists = TAN }
 		}
@@ -4162,7 +4161,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		remove_effect = {
-			TAN = { SOV_build_national_academy_of_sciences_effect = yes } #Tooltip + increase research speed in dynamic modifier
+			# removed dead scope (TAN) #Tooltip + increase research speed in dynamic modifier
 			set_country_flag = SOV_national_academy_of_sciences_built_TAN_flag
 		}
 	}
@@ -4188,7 +4187,7 @@ SOV_national_academy_of_sciences_dec_cat = {
 		}
 
 		visible = {
-			has_completed_focus = SOV_national_academies_of_sciences
+			always = no
 			NOT = { has_country_flag = SOV_national_academy_of_sciences_built_MON_flag }
 			NOT = { country_exists = MON }
 		}
@@ -4437,7 +4436,7 @@ SOV_great_patriotic_war = {
 
 		available = {
 			FROM = {
-				NOT = { has_dynamic_modifier = { modifier = SOV_civilian_labor_in_defense_mod } }
+				NOT = { always = no }
 			}
 		}
 
@@ -4577,7 +4576,6 @@ SOV_great_patriotic_war = {
 
 		cancel_effect = {
 			FROM = {
-				remove_dynamic_modifier = { modifier = SOV_civilian_labor_in_defense_mod }
 			}
 		}
 
@@ -4588,10 +4586,6 @@ SOV_great_patriotic_war = {
 				add_political_power = -25
 
 				FROM = {
-					add_dynamic_modifier = {
-						modifier = SOV_civilian_labor_in_defense_mod
-						scope = SOV
-					}
 				}
 			}
 			custom_effect_tooltip = SOV_civilian_labor_in_defense_state_modifier_tt
@@ -4599,7 +4593,6 @@ SOV_great_patriotic_war = {
 
 		remove_effect = {
 			FROM = {
-				remove_dynamic_modifier = { modifier = SOV_civilian_labor_in_defense_mod }
 			}
 		}
 	}

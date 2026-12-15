@@ -736,7 +736,7 @@ peoples_war = {
         if = {
             limit = {
                 NOT = {
-                    original_tag = INS
+                    always = no
                 }
             }
             has_government = communism
@@ -745,8 +745,8 @@ peoples_war = {
             OR = {
                 has_government = communism
                 AND = {
-                    original_tag = INS
-                    has_completed_focus = INS_underground_revolution
+                    always = no
+                    always = no
                 }
             }
         }

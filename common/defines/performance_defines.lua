@@ -94,7 +94,7 @@ NDefines.NAI.DAYS_BETWEEN_CHECK_BEST_TEMPLATE = 7000       -- Recalculate desire
 NDefines.NAI.DAYS_BETWEEN_CHECK_BEST_EQUIPMENT = 7000      -- Recalculate desired best equipment to upgrade with this many days inbetween.
 NDefines.NAI.HOURS_BETWEEN_ENCIRCLEMENT_DISCOVERY = 700000	-- Per army, interval in hours between refresh of which provinces it considers make up potential encirclement points
 	-- Calculating wanted nr of divisions
-NDefines.NAI.WANTED_UNITS_INDUSTRY_FACTOR = 1.60                       -- How many units a country wants is partially based on how much military industry that is available
+-- WANTED_UNITS_INDUSTRY_FACTOR kept at 0 (set above) to prevent AI division spam
 NDefines.NAI.WANTED_UNITS_THREAT_MAX = 6.0                           -- Normalized threat is clamped to this
 NDefines.NAI.WANTED_UNITS_WAR_THREAT_FACTOR = 1.15                     -- Factor threat with this if country are fascist, communist or at war
 -- removed in 1.20 (no equivalent) NDefines.NAI.WANTED_UNITS_MILFACTORY_MIN = 1                        -- Military factory factor is min-clamped to this
@@ -110,9 +110,9 @@ NDefines.NAI.OIL_WANT_AT_PEACE_PER_POTENTIAL_LAND_CONSUMPTION_K = 0
 NDefines.NAI.OIL_WANT_AT_PEACE_PER_POTENTIAL_NAVY_CONSUMPTION_K = 0  
 NDefines.NAI.OIL_WANT_AT_PEACE_PER_POTENTIAL_AIR_CONSUMPTION_K = 0  
 NDefines.NAI.OIL_WANT_AT_PEACE_PER_POTENTIAL_MISC_CONSUMPTION_K = 0   
-NDefines.NAI.AI_UPDATE_ROLES_FREQUENCY_HOURS = 100              -- Update the roles for a country AI this often (affects performance)
-NDefines.NAI.UPDATE_SUPPLY_MOTORIZATION_FREQUENCY_HOURS = 100     -- Check if activating motorization would improve supply situation this often.
-NDefines.NAI.UPDATE_SUPPLY_BOTTLENECKS_FREQUENCY_HOURS = 100     -- Check for and try to fix supply bottlenecks this often. (168 hours = 1 week)
+NDefines.NAI.AI_UPDATE_ROLES_FREQUENCY_HOURS = 336              -- Update the roles for a country AI this often (affects performance)
+NDefines.NAI.UPDATE_SUPPLY_MOTORIZATION_FREQUENCY_HOURS = 336     -- Check if activating motorization would improve supply situation this often.
+NDefines.NAI.UPDATE_SUPPLY_BOTTLENECKS_FREQUENCY_HOURS = 336     -- Check for and try to fix supply bottlenecks this often. (336 hours = 2 weeks)
 	
 NDefines.NAI.DIPLOMACY_CREATE_FACTION_FACTOR = 0
 NDefines.NAI.DIPLOMACY_FACTION_WRONG_IDEOLOGY_PENALTY = 0
@@ -166,7 +166,7 @@ NDefines.NAI.COMMUNISTS_BEFRIEND_DEMOCRACIES = 0
 NDefines.NAI.COMMUNISTS_BEFRIEND_COMMUNISTS = 0
 NDefines.NAI.COMMUNISTS_ALLY_FASCISTS = 0
 NDefines.NAI.COMMUNISTS_ALLY_DEMOCRACIES = 0
-NDefines.NAI.RESEARCH_DAYS_BETWEEN_WEIGHT_UPDATE = 30     -- Refreshes need scores based on country situation.
+NDefines.NAI.RESEARCH_DAYS_BETWEEN_WEIGHT_UPDATE = 180     -- Refreshes need scores based on country situation.
 NDefines.NAI.COMMUNISTS_ALLY_COMMUNISTS = 0
 NDefines.NAI.COMMUNISTS_ANTAGONIZE_FASCISTS = 0
 NDefines.NAI.COMMUNISTS_ANTAGONIZE_DEMOCRACIES = 0
@@ -197,3 +197,9 @@ NDefines.NAI.GENERATE_WARGOAL_ANTAGONIZE_SCALE = 0
 NDefines.NAI.BASE_DISTANCE_TO_CARE = 0                -- Countries that are too far away are less interesting in diplomacy
 --NDefines.NAI.IRRATIONALITY_LAMBDA = -1                 -- Lambda given to Poisson Random function determining if a leader should act a bit irrational
 NDefines.NAI.DIPLO_PREFER_OTHER_FACTION = 0
+
+-- Disable AI spy agencies and AI international arms market scanning for performance
+NDefines.NOperatives.AGENCY_AI_BASE_NUM_FACTORIES = 9999.0
+NDefines.NAI.EQUIPMENT_MARKET_UPDATE_FREQUENCY_DAYS = 9999
+NDefines.NAI.EQUIPMENT_MARKET_MAX_CIVS_FOR_PURCHASES_RATIO = 0.0
+NDefines.NAI.EQUIPMENT_MARKET_BASE_MARKET_RATIO = 0.0

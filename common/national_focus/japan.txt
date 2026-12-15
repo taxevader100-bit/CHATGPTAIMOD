@@ -1,4 +1,4 @@
-﻿### search_filters = {FOCUS_FILTER_POLITICAL}
+### search_filters = {FOCUS_FILTER_POLITICAL}
 ### search_filters = {FOCUS_FILTER_RESEARCH}
 ### search_filters = {FOCUS_FILTER_INDUSTRY}
 ### search_filters = {FOCUS_FILTER_STABILITY}
@@ -66,54 +66,6 @@ focus_tree = {
 	}
 
 
-	inlay_window = {
-		id = jap_imperial_influence_inlay_window
-
-		# Leave the restored economy and its connections clear in every layout.
-		position = { x = 10000 y = 3050 }
-
-		override_position = {
-			x = 4400
-			y = 3050
-			trigger = {
-				has_game_rule = {
-					rule = obsolete_focus_branches_visibility
-					option = HIDE
-				}
-				has_completed_focus = JAP_sea_purge_the_kodoha_faction
-			}
-		}
-
-		override_position = {
-			x = 6000
-			y = 3050
-			trigger = {
-				has_game_rule = {
-					rule = obsolete_focus_branches_visibility
-					option = HIDE
-				}
-				has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
-			}
-		}
-
-		
-
-		override_position = {
-			x = 3000
-			y = 3050
-			trigger = {
-				has_game_rule = {
-					rule = obsolete_focus_branches_visibility
-					option = HIDE
-				}
-				
-			}
-		}
-
-		
-
-	}
-
 	default = no
 
 	continuous_focus_position = { x = 20 y = 2450 }
@@ -128,24 +80,8 @@ focus_tree = {
 			focus = JAP_sea_purge_the_kodoha_faction 
 			 
 		}
-		x = 54
+		x = 10
 		y = 0
-		
-		
-
-		offset = {
-			x = -34
-			y = 0
-			trigger = {
-				AND = {
-					has_game_rule = {
-						rule = obsolete_focus_branches_visibility
-						option = HIDE
-					}
-					has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
-				}
-			}
-		}
 
 		cost = 0
 
@@ -303,7 +239,7 @@ focus_tree = {
 		icon = GFX_focus_JAP_sea_the_showa_restoration
 		#mutually_exclusive = { focus = JAP_the_unthinkable_option }
 		x = 0
-		y = 2
+		y = 1
 		relative_position_id = JAP_establish_the_gunbatsu
 
 		prerequisite = { focus = JAP_establish_the_gunbatsu }
@@ -350,7 +286,7 @@ focus_tree = {
 	focus = {
 		id = JAP_embrace_kokutai
 		icon = GFX_focus_JAP_embrace_kokutai
-		x = 0
+		x = 3
 		y = 1
 		relative_position_id = JAP_sea_the_showa_restoration
 
@@ -394,7 +330,7 @@ focus_tree = {
 	focus = {
 		id = JAP_empower_the_emperor
 		icon = GFX_focus_JAP_empower_the_emperor
-		x = 1
+		x = 0
 		y = 1
 		relative_position_id = JAP_embrace_kokutai
 
@@ -556,13 +492,11 @@ focus_tree = {
 			focus = JAP_revere_the_emperor_destroy_the_traitors 
 			 
 		}
-		x = 97
+		x = 48
 		y = 0
-		
-		
 
 		offset = {
-			x = -58
+			x = -22
 			y = 0
 			trigger = {
 				AND = {
@@ -577,24 +511,7 @@ focus_tree = {
 		}
 
 		offset = {
-			x = -26
-			y = 0
-			trigger = {
-				AND = {
-					has_game_rule = {
-						rule = obsolete_focus_branches_visibility
-						option = HIDE
-					}
-					has_completed_focus = JAP_sea_purge_the_kodoha_faction
-					NOT = {
-						has_dlc = "No Compromise, No Surrender"
-					}
-				}
-			}
-		}
-
-		offset = {
-			x = -33
+			x = -22
 			y = 0
 			trigger = {
 				NOT = {
@@ -644,7 +561,7 @@ focus_tree = {
 		id = JAP_promulgate_the_military_ministers_system
 		icon = GFX_focus_AUS_lawmaking_leniency
 		#mutually_exclusive = { focus = JAP_the_unthinkable_option }
-		x = 0
+		x = 2
 		y = 1
 		relative_position_id = JAP_sea_purge_the_kodoha_faction
 
@@ -758,7 +675,7 @@ focus_tree = {
 		id = JAP_reprimand_hamada_kunimatsu
 		icon = GFX_focus_JAP_reprimand_hamada_kunimatsu
 		mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = -2
+		x = -1
 		y = 1
 		relative_position_id = JAP_promulgate_the_military_ministers_system
 
@@ -793,7 +710,7 @@ focus_tree = {
 		id = JAP_the_harakiri_debate
 		icon = GFX_focus_JAP_the_harakiri_debate
 		mutually_exclusive = { focus = JAP_reprimand_hamada_kunimatsu }
-		x = 2
+		x = 1
 		y = 1
 		relative_position_id = JAP_promulgate_the_military_ministers_system
 
@@ -883,9 +800,9 @@ focus_tree = {
 		id = JAP_sea_national_spiritual_mobliization_movement
 		icon = GFX_focus_JAP_national_spiritual_mobilization_movement
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = 2
-		y = 2
-		relative_position_id = JAP_reprimand_hamada_kunimatsu
+		x = 0
+		y = 4
+		relative_position_id = JAP_sea_purge_the_kodoha_faction
 
 		prerequisite = { focus = JAP_imperial_headquarters_liasion_conference focus = JAP_konoes_first_cabinet
 		}
@@ -956,7 +873,7 @@ focus_tree = {
 		id = JAP_form_the_central_economic_council
 		icon = GFX_focus_generic_economic_recovery
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = -3
+		x = -4
 		y = 1
 		relative_position_id = JAP_sea_national_spiritual_mobliization_movement
 
@@ -994,7 +911,7 @@ focus_tree = {
 		icon = GFX_focus_jap_zaibatsu
 		mutually_exclusive = { focus = JAP_oppose_the_zaibatsus }
 		x = 0
-		y = 2
+		y = 1
 		relative_position_id = JAP_form_the_central_economic_council
 
 		prerequisite = { focus = JAP_form_the_central_economic_council }
@@ -1121,9 +1038,9 @@ focus_tree = {
 		id = JAP_sea_tripartite_pact
 		icon = GFX_focus_JAP_sea_tripartite_pact
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = -3
-		y = 5
-		relative_position_id = JAP_sea_national_spiritual_mobliization_movement
+		x = -1
+		y = 1
+		relative_position_id = JAP_sea_state_general_mobilization_law
 
 		prerequisite = { focus = JAP_sea_state_general_mobilization_law }
 
@@ -1252,9 +1169,9 @@ focus_tree = {
 	focus = {
 		id = JAP_imperial_rule_assistance_association
 		icon = GFX_focus_JAP_imperial_rule_assistance_association
-		x = 0
-		y = 6
-		relative_position_id = JAP_sea_national_spiritual_mobliization_movement
+		x = 1
+		y = 1
+		relative_position_id = JAP_sea_state_general_mobilization_law
 
 		prerequisite = { focus = JAP_sea_state_general_mobilization_law }
 		prerequisite = { focus = JAP_sea_purge_the_kodoha_faction }
@@ -1382,9 +1299,8 @@ focus_tree = {
 
 		icon = GFX_goal_generic_military_sphere
 		
-		x = 2
-		y = 1
-		relative_position_id = JAP_reinforce_the_beijing_garrison
+		x = 41
+		y = 3
 
 		prerequisite = { focus = JAP_reinforce_the_beijing_garrison }
 
@@ -1432,7 +1348,7 @@ focus_tree = {
 		id = JAP_issue_the_senjinkun_military_code
 		icon = GFX_focus_SOV_mobilization_plan
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = 4
+		x = -3
 		y = 1
 		relative_position_id = JAP_imperial_rule_assistance_association
 
@@ -1472,7 +1388,7 @@ focus_tree = {
 		id = JAP_sea_greater_east_asian_co_properity_sphere
 		icon = GFX_focus_JAP_greater_east_asian_co_properity_sphere
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = 8
+		x = 5
 		y = 1
 		relative_position_id = JAP_imperial_rule_assistance_association
 
@@ -1584,23 +1500,9 @@ focus_tree = {
 		id = JAP_revisit_the_thirteen_demands
 		icon = GFX_focus_generic_treaty
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = -13
+		x = -8
 		y = 1
 		relative_position_id = JAP_sea_purge_the_kodoha_faction
-
-		offset = {
-			x = -34
-			y = 0
-			trigger = {
-				AND = {
-					has_game_rule = {
-						rule = obsolete_focus_branches_visibility
-						option = HIDE
-					}
-					has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
-				}
-			}
-		}
 
 		prerequisite = { focus = JAP_sea_purge_the_kodoha_faction focus = JAP_revere_the_emperor_destroy_the_traitors }
 
@@ -1637,9 +1539,8 @@ focus_tree = {
 		id = JAP_mongol_autonomous_state
 		icon = GFX_focus_generic_attack_mongolia
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = -3
+		x = 37
 		y = 4
-		relative_position_id = JAP_revisit_the_thirteen_demands
 
 		prerequisite = { focus = JAP_strategic_offensives }
 
@@ -1694,7 +1595,7 @@ focus_tree = {
 		id = JAP_reinforce_the_beijing_garrison
 		icon = GFX_focus_JAP_reinforce_the_east_hebei_garrisons
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = 2
+		x = 0
 		y = 1
 		relative_position_id = JAP_revisit_the_thirteen_demands
 
@@ -1934,9 +1835,9 @@ focus_tree = {
 		id = JAP_develop_the_chinese_resources
 		icon = GFX_goal_generic_construct_civilian
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = 0
-		y = 3
-		relative_position_id = JAP_reinforce_the_beijing_garrison
+		x = 2
+		y = 1
+		relative_position_id = JAP_strategic_offensives
 
 		prerequisite = { focus = JAP_strategic_offensives }
 
@@ -2016,23 +1917,9 @@ focus_tree = {
 		id = JAP_nanshin_ron
 		icon = GFX_focus_JAP_nanshin_ron
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = -21
+		x = -20
 		y = 1
 		relative_position_id = JAP_sea_purge_the_kodoha_faction
-
-		offset = {
-			x = -34 
-			y = 0
-			trigger = {
-				AND = {
-					has_game_rule = {
-						rule = obsolete_focus_branches_visibility
-						option = HIDE
-					}
-					has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
-				}
-			}
-		}
 
 		prerequisite = { focus = JAP_sea_purge_the_kodoha_faction focus = JAP_revere_the_emperor_destroy_the_traitors }
 
@@ -2083,7 +1970,7 @@ focus_tree = {
 		id = JAP_soviet_japanese_neutrality_pact
 		icon = GFX_focus_chi_mission_to_the_soviet_union
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = 3
+		x = 8
 		y = 1
 		relative_position_id = JAP_nanshin_ron
 
@@ -2129,7 +2016,7 @@ focus_tree = {
 		id = JAP_unsinkable_aircraft_carriers
 		icon = GFX_focus_generic_air_bases
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = 1
+		x = 6
 		y = 1
 		relative_position_id = JAP_nanshin_ron
 
@@ -2327,7 +2214,7 @@ focus_tree = {
 		icon = GFX_focus_GER_south_east_asian_natural_wealth
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
 		x = 4
-		y = 5
+		y = 1
 		relative_position_id = JAP_nanshin_ron
 
 		prerequisite = { focus = JAP_nanshin_ron }
@@ -2411,7 +2298,7 @@ focus_tree = {
 		id = JAP_demand_tonkinese_bases
 		icon = GFX_focus_generic_attack_indochina
 		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = -2
+		x = -6
 		y = 1
 		relative_position_id = JAP_nanshin_ron
 
@@ -2462,9 +2349,9 @@ focus_tree = {
 		id = JAP_sea_pressure_siam
 		icon = GFX_goal_generic_construct_civ_factory
 		mutually_exclusive = { focus = JAP_occupy_siam }
-		x = -1
-		y = 2
-		relative_position_id = JAP_demand_tonkinese_bases
+		x = -4
+		y = 1
+		relative_position_id = JAP_nanshin_ron
 
 		prerequisite = { focus = JAP_nanshin_ron }
 
@@ -2506,9 +2393,9 @@ focus_tree = {
 		id = JAP_occupy_siam
 		icon = GFX_goal_generic_construct_mil_factory
 		mutually_exclusive = { focus = JAP_sea_pressure_siam }
-		x = 1
-		y = 2
-		relative_position_id = JAP_demand_tonkinese_bases
+		x = -2
+		y = 1
+		relative_position_id = JAP_nanshin_ron
 
 		prerequisite = { focus = JAP_nanshin_ron }
 
@@ -2549,9 +2436,9 @@ focus_tree = {
 	focus = {
 		id = JAP_strike_the_southern_road
 		icon = GFX_focus_jap_strike_south
-		x = -1
+		x = 0
 		y = 1
-		relative_position_id = JAP_occupy_siam
+		relative_position_id = JAP_nanshin_ron
 
 		prerequisite = { focus = JAP_nanshin_ron }
 
@@ -2640,8 +2527,8 @@ focus_tree = {
 		icon = GFX_focus_ETH_an_ethiopian_navy_in_exile
 		prerequisite = { focus = JAP_strike_the_southern_road }
 		relative_position_id = JAP_strike_the_southern_road
-		x = -2
-		y = 2
+		x = -4
+		y = 1
 		cost = 1
 
 		available = {
@@ -2671,8 +2558,8 @@ focus_tree = {
 		icon = GFX_focus_ARG_anti_american_propaganda
 		prerequisite = { focus = JAP_strike_the_southern_road }
 		relative_position_id = JAP_strike_the_southern_road
-		x = 4
-		y = 2
+		x = 2
+		y = 1
 		cost = 1
 
 		available = {
@@ -2700,8 +2587,8 @@ focus_tree = {
 		icon = GFX_focus_ETH_an_empire_in_the_shade_of_the_sun
 		prerequisite = { focus = JAP_strike_the_southern_road }
 		relative_position_id = JAP_strike_the_southern_road
-		x = 0
-		y = 2
+		x = -2
+		y = 1
 		cost = 1.5
 
 		available = {
@@ -2736,8 +2623,8 @@ focus_tree = {
 		icon = GFX_focus_jap_strike_south
 		prerequisite = { focus = JAP_strike_the_southern_road }
 		relative_position_id = JAP_strike_the_southern_road
-		x = 2
-		y = 2
+		x = 0
+		y = 1
 		cost = 1.5
 
 		available = {
@@ -2764,8 +2651,8 @@ focus_tree = {
 		icon = GFX_focus_RAJ_the_other_solution
 		prerequisite = { focus = JAP_strike_the_southern_road }
 		relative_position_id = JAP_strike_the_southern_road
-		x = -4
-		y = 2
+		x = -6
+		y = 1
 		cost = 1.5
 
 		available = {
@@ -2886,22 +2773,14 @@ focus_tree = {
 		icon = GFX_focus_JAP_ministry_of_commerce_and_industry
 
 		relative_position_id = JAP_sea_purge_the_kodoha_faction
-		x = 16
+		x = 18
 		y = 0
 
-		
-
 		offset = {
-			x = -4
+			x = -12
 			y = 0
 			trigger = {
-				AND = {
-					has_game_rule = {
-						rule = obsolete_focus_branches_visibility
-						option = HIDE
-					}
-					has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
-				}
+				has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
 			}
 		}
 
@@ -4836,7 +4715,7 @@ focus_tree = {
 		icon = GFX_focus_JAP_the_imperial_defense_plan
 
 		relative_position_id = JAP_ministry_of_commerce_and_industry
-		x = 23
+		x = 24
 		y = 0
 
 		cost = 3 #This times perfect with the Kodoha Coup event
@@ -9162,7 +9041,7 @@ focus_tree = {
 		id = JAP_an_ode_to_showa_restoration
 		icon = GFX_focus_jap_showa_restoration
 		relative_position_id = JAP_sea_the_showa_restoration
-		x = -2
+		x = 0
 		y = 1
 		cost = 3
 		ai_will_do = { factor = 1 }
@@ -9179,7 +9058,7 @@ focus_tree = {
 		id = JAP_ikki_kitas_state_socialist_ideals
 		icon = GFX_focus_JAP_ikki_kitas_state_socialist_ideals
 		relative_position_id = JAP_sea_the_showa_restoration
-		x = -4
+		x = -2
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 1 }
@@ -9288,7 +9167,7 @@ focus_tree = {
 		icon = GFX_focus_JAP_give_it_your_all_for_the_emperor
 		relative_position_id = JAP_oppose_the_zaibatsus
 		x = 0
-		y = 2
+		y = 1
 		cost = 5
 		ai_will_do = { factor = 1 }
 		prerequisite = { focus = JAP_oppose_the_zaibatsus }
@@ -9384,9 +9263,8 @@ focus_tree = {
 	focus = {
 		id = JAP_sea_supremacy_of_will
 		icon = GFX_focus_JAP_supremacy_of_will
-		relative_position_id = JAP_indoctrination_in_the_military_academy
-		x = -3
-		y = 1
+		x = 17
+		y = 4
 		cost = 5
 		ai_will_do = { factor = 1 }
 		prerequisite = { focus = JAP_indoctrination_in_the_military_academy }
@@ -9406,7 +9284,7 @@ focus_tree = {
 		id = JAP_tennoheika_banzai
 		icon = GFX_focus_JAP_tennoheika_banzai
 		relative_position_id = JAP_sea_supremacy_of_will
-		x = -2
+		x = -1
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 1 }
@@ -9445,7 +9323,7 @@ focus_tree = {
 		id = JAP_supremacy_of_the_kempeitai
 		icon = GFX_focus_generic_secret_service_agency
 		relative_position_id = JAP_a_truly_righteous_army
-		x = 1
+		x = 0
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 1 }
@@ -9467,7 +9345,7 @@ focus_tree = {
 		id = JAP_remove_the_weeds_from_the_crop
 		icon = GFX_focus_JAP_remove_the_weeds_from_the_crop
 		relative_position_id = JAP_establish_the_gunbatsu
-		x = 1
+		x = -2
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 1 }
@@ -9487,7 +9365,7 @@ focus_tree = {
 		id = JAP_indoctrination_in_the_military_academy
 		icon = GFX_focus_generic_subjugation
 		relative_position_id = JAP_sea_the_showa_restoration
-		x = 9
+		x = 8
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 1 }
@@ -9534,7 +9412,7 @@ focus_tree = {
 		id = JAP_hasten_the_integration_of_taiwan
 		icon = GFX_focus_JAP_hasten_the_integration_of_taiwan
 		relative_position_id = JAP_subdue_the_kwantung_army
-		x = -1
+		x = 0
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 1 }
@@ -9610,7 +9488,7 @@ focus_tree = {
 		id = JAP_formalize_the_tonarigumi
 		icon = GFX_focus_generic_whispers
 		relative_position_id = JAP_imperial_rule_assistance_association
-		x = 2
+		x = -5
 		y = 1
 		cost = 3
 		ai_will_do = { factor = 1 }
@@ -9629,8 +9507,8 @@ focus_tree = {
 		id = JAP_tojos_premiership
 		icon = GFX_focus_JAP_tojos_premiership
 		relative_position_id = JAP_imperial_rule_assistance_association
-		x = -3
-		y = 3
+		x = -1
+		y = 1
 		cost = 3
 		ai_will_do = { factor = 1 }
 		prerequisite = { focus = JAP_imperial_rule_assistance_association }
@@ -9662,8 +9540,8 @@ focus_tree = {
 		id = JAP_yamamotos_premiership
 		icon = GFX_focus_JAP_yamamotos_premiership
 		relative_position_id = JAP_imperial_rule_assistance_association
-		x = 0
-		y = 3
+		x = 1
+		y = 1
 		cost = 3
 		ai_will_do = {
 			factor = 1
@@ -9701,7 +9579,7 @@ focus_tree = {
 		icon = GFX_focus_JAP_the_crysanthemum_throne
 		relative_position_id = JAP_imperial_rule_assistance_association
 		x = 3
-		y = 3
+		y = 1
 		cost = 3
 		ai_will_do = {
 			factor = 1
@@ -9759,7 +9637,7 @@ focus_tree = {
 		icon = GFX_focus_CONGO_copper_cartridges
 		relative_position_id = JAP_yamamotos_premiership
 		x = 0
-		y = 2
+		y = 1
 		cost = 3
 		ai_will_do = { factor = 1 }
 		prerequisite = { focus = JAP_tojos_premiership focus = JAP_yamamotos_premiership focus = JAP_the_crysanthemum_throne }

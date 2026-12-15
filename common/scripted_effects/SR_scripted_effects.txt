@@ -9,6 +9,12 @@ make_naval_designers_free = {
 		ROOT = { add_ideas = free_naval_designer set_country_flag = nation_picked_naval_designer }
 	}
 }
+
+make_air_designers_free = {
+	if = { limit = { NOT = { has_country_flag = nation_picked_air_designer } }
+		ROOT = { add_ideas = free_air_designer set_country_flag = nation_picked_air_designer }
+	}
+}
 Generic_spawn_inf_a_little = {
 	ROOT = {
 		add_equipment_to_stockpile = {

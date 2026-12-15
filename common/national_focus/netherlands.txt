@@ -1,4 +1,4 @@
-﻿### search_filters = {FOCUS_FILTER_POLITICAL}
+### search_filters = {FOCUS_FILTER_POLITICAL}
 ### search_filters = {FOCUS_FILTER_RESEARCH}
 ### search_filters = {FOCUS_FILTER_INDUSTRY}
 ### search_filters = {FOCUS_FILTER_STABILITY}
@@ -304,18 +304,9 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					INS = {
-						is_subject_of = HOL
-						has_full_control_of_state = 335
-						has_full_control_of_state = 672
-					}
+					always = no # removed dead tag trigger (INS)
 				}
-				INS = {
-					add_autonomy_ratio = {
-						value = -0.025
-						localization = HOL_the_crown_jewel_colony
-					}
-				}
+				# removed dead scope (INS)
 			}
 		}
 	}
@@ -367,17 +358,9 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					INS = {
-						is_subject_of = HOL
-						has_full_control_of_state = 335
-					}
+					always = no # removed dead tag trigger (INS)
 				}
-				INS = {
-					add_autonomy_ratio = {
-						value = -0.05
-						localization = HOL_java
-					}
-				}
+				# removed dead scope (INS)
 			}
 		}
 	}
@@ -436,17 +419,9 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					INS = {
-						is_subject_of = HOL
-						has_full_control_of_state = 335
-					}
+					always = no # removed dead tag trigger (INS)
 				}
-				INS = {
-					add_autonomy_ratio = {
-						value = -0.025
-						localization = HOL_reinforce_java
-					}
-				}
+				# removed dead scope (INS)
 			}
 		}
 	}
@@ -555,17 +530,9 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					INS = {
-						is_subject_of = HOL
-						has_full_control_of_state = 672
-					}
+					always = no # removed dead tag trigger (INS)
 				}
-				INS = {
-					add_autonomy_ratio = {
-						value = -0.05
-						localization = HOL_sumatra
-					}
-				}
+				# removed dead scope (INS)
 			}
 		}
 	}
@@ -646,20 +613,9 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					INS = {
-						is_subject_of = HOL
-						has_full_control_of_state = 667
-						has_full_control_of_state = 334
-						has_full_control_of_state = 668
-						has_full_control_of_state = 673
-					}
+					always = no # removed dead tag trigger (INS)
 				}
-				INS = {
-					add_autonomy_ratio = {
-						value = -0.05
-						localization = HOL_borneo_and_the_grote_oost
-					}
-				}
+				# removed dead scope (INS)
 			}
 		}
 	}
@@ -778,7 +734,7 @@ focus_tree = {
 			add_ideas = HOL_expand_the_colonial_army
 			every_state = {
 				limit = {
-					is_core_of = INS
+					always = no
 				}
 				add_state_modifier = {
 					modifier = {
@@ -2683,7 +2639,7 @@ focus_tree = {
 				OWNER = { 
 					NOT = {
 						OR = {
-							TAG = ROOT 
+							tag = ROOT 
 							is_subject_of = ROOT 
 						}
 					} 
@@ -3164,8 +3120,8 @@ focus_tree = {
 				set_technology = {
 					basic_ship_hull_heavy = 1
 					antiair2 = 1
-					improved_fire_control_system = 1
-					improved_dp_light_battery = 1
+					fire_control_methods_2 = 1
+					improved_light_battery = 1
 				}
 				create_equipment_variant = {
 					name = "Design 1047 Battlecruiser"
@@ -3377,9 +3333,9 @@ focus_tree = {
 				add_opinion_modifier = { target = HOL modifier = HOL_caved_to_the_british_ger_trade }
 				if = {
 					limit = {
-						INS = { is_subject_of = HOL }
+						always = no # removed dead tag trigger (INS)
 					}
-					add_opinion_modifier = { target = INS modifier = HOL_caved_to_the_british_ger_trade }
+					# removed dead add_opinion_modifier (INS)
 				}
 			}	
 			ENG = {
@@ -3790,7 +3746,7 @@ focus_tree = {
 			is_in_faction_with = AST
 			NOT = { has_war_with = USA }
 			OR = {
-				MAL = { has_full_control_of_state = 336 }
+				always = no # removed dead tag trigger (MAL)
 				ENG = { has_full_control_of_state = 336 }
 			}
 		}

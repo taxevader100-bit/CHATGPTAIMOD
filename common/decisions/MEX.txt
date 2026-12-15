@@ -68,7 +68,7 @@ MEX_category_military_issues = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_seize_the_panama_canal
+			always = no
 			NOT = {
 				has_war_with = USA
 			}
@@ -96,10 +96,7 @@ MEX_category_military_issues = {
 			controls_state = 304
 			OR = {
 				owns_state = 304
-				"PAN" = {
-					owns_state = 304
-					has_war_with = MEX
-				}
+				always = no # removed dead tag trigger (PAN)
 			}
 			USA = {
 				owns_state = 685
@@ -121,7 +118,7 @@ MEX_category_military_issues = {
 						has_war_with = "PAN"
 					}
 				}
-				annex_country = { target = "PAN" }
+				# removed dead annex_country (PAN)
 			}
 			add_named_threat = {
 				threat = 5
@@ -185,7 +182,7 @@ MEX_category_military_issues = {
 
 			has_completed_focus = MEX_focus_spanish_civil_war_refugees
 
-			NOT = { has_completed_focus = MEX_focus_falangist_veterans }
+			NOT = { always = no }
 
 			FROM = {
 				OR = {
@@ -202,7 +199,7 @@ MEX_category_military_issues = {
 
 			has_completed_focus = MEX_focus_spanish_civil_war_refugees
 
-			NOT = { has_completed_focus = MEX_focus_falangist_veterans }
+			NOT = { always = no }
 		}
 
 		targets = { SPR SPD }
@@ -220,7 +217,7 @@ MEX_category_military_issues = {
 		}
 		
 		available = {
-			has_completed_focus = MEX_focus_support_spains_loyalists
+			always = no
 
 			has_equipment = {
 				convoy > 2
@@ -300,7 +297,7 @@ MEX_category_military_issues = {
 
 			has_completed_focus = MEX_focus_spanish_civil_war_refugees
 
-			NOT = { has_completed_focus = MEX_focus_support_spains_loyalists }
+			NOT = { always = no }
 
 			FROM = {
 				has_government = fascism
@@ -314,7 +311,7 @@ MEX_category_military_issues = {
 
 			has_completed_focus = MEX_focus_spanish_civil_war_refugees
 
-			NOT = { has_completed_focus = MEX_focus_support_spains_loyalists }
+			NOT = { always = no }
 		}
 		
 		targets = { SPR }
@@ -329,7 +326,7 @@ MEX_category_military_issues = {
 		}
 
 		available = {
-			has_completed_focus = MEX_focus_falangist_veterans
+			always = no
 
 			has_equipment = {
 				convoy > 2
@@ -396,7 +393,7 @@ MEX_category_military_issues = {
 		}
 		
 		visible = {
-			has_completed_focus = MEX_focus_interior_defence_plan
+			always = no
 		}
 		
 		ai_will_do = {
@@ -423,7 +420,7 @@ MEX_category_military_issues = {
 		}
 		
 		visible = {
-			has_completed_focus = MEX_focus_coastal_defence_plan
+			always = no
 		}
 		
 		ai_will_do = {
@@ -453,25 +450,21 @@ MEX_category_territorial_integration = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_unify_centroamerica
+			always = no
 			OR = {
 				NOT = {
 					313 = { is_core_of = ROOT }
 				}
-				GUA = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (GUA)
 			}
 		}
 		
 		available = {
 			OR = {
 				controls_state = 313
-				GUA = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (GUA)
 			}
-			has_completed_focus = MEX_focus_integrate_the_south
+			always = no
 		}
 
 		cost = 50
@@ -481,7 +474,7 @@ MEX_category_territorial_integration = {
 		cancel_if_not_visible = yes
 		
 		remove_effect = {
-			annex_country = { target = GUA }
+			# removed dead annex_country (GUA)
 
 			add_state_core = 313
 
@@ -504,25 +497,21 @@ MEX_category_territorial_integration = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_unify_centroamerica
+			always = no
 			OR = {
 				NOT = {
 					312 = { is_core_of = ROOT }
 				}
-				HON = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (HON)
 			}
 		}
 		
 		available = {
 			OR = {
 				controls_state = 312
-				HON = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (HON)
 			}
-			has_completed_focus = MEX_focus_integrate_the_south
+			always = no
 		}
 
 		cost = 50
@@ -532,7 +521,7 @@ MEX_category_territorial_integration = {
 		cancel_if_not_visible = yes
 		
 		remove_effect = {
-			annex_country = { target = HON }
+			# removed dead annex_country (HON)
 
 			add_state_core = 312
 
@@ -555,25 +544,21 @@ MEX_category_territorial_integration = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_unify_centroamerica
+			always = no
 			OR = {
 				NOT = {
 					314 = { is_core_of = ROOT }
 				}
-				ELS = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (ELS)
 			}
 		}
 		
 		available = {
 			OR = {
 				controls_state = 314
-				ELS = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (ELS)
 			}
-			has_completed_focus = MEX_focus_integrate_the_south
+			always = no
 		}
 
 		cost = 50
@@ -583,7 +568,7 @@ MEX_category_territorial_integration = {
 		cancel_if_not_visible = yes
 		
 		remove_effect = {
-			annex_country = { target = ELS }
+			# removed dead annex_country (ELS)
 
 			add_state_core = 314
 
@@ -606,25 +591,21 @@ MEX_category_territorial_integration = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_unify_centroamerica
+			always = no
 			OR = {
 				NOT = {
 					317 = { is_core_of = ROOT }
 				}
-				NIC = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (NIC)
 			}
 		}
 		
 		available = {
 			OR = {
 				controls_state = 317
-				NIC = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (NIC)
 			}
-			has_completed_focus = MEX_focus_integrate_the_south
+			always = no
 		}
 
 		cost = 50
@@ -634,7 +615,7 @@ MEX_category_territorial_integration = {
 		cancel_if_not_visible = yes
 		
 		remove_effect = {
-			annex_country = { target = NIC }
+			# removed dead annex_country (NIC)
 
 			add_state_core = 317
 
@@ -657,25 +638,21 @@ MEX_category_territorial_integration = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_unify_centroamerica
+			always = no
 			OR = {
 				NOT = {
 					316 = { is_core_of = ROOT }
 				}
-				COS = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (COS)
 			}
 		}
 		
 		available = {
 			OR = {
 				controls_state = 316
-				COS = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (COS)
 			}
-			has_completed_focus = MEX_focus_integrate_the_south
+			always = no
 		}
 
 		cost = 50
@@ -685,7 +662,7 @@ MEX_category_territorial_integration = {
 		cancel_if_not_visible = yes
 		
 		remove_effect = {
-			annex_country = { target = COS }
+			# removed dead annex_country (COS)
 			
 			add_state_core = 316
 
@@ -708,25 +685,21 @@ MEX_category_territorial_integration = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_unify_centroamerica
+			always = no
 			OR = {
 				NOT = {
 					304 = { is_core_of = ROOT }
 				}
-				"PAN" = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (PAN)
 			}
 		}
 		
 		available = {
 			OR = {
 				controls_state = 304
-				"PAN" = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (PAN)
 			}
-			has_completed_focus = MEX_focus_integrate_the_south
+			always = no
 		}
 
 		cost = 50
@@ -736,7 +709,7 @@ MEX_category_territorial_integration = {
 		cancel_if_not_visible = yes
 
 		remove_effect = {
-			annex_country = { target = "PAN" }
+			# removed dead annex_country (PAN)
 			
 			add_state_core = 304
 
@@ -759,7 +732,7 @@ MEX_category_territorial_integration = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_unify_centroamerica
+			always = no
 			NOT = {
 				685 = { is_core_of = ROOT }
 			}
@@ -767,7 +740,7 @@ MEX_category_territorial_integration = {
 		
 		available = {
 			controls_state = 685
-			has_completed_focus = MEX_focus_integrate_the_south
+			always = no
 		}
 
 		cost = 25
@@ -796,25 +769,21 @@ MEX_category_territorial_integration = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_unify_centroamerica
+			always = no
 			OR = {
 				NOT = {
 					311 = { is_core_of = ROOT }
 				}
-				BLZ = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (BLZ)
 			}
 		}
 		
 		available = {
 			OR = {
 				controls_state = 311
-				BLZ = {
-					is_subject_of = ROOT
-				}
+				always = no # removed dead tag trigger (BLZ)
 			}
-			has_completed_focus = MEX_focus_integrate_the_south
+			always = no
 		}
 
 		cost = 25
@@ -824,7 +793,7 @@ MEX_category_territorial_integration = {
 		cancel_if_not_visible = yes
 
 		remove_effect = {
-			annex_country = { target = BLZ }
+			# removed dead annex_country (BLZ)
 			
 			add_state_core = 311
 
@@ -850,7 +819,7 @@ MEX_category_territorial_integration = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_liberate_the_caribbean
+			always = no
 			NOT = {
 				315 = { is_core_of = ROOT }
 			}
@@ -858,7 +827,7 @@ MEX_category_territorial_integration = {
 		
 		available = {
 			controls_state = 315
-			has_completed_focus = MEX_focus_integrate_the_caribbean
+			always = no
 		}
 
 		cost = 25
@@ -886,7 +855,7 @@ MEX_category_territorial_integration = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_liberate_the_caribbean
+			always = no
 			NOT = {
 				318 = { is_core_of = ROOT }
 			}
@@ -894,7 +863,7 @@ MEX_category_territorial_integration = {
 		
 		available = {
 			controls_state = 318
-			has_completed_focus = MEX_focus_integrate_the_caribbean
+			always = no
 		}
 
 		cost = 25
@@ -922,7 +891,7 @@ MEX_category_territorial_integration = {
 		}
 
 		visible = {
-			has_completed_focus = MEX_focus_liberate_the_caribbean
+			always = no
 			NOT = {
 				319 = { is_core_of = ROOT }
 			}
@@ -930,7 +899,7 @@ MEX_category_territorial_integration = {
 		
 		available = {
 			controls_state = 319
-			has_completed_focus = MEX_focus_integrate_the_caribbean
+			always = no
 		}
 
 		cost = 25
@@ -983,7 +952,7 @@ MEX_category_church_power = {
 			factor = 0
 			modifier = {
 				add = 10
-				has_active_mission = MEX_mission_second_cristiada
+				always = no # MEX_mission_second_cristiada removed
 				date > 1938.1.1
 			}
 		}
@@ -1015,7 +984,7 @@ MEX_category_church_power = {
 			factor = 0
 			modifier = {
 				add = 10
-				has_active_mission = MEX_mission_second_revolution
+				always = no # MEX_mission_second_revolution removed
 				date > 1938.1.1
 			}
 		}
@@ -1269,8 +1238,8 @@ MEX_category_hispanic_solidarity = {
 		
 		target_root_trigger = {
 			OR = {
-				has_completed_focus = MEX_focus_hispanic_alliance
-				has_completed_focus = MEX_focus_bolivarian_alliance
+				always = no
+				always = no
 			}
 		}
 
@@ -1306,7 +1275,7 @@ MEX_category_hispanic_solidarity = {
 						original_tag = BRA
 					}
 				}
-				has_completed_focus = MEX_focus_invite_brazil
+				always = no
 			}
 		}
 

@@ -1,0 +1,250 @@
+# Restored vanilla scripted effects (shadowed by replace_path="common/scripted_effects")
+# Filtered to only reference country tags, ideas, characters, and equipment present in this mod.
+
+bathe_in_hellfire_nuclear = {
+	if = {
+		limit = {
+			has_event_target = nuclear_gandhi_actor_country
+			event_target:nuclear_gandhi_actor_country = {
+				original_tag = RAJ
+				always = no
+			}
+			has_dlc = "Graveyard of Empires"
+		}
+		clear_global_event_target = nuclear_gandhi_actor_country
+		THIS = {
+			set_variable = { t_arms_factory_level = arms_factory_level }
+			if = {
+				limit = {
+					check_variable = { t_arms_factory_level > 0 }
+				}
+				multiply_variable = { t_arms_factory_level = 0.5 }
+				round_variable = t_arms_factory_level
+				if = {
+					limit = {
+						check_variable = { t_arms_factory_level > 0 }
+					}
+					remove_building = {
+						type = arms_factory
+						level = t_arms_factory_level
+					}
+				}
+			}
+		}
+	}
+}
+
+bathe_in_hellfire_thermonuclear = {
+	if = {
+		limit = {
+			has_event_target = nuclear_gandhi_actor_country
+			event_target:nuclear_gandhi_actor_country = {
+				original_tag = RAJ
+				always = no
+			}
+			has_dlc = "Graveyard of Empires"
+		}
+		clear_global_event_target = nuclear_gandhi_actor_country
+		THIS = {
+			set_variable = { t_arms_factory_level = arms_factory_level }
+			if = {
+				limit = {
+					check_variable = { t_arms_factory_level > 0 }
+				}
+				multiply_variable = { t_arms_factory_level = 1 }
+				round_variable = t_arms_factory_level
+				if = {
+					limit = {
+						check_variable = { t_arms_factory_level > 0 }
+					}
+					remove_building = {
+						type = arms_factory
+						level = t_arms_factory_level
+					}
+				}
+			}
+		}
+	}
+}
+
+gain_random_agency_upgrade = {
+	custom_effect_tooltip = free_agency_upgrade_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				has_intelligence_agency = no
+			}
+			create_intelligence_agency = yes
+		}
+		else = {
+			random_list = {
+				1 = {
+					upgrade_intelligence_agency = upgrade_economy_civilian
+					modifier = {
+						factor = 0
+						has_done_agency_upgrade = upgrade_economy_civilian
+					}
+				}
+				1 = {
+					upgrade_intelligence_agency = upgrade_army_department
+					modifier = {
+						factor = 0
+						has_done_agency_upgrade = upgrade_army_department
+					}
+				}
+				1 = {
+					upgrade_intelligence_agency = upgrade_naval_department
+					modifier = {
+						factor = 0
+						has_done_agency_upgrade = upgrade_naval_department
+					}
+				}
+				1 = {
+					upgrade_intelligence_agency = upgrade_airforce_department
+					modifier = {
+						factor = 0
+						has_done_agency_upgrade = upgrade_airforce_department
+					}
+				}
+			}
+		}
+	}
+}
+
+BUL_replace_national_naval_designer = {
+	custom_effect_tooltip = BUL_replace_national_naval_designer_tt
+}
+
+POL_remove_danzig_effect = {
+	set_demilitarized_zone = no
+	if = {
+		limit = {
+			has_dynamic_modifier = { modifier = international_city }
+		}
+		remove_dynamic_modifier = {
+			modifier = international_city
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = { modifier = international_city_2 }
+		}
+		remove_dynamic_modifier = {
+			modifier = international_city_2
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = { modifier = international_city_3 }
+		}
+		remove_dynamic_modifier = {
+			modifier = international_city_3
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = { modifier = international_city_4 }
+		}
+		remove_dynamic_modifier = {
+			modifier = international_city_4
+		}
+	}
+}
+
+play_warning_to_japan_effect = {
+	hidden_effect = { play_song = "warning_to_japan" }
+}
+
+play_no_invincible_armies_effect = {
+	hidden_effect = { play_song = "no_invincible_armies" }
+}
+
+play_arsenal_of_democracy_effect = {
+	hidden_effect = { play_song = "arsenal_of_democracy" }
+}
+
+ITA_pope_takes_over = {
+}
+
+bba_get_fighter_ENG_effect = {
+	if = {
+		limit = { ENG = { has_tech = advanced_small_airframe } }
+		add_equipment_to_stockpile = { type = small_plane_airframe_3 producer = ENG amount = fighter_buy_amount }
+	}
+	else_if = {
+		limit = { ENG = { has_tech = improved_small_airframe } }
+		add_equipment_to_stockpile = { type = small_plane_airframe_2 producer = ENG amount = fighter_buy_amount }
+	}
+	else_if = {
+		limit = { ENG = { has_tech = basic_small_airframe } }
+		add_equipment_to_stockpile = { type = small_plane_airframe_1 producer = ENG amount = fighter_buy_amount }
+	}
+	else = {
+		add_equipment_to_stockpile = { type = small_plane_airframe_0 producer = ENG amount = fighter_buy_amount }
+	}
+}
+
+JAP_trigger_democratic_civil_war = {
+}
+
+JAP_trigger_communist_civil_war = {
+}
+
+GER_amerika_bomber_focke_wulf_completion_MIO_effects = {
+	add_mio_research_bonus = 0.15
+}
+
+GER_amerika_bomber_focke_wulf_completion_SP_effects = {
+	add_equipment_bonus = {
+		name = GER_amerikabomber_focke_wulf_name
+		bonus = {
+			strat_bomber_intercontinental_equipment_1 = {
+				maximum_speed = 0.1
+				build_cost_ic = 0.05
+				instant = yes
+			}
+		}
+	}
+}
+
+ITA_add_king_vittorio_emanuele_back_as_idea = {
+	if = {
+		limit = {
+			always = no
+		}
+		add_ideas = vittorio_emanuele_emperor_of_ethiopia
+	}
+	else = {
+		add_ideas = vittorio_emanuele
+	}
+}
+
+ITA_promote_umberto_to_country_leader = {
+}
+
+SP_create_variant_based_on_country_assault_engineer = {
+}
+
+SP_create_variant_of_habakkuk_for_production_line = {
+}
+
+SP_create_variant_based_on_country_improved_small_airframe_rocket_engine = {
+}
+
+CHI_check_for_officers_to_reclaim_from_PRC_effect = {
+}
+
+PRC_increase_asian_democratic_union_modfier_strength = {
+}
+
+PRC_decrease_asian_democratic_union_modfier_strength = {
+}
+
+CHI_reduce_nine_power_malus = {
+}
+
+CHI_is_corruption_in_government_on_balance_good = {
+}
+
+CHI_update_claimed_and_core_states = {
+}

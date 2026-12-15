@@ -69,7 +69,7 @@ characters={
 						has_civil_war = yes
 					}
 
-					has_completed_focus = SIA_support_songsuradets_military_clique
+					always = no
 				}
 			}
 		}
@@ -207,8 +207,8 @@ characters={
 				}
 				available = {
 					OR = {
-						has_completed_focus = SIA_seri_thai
-						has_completed_focus = SIA_the_provincial_council_of_state
+						always = no
+						always = no
 					}
 				}
 				traits = {
@@ -249,7 +249,7 @@ characters={
 			}
 
 			available = {
-				has_completed_focus = SIA_the_provincial_council_of_state
+				always = no
 			}
 			traits = {
 				royalist_bulldog
@@ -268,7 +268,7 @@ characters={
 			planning_skill=2
 			logistics_skill=1
 			legacy_id=0
-			visible = { has_completed_focus = SIA_the_provincial_council_of_state }
+			visible = { always = no }
 		}
 	}
 
@@ -369,15 +369,15 @@ characters={
 
 					visible = {
 						NOT = {
-							has_completed_focus = SIA_the_kings_gambit
-							has_completed_focus = SIA_and_spring_the_trap
+							always = no
+							always = no
 						}
 					}
 
 					available = {
 						NOT = {
-							has_completed_focus = SIA_and_spring_the_trap
-							has_completed_focus = SIA_the_kings_gambit
+							always = no
+							always = no
 
 						}
 					}
@@ -583,15 +583,15 @@ characters={
 
 				visible = {
 
-					NOT = { has_completed_focus = SIA_the_kings_gambit }
-					NOT = { has_completed_focus = SIA_and_spring_the_trap }
+					NOT = { always = no }
+					NOT = { always = no }
 
 				}
 				available = {
 					has_completed_focus = SIA_drum_up_irredentism
 
-					NOT = { has_completed_focus = SIA_the_kings_gambit }
-					NOT = { has_completed_focus = SIA_and_spring_the_trap }
+					NOT = { always = no }
+					NOT = { always = no }
 
 				}
 				traits = {
@@ -919,7 +919,7 @@ characters={
 				}
 
 				available = {
-					has_completed_focus = SIA_meet_with_king_prajadhipok
+					always = no
 				}
 
 				traits = {
@@ -1004,7 +1004,7 @@ characters={
 				}
 
 				available = {
-					has_completed_focus = SIA_the_provincial_council_of_state
+					always = no
 				}
 				cost = 150
 				ai_will_do = {
@@ -1029,7 +1029,7 @@ characters={
 				}
 
 				available = {
-					has_completed_focus = SIA_the_provincial_council_of_state
+					always = no
 				}
 				traits = {
 					SIA_prince_of_nakhon_sawan
@@ -1056,7 +1056,7 @@ characters={
 					original_tag = SIA
 				}
 				available = {
-					has_completed_focus = SIA_the_provincial_council_of_state
+					always = no
 				}
 				traits = {
 					SIA_renowned_ambassador
@@ -1122,7 +1122,7 @@ characters={
 					original_tag = SIA
 				}
 
-				available = { has_completed_focus = SIA_the_provincial_council_of_state }
+				available = { always = no }
 
 				traits = {
 					SIA_noble_courtier
@@ -1152,7 +1152,7 @@ characters={
 				available = {
 					OR ={
 						has_completed_focus = SIA_standing_our_ground
-						has_completed_focus = SIA_seri_thai
+						always = no
 					}
 				}
 				traits = {
@@ -1309,7 +1309,7 @@ characters={
 					original_tag = SIA
 				}
 				available = {
-					has_completed_focus = SIA_the_provincial_council_of_state
+					always = no
 				}
 				traits = {
 					SIA_chairman_of_the_regency_council
@@ -1348,7 +1348,7 @@ characters={
 			defense_skill=1
 			planning_skill=1
 			logistics_skill=1
-			visible = { ROOT = { has_completed_focus = SIA_the_provincial_council_of_state } }
+			visible = { ROOT = { always = no } }
 		}
 
 	}
@@ -1442,7 +1442,7 @@ characters={
 				}
 
 				available = {
-					has_completed_focus = SIA_the_royal_police_counterweight
+					always = no
 				}
 
 			on_add = {
@@ -1475,7 +1475,7 @@ characters={
 			planning_skill = 3
 			logistics_skill = 3
 			legacy_id=0
-			visible = { has_completed_focus = SIA_the_royal_police_counterweight }
+			visible = { always = no }
 		}
 	}
 
@@ -1576,9 +1576,9 @@ characters={
 				}
 				available = {
 					OR = {
-						has_completed_focus = SIA_seri_thai
+						always = no
 						has_completed_focus = SIA_standing_our_ground
-						has_completed_focus = SIA_the_provincial_council_of_state
+						always = no
 					}
 				}
 				traits = {
@@ -1608,9 +1608,9 @@ characters={
 			legacy_id=0
 			visible = {
 				OR = {
-					has_completed_focus = SIA_seri_thai
+					always = no
 					has_completed_focus = SIA_standing_our_ground
-					has_completed_focus = SIA_the_provincial_council_of_state
+					always = no
 				}
 			}
 		}
@@ -2055,7 +2055,8 @@ characters={
 			ai_will_do = { factor = 1.000 }
 		}
 		field_marshal={
-			trtraits = { organisational_leader logistics_wizard thorough_planner inspirational_leader offensive_doctrine infantry_leader infantry_expert organizer skilled_staffer trickster expert_improviser jungle_rat hill_fighter swamp_fox infantry_officer politically_connected }			skill = 5
+			traits = { organisational_leader logistics_wizard thorough_planner inspirational_leader offensive_doctrine infantry_leader infantry_expert organizer skilled_staffer trickster expert_improviser jungle_rat hill_fighter swamp_fox infantry_officer politically_connected }
+			skill = 5
 			attack_skill = 5
 			defense_skill = 5
 			planning_skill = 4
@@ -2077,7 +2078,7 @@ characters={
 			idea_token = SIA_tiang_sirikhan
 			ledger = army
 			allowed = { original_tag = SIA }
-			available = { has_completed_focus = SIA_seri_thai }
+			available = { always = no }
 			traits = { army_commando_1 }
 			cost = 100
 			ai_will_do = { factor = 1.000 }
@@ -2090,7 +2091,7 @@ characters={
 			planning_skill = 3
 			logistics_skill = 3
 			legacy_id=-1
-			visible = { has_completed_focus = SIA_seri_thai }
+			visible = { always = no }
 		}
 	}
 }

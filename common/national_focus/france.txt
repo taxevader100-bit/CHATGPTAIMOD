@@ -1,4 +1,4 @@
-﻿focus_tree = {
+focus_tree = {
 	id = french_focus
 	
 	country = {
@@ -21,7 +21,6 @@
 		id = FRA_devalue_the_franc
 		icon = GFX_focus_fra_devalue_the_franc
 		prerequisite = {focus = FRA_election}
-		relative_position_id = FRA_election
 		x = 2	
 		y = 1
 			cost = 5
@@ -382,11 +381,10 @@
 			y = 0
 		}
 		cost = 5
-		relative_position_id = FRA_election
 		available = {
 			OR = {
 				OR = {
-					has_completed_focus = FRA_military_investments
+					always = no
 					has_completed_focus = FRA_defensive_strategems
 				}
 				has_completed_focus = FRA_review_foreign_policy
@@ -1731,7 +1729,6 @@
 		prerequisite = {
 			focus = FRA_stimulate_the_dynamic_market
 		}
-		relative_position_id = FRA_stimulate_the_dynamic_market
 		cost = 4
 
 		cancel_if_invalid = yes
@@ -2039,7 +2036,7 @@
 		y = 1
 		available = {
 			OR = {
-				has_completed_focus = FRA_military_investments
+				always = no
 				date>1937.6.1
 				GER = {
 					has_completed_focus = GER_anschluss

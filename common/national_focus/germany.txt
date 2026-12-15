@@ -625,7 +625,6 @@ focus_tree = {
 		id = GER_Goring5
 		icon = GFX_focus_SWI_abandon_neutrality
 		prerequisite = { focus = GER_fall_gelb }
-		relative_position_id = GER_fall_gelb
 		available = {
 			has_completed_focus = GER_four_year_plan
 			date>1941.10.1
@@ -738,7 +737,6 @@ focus_tree = {
 		text = "Seize Swiss Gold"
 		x = 3
 		y = 1
-		relative_position_id = GER_fall_gelb
 
 		cost = 5
 
@@ -1154,7 +1152,6 @@ focus_tree = {
 		prerequisite = { focus = GER_integrate_war_economies }
 		x = 0
 		y = 1
-		relative_position_id = GER_integrate_war_economies
 		cost = 10
 		ai_will_do = {
 			factor = 4
@@ -1183,7 +1180,6 @@ focus_tree = {
 		prerequisite = { focus = GER_establish_the_Einheitspakt }
 		x = 0
 		y = 1
-		relative_position_id = GER_establish_the_Einheitspakt
 		cost = 10
 		ai_will_do = {
 			factor = 4
@@ -1677,7 +1673,6 @@ focus_tree = {
 		text = "Panzerwaffe Development Program"
 		icon = GFX_focus_GER_combined_arms_historical
 		prerequisite = { focus = GER_army_innovation }
-		relative_position_id = GER_army_innovation
 		x = 0
 		y = 2
 		cost = 2
@@ -2536,7 +2531,6 @@ focus_tree = {
 			762 = { add_claim_by = GER }
 			GER = { 	add_state_core = 188 transfer_state = 188 }
 			add_named_threat = { threat = 3 name = GER_demand_memel_threat }
-			LAT = {	country_event = { id = baltic.4 }	}	
 			hidden_effect = {
 				if = { limit = { GER = { is_ai = no } } POL = { load_oob = "POL_spawn" } }
 				if = { limit = { GER = { is_ai = no } } POL = { load_oob = "POL_1939_naval_mtg" } }
@@ -2838,7 +2832,6 @@ focus_tree = {
 		icon = GFX_focus_generic_navy_battleship2
 		mutually_exclusive = { focus = GER_u_boat_effort } 
 		prerequisite = { focus = GER_naval_rearmament }
-		relative_position_id = GER_naval_rearmament
 		available = {
 			NOT = { has_war_with = ENG }
 		}
@@ -3098,7 +3091,6 @@ focus_tree = {
 		prerequisite = { focus = GER_kreigsmarine }
 		x = 0
 		y = 1
-		relative_position_id = GER_kreigsmarine
 		cost = 1
 		#ai_will_do = {
 		#	factor = 1
@@ -3576,7 +3568,6 @@ focus_tree = {
 		cancel_if_invalid = no	
 		x = -3
 		y = 1
-		relative_position_id = GER_fall_gelb 
 		cost = 10
 		ai_will_do = {
 			factor = 10
@@ -4090,7 +4081,7 @@ focus_tree = {
 				available_if_capitulated = no
 				completion_reward = {
 					FRA = {
-						activate_mission = FRA_tzar_war22
+# removed invalid decision: activate_mission = FRA_tzar_war22
 					}
 					every_country = {
 						limit = {
@@ -4355,7 +4346,6 @@ focus_tree = {
 						id = GER_total_war
 						icon = GFX_focus_total_war
 						prerequisite = { focus = GER_ussr_war_goal }
-						relative_position_id = GER_ussr_war_goal
 						x = -2
 						y = 2
 
@@ -4409,7 +4399,6 @@ focus_tree = {
 					focus = {
 						id = GER_ardennenoffensive
 						prerequisite = { focus = GER_ussr_war_goal }
-						relative_position_id = GER_ussr_war_goal
 						x = 2
 						y = 1
 						icon = GFX_focus_ETH_the_patriots

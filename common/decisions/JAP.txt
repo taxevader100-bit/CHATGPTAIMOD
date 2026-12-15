@@ -1542,7 +1542,7 @@ foreign_politics = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_integrate_the_government_general
+			always = no
 		}
 		
 		available = {
@@ -1620,7 +1620,7 @@ foreign_politics = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_integrate_the_great_empire_of_manchuria
+			always = no
 		}
 		
 		available = {
@@ -1864,10 +1864,10 @@ JAP_pacific_guardian = {
 		fire_only_once = yes
 		is_good = no 
 		activation = {
-			has_completed_focus = JAP_the_korean_question
+			always = no
 			has_full_control_of_state = 525
 			has_full_control_of_state = 527
-			KOR = { exists = no }
+			always = no # removed dead tag trigger (KOR)
 		}
 
 		complete_effect = {
@@ -1883,7 +1883,7 @@ JAP_pacific_guardian = {
 		icon = jap_pacific_guardian
 
 		visible = {
-			has_completed_focus = JAP_pacific_guardian
+			always = no
 		}
 
 		available = {
@@ -1891,9 +1891,7 @@ JAP_pacific_guardian = {
 				#has_capitulated = yes
 				NOT =  { has_war_with = ROOT}
 			}
-			"INS" = {
-				is_puppet_of = HOL
-			}
+			always = no # removed dead tag trigger (INS)
 		}
 
 		fire_only_once = yes
@@ -1927,7 +1925,7 @@ JAP_pacific_guardian = {
 		icon = jap_pacific_guardian
 
 		visible = {
-			has_completed_focus = JAP_pacific_guardian
+			always = no
 		}
 
 		available = {
@@ -1935,9 +1933,7 @@ JAP_pacific_guardian = {
 				#has_capitulated = yes
 				NOT =  { has_war_with = ROOT}
 			}
-			MAL = {
-				is_puppet_of = ENG
-			}
+			always = no # removed dead tag trigger (MAL)
 		}
 
 		fire_only_once = yes
@@ -1971,7 +1967,7 @@ JAP_pacific_guardian = {
 		icon = jap_pacific_guardian
 
 		visible = {
-			has_completed_focus = JAP_pacific_guardian
+			always = no
 		}
 
 		available = {
@@ -2027,7 +2023,7 @@ JAP_pacific_guardian = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_free_colonized_asian_countries
+			always = no
 		}
 		available = {
 			NOT = { has_country_flag = JAP_currently_trying_to_become_a_nations_guardian_flag }
@@ -2134,7 +2130,7 @@ JAP_pacific_guardian = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_create_greater_east_asian_treaty_organization
+			always = no
 		}
 
 		available = {
@@ -2219,7 +2215,7 @@ JAP_the_red_sun_over_asia_decisions = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_trans_pacific_influence
+			always = no
 		}
 		available = {
 			
@@ -2297,7 +2293,7 @@ JAP_the_red_sun_over_asia_decisions = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_the_pacific_union_of_soviet_socialist_republics
+			always = no
 		}
 		
 		available = {
@@ -2386,7 +2382,7 @@ JAP_the_red_sun_over_asia_decisions = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_spread_revolutionary_flames_to_west_asia
+			always = no
 		}
 		available = {
 			
@@ -2457,7 +2453,7 @@ JAP_the_red_sun_over_asia_decisions = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_spread_revolutionary_flames_to_west_asia
+			always = no
 		}
 		available = {
 			
@@ -2530,7 +2526,7 @@ JAP_the_red_sun_over_asia_decisions = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_spread_revolutionary_flames_to_south_asia
+			always = no
 		}
 		available = {
 			
@@ -2627,7 +2623,7 @@ JAP_the_red_sun_over_asia_decisions = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_spread_revolutionary_flames_to_south_asia
+			always = no
 		}
 		available = {
 			
@@ -2780,7 +2776,7 @@ JAP_the_red_sun_over_asia_decisions = {
 		}
 
 		visible = {	
-			has_completed_focus = JAP_a_common_currency_for_all_of_asia
+			always = no
 			FROM = {
 				is_in_faction_with = ROOT
 			}
@@ -2842,7 +2838,7 @@ JAP_the_red_sun_over_asia_decisions = {
 		}
 
 		visible = {	
-			has_completed_focus = JAP_development_for_the_undeveloped
+			always = no
 			FROM = {
 				is_in_faction_with = ROOT
 			}
@@ -2918,8 +2914,8 @@ JAP_colonial_independence = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_liberate_manchuria
-				has_completed_focus = JAP_democratic_war_with_manchukuo
+				always = no
+				always = no
 			}
 			609 = {
 				owner = {
@@ -3169,7 +3165,7 @@ political_actions = {
 
 		visible = {
 			has_idea = JAP_the_london_naval_treaty
-			has_completed_focus = JAP_join_the_london_naval_treaty
+			always = no
 		}
 
 		fire_only_once = yes
@@ -3310,7 +3306,7 @@ operations = {
 		available = {
 			OR = {
 				has_completed_focus = JAP_sea_purge_the_kodoha_faction
-				has_completed_focus = JAP_support_the_kodoha_faction
+				always = no
 				has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
 			}
 			NOT = {
@@ -3684,7 +3680,7 @@ operations = {
 				add = 50 
 				AND = {
 					tag = JAP 
-					has_completed_focus = JAP_support_the_kodoha_faction
+					always = no
 				}
 			}
 			modifier = {
@@ -3781,7 +3777,7 @@ operations = {
 				add = 50 
 				AND = {
 					tag = JAP 
-					has_completed_focus = JAP_support_the_kodoha_faction
+					always = no
 				}
 			}
 			modifier = {
@@ -3909,10 +3905,10 @@ operations = {
 
 		visible = {
 			is_in_faction_with = GER
-			GER = { has_completed_focus = GER_molotov_ribbentrop_pact }
+			GER = { always = no }
 			GER = { NOT = { has_war_with = SOV } }
 			NOT = { has_war_with = SOV }
-			has_completed_focus = JAP_preemptive_war
+			always = no
 		}
 
 		fire_only_once = yes
@@ -3967,10 +3963,10 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_establish_the_northern_resource_area
-				has_completed_focus = JAP_sea_establish_the_northern_resource_area
+				always = no
+				always = no
 				has_completed_focus = JAP_attack_SOV
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 			}
 		}
 
@@ -4022,10 +4018,10 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_establish_the_northern_resource_area
-				has_completed_focus = JAP_sea_establish_the_northern_resource_area
+				always = no
+				always = no
 				has_completed_focus = JAP_attack_SOV
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 			}
 			516 = {
 				NOT = {
@@ -4083,10 +4079,10 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_establish_the_northern_resource_area
-				has_completed_focus = JAP_sea_establish_the_northern_resource_area
+				always = no
+				always = no
 				has_completed_focus = JAP_attack_SOV
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 			}
 			566 = {
 				NOT = {
@@ -4156,7 +4152,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_sea_exploit_southern_resource_area
 				has_completed_focus = JAP_sea_exploit_southern_resource_area # 1.20 port: the mod's tree focus that unlocks prospect_for_resources
 			}
@@ -4215,7 +4211,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_sea_exploit_southern_resource_area
 				has_completed_focus = JAP_sea_exploit_southern_resource_area # 1.20 port: the mod's tree focus that unlocks prospect_for_resources
 			}
@@ -4274,7 +4270,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_sea_exploit_southern_resource_area
 				has_completed_focus = JAP_sea_exploit_southern_resource_area # 1.20 port: the mod's tree focus that unlocks prospect_for_resources
 			}
@@ -4333,7 +4329,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_sea_exploit_southern_resource_area
 			}
 			725 = {
@@ -4504,7 +4500,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_sea_exploit_southern_resource_area
 			}
 			672 = {
@@ -4562,7 +4558,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_sea_exploit_southern_resource_area
 			}
 			334 = {
@@ -4620,7 +4616,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_sea_exploit_southern_resource_area
 			}
 			669 = {
@@ -4678,7 +4674,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_sea_exploit_southern_resource_area
 			}
 			335 = {
@@ -4750,7 +4746,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_develop_the_chinese_resources
 			}
 			
@@ -4810,7 +4806,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_develop_the_chinese_resources
 			}
 			
@@ -4864,7 +4860,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_develop_the_chinese_resources
 			}
 			
@@ -4918,7 +4914,7 @@ prospect_for_resources = {
 
 		visible = {
 			OR = {
-				has_completed_focus = JAP_transformation_of_nature
+				always = no
 				has_completed_focus = JAP_develop_the_chinese_resources
 			}
 			
@@ -5031,10 +5027,7 @@ JAP_kodoha_insurgency_decisions = {
 				add = 100
 				OR = {
 					has_country_flag = JAP_AI_RANDOM_DEMOCRATIC
-					has_game_rule = {
-						rule = JAP_ai_behavior
-						option = DEMOCRATIC
-					}
+					always = no
 				}
 			}
 		}
@@ -5091,10 +5084,7 @@ JAP_kodoha_insurgency_decisions = {
 				add = 10
 				OR = {
 					has_country_flag = JAP_AI_RANDOM_DEMOCRATIC
-					has_game_rule = {
-						rule = JAP_ai_behavior
-						option = DEMOCRATIC
-					}
+					always = no
 				}
 			}
 		}
@@ -5260,17 +5250,9 @@ JAP_kwantung_army_decisions = {
 			}
 			ELSE_IF = {
 				limit = {
-					PRC = {
-						controls_state = 613
-					}
+					always = no # removed dead tag trigger (PRC)
 				}
-				PRC = {
-					country_event = {
-						id = SEA_japan_popup_events.19
-						days = 1
-						random_days = 3
-					}	
-				}
+				# removed dead scope (PRC)
 			}
 			ELSE = {
 				613 = {
@@ -5541,7 +5523,7 @@ JAP_spiritual_mobilization_decisions = {
 		visible = { 
 			OR = {
 				has_completed_focus = JAP_sea_national_spiritual_mobliization_movement
-				has_completed_focus = JAP_the_yamato_spirit
+				always = no
 			}
 			OR = {
 				has_government = neutrality
@@ -5612,7 +5594,7 @@ JAP_spiritual_mobilization_decisions = {
 		visible = { 
 			OR = {
 				has_completed_focus = JAP_sea_national_spiritual_mobliization_movement
-				has_completed_focus = JAP_the_yamato_spirit
+				always = no
 			}
 			OR = {
 				has_government = neutrality
@@ -5673,7 +5655,7 @@ JAP_spiritual_mobilization_decisions = {
 		visible = { 
 			OR = {
 				has_completed_focus = JAP_sea_national_spiritual_mobliization_movement
-				has_completed_focus = JAP_the_yamato_spirit
+				always = no
 			}
 			OR = {
 				has_government = neutrality
@@ -5863,7 +5845,7 @@ JAP_spiritual_mobilization_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_form_the_dai_nippon_fujinkai
+			always = no
 			OR = {
 				has_government = neutrality
 				has_government = fascism
@@ -5926,7 +5908,7 @@ JAP_spiritual_mobilization_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_form_the_dai_nippon_fujinkai
+			always = no
 			OR = {
 				has_government = neutrality
 				has_government = fascism
@@ -5988,7 +5970,7 @@ JAP_spiritual_mobilization_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_form_the_dai_nippon_fujinkai
+			always = no
 			OR = {
 				has_government = neutrality
 				has_government = fascism
@@ -7328,7 +7310,6 @@ JAP_imperial_influence_decision_cat = {
 				has_war_with = ENG
 				has_war_with = USA
 				has_war_with = PHI
-				has_war_with = INS
 				has_war_with = MAL
 			}
 		}
@@ -8070,7 +8051,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_an_expedition_to_tibet
+			always = no
 			OR = {
 				has_government = neutrality
 				has_government = fascism
@@ -8153,7 +8134,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_an_expedition_to_tibet
+			always = no
 			OR = {
 				has_government = neutrality
 				has_government = fascism
@@ -8238,7 +8219,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_an_expedition_to_tibet
+			always = no
 			OR = {
 				has_government = neutrality
 				has_government = fascism
@@ -8316,7 +8297,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_an_expedition_to_tibet
+			always = no
 			OR = {
 				has_government = neutrality
 				has_government = fascism
@@ -8485,7 +8466,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_advance_one_hundred_million_fireballs
+			always = no
 			has_idea = JAP_advance_one_hundred_million_fireballs_idea
 		}
 	
@@ -8543,7 +8524,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_east_asian_cooperative_society
+			always = no
 		}
 		available = {
 		}
@@ -8634,7 +8615,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_east_asian_cooperative_society
+			always = no
 		}
 
 		available = {
@@ -8731,7 +8712,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_a_mongol_volunteer_army
+			always = no
 			OR = {
 				has_government = neutrality
 				has_government = fascism
@@ -8824,7 +8805,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_a_mongol_volunteer_army
+			always = no
 			OR = {
 				has_government = neutrality
 				has_government = fascism
@@ -8910,7 +8891,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_a_mongol_volunteer_army
+			always = no
 			OR = {
 				has_government = neutrality
 				has_government = fascism
@@ -8988,7 +8969,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_a_mongol_volunteer_army
+			always = no
 			NOT = {
 				has_country_flag = JAP_sent_jonjurjab_to_mongolia
 			}
@@ -9020,13 +9001,8 @@ JAP_the_propaganda_department_decisions = {
 				}
 			}
 			OR = {
-				MEN = {
-					exists = yes
-					is_ally_with = ROOT
-				}
-				MEN = {
-					exists = no
-				}
+				always = no # removed dead tag trigger (MEN)
+				always = no # removed dead tag trigger (MEN)
 			}
 		}
 
@@ -9070,7 +9046,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_a_mongol_volunteer_army
+			always = no
 			NOT = {
 				has_country_flag = JAP_sent_jodbajab_to_mongolia
 			}
@@ -9102,13 +9078,8 @@ JAP_the_propaganda_department_decisions = {
 				}
 			}
 			OR = {
-				MAN = {
-					exists = yes
-					is_ally_with = ROOT
-				}
-				MAN = {
-					exists = no
-				}
+				always = no # removed dead tag trigger (MAN)
+				always = no # removed dead tag trigger (MAN)
 			}
 		}
 
@@ -9152,7 +9123,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = { 
-			has_completed_focus = JAP_a_mongol_volunteer_army
+			always = no
 			OR = {
 				has_country_flag = JAP_sent_jodbajab_to_mongolia
 				has_country_flag = JAP_sent_jonjurjab_to_mongolia
@@ -9280,7 +9251,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 
 		visible = {
-			has_completed_focus = JAP_the_jeweled_spear_has_struck
+			always = no
 			FROM = {
 				any_owned_state = {
 					NOT = { is_claimed_by = ROOT }
@@ -9400,7 +9371,7 @@ JAP_the_propaganda_department_decisions = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_hakko_ichiu
+			always = no
 		}
 		
 		available = {
@@ -9710,7 +9681,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 		}
 
 		visible = {	
-			has_completed_focus = JAP_develop_the_yen_bloc
+			always = no
 		}
 
 		fire_only_once = yes
@@ -9768,7 +9739,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 		}
 
 		visible = {	
-			has_completed_focus = JAP_east_asia_development_board
+			always = no
 		}
 
 		fire_only_once = yes
@@ -9840,7 +9811,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 		}
 
 		visible = {
-			has_completed_focus = JAP_promote_pan_asianism
+			always = no
 		}
 
 		available = {
@@ -10109,12 +10080,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 						is_subject_of = ROOT
 						is_ai = yes
 					}
-					RNG = {
-						annex_country = {
-							target = PREV
-							transfer_troops = yes
-						}	
-					}	
+					# removed dead scope (RNG)	
 					every_state = {
 						limit = {
 							is_core_of = PREV
@@ -10171,20 +10137,10 @@ JAP_the_co_prosperity_sphere_decisions = {
 		available = {
 			is_subject = no
 			OR = {
-				BRM = {
-					exists = no
-				}
-				BRM = {
-					is_subject = yes
-					has_war_with = ROOT
-					has_civil_war = no
-				}
+				always = no # removed dead tag trigger (BRM)
+				always = no # removed dead tag trigger (BRM)
 			}
-			BRM = {
-				any_core_state = {
-					is_fully_controlled_by = ROOT
-				}
-			}
+			always = no # removed dead tag trigger (BRM)
 		}
 	
 		cost = 25
@@ -10193,38 +10149,19 @@ JAP_the_co_prosperity_sphere_decisions = {
 
 			IF = {
 				limit = {
-					BRM = {
-						exists = no
-					}
+					always = no # removed dead tag trigger (BRM)
 				}
-				BRM = {
-					every_core_state = {
-						limit = {
-							is_controlled_by_ROOT_or_subject = yes
-						}
-						transfer_state_to = BRM
-					}
-				}
+				# removed dead scope (BRM)
 				set_autonomy = {
 					target = BRM
 					autonomous_state = autonomy_wtt_imperial_protectorate
 					end_wars = no
 					end_civil_wars = no
 				}
-				BRM = {
-					country_event = {
-						id = SEA_japan_foreign_policy.59
-						hours = 2
-					}	
-				}
+				# removed dead scope (BRM)
 			}
 			ELSE = {
-				BRM = {
-					country_event = {
-						id = SEA_japan_foreign_policy.60
-						hours = 1
-					}	
-				}
+				# removed dead scope (BRM)
 			}
 
 			hidden_effect = {
@@ -10372,12 +10309,8 @@ JAP_the_co_prosperity_sphere_decisions = {
 
 		visible = {
 			has_completed_focus = JAP_sea_greater_east_asian_co_properity_sphere
-			VIN = {
-				exists = no
-			}
-			CAM = {
-				exists = no
-			}
+			always = no # removed dead tag trigger (VIN)
+			always = no # removed dead tag trigger (CAM)
 			NOT = {
 				has_country_flag = JAP_disposed_of_initial_indochina_land_disposal_plan_flag
 			}
@@ -10448,19 +10381,9 @@ JAP_the_co_prosperity_sphere_decisions = {
 					end_civil_wars = no
 				}
 
-				VIN = {
-					set_cosmetic_tag = VIN_kingdom_of_annam_tag
-					JAP_setup_faction_wide_aoe_effects_root_this = yes
-					set_capital = {
-						state = 1017
-						remember_old_capital = yes
-					}
-				}
+				# removed dead scope (VIN)
 
-				CAM = {
-					set_cosmetic_tag = CAM_kingdom_of_cambodia_tag
-					JAP_setup_faction_wide_aoe_effects_root_this = yes
-				}
+				# removed dead scope (CAM)
 
 				set_country_flag = JAP_went_with_initial_sea_land_disposition_plan_flag
 				
@@ -10500,9 +10423,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 
 		visible = {
 			has_completed_focus = JAP_sea_greater_east_asian_co_properity_sphere
-			VIN = {
-				exists = no
-			}
+			always = no # removed dead tag trigger (VIN)
 		}
 
 		available = {
@@ -10545,14 +10466,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 					end_civil_wars = no
 				}
 
-				VIN = {
-					set_cosmetic_tag = VIN_empire_of_vietnam_tag
-					JAP_setup_faction_wide_aoe_effects_root_this = yes
-					set_capital = {
-						state = 1017
-						remember_old_capital = yes
-					}
-				}
+				# removed dead scope (VIN)
 
 				IF = {
 					limit = {
@@ -10594,9 +10508,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 
 		visible = {
 			has_completed_focus = JAP_sea_greater_east_asian_co_properity_sphere
-			CAM = {
-				exists = no
-			}
+			always = no # removed dead tag trigger (CAM)
 		}
 
 		available = {
@@ -10626,10 +10538,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 					end_civil_wars = no
 				}
 
-				CAM = {
-					set_cosmetic_tag = CAM_kingdom_of_kampuchea_tag
-					JAP_setup_faction_wide_aoe_effects_root_this = yes
-				}
+				# removed dead scope (CAM)
 
 				IF = {
 					limit = {
@@ -10671,9 +10580,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 
 		visible = {
 			has_completed_focus = JAP_sea_greater_east_asian_co_properity_sphere
-			LAO = {
-				exists = no
-			}
+			always = no # removed dead tag trigger (LAO)
 			NOT = {
 				has_country_flag = JAP_went_with_initial_sea_land_disposition_plan_flag
 			}
@@ -10706,10 +10613,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 					end_civil_wars = no
 				}
 
-				LAO = {
-					set_cosmetic_tag = LAO_kingdom_of_luang_prabang_tag
-					JAP_setup_faction_wide_aoe_effects_root_this = yes
-				}
+				# removed dead scope (LAO)
 
 				IF = {
 					limit = {
@@ -10751,9 +10655,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 
 		visible = {
 			has_completed_focus = JAP_sea_greater_east_asian_co_properity_sphere
-			SRL = {
-				exists = no
-			}
+			always = no # removed dead tag trigger (SRL)
 		}
 
 		available = {
@@ -10783,10 +10685,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 					end_civil_wars = no
 				}
 
-				SRL = {
-					set_cosmetic_tag = SRL_state_of_ceylon_tag
-					JAP_setup_faction_wide_aoe_effects_root_this = yes
-				}
+				# removed dead scope (SRL)
 				
 			}
 		}
@@ -10819,9 +10718,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 				}
 				AND = {
 					has_subject = TML
-					TML = {
-						controls_state = 721
-					}
+					always = no # removed dead tag trigger (TML)
 				}
 			}
 		}
@@ -10893,50 +10790,10 @@ JAP_the_co_prosperity_sphere_decisions = {
 			ELSE_IF = {
 				limit = {
 					has_subject = TML
-					TML = {
-						controls_state = 721
-					}
+					always = no # removed dead tag trigger (TML)
 				}
 
-				TML = {
-
-					hidden_effect = {
-
-						delete_unit_template_and_units = {
-							division_template = "Colunas Negras"
-							disband = yes #if yes, will refund equipment/manpower.
-						}
-
-						division_template = {
-							name = "Colunas Negras"
-							division_names_group = POR_INF_01
-							role = garrison
-							#template_counter = 90
-							is_locked = no
-							regiments = {
-								infantry = { x = 0 y = 0 }
-								infantry = { x = 0 y = 1 }
-								infantry = { x = 0 y = 2 }
-								infantry = { x = 1 y = 0 }
-							}
-							support = {
-							}
-						}
-
-					}
-
-					721 = {
-						create_unit = {
-						    division = "name = \"1. Colunas Negras\" division_template = \"Colunas Negras\" start_experience_factor = 0.3 start_equipment_factor = 0.5"
-						    owner = ROOT
-						}
-						create_unit = {
-						    division = "name = \"2. Colunas Negras\" division_template = \"Colunas Negras\" start_experience_factor = 0.3 start_equipment_factor = 0.5"
-						    owner = ROOT
-						}
-					}
-
-				}
+				# removed dead scope (TML)
 
 			}
 
@@ -11032,11 +10889,7 @@ JAP_the_co_prosperity_sphere_decisions = {
 		visible = { 
 			has_completed_focus = JAP_sea_greater_east_asian_co_properity_sphere
 			has_subject = KOR
-			KOR = {
-				NOT = {
-					has_government = fascism
-				}
-			}
+			always = no # removed dead tag trigger (KOR)
 		}
 	
 		available = {
@@ -11060,25 +10913,10 @@ JAP_the_co_prosperity_sphere_decisions = {
 
 		complete_effect = { 
 
-			KOR = {
-				country_event = {
-					id = SEA_japan_popup_events.35
-					hours = 6
-				}	
-			}
+			# removed dead scope (KOR)
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
-				KOR = {
-					set_politics = {
-						ruling_party = fascism
-						elections_allowed = no
-					}	
-					add_popularity = {
-						ideology = fascism
-						popularity = 0.3
-					}	
-					add_political_power = 100
-				}
+				# removed dead scope (KOR)
 			}
 
 		}
@@ -11153,7 +10991,7 @@ propaganda_efforts = {
 		visible = {
 			original_tag = JAP
 			has_country_flag = has_taken_the_war_propaganda_film_industry_decision
-			has_completed_focus = JAP_fund_propaganda_films
+			always = no
 		}
 
 		available = { 
@@ -11219,9 +11057,9 @@ JAP_state_shintoism_decisions = {
 
 		visible = { 
 			OR = {
-				has_completed_focus = JAP_a_new_take_on_state_shintoism
-				has_completed_focus = JAP_the_spirit_of_the_imperial_nation
-				has_completed_focus = JAP_enact_religious_organizations_law
+				always = no
+				always = no
+				always = no
 			}
 			OR = {
 				has_government = neutrality
@@ -11281,9 +11119,9 @@ JAP_state_shintoism_decisions = {
 
 		visible = { 
 			OR = {
-				has_completed_focus = JAP_a_new_take_on_state_shintoism
-				has_completed_focus = JAP_the_spirit_of_the_imperial_nation
-				has_completed_focus = JAP_enact_religious_organizations_law
+				always = no
+				always = no
+				always = no
 			}
 			#OR = {
 			#	has_government = neutrality
@@ -11343,9 +11181,9 @@ JAP_state_shintoism_decisions = {
 
 		visible = { 
 			OR = {
-				has_completed_focus = JAP_a_new_take_on_state_shintoism
-				has_completed_focus = JAP_the_spirit_of_the_imperial_nation
-				has_completed_focus = JAP_enact_religious_organizations_law
+				always = no
+				always = no
+				always = no
 			}
 			OR = {
 				has_government = neutrality
@@ -11405,9 +11243,9 @@ JAP_state_shintoism_decisions = {
 
 		visible = { 
 			OR = {
-				has_completed_focus = JAP_a_new_take_on_state_shintoism
-				has_completed_focus = JAP_the_spirit_of_the_imperial_nation
-				has_completed_focus = JAP_enact_religious_organizations_law
+				always = no
+				always = no
+				always = no
 			}
 			#OR = {
 			#	has_government = neutrality
@@ -11466,7 +11304,7 @@ economy_decisions = {
 		visible = {
 			OR = {
 				has_completed_focus = JAP_give_it_your_all_for_the_emperor
-				has_completed_focus = JAP_ganbarou
+				always = no
 			}
 		}
 		
@@ -11536,7 +11374,7 @@ economy_decisions = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_further_rural_investments
+			always = no
 		}
 		
 		available = {
@@ -11594,7 +11432,7 @@ economy_decisions = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_fukumotoism
+			always = no
 			check_variable = { JAP_economic_redistribtuion_level < JAP_economic_redistribtuion_max }
 		}
 		
@@ -11722,7 +11560,7 @@ JAP_investing_in_foreign_industries_cat = {
 		}
 
 		visible = {
-			has_completed_focus = JAP_invest_in_foreign_industries
+			always = no
 		}
 
 		available = {
@@ -11798,7 +11636,7 @@ JAP_investing_in_foreign_industries_cat = {
 		}
 
 		visible = {
-			has_completed_focus = JAP_invest_in_foreign_industries
+			always = no
 		}
 
 		available = {
@@ -11875,7 +11713,7 @@ JAP_investing_in_foreign_industries_cat = {
 		}
 
 		visible = {
-			has_completed_focus = JAP_invest_in_foreign_industries
+			always = no
 		}
 
 		available = {
@@ -11952,7 +11790,7 @@ JAP_investing_in_foreign_industries_cat = {
 		}
 
 		visible = {
-			has_completed_focus = JAP_invest_in_foreign_industries
+			always = no
 		}
 
 		available = {
@@ -12050,7 +11888,7 @@ JAP_investing_in_foreign_industries_cat = {
 	    }
 
 	    visible = { 
-			has_completed_focus = JAP_seek_foreign_investments
+			always = no
 		}
 	
 		available = {
@@ -12275,7 +12113,7 @@ JAP_west_pacific_treaty_org_allied_trade_cat = {
 		}
 
 		visible = {	
-			has_completed_focus = JAP_form_greater_east_asian_customs_union
+			always = no
 		}
 
 		fire_only_once = yes
@@ -12375,7 +12213,7 @@ JAP_west_pacific_treaty_org_economic_integration_cat = {
 		}
 
 		visible = {	
-			has_completed_focus = JAP_form_greater_east_asian_currency_union
+			always = no
 		}
 
 		fire_only_once = yes
@@ -12469,7 +12307,7 @@ JAP_west_pacific_treaty_org_economic_integration_cat = {
 		}
 
 		visible = {	
-			has_completed_focus = JAP_an_integrated_union
+			always = no
 		}
 
 		fire_only_once = yes
@@ -12524,7 +12362,7 @@ JAP_west_pacific_treaty_org_economic_integration_cat = {
 		}
 
 		visible = {
-			has_completed_focus = JAP_an_integrated_union
+			always = no
 		}
 
 		available = {
@@ -12583,7 +12421,7 @@ JAP_west_pacific_treaty_org_economic_integration_cat = {
 		}
 
 		visible = {
-			has_completed_focus = JAP_greater_east_asian_federation
+			always = no
 		}
 
 		available = {
@@ -12643,7 +12481,7 @@ JAP_west_pacific_treaty_org_economic_integration_cat = {
 		}
 		
 		visible = {
-			has_completed_focus = JAP_greater_east_asian_federation
+			always = no
 		}
 		
 		available = {
@@ -13216,7 +13054,9 @@ war_measures = {
 				tooltip = CHI_holding_state_mission_trigger
 				CHI = {
 					NOT = {
-						has_active_mission = CHI_holding_state_mission
+						any_owned_state = {
+							has_state_flag = CHI_holding_state_mission_flag
+						}
 					}
 				}
 			}
@@ -13246,9 +13086,7 @@ war_measures = {
 					if = {
 						limit = {
 							NOT = {
-								has_dynamic_modifier = {
-									modifier = CHI_american_support
-								}
+								always = no
 							}
 						}
 

@@ -207,7 +207,7 @@ ideas = {
 				light_tank_chassis = {
 					build_cost_ic = -0.05  instant = yes
 				}
-				armored_car_chassis = {
+				armored_car_equipment = {
 					build_cost_ic = -0.05  instant = yes
 				}	
 			}
@@ -829,19 +829,19 @@ ideas = {
 					air_attack = 0.10
 					instant = yes
 				}
-				heavy_small_plane_airframe = {
+				medium_plane_fighter_airframe = {
 					air_attack = 0.10
 					instant = yes
 				}
-				CAS_equipment = {
+				small_plane_cas_airframe = {
 					air_attack = 0.10
 					instant = yes
 				}
-				tac_bomber_equipment = {
+				medium_plane_airframe = {
 					air_attack = 0.10
 					instant = yes
 				}
-				strat_bomber_equipment = {
+				large_plane_airframe = {
 					air_attack = 0.10
 					instant = yes
 				}
@@ -857,22 +857,18 @@ ideas = {
 					air_attack = 0.10
 					instant = yes
 				} 
-				cv_CAS_equipment = {
+				cv_small_plane_cas_airframe = {
 					air_attack = 0.10
 					instant = yes
 				}
-				nav_bomber_equipment = {
+				small_plane_naval_bomber_airframe = {
 					air_attack = 0.10
 					instant = yes
 				} 
-				cv_nav_bomber_equipment = {
+				cv_small_plane_naval_bomber_airframe = {
 					air_attack = 0.10
 					instant = yes
 				} 
-				jet_small_plane_airframe = {
-					air_attack = 0.10
-					instant = yes
-				}
 				rocket_interceptor_equipment = {
 					air_attack = 0.10
 					instant = yes
@@ -897,19 +893,19 @@ ideas = {
 					air_attack = 0.20
 					instant = yes
 				}
-				heavy_small_plane_airframe = {
+				medium_plane_fighter_airframe = {
 					air_attack = 0.20
 					instant = yes
 				}
-				CAS_equipment = {
+				small_plane_cas_airframe = {
 					air_attack = 0.20
 					instant = yes
 				}
-				tac_bomber_equipment = {
+				medium_plane_airframe = {
 					air_attack = 0.20
 					instant = yes
 				}
-				strat_bomber_equipment = {
+				large_plane_airframe = {
 					air_attack = 0.20
 					instant = yes
 				}
@@ -925,22 +921,18 @@ ideas = {
 					air_attack = 0.20
 					instant = yes
 				} 
-				cv_CAS_equipment = {
+				cv_small_plane_cas_airframe = {
 					air_attack = 0.20
 					instant = yes
 				}
-				nav_bomber_equipment = {
+				small_plane_naval_bomber_airframe = {
 					air_attack = 0.20
 					instant = yes
 				} 
-				cv_nav_bomber_equipment = {
+				cv_small_plane_naval_bomber_airframe = {
 					air_attack = 0.20
 					instant = yes
 				} 
-				jet_small_plane_airframe = {
-					air_attack = 0.20
-					instant = yes
-				}
 				rocket_interceptor_equipment = {
 					air_attack = 0.20
 					instant = yes
@@ -965,19 +957,19 @@ ideas = {
 					air_attack = 0.30
 					instant = yes
 				}
-				heavy_small_plane_airframe = {
+				medium_plane_fighter_airframe = {
 					air_attack = 0.30
 					instant = yes
 				}
-				CAS_equipment = {
+				small_plane_cas_airframe = {
 					air_attack = 0.30
 					instant = yes
 				}
-				tac_bomber_equipment = {
+				medium_plane_airframe = {
 					air_attack = 0.30
 					instant = yes
 				}
-				strat_bomber_equipment = {
+				large_plane_airframe = {
 					air_attack = 0.30
 					instant = yes
 				}
@@ -993,22 +985,18 @@ ideas = {
 					air_attack = 0.30
 					instant = yes
 				} 
-				cv_CAS_equipment = {
+				cv_small_plane_cas_airframe = {
 					air_attack = 0.30
 					instant = yes
 				}
-				nav_bomber_equipment = {
+				small_plane_naval_bomber_airframe = {
 					air_attack = 0.30
 					instant = yes
 				} 
-				cv_nav_bomber_equipment = {
+				cv_small_plane_naval_bomber_airframe = {
 					air_attack = 0.30
 					instant = yes
 				} 
-				jet_small_plane_airframe = {
-					air_attack = 0.30
-					instant = yes
-				}
 				rocket_interceptor_equipment = {
 					air_attack = 0.30
 					instant = yes
@@ -1033,19 +1021,19 @@ ideas = {
 					air_attack = 0.40
 					instant = yes
 				}
-				heavy_small_plane_airframe = {
+				medium_plane_fighter_airframe = {
 					air_attack = 0.40
 					instant = yes
 				}
-				CAS_equipment = {
+				small_plane_cas_airframe = {
 					air_attack = 0.40
 					instant = yes
 				}
-				tac_bomber_equipment = {
+				medium_plane_airframe = {
 					air_attack = 0.40
 					instant = yes
 				}
-				strat_bomber_equipment = {
+				large_plane_airframe = {
 					air_attack = 0.40
 					instant = yes
 				}
@@ -1061,22 +1049,18 @@ ideas = {
 					air_attack = 0.40
 					instant = yes
 				} 
-				cv_CAS_equipment = {
+				cv_small_plane_cas_airframe = {
 					air_attack = 0.40
 					instant = yes
 				}
-				nav_bomber_equipment = {
+				small_plane_naval_bomber_airframe = {
 					air_attack = 0.40
 					instant = yes
 				} 
-				cv_nav_bomber_equipment = {
+				cv_small_plane_naval_bomber_airframe = {
 					air_attack = 0.40
 					instant = yes
 				} 
-				jet_small_plane_airframe = {
-					air_attack = 0.40
-					instant = yes
-				}
 				rocket_interceptor_equipment = {
 					air_attack = 0.40
 					instant = yes
@@ -1518,6 +1502,11 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1 
 			modifier = { naval_manufacturer_cost_factor = -1 }
+		}
+		free_air_designer = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { aircraft_manufacturer_cost_factor = -1 }
 		}
 	}
 }

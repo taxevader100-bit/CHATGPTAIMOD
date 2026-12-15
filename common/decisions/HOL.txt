@@ -1112,7 +1112,7 @@ HOL_gateway_to_europe_eng_category = {
 			}
 			modifier = {
 				factor = 0
-				has_completed_focus = ENG_a_change_in_course
+				always = no
 			}
 		}
 
@@ -1128,16 +1128,9 @@ HOL_gateway_to_europe_eng_category = {
 			}
 			IF = {
 				limit = {
-					INS = {
-						is_subject_of = HOL
-					}
+					always = no # removed dead tag trigger (INS)
 				}
-				INS = {
-					add_opinion_modifier = {
-						target = ROOT
-						modifier = increased_dutch_trade_opm
-					}	
-				}
+				# removed dead scope (INS)
 			}
 			add_to_variable = { var = eng_gateway_to_europe_influence value = 5 }
 			HOL = {
@@ -1338,8 +1331,8 @@ HOL_gateway_to_europe_ger_category = {
 			modifier = {
 				factor = 0
 				OR = {
-					has_completed_focus = GER_oppose_hitler
-					has_completed_focus = GER_oppose_hitler_ww
+					always = no
+					always = no
 				}
 			}
 		}
@@ -1356,16 +1349,9 @@ HOL_gateway_to_europe_ger_category = {
 			}
 			IF = {
 				limit = {
-					INS = {
-						is_subject_of = HOL
-					}
+					always = no # removed dead tag trigger (INS)
 				}
-				INS = {
-					add_opinion_modifier = {
-						target = ROOT
-						modifier = increased_dutch_trade_opm
-					}	
-				}
+				# removed dead scope (INS)
 			}
 			add_to_variable = { var = ger_gateway_to_europe_influence value = 5 }
 			HOL = {
@@ -1602,10 +1588,10 @@ HOL_gateway_to_europe_hol_category = {
 					limit = {
 						NOT = { has_dlc = "Gotterdammerung" }
 					}
-					NOT = { has_completed_focus = GER_oppose_hitler }
+					NOT = { always = no }
 				}
 				else = {
-					NOT = { has_completed_focus = GER_oppose_hitler_ww }
+					NOT = { always = no }
 				}
 			}
 		}
@@ -1855,25 +1841,11 @@ HOL_request_allied_favors = {
 		}
 
 		remove_effect = {
-			if = {
-				limit = {
-					NOT = {
-						has_dlc = "By Blood Alone"
-					}
-				}
-				add_equipment_to_stockpile = {
-				    type = fighter_equipment_1
-				    amount = 50
-				    producer = ENG
-				}
-			}
-			else = {
-				add_equipment_to_stockpile = {
-				    type = small_plane_airframe_0
-				    amount = 50
-				    producer = ENG
-				    variant_name = "Gloster Gladiator"
-				}	
+			add_equipment_to_stockpile = {
+				type = small_plane_airframe_0
+				amount = 50
+				producer = ENG
+				variant_name = "Gloster Gladiator"
 			}
 			if = {
 				limit = {
@@ -2054,7 +2026,7 @@ HOL_bernhard = {
 
 		visible = {
 			original_tag = HOL
-			has_completed_focus = HOL_the_only_man_in_the_dutch_government
+			always = no
 		}
 
 		complete_effect = {
@@ -2129,12 +2101,7 @@ political_actions = {
 				has_government = fascism
 			}
 			OR = {
-				INS = {
-					is_subject_of = HOL
-					has_autonomy_state = autonomy_integrated_puppet
-					compare_autonomy_progress_ratio < 0.6
-					has_full_control_of_state = 335
-				}
+				always = no # removed dead tag trigger (INS)
 				has_full_control_of_state = 335
 			}
 		}
@@ -2149,23 +2116,12 @@ political_actions = {
 
 		complete_effect = {
 			remove_ideas = HOL_curtail_colonial_autonomy_overlord
-			INS = {
-				hidden_effect = {
-					country_event = { id = mtg_netherlands.22 }
-				}
-			}
-			INS = {
-				every_unit_leader = {
-					set_nationality = HOL
-				}
-			}
-			annex_country = {
-			    target = INS
-			    transfer_troops = yes
-			}
+			# removed dead scope (INS)
+			# removed dead scope (INS)
+			# removed dead annex_country (INS)
 			every_state = {
 				limit = {
-					is_core_of = INS
+					always = no
 				}
 				add_compliance = 70
 			}
@@ -2186,7 +2142,7 @@ political_actions = {
 			is_in_faction_with = BEL
 			BEL = { has_government = ROOT }
 			is_in_faction_with = LUX
-			LUX = { has_government = ROOT }
+			always = no # removed dead tag trigger (LUX)
 		}
 
 		cost = 300
@@ -2195,7 +2151,7 @@ political_actions = {
 
 		visible = {
 			original_tag = HOL
-			has_completed_focus = HOL_form_the_benelux
+			always = no
 		}
 
 		complete_effect = {
@@ -2206,11 +2162,7 @@ political_actions = {
 						set_nationality = ROOT
 					}
 				}
-				LUX = {
-					every_unit_leader = {
-						set_nationality = ROOT
-					}
-				}
+				# removed dead scope (LUX)
 				every_country = {
 					limit = {
 						is_subject_of = BEL
@@ -2241,10 +2193,7 @@ political_actions = {
 				    target = BEL
 				    transfer_troops = yes
 				}
-				annex_country = {
-				    target = LUX
-				    transfer_troops = yes
-				}
+				# removed dead annex_country (LUX)
 				every_state = {
 					limit = {
 						OR = {
@@ -2259,9 +2208,7 @@ political_actions = {
 			BEL = {
 				country_event = { id = mtg_netherlands.77 days = 5 random_days = 3 }
 			}
-			LUX = {
-				country_event = { id = mtg_netherlands.77 days = 1 random_days = 3 }
-			}
+			# removed dead scope (LUX)
 		}
 	}
 

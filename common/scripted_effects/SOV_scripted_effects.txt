@@ -51,33 +51,10 @@ spawn_militia = {
 		}
 			}
 sov_begin_civil_war = {
-		UKR = {
-			transfer_state = 259
-			transfer_state = 193
-			transfer_state = 202
-			transfer_state = 203
-			add_state_core = 203
-			add_state_core = 202
-			add_state_core = 193
-			add_state_core = 259
-			
-		}
-		BLR = {
-			transfer_state = 204
-			add_state_core = 204
-		}
-		DON = {
-			transfer_state = 238
-			transfer_state = 234
-			transfer_state = 218
-			add_state_core = 218
-			add_state_core = 238
-			add_state_core = 234
-		}
-		KOM = {
-			transfer_state = 397
-			add_state_core = 397
-		}
+		# removed dead scope (UKR)
+		# removed dead scope (BLR)
+		# removed dead scope (DON)
+		# removed dead scope (KOM)
 		TRK = {
 			transfer_state = 832
 			transfer_state = 584
@@ -89,15 +66,7 @@ sov_begin_civil_war = {
 			
 		}
 		
-		KAR = {
-			transfer_state = 216
-			transfer_state = 215
-			transfer_state = 213
-			add_state_core = 216
-			add_state_core = 215
-			add_state_core = 213
-			
-		}
+		# removed dead scope (KAR)
 		if = {
 			limit = {check_variable = {SOV_civil_war_points < 15 }}
 			SOV = {
@@ -161,23 +130,9 @@ sov_begin_civil_war = {
 				
 				
 			}
-			VLA = {
-			transfer_state = 409
-			transfer_state = 408
-			add_state_core = 408
-			add_state_core = 409
-			
-		}
-		CRI = {
-			transfer_state = 137
-			add_state_core = 137
-			
-		}
-		ARM = {
-			add_state_core = 229
-			transfer_state = 230
-			transfer_state = 229
-		}
+			# removed dead scope (VLA)
+		# removed dead scope (CRI)
+		# removed dead scope (ARM)
 		}
 		if = {
 			limit = {check_variable = {SOV_civil_war_points < 7 }}
@@ -195,45 +150,22 @@ sov_begin_civil_war = {
 				transfer_state = 403
 				
 			}
-			CRI = {
-				transfer_state = 196
-			}
-			BLR = {
-				transfer_state = 206
-			}
+			# removed dead scope (CRI)
+			# removed dead scope (BLR)
 			KAZ = {
 				transfer_state = 586
 				transfer_state = 881
 			}
-			TAJ = {
-				transfer_state = 732
-				transfer_state = 405	
-			}
-			UKR = {
-				transfer_state = 201
-				transfer_state = 197
-				transfer_state = 192
-				transfer_state = 226
-			}
-			VLA = {
-				transfer_state =657
-				transfer_state =560
-				transfer_state =561
-				transfer_state =
-				
-			}
+			# removed dead scope (TAJ)
+			# removed dead scope (UKR)
+			# removed dead scope (VLA)
 			SOV = {
 			declare_war_on = {
 				target = TAJ 
                 type = annex_everything	
 			}
 			}
-			UKR = {
-				declare_war_on = {
-					target = CRI
-					type = annex_everything
-				}
-			}
+			# removed dead scope (UKR)
 		}
 		every_country = {
 			limit = {owns_state = 219}
@@ -313,39 +245,23 @@ sov_begin_civil_war = {
                 type = annex_everything	
 			}
 		}
-		UKR = {
-			spawn_militia = yes
-		}
-		BLR = {
-			spawn_militia = yes
-		}
-		CRI = {
-			spawn_militia = yes
-		}
-		DON = {
-			spawn_militia = yes
-		}
+		# removed dead scope (UKR)
+		# removed dead scope (BLR)
+		# removed dead scope (CRI)
+		# removed dead scope (DON)
 		KAZ = {
 			spawn_militia = yes
 		}
-		TAJ = {
-			spawn_militia = yes
-		}
+		# removed dead scope (TAJ)
 		TRK = {
 			spawn_militia = yes
 		}
 		SOV = {
 			spawn_militia = yes
 		}
-		VLA = {
-			spawn_militia = yes
-		}
-		KOM = {
-			spawn_militia = yes
-		}
-		KAR = {
-			spawn_militia = yes
-		}
+		# removed dead scope (VLA)
+		# removed dead scope (KOM)
+		# removed dead scope (KAR)
 		
 		
 		
@@ -3232,63 +3148,9 @@ SOV_foreign_politics_decision_cost_reduction_effect = { #Add more diplomacy vars
 }
 
 SOV_approach_sinkiang_diplomacy_effect = {
-	add_ai_strategy = {
-		type = befriend
-		id = SIK			
-		value = 15
-	}
-	add_ai_strategy = {
-		type = alliance
-		id = SIK		
-		value = 15
-	}
-	SIK = {
-		add_ai_strategy = {
-			type = befriend
-			id = SOV			
-			value = 10
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = CHI		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = PRC		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = XSM		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = SHX		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = YUN		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = GXC		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = MEN		
-			value = -5
-		}
-		add_ai_strategy = {
-			type = alliance
-			id = MIN		
-			value = -5
-		}
-	}
+	# removed dead add_ai_strategy (SIK)
+	# removed dead add_ai_strategy (SIK)
+	# removed dead scope (SIK)
 }
 
 SOV_set_appropriate_national_academy_of_sciences_flag_effect = {
@@ -4033,31 +3895,9 @@ SOV_manage_spanish_generals_exiled_in_ussr_effect = {
 				has_completed_focus = SOV_the_centre
 			}
 		}
-		ROOT = { SPR_enrique_lister = { set_nationality = SOV } }
+		# removed dead character transfer (SPR_enrique_lister)
 		SOV = {
-			SPR_enrique_lister = {
-				set_variable = { SOV.SOV_spanish_general = THIS }
-				#log = "Líster is [?SOV.SOV_spanish_general.GetName]" #Debug
-				#Líster joins the USSR as a Stalinist
-				if = {
-					limit = {
-						has_trait = trait_SPR_anti_stalinist_loyalties
-					}
-					remove_unit_leader_trait = trait_SPR_anti_stalinist_loyalties
-				}
-				if = {
-					limit = {
-						has_trait = trait_SPR_republican_loyalties
-					}
-					remove_unit_leader_trait = trait_SPR_republican_loyalties
-				}
-				if = {
-					limit = {
-						NOT = { has_trait = trait_SPR_stalinist_loyalties }
-					}
-					add_unit_leader_trait = trait_SPR_stalinist_loyalties
-				}
-			}
+			# removed dead scope (SPR_enrique_lister)
 			set_country_flag = SOV_go_go_general_flag
 		}
 	}
@@ -4069,36 +3909,15 @@ SOV_manage_spanish_generals_exiled_in_ussr_effect = {
 				OR = {
 					has_completed_focus = SOV_the_left_opposition
 					AND = {
-						has_completed_focus = SOV_the_right_opposition
-						NOT = { has_completed_focus = SOV_covert_support_for_spanish_poum }
+						always = no
+						NOT = { always = no }
 					}
 				}
 			}
 		}
-		ROOT = { SPR_valentin_gonzalez = { set_nationality = SOV } }
+		# removed dead character transfer (SPR_valentin_gonzalez)
 		SOV = {
-			SPR_valentin_gonzalez = {
-				set_variable = { SOV.SOV_spanish_general = THIS }
-				#El Campesino joins the USSR as an Anti-Stalinist
-				if = {
-					limit = {
-						has_trait = trait_SPR_republican_loyalties
-					}
-					remove_unit_leader_trait = trait_SPR_republican_loyalties
-				}
-				if = {
-					limit = {
-						has_trait = trait_SPR_stalinist_loyalties
-					}
-					remove_unit_leader_trait = trait_SPR_stalinist_loyalties
-				}
-				if = {
-					limit = {
-						NOT = { has_trait = trait_SPR_anti_stalinist_loyalties }
-					}
-					add_unit_leader_trait = trait_SPR_anti_stalinist_loyalties
-				}
-			}
+			# removed dead scope (SPR_valentin_gonzalez)
 			set_country_flag = SOV_go_go_general_flag
 		}
 	}
@@ -4107,33 +3926,12 @@ SOV_manage_spanish_generals_exiled_in_ussr_effect = {
 			ROOT = { tag = SPC }
 			SOV = {
 				has_country_flag = SOV_spanish_refugee_generals_welcome_flag
-				has_completed_focus = SOV_covert_support_for_spanish_poum
+				always = no
 			}
 		}
-		ROOT = { SPR_jose_rovira = { set_nationality = SOV } }
+		# removed dead character transfer (SPR_jose_rovira)
 		SOV = {
-			SPR_jose_rovira = {
-				set_variable = { SOV.SOV_spanish_general = THIS }
-				#Rovira joins the USSR as an Anti-Stalinist
-				if = {
-					limit = {
-						has_trait = trait_SPR_republican_loyalties
-					}
-					remove_unit_leader_trait = trait_SPR_republican_loyalties
-				}
-				if = {
-					limit = {
-						has_trait = trait_SPR_stalinist_loyalties
-					}
-					remove_unit_leader_trait = trait_SPR_stalinist_loyalties
-				}
-				if = {
-					limit = {
-						NOT = { has_trait = trait_SPR_anti_stalinist_loyalties }
-					}
-					add_unit_leader_trait = trait_SPR_anti_stalinist_loyalties
-				}
-			}
+			# removed dead scope (SPR_jose_rovira)
 			set_country_flag = SOV_go_go_general_flag
 		}
 	}
@@ -4722,90 +4520,6 @@ SOV_upgrade_appropriate_tank_designer_1_effect = {
 			add_idea = SOV_okmo_final
 		}
 	}
-
-	#mytishchy
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_1_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant
-			add_idea = SOV_mytishchy_machine_building_plant_1
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant_2
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_1_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant_2
-			add_idea = SOV_mytishchy_machine_building_plant_1_2
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant_3
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_1_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant_3
-			add_idea = SOV_mytishchy_machine_building_plant_1_3
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant_2_3
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_1_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant_2_3
-			add_idea = SOV_mytishchy_machine_building_plant_final
-		}
-	}
-
-	#KIROV
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov
-		}
-		set_country_flag = SOV_merge_tank_kirov_1_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov
-			add_idea = SOV_kirov_1
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov_2
-		}
-		set_country_flag = SOV_merge_tank_kirov_1_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov_2
-			add_idea = SOV_kirov_1_2
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov_3
-		}
-		set_country_flag = SOV_merge_tank_kirov_1_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov_3
-			add_idea = SOV_kirov_1_3
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov_2_3
-		}
-		set_country_flag = SOV_merge_tank_kirov_1_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov_2_3
-			add_idea = SOV_kirov_final
-		}
-	}
 }
 
  #######                               #####
@@ -4943,90 +4657,6 @@ SOV_upgrade_appropriate_tank_designer_2_effect = {
 			add_idea = SOV_okmo_final
 		}
 	}
-
-	#mytishchy
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_2_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant
-			add_idea = SOV_mytishchy_machine_building_plant_2
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant_1
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_2_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant_1
-			add_idea = SOV_mytishchy_machine_building_plant_1_2
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant_3
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_2_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant_3
-			add_idea = SOV_mytishchy_machine_building_plant_2_3
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant_1_3
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_2_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant_1_3
-			add_idea = SOV_mytishchy_machine_building_plant_final
-		}
-	}
-
-	#KIROV
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov
-		}
-		set_country_flag = SOV_merge_tank_kirov_2_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov
-			add_idea = SOV_kirov_2
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov_1
-		}
-		set_country_flag = SOV_merge_tank_kirov_2_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov_1
-			add_idea = SOV_kirov_1_2
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov_3
-		}
-		set_country_flag = SOV_merge_tank_kirov_2_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov_3
-			add_idea = SOV_kirov_2_3
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov_1_3
-		}
-		set_country_flag = SOV_merge_tank_kirov_2_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov_1_3
-			add_idea = SOV_kirov_final
-		}
-	}
 }
 
  #######                               #####
@@ -5162,90 +4792,6 @@ SOV_upgrade_appropriate_tank_designer_3_effect = {
 		swap_ideas = {
 			remove_idea = SOV_okmo_1_2
 			add_idea = SOV_okmo_final
-		}
-	}
-
-	#mytishchy
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_3_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant
-			add_idea = SOV_mytishchy_machine_building_plant_3
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant_1
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_3_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant_1
-			add_idea = SOV_mytishchy_machine_building_plant_1_3
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant_2
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_3_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant_2
-			add_idea = SOV_mytishchy_machine_building_plant_2_3
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_mytishchy_machine_building_plant_1_2
-		}
-		set_country_flag = SOV_merge_tank_mytishchy_3_flag
-		swap_ideas = {
-			remove_idea = SOV_mytishchy_machine_building_plant_1_2
-			add_idea = SOV_mytishchy_machine_building_plant_final
-		}
-	}
-
-	#KIROV
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov
-		}
-		set_country_flag = SOV_merge_tank_kirov_3_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov
-			add_idea = SOV_kirov_3
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov_1
-		}
-		set_country_flag = SOV_merge_tank_kirov_3_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov_1
-			add_idea = SOV_kirov_1_3
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov_2
-		}
-		set_country_flag = SOV_merge_tank_kirov_3_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov_2
-			add_idea = SOV_kirov_2_3
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = SOV_kirov_1_2
-		}
-		set_country_flag = SOV_merge_tank_kirov_3_flag
-		swap_ideas = {
-			remove_idea = SOV_kirov_1_2
-			add_idea = SOV_kirov_final
 		}
 	}
 }
@@ -7520,7 +7066,7 @@ SOV_set_up_right_opposition_militia = {
 		# More Peasant Militia if collectivization has been reversed
 		IF = {
 			limit = {
-				ROOT = { has_completed_focus = SOV_reverse_the_collectivization_process }
+				ROOT = { always = no }
 				NOT = { has_state_category = enclave }
 				NOT = { has_state_category = wasteland }
 			}
@@ -7658,7 +7204,7 @@ SOV_promote_to_country_leader_beriya = {
 			character = "SOV_lavrenty_beriya"
 			country_leader = {
 				ideology = stalinism
-				traits = { unscrupulous_orchestrator }
+				traits = {  }
 				expire = "1953.12.23.1"
 			}
 			promote_leader = yes
@@ -7669,7 +7215,7 @@ SOV_promote_to_country_leader_beriya = {
 			character = "SOV_lavrenty_beriya"
 			country_leader = {
 				ideology = stalinism
-				traits = { unscrupulous_orchestrator_no_lar }
+				traits = {  }
 				expire = "1953.12.23.1"
 			}
 			promote_leader = yes
@@ -7696,7 +7242,7 @@ SOV_promote_to_country_leader_smirnov = {
 		character = "SOV_ivan_smirnov"
 		country_leader = {
 			ideology = marxism
-			traits = { the_siberian_lenin }
+			traits = {  }
 			expire = "1965.1.1.1"
 		}
 		promote_leader = yes
@@ -7709,7 +7255,7 @@ SOV_promote_to_country_leader_bukharin = {
 		character = "SOV_nikolay_bukharin"
 		country_leader = {
 			ideology = marxism
-			traits = { defender_of_the_peasantry }
+			traits = {  }
 			expire = "1965.1.1.1"
 		}
 		promote_leader = yes
@@ -7722,7 +7268,7 @@ SOV_promote_to_country_leader_rykov = {
 		character = "SOV_aleksey_rykov"
 		country_leader = {
 			ideology = marxism
-			traits = { labor_defense_organizer }
+			traits = {  }
 			expire = "1965.1.1.1"
 		}
 		promote_leader = yes
@@ -7735,7 +7281,7 @@ SOV_promote_to_country_leader_zinovyev = {
 		character = "SOV_grigory_zinovyev"
 		country_leader = {
 			ideology = marxism
-			traits = { born_agitator }
+			traits = {  }
 			expire = "1965.1.1.1"
 		}
 		promote_leader = yes
@@ -7748,7 +7294,7 @@ SOV_promote_to_country_leader_kamenev = {
 		character = "SOV_lev_kamenev"
 		country_leader = {
 			ideology = marxism
-			traits = { the_faded_star }
+			traits = {  }
 			expire = "1965.1.1.1"
 		}
 		promote_leader = yes
@@ -8338,14 +7884,14 @@ SOV_start_civil_war = {
 			}
 		}
 		if = {
-			limit = { has_completed_focus = SOV_the_right_opposition }
+			limit = { always = no }
 			uncomplete_national_focus = { # Remove all traces of Bukharin's
 				focus = SOV_the_right_opposition
 				uncomplete_children = yes
 			}
 		}
 		if = {
-			limit = { has_completed_focus = SOV_beaten_but_not_defeated }
+			limit = { always = no }
 			uncomplete_national_focus = { # Remove all traces of exiles'
 				focus = SOV_beaten_but_not_defeated
 				uncomplete_children = yes
@@ -8645,7 +8191,7 @@ SOV_start_civil_war = {
 		# Add effects to SOS
 		IF = {
 			limit = {
-				GER = { has_completed_focus = GER_anti_soviet_pact }
+				GER = { always = no }
 			}
 			SOS = { add_opinion_modifier = { target = GER modifier = worse_pact_against_us } }
 		}
@@ -8723,7 +8269,7 @@ SOV_left_opposition_civil_war_start = {
 
 	# Check Foreign Funds
 	IF = {
-		limit = { has_completed_focus = SOV_funds_for_the_cause }
+		limit = { always = no }
 		add_timed_idea = {
 			idea = SOV_foreign_funds_idea
 			days = 365
@@ -8754,7 +8300,7 @@ SOV_right_opposition_civil_war_start = {
 
 	# Reverse the collectivisation process
 	IF = {
-		limit = { has_completed_focus = SOV_reverse_the_collectivization_process }
+		limit = { always = no }
 		add_timed_idea = {
 			idea = SOV_support_from_farmers
 			days = 365
@@ -8921,7 +8467,7 @@ SOV_exiles_civil_war_start = {
 	# Cavalry
 	IF = {
 		limit = {
-			has_completed_focus = SOV_approach_semyonov
+			always = no
 		}
 		MIN = {
 			country_event = {
@@ -9758,9 +9304,6 @@ SOV_set_up_dynamic_modifiers_civil_war = { #Used for Stalinist side in the CW
 	### Set up modifiers based on which ones have been added
 
 	# opposition Support modifier. New, appearing at the start of the Civil War
-	add_dynamic_modifier = {
-		modifier = SOV_opposition_popular_support
-	}
 	# Five Year Plan
 	IF = {
 		limit = {
@@ -9788,9 +9331,8 @@ SOV_set_up_dynamic_modifiers_civil_war = { #Used for Stalinist side in the CW
 	}
 	ELSE_IF = {
 		limit = {
-			SOV = { has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier }}
+			SOV = { always = no}
 		}
-		add_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier }
 	}
 
 	# Politburo
@@ -10863,58 +10405,48 @@ SOV_replace_stuff_based_on_ideology_effect = {
 				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier }
 			}
 			remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier }
-			add_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt }
 		}
 		else_if = {
 			limit = {
 				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier }
 			}
 			remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier }
-			add_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt }
 		}
 		else_if = {
 			limit = {
 				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier }
 			}
 			remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier }
-			add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier }
-			add_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt }
 		}
 	}
 	else = {
 		if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt }
 			add_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt }
 			add_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt }
 			add_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt }
-			add_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier }
 		}
 	}
 
@@ -10951,7 +10483,6 @@ SOV_replace_stuff_based_on_ideology_effect = {
 				has_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier }
 			}
 			remove_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier }
-			add_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier_alt }
 		}
 		else_if = {
 			limit = {
@@ -10964,9 +10495,8 @@ SOV_replace_stuff_based_on_ideology_effect = {
 	else = { #IS COMMIE -> ADD REGULAR STUFF
 		if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier_alt }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier_alt }
 			add_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier }
 		}
 		else_if = {
@@ -10985,75 +10515,55 @@ SOV_replace_stuff_based_on_ideology_effect = {
 		}
 		if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier }
-			add_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier_alt }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier }
-			add_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier_alt }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier }
-			add_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier_alt }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier }
-			add_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier_alt }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier }
-			add_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier_alt }
 		}
 	}
 	else = { #IS COMMIE -> ADD REGULAR STUFF
 		if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier_alt }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier_alt }
-			add_dynamic_modifier = { modifier = SOV_the_red_fleet_dynamic_modifier }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier_alt }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier_alt }
-			add_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_1_dynamic_modifier }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier_alt }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier_alt }
-			add_dynamic_modifier = { modifier = SOV_the_red_fleet_surface_2_dynamic_modifier }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier_alt }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier_alt }
-			add_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_1_dynamic_modifier }
 		}
 		else_if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier_alt }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier_alt }
-			add_dynamic_modifier = { modifier = SOV_the_red_fleet_submarine_2_dynamic_modifier }
 		}
 	}
 
@@ -11067,15 +10577,13 @@ SOV_replace_stuff_based_on_ideology_effect = {
 				has_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier }
 			}
 			remove_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier }
-			add_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier_alt }
 		}
 	}
 	else = { #IS COMMIE -> ADD REGULAR STUFF
 		if = {
 			limit = {
-				has_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier_alt }
+				always = no
 			}
-			remove_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier_alt }
 			add_dynamic_modifier = { modifier = SOV_the_red_army_dynamic_modifier }
 		}
 	}

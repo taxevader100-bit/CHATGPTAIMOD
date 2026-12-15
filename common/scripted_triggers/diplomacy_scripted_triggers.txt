@@ -40,7 +40,6 @@ DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
 DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
 	if = { limit = { FROM = { tag = FRA } }		FRA = {  always = no  } }	
 	if = { limit = {ROOT = { tag = EFR   } }  		EFR = {  always = no  } } 
-	if = { limit = {ROOT = { tag = ETH   } }  		ETH = {  always = no  } } 
 	# if = { limit = {ROOT = { tag = FRA   } }  			FRA = { has_country_flag = france_is_kill }  } 
 	if = { limit = {FROM = { the_geacps = yes  } } 			NOT = { ROOT = { OR = { the_axis = yes tag = SOV }  } } }
 	#if = { limit = {FROM = { tag = MIN  } } 			NOT = { ROOT = { OR = { the_axis = yes tag = SOV }  } } }

@@ -1,0 +1,138 @@
+# Restored from vanilla 1.15+ (shadowed by replace_path="common/ideas"):
+# Ideas referenced by raids and special projects in this mod.
+ideas = {
+	country = {
+		GER_eben_emael_partial_success_ns = {
+			picture = SWE_land_air_warfare
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			targeted_modifier = {
+				tag = BEL
+				river_crossing_factor_against = -0.1
+			}
+		}
+
+		GER_eben_emael_success_ns = {
+			picture = SWE_land_air_warfare
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			targeted_modifier = {
+				tag = BEL
+				river_crossing_factor_against = -0.25
+			}
+		}
+
+		special_project_consumer_costs_high = {
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_industrial_concern_1
+			modifier = {
+				consumer_goods_factor = 0.075
+			}
+		}
+
+		special_project_consumer_costs_medium = {
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_industrial_concern_1
+			modifier = {
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		special_project_consumer_costs_low = {
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_industrial_concern_1
+			modifier = {
+				consumer_goods_factor = 0.025
+			}
+		}
+
+		JAP_expel_the_barbarians = {
+			removal_cost = -1
+			allowed = {
+				original_tag = JAP
+			}
+			allowed_civil_war = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+			picture = JAP_expel_the_barbarians
+			modifier = {
+				army_claim_attack_factor = 0.15
+				army_claim_defence_factor = 0.1
+			}
+		}
+
+		umberto_idea = {
+			removal_cost = -1
+			allowed = { always = no }
+			picture = generic_king_handled
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+
+		CAN_consumer_goods_for_newfoundland = {
+			removal_cost = -1
+			allowed = { always = no }
+			picture = generic_goods_red_bonus
+			modifier = {
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		fascism_defeated = {
+			removal_cost = -1
+			allowed = { always = no }
+			picture = generic_democratic_drift_bonus
+			modifier = {
+				fascism_drift = -0.05
+			}
+		}
+
+		communism_defeated = {
+			removal_cost = -1
+			allowed = { always = no }
+			picture = generic_democratic_drift_bonus
+			modifier = {
+				communism_drift = -0.05
+			}
+		}
+
+		CZE_skoda_works = {
+			removal_cost = -1
+			allowed = {
+				original_tag = CZE
+				always = no
+			}
+			allowed_civil_war = { always = yes }
+			picture = generic_production_bonus
+			modifier = {
+				industrial_capacity_factory = 0.05
+			}
+		}
+	}
+}

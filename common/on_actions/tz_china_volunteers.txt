@@ -1,9 +1,63 @@
 on_actions = {
-	on_daily = {
+	on_weekly_GER = {
 		effect = {
 			if = {
 				limit = {
-					OR = { tag = GER tag = ITA tag = ENG tag = FRA tag = FRF tag = USA }
+					NOT = { has_idea = tz_china_volunteer_mission }
+					tz_china_volunteers_eligible = yes
+				}
+				add_ideas = tz_china_volunteer_mission
+			}
+		}
+	}
+	on_weekly_ITA = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_idea = tz_china_volunteer_mission }
+					tz_china_volunteers_eligible = yes
+				}
+				add_ideas = tz_china_volunteer_mission
+			}
+		}
+	}
+	on_weekly_ENG = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_idea = tz_china_volunteer_mission }
+					tz_china_volunteers_eligible = yes
+				}
+				add_ideas = tz_china_volunteer_mission
+			}
+		}
+	}
+	on_weekly_FRA = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_idea = tz_china_volunteer_mission }
+					tz_china_volunteers_eligible = yes
+				}
+				add_ideas = tz_china_volunteer_mission
+			}
+		}
+	}
+	on_weekly_FRF = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_idea = tz_china_volunteer_mission }
+					tz_china_volunteers_eligible = yes
+				}
+				add_ideas = tz_china_volunteer_mission
+			}
+		}
+	}
+	on_weekly_USA = {
+		effect = {
+			if = {
+				limit = {
 					NOT = { has_idea = tz_china_volunteer_mission }
 					tz_china_volunteers_eligible = yes
 				}

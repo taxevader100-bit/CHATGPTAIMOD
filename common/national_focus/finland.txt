@@ -848,7 +848,6 @@ focus = {
 				technology = advanced_medium_tank				
 				technology = improved_heavy_tank
 				technology = advanced_heavy_tank
-				technology = advanced_light_tank_a
 
 			}
 		}
@@ -991,12 +990,12 @@ focus = {
 				name = fighter_bonus
 				bonus = 1.00 
 				uses = 1
-				technology = early_fighter
-				technology = fighter1
+				technology = iw_small_airframe
+				technology = basic_small_airframe
 				technology = improved_small_airframe
-technology = improved_medium_airframe
-				technology = heavy_fighter1
-				technology = heavy_fighter2
+				technology = iw_medium_airframe
+				technology = basic_medium_airframe
+				technology = improved_medium_airframe
 			}
 
                     hidden_effect = {
@@ -1024,12 +1023,8 @@ technology = improved_medium_airframe
 				name = bomber_bonus
 				bonus = 1.00 
 				uses = 1
-				technology = medium_air1
-				technology = medium_air
-				technology = tactical_bomber1
-				technology = heavy_air
-				technology = strategic_bomber1
-				technology = strategic_bomber2
+				category = medium_air
+				category = heavy_air
 			}
 
 			hidden_effect = {
@@ -1151,7 +1146,7 @@ technology = improved_medium_airframe
 					instant_build = yes
 				}
 			}
-			set_technology = { airfield_construction = 1 }			
+			# set_technology = { airfield_construction = 1 } # not a valid tech in this mod
 		}
 	}
 

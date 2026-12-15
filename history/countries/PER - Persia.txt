@@ -1,6 +1,10 @@
 ﻿capital = 266
 
 oob = "tz_reserve_template"
+set_research_slots = 0
+add_ideas = {
+	tz_inactive_neutral
+}
 
 # Starting tech
 set_technology = {
@@ -28,14 +32,6 @@ recruit_character = PER_reza_shah_pahlavi
 	complete_national_focus = construction_effort
 	complete_national_focus = production_effort
 	
-	oob = "PER_1939"
-	if = {
-		limit = { has_dlc = "By Blood Alone" }
-			set_air_oob = "PER_1936_air_bba" #intentionally using 36 oob (No significant airforce expansion)
-		else = {
-			set_air_oob = "PER_1936_air_legacy"
-		}
-	}
 	set_technology = {
 		tech_support = 1
 		tech_recon = 1
@@ -80,7 +76,7 @@ recruit_character = PER_reza_shah_pahlavi
 	}
 }
 
-set_convoys = 10
+set_convoys = 0
 set_politics = {
 	ruling_party = neutrality
 	last_election = "1936.1.1"

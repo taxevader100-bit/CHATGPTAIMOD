@@ -249,18 +249,30 @@ NDefines.NMilitary.PLANNING_DECAY = 0.01
 NDefines.NMilitary.PLANNING_MAX = 0.15                          	-- can get more from techs
 NDefines.NMilitary.REINFORCE_CHANCE = 0.08 -- To make larger divisions more attractive
 NDefines.NMilitary.MAX_DIVISION_SUPPORT_HEIGHT = 8 -- Number of support companies allowed per division
+NDefines.NProduction.BASE_FACTORY_SPEED = 5 -- (4 unpowered / 5 powered in vanilla)
 NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 4.5 -- (4.5)
 NDefines.NProduction.BASE_FACTORY_SPEED_NAV = 3.5
 
--- Use the same industrial output regardless of coal supply.
-NDefines.NProduction.RESOURCE_TO_ENERGY_COEFFICIENT = 0
-NDefines.NProduction.BASE_ENERGY_COST = 0
-NDefines.NProduction.ENERGY_SCALING_COST_BY_FACTORY_COUNT = 0
-NDefines.NProduction.ENERGY_COST_CAP = 0
-NDefines.NProduction.ENERGY_SCALE_PER_TRADE_FACTORY_EXPORT = 0
-NDefines.NProduction.POWERED_FACTORY_SPEED = NDefines.NProduction.BASE_FACTORY_SPEED
-NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = NDefines.NProduction.BASE_FACTORY_SPEED_MIL
-NDefines.NProduction.POWERED_FACTORY_SPEED_NAV = NDefines.NProduction.BASE_FACTORY_SPEED_NAV
+-- Disable coal/energy consumption across all factories and production lines.
+NDefines.NProduction.RESOURCE_TO_ENERGY_COEFFICIENT = 1
+NDefines.NProduction.BASE_COUNTRY_ENERGY_PRODUCTION = 0.01
+NDefines.NProduction.BASE_ENERGY_COST = 0.0
+NDefines.NProduction.ENERGY_SCALING_COST_BY_FACTORY_COUNT = 0.0
+NDefines.NProduction.ENERGY_COST_CAP = 0.0
+NDefines.NProduction.ENERGY_SCALE_PER_TRADE_FACTORY_EXPORT = 0.0
+NDefines.NProduction.POWERED_FACTORY_SPEED = 5
+NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = 4.5
+NDefines.NProduction.POWERED_FACTORY_SPEED_NAV = 3.5
+NDefines.NAI.NUM_FACTORIES_IN_STATE_TO_WANT_ENERGY_REDUCTION = 99999
+NDefines.NAI.MIN_FACTORIES_TO_WANT_TO_IMPORT = {
+	0, -- oil
+	0, -- aluminium
+	0, -- rubber
+	0, -- tungsten
+	0, -- steel
+	0, -- chromium
+	99999, -- coal
+}
 
 -- 1.20: LAND_COMBAT_COLLATERAL_FACTOR (mod 0.0013 vs old vanilla 0.005, x0.26) was split; same ratio applied to both
 NDefines.NMilitary.LAND_COMBAT_COLLATERAL_FORT_FACTOR = 0.0013 -- (0.005)

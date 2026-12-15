@@ -60,7 +60,7 @@ focus_tree = {
 				popularity = 0.15
 				ideology = democratic
 			}
-			set_technology = {infantry_equipment_2 = 1}
+			set_technology = { improved_infantry_weapons = 1 }
 
 			create_equipment_variant = {
 				name = "Improved Medium Tank Chassis"
@@ -117,7 +117,8 @@ focus_tree = {
 				limit = {
 					AND = {
 						has_game_rule = { rule = canada_small_game option = CAN_SMALL_GAME_DISABLE }
-						has_start_date = 1936.1.1.13
+						has_start_date > 1936.1.1.12
+						has_start_date < 1936.1.1.14
 					}
 				}
 				custom_effect_tooltip = "Spawns additional 8 allied tanks."
