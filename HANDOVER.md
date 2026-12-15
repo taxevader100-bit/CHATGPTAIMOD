@@ -32,6 +32,7 @@ Read this first in every new session. It records the rules the owner has set for
 - **No changes to equipment**: no stat changes, equipment definitions or starting stockpiles.
 
 ### Content that must not be changed (Japan)
+- Japan can declare war on China at any time: the decision Declare War on China (`common/decisions/tz_japan_china_war_decisions.txt`, category `tz_JAP_china_war_category`, free, human-only since the AI weight is 0) declares an annex war and brings a subject Manchukuo in. Reinforce the Beijing Garrison no longer waits for 1 May 1937.
 - China war chain: `JAP_revisit_the_thirteen_demands`, `JAP_reinforce_the_beijing_garrison`, `JAP_strategic_offensives`, `JAP_reorganized_national_government`, `JAP_develop_the_chinese_resources`, `JAP_mongol_autonomous_state`.
 - The free Zero from `JAP_develop_new_fighters`.
 
