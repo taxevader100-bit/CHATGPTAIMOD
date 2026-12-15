@@ -36,6 +36,7 @@ Read this first in every new session. It records the rules the owner has set for
 - Settle the China War sets compliance to 100% in every Japan-controlled Chinese core state (owned by Japan or China, excluding Japanese cores), after the optional annexation; previously it only raised it to 15% and only if China was gone or capitulated.
 - The Marco Polo Bridge Incident debuff (`JAP_intervene_in_china_1`–`_5`) is 10 percentage points weaker at every tier: attack against China −40/−30/−20/−10/0% (was −50/−40/−30/−20/−10%), defense −15/−10/−5/0/0% (was −25/−20/−15/−10/−5%).
 - Restructuring the Industrial Conglomerates (timed spirit that blocks three later economy focuses while active) lasts 180 days instead of 360.
+- Form the Central Economic Council gives its spirit permanently (was 365 days): +10% factory output (was +5% construction speed) and −5% consumer goods.
 - Japan can declare war on China at any time: the decision Declare War on China (`common/decisions/tz_japan_china_war_decisions.txt`, category `tz_JAP_china_war_category`, free, human-only since the AI weight is 0) declares an annex war and brings a subject Manchukuo in. Reinforce the Beijing Garrison no longer waits for 1 May 1937.
 - China war chain: `JAP_revisit_the_thirteen_demands`, `JAP_reinforce_the_beijing_garrison`, `JAP_strategic_offensives`, `JAP_reorganized_national_government`, `JAP_develop_the_chinese_resources`, `JAP_mongol_autonomous_state`.
 - The free Zero from `JAP_develop_new_fighters`.
