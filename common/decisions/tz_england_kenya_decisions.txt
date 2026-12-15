@@ -1,0 +1,36 @@
+tz_ENG_kenya_category = {
+	tz_ENG_restore_control_of_kenya = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = ENG }
+		cost = 25
+		highlight_states = {
+			highlight_state_targets = {
+				state = 547
+				state = 343
+				state = 339
+			}
+		}
+		visible = {
+			OR = { 547 = { is_owned_by = SWE } 343 = { is_owned_by = SWE } 339 = { is_owned_by = SWE } }
+		}
+		available = {
+			has_capitulated = no
+		}
+		fire_only_once = yes
+		complete_effect = {
+			if = {
+				limit = { 547 = { is_owned_by = SWE } }
+				transfer_state = 547
+			}
+			if = {
+				limit = { 343 = { is_owned_by = SWE } }
+				transfer_state = 343
+			}
+			if = {
+				limit = { 339 = { is_owned_by = SWE } }
+				transfer_state = 339
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
