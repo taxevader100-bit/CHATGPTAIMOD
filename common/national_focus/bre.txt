@@ -132,22 +132,14 @@ focus_tree = {
 
 		completion_reward = {
 			if = {
-				limit = { has_idea = AST_great_depression_1 }
-				remove_ideas = AST_great_depression_1
-				add_ideas = AST_all_in
-			}
-			if = {
-				limit = { has_idea = AST_great_depression_2 }
-				remove_ideas = AST_great_depression_2
-				add_ideas = AST_all_in
-				
-			}
-			if = {
-				limit = { has_idea = AST_great_depression_3 }
+				limit = { has_idea = AST_tz_great_depression_3 }
 				swap_ideas = {
-					remove_idea = AST_great_depression_3
+					remove_idea = AST_tz_great_depression_3
 					add_idea = AST_all_in
 				}
+			}
+			else = {
+				add_ideas = AST_all_in
 			}
 		}
 	}
@@ -194,10 +186,12 @@ focus_tree = {
 		continue_if_invalid = yes
 		available_if_capitulated = yes
 
+		bypass = { NOT = { has_idea = AST_tz_great_depression_1 } }
+
 		completion_reward = {
 			swap_ideas = {
-				remove_idea = AST_great_depression_1
-				add_idea = AST_great_depression_2
+				remove_idea = AST_tz_great_depression_1
+				add_idea = AST_tz_great_depression_2
 			}
 		}
 	}
@@ -220,10 +214,15 @@ focus_tree = {
 		continue_if_invalid = yes
 		available_if_capitulated = yes
 
+		bypass = {
+			NOT = { has_idea = AST_tz_great_depression_1 }
+			NOT = { has_idea = AST_tz_great_depression_2 }
+		}
+
 		completion_reward = {
 			swap_ideas = {
-				remove_idea = AST_great_depression_2
-				add_idea = AST_great_depression_3
+				remove_idea = AST_tz_great_depression_2
+				add_idea = AST_tz_great_depression_3
 			}
 		}
 	}
