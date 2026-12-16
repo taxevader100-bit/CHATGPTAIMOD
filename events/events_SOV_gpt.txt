@@ -604,40 +604,6 @@ country_event = {
 }
 
 # Xi'an Incident
-country_event = {
-	id = soviet.18
-	title = soviet.18.t
-	desc = soviet.18.d
-	picture = GFX_report_event_china_politicians_captured
-	
-	trigger = {
-		date > 1936.11.1
-		tag = CHI
-		has_opinion_modifier = hostile_status
-		NOT = { has_dlc = "Waking the Tiger" }
-	}
-
-	fire_only_once = yes
-
-	mean_time_to_happen = {
-		days = 50
-	}
-	
-	# Enter negotiations with Communist China
-	option = {
-		name = soviet.18.a
-		# removed dead scope (PRC)
-	}
-
-	# Refuse to negotiate
-	option = {
-		name = soviet.18.b
-		#SOV = { country_event = { id = soviet.20 days = 1 } }
-		ai_chance = { factor = 0 }
-		set_global_flag = CHI_no_national_front_flag
-		custom_effect_tooltip = CHI_no_united_front
-	}
-}
 
 # Xi'an Incident - Communist China
 country_event = {
@@ -2660,8 +2626,6 @@ country_event = {
 # NSB Soviet Events
 ###########################
 
-
-
 #########################
 ### INTRO TO PARANOIA ###
 #########################
@@ -4520,8 +4484,6 @@ country_event = {
 		SOV_clean_purge_targets_effect = yes
 	}
 }
-
-
 
 ########  ########   #######  ########     ###     ######      ###    ##    ## ########     ###    
 ##     ## ##     ## ##     ## ##     ##   ## ##   ##    ##    ## ##   ###   ## ##     ##   ## ##   
@@ -9907,8 +9869,6 @@ country_event = {
 	}
 }
 
-
-
 # SOV builds a National Academy of Sciences in our country
 country_event = {
 	id = NSB_soviet_academy_of_sciences.1
@@ -10055,8 +10015,6 @@ country_event = {
 	}
 }
 
-
-
 ######################
 ######## MISC ########
 ######################
@@ -10085,8 +10043,6 @@ country_event = {
 		}
 	}
 }
-
-
 
 ###################
 ##### COMECON #####
@@ -10417,8 +10373,6 @@ country_event = {
 	}
 }
 
-
-
 ############################################################################################
 
 ### #  # ###      ##  ##  #   # ### ### ###      ##  ### #   # ### #       #   #  ##  ###  
@@ -10428,8 +10382,6 @@ country_event = {
  #  #  # ###     ##   ##    #   ### ###  #       ##  ###   #   ### ###      # #  #  # #  # 
 
 ############################################################################################
-
-
 
 # Thus it begins - Left Opposition Civil War Start
 country_event = {
@@ -10677,9 +10629,6 @@ country_event = {
 			SOV_left_opposition_civil_war_start = yes 	
 		}
 	}
-
-
-
 
 	
 
@@ -15289,94 +15238,10 @@ country_event = {
 }
 
 # Event for Japan: Russia's rebuilding Far Eastern Fleet infrastructure
-country_event = {
-	id = NSB_soviet_fascist_tsarist.11
-	title = NSB_soviet_fascist_tsarist.11.t
-	desc = NSB_soviet_fascist_tsarist.11.desc
-	picture = GFX_report_event_usa_heavy_cruiser
-
-	trigger = {
-		original_tag = JAP
-		NOT = { 
-			SOV = {
-				always = no
-			}
-		}
-		SOV = {
-			focus_progress = {
-				focus = SOV_rebuild_the_far_eastern_fleet
-				progress > 0.33
-			}
-		}
-	}
-
-	mean_time_to_happen = {
-		days = 2
-	}
-
-	# Concerning!
-	option = {
-		name = NSB_soviet_fascist_tsarist.11.a
-	}
-}
 
 # Event for Japan: Russia's digging up the past
-country_event = {
-	id = NSB_soviet_fascist_tsarist.12
-	title = NSB_soviet_fascist_tsarist.12.t
-	desc = NSB_soviet_fascist_tsarist.12.desc
-	picture = GFX_report_event_fascist_speech
-
-	trigger = {
-		original_tag = SOV
-		NOT = { always = no }
-		focus_progress = {
-			focus = SOV_memories_of_1905
-			progress > 0.33
-		}
-	}
-
-	mean_time_to_happen = {
-		days = 2
-	}
-
-	# They're coming for us!
-	option = {
-		name = NSB_soviet_fascist_tsarist.12.a
-	}
-}
 
 # Event for USA: Russia's building military infrastructure facing Alaska
-country_event = {
-	id = NSB_soviet_fascist_tsarist.13
-	title = NSB_soviet_fascist_tsarist.13.t
-	desc = NSB_soviet_fascist_tsarist.13.desc
-	picture = GFX_report_event_soviet_tanks
-
-	trigger = {
-		original_tag = USA
-		NOT = { 
-			SOV = {
-				always = no
-			}
-		}
-		SOV = {
-			focus_progress = {
-				focus = SOV_eastern_expansion
-				progress > 0.33
-			}
-		}
-	}
-
-	mean_time_to_happen = {
-		days = 2
-	}
-
-	# They're coming for us!
-	option = {
-		name = NSB_soviet_fascist_tsarist.13.a
-	}
-}
 
 
 # Event for Russia: coronation of Tsar Vladimir I

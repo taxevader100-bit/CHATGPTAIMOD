@@ -211,7 +211,7 @@ NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 4.3
 NDefines.NOperatives.AGENCY_CREATION_DAYS = 9999			
 NDefines.NOperatives.AGENCY_CREATION_FACTORIES = 9999
 NDefines.NDiplomacy.EMBARGO_COST = 9999
-NDefines.NIndustrialOrganisation.DESIGN_TEAM_CHANGE_XP_COST = 1
+NDefines.NIndustrialOrganisation.DESIGN_TEAM_CHANGE_XP_COST = 0
 ------ Recently Added -----
 -- NDefines.NMilitary.FUEL_FLOW_PENALTY_FOR_SUPPLY_CHUNK_EDGE_RATIO = 0.25 --snaking 
 NDefines.NProduction.FLOATING_HARBOR_MAX_NAV_FACTORIES_PER_LINE = 300
@@ -1151,4 +1151,7 @@ NDefines.NCountry.INTERPOLATED_FRONT_STEPS_SHORT = 1                -- vanilla 2
 NDefines.NGame.TRADE_ROUTE_RECALCULATE_FREQUENCY_DAYS = 90          -- vanilla 45
 NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 4                            -- down from 12 (savegame/memory perf)
 NDefines.NNavy.NAVAL_COMBAT_RESULT_TIMEOUT_YEARS = 0.5              -- down from 2 (savegame/memory perf)
-NDefines.NNavy.CONVOY_LOSS_HISTORY_TIMEOUT_MONTHS = 6               -- down from 24 (savegame/memory perf)
+NDefines.NNavy.CONVOY_LOSS_HISTORY_TIMEOUT_MONTHS = 3               -- down from 24 (savegame/memory perf)
+NDefines.NMilitary.REINFORCEMENT_REQUEST_DAYS_FREQUENCY = 10        -- vanilla 7 (fewer reinforcement scans)
+NDefines.NMilitary.REINFORCEMENT_REQUEST_MAX_WAITING_DAYS = 20      -- vanilla 14
+NDefines_Graphics.NGraphics.WEATHER_DISTANCE_CUTOFF = 50            -- cuts weather rendering overhead

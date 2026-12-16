@@ -2047,40 +2047,6 @@ HOL_bernhard = {
 		}
 	}
 
-	HOL_pursue_diplomatic_grievances = {
-
-		icon = generic_army_support
-
-		allowed = {
-			always = no 
-		}
-
-		available = {
-		}
-
-		cost = 100
-
-		fire_only_once = yes
-
-		target_trigger = {
-			
-		}
-
-		visible = {
-			FROM = {
-				exists = yes
-				has_country_flag = HOL_bernhard_row_target
-			}
-		}
-
-		complete_effect = {
-			FROM = {
-				country_event = { id = mtg_netherlands.60 hours = 6 }
-				clr_country_flag = HOL_bernhard_row_target
-			}
-			custom_effect_tooltip = HOL_pursue_diplomatic_grievances_tt
-		}
-	}
 
 }
 
