@@ -111,7 +111,8 @@ focus_tree = {
 				popularity = 0.05
 			}
 			add_political_power = 30
-			
+			add_stability = 0.02
+
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = AST_billy_hughes
@@ -189,40 +190,7 @@ focus_tree = {
 		cost = 5
 
 		available = {
-
-			JAP = { 
-				OR = {
-					exists = no
-					AND = {
-						has_opinion = {
-							target = ROOT 
-							value > 14
-						}
-						NOT = {
-							has_war_with = ROOT
-							has_non_aggression_pact_with = ROOT
-						} 
-					}
-				}	
-			}
-
-
-			CHI = { 
-				OR = {
-					exists = no
-					AND = {
-						has_opinion = {
-							target = ROOT 
-							value > 14
-						}
-						NOT = {
-							has_war_with = ROOT
-							has_non_aggression_pact_with = ROOT
-						} 
-					}
-				}
-			}
-
+			# was: Japan and China opinion > 14, no war and no existing non-aggression pact (removed)
 		}
 
 		bypass = {
@@ -232,6 +200,14 @@ focus_tree = {
 	
 		completion_reward = {
 			add_political_power = 45
+			add_stability = 0.03
+			IF = { # Pacific cooperation with the Philippines
+				limit = { country_exists = PHI }
+				PHI = {
+					add_political_power = 30
+					add_stability = 0.03
+				}
+			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			JAP = { country_event = { id = AST_diplomatic_events.1 days = 7  random_days = 7 } }
 			CHI = { country_event = { id = AST_diplomatic_events.1 days = 7 random_days = 7 } }
@@ -327,6 +303,7 @@ focus_tree = {
 	
 		completion_reward = {
 			add_political_power = 45
+			add_stability = 0.03
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			custom_effect_tooltip = available_political_advisor
@@ -358,10 +335,7 @@ focus_tree = {
 		cost = 10
 
 		available = {
-			OR = {
-				has_non_aggression_pact_with = JAP
-				has_non_aggression_pact_with = CHI
-			}
+			# was: non-aggression pact with Japan or China (removed; the pact-based factory rewards below still need one)
 		}
 
 		bypass = {
@@ -370,8 +344,17 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.02
+			IF = { # Pacific cooperation with the Philippines
+				limit = { country_exists = PHI }
+				PHI = {
+					add_political_power = 50
+					add_stability = 0.03
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 
-	
 			IF = {
 				limit = {
 					has_non_aggression_pact_with = JAP
@@ -502,15 +485,16 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			has_stability > 0.75
+			has_stability > 0.70
 		}
 
 		bypass = {
 		}
 
 		available_if_capitulated = no
-	
-		completion_reward = { 
+
+		completion_reward = {
+			add_stability = 0.02
 			country_event = { id = AST_political_events.1 hours = 3 }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = possible_outcomes_tt
@@ -3249,8 +3233,9 @@ focus_tree = {
 	
 		completion_reward = {
 
+			add_stability = 0.03
 			custom_effect_tooltip = generic_skip_one_line_tt
-			AST_democratic_votes_increase_5_effect = yes		
+			AST_democratic_votes_increase_5_effect = yes
 		
 			if = { limit = { has_idea = AST_tz_great_depression_1 } swap_ideas = { remove_idea = AST_tz_great_depression_1 add_idea = AST_tz_great_depression_2 } }
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -4915,9 +4900,17 @@ focus = {
 			add_to_variable = { AST_australian_military_forces_spirit_army_core_defence_factor = 0.025 tooltip = army_core_defence_factor_tt }
 
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = AST_citizen_army_spirit_tt
-			add_to_variable = { AST_citizen_army_spirit_army_non_core_attack_factor = 0.05 tooltip = army_non_core_attack_factor_tt }
-			add_to_variable = { AST_citizen_army_spirit_army_non_core_defence_factor = 0.05 tooltip = army_non_core_defence_factor_tt }
+			IF = {
+				limit = { has_dynamic_modifier = { modifier = AST_citizen_army_spirit } }
+				custom_effect_tooltip = AST_citizen_army_spirit_tt
+				add_to_variable = { AST_citizen_army_spirit_army_non_core_attack_factor = 0.05 tooltip = army_non_core_attack_factor_tt }
+				add_to_variable = { AST_citizen_army_spirit_army_non_core_defence_factor = 0.05 tooltip = army_non_core_defence_factor_tt }
+			}
+			ELSE = { # Citizen Army already abolished (Armoured Corps path)
+				custom_effect_tooltip = AST_australian_military_forces_spirit_tt
+				add_to_variable = { AST_australian_military_forces_spirit_army_non_core_attack_factor = 0.05 tooltip = army_non_core_attack_factor_tt }
+				add_to_variable = { AST_australian_military_forces_spirit_army_non_core_defence_factor = 0.05 tooltip = army_non_core_defence_factor_tt }
+			}
 		}
 
 		search_filters = {  }
@@ -5410,8 +5403,14 @@ focus = {
 		available_if_capitulated = no
 	
 		completion_reward = {
-			remove_dynamic_modifier = {
-				modifier = AST_citizen_army_spirit
+			IF = {
+				limit = { has_dynamic_modifier = { modifier = AST_citizen_army_spirit } }
+				remove_dynamic_modifier = { modifier = AST_citizen_army_spirit }
+			}
+			ELSE = { # Citizen Army already abolished (Armoured Corps path)
+				custom_effect_tooltip = AST_australian_military_forces_spirit_tt
+				add_to_variable = { AST_australian_military_forces_spirit_army_non_core_attack_factor = 0.05 tooltip = army_non_core_attack_factor_tt }
+				add_to_variable = { AST_australian_military_forces_spirit_army_non_core_defence_factor = 0.05 tooltip = army_non_core_defence_factor_tt }
 			}
 			army_experience = 25
 		}
@@ -6828,6 +6827,12 @@ focus = {
 		available_if_capitulated = no
 
 		completion_reward = {
+			# An expeditionary armoured force: the Citizen Army restrictions on overseas service end here
+			IF = {
+				limit = { has_dynamic_modifier = { modifier = AST_citizen_army_spirit } }
+				remove_dynamic_modifier = { modifier = AST_citizen_army_spirit }
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
 			AST_add_or_modify_desert_rats_spirit = yes
 			add_to_variable = { AST_desert_rats_army_armor_speed_factor = 0.05 tooltip = army_armor_speed_factor_tt }
 			random_owned_controlled_state = {
