@@ -1,0 +1,103 @@
+add_namespace = hungary
+add_namespace = DOD_hungary
+
+# === From Hungary.txt ===
+###########################
+# Hungarian Events
+###########################
+
+
+country_event = {
+	id = hungary.2
+	title = hungary.2.t
+	desc = hungary.2.d
+	picture = GFX_report_event_second_vienna_award_pact
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = hungary.999.a
+		if = { limit = { country_exists = HUN }
+			ROM = { add_ideas = rom_refugees }
+			HUN = { transfer_state = 76 }
+			76 = { add_manpower = -250000 }
+			84 = { add_manpower = 150000 }
+			83 = { add_manpower = 100000 }
+		}
+		
+		hidden_effect = {
+			 76 = { add_extra_state_shared_building_slots = 8 }
+			 set_province_name = { id = 9670 name = "Marosvásárhely" }
+			 set_province_name = { id = 6711 name = "Kolozsvár" }
+			 set_province_name = { id = 3696 name = "Nagyvárad" }
+			 76 = { set_compliance = 80 }
+		}
+	}
+}
+
+# === From DOD_Hungary.txt ===
+###########################
+# Hungarian Events
+###########################
+
+
+#Demand Southern Slovakia event chain - initial event for CZE or SLO, depending on time frame
+country_event = {
+	id = DOD_hungary.80
+	title = DOD_hungary.80.t
+	desc = DOD_hungary.80.desc 
+	picture = GFX_report_event_generic_rally2
+	
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			news_event = { id = news.303 }
+		}
+	}
+	option = {# fold
+		name = DOD_hungary.80.a
+		ai_chance = {
+			factor = 75
+		}
+		HUN = { country_event = DOD_hungary.81 } 
+		hidden_effect = {
+			news_event = { id = news.304 days = 1 }
+		}
+		
+	}
+}
+
+#Demand Southern Slovakia event chain - CZE/SLO folds
+country_event = {
+	id = DOD_hungary.81
+	title = DOD_hungary.81.t
+	desc = DOD_hungary.81.desc 
+	picture = GFX_report_event_german_polish_border
+	
+	is_triggered_only = yes
+
+	option = {# great
+		name = DOD_hungary.81.a
+		
+	}
+}
+
+#Demand Southern Slovakia event chain - CZE left to hang
+country_event = {
+	id = DOD_hungary.86
+	title = DOD_hungary.86.t
+	desc = DOD_hungary.86.desc 
+	picture = GFX_report_event_hitler_croatia_handshake
+	
+	is_triggered_only = yes
+
+	option = {# fold
+		name = DOD_hungary.86.a
+		ai_chance = {
+			factor = 90
+		}
+		HUN = { country_event = DOD_hungary.81 }
+		add_opinion_modifier = { target = FROM modifier = western_betrayal }
+	}
+}
+

@@ -1,0 +1,893 @@
+defined_text = { # global
+	name = croatiaDesc
+	text = {
+		trigger = {
+			has_global_flag = HUN_cro
+		}
+		localization_key = hunCro
+	}
+	text = {
+		trigger = {
+			has_global_flag = ITA_cro
+		}
+		localization_key = itaCro
+	}
+	text = {
+		trigger = {
+			has_global_flag = cro_tie
+		}
+		localization_key = croTie
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = croUn
+	}
+}
+defined_text = { # global
+	name = serbiaDesc
+	text = {
+		trigger = {
+			has_global_flag = BUL_ser
+		}
+		localization_key = bulSer
+	}
+	text = {
+		trigger = {
+			has_global_flag = ITA_ser
+		}
+		localization_key = itaSer
+	}
+	text = {
+		trigger = {
+			has_global_flag = SER_tie
+		}
+		localization_key = serTie
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = setUn
+	}
+}
+defined_text = { # global
+	name = resourcesDesc
+	text = {
+		trigger = {
+			has_global_flag = GER_control_resources
+		}
+		localization_key = resGer
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = resBal
+	}
+}
+defined_text = { # global
+	name = greeceDesc
+	text = {
+		trigger = {
+			has_global_flag = ITA_gre
+		}
+		localization_key = greIta
+	}
+	text = {
+		trigger = {
+			has_global_flag = ITA_partial_gre
+		}
+		localization_key = greParIta
+	}
+	text = {
+		trigger = {
+			has_global_flag = BUL_gre
+		}
+		localization_key = greBul
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = greUn
+	}
+}
+defined_text = { # global
+	name = dobrujaDesc
+	text = {
+		trigger = {
+			has_global_flag = ROM_dob
+		}
+		localization_key = dobRom
+	}
+	text = {
+		trigger = {
+			has_global_flag = ROM_part_dob
+		}
+		localization_key = dobParRom
+	}
+	text = {
+		trigger = {
+			has_global_flag = BUL_dob
+		}
+		localization_key = dobBul
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = dobUn
+	}
+}
+defined_text = { # global
+	name = transDesc
+	text = {
+		trigger = {
+			has_global_flag = HUN_tra
+		}
+		localization_key = traHun
+	}
+	text = {
+		trigger = {
+			has_global_flag = HUN_part_tra
+		}
+		localization_key = traParHun
+	}
+	text = {
+		trigger = {
+			has_global_flag = HUN_part_s_tra
+		}
+		localization_key = traParSHun
+	}
+	text = {
+		trigger = {
+			has_global_flag = ROM_hold
+		}
+		localization_key = traRom
+	}
+	text = {
+		trigger = {
+			has_global_flag = ROM_push
+		}
+		localization_key = traPRom
+	}
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = traUn
+	}
+}
+defined_text = { # global
+	name = gainDesc
+	text = {
+		trigger = {
+			always = yes
+		}
+		localization_key = gainLoc
+	}
+}
+
+# === Merged from horsttool_localisation.txt ===
+
+defined_text = { # global
+	name = transfer_states_tooltip
+
+	text = {
+		trigger = {
+			has_country_flag = transfer_enabled
+		}
+		localization_key = transfer_states_off
+	}
+	text = {
+		localization_key = transfer_states_on
+	}
+}
+
+defined_text = { # global
+	name = tzarmod_tool_tt
+
+	text = {
+		trigger = {
+			has_country_flag = transfer_enabled
+		}
+		localization_key = tzarmod_states_off
+	}
+	text = {
+		localization_key = tzarmod_states_on
+	}
+}
+
+defined_text = { # global
+	name = ST_TOOLTIP
+
+	text = {
+		trigger = {
+			has_country_flag = transfer_enabled
+		}
+		localization_key = ST_TOOLTIP_off
+	}
+	text = {
+		localization_key = ST_TOOLTIP_on
+	}
+}
+
+defined_text = { # global
+	name = mark_status
+
+	text = {
+		trigger = {
+			has_state_flag = marked_for_transfer
+		}
+		localization_key = mark_status_marked
+	}
+	text = {
+		localization_key = mark_status_unmarked
+	}
+}
+defined_text = { # global
+	name = cheat_selected
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=0}
+			NOT={Root={has_country_flag=cheating}}
+		}
+		localization_key = CHEAT_SELECT
+	}
+	text = {
+		trigger = {
+			OR={check_variable = {Root.selected_cheat=1}
+				Root={has_country_flag=cheating}}
+		}
+		localization_key = CHEAT1
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=2}
+		}
+		localization_key = CHEAT2
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=3}
+		}
+		localization_key = CHEAT3
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=4}
+		}
+		localization_key = CHEAT4
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=5}
+		}
+		localization_key = CHEAT5
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=6}
+		}
+		localization_key = CHEAT6
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=7}
+		}
+		localization_key = CHEAT7
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=8}
+		}
+		localization_key = CHEAT8
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=9}
+		}
+		localization_key = CHEAT9
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=10}
+		}
+		localization_key = CHEAT10
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=11}
+		}
+		localization_key = CHEAT11
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=12}
+		}
+		localization_key = CHEAT12
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheat=13}
+		}
+		localization_key = CHEAT13
+	}
+}
+defined_text = { # global
+	name = cheattz_selected
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheatz=0}
+			NOT={Root={has_country_flag=cheating_tz}}
+		}
+		localization_key = CHEAT_SELECT
+	}
+	text = {
+		trigger = {
+			OR={check_variable = {Root.selected_cheatz=1}
+				Root={has_country_flag=cheating_tz}}
+		}
+		localization_key = CHEAT_TZ1
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheatz=2}
+		}
+		localization_key = CHEAT_TZ2
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheatz=3}
+		}
+		localization_key = CHEAT_TZ3
+	}
+	text = {
+		trigger = {
+			check_variable = {Root.selected_cheatz=4}
+		}
+		localization_key = CHEAT_TZ4
+	}
+}
+
+# === Merged from Super_Event_Scripted_Loc.txt ===
+defined_text = {
+	name = GetTZGDUSuperTitle
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 1 } }
+		localization_key = tz_gdu_super_anschluss_title
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 2 } }
+		localization_key = tz_gdu_super_armament_title
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 3 } }
+		localization_key = tz_gdu_super_czechoslovakia_title
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 4 } }
+		localization_key = tz_gdu_super_china_title
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 5 } }
+		localization_key = tz_gdu_super_armistice_title
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 6 } }
+		localization_key = tz_gdu_super_pacific_title
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 7 } }
+		localization_key = tz_gdu_super_barbarossa_title
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 8 } }
+		localization_key = tz_gdu_super_ww2_title
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 9 } }
+		localization_key = tz_gdu_super_egypt_title
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 10 } }
+		localization_key = tz_gdu_super_sudetenland_title
+	}
+}
+
+defined_text = {
+	name = GetTZGDUSuperBody
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 1 } }
+		localization_key = tz_gdu_super_anschluss_body
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 2 } }
+		localization_key = tz_gdu_super_armament_body
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 3 } }
+		localization_key = tz_gdu_super_czechoslovakia_body
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 4 } }
+		localization_key = tz_gdu_super_china_body
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 5 } }
+		localization_key = tz_gdu_super_armistice_body
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 6 } }
+		localization_key = tz_gdu_super_pacific_body
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 7 } }
+		localization_key = tz_gdu_super_barbarossa_body
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 8 } }
+		localization_key = tz_gdu_super_ww2_body
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 9 } }
+		localization_key = tz_gdu_super_egypt_body
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 10 } }
+		localization_key = tz_gdu_super_sudetenland_body
+	}
+}
+
+defined_text = {
+	name = GetTZGDUSuperRemark
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 1 } }
+		localization_key = tz_gdu_super_anschluss_remark
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 2 } }
+		localization_key = tz_gdu_super_armament_remark
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 3 } }
+		localization_key = tz_gdu_super_czechoslovakia_remark
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 4 } }
+		localization_key = tz_gdu_super_china_remark
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 5 } }
+		localization_key = tz_gdu_super_armistice_remark
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 6 } }
+		localization_key = tz_gdu_super_pacific_remark
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 7 } }
+		localization_key = tz_gdu_super_barbarossa_remark
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 8 } }
+		localization_key = tz_gdu_super_ww2_remark
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 9 } }
+		localization_key = tz_gdu_super_egypt_remark
+	}
+	text = {
+		trigger = { check_variable = { tz_gdu_super_current = 10 } }
+		localization_key = tz_gdu_super_sudetenland_remark
+	}
+}
+
+# === Merged from topbarresources.txt ===
+
+
+defined_text = { # global
+	name = steel_text
+	text = {
+		trigger = {
+			check_variable = {resource_imported@steel>0}
+			check_variable = {resource@steel>resource_imported@steel}
+		}
+		localization_key = steel_yellow_tt
+	}
+	text = {
+		trigger = {
+			always=yes
+		}
+		localization_key = steel_green_tt
+	}
+
+
+}
+defined_text = { # global
+	name = rubber_text
+	text = {
+		trigger = {
+			check_variable = {resource_imported@rubber>0}
+			check_variable = {resource@rubber>resource_imported@rubber}
+		}
+		localization_key = rubber_yellow_tt
+	}
+	text = {
+		trigger = {
+			always=yes
+		}
+		localization_key = rubber_green_tt
+	}
+
+
+}
+defined_text = { # global
+	name = aluminium_text
+	text = {
+		trigger = {
+			check_variable = {resource_imported@aluminium>0}
+			check_variable = {resource@aluminium>resource_imported@aluminium}
+		}
+		localization_key = aluminium_yellow_tt
+	}
+	text = {
+		trigger = {
+			always=yes
+		}
+		localization_key = aluminium_green_tt
+	}
+
+
+}
+defined_text = { # global
+	name = tungsten_text
+	text = {
+		trigger = {
+			check_variable = {resource_imported@tungsten>0}
+			check_variable = {resource@tungsten>resource_imported@tungsten}
+		}
+		localization_key = tungsten_yellow_tt
+	}
+	text = {
+		trigger = {
+			always=yes
+		}
+		localization_key = tungsten_green_tt
+	}
+
+
+}
+defined_text = { # global
+	name = chromium_text
+	text = {
+		trigger = {
+			check_variable = {resource_imported@chromium>0}
+			check_variable = {resource@chromium>resource_imported@chromium}
+		}
+		localization_key = chromium_yellow_tt
+	}
+	text = {
+		trigger = {
+			always=yes
+		}
+		localization_key = chromium_green_tt
+	}
+
+
+}
+
+# === Merged from tz_cons_speed_loc.txt ===
+# Dynamic construction speed labels for Shared Buildings slots 2..10
+# Matches exact item order in common/buildings/00_buildings.txt:
+#   Always: arms_factory(0), industrial_complex(1), [O1 stronghold], dockyard, [O2 synth],
+#           fuel_silo, [O3 mega_gun], rocket_site, [O4 nuke], [O5 heavy_water], [O6 comm_nuke], convert_ic
+
+defined_text = {
+	name = GetSharedSlot2Speed
+	text = {
+		trigger = { tz_has_stronghold_network = yes }
+		localization_key = tz_cons_speed_stronghold_network
+	}
+	text = {
+		localization_key = tz_cons_speed_dockyard
+	}
+}
+
+defined_text = {
+	name = GetSharedSlot3Speed
+	text = {
+		trigger = { tz_has_stronghold_network = yes }
+		localization_key = tz_cons_speed_dockyard
+	}
+	text = {
+		trigger = { tz_has_synth = yes }
+		localization_key = tz_cons_speed_synthetic_refinery
+	}
+	text = {
+		localization_key = tz_cons_speed_fuel_silo
+	}
+}
+
+defined_text = {
+	name = GetSharedSlot4Speed
+	text = {
+		trigger = {
+			tz_has_stronghold_network = yes
+			tz_has_synth = yes
+		}
+		localization_key = tz_cons_speed_synthetic_refinery
+	}
+	text = {
+		trigger = {
+			OR = {
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+			}
+		}
+		localization_key = tz_cons_speed_fuel_silo
+	}
+	text = {
+		trigger = { tz_has_mega_gun = yes }
+		localization_key = tz_cons_speed_mega_gun_emplacement
+	}
+	text = {
+		localization_key = tz_cons_speed_rocket_site
+	}
+}
+
+defined_text = {
+	name = GetSharedSlot5Speed
+	text = {
+		trigger = {
+			tz_has_stronghold_network = yes
+			tz_has_synth = yes
+		}
+		localization_key = tz_cons_speed_fuel_silo
+	}
+	text = {
+		trigger = {
+			tz_has_mega_gun = yes
+			OR = {
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+			}
+		}
+		localization_key = tz_cons_speed_mega_gun_emplacement
+	}
+	text = {
+		trigger = {
+			OR = {
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+				tz_has_mega_gun = yes
+			}
+		}
+		localization_key = tz_cons_speed_rocket_site
+	}
+	text = {
+		trigger = { tz_has_nuke_reactor = yes }
+		localization_key = tz_cons_speed_nuclear_reactor
+	}
+	text = {
+		trigger = { tz_has_heavy_water_reactor = yes }
+		localization_key = tz_cons_speed_nuclear_reactor_heavy_water
+	}
+	text = {
+		trigger = { tz_has_comm_reactor = yes }
+		localization_key = tz_cons_speed_commercial_nuclear_reactor
+	}
+	text = {
+		localization_key = tz_cons_speed_empty
+	}
+}
+
+defined_text = {
+	name = GetSharedSlot6Speed
+	text = {
+		trigger = {
+			tz_has_stronghold_network = yes
+			tz_has_synth = yes
+			tz_has_mega_gun = yes
+		}
+		localization_key = tz_cons_speed_mega_gun_emplacement
+	}
+	text = {
+		trigger = {
+			count_triggers = {
+				amount = 2
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+				tz_has_mega_gun = yes
+			}
+		}
+		localization_key = tz_cons_speed_rocket_site
+	}
+	text = {
+		trigger = {
+			tz_has_nuke_reactor = yes
+			OR = {
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+				tz_has_mega_gun = yes
+			}
+		}
+		localization_key = tz_cons_speed_nuclear_reactor
+	}
+	text = {
+		trigger = {
+			tz_has_heavy_water_reactor = yes
+			OR = {
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+				tz_has_mega_gun = yes
+				tz_has_nuke_reactor = yes
+			}
+		}
+		localization_key = tz_cons_speed_nuclear_reactor_heavy_water
+	}
+	text = {
+		trigger = {
+			tz_has_comm_reactor = yes
+			OR = {
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+				tz_has_mega_gun = yes
+				tz_has_nuke_reactor = yes
+				tz_has_heavy_water_reactor = yes
+			}
+		}
+		localization_key = tz_cons_speed_commercial_nuclear_reactor
+	}
+	text = {
+		localization_key = tz_cons_speed_empty
+	}
+}
+
+defined_text = {
+	name = GetSharedSlot7Speed
+	text = {
+		trigger = {
+			tz_has_stronghold_network = yes
+			tz_has_synth = yes
+			tz_has_mega_gun = yes
+		}
+		localization_key = tz_cons_speed_rocket_site
+	}
+	text = {
+		trigger = {
+			tz_has_nuke_reactor = yes
+			count_triggers = {
+				amount = 2
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+				tz_has_mega_gun = yes
+			}
+		}
+		localization_key = tz_cons_speed_nuclear_reactor
+	}
+	text = {
+		trigger = {
+			tz_has_heavy_water_reactor = yes
+			count_triggers = {
+				amount = 2
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+				tz_has_mega_gun = yes
+				tz_has_nuke_reactor = yes
+			}
+		}
+		localization_key = tz_cons_speed_nuclear_reactor_heavy_water
+	}
+	text = {
+		trigger = {
+			tz_has_comm_reactor = yes
+			count_triggers = {
+				amount = 2
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+				tz_has_mega_gun = yes
+				tz_has_nuke_reactor = yes
+				tz_has_heavy_water_reactor = yes
+			}
+		}
+		localization_key = tz_cons_speed_commercial_nuclear_reactor
+	}
+	text = {
+		localization_key = tz_cons_speed_empty
+	}
+}
+
+defined_text = {
+	name = GetSharedSlot8Speed
+	text = {
+		trigger = {
+			tz_has_stronghold_network = yes
+			tz_has_synth = yes
+			tz_has_mega_gun = yes
+			tz_has_nuke_reactor = yes
+		}
+		localization_key = tz_cons_speed_nuclear_reactor
+	}
+	text = {
+		trigger = {
+			tz_has_heavy_water_reactor = yes
+			count_triggers = {
+				amount = 3
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+				tz_has_mega_gun = yes
+				tz_has_nuke_reactor = yes
+			}
+		}
+		localization_key = tz_cons_speed_nuclear_reactor_heavy_water
+	}
+	text = {
+		trigger = {
+			tz_has_comm_reactor = yes
+			count_triggers = {
+				amount = 3
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+				tz_has_mega_gun = yes
+				tz_has_nuke_reactor = yes
+				tz_has_heavy_water_reactor = yes
+			}
+		}
+		localization_key = tz_cons_speed_commercial_nuclear_reactor
+	}
+	text = {
+		localization_key = tz_cons_speed_empty
+	}
+}
+
+defined_text = {
+	name = GetSharedSlot9Speed
+	text = {
+		trigger = {
+			tz_has_stronghold_network = yes
+			tz_has_synth = yes
+			tz_has_mega_gun = yes
+			tz_has_nuke_reactor = yes
+			tz_has_heavy_water_reactor = yes
+		}
+		localization_key = tz_cons_speed_nuclear_reactor_heavy_water
+	}
+	text = {
+		trigger = {
+			tz_has_comm_reactor = yes
+			count_triggers = {
+				amount = 4
+				tz_has_stronghold_network = yes
+				tz_has_synth = yes
+				tz_has_mega_gun = yes
+				tz_has_nuke_reactor = yes
+				tz_has_heavy_water_reactor = yes
+			}
+		}
+		localization_key = tz_cons_speed_commercial_nuclear_reactor
+	}
+	text = {
+		localization_key = tz_cons_speed_empty
+	}
+}
+
+defined_text = {
+	name = GetSharedSlot10Speed
+	text = {
+		trigger = {
+			tz_has_stronghold_network = yes
+			tz_has_synth = yes
+			tz_has_mega_gun = yes
+			tz_has_nuke_reactor = yes
+			tz_has_heavy_water_reactor = yes
+			tz_has_comm_reactor = yes
+		}
+		localization_key = tz_cons_speed_commercial_nuclear_reactor
+	}
+	text = {
+		localization_key = tz_cons_speed_empty
+	}
+}

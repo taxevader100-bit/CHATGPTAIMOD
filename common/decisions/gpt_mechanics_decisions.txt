@@ -1,0 +1,997 @@
+#Category only allowed for SOV
+SOV_barb_debuff_category = {
+
+	SOV_barb_debuff_mission = {
+
+		allowed = { always = no
+			original_tag = SOV }
+
+		icon = officers_purged
+
+		available = {
+			tag = gay
+		}
+		activation = {
+			always=no
+		}
+
+		#cost = SOV_barb_debuff_counter?10
+
+		selectable_mission = no
+		days_mission_timeout = 8
+		is_good = no
+		fire_only_once = yes
+
+		cancel_trigger = { 
+			hidden_trigger = {
+					NOT = { SOV_has_barb_debuff = yes }
+			}
+		}
+
+		# days_remove = SOV_extend_barb_debuff_days?0
+		# remove_effect = {
+		# 	SOV_barb_debuff_level_up = yes
+		# 	if = {
+		# 		limit = {
+		# 			check_variable = { var = SOV_barb_debuff_counter value = 15 compare = less_than }
+		# 		}
+		# 		set_variable = { var = SOV_barb_debuff_counter value = 10 }
+		# 	}
+		# 	add_to_variable = { var = SOV_barb_debuff_counter value = 10 }
+
+		# 	hidden_effect = {
+		# 		activate_mission = SOV_barb_debuff_mission
+		# 	}
+		# }
+
+		# complete_effect = {
+		# 	#custom_effect_tooltip = SOV_barb_debuff_mission_tt
+		# 	#custom_effect_tooltip = SOV_barb_debuff_effect_in_days
+		# 	effect_tooltip = {
+		# 		SOV_barb_debuff_level_up = yes
+		# 	}
+		# 	hidden_effect = {
+		# 		set_variable = { SOV_extend_barb_debuff_days = days_mission_timeout@SOV_barb_debuff_mission }
+		# 	}
+		# }
+
+		complete_effect = {
+		
+		}
+
+		timeout_effect = {
+#custom_effect_tooltip = SOV_barb_debuff_mission_tt
+			#custom_effect_tooltip = SOV_barb_debuff_effect_in_days
+			hidden_effect = {
+				set_variable = { SOV_extend_barb_debuff_days = days_mission_timeout@SOV_barb_debuff_mission }
+			}
+			# Only decrease the purge penalty during the non-winter months
+			# this is to delay Soviets becoming fully operational during the winter
+			# and then easily battleplanning the axis come spring
+			if = { limit = { OR = { date < 1941.10.15 date > 1942.4.1 } }
+				SOV_barb_debuff_level_up = yes
+			}
+				
+			if = {
+				limit = {
+					check_variable = { var = SOV_barb_debuff_counter value = 15 compare = less_than }
+				}
+				set_variable = { var = SOV_barb_debuff_counter value = 10 }
+			}
+			add_to_variable = { var = SOV_barb_debuff_counter value = 10 }
+
+			hidden_effect = {
+				if = { 
+					limit = { date > 1942.4.1 } activate_mission = SOV_barb_debuff_slow_mission
+				}
+				else = { activate_mission = SOV_barb_debuff_mission }
+			}
+		}
+		# ai_will_do = {
+		# 	factor = 200
+		# }
+	}
+
+
+
+
+
+
+
+	SOV_barb_debuff_slow_mission = {
+
+		allowed = { always = no
+			original_tag = SOV }
+
+		icon = officers_purged
+
+		available = {
+			tag = gay
+		}
+		activation = {
+			always=no
+		}
+
+		selectable_mission = no
+		days_mission_timeout = 25
+		is_good = no
+		fire_only_once = yes
+
+		cancel_trigger = { 
+			hidden_trigger = {
+					NOT = { SOV_has_barb_debuff = yes }
+			}
+		}
+
+		complete_effect = {
+		
+		}
+
+		timeout_effect = {
+			hidden_effect = {
+				set_variable = { SOV_extend_barb_debuff_days = days_mission_timeout@SOV_barb_debuff_mission }
+			}
+			# Only decrease the purge penalty during the non-winter months
+			# this is to delay Soviets becoming fully operational during the winter
+			# and then easily battleplanning the axis come spring
+			if = { limit = { OR = { date < 1942.10.15 date > 1943.3.5 } }
+				SOV_barb_debuff_level_up = yes
+			}
+				
+			if = {
+				limit = {
+					check_variable = { var = SOV_barb_debuff_counter value = 15 compare = less_than }
+				}
+				set_variable = { var = SOV_barb_debuff_counter value = 10 }
+			}
+			add_to_variable = { var = SOV_barb_debuff_counter value = 10 }
+
+			hidden_effect = {
+				activate_mission = SOV_barb_debuff_slow_mission
+			}
+		}
+	}
+}
+
+# === Merged from TZAR_operations.txt ===
+operations = {
+	
+	GDU_armored_operation = {
+		icon = GFX_decision_generic_tank
+		ai_will_do = { factor = 0 }
+		cost = 20
+		
+		allowed = { always = yes }
+		
+		available = {
+			NOT = { has_idea = GDU_armored_operation_idea }
+			NOT = { command_power < 150 } 
+				
+				
+			
+		}
+		
+		visible = { command_power > 99 }
+		
+		custom_cost_trigger = {
+			command_power > -1
+			}
+		
+		
+		days_remove = 35
+		
+		
+		fire_only_once = no
+		
+		complete_effect = {
+			add_command_power = -150.0
+			add_timed_idea = { idea = GDU_armored_operation_idea  days = 35 }
+		}
+		
+		remove_effect = {
+			hidden_effect =  {
+					remove_ideas = GDU_armored_operation_idea 
+				}
+		}	
+				
+			
+		
+	}
+	
+	GDU_motorized_operation = {
+		icon = GFX_decision_rubber
+		ai_will_do = { factor = 0 }
+		cost = 20
+		
+		allowed = { always = yes }
+		
+		available = {
+			NOT = { has_idea = GDU_motorized_operation_idea }
+			NOT = { command_power < 150 } 
+			
+		}
+		
+		visible = { command_power > 99 }
+		
+		custom_cost_trigger = {
+			command_power > -1
+			}
+		
+		
+		days_remove = 35
+		
+		
+		fire_only_once = no
+		
+		complete_effect = {
+			add_command_power = -150.0
+			add_timed_idea = { idea = GDU_motorized_operation_idea  days = 35 }
+		}
+		
+		remove_effect = {
+			hidden_effect = {
+				remove_ideas = GDU_motorized_operation_idea
+			}
+		}	
+				
+			
+		
+	}
+	
+	GDU_infantry_offensive = {
+		icon = GFX_decision_category_infiltration
+		ai_will_do = { factor = 0 }
+		cost = 20
+		
+		allowed = { always = yes }
+		
+		available = {
+			NOT = { has_idea = GDU_infantry_offensive_idea }
+			NOT = { command_power < 150 } 
+			
+		}
+		
+		visible = { command_power > 99 }
+		
+		custom_cost_trigger = {
+			command_power > -1
+			}
+		
+		
+		days_remove = 35
+	
+		
+		fire_only_once = no
+		
+		complete_effect = {
+			add_command_power = -150.0
+			add_timed_idea = { idea = GDU_infantry_offensive_idea  days = 35 }
+		}
+		
+		remove_effect = {
+			hidden_effect =  {
+					remove_ideas = GDU_infantry_offensive_idea
+				}
+		}	
+				
+			
+		
+	}
+	
+	GDU_static_defense_operation = {
+		icon = GFX_decision_category_border_war
+		ai_will_do = { factor = 0 }
+		cost = 20
+		
+		allowed = { always = yes }
+		
+		available = {
+			NOT = { has_idea = GDU_static_defense_operation_idea }
+			NOT = { command_power < 150 } 
+			
+		}
+		
+		visible = { command_power > 99 }
+		
+		custom_cost_trigger = {
+			command_power > -1
+			}
+		
+		
+		days_remove = 35
+		
+		
+		fire_only_once = no
+		
+		complete_effect = {
+			add_command_power = -150.0
+			add_timed_idea = { idea = GDU_static_defense_operation_idea  days = 35 }
+		}
+		
+		remove_effect = {
+			hidden_effect =  {
+					remove_ideas = GDU_static_defense_operation_idea
+				}
+		}	
+				
+			
+		
+	}
+	
+	GDU_logistical_emphasis = {
+		icon = GFX_decision_generic_operation
+		ai_will_do = { factor = 0 }
+		cost = 20
+		
+		allowed = { always = yes }
+		
+		available = {
+			NOT = { has_idea = GDU_logistical_emphasis_idea }
+			NOT = { command_power < 150 } 
+			
+		}
+		
+		visible = { command_power > 99 }
+		
+		custom_cost_trigger = {
+			command_power > -1
+			}
+		
+		
+		days_remove = 35
+		
+		
+		fire_only_once = no
+		
+		complete_effect = {
+			add_command_power = -150.0
+			add_timed_idea = { idea = GDU_logistical_emphasis_idea  days = 35 }
+		}
+		
+		remove_effect = {
+			hidden_effect =  {
+					remove_ideas = GDU_logistical_emphasis_idea
+				}
+		}	
+				
+			
+		
+	}
+	
+	GDU_amphibious_assault = {
+		icon = GFX_decision_generic_naval
+		ai_will_do = { factor = 0 }
+		cost = 20
+		
+		allowed = { always = yes }
+		
+		available = {
+			NOT = { has_idea = GDU_amphibious_assault_idea }
+			NOT = { command_power < 150 } 
+			
+		}
+		
+		visible = { command_power > 99 }
+		
+		custom_cost_trigger = {
+			command_power > -1
+			}
+		
+		
+		days_remove = 35
+		
+		
+		fire_only_once = no
+		
+		complete_effect = {
+			add_command_power = -150.0
+			add_timed_idea = { idea = GDU_amphibious_assault_idea  days = 35 }
+		}
+		
+		remove_effect = {
+			hidden_effect =  {
+					remove_ideas = GDU_amphibious_assault_idea
+				}
+		}	
+				
+			
+		
+	}
+	
+	GDU_mobile_operation = {
+		icon = GFX_decision_category_ger_military_buildup
+		ai_will_do = { factor = 0 }
+		cost = 20
+		
+		allowed = { always = yes }
+		
+		available = {
+			NOT = { has_idea = GDU_mobile_operation_idea }
+			NOT = { command_power < 100 } 
+			
+		}
+		
+		visible = { command_power > 99 }
+		
+		custom_cost_trigger = {
+			command_power > -1
+			}
+		
+		
+		days_remove = 35
+		
+		
+		fire_only_once = no
+		
+		complete_effect = {
+			add_command_power = -150.0
+			add_timed_idea = { idea = GDU_mobile_operation_idea days = 35 }
+		}
+		
+		remove_effect = {
+			hidden_effect =  {
+					remove_ideas = GDU_mobile_operation_idea
+				}
+		}	
+				
+			
+		
+	}
+	
+	GDU_org_operation = {
+		icon = GFX_decision_generic_form_nation
+		ai_will_do = { factor = 0 }
+		cost = 20
+		
+		allowed = { always = yes }
+		
+		available = {
+			NOT = { has_idea = GDU_org_operation_idea }
+			NOT = { command_power < 100 } 
+			
+		}
+		
+		visible = { command_power > 99 }
+		
+		custom_cost_trigger = {
+			command_power > -1
+			}
+		
+		
+		days_remove = 35
+		
+		
+		fire_only_once = no
+		
+		complete_effect = {
+			add_command_power = -100.0
+			add_timed_idea = { idea = GDU_org_operation_idea days = 35 }
+		}
+		
+		remove_effect = {
+			hidden_effect =  {
+					remove_ideas = GDU_org_operation_idea
+				}
+		}	
+				
+			
+		
+	}
+	
+	GDU_air_land_battle_operation = {
+		icon = GFX_decision_generic_air
+		ai_will_do = { factor = 0 }
+		cost = 20
+		
+		allowed = { always = yes }
+		
+		available = {
+			NOT = { has_idea = GDU_air_land_battle_operation_idea }
+			NOT = { command_power < 100 } 
+
+
+			
+		}
+		
+		visible = { command_power > 99 }
+		
+		custom_cost_trigger = {
+			command_power > -1
+			}
+		
+		
+		days_remove = 35
+		
+		
+		
+		fire_only_once = no
+		
+		complete_effect = {
+			add_command_power = -100.0
+			add_timed_idea = { idea = GDU_air_land_battle_operation_idea  days = 35 }
+		}
+		
+		remove_effect = {
+			hidden_effect =  {
+					remove_ideas = GDU_air_land_battle_operation_idea
+				}
+		}	
+	}
+	Voda_eblanov23 = {
+		icon = GFX_decision_generic_form_nation
+		ai_will_do = { factor = 0 }
+		cost = 20
+		
+		allowed = { always = yes }
+		
+		available = {
+			NOT = { command_power < 100 } 
+			
+		}
+		
+		visible = { command_power > 99 }
+		
+		custom_cost_trigger = {
+			command_power > -1
+		}
+		
+		
+		days_remove = 50
+		
+		
+		fire_only_once = no
+		
+		complete_effect = {
+			add_command_power = -100.0
+			add_timed_idea = { idea = Voda_eblanovich1 days = 50 }
+		}
+		
+		remove_effect = {
+			add_timed_idea = { idea = Voda_eblanovich2 days = 35 }
+			hidden_effect =  {
+					remove_ideas = GDU_org_operation_idea
+				}
+		}	
+				
+			
+		
+	}
+	
+		
+}
+
+# === Merged from Balkan_war.txt ===
+balkan_form = {
+
+	form_greater_BUL2 = {
+		name = "Proclaim Bulgarian Empire"
+		icon = generic_form_nation
+
+		allowed = {
+			original_tag = BUL
+		}
+		available = {
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 106
+					}
+				}
+				controls_state = 106
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 803
+					}
+				}
+				controls_state = 803
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 914
+					}
+				}
+				controls_state = 914
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 184
+					}
+				}
+				controls_state = 184
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 77
+					}
+				}
+				controls_state = 77
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 731
+					}
+				}
+				controls_state = 731
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 341
+					}
+				}
+				controls_state = 341
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 904
+					}
+				}
+				controls_state = 904
+			}
+		}
+
+		visible = {
+			original_tag = BUL
+			NOT = { has_global_flag = form_greater_bul2 }
+		}
+
+		complete_effect = {
+			set_cosmetic_tag = HUN_greater_rom
+			hidden_effect = {
+				set_global_flag = form_greater_bul2
+			}
+		}
+	}
+	form_greater_BUL = {
+		name = "Proclaim Greater Bulgaria"
+		icon = generic_form_nation
+
+		allowed = {
+			original_tag = BUL
+		}
+
+		available = {
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 106
+					}
+				}
+				controls_state = 106
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 803
+					}
+				}
+				controls_state = 803
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 914
+					}
+				}
+				controls_state = 914
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 184
+					}
+				}
+				controls_state = 184
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 77
+					}
+				}
+				controls_state = 77
+			}
+		}
+
+		visible = {
+			original_tag = BUL
+			NOT = { has_global_flag = form_greater_bul }
+		}
+
+		complete_effect = {
+			set_cosmetic_tag = HUN_greater_rom
+			hidden_effect = {
+				set_global_flag = form_greater_bul
+			}
+		}
+	}
+	form_greater_HUN_bal = {
+		name = "Proclaim Greater Hungary"
+		icon = generic_form_nation
+
+		allowed = {
+			original_tag = HUN
+		}
+
+		available = {
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 45
+					}
+				}
+				controls_state = 45
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 76
+					}
+				}
+				controls_state = 76
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 664
+					}
+				}
+				controls_state = 664
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 908
+					}
+				}
+				controls_state = 908
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 73
+					}
+				}
+				controls_state = 73
+			}
+		}
+
+		visible = {
+			original_tag = HUN
+			NOT = { has_global_flag = HUN_greater_hun_formed }
+		}
+
+		complete_effect = {
+			set_cosmetic_tag = HUN_greater_hun
+			hidden_effect = {
+				set_global_flag = HUN_greater_hun_formed
+			}
+		}
+	}
+	form_greater_HUN2_bal = {
+		name = "Restore Hungarian Kingdom"
+		icon = generic_form_nation
+
+		allowed = {
+			original_tag = HUN
+		}
+
+		available = {}
+
+		visible = {
+			original_tag = HUN
+			NOT = { has_global_flag = form_greater_hun_2 }
+		}
+
+		complete_effect = {
+		}
+	}
+	form_greater_ROM_bal = {
+		name = "Proclaim Greater Romania"
+		icon = generic_form_nation
+
+		allowed = {
+			original_tag = ROM
+		}
+
+		available = {
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 905
+					}
+				}
+				controls_state = 905
+			}
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 764
+					}
+				}
+				controls_state = 764
+			}
+		}
+
+		visible = {
+			original_tag = ROM
+			NOT = { has_global_flag = form_greater_rom }
+		}
+
+		complete_effect = {
+			set_cosmetic_tag = ROM_greater_rom
+			hidden_effect = {
+				set_global_flag = form_greater_rom
+			}
+		}
+	}
+}
+
+# === Merged from annex_decisions.txt ===
+nigger = {
+	annex_nzl = {
+
+
+		targets = { NZL }
+
+		allowed = {
+			original_tag = AST
+		}
+			
+		available = {
+			AST = { is_ai = no }
+			NZL = { is_ai = yes }
+		}
+
+
+		fire_only_once = yes
+
+		cost = 0
+			
+		visible = {
+			NZL = {is_ai = yes}
+		}
+
+		complete_effect = {
+		if = { limit = { country_exists = NZL  } 
+		NZL = {
+				every_unit_leader = {
+					set_nationality = AST
+				}
+				transfer_navy = {
+					target = AST
+				}
+			}
+		AST = { 
+				annex_country = {
+					target = NZL
+					transfer_troops = yes 
+				}	
+			}  
+			}
+		every_state = { 
+			limit = { is_core_of = AST }
+			add_core_of = AST}
+	}
+	}
+	
+	unified_east = { 
+		
+		name = "Unify British Colonies"
+		icon = generic_operation
+
+		allowed = {
+		OR = {
+			original_tag = AST
+			original_tag = RAJ
+			}
+		}
+
+		available = {
+			always = no
+			ROOT = {
+			is_ai = no
+			}
+			OR = {
+			AND = {
+			tag = RAJ
+			AST = {
+				is_ai = yes
+			}
+			}
+			AND = {
+			tag = AST
+			RAJ = {
+				is_ai = yes
+			}
+			}
+			}
+		}
+
+		cost = 0
+		fire_only_once = yes
+		available = {
+		}
+		ai_will_do = {
+			factor = 200
+		}
+
+		visible = {
+			OR = {
+			AST = {is_ai = yes}
+			RAJ = {is_ai = yes}
+			}
+		}
+
+		complete_effect = {
+			IF = {
+			limit = {
+				original_tag = AST
+			}
+			AST = {
+			if = {
+			limit = {
+			date<1937.6.6
+			}
+			load_focus_tree = britishfareast_focus
+			add_ideas = {
+				RAJ_princely_states
+				RAJ_marginalized_muslim_community
+				RAJ_agrarian_society
+			}
+			}
+			set_cosmetic_tag  = EST_UNF
+			annex_country = {
+				    target = RAJ
+				    transfer_troops = yes
+				}
+			}
+			every_state = {
+			limit = {
+			is_core_of = RAJ
+			}
+			add_core_of = AST
+			}
+			set_global_flag = unified_east_ast
+			set_global_flag = unified_east
+			}
+			IF = {
+			limit = {
+				original_tag = RAJ
+
+			}
+			RAJ = {
+			if = {
+			limit = {
+			date<1937.6.6
+			}
+			add_ideas = AST_tz_great_depression_1
+			load_focus_tree = britishfareast_focus
+			}
+			drop_cosmetic_tag = yes
+			set_cosmetic_tag  = EST_UNF
+			annex_country = {
+				    target = AST
+				    transfer_troops = yes
+				}
+			}
+			every_state = {
+			limit = {
+			is_core_of = AST
+			}
+			add_core_of = RAJ
+			}
+			set_global_flag = unified_east_raj
+			set_global_flag = unified_east
+			}
+		}
+	}
+
+}
