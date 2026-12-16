@@ -28,21 +28,7 @@ sp_rockets_flying_bomb = {
 		 }
 	}
 
-	ai_will_do = {
-		base = 1
-		modifier = {
-			factor = 3
-			ROOT = { tag = GER }
-		}
-		modifier = {
-			factor = 0.5
-			ROOT = { is_major = no }
-		}
-		modifier = {
-			factor = 0.5 # Play a bit safe until we have radar
-			ROOT = { NOT = { has_tech = radio_detection } }
-		}
-	}
+	ai_will_do = { base = 0 }
 
 	complexity = sp_complexity.medium
 
@@ -358,21 +344,7 @@ sp_rockets_ballistic_missile = {
 		}
 	}
 
-	ai_will_do = {
-		base = 1
-		modifier = {
-			factor = 2
-			ROOT = { tag = GER }
-		}
-		modifier = {
-			factor = 0.5
-			ROOT = { is_major = no }
-		}
-		modifier = {
-			factor = 0.5 # Play a bit safe until we have radar
-			ROOT = { NOT = { has_tech = radio_detection } }
-		}
-	}
+	ai_will_do = { base = 0 }
 	
 	prototype_time = sp_time.prototype.medium
 
@@ -583,9 +555,7 @@ sp_rockets_medium_range_ballistic_missile = {
 		
 	}
 
-	ai_will_do = {
-		base = 1
-	}
+	ai_will_do = { base = 0 }
 	
 	prototype_time = sp_time.prototype.medium	
 
@@ -739,9 +709,7 @@ sp_rockets_long_range_ballistic_missile = {
 
 	available = {
 	}
-	ai_will_do = {
-		base = 1
-	}
+	ai_will_do = { base = 0 }
 	
 	prototype_time = sp_time.prototype.medium
 
@@ -914,9 +882,7 @@ sp_rockets_ground_to_air_missile = {
 		}
 	}
 	
-	ai_will_do = {
-		base = 1
-	}
+	ai_will_do = { base = 0 }
 	
 	prototype_time = sp_time.prototype.medium	 
 
@@ -1105,17 +1071,7 @@ sp_rocket_interceptor = {
 		}
 	}
 
-	ai_will_do = {
-		base = 1
-		modifier = {
-			factor = 3
-			ROOT = { tag = GER }
-		}
-		modifier = {
-			factor = 0.5
-			ROOT = { is_major = no }
-		}
-	}
+	ai_will_do = { base = 0 }
 	
 	prototype_time = sp_time.prototype.medium
 

@@ -12,27 +12,7 @@ types = {
 	facility_strike = {
 		days_to_prepare = 90
 
-		ai_will_do = {
-			base = 2
-			modifier = {
-				factor = 0
-				is_major = no
-			}
-			modifier = {
-				factor = 0
-				date < 1939.5.1 # No one probably does anything interesting before this anyway :)
-			}
-			modifier = {
-				# Don't target anyone who is not a potential enemy
-				factor = 0
-				NOT = {
-					is_in_array = {
-						array = potential_and_current_enemies
-						value = FROM  # Target country
-					}
-				}
-			}
-		}
+		ai_will_do = { base = 0 }
 
 		category = air_raids
 
@@ -282,9 +262,7 @@ types = {
 
 		command_power = 20 # command power allocation cost
 
-		ai_will_do = {
-			base = 1
-		}
+		ai_will_do = { base = 0 }
 
 		allowed = {
 		}
@@ -520,13 +498,7 @@ types = {
 
 		command_power = 20 # command power allocation cost
 
-		ai_will_do = {
-			base = 1
-			modifier = {
-				factor = 3
-				original_tag = ENG # Just for historical reasons
-			}
-		}
+		ai_will_do = { base = 0 }
 
 		allowed = {
 		}
@@ -806,35 +778,7 @@ types = {
 	oilfield_raid = {
 		days_to_prepare = 90
 
-		ai_will_do = {
-			base = 1
-			modifier = {
-				# Don't target anyone who is not a potential enemy
-				factor = 0
-				NOT = {
-					is_in_array = {
-						array = potential_and_current_enemies
-						value = FROM  # Target country
-					}
-				}
-			}
-			modifier = {
-				# Don't target anyone who is not a potential enemy
-				factor = 0.25
-				NOT = {
-					has_war_with = FROM
-				}
-			}
-			modifier = {
-				factor = 3 # Historical
-				original_tag = ENG
-				has_war_with = GER
-				FROM = {
-					original_tag = ROM
-					is_in_faction_with = GER
-				}
-			}
-		}
+		ai_will_do = { base = 0 }
 
 		category = air_raids
 
@@ -1075,19 +1019,7 @@ types = {
 	mega_gun_emplacement_strike = {
 		days_to_prepare = 90
 
-		ai_will_do = {
-		    base = 1
-		    modifier = {
-				# Don't target anyone who is not a potential enemy
-				factor = 0
-				NOT = {
-					is_in_array = {
-						array = potential_and_current_enemies
-						value = FROM  # Target country
-					}
-				}
-			}
-		}
+		ai_will_do = { base = 0 }
 
 		category = air_raids
 

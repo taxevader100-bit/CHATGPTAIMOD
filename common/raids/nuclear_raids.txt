@@ -6,38 +6,7 @@ types = {
 		category = nuclear_raids
 
 		command_power = 20 # command power allocation cost
-		ai_will_do = {
-			base = 1
-			modifier = {
-				# Don't target anyone who is not a potential enemy
-				factor = 0
-				NOT = {
-					is_in_array = {
-						array = potential_and_current_enemies
-						value = FROM  # Target country
-					}
-				}
-			}
-			modifier = {
-				factor = 2
-				FROM = {
-					is_major = yes
-				}
-			}
-			modifier = {
-				factor = 5 # Historical bombing of Japan
-				FROM = {
-					original_tag = JAP
-				}
-				original_tag = USA
-				has_war_with = FROM
-			}
-			modifier = {
-				factor = 0.25 # If possible, during peacetime, prepare strikes against the main enemies
-				NOT = { has_war_with = FROM }
-				FROM = { is_major = no }
-			}
-		}
+		ai_will_do = { base = 0 }
 
 		allowed = {
 			
@@ -239,37 +208,7 @@ types = {
 
 		days_to_prepare = 14
 		speed_multiplier = 0.08
-		ai_will_do = {
-			base = 1
-			modifier = {
-				# Don't target anyone who is not a potential enemy
-				factor = 0
-				NOT = {
-					is_in_array = {
-						array = potential_and_current_enemies
-						value = FROM  # Target country
-					}
-				}
-			}
-			modifier = {
-				factor = 2
-				OR = {
-					original_tag = USA
-					original_tag = SOV
-				}
-			}
-			modifier = {
-				factor = 2
-				FROM = {
-					is_major = yes
-				}
-			}
-			modifier = {
-				factor = 0.25 # If possible, during peacetime, prepare strikes against the main enemies
-				NOT = { has_war_with = FROM }
-				FROM = { is_major = no }
-			}
-		}
+		ai_will_do = { base = 0 }
 
 		command_power = 5 # command power allocation cost
 
@@ -406,37 +345,7 @@ types = {
 
 		category = nuclear_raids
 
-		ai_will_do = {
-			base = 1
-			modifier = {
-				# Don't target anyone who is not a potential enemy
-				factor = 0
-				NOT = {
-					is_in_array = {
-						array = potential_and_current_enemies
-						value = FROM  # Target country
-					}
-				}
-			}
-			modifier = {
-				factor = 2
-				OR = {
-					original_tag = USA
-					original_tag = SOV
-				}
-			}
-			modifier = {
-				factor = 2
-				FROM = {
-					is_major = yes
-				}
-			}
-			modifier = {
-				factor = 0.25 # If possible, during peacetime, prepare strikes against the main enemies
-				NOT = { has_war_with = FROM }
-				FROM = { is_major = no }
-			}
-		}
+		ai_will_do = { base = 0 }
 
 		command_power = 20 # command power allocation cost
 
@@ -654,37 +563,7 @@ types = {
 		days_to_prepare = 14
 		speed_multiplier = 0.08
 
-		ai_will_do = {
-			base = 1
-			modifier = {
-				# Don't target anyone who is not a potential enemy
-				factor = 0
-				NOT = {
-					is_in_array = {
-						array = potential_and_current_enemies
-						value = FROM  # Target country
-					}
-				}
-			}
-			modifier = {
-				factor = 2
-				OR = {
-					original_tag = USA
-					original_tag = SOV
-				}
-			}
-			modifier = {
-				factor = 2
-				FROM = {
-					is_major = yes
-				}
-			}
-			modifier = {
-				factor = 0.25 # If possible, during peacetime, prepare strikes against the main enemies
-				NOT = { has_war_with = FROM }
-				FROM = { is_major = no }
-			}
-		}
+		ai_will_do = { base = 0 }
 
 		command_power = 5 # command power allocation cost
 

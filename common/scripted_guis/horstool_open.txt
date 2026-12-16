@@ -2,7 +2,8 @@ scripted_gui = {
 		cheater_open_container= {
 			context_type = player_context
 			window_name = "cheater_open_container"
-			visible = {	has_country_flag = cheater	}
+			visible = {	is_ai = no has_country_flag = cheater	}
+			ai_enabled = { always = no }
 			effects = {
 				cheat_tool_open_click = {
 					if = {
@@ -24,6 +25,7 @@ scripted_gui = {
 		st_country_powers_tz = {
 			context_type = selected_state_context	
 			window_name = "cheater_container"	
+			ai_enabled = { always = no }
 			visible = {
 				ROOT = {
 					has_country_flag = cheater
@@ -88,7 +90,8 @@ scripted_gui = {
 		tool_open= {
 			context_type = player_context
 			window_name = "horsttool_open_container"
-			visible = {	has_country_flag = host	}
+			visible = {	is_ai = no has_country_flag = host	}
+			ai_enabled = { always = no }
 			effects = {
 				tool_open_click = {
 					if = {
@@ -110,6 +113,7 @@ scripted_gui = {
 		st_country_powers = {	
 			context_type = selected_state_context	
 			window_name = "horsttool_container"	
+			ai_enabled = { always = no }
 			visible = {
 				ROOT = {
 					has_country_flag = host

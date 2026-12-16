@@ -4,10 +4,10 @@ scripted_gui = {
 
 		window_name = "topbar_resource_toogle_window"
 		parent_window_token = trade_tab
-		#visible = {
-			#	has_country_flag=fuel_system_enabled
-			#
-			#}
+		visible = {
+			is_ai = no
+		}
+		ai_enabled = { always = no }
 
 		effects = {
 			toogle_button_click={
@@ -16,19 +16,16 @@ scripted_gui = {
 				else={clear_variable=resources_disabled}
 			}
 		}
-		
-
-
 	}
-	
 	
 	topbar_resources= {
 		context_type = player_context
 		window_name = "topbar_resource_container"
 		visible = {
+			is_ai = no
 			check_variable={resources_disabled=0}
 		}
-		
+		ai_enabled = { always = no }
 
 		triggers = {
 

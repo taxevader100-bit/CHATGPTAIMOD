@@ -660,11 +660,7 @@ NDefines.NAir.NAVAL_STRIKE_TARGETTING_TO_AMOUNT = 0.4
 
 	---------------------------------------------------------------
 NDefines.NTechnology.LICENSE_PRODUCTION_TECH_BONUS = 0.10	-- WAS 0.2 | LICENSES ARE FREE SO TECH BONUS IS TOO MUCH | License production tech bonus
-NDefines.NAI.RESEARCH_BONUS_FACTOR = 200.0
-NDefines.NAI.RESEARCH_AHEAD_BONUS_FACTOR = 200.0
-NDefines.NAI.MAX_AHEAD_RESEARCH_PENALTY = 12
-NDefines.NAI.DEPLOY_MIN_TRAINING_SURRENDER_FACTOR = 0.01
-NDefines.NAI.DEPLOY_MIN_EQUIPMENT_SURRENDER_FACTOR = 0.2
+-- AI research/deploy performance defines are owned by zz_performance_defines.lua
 ---------------------------------------------------------------  
 ---------------------------------------------------------------
 ------HORST RESISTANCE, COMPLIANCE, AND SPY AGENCY CHANGES-------
@@ -708,28 +704,8 @@ NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.0 -- Removing meme modifie
 ---------------------------------------------------------------
 ----------END OF HORST SPY/AGENCY/INTELLIGENCE CHANGES-----------
 ---------------------------------------------------------------
-NDefines.NAI.GIVE_STATE_CONTROL_MIN_CONTROLLED = 0       -- WAS 1
-NDefines.NAI.GIVE_STATE_CONTROL_MIN_CONTROLLED = 0       -- WAS 1
-NDefines.NAI.GIVE_STATE_CONTROL_MIN_CONTROL_DIFF = 0     -- WAS 2
-NDefines.NAI.GIVE_STATE_CONTROL_BASE_SCORE = 1         -- WAS 50
-NDefines.NAI.MINIMUM_EQUIPMENT_TO_ASK_LEND_LEASE = -1999998	-- WAS 100, changed to prevent exploiting AI for ~150k guns at the start of WW2 | AI will accept to lend lease this equipment only if our stockpile is less than that.
-NDefines.NAI.DIPLOMACY_REJECTED_WAIT_MONTHS_BASE = 24                --up from 4 | should cut down on AI spam
-NDefines.NAI.DIPLOMACY_ACCEPT_ATTACHE_OPINION_PENALTY = 0
--- removed in 1.20 (no equivalent) NDefines.NAI.DIPLOMACY_SEND_EXPEDITIONARY_BASE = 0
-NDefines.NAI.JOIN_ALLY_BASE_DESIRE = -500					-- exactly what it says
-NDefines.NAI.JOIN_ALLY_DEMOCRATIC_DESIRE = -500			-- Desire to call ally added for democratic AI
-NDefines.NAI.JOIN_ALLY_NEUTRAL_DESIRE = -500			-- Desire to call ally added for neutral AI
-NDefines.NAI.JOIN_ALLY_FASCIST_DESIRE = -500				-- Desire to call ally added for fascist AI
-NDefines.NAI.JOIN_ALLY_COMMUNIST_DESIRE = -500			-- Desire to call ally added for communist AI
-NDefines.NAI.CALL_ALLY_BASE_DESIRE = -500					-- exactly what it says
-NDefines.NAI.CALL_ALLY_DEMOCRATIC_DESIRE = -500			-- Desire to call ally added for democratic AI
-NDefines.NAI.CALL_ALLY_NEUTRAL_DESIRE = -500			-- Desire to call ally added for neutral AI
-NDefines.NAI.CALL_ALLY_FASCIST_DESIRE = -500				-- Desire to call ally added for fascist AI
-NDefines.NAI.CALL_ALLY_COMMUNIST_DESIRE = -500			-- Desire to call ally added for communist AI
-NDefines.NAI.DIPLOMATIC_ACTION_PROPOSE_SCORE = 500		-- AI must score a diplomatic action at least this highly to propose it themselves
-NDefines.NAI.NUM_SILOS_PER_CIVILIAN_FACTORIES = 0					-- ai will try to build a silo per this ratio of civ factories
-NDefines.NAI.NUM_SILOS_PER_MILITARY_FACTORIES = 0					-- ai will try to build a silo per this ratio of mil factories
-NDefines.NAI.NUM_SILOS_PER_DOCKYARDS = 0							-- ai will try to build a silo per this ratio of dockyards
+---------------------------------------------------------------
+-- Duplicate NAI diplomacy/silo/lend-lease overrides live in zz_performance_defines.lua
 ---------------------------------------------------------------
 NDefines.NAI.BASE_RELUCTANCE = 9
 NDefines.NDiplomacy.VOLUNTEERS_PER_TARGET_PROVINCE = 0

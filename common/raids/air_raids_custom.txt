@@ -6,19 +6,7 @@ types = {
 
 		category = air_raids
 		custom_map_icon = GFX_raid_type_icon_other_raid
-		ai_will_do = {
-			base = 10 # Unique Raid
-			modifier = {
-				# Don't target anyone who is not a potential enemy
-				factor = 0
-				NOT = {
-					is_in_array = {
-						array = potential_and_current_enemies
-						value = FROM  # Target country
-					}
-				}
-			}
-		}
+		ai_will_do = { base = 0 }
 
 		command_power = 15
 
@@ -296,19 +284,7 @@ types = {
 		category = air_raids
 		custom_map_icon = GFX_raid_type_icon_other_raid
 
-		ai_will_do = {
-			base = 10 # unique Raid
-			modifier = {
-				# Don't target anyone who is not a potential enemy
-				factor = 0
-				NOT = {
-					is_in_array = {
-						array = potential_and_current_enemies
-						value = FROM  # Target country
-					}
-				}
-			}
-		}
+		ai_will_do = { base = 0 }
 
 		command_power = 15
 
@@ -607,17 +583,7 @@ types = {
 	ENG_operation_jericho = {
 		days_to_prepare = 90
 
-		ai_will_do = {
-		    base = 2
-		    modifier = {
-		    	factor = 0
-		    	is_major = no
-		    }
-		    modifier = {
-		    	factor = 0
-		    	date < 1943.1.1
-		    }
-		}
+		ai_will_do = { base = 0 }
 
 		category = air_raids
 		custom_map_icon = GFX_raid_type_icon_other_raid
@@ -844,9 +810,7 @@ types = {
 		category = air_raids
 		custom_map_icon = GFX_raid_type_icon_other_raid
 
-		ai_will_do = {
-			base = 5 # unique raid
-		}
+		ai_will_do = { base = 0 }
 
 		command_power = 15
 
@@ -1138,9 +1102,7 @@ types = {
 		category = air_raids
 		custom_map_icon = GFX_raid_type_icon_other_raid
 
-		ai_will_do = {
-			base = 5 # Unique Raid
-		}
+		ai_will_do = { base = 0 }
 
 		command_power = 15
 
@@ -1432,9 +1394,7 @@ types = {
 		category = air_raids
 		custom_map_icon = GFX_raid_type_icon_other_raid
 
-		ai_will_do = {
-			base = 5 # Unique raid
-		}
+		ai_will_do = { base = 0 }
 
 		command_power = 15
 
@@ -1723,17 +1683,7 @@ types = {
 	CHI_huansheng_raid = {
 		days_to_prepare = 90
 
-		ai_will_do = {
-		    base = 5
-		    modifier = {
-		    	factor = 0.1
-		    	surrender_progress < 0.08
-		    }
-		    modifier = {
-		    	factor = 0
-		    	date < 1940.1.1
-		    }
-		}
+		ai_will_do = { base = 0 }
 
 		category = air_raids
 		custom_map_icon = GFX_raid_type_icon_other_raid
@@ -1966,9 +1916,7 @@ JAP_pearl_harbor_strike = {
 		category = air_raids
 		custom_map_icon = GFX_raid_target_icon_carrier_raid
 
-		ai_will_do = {
-			base = 100 # unique Raid
-		}
+		ai_will_do = { base = 0 }
 
 		command_power = 15
 

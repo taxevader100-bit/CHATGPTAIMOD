@@ -137,7 +137,7 @@
 			}
 		}
 	}
-	on_daily_ROM = {
+	on_weekly_ROM = {
 		effect = {
 			for_each_scope_loop = {
 				array = ROM.unavailable_diplomacy_partners
@@ -245,18 +245,18 @@
 						}
 					}
 					#subtract_from_variable = { ROM_relation_var = 0.0066 }
-					set_temp_variable = { relation_loss = 0.0066 }
+					set_temp_variable = { relation_loss = 0.0462 } # 7x daily 0.0066
 					multiply_temp_variable = { relation_loss = decay_multiplier }
 					subtract_from_variable = { ROM_relation_var = relation_loss }
 				}
 				else_if = {
 					limit = {
 						check_variable = {
-							ROM_relation_var > 1.003
+							ROM_relation_var > 1.0231
 						}
 					}
 					#subtract_from_variable = { ROM_relation_var = 0.0033 }
-					set_temp_variable = { relation_loss = 0.0033 }
+					set_temp_variable = { relation_loss = 0.0231 } # 7x daily 0.0033
 					multiply_temp_variable = { relation_loss = decay_multiplier }
 					subtract_from_variable = { ROM_relation_var = relation_loss }
 				}
@@ -297,7 +297,7 @@
 						ROM_diplo_stop_improving_tier = yes
 					}
 					else = {
-						add_to_variable = { ROM_relation_var = 0.02 }
+						add_to_variable = { ROM_relation_var = 0.14 } # 7x daily 0.02
 						if = {
 							limit = {
 								check_variable = {

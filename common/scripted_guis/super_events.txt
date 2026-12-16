@@ -4,7 +4,8 @@ scripted_gui = {
 		context_type = player_context
 		dirty = tz_gdu_super_current
 
-		visible = { check_variable = { tz_gdu_super_current > 0 } }
+		visible = { is_ai = no check_variable = { tz_gdu_super_current > 0 } }
+		ai_enabled = { always = no }
 
 		triggers = {
 			anschluss_visible = { check_variable = { tz_gdu_super_current = 1 } }

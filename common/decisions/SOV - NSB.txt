@@ -3445,6 +3445,10 @@ SOV_national_academy_of_sciences_dec_cat = {
 			base = 0.9
 		}
 
+		target_root_trigger = {
+			always = no
+		}
+
 		target_trigger = {
 			FROM = {
 				SOV_is_valid_academy_of_sciences_target = yes
@@ -4496,7 +4500,12 @@ SOV_great_patriotic_war = {
 
 		icon = POL_organize_strike_two
 
-		state_target = yes
+		state_target = any_controlled_state
+
+		target_root_trigger = {
+			has_completed_focus = SOV_desperate_measures
+			NOT = { has_country_flag = SOV_order_227_flag }
+		}
 
 		target_trigger = {
 			FROM = {

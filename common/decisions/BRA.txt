@@ -15,6 +15,7 @@ BRA_industrial_decisions = {
 			#any_core_state = {}
 		}
 		state_target = any_controlled_state
+		target_root_trigger = { has_completed_focus = BRA_financial_stimulation }
 	    target_trigger = {
 	        FROM = {
 	           	is_fully_controlled_by = ROOT
@@ -134,6 +135,7 @@ BRA_ensure_support_cat = {
 			}
 		}
 		state_target = any_controlled_state
+		target_root_trigger = { always = no }
 		target_trigger = {
 		    FROM = {
 		    	is_core_of = ROOT
@@ -204,6 +206,7 @@ BRA_ensure_support_cat = {
 			always = no
 		}
 		state_target = any_controlled_state
+		target_root_trigger = { always = no }
 		target_trigger = {
 		    FROM = {
 		    	is_fully_controlled_by = ROOT
@@ -548,6 +551,7 @@ BRA_mercosul_decisions = {
 			}
 		}
 		on_map_mode = map_and_decisions_view
+		target_root_trigger = { always = no }
 		target_trigger = {
 		    FROM = { 
 		    	AND = {
@@ -615,6 +619,7 @@ BRA_amazonian_settlement_cat = {
 
 		state_target = any_owned_state
 
+		target_root_trigger = { always = no }
 		target_trigger = {
 			FROM = {
 				is_owned_and_controlled_by = ROOT
@@ -694,6 +699,7 @@ BRA_jaguar_diplomacy_cat = {
 
 		#state_target = yes
 		on_map_mode = map_and_decisions_view
+		target_root_trigger = { always = no }
 		target_trigger = {
 			FROM = {
 				is_major = yes
@@ -836,6 +842,7 @@ BRA_sway_the_neighbors_cat = {
 
 		state_target = south_america
 		on_map_mode = map_and_decisions_view
+		target_root_trigger = { has_country_flag = BRA_sway_the_neighbors_no_lar }
 		target_trigger = {
 			FROM = {
 				is_capital = yes
@@ -960,6 +967,7 @@ BRA_invite_foreign_companies_cat = {
 				has_government = democratic
 			}
 		}
+		target_root_trigger = { has_completed_focus = BRA_invite_foreign_companies }
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -1033,7 +1041,7 @@ BRA_america_do_sul_cat = {
 				}
 			}
 		}
-		state_target = yes
+		state_target = any_controlled_state
 		target_trigger = {
 		    FROM = {
 		    	is_fully_controlled_by = ROOT
@@ -1096,6 +1104,7 @@ BRA_us_of_south_america_cat = {
 				}
 			}
 		}
+		target_root_trigger = { always = no }
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -1205,6 +1214,7 @@ BRA_us_of_south_america_cat = {
 			}
 		}
 		on_map_mode = map_and_decisions_view
+		target_root_trigger = { has_completed_focus = BRA_reach_out_to_our_neighbors }
 		target_trigger = {
 		    FROM = { 
 		    	AND = {
@@ -1288,7 +1298,7 @@ BRA_foreign_legion_cat = {
 		remove_effect = {
 			capital_scope = {
 				create_unit = {
-					division = "division_template =\"Legião Estrangeira\" start_experience_factor = 0.2 start_equipment_factor	= 1.0"
+					division = "division_template =\"LegiÃ£o Estrangeira\" start_experience_factor = 0.2 start_equipment_factor	= 1.0"
 					owner = ROOT
 					count = 1
 				} 
@@ -1303,7 +1313,7 @@ BRA_foreign_legion_cat = {
 political_actions = { 
 
 
-	# Establish the Federal Territory of Rondônia
+	# Establish the Federal Territory of RondÃ´nia
 	rename_guapore_to_rondonia_decision  = {
 
 		priority = 15

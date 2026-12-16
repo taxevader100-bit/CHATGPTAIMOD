@@ -1,0 +1,172 @@
+SOV_right_opposition_army_reform_cat = {
+
+	SOV_right_army_reform_1 = {
+		icon = generic_army_support
+
+		fire_only_once = yes
+		cost = 25
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		visible = {
+			has_dynamic_modifier = { modifier = SOV_nep_military_neglect_dynamic_modifier }
+		}
+
+		available = {
+			date > 1941.12.31
+		}
+
+		complete_effect = {
+			set_country_flag = SOV_right_army_reform_1_done
+			custom_effect_tooltip = SOV_modify_nep_military_neglect_ns_intro
+			add_to_variable = { SOV_nep_mil_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { SOV_nep_mil_army_defence_factor = 0.03 tooltip = army_defence_factor_tt }
+			add_to_variable = { SOV_nep_mil_army_org_factor = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { SOV_nep_mil_air_attack_factor = 0.06 tooltip = air_attack_factor_tt }
+			add_to_variable = { SOV_nep_mil_air_defence_factor = 0.06 tooltip = air_defence_factor_tt }
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	SOV_right_army_reform_2 = {
+		icon = generic_army_support
+
+		fire_only_once = yes
+		cost = 25
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		visible = {
+			has_dynamic_modifier = { modifier = SOV_nep_military_neglect_dynamic_modifier }
+		}
+
+		available = {
+			has_country_flag = SOV_right_army_reform_1_done
+			date > 1942.6.30
+		}
+
+		complete_effect = {
+			set_country_flag = SOV_right_army_reform_2_done
+			custom_effect_tooltip = SOV_modify_nep_military_neglect_ns_intro
+			add_to_variable = { SOV_nep_mil_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { SOV_nep_mil_army_defence_factor = 0.03 tooltip = army_defence_factor_tt }
+			add_to_variable = { SOV_nep_mil_army_org_factor = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { SOV_nep_mil_air_attack_factor = 0.06 tooltip = air_attack_factor_tt }
+			add_to_variable = { SOV_nep_mil_air_defence_factor = 0.06 tooltip = air_defence_factor_tt }
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	SOV_right_army_reform_3 = {
+		icon = generic_army_support
+
+		fire_only_once = yes
+		cost = 25
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		visible = {
+			has_dynamic_modifier = { modifier = SOV_nep_military_neglect_dynamic_modifier }
+		}
+
+		available = {
+			has_country_flag = SOV_right_army_reform_2_done
+			date > 1942.12.31
+		}
+
+		complete_effect = {
+			set_country_flag = SOV_right_army_reform_3_done
+			custom_effect_tooltip = SOV_modify_nep_military_neglect_ns_intro
+			add_to_variable = { SOV_nep_mil_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { SOV_nep_mil_army_defence_factor = 0.03 tooltip = army_defence_factor_tt }
+			add_to_variable = { SOV_nep_mil_army_org_factor = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { SOV_nep_mil_air_attack_factor = 0.06 tooltip = air_attack_factor_tt }
+			add_to_variable = { SOV_nep_mil_air_defence_factor = 0.06 tooltip = air_defence_factor_tt }
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	SOV_right_army_reform_4 = {
+		icon = generic_army_support
+
+		fire_only_once = yes
+		cost = 25
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		visible = {
+			has_dynamic_modifier = { modifier = SOV_nep_military_neglect_dynamic_modifier }
+		}
+
+		available = {
+			has_country_flag = SOV_right_army_reform_3_done
+			date > 1943.6.30
+		}
+
+		complete_effect = {
+			set_country_flag = SOV_right_army_reform_4_done
+			custom_effect_tooltip = SOV_modify_nep_military_neglect_ns_intro
+			add_to_variable = { SOV_nep_mil_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { SOV_nep_mil_army_defence_factor = 0.03 tooltip = army_defence_factor_tt }
+			add_to_variable = { SOV_nep_mil_army_org_factor = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { SOV_nep_mil_air_attack_factor = 0.06 tooltip = air_attack_factor_tt }
+			add_to_variable = { SOV_nep_mil_air_defence_factor = 0.06 tooltip = air_defence_factor_tt }
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	SOV_right_army_reform_5 = {
+		icon = generic_army_support
+
+		fire_only_once = yes
+		cost = 25
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		visible = {
+			has_dynamic_modifier = { modifier = SOV_nep_military_neglect_dynamic_modifier }
+		}
+
+		available = {
+			has_country_flag = SOV_right_army_reform_4_done
+			date > 1943.12.31
+		}
+
+		complete_effect = {
+			remove_dynamic_modifier = { modifier = SOV_nep_military_neglect_dynamic_modifier }
+			hidden_effect = {
+				set_variable = { SOV_nep_mil_army_attack_factor = 0 }
+				set_variable = { SOV_nep_mil_army_defence_factor = 0 }
+				set_variable = { SOV_nep_mil_army_org_factor = 0 }
+				set_variable = { SOV_nep_mil_air_attack_factor = 0 }
+				set_variable = { SOV_nep_mil_air_defence_factor = 0 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}

@@ -3,6 +3,7 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
+					NOT = { date < 1941.1.1 }
 					NOT = { has_completed_focus = JAP_strike_the_southern_road }
 					TZ_JAP_southern_offensive_ready = yes
 				}
@@ -382,120 +383,6 @@ on_actions = {
 
 	#	ROOT is new controller, FROM is old controller, FROM.FROM is state ID.
 	on_state_control_changed = {
-
-		effect = {
-			if = {
-				limit = {
-					ROOT = {
-						always = no
-					}
-				}
-				ROOT = {
-					if = {
-						limit = {
-							always = no
-							NOT = { 
-								has_idea = CHI_the_hump_sea_hidden 
-								any_enemy_country = {
-									controls_state = 601
-									controls_state = 434
-									controls_state = 747
-								}		
-							}
-
-						}
-
-						add_ideas = CHI_the_hump_sea_hidden
-					}
-
-					if = {
-						limit = {
-							always = no
-							NOT = { 
-								has_idea = CHI_the_hanoi_route_hidden 
-								any_enemy_country = {
-									controls_state = 325
-									controls_state = 671
-								}
-							}
-						}
-						
-						add_ideas = CHI_the_hanoi_route_hidden	
-					}
-
-					if = {
-						limit = {
-							always = no
-							NOT = { 
-								has_idea = CHI_the_burma_road_hidden 
-								any_enemy_country = {
-									controls_state = 995
-									controls_state = 640
-									controls_state = 998
-									controls_state = 434
-									controls_state = 990
-									controls_state = 432
-									controls_state = 288
-									controls_state = 997
-									controls_state = 996	
-								}
-							}
-						}
-						add_ideas = CHI_the_burma_road_hidden
-					}
-				}
-			}
-			else_if = {
-				limit = {
-					ROOT = {
-						always = no
-					}
-				}
-
-				ROOT = {
-					if = {
-						limit = {
-							NOT = { 
-								any_enemy_country = {
-									controls_state = 617
-									controls_state = 759
-									controls_state = 755
-									controls_state = 754
-									controls_state = 283
-								}		
-							}
-
-						}
-
-						if = {
-							limit = {
-								always = no
-								NOT = { has_idea = CHI_northwest_highway_hidden }
-							}
-							add_ideas = CHI_northwest_highway_hidden
-						}
-
-						if = {
-							limit = {
-								always = no
-								NOT = { has_idea = CHI_operation_zet_hidden }
-							}
-							add_ideas = CHI_operation_zet_hidden
-						}
-
-						set_variable = { CHI_soviet_support_army_armor_attack_factor = CHI_soviet_support_army_armor_attack_factor_default }
-						set_variable = { CHI_soviet_support_army_armor_speed_factor = CHI_soviet_support_army_armor_speed_factor_default }
-						
-
-					}
-					else = {
-						set_variable = { CHI_soviet_support_army_armor_attack_factor = 0 }
-						set_variable = { CHI_soviet_support_army_armor_speed_factor = 0 }
-					}
-				}
-			}
-		}
-
 		effect = {
 
 			# For resetting Sonno Joui for Japan
@@ -533,88 +420,6 @@ on_actions = {
 				
 			}
 
-		}
-
-		effect = { # Trigger the han fuju flees event
-			IF = {
-				limit = {
-					FROM.FROM = {
-						state = 1038 #Jinan
-						is_owned_by = SND
-					}
-					ROOT = {
-						has_war_with = SND
-						has_war_with = CHI
-						OR = {
-							original_tag = JAP
-							AND = {
-								original_tag = RNG
-								is_ally_with = JAP
-							}
-							AND = {
-								original_tag = MAN
-								is_ally_with = JAP
-							}
-						}
-					}
-					FROM = {
-						original_tag = SND
-						is_subject = no
-						is_in_faction_with = CHI 
-						NOT = { 
-							has_country_flag = SND_han_fuju_stays 
-						}
-					}
-					NOT = { has_global_flag = jinan_has_fallen }
-				}
-				CHI = {
-					country_event = {
-						id = SEA_warlords.42
-						hours = 6
-					}
-				}
-			}
-		}
-
-		#We need to switch out Guerilla Bases to Sabotage Operations because Guerillas only operate on non-core territory - but the fight doesn't stop just because the state changes hands!
-		effect = {
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					FROM.FROM = {
-						OR = {
-							is_core_of = PRC
-							is_core_of = CHI
-						}
-						is_core_of = ROOT
-						NOT = {
-							always = no
-						}
-						OR = {
-							always = no
-							always = no
-						}
-					}
-				}
-				if = {
-					limit = {
-						FROM.FROM = {
-							always = no
-						}
-					}
-					FROM.FROM = {
-					}
-				}
-				else_if = {
-					limit = {
-						FROM.FROM = {
-							always = no
-						}
-					}
-					FROM.FROM = {
-					}
-				}
-			}
 		}
 
 		effect = {
