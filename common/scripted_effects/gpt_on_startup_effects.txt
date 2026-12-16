@@ -1,0 +1,115 @@
+simulate_pop_growth = { ##WIP
+	####################################################################################################################
+	##BEGINNING OF POPULATION GROWTH SIMULATION (POPULATION GROWTH DISABLED)
+	####################################################################################################################
+	#30M Pop and Above
+	every_state={ limit={ state_population > 30000000 } add_manpower = 3000000 }
+	#20M to 30M
+	every_state={ limit={ AND={state_population > 20000000 state_population < 30000000 }} add_manpower = 2000000 }
+	#10M to 20M
+	every_state={ limit={ AND={state_population > 10000000 state_population < 20000000 }} add_manpower = 1000000 }
+	#1M to 10M
+	every_state={ limit={ AND={state_population > 9000000 state_population < 10000000 }} add_manpower = 900000 }
+	every_state={ limit={ AND={state_population > 8000000 state_population < 9000000 }} add_manpower = 800000 }
+	every_state={ limit={ AND={state_population > 7000000 state_population < 8000000 }} add_manpower = 700000 }
+	every_state={ limit={ AND={state_population > 6000000 state_population < 7000000 }} add_manpower = 600000 }
+	every_state={ limit={ AND={state_population > 5000000 state_population < 6000000 }} add_manpower = 500000 }
+	every_state={ limit={ AND={state_population > 4000000 state_population < 5000000 }} add_manpower = 400000 }
+	every_state={ limit={ AND={state_population > 3000000 state_population < 4000000 }} add_manpower = 300000 }
+	every_state={ limit={ AND={state_population > 2000000 state_population < 3000000 }} add_manpower = 200000 }
+	every_state={ limit={ AND={state_population > 1000000 state_population < 2000000 }} add_manpower = 100000 }
+	#50K to 1M
+	every_state={ limit={ AND={state_population > 800000 state_population < 1000000 }} add_manpower = 90000 }
+	every_state={ limit={ AND={state_population > 600000 state_population < 800000 }} add_manpower = 70000 }
+	every_state={ limit={ AND={state_population > 400000 state_population < 600000 }} add_manpower = 50000 }
+	every_state={ limit={ AND={state_population > 200000 state_population < 400000 }} add_manpower = 30000 }
+	every_state={ limit={ AND={state_population > 100000 state_population < 200000 }} add_manpower = 10000 }
+	every_state={ limit={ AND={state_population > 50000 state_population < 100000 }} add_manpower = 7500 }
+	####################################################################################################################
+	##END OF POPULATION GROWTH SIMULATION (POPULATION GROWTH DISABLED)
+	####################################################################################################################
+}
+
+
+startup_ideas = {
+	#Remove ai production to decrease savegame bloat
+	#if = { limit = { SIA = { is_ai = yes } } SIA = { add_ideas = no_production set_equipment_fraction = 0.0 } }
+	#if = { limit = { MEX = { is_ai = yes } } MEX = { add_ideas = no_production set_equipment_fraction = 0.0 } }
+	#BEL = { add_ideas = no_production }  GRE = { add_ideas = no_production } #ALB = { add_ideas = no_production }
+	#HOL = { add_ideas = no_production }  CHI = { add_ideas = no_production }
+	#DEN = { add_ideas = no_production }  LAT = { add_ideas = no_production } SWE = { add_ideas = no_production }
+	#CZE = { add_ideas = no_production }  AUS = { add_ideas = no_production } POL = { add_ideas = no_production }
+	#PER = { add_ideas = no_production }
+	#Training and Synth Refinery
+	#Allies
+	USA = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
+	FRA = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
+	SAF = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
+	AST = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
+	CAN = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
+	NZL = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
+	RAJ = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
+	PHI = { add_ideas = prewar_training }
+	ENG = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
+	MEX = { add_ideas = refinery_pre_build_debuff add_ideas = prewar_training }
+	SOV = { add_ideas = prewar_training }
+	#Axis
+	GER = { add_ideas = prewar_training }
+	ITA = { add_ideas = prewar_training }
+	JAP = { add_ideas = prewar_training }
+	if = { limit = { country_exists = MIN } MIN = { add_ideas = prewar_training } }
+	if = { limit = { country_exists = CRO } CRO = { add_ideas = prewar_training } }
+	ROM = { add_ideas = prewar_training }
+	BUL = { add_ideas = prewar_training }
+	HUN = { add_ideas = prewar_training }
+	SPR = { add_ideas = prewar_training }
+	SIA = { add_ideas = prewar_training }
+	if = { limit = { EFR = { is_ai = no } } EFR = { add_ideas = prewar_training } }
+}
+
+croatia_player = {
+	# if = { limit = { CRO = { is_ai = yes } }
+	# 	YUG = { annex_country = { target = CRO transfer_troops = no } }
+	# 	else = { 800 = { add_core_of = CRO } }
+	# }
+}
+
+resource_rights = {
+	MEX = {	
+		give_resource_rights = { receiver = ENG state = 476 }
+		give_resource_rights = { receiver = ENG state = 477 }
+		give_resource_rights = { receiver = USA state = 479 }
+		give_resource_rights = { receiver = USA state = 480 }	
+	}
+	PER = {	
+		give_resource_rights = { receiver = ENG state = 413 }
+		give_resource_rights = { receiver = ENG state = 412 }
+	}
+	if = { limit = { country_exists = SIA } SIA  = { give_resource_rights = { receiver = GER state = 724 }	} 
+		else = { JAP = { give_resource_rights = { receiver = GER state = 724 } } } }
+}
+
+
+tz_remove_state_industry = {
+	if = {
+		limit = { arms_factory > 0 }
+		remove_building = { type = arms_factory level = 200 }
+	}
+	if = {
+		limit = { industrial_complex > 0 }
+		remove_building = { type = industrial_complex level = 200 }
+	}
+	if = {
+		limit = { dockyard > 0 }
+		remove_building = { type = dockyard level = 200 }
+	}
+}
+
+startup_on_actions = {
+	simulate_pop_growth = yes
+	#startup_events = yes
+	startup_ideas = yes
+	croatia_player = yes
+	resource_rights = yes
+}
+	

@@ -4,68 +4,13 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					FROM.FROM = {
-						is_core_of = SOV
-					}
-					FROM = {
-						tag = SOV
-					}
-				}
-				SOV = { set_country_flag = achievement_lost_state }
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					FROM.FROM = {
-						is_core_of = GER
-						NOT = { #these two cores are given to germany in the Danzig or War event, but the states are not transfered immediately
-							state = 85
-							state = 807
-							state = 8 #Luxembourg & Alsace
-							state = 28
-						}
-					}
-					has_global_flag = achievement_france_surrender
-					NOT = { tag = SOV }
-					NOT = { tag = GER }#in case Germany recaptures a state
-				}
-				set_global_flag = GER_lost_core_state
-			}
-		}
-		effect = {
-			IF = {
-				limit = {
-					FROM.FROM = { 
-						state = 742 
-						NOT = { has_state_flag = dushanbe_flag }
-					}
-					OR = {
-						ROOT = { original_tag = TAJ }
-						ROOT = { original_tag = BUK }
-					}
-				}
-				742 = { 
-					set_state_name = SOV_Dushanbe 
-					set_state_flag = dushanbe_flag
-				}
-				set_province_name = {
-					id = 1384
-					name = SOV_Dushanbe
-				}
-			}
-			if = {
-				limit = {
 					FROM.FROM = { state = 85 }
 				}
 				85 = { POL_remove_danzig_effect = yes }
 				if = {
 					limit = {
 						ROOT = {
-							OR = {
-								original_tag = GER
-								original_tag = DNZ
-							}
+							original_tag = GER
 						}
 					}
 					85 = {
@@ -79,66 +24,6 @@ on_actions = {
 					set_province_name = {
 						id = 362
 						name = "Gdańsk"
-					}
-				}
-			}
-			if = {
-				limit = {
-					divisions_in_state = { state = FROM.FROM size > 0 }
-					FROM.FROM = { 
-						NOT = { has_state_flag = already_sabotaged_flag }
-					}
-					FROM = {
-						original_tag = POL
-						always = no
-					}
-				}
-				FROM.FROM = { 
-					set_state_flag = poland_state_withdrawn
-					state_event = { id = poland.23 trigger_for = controller }
-				}
-			}
-			if = {
-				limit = {
-					FROM.FROM = { state = 119 }
-				}
-				if = {
-					limit = {
-						ROOT = { original_tag = IRE }
-					}
-					set_province_name = {
-						id = 385
-						name = "Derry"
-					}
-				}
-				if = {
-					limit = {
-						ROOT = { original_tag = ENG }
-					}
-					reset_province_name = 385
-				}
-				if = {
-					limit = {
-						ROOT = { original_tag = NIR }
-					}
-					random_list = { #Difficult to say if an independent Northern Ireland would call it Derry or Londonderry, let's let the dice gods decide.
-						1 = {
-							set_province_name = {
-								id = 385
-								name = "Derry"
-							}
-							modifier = {
-								factor = 0
-								is_subject_of = ENG
-							}
-						}
-						1 = {
-							reset_province_name = 385
-							modifier = {
-								factor = 0
-								is_subject_of = IRE
-							}
-						}
 					}
 				}
 			}
@@ -692,6 +577,7 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
+					has_country_flag = SOV_paranoia_system_active_flag
 					has_country_flag = { flag = SOV_last_purge_flag days > 15 }
 				}
 				add_to_variable = { SOV_paranoia_weekly_bucket = SOV_paranoia }
@@ -812,26 +698,12 @@ on_actions = {
 
 		#SINKIANG counter
 		effect = {
-			if = {
-				limit = {
-					tag = SIK
-					FROM = { original_tag = SOV }
-				}
-				FROM = { set_country_flag = SOV_sinkiang_joined_comintern_counter_flag }
-			}
 		}
 	}
 
 	#FROM is country getting invited.
 	on_offer_join_faction = {
 		effect = {
-			if = {
-				limit = {
-					FROM = { tag = SIK }
-					original_tag = SOV
-				}
-				SOV = { set_country_flag = SOV_sinkiang_joined_comintern_counter_flag }
-			}
 		}
 	}
 

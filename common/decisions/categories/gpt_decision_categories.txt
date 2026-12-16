@@ -1,0 +1,130 @@
+balkan_form = {
+	icon = generic_formable_nations
+	scripted_gui = balkan_war
+	priority = 1000
+	allowed = {
+		OR = {
+			original_tag = HUN
+			original_tag = ITA
+			original_tag = ROM
+			original_tag = BUL
+			original_tag = GER
+		}
+	}
+	visible = {
+		always = no
+	}
+}
+
+# === Merged from operations_decision_categories.txt ===
+Operations = {
+
+allowed = {
+				 	
+
+		always =yes		
+	}
+	
+	visible = {
+		has_war = yes
+	}
+}
+
+# === Merged from SR_decision_categories.txt ===
+################
+####   SR   ####
+################
+
+Battle_for_France = {
+	priority = 999
+	
+	allowed = {
+		original_tag = FRA
+	}
+
+	available = {
+	}
+
+	visible = {
+		has_war = yes
+	}
+}
+nigger = {
+	priority = 1
+	
+	allowed = {
+	OR = {
+		original_tag = AST
+		original_tag = RAJ
+		}
+	}
+
+	available = {
+	}
+
+	visible = {
+		OR = {
+		RAJ = {is_ai = yes}
+		AST = {is_ai = yes}
+		}
+	}
+}
+
+# === Merged from tz_vanilla_focus_categories.txt ===
+ROM_diplomacy_category = {
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+
+	priority = 104
+
+	icon = GFX_decision_category_generic_foreign_policy
+
+	visible_when_empty = yes
+
+	visible = {
+		has_country_flag = ROM_diplomacy_enabled
+	}
+	scripted_gui = ROM_diplomacy_ui_container
+}
+
+ROM_iron_guard_agitation_category = {
+	icon = GFX_decision_category_eng_organize_the_blackshirts
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+	priority = 100
+}
+
+ROM_operation_barbarossa_category = {
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+	priority = 100
+}
+
+
+ROM_restoration_of_order_category = {
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+	visible = {
+		has_completed_focus = ROM_restoration_of_order
+	}
+	priority = 100
+}
+
+ROM_sideline_codreanu_category = {
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+	visible = {
+		has_completed_focus = ROM_sideline_codreanu
+	}
+	priority = 100
+}

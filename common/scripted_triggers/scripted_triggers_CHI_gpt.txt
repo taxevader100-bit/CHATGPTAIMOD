@@ -1,0 +1,95 @@
+#	Example:
+# 
+#	example_trigger = {
+#		tag = GER
+#		is_ai = no
+#	}
+#
+#
+#	In a script file:
+#
+#	trigger = {
+#		example_trigger = yes
+#	}
+# 
+#	THIS FILE IS FOR TRIGGERS SPECIFICALLY FOR THE CHI TAG
+
+is_literally_china = {
+	OR = {
+		original_tag = CHI
+	}
+}
+
+is_chinese_warlord = {
+	OR = {		
+		original_tag = CHI
+	}
+}
+
+# === Merged from tz_china_volunteers.txt ===
+tz_china_volunteers_axis_sender = {
+	has_government = fascism
+	OR = {
+		tag = GER
+		AND = {
+			tag = ITA
+			is_in_faction_with = GER
+		}
+	}
+}
+
+tz_china_volunteers_allied_sender = {
+	has_government = democratic
+	OR = {
+		tag = ENG
+		AND = {
+			tag = USA
+			OR = {
+				is_in_faction = no
+				is_in_faction_with = ENG
+			}
+		}
+		AND = {
+			tag = FRA
+			is_in_faction_with = ENG
+			NOT = { country_exists = FRF }
+		}
+		AND = {
+			tag = FRF
+			is_in_faction_with = ENG
+		}
+	}
+}
+
+tz_china_volunteers_eligible = {
+	has_war = no
+	has_capitulated = no
+	OR = {
+		tz_china_volunteers_axis_sender = yes
+		tz_china_volunteers_allied_sender = yes
+	}
+	NOR = {
+		is_in_faction_with = JAP
+		is_in_faction_with = CHI
+	}
+	JAP = {
+		has_war_with = CHI
+		has_capitulated = no
+	}
+	CHI = { has_capitulated = no }
+}
+
+# Relation rule scope: ROOT is the sender; FROM is the recipient.
+tz_china_volunteers_recipient = {
+	ROOT = { tz_china_volunteers_eligible = yes }
+	OR = {
+		AND = {
+			FROM = { tag = JAP }
+			ROOT = { tz_china_volunteers_axis_sender = yes }
+		}
+		AND = {
+			FROM = { tag = CHI }
+			ROOT = { tz_china_volunteers_allied_sender = yes }
+		}
+	}
+}

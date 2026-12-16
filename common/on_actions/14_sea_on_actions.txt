@@ -1,8 +1,9 @@
 on_actions = {
-	on_daily_JAP = {
+	on_weekly_JAP = {
 		effect = {
 			if = {
 				limit = {
+					NOT = { date < 1941.1.1 }
 					NOT = { has_completed_focus = JAP_strike_the_southern_road }
 					TZ_JAP_southern_offensive_ready = yes
 				}
@@ -382,120 +383,6 @@ on_actions = {
 
 	#	ROOT is new controller, FROM is old controller, FROM.FROM is state ID.
 	on_state_control_changed = {
-
-		effect = {
-			if = {
-				limit = {
-					ROOT = {
-						always = no
-					}
-				}
-				ROOT = {
-					if = {
-						limit = {
-							always = no
-							NOT = { 
-								has_idea = CHI_the_hump_sea_hidden 
-								any_enemy_country = {
-									controls_state = 601
-									controls_state = 434
-									controls_state = 747
-								}		
-							}
-
-						}
-
-						add_ideas = CHI_the_hump_sea_hidden
-					}
-
-					if = {
-						limit = {
-							always = no
-							NOT = { 
-								has_idea = CHI_the_hanoi_route_hidden 
-								any_enemy_country = {
-									controls_state = 325
-									controls_state = 671
-								}
-							}
-						}
-						
-						add_ideas = CHI_the_hanoi_route_hidden	
-					}
-
-					if = {
-						limit = {
-							always = no
-							NOT = { 
-								has_idea = CHI_the_burma_road_hidden 
-								any_enemy_country = {
-									controls_state = 995
-									controls_state = 640
-									controls_state = 998
-									controls_state = 434
-									controls_state = 990
-									controls_state = 432
-									controls_state = 288
-									controls_state = 997
-									controls_state = 996	
-								}
-							}
-						}
-						add_ideas = CHI_the_burma_road_hidden
-					}
-				}
-			}
-			else_if = {
-				limit = {
-					ROOT = {
-						always = no
-					}
-				}
-
-				ROOT = {
-					if = {
-						limit = {
-							NOT = { 
-								any_enemy_country = {
-									controls_state = 617
-									controls_state = 759
-									controls_state = 755
-									controls_state = 754
-									controls_state = 283
-								}		
-							}
-
-						}
-
-						if = {
-							limit = {
-								always = no
-								NOT = { has_idea = CHI_northwest_highway_hidden }
-							}
-							add_ideas = CHI_northwest_highway_hidden
-						}
-
-						if = {
-							limit = {
-								always = no
-								NOT = { has_idea = CHI_operation_zet_hidden }
-							}
-							add_ideas = CHI_operation_zet_hidden
-						}
-
-						set_variable = { CHI_soviet_support_army_armor_attack_factor = CHI_soviet_support_army_armor_attack_factor_default }
-						set_variable = { CHI_soviet_support_army_armor_speed_factor = CHI_soviet_support_army_armor_speed_factor_default }
-						
-
-					}
-					else = {
-						set_variable = { CHI_soviet_support_army_armor_attack_factor = 0 }
-						set_variable = { CHI_soviet_support_army_armor_speed_factor = 0 }
-					}
-				}
-			}
-		}
-
 		effect = {
 
 			# For resetting Sonno Joui for Japan
@@ -533,88 +420,6 @@ on_actions = {
 				
 			}
 
-		}
-
-		effect = { # Trigger the han fuju flees event
-			IF = {
-				limit = {
-					FROM.FROM = {
-						state = 1038 #Jinan
-						is_owned_by = SND
-					}
-					ROOT = {
-						has_war_with = SND
-						has_war_with = CHI
-						OR = {
-							original_tag = JAP
-							AND = {
-								original_tag = RNG
-								is_ally_with = JAP
-							}
-							AND = {
-								original_tag = MAN
-								is_ally_with = JAP
-							}
-						}
-					}
-					FROM = {
-						original_tag = SND
-						is_subject = no
-						is_in_faction_with = CHI 
-						NOT = { 
-							has_country_flag = SND_han_fuju_stays 
-						}
-					}
-					NOT = { has_global_flag = jinan_has_fallen }
-				}
-				CHI = {
-					country_event = {
-						id = SEA_warlords.42
-						hours = 6
-					}
-				}
-			}
-		}
-
-		#We need to switch out Guerilla Bases to Sabotage Operations because Guerillas only operate on non-core territory - but the fight doesn't stop just because the state changes hands!
-		effect = {
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					FROM.FROM = {
-						OR = {
-							is_core_of = PRC
-							is_core_of = CHI
-						}
-						is_core_of = ROOT
-						NOT = {
-							always = no
-						}
-						OR = {
-							always = no
-							always = no
-						}
-					}
-				}
-				if = {
-					limit = {
-						FROM.FROM = {
-							always = no
-						}
-					}
-					FROM.FROM = {
-					}
-				}
-				else_if = {
-					limit = {
-						FROM.FROM = {
-							always = no
-						}
-					}
-					FROM.FROM = {
-					}
-				}
-			}
 		}
 
 		effect = {
@@ -696,20 +501,6 @@ on_actions = {
 		}
 
 		effect = {
-			if = {
-				limit = {
-					ROOT = {
-						original_tag = PRC
-						always = no
-					}
-				}
-				ROOT = {
-					PRC_increase_asian_democratic_union_modfier_strength = yes
-				}
-				FROM = {
-					add_ideas = PRC_asian_democratic_union_idea
-				}
-			}
 		}
 
 	}
@@ -764,20 +555,6 @@ on_actions = {
 			}
 		}
 		effect = {
-			if = {
-				limit = {
-					FROM = {
-						original_tag = PRC
-						always = no
-					}
-				}
-				FROM = {
-					PRC_increase_asian_democratic_union_modfier_strength = yes
-				}
-				ROOT = {
-					add_ideas = PRC_asian_democratic_union_idea
-				}
-			}
 		}
 	}
 
@@ -786,13 +563,6 @@ on_actions = {
 
 		### A beaten CCP loses its hold on the officers who defected to it.
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					original_tag = PRC
-				}
-				CHI_check_for_officers_to_reclaim_from_PRC_effect = yes
-			}
 		}
 
 		effect = {
@@ -983,20 +753,6 @@ on_actions = {
 		}
 
 		effect = {
-			if = {
-				limit = {
-					FROM = {
-						original_tag = PRC
-						always = no
-					}
-				}
-				FROM = {
-					PRC_decrease_asian_democratic_union_modfier_strength = yes
-				}
-				ROOT = {
-					remove_ideas = PRC_asian_democratic_union_idea
-				}
-			}
 		}
 
 	}
@@ -1858,15 +1614,6 @@ on_actions = {
 	on_annex = {
 		### A beaten CCP loses its hold on the officers who defected to it.
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					FROM = {
-						original_tag = PRC
-					}
-				}
-				CHI_check_for_officers_to_reclaim_from_PRC_effect = yes
-			}
 		}
 		effect = {
 			IF = {
@@ -2752,79 +2499,9 @@ on_actions = {
 			CHI_is_corruption_in_government_on_balance_good = yes
 			CHI_update_claimed_and_core_states = yes
 
-			if = {
-				limit = {
-					always = no
-				}
-
-				every_subject_country = {
-					limit = {
-						is_literally_china = yes
-						NOT = {
-							is_in_array = {
-								array = ROOT.warlord_subjects
-								value = THIS
-							}
-						}
-					}
-					add_to_array = {
-						array = ROOT.warlord_subjects
-						value = THIS
-					}
-				}
-
-				for_each_scope_loop = {
-					array = ROOT.warlord_subjects
-
-					if = {
-						limit = {
-							OR = {
-								exists = no
-								is_subject = no
-								NOT = { is_ally_with = ROOT }
-							}
-						}
-						remove_from_array = {
-							array = ROOT.warlord_subjects
-							value = THIS 
-						}
-					}
-					
-				}
-				if = {
-					limit = {
-						check_variable = { warlord_subjects^num > 0 }
-					}
-					if = {
-						limit = {
-							check_variable = { t_warlord_subjects_pp_gain > 0 }
-						}
-						subtract_from_variable = { CHI_corruption_pp_gain = t_warlord_subjects_pp_gain }
-					}
-
-					set_variable = { t_warlord_subjects_pp_gain = warlord_subjects_pp_gain_base }
-					multiply_variable = { t_warlord_subjects_pp_gain = warlord_subjects^num }
-					divide_variable = { t_warlord_subjects_pp_gain = 30 }
-					
-					add_to_variable = { 
-						CHI_corruption_pp_gain = t_warlord_subjects_pp_gain
-					}
-				}
-			}
 
 		}
 		effect = {
-			IF = {
-				limit = {
-					always = no
-				}
-				IF = {
-					limit = {
-						always = no
-					}
-					add_cic = var:CHI_soviet_support_cic_amount
-				}
-			}
 			IF = {
 				limit = {
 					always = no
@@ -2864,18 +2541,6 @@ on_actions = {
 						add_cic = CHI.CHI_economic_support_cic_amount
 					}
 				}
-			}
-			IF = {
-				limit = {
-					always = no
-				}
-				add_cic = var:CHI_american_reconstruction_support_cic_amount
-			}
-			IF = {
-				limit = {
-					always = no
-				}
-				add_cic = var:CHI_foreign_economic_support_cic_amount
 			}
 
 		}
@@ -2938,15 +2603,6 @@ on_actions = {
 
 		### A beaten CCP loses its hold on the officers who defected to it.
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					FROM = {
-						original_tag = PRC
-					}
-				}
-				CHI_check_for_officers_to_reclaim_from_PRC_effect = yes
-			}
 		}
 		effect = {
 			# Give Japan a celebratory event when the democratic side wins the civil war 
@@ -2972,13 +2628,6 @@ on_actions = {
 	on_capitulation = { # ROOT is capitulated country, FROM is winner
 		### A beaten CCP loses its hold on the officers who defected to it.
 		effect = {
-			if = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-					original_tag = PRC
-				}
-				CHI_check_for_officers_to_reclaim_from_PRC_effect = yes
-			}
 		}
 
 		effect = {
@@ -2998,12 +2647,6 @@ on_actions = {
 					limit = {
 						original_tag = KUM
 						is_subject_of = KHM
-					}
-					IF = {
-						limit = {
-							always = no # removed dead tag trigger (KHM)
-						}
-						# removed dead scope (KHM)
 					}
 					ELSE = {
 						IF = {
@@ -3063,75 +2706,17 @@ on_actions = {
 		# Ma Hongbin flees 
 		effect = {
 
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = KHM
-						has_character = XSM_ma_hongbin
-					}
-				}
-				IF = {
-					limit = {
-						always = no # removed dead tag trigger (NXM)
-					}
-					# removed dead scope (NXM)
-				}
-				ELSE_IF = {
-					limit = {
-						always = no # removed dead tag trigger (XSM)
-					}
-					# removed dead scope (XSM)
-				}
-				ELSE_IF = {
-					limit = {
-						always = no # removed dead tag trigger (GSM)
-					}
-					# removed dead scope (GSM)
-				}
-			}
 
 		}
 
 		# Mahmut Muhiti offers to return to Sinkiangi service 
 		effect = {
 
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = KHM
-						has_character = KHM_mahmut_muhiti
-					}
-					FROM = {
-						original_tag = SIK
-					}
-				}
-				# removed dead scope (SIK)
-			}
 		}
 
 		# Ma Hushan flees with gold to India 
 		effect = {
 
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = KHM
-						has_character = KHM_ma_hushan
-					}
-					FROM = {
-						original_tag = SIK
-					}
-					RAJ = {
-						exists = yes
-					}
-				}
-				RAJ = {
-					country_event = {
-						id = SEA_warlords.64
-						hours = 12
-					}
-				}
-			}
 		}
 
 		effect = { # Trigger the dissolutuion of the HBC event
@@ -3175,19 +2760,6 @@ on_actions = {
 
 		#PRC capitulates
 		effect = {
-			IF = {
-				limit = {
-					ROOT = {
-						original_tag = PRC
-						owns_state = 1046
-					}
-					1046 = {
-						always = no
-					}
-				}
-				1046 = {
-				}
-			}
 			IF = { #If PRC capitulates after having completed Burn the Paper tiger and is faction leader, then make China a major so they can continue the fight against Japan
 				limit = {
 					ROOT = {
@@ -3403,23 +2975,6 @@ on_actions = {
 
         # CHI has lost and RNG has been validated as an actual China 
         effect = {
-    		IF = {
-    			limit = {
-    				# The Reorganized National Government is a winner
-    				ROOT = {
-    					original_tag = RNG
-    				}
-    				# One of the losers if Nationalist China
-    				FROM = {
-    					original_tag = CHI 
-    	 			}
-    			}
-    			FROM = {
-    				every_core_state = {
-    					add_core_of = ROOT
-    				}
-    			}
-    		}
         }
 
         # Merging of Japanese puppet governments into one (ONLY WHEN JAPAN IS AN AI)
@@ -3477,25 +3032,6 @@ on_actions = {
 
         # Korean states left with a subject Japan go to the Korean subject of the same overlord
         effect = {
-        	IF = {
-        		limit = {
-        			always = no # removed dead tag trigger (KOR)
-        		}
-        		ROOT = {
-        			every_subject_country = {
-        				limit = {
-        					original_tag = JAP
-        				}
-        				every_owned_state = {
-        					limit = {
-        						is_core_of = KOR
-        						NOT = { is_core_of = PREV }
-        					}
-        					# removed dead scope (KOR)
-        				}
-        			}
-        		}
-        	}
         }
 
         effect = {

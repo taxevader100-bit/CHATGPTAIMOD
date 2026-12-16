@@ -1,0 +1,3539 @@
+#	Example:
+# 
+#	example_dynamic_modifier = {
+#		icon = "GFX_idea_unknown" # optional, will show up in guis if icon is specified
+#		enable = { always = yes } #optional, the modifier won't apply if not enabled
+#		remove_trigger = { always = no } #optional, will remove the modifier if true
+#       attacker_modifier = no  # if yes this modifier will also be read in combat for 
+#                               # people engaging in the combat even if not in the state
+#
+#		# list of modifiers
+#		fuel_cost = 321
+#		max_fuel = var_max_fuel # will be taken from a variable
+#	}
+#
+#
+#	In a script file:
+#
+#	effect = {
+#		add_dynamic_modifier = {
+#			modifier = example_dynamic_modifier
+#			scope = GER # optional, if you specify this your dynamic modifier scoped to this scope (root is the effect scope)
+#			days = 14 # optional, will be removed after this many days passes
+#		}
+#	}
+#
+#	can be added to countries, states or unit leaders
+#	will only updated daily, unless forced by force_update_dynamic_modifier effect
+
+dense_rural_infrastructure = { #State Modifier
+	enable = { always = yes }
+	remove_trigger = {
+		ROOT = {
+			infrastructure > 4
+		}
+	}
+
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	local_non_core_supply_impact_factor = 0.35
+}
+
+yellow_river_blown = { #State Modifier
+	enable = { always = yes }
+
+	icon = GFX_decision_hol_inundate_water_lines
+	
+	local_supply_impact_factor = 0.5
+	disable_strategic_redeployment = 1
+	state_resources_factor = -0.25
+	local_manpower = -0.5
+	army_speed_factor_for_controller = -0.25
+}
+
+sabotaged_resources = {
+	remove_trigger = { 
+		has_resistance = no
+	}
+	
+	icon = GFX_modifiers_sabotaged_resource
+	
+	temporary_state_resource_oil = sabotaged_oil
+	temporary_state_resource_aluminium = sabotaged_aluminium
+	temporary_state_resource_rubber = sabotaged_rubber
+	temporary_state_resource_tungsten = sabotaged_tungsten
+	temporary_state_resource_steel = sabotaged_steel
+	temporary_state_resource_chromium = sabotaged_chromium
+}
+		USA_retake_asia = {
+			icon = "GFX_idea_eng_the_sun_never_sets"
+			army_attack_factor = 0.1
+		}
+		USA_hold_philippines = {
+			icon = "GFX_idea_eng_the_sun_never_sets"
+			max_dig_in = 10
+			army_attack_factor = 0.15
+			army_defence_factor = 0.15
+		}
+	operation_iceberg= {
+icon = "GFX_focus_generic_coastal_fort"
+	army_attack_factor = 0.15
+	army_defence_factor = 0.15
+	
+}
+battle_of_papua= {
+icon = "GFX_focus_attack_australia"
+	army_attack_factor = 0.15
+	army_defence_factor = 0.15
+	
+}
+autonomous_state = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+	
+	recruitable_population_factor = -0.5
+	local_building_slots_factor = -0.25
+	state_resources_factor = -0.25
+	state_production_speed_buildings_factor = -0.25
+}
+
+semi_autonomous_state = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+	
+	local_building_slots_factor = -0.25
+	state_resources_factor = -0.25
+	state_production_speed_buildings_factor = -0.25
+}
+
+
+kurdish_agitation = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_kurdish_agitation
+	
+	resistance_growth = 0.03
+	resistance_target = 0.1
+	resistance_decay = -0.1
+	state_resources_factor = -0.15
+}
+
+kurdish_separatism = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_kurdish_separatism
+	
+	compliance_growth = -0.05
+	resistance_growth = 0.05
+	resistance_target = 0.20
+	resistance_decay = -0.20
+	state_resources_factor = -0.33
+	disable_strategic_redeployment = 1
+}
+
+kurdish_rebellion = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_kurdish_rebellion
+	
+	compliance_growth = -0.1
+	resistance_growth = 0.07
+	resistance_target = 0.35
+	resistance_decay = -0.25
+	state_resources_factor = -0.33
+	disable_strategic_redeployment = 1
+}
+
+separatist_fatigue = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_kurdish_fatigue
+	
+	compliance_growth = 0.05
+	resistance_decay = 0.15
+	state_resources_factor = -0.33
+}
+
+turanist_assimilation = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_pan_turkic_propaganda
+	
+	non_core_manpower = 0.25
+	compliance_growth = 0.05
+	resistance_growth = -0.1
+}
+
+conscription_exemptions_granted = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_conscription_exemptions_granted
+	
+	recruitable_population_factor = -0.85
+}
+
+islamist_opposition = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_traditionalist_unrest
+	
+	recruitable_population_factor = -0.05
+	local_building_slots_factor = -0.1
+	state_resources_factor = -0.1
+	state_production_speed_buildings_factor = -0.15
+}
+
+islamist_sedition = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_traditionalist_sedition
+	
+	recruitable_population_factor = -0.25
+	local_building_slots_factor = -0.25
+	state_resources_factor = -0.25
+	state_production_speed_buildings_factor = -0.25
+	army_speed_factor_for_controller = -0.15
+}
+
+islamist_insurgency = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_traditionalist_insurgency
+	
+	army_core_defence_factor = 1
+}
+
+islamists_placated = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_traditionalist_placated
+	
+	state_production_speed_buildings_factor = 0.05
+}
+
+devout_islamists = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_traditionalist_placated
+	
+	recruitable_population_factor = 0.15
+	state_production_speed_buildings_factor = 0.1
+}
+
+kemalist_loyalties = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_kemalist_loyalties
+	
+	recruitable_population_factor = 0.15
+	state_production_speed_buildings_factor = 0.1
+}
+
+kemalist_schemers = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_tur_kemalist_unrest
+	
+	recruitable_population_factor = -0.33
+	state_production_speed_buildings_factor = -0.25
+	army_speed_factor_for_controller = -0.5
+}
+
+BUL_foreign_industry_dynamic_modifier = { #Used as National Spirit
+	enable = { always = yes }
+
+	icon = GFX_idea_man_five_year_plan_industry
+
+	political_power_gain = 0.05
+	production_speed_buildings_factor = BUL_foreign_industry_construction_speed_modifier
+	industrial_capacity_factory = -0.02
+	production_factory_efficiency_gain_factor = BUL_foreign_industry_production_efficiency_modifier
+	production_factory_max_efficiency_factor = BUL_foreign_industry_production_efficiency_modifier
+	consumer_goods_factor = BUL_foreign_industry_consumer_goods_modifier
+}
+
+skirmishes_against_imro = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_bul_macedonian_revolutionaries
+	
+	state_resources_factor = -0.75
+	state_production_speed_buildings_factor = -0.75
+	army_speed_factor_for_controller = -0.25
+	attrition_for_controller = 1
+	local_org_regain = -0.75
+	disable_strategic_redeployment = 1
+}
+
+widespread_bulgarian_sentiment_01 = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_bul_arranged_bulgarian_occupation
+	
+	compliance_growth = -0.1
+	resistance_growth = 0.1
+	resistance_target = 0.1
+	resistance_decay = -0.1
+	state_resources_factor = -0.1
+	local_factories = -0.1
+}
+
+widespread_bulgarian_sentiment_02 = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_bul_arranged_bulgarian_occupation
+	
+	compliance_growth = 0.1
+	resistance_growth = -0.1
+	resistance_target = -0.1
+	resistance_decay = 0.1
+	state_resources_factor = 0.1
+	local_factories = 0.1
+}
+
+bulgarian_territorial_expansion_arranged = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_bul_arranged_territorial_expansion
+	
+	custom_modifier_tooltip = BUL_bulgarian_territorial_expansion_arranged_tt
+}
+
+BUL_our_duty_in_the_balkans_dynamic_modifier = { #Used as National Spirit
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_fortify_the_borders
+
+	consumer_goods_factor = BUL_our_duty_in_the_balkans_consumer_goods_modifier
+	stability_factor = BUL_our_duty_in_the_balkans_stability_modifier
+	weekly_manpower = 1000
+}
+
+international_city = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+	
+	state_resources_factor = -1
+	recruitable_population_factor = -1
+	local_factories = -1
+	disable_strategic_redeployment = yes
+}
+
+international_city_2 = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+	
+	state_resources_factor = -0.75
+	recruitable_population_factor = -0.75
+	local_factories = -0.75
+	resistance_growth = 1.2
+	disable_strategic_redeployment = yes
+}
+
+international_city_3 = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+	
+	state_resources_factor = -0.5
+	recruitable_population_factor = -0.5
+	local_factories = -0.5
+	resistance_growth = 0.6
+	compliance_gain = 0.1
+	disable_strategic_redeployment = yes
+}
+
+international_city_4 = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+	
+	state_resources_factor = -0.25
+	recruitable_population_factor = -0.25
+	local_factories = -0.25
+	resistance_growth = 0.2
+	compliance_gain = 0.4
+	disable_strategic_redeployment = yes
+}
+
+unity_propaganda = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+	
+	compliance_gain = 0.7
+}
+
+military_appeasement = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+	
+	resistance_growth = -0.5
+}
+
+POL_plan_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_generic_military_plans
+	
+	state_production_speed_bunker_factor = 0.3
+}
+
+POL_anti_soviet_offensive = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+
+	army_attack_factor = 0.1
+	army_defence_factor = 0.2
+    breakthrough_factor = 0.15
+}
+
+POL_anti_german_offensive = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_sabotaged_resource
+
+	army_attack_factor = 0.1
+	army_defence_factor = 0.2
+    breakthrough_factor = 0.15
+}
+
+POL_peasant_communities = {
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+
+	state_production_speed_rail_way_factor = 0.1
+	state_production_speed_supply_node_factor = 0.05
+}
+
+BALTIC_soviet_settlers = {
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_fortify_the_borders
+	weekly_manpower = 2000
+}
+
+unplanned_offensive = {
+	icon = GFX_unplanned_offensive
+	attacker_modifier = yes
+
+	air_cas_present_factor = -0.75
+	army_attack_factor = -0.9
+	army_speed_factor = -0.75
+	ground_attack_factor = -0.75
+	local_org_regain = -0.5
+}
+
+
+####
+#### SOVIET STATE MODIFIERS ####
+####
+
+SOV_defend_moscow = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_defend_moscow
+	
+	recruitable_population_factor = 0.25
+	army_core_defence_factor = 0.1
+	local_factories = -1
+	supply_factor = 0.15
+}
+
+SOV_increased_metals_production = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_increased_metal_production
+
+	state_resource_aluminium = SOV_steel_bonus
+	state_resource_tungsten = SOV_aluminium_bonus
+	state_resource_steel = SOV_chromium_bonus
+	state_resource_chromium = SOV_tungsten_bonus
+}
+
+SOV_invaders_must_die = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_invaders_must_die
+	
+	compliance_growth = -0.05
+	resistance_growth = 0.05
+	resistance_target = 0.15
+	resistance_decay = -0.30
+	state_resources_factor = -0.25
+	disable_strategic_redeployment = 1
+}
+
+SOV_seraya_loshad_battery = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_armored_battery
+	
+	army_defence_factor = 0.1
+	cas_damage_reduction = 0.1
+	dig_in_speed_factor = 0.25
+	max_dig_in_factor = 0.1
+	pocket_penalty = -0.15
+}
+
+SOV_krasnaya_gorka_battery = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_armored_battery
+	
+	army_defence_factor = 0.1
+	cas_damage_reduction = 0.1
+	dig_in_speed_factor = 0.25
+	max_dig_in_factor = 0.1
+	pocket_penalty = -0.15
+}
+
+SOV_armored_battery_35 = { #STATE MODIFIER #German designation Maksim Gorky
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_armored_battery
+	
+	army_defence_factor = 0.1
+	cas_damage_reduction = 0.1
+	dig_in_speed_factor = 0.25
+	max_dig_in_factor = 0.1
+	pocket_penalty = -0.15
+}
+
+SOV_factory_worker_militias_raised = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_factory_worker_militias
+	
+	army_core_defence_factor = 0.05
+	local_org_regain = 0.1
+	local_factories = -1
+	local_resources_factor = -0.5
+}
+
+SOV_civilian_labor_in_defense = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	army_core_defence_factor = 0.05
+	state_production_speed_bunker_factor = 0.6
+	state_production_speed_coastal_bunker_factor = 0.6
+	local_manpower = -0.25
+	local_factories = -0.5
+	local_resources_factor = -0.5
+}
+
+SOV_soviet_military_offensive = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_generic_military_plans
+
+	breakthrough_factor = 0.1
+	army_attack_factor = 0.1
+}
+
+SOV_soviet_imports = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_increased_metal_production
+
+	state_resource_oil = 16
+	state_resource_steel = 8
+	state_resource_chromium = 2
+	state_resource_rubber = 2
+}
+
+####
+#### SOVIET NATIONAL SPIRITS ####
+####
+SOV_second_five_year_plan_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_second_five_year_plan
+
+	#INITIAL
+	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.15
+	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
+	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.1
+	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0.05
+}
+
+SOV_third_five_year_plan_dynamic_modifier = { #NATIONAL SPIRIT - Basic
+	enable = { always = yes }
+	production_speed_buildings_factor = SOV_fyp_production_speed_building_factor
+	icon = GFX_idea_SOV_third_five_year_plan
+
+	#PREVIOUS -> Third Five Year Plan
+	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1
+	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
+	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.05
+	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0.1
+	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor #0.10
+	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
+
+	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor
+	
+	#EXTRA IMPROVEMENTS
+	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
+	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
+	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
+	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
+	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
+	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
+}
+
+ SOV_third_five_year_plan_civilian_dynamic_modifier = { #NATIONAL SPIRIT - Civilian
+ 	enable = { always = yes }
+
+ 	icon = GFX_idea_SOV_third_five_year_plan_civilian
+
+ 	#PREVIOUS
+ 	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1
+ 	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
+ 	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.05
+ 	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0.1
+	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
+	
+	#EXTRA IMPROVEMENTS
+	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
+ 	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
+ 	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
+ 	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
+ 	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
+ 	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
+ }
+
+ SOV_third_five_year_plan_military_dynamic_modifier = { #NATIONAL SPIRIT - Military
+ 	enable = { always = yes }
+
+ 	icon = GFX_idea_SOV_third_five_year_plan_military
+
+ 	#PREVIOUS
+ 	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1 (turned to 0 with Optmize Production Lines)
+ 	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
+ 	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.15
+ 	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0
+ 	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
+	
+ 	#INITIAL -> Shift to Armaments Production
+ 	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor #0.10
+
+	#EXTRA IMPROVEMENTS
+ 	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
+ 	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor #0.05 -> Optimize Production Lines
+ 	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
+	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
+ 	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
+ 	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
+ }
+
+#Second Five Year Plan does not need an alternative
+
+
+SOV_ussr_academy_of_sciences_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_research_bonus
+
+	research_speed_factor = SOV_academy_of_sciences_research_speed_factor #0.01
+}
+
+SOV_ussr_academy_of_sciences_dynamic_modifier_alt = { #Alternative for non-commies (need this due to scripted loc not working here)
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_research_bonus
+
+	research_speed_factor = SOV_academy_of_sciences_research_speed_factor #0.01
+}
+
+SOV_soviet_airforce_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_air_research
+
+	#INITIAL
+	air_accidents_factor = SOV_soviet_airforce_air_accidents_factor #0.75
+	air_ace_generation_chance_factor = SOV_soviet_airforce_air_ace_generation_chance_factor #-0.5
+	air_night_penalty = SOV_soviet_airforce_air_night_penalty #0.3
+	air_weather_penalty = SOV_soviet_airforce_air_weather_penalty #0.3
+	air_wing_xp_loss_when_killed_factor = SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor #0.3
+	air_mission_xp_gain_factor = SOV_soviet_airforce_air_mission_xp_gain_factor #0.1
+	air_training_xp_gain_factor = SOV_soviet_airforce_air_training_xp_gain_factor #-0.1
+
+	#FUTURE
+	aircraft_manufacturer_cost_factor = SOV_soviet_airforce_aircraft_manufacturer_cost_factor #-0.25 -> Expand the Aircraft Industry
+	air_range_factor = SOV_soviet_airforce_air_range_factor #0.05 -> Modernize Aircraft Factories
+	air_fuel_consumption_factor = SOV_soviet_airforce_air_fuel_consumption_factor #-0.05 -> Modernize Aircraft Factories / +0.1 Intensify Pilot Program
+	air_agility_factor = SOV_soviet_airforce_air_agility_factor #0.05 -> Modernize Aircraft Factories
+	air_strategic_bomber_night_penalty = SOV_soviet_airforce_air_strategic_bomber_night_penalty #-0.1 -> Raskova's Aviation Group
+	air_cas_present_factor = SOV_soviet_airforce_air_cas_present_factor #0.1 -> Ground Support
+	strategic_bomb_visibility = SOV_soviet_airforce_strategic_bomb_visibility #-0.1 -> Long Range Aircraft
+	air_mission_efficiency = SOV_soviet_airforce_air_mission_efficiency #0.1 -> The Modern War in the Skies
+	air_nav_efficiency = SOV_soviet_airforce_air_nav_efficiency #0.1 -> Expand the Morskaya Aviatsiya
+}
+
+SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier = { #NATIONAL SPIRIT - Same version as the previous one, but with a custom tooltip to communicate aircraft production bonuses
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_air_research
+
+	#INITIAL
+	air_accidents_factor = SOV_soviet_airforce_air_accidents_factor #0.75
+	air_ace_generation_chance_factor = SOV_soviet_airforce_air_ace_generation_chance_factor #-0.5
+	air_night_penalty = SOV_soviet_airforce_air_night_penalty #0.3
+	air_weather_penalty = SOV_soviet_airforce_air_weather_penalty #0.3
+	air_wing_xp_loss_when_killed_factor = SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor #0.3
+	air_mission_xp_gain_factor = SOV_soviet_airforce_air_mission_xp_gain_factor #0.1
+	air_training_xp_gain_factor = SOV_soviet_airforce_air_training_xp_gain_factor #-0.1
+	custom_modifier_tooltip = SOV_soviet_airforce_aircraft_production_focus_tt #Equipment modifiers (more aircraft production) applied via hidden NS -> Increase Aircraft Production
+
+	#FUTURE
+	aircraft_manufacturer_cost_factor = SOV_soviet_airforce_aircraft_manufacturer_cost_factor #-0.25 -> Expand the Aircraft Industry
+	air_range_factor = SOV_soviet_airforce_air_range_factor #0.05 -> Modernize Aircraft Factories
+	air_fuel_consumption_factor = SOV_soviet_airforce_air_fuel_consumption_factor #-0.05 -> Modernize Aircraft Factories / +0.1 Intensify Pilot Program
+	air_agility_factor = SOV_soviet_airforce_air_agility_factor #0.05 -> Modernize Aircraft Factories
+	air_strategic_bomber_night_penalty = SOV_soviet_airforce_air_strategic_bomber_night_penalty #-0.1 -> Raskova's Aviation Group
+	air_cas_present_factor = SOV_soviet_airforce_air_cas_present_factor #0.1 -> Ground Support
+	strategic_bomb_visibility = SOV_soviet_airforce_strategic_bomb_visibility #-0.1 -> Long Range Aircraft
+	air_mission_efficiency = SOV_soviet_airforce_air_mission_efficiency #0.1 -> The Modern War in the Skies
+	air_nav_efficiency = SOV_soviet_airforce_air_nav_efficiency #0.1 -> Expand the Morskaya Aviatsiya
+}
+
+SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier_alt = { #NATIONAL SPIRIT - Same version as the previous one, but with a custom tooltip to communicate aircraft production bonuses
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_air_research
+
+	#INITIAL
+	air_accidents_factor = SOV_soviet_airforce_air_accidents_factor #0.75
+	air_ace_generation_chance_factor = SOV_soviet_airforce_air_ace_generation_chance_factor #-0.5
+	air_night_penalty = SOV_soviet_airforce_air_night_penalty #0.3
+	air_weather_penalty = SOV_soviet_airforce_air_weather_penalty #0.3
+	air_wing_xp_loss_when_killed_factor = SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor #0.3
+	air_mission_xp_gain_factor = SOV_soviet_airforce_air_mission_xp_gain_factor #0.1
+	air_training_xp_gain_factor = SOV_soviet_airforce_air_training_xp_gain_factor #-0.1
+	custom_modifier_tooltip = SOV_soviet_airforce_aircraft_production_focus_tt #Equipment modifiers (more aircraft production) applied via hidden NS -> Increase Aircraft Production
+
+	#FUTURE
+	aircraft_manufacturer_cost_factor = SOV_soviet_airforce_aircraft_manufacturer_cost_factor #-0.25 -> Expand the Aircraft Industry
+	air_range_factor = SOV_soviet_airforce_air_range_factor #0.05 -> Modernize Aircraft Factories
+	air_fuel_consumption_factor = SOV_soviet_airforce_air_fuel_consumption_factor #-0.05 -> Modernize Aircraft Factories / +0.1 Intensify Pilot Program
+	air_agility_factor = SOV_soviet_airforce_air_agility_factor #0.05 -> Modernize Aircraft Factories
+	air_strategic_bomber_night_penalty = SOV_soviet_airforce_air_strategic_bomber_night_penalty #-0.1 -> Raskova's Aviation Group
+	air_cas_present_factor = SOV_soviet_airforce_air_cas_present_factor #0.1 -> Ground Support
+	strategic_bomb_visibility = SOV_soviet_airforce_strategic_bomb_visibility #-0.1 -> Long Range Aircraft
+	air_mission_efficiency = SOV_soviet_airforce_air_mission_efficiency #0.1 -> The Modern War in the Skies
+	air_nav_efficiency = SOV_soviet_airforce_air_nav_efficiency #0.1 -> Expand the Morskaya Aviatsiya
+}
+
+SOV_defense_industry_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_man_five_year_plan_tank
+
+	#INITIAL
+	conversion_cost_civ_to_mil_factor = SOV_defense_industry_conversion_cost_civ_to_mil_factor #-0.2
+	production_factory_max_efficiency_factor = SOV_defense_industry_production_factory_max_efficiency_factor #0.05
+	production_factory_efficiency_gain_factor = SOV_defense_industry_production_factory_efficiency_gain_factor #-0.05
+	line_change_production_efficiency_factor = SOV_defense_industry_line_change_production_efficiency_factor #-0.05
+
+	#FUTURE
+	tank_manufacturer_cost_factor = SOV_defense_industry_tank_manufacturer_cost_factor #-0.25 -> Tank Designer focus
+	land_equipment_upgrade_xp_cost = SOV_defense_industry_land_equipment_upgrade_xp_cost #-0.1 -> Tankograd
+	materiel_manufacturer_cost_factor = SOV_defense_industry_materiel_manufacturer_cost_factor #-0.25 -> Equipment Designers focus
+	breakthrough_factor = SOV_defense_industry_breakthrough_factor #0.05 -> PC of Mortar Armament
+	army_artillery_defence_factor = SOV_defense_industry_army_artillery_defence_factor #0.05 -> PC of Mortar Armament
+
+	production_speed_coastal_bunker_factor = SOV_defense_industry_production_speed_coastal_bunker_factor #0.05 -> Military Engineering University
+	production_speed_bunker_factor = SOV_defense_industry_production_speed_bunker_factor #0.05 -> Military Engineering University
+	max_dig_in_factor = SOV_defense_industry_max_dig_in_factor #0.05 -> Military Engineering University
+}
+
+SOV_the_red_army_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_communist_army
+
+	#INITIAL
+	mobilization_laws_cost_factor = SOV_the_red_army_mobilization_laws_cost_factor #-0.1
+	army_org_factor = SOV_the_red_army_army_org_factor #-0.15 Meant to represent army disgruntledness
+	experience_gain_army_factor = SOV_the_red_army_experience_gain_army_factor #-0.1
+	experience_loss_factor = SOV_the_red_army_experience_loss_factor #0.25
+
+
+	#FUTURE
+	mobilization_speed = SOV_the_red_army_mobilization_speed #0.05 -> Strengthen the Mobilization Plan
+	army_defence_factor = SOV_the_red_army_army_defence_factor
+	conscription = SOV_the_red_army_conscription #0.03 -> Strengthen the Mobilization Plan
+	# modifier_army_sub_unit_cavalry_speed_factor = SOV_the_red_army_modifier_army_sub_unit_cavalry_speed_factor # 0.05 -> Restore Cossack Units
+	cavalry_attack_factor = SOV_the_red_army_cavalry_attack_factor #0.05 -> Restore Cossack Units
+	training_time_factor = SOV_the_red_army_training_time_factor #-0.1 -> Cohesion First
+	heat_attrition_factor = SOV_the_red_army_heat_attrition_factor #-0.1 -> An Adaptable Army
+	winter_attrition_factor = SOV_the_red_army_winter_attrition_factor #-0.1 -> An Adaptable Army
+	acclimatization_cold_climate_gain_factor = SOV_the_red_army_acclimatization_cold_climate_gain_factor #0.15 -> An Adaptable Army
+	acclimatization_hot_climate_gain_factor = SOV_the_red_army_acclimatization_hot_climate_gain_factor #0.15 -> An Adaptable Army
+	terrain_penalty_reduction = SOV_the_red_army_terrain_penalty_reduction #0.05 -> An Adaptable Army
+	unit_infantry_design_cost_factor = SOV_the_red_army_unit_infantry_design_cost_factor #-0.1
+	unit_artillery_brigade_design_cost_factor = SOV_the_red_army_unit_artillery_brigade_design_cost_factor #-0.1
+	army_org_regain = SOV_the_red_army_army_org_regain #0.1 -> Barrier Troops
+	special_forces_cap = SOV_the_red_army_special_forces_cap # 0.1 -> The Glory of the Red Army
+	land_doctrine_cost_factor = SOV_the_red_army_land_doctrine_cost_factor # -0.1 -> The Glory of the Red Army
+	cas_damage_reduction = SOV_the_red_army_cas_damage_reduction #0.05 -> Experts in Camouflage
+	max_dig_in = SOV_the_red_army_max_dig_in #5 -> Experts in Camouflage
+	dig_in_speed_factor = SOV_the_red_army_dig_in_speed_factor #0.05 -> Experts in Camouflage
+	operative_slot  = SOV_the_red_army_operative_slot  #1 -> Organization of the Partisans
+	max_command_power_mult = SOV_the_red_army_max_command_power_mult #0.1 -> Depoliticize the Military
+	land_reinforce_rate = SOV_the_red_army_land_reinforce_rate
+}
+
+SOV_the_politburo_good_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_POL_ideology_drift_defence
+	
+	#INITIAL
+	drift_defence_factor = SOV_the_politburo_drift_defence_factor #0.05
+
+	#FUTURE
+	defensive_war_stability_factor = SOV_the_politburo_defensive_war_stability_factor #-0.25 -> Socialism in One Country
+	communism_drift = SOV_the_politburo_communism_drift #0.05 -> Socialism in One Country
+	political_power_factor = SOV_the_politburo_political_power_factor #0.05 -> The Stalin Constitution
+	economy_cost_factor = SOV_the_politburo_economy_cost_factor #0.2 -> Secure the Administration
+	trade_laws_cost_factor = SOV_the_politburo_trade_laws_cost_factor #-0.2 -> Secure the Administration
+	mobilization_laws_cost_factor = SOV_the_politburo_mobilization_laws_cost_factor #-0.2 -> Secure the Administration
+	consumer_goods_factor = SOV_the_politburo_good_consumer_goods_factor #0.05 -> Collectivization Process
+	production_speed_buildings_factor = SOV_the_politburo_production_speed_buildings_factor #0.05 -> Collectivization Process
+	global_building_slots_factor = SOV_the_politburo_global_building_slots_factor #0.1 -> Collectivization Process
+	max_surrender_limit_offset = SOV_the_politburo_max_surrender_limit_offset #0.05 -> The Workers Dictatorship
+	max_command_power = SOV_the_politburo_max_command_power # 20 -> Organization, Centralization, Discipline
+	mobilization_speed = SOV_the_politburo_mobilization_speed # 0.1 -> Organization, Centralization, Discipline
+	operative_slot = SOV_the_politburo_operative_slot # 1 -> Behead the Snake
+	political_advisor_cost_factor = SOV_the_politburo_political_advisor_cost_factor #-0.15 -> Freedom of Debate, Unity of Action
+	opinion_gain_monthly_same_ideology_factor = SOV_the_politburo_opinion_gain_monthly_same_ideology_factor #0.25 -> The Construction of Communism
+}
+
+SOV_factionalism_modifier = { 
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_factionalism_modifier
+	
+	
+	political_power_factor = SOV_factionalism_political_power_factor # -0.1 The Left Opposition, the Right opposition
+	
+
+	political_advisor_cost_factor = SOV_factionalism_political_advisor_cost_factor # 0.2 -> Cooperation Against stalin
+	party_popularity_stability_factor = SOV_factionalism_popularity_stability_cost_factor # -0.15 -> Cooperation Against stalin
+	overlord_trade_cost_factor = SOV_factionalism_overlord_trade_cost_factor
+	global_building_slots_factor =  SOV_factionalism_building_slots_factor
+
+	custom_modifier_tooltip = SOV_factionalism_modifier_tt
+}
+
+SOV_planned_economy_dynamic_modifier = { 
+	enable = { always = yes }
+	icon = GFX_idea_eng_for_the_good_of_the_revolution
+	
+	industrial_capacity_factory = SOV_planned_economy_industrial_capacity_factory_initial #+0.01% (extra +0.01% per puppet - max +0.1%)
+	production_lack_of_resource_penalty_factor = SOV_planned_economy_production_lack_of_resource_penalty_factor_initial #-0.01% (extra -0.01% per puppet - max -0.1%)
+
+	party_popularity_stability_factor = SOV_planned_economy_party_popularity_stability_factor # +15% -> Victory Over Devastation
+	max_surrender_limit_offset = SOV_planned_economy_max_surrender_limit_offset # +10% -> Victory Over Devastation
+	industry_repair_factor = SOV_planned_economy_industry_repair_factor # +10% -> Victory Over Devastation
+	consumer_goods_factor = SOV_planned_economy_consumer_goods_factor #-2%-> Victory Over Devastation
+}
+
+SOV_capital_of_the_tsars = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_capital_of_the_tsars
+
+	state_production_speed_buildings_factor = 0.25
+}
+
+SOV_barb_debuff_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_officers_purged
+
+	#INITIAL
+	max_dig_in = SOV_barb_debuff_max_dig_in #5 -> Experts in Camouflage
+	army_org_factor = SOV_barb_debuff_army_org_factor #-0.15 Meant to represent army disgruntledness
+	experience_gain_army_factor = SOV_barb_debuff_experience_gain_army_factor #-0.1
+	experience_loss_factor = SOV_barb_debuff_experience_loss_factor #0.25
+	army_attack_factor = SOV_barb_debuff_army_attack_factor
+	army_defence_factor = SOV_barb_debuff_army_defence_factor
+	max_planning = SOV_barb_debuff_max_planning
+
+	air_superiority_efficiency = SOV_barb_debuff_air_superiority_efficiency
+	army_bonus_air_superiority_factor = SOV_barb_debuff_army_bonus_air_superiority_factor
+	air_intercept_efficiency = SOV_barb_debuff_air_intercept_efficiency
+	enemy_army_bonus_air_superiority_factor = SOV_barb_debuff_enemy_army_bonus_air_superiority_factor
+
+	training_time_factor = SOV_barb_debuff_training_time_factor #-0.1 -> Cohesion First
+	winter_attrition_factor = SOV_barb_debuff_winter_attrition_factor #-0.1 -> An Adaptable Army
+	acclimatization_cold_climate_gain_factor = SOV_barb_debuff_acclimatization_cold_climate_gain_factor #0.15 -> An Adaptable Army
+	acclimatization_hot_climate_gain_factor = SOV_barb_debuff_acclimatization_hot_climate_gain_factor #0.15 -> An Adaptable Army
+	army_org_regain = SOV_barb_debuff_army_org_regain #0.1 -> Barrier Troops
+	cas_damage_reduction = SOV_barb_debuff_cas_damage_reduction #0.05 -> Experts in Camouflage
+	
+	dig_in_speed_factor = SOV_barb_debuff_dig_in_speed_factor #0.05 -> Experts in Camouflage
+	max_command_power_mult = SOV_barb_debuff_max_command_power_mult #0.1 -> Depoliticize the Military
+	land_reinforce_rate = SOV_barb_debuff_land_reinforce_rate
+}
+
+SOV_revolutionary_vanguard_dynamic_modifier = { #NATIONAL SPIRIT - Left Opposition (Trotsky / Deep Battle)
+	enable = { always = yes }
+
+	icon = GFX_idea_fourth_international
+
+	political_power_factor = SOV_vanguard_political_power_factor
+	war_support_factor = SOV_vanguard_war_support_factor
+	breakthrough_factor = SOV_vanguard_breakthrough_factor
+	army_attack_factor = SOV_vanguard_army_attack_factor
+	army_armor_attack_factor = SOV_vanguard_army_armor_attack_factor
+	army_armor_speed_factor = SOV_vanguard_army_armor_speed_factor
+	planning_speed = SOV_vanguard_planning_speed
+	max_planning_factor = SOV_vanguard_max_planning_factor
+	experience_gain_army_factor = SOV_vanguard_experience_gain_army_factor
+	land_doctrine_cost_factor = SOV_vanguard_land_doctrine_cost_factor
+	army_org_regain = SOV_vanguard_army_org_regain
+	army_morale_factor = SOV_vanguard_army_morale_factor
+	supply_consumption_factor = SOV_vanguard_supply_consumption_factor
+	industrial_capacity_factory = SOV_vanguard_industrial_capacity_factory
+	production_speed_buildings_factor = SOV_vanguard_production_speed_buildings_factor
+	research_speed_factor = SOV_vanguard_research_speed_factor
+	send_volunteer_size = SOV_vanguard_send_volunteer_size
+	air_volunteer_cap = SOV_vanguard_air_volunteer_cap
+}
+
+SOV_new_economic_policy_dynamic_modifier = { #NATIONAL SPIRIT - Right Opposition (Bukharin / NEP)
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_system_decentralization
+
+	political_power_factor = SOV_nep_political_power_factor
+	political_advisor_cost_factor = SOV_nep_political_advisor_cost_factor
+	stability_factor = SOV_nep_stability_factor
+	party_popularity_stability_factor = SOV_nep_party_popularity_stability_factor
+	consumer_goods_factor = SOV_nep_consumer_goods_factor
+	production_factory_max_efficiency_factor = SOV_nep_production_factory_max_efficiency_factor
+	line_change_production_efficiency_factor = SOV_nep_line_change_production_efficiency_factor
+	production_factory_efficiency_gain_factor = SOV_nep_production_factory_efficiency_gain_factor
+	industrial_capacity_factory = SOV_nep_industrial_capacity_factory
+	industrial_capacity_dockyard = SOV_nep_industrial_capacity_dockyard
+	local_resources_factor = SOV_nep_local_resources_factor
+	production_lack_of_resource_penalty_factor = SOV_nep_production_lack_of_resource_penalty_factor
+	industry_repair_factor = SOV_nep_industry_repair_factor
+	research_speed_factor = SOV_nep_research_speed_factor
+	global_building_slots_factor = SOV_nep_global_building_slots_factor
+	production_speed_buildings_factor = SOV_nep_production_speed_buildings_factor
+}
+
+SOV_nep_military_neglect_dynamic_modifier = { #NATIONAL SPIRIT - Right Opposition Military Debuff (removed 1942.1.1 -> 1944.1.1)
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_army_problems
+
+	army_attack_factor = SOV_nep_mil_army_attack_factor
+	army_defence_factor = SOV_nep_mil_army_defence_factor
+	army_org_factor = SOV_nep_mil_army_org_factor
+	max_dig_in_factor = SOV_nep_mil_max_dig_in_factor
+	air_attack_factor = SOV_nep_mil_air_attack_factor
+	air_defence_factor = SOV_nep_mil_air_defence_factor
+}
+
+# === Merged from bba_dynamic_modifiers.txt ===
+#	Example:
+#
+#	example_dynamic_modifier = {
+#		icon = "GFX_idea_unknown" # optional, will show up in guis if icon is specified
+#		enable = { always = yes } #optional, the modifier won't apply if not enabled
+#		remove_trigger = { always = no } #optional, will remove the modifier if true
+#       attacker_modifier = no  # if yes this modifier will also be read in combat for
+#                               # people engaging in the combat even if not in the state
+#
+#		# list of modifiers
+#		fuel_cost = 321
+#		max_fuel = var_max_fuel # will be taken from a variable
+#	}
+#
+#
+#	In a script file:
+#
+#	effect = {
+#		add_dynamic_modifier = {
+#			modifier = example_dynamic_modifier
+#			scope = GER # optional, if you specify this your dynamic modifier scoped to this scope (root is the effect scope)
+#			days = 14 # optional, will be removed after this many days passes
+#		}
+#	}
+#
+#	can be added to countries, states or unit leaders
+#	will only updated daily, unless forced by force_update_dynamic_modifier effect
+
+###################################
+
+### ### #  # ###  ##  ###  ###  ##
+#    #  #  #  #  #  # #  #  #  #  #
+##   #  ####  #  #  # ###   #  ####
+#    #  #  #  #  #  # #     #  #  #
+###  #  #  # ###  ##  #    ### #  #
+
+###################################
+
+###### COUNTRY MODIFIERS
+
+# Army Modifiers
+ETH_army_1_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ETH_army
+
+	max_dig_in = ETH_army_max_dig_in_factor # $MODIFIER_MAX_DIG_IN$
+	dig_in_speed_factor = ETH_army_dig_in_speed_factor # &MODIFIER_DIG_IN_SPEED_FACTOR$
+	experience_gain_army_factor = ETH_army_experience_gain_army_factor
+	# experience_loss_factor = ETH_army_experience_loss_factor # TODO_TA re-apply or remove
+	army_defence_factor = ETH_army_army_defence_factor
+	army_org_factor = ETH_army_army_org_factor # $MODIFIER_ARMY_ORG_FACTOR$
+
+	modifier_army_sub_unit_infantry_attack_factor = ETH_army_modifier_army_sub_unit_infantry_attack_factor
+	modifier_army_sub_unit_infantry_defence_factor = ETH_army_modifier_army_sub_unit_infantry_defence_factor
+	modifier_army_sub_unit_infantry_speed_factor = 	ETH_army_modifier_army_sub_unit_infantry_speed_factor
+
+	modifier_army_sub_unit_irregular_infantry_attack_factor = ETH_army_modifier_army_sub_unit_irregular_infantry_attack_factor
+	supply_consumption_factor = ETH_army_supply_consumption_factor
+
+	# later stuff
+	cas_damage_reduction = ETH_army_cas_damage_reduction
+	equipment_capture_factor = ETH_army_equipment_capture_factor
+
+	modifier_army_sub_unit_irregular_infantry_defence_factor = ETH_modifier_army_sub_unit_irregular_infantry_defence_factor
+	modifier_army_sub_unit_irregular_infantry_speed_factor = ETH_modifier_army_sub_unit_irregular_infantry_speed_factor
+	modifier_army_sub_unit_irregular_infantry_max_org_factor = ETH_modifier_army_sub_unit_irregular_infantry_max_org_factor
+
+}
+ETH_army_2_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ETH_army_2
+
+	max_dig_in = ETH_army_max_dig_in_factor
+	dig_in_speed_factor = ETH_army_dig_in_speed_factor
+	experience_gain_army_factor = ETH_army_experience_gain_army_factor
+	# experience_loss_factor = ETH_army_experience_loss_factor # TODO_TA re-apply or remove
+	army_defence_factor = ETH_army_army_defence_factor
+	army_org_factor = ETH_army_army_org_factor
+	modifier_army_sub_unit_infantry_attack_factor = ETH_army_modifier_army_sub_unit_infantry_attack_factor
+	modifier_army_sub_unit_infantry_defence_factor = ETH_army_modifier_army_sub_unit_infantry_defence_factor
+	modifier_army_sub_unit_infantry_speed_factor = 	ETH_army_modifier_army_sub_unit_infantry_speed_factor
+	
+
+	modifier_army_sub_unit_irregular_infantry_attack_factor = ETH_army_modifier_army_sub_unit_irregular_infantry_attack_factor
+	supply_consumption_factor = ETH_army_supply_consumption_factor
+
+	# later stuff
+	cas_damage_reduction = ETH_army_cas_damage_reduction
+	equipment_capture_factor = ETH_army_equipment_capture_factor
+
+	modifier_army_sub_unit_irregular_infantry_defence_factor = ETH_modifier_army_sub_unit_irregular_infantry_defence_factor
+	modifier_army_sub_unit_irregular_infantry_speed_factor = ETH_modifier_army_sub_unit_irregular_infantry_speed_factor
+	modifier_army_sub_unit_irregular_infantry_max_org_factor = ETH_modifier_army_sub_unit_irregular_infantry_max_org_factor
+
+}
+ETH_army_3_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ETH_army_3
+
+	max_dig_in = ETH_army_max_dig_in_factor
+	dig_in_speed_factor = ETH_army_dig_in_speed_factor
+	experience_gain_army_factor = ETH_army_experience_gain_army_factor
+	# experience_loss_factor = ETH_army_experience_loss_factor # TODO_TA re-apply or remove
+	army_defence_factor = ETH_army_army_defence_factor
+	army_org_factor = ETH_army_army_org_factor
+	modifier_army_sub_unit_infantry_attack_factor = ETH_army_modifier_army_sub_unit_infantry_attack_factor
+	modifier_army_sub_unit_infantry_defence_factor = ETH_army_modifier_army_sub_unit_infantry_defence_factor
+	modifier_army_sub_unit_infantry_speed_factor = 	ETH_army_modifier_army_sub_unit_infantry_speed_factor
+
+
+	modifier_army_sub_unit_irregular_infantry_attack_factor = ETH_army_modifier_army_sub_unit_irregular_infantry_attack_factor
+	supply_consumption_factor = ETH_army_supply_consumption_factor
+
+	# later stuff
+	cas_damage_reduction = ETH_army_cas_damage_reduction
+	equipment_capture_factor = ETH_army_equipment_capture_factor
+
+	modifier_army_sub_unit_irregular_infantry_defence_factor = ETH_modifier_army_sub_unit_irregular_infantry_defence_factor
+	modifier_army_sub_unit_irregular_infantry_speed_factor = ETH_modifier_army_sub_unit_irregular_infantry_speed_factor
+	modifier_army_sub_unit_irregular_infantry_max_org_factor = ETH_modifier_army_sub_unit_irregular_infantry_max_org_factor
+}
+
+
+# Navy Modifiers
+ETH_navy_1_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ETH_navy
+
+	#INITIAL
+	# naval_coordination = ETH_navy_naval_coordination # TODO_TA re-apply or remove
+	# screening_efficiency = ETH_navy_screening_efficiency # TODO_TA re-apply or remove
+	repair_speed_factor = ETH_navy_repair_speed_factor
+	naval_doctrine_cost_factor = ETH_navy_naval_doctrine_cost_factor
+	refit_ic_cost = ETH_navy_refit_ic_cost
+}
+
+# Navy Modifiers
+ETH_navy_2_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ETH_navy_2
+
+	#INITIAL
+	# naval_coordination = ETH_navy_naval_coordination # TODO_TA re-apply or remove
+	# screening_efficiency = ETH_navy_screening_efficiency # TODO_TA re-apply or remove
+	repair_speed_factor = ETH_navy_repair_speed_factor
+	naval_doctrine_cost_factor = ETH_navy_naval_doctrine_cost_factor
+	refit_ic_cost = ETH_navy_refit_ic_cost
+}
+
+# Navy Modifiers
+ETH_navy_3_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ETH_navy_3
+
+	#INITIAL
+	# naval_coordination = ETH_navy_naval_coordination # TODO_TA re-apply or remove
+	# screening_efficiency = ETH_navy_screening_efficiency # TODO_TA re-apply or remove
+	repair_speed_factor = ETH_navy_repair_speed_factor
+	naval_doctrine_cost_factor = ETH_navy_naval_doctrine_cost_factor
+	refit_ic_cost = ETH_navy_refit_ic_cost
+}
+
+# Air Modifiers
+ETH_airforce_1_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ETH_airforce
+
+	#INITIAL
+	enemy_army_bonus_air_superiority_factor = ETH_airforce_enemy_army_bonus_air_superiority_factor
+	air_doctrine_cost_factor = ETH_airforce_air_doctrine_cost_factor
+	air_accidents_factor = ETH_airforce_air_accidents_factor
+	air_attack_factor = ETH_airforce_air_attack_factor
+}
+
+ETH_airforce_2_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ETH_airforce
+
+	#INITIAL
+	enemy_army_bonus_air_superiority_factor = ETH_airforce_enemy_army_bonus_air_superiority_factor
+	air_doctrine_cost_factor = ETH_airforce_air_doctrine_cost_factor
+	air_accidents_factor = ETH_airforce_air_accidents_factor
+	air_attack_factor = ETH_airforce_air_attack_factor
+}
+
+ETH_airforce_3_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ETH_airforce
+
+	#INITIAL
+	enemy_army_bonus_air_superiority_factor = ETH_airforce_enemy_army_bonus_air_superiority_factor
+	air_doctrine_cost_factor = ETH_airforce_air_doctrine_cost_factor
+	air_accidents_factor = ETH_airforce_air_accidents_factor
+	air_attack_factor = ETH_airforce_air_attack_factor
+}
+
+# Corrupt Bureaucracy
+ETH_corrupt_bureaucracy_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ETH_corrupt_bureaucracy
+	research_speed_factor = ETH_bureaucracy_research_speed_factor # $MODIFIER_RESEARCH_SPEED_FACTOR$
+	production_speed_buildings_factor = ETH_bureaucracy_production_speed_buildings_factor # $MODIFIER_PRODUCTION_SPEED_BUILDINGS_FACTOR$
+	production_factory_max_efficiency_factor = ETH_bureaucracy_production_factory_max_efficiency_factor # $MODIFIER_PRODUCTION_FACTORY_MAX_EFFICIENCY$
+
+}
+
+# Industrialization
+ETH_industrialization_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_man_five_year_plan_industry
+	industrial_capacity_dockyard = ETH_industrialization_industrial_capacity_dockyard # $MODIFIER_INDUSTRIAL_CAPACITY_DOCKYARD_FACTOR$
+	industrial_capacity_factory = ETH_industrialization_industrial_capacity_factory # $MODIFIER_INDUSTRIAL_CAPACITY_FACTOR$
+	line_change_production_efficiency_factor = ETH_industrialization_line_change_production_efficiency_factor # $MODIFIER_LINE_CHANGE_PRODUCTION_EFFICIENCY_FACTOR$
+	consumer_goods_factor = ETH_industrialization_consumer_goods_factor # $MODIFIER_CONSUMER_GOODS_FACTOR$
+
+	# Later
+	industry_air_damage_factor = ETH_industrialization_industry_air_damage_factor # $MODIFIER_INDUSTRY_AIR_DAMAGE_FACTOR@
+	industry_repair_factor = ETH_industrialization_industry_repair_factor # $MODIFIER_INDUSTRY_REPAIR_FACTOR$
+	production_factory_max_efficiency_factor = ETH_production_factory_max_efficiency_factor # $MODIFIER_PRODUCTION_FACTORY_MAX_EFFICIENCY$
+
+	air_equipment_upgrade_xp_cost = ETH_air_equipment_upgrade_xp_cost # $MODIFIER_AIR_EQUIPMENT_UPGRADE_XP_COST$
+	land_equipment_upgrade_xp_cost = ETH_land_equipment_upgrade_xp_cost # $MODIFIER_LAND_EQUIPMENT_UPGRADE_XP_COST$
+
+	production_speed_buildings_factor = ETH_production_speed_buildings_factor # $MODIFIER_PRODUCTION_SPEED_BUILDINGS_FACTOR$
+}
+
+
+# International Red Cross
+ETH_international_red_cross_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ETH_international_red_cross
+
+	army_morale_factor = ETH_irc_morale_factor
+	enemy_army_bonus_air_superiority_factor = ETH_irc_enemy_army_bonus_air_superiority_factor
+
+	# from communist branch
+	industry_repair_factor = ETH_communist_factory_repair_factor # $MODIFIER_INDUSTRY_REPAIR_FACTOR$
+
+}
+
+
+ETH_state_local_offensive_dynamic_modifier = {
+	enable = { always = yes  }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.25
+	breakthrough_factor = 0.5
+}
+
+ETH_state_local_retreat_modifier = {
+	enable = { always = yes  }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = -0.15
+	army_speed_factor = -0.25
+}
+
+ETH_state_last_stand_modifier = {
+	enable = { always = yes  }
+	icon = GFX_modifiers_generic_military_plans
+	army_core_defence_factor = 0.15
+	supply_consumption_factor = -0.25
+}
+
+ETH_arranged_expansion_modifier = {
+	enable = { always = yes  }
+	icon = GFX_modifiers_ETH_arranged_territorial_expansion
+	custom_modifier_tooltip = ETH_arranged_expansion_modifier_tt
+}
+
+ETH_state_supporting_resistance_modifier = {
+	enable = { always = yes  }
+	icon = GFX_modifiers_bul_macedonian_revolutionaries
+	resistance_damage_to_garrison = 0.15
+	resistance_activity = 0.2
+	resistance_growth = 0.5
+	resistance_target = 0.8
+	compliance_growth = -0.1
+}
+### African Union/Organization of Unity ###
+
+
+african_union_central_bank_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_chi_hyper_inflation4
+	stability_factor = org_africa_central_bank_stability_factor
+	#-0.05
+	production_speed_industrial_complex_factor = org_africa_central_bank_industrial_complex_factor
+	#-0.1
+	production_speed_infrastructure_factor = org_africa_central_bank_infrastructure_factor
+	#-0.1
+}
+
+african_union_executive_council_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_constitutional_guarantees
+	political_power_gain = -0.1
+	stability_factor = 0.05
+}
+
+african_union_defense_agreement_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_chi_army_corruption3
+	army_defence_factor = 0.1
+}
+
+
+###################################
+
+#### ########    ###    ##       ##    ##
+ ##     ##      ## ##   ##        ##  ##
+ ##     ##     ##   ##  ##         ####
+ ##     ##    ##     ## ##          ##
+ ##     ##    ######### ##          ##
+ ##     ##    ##     ## ##          ##
+####    ##    ##     ## ########    ##
+
+###################################
+
+
+###### COUNTRY MODIFIERS (NATIONAL SPIRITS) #####
+
+# RICOSTRUZIONE INDUSTRIALE
+ITA_ricostruzione_industriale_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_third_five_year_plan_civilian
+
+	#ANY CHANGE IN THESE INITIAL MODIFIERS NEEDS TO BE APPLIED TO THE FAKE NS FOR BOOKMARKS!
+	production_speed_industrial_complex_factor = ITA_iri_production_speed_industrial_complex_factor #0.05
+	industrial_concern_cost_factor = ITA_iri_industrial_concern_cost_factor #-0.35
+	tank_manufacturer_cost_factor = ITA_iri_tank_manufacturer_cost_factor #-0.15
+	materiel_manufacturer_cost_factor = ITA_iri_materiel_manufacturer_cost_factor #-0.15
+	aircraft_manufacturer_cost_factor = ITA_iri_aircraft_manufacturer_cost_factor #-0.15
+	naval_manufacturer_cost_factor = ITA_iri_naval_manufacturer_cost_factor #-0.15
+
+	#  later stuff
+	production_speed_arms_factory_factor = ITA_iri_production_speed_arms_factory_factor #0.025
+	consumer_goods_factor = ITA_iri_consumer_goods_factor #-0.05
+	local_resources_factor = ITA_iri_local_resources_factor #0.1
+	production_speed_infrastructure_factor = ITA_iri_production_speed_infrastructure_factor #0.1
+	production_speed_dockyard_factor = ITA_iri_production_speed_dockyard_factor #0.1
+
+
+	#DANNES STUFF
+	conversion_cost_civ_to_mil_factor = ITA_iri_conversion_cost_civ_to_mil_factor
+}
+
+# MILITARY INDUSTRY
+ITA_military_industry_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_third_five_year_plan_military #Icon needs to match the one in ITA_hidden_research_penalties_ns (NS icon shows up in Tech tab)
+
+	production_factory_start_efficiency_factor = ITA_military_industry_dm_production_factory_start_efficiency_factor # -0.05
+	production_factory_max_efficiency_factor = ITA_military_industry_dm_factory_max_efficiency_factor # -0.1
+	production_factory_efficiency_gain_factor = ITA_military_industry_dm_production_factory_efficiency_gain_factor # -0.05
+	industrial_capacity_factory = ITA_military_industry_dm_industrial_capacity_factory #-0.1
+	custom_modifier_tooltip = ITA_military_industry_dynamic_modifier_tt #Research Penalties applied via hidden NS ITA_hidden_research_penalties_ns
+
+	# later stuff
+	line_change_production_efficiency_factor = ITA_military_industry_dm_line_change_production_efficiency_factor #0.1
+	production_lack_of_resource_penalty_factor = ITA_military_industry_dm_production_lack_of_resource_penalty_factor #0.1
+	equipment_upgrade_xp_cost = ITA_military_industry_dm_equipment_upgrade_xp_cost #-0.1
+	industrial_capacity_dockyard = ITA_military_industry_dm_industrial_capacity_dockyard #0.05
+	air_equipment_upgrade_xp_cost = ITA_military_industry_air_equipment_upgrade_xp_cost #-0.1/+0.1
+}
+
+
+# REGIO ESERCITO
+ITA_regio_esercito_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regio_esercito_1
+
+	#ANY CHANGE IN THESE INITIAL MODIFIERS NEEDS TO BE APPLIED TO THE FAKE NS FOR BOOKMARKS!
+	max_dig_in_factor = ITA_re_army_max_dig_in_factor #0.1
+	land_doctrine_cost_factor = ITA_re_land_doctrine_cost_factor #0.1
+	army_speed_factor = ITA_re_army_speed_factor #-0.1
+	army_org_factor = ITA_re_army_army_org_factor #-0.1
+	org_loss_when_moving = ITA_re_org_loss_when_moving #0.15
+
+	# later stuff
+	army_morale_factor = ITA_re_army_morale_factor #0.05
+	army_leader_cost_factor = ITA_re_army_leader_cost_factor #-0.15
+	experience_gain_factor = ITA_re_experience_gain_factor #0.1
+	modifier_army_sub_unit_infantry_defence_factor = ITA_re_modifier_army_sub_unit_infantry_defence_factor #0.05
+	army_core_defence_factor = ITA_re_army_core_defence_factor #0.05
+	modifier_army_sub_unit_cavalry_speed_factor = ITA_re_modifier_army_sub_unit_cavalry_speed_factor # 0.05
+	modifier_army_sub_unit_cavalry_attack_factor = ITA_re_modifier_army_sub_unit_cavalry_attack_factor #0.03
+	unit_cavalry_design_cost_factor = ITA_re_unit_cavalry_design_cost_factor #-0.25
+	unit_camelry_design_cost_factor = ITA_re_unit_camelry_design_cost_factor #-0.25
+	special_forces_cap = ITA_re_special_forces_cap # 0.5
+	special_forces_attack_factor = ITA_re_special_forces_attack_factor #0.03
+	special_forces_defence_factor = ITA_re_special_forces_defence_factor #0.03
+	modifier_army_sub_unit_mountaineers_defence_factor = ITA_re_modifier_army_sub_unit_mountaineers_defence_factor #0.05
+	modifier_army_sub_unit_mountaineers_max_org_factor = ITA_re_modifier_army_sub_unit_mountaineers_max_org_factor #0.05
+	modifier_army_sub_unit_paratrooper_max_org_factor = ITA_re_modifier_army_sub_unit_paratrooper_max_org_factor #0.05
+	special_forces_out_of_supply_factor = ITA_re_special_forces_out_of_supply_factor # 0.1
+	conscription_factor = ITA_re_conscription_factor #0.1
+	promote_cost_factor = ITA_re_promote_cost_factor #-0.2
+	command_power_gain_mult = ITA_re_command_power_gain_mult #0.15
+	non_core_manpower = ITA_re_non_core_manpower #0.15
+	army_attack_factor = ITA_re_army_attack_factor #0.05
+	modifier_army_sub_unit_cavalry_defence_factor = ITA_re_modifier_army_sub_unit_cavalry_defence_factor #0.05
+	max_command_power_mult = ITA_re_max_command_power_mult #0.15
+	supply_node_range = ITA_re_supply_node_range #0.1
+	supply_consumption_factor = ITA_re_supply_consumption_factor #-0.05
+	acclimatization_hot_climate_gain_factor = ITA_re_acclimatization_hot_climate_gain_factor #0.15
+	heat_attrition_factor = ITA_re_heat_attrition_factor #-0.1
+	modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor
+	modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor
+
+	#DANNES STUFF
+	army_infantry_attack_factor = ITA_re_infantry_attack
+	motorized_attack_factor = ITA_re_motorized_attack
+	mechanized_attack_factor = ITA_re_mechanized_attack
+	out_of_supply_factor = ITA_re_out_of_supply
+	army_armor_attack_factor = ITA_re_armor_attack
+	modifier_army_sub_unit_irregular_infantry_max_org_factor = ITA_re_irregular_org
+}
+
+ITA_regio_esercito_2_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regio_esercito_2
+
+	max_dig_in_factor = ITA_re_army_max_dig_in_factor #0.1
+
+	land_doctrine_cost_factor = ITA_re_land_doctrine_cost_factor #0.1
+	army_speed_factor = ITA_re_army_speed_factor #-0.1
+	army_org_factor = ITA_re_army_army_org_factor #-0.1
+	org_loss_when_moving = ITA_re_org_loss_when_moving #0.15
+
+	# later stuff
+	army_morale_factor = ITA_re_army_morale_factor #0.05
+	army_leader_cost_factor = ITA_re_army_leader_cost_factor #-0.15
+	experience_gain_factor = ITA_re_experience_gain_factor #0.1
+	modifier_army_sub_unit_infantry_defence_factor = ITA_re_modifier_army_sub_unit_infantry_defence_factor #0.05
+	army_core_defence_factor = ITA_re_army_core_defence_factor #0.05
+	modifier_army_sub_unit_cavalry_speed_factor = ITA_re_modifier_army_sub_unit_cavalry_speed_factor # 0.05
+	modifier_army_sub_unit_cavalry_attack_factor = ITA_re_modifier_army_sub_unit_cavalry_attack_factor #0.03
+	unit_cavalry_design_cost_factor = ITA_re_unit_cavalry_design_cost_factor #-0.25
+	unit_camelry_design_cost_factor = ITA_re_unit_camelry_design_cost_factor #-0.25
+	special_forces_cap = ITA_re_special_forces_cap # 0.5
+	special_forces_attack_factor = ITA_re_special_forces_attack_factor #0.03
+	special_forces_defence_factor = ITA_re_special_forces_defence_factor #0.03
+	modifier_army_sub_unit_mountaineers_defence_factor = ITA_re_modifier_army_sub_unit_mountaineers_defence_factor #0.05
+	modifier_army_sub_unit_mountaineers_max_org_factor = ITA_re_modifier_army_sub_unit_mountaineers_max_org_factor #0.05
+	modifier_army_sub_unit_paratrooper_max_org_factor = ITA_re_modifier_army_sub_unit_paratrooper_max_org_factor #0.05
+	modifier_army_sub_unit_militia_max_org_factor = ITA_re_modifier_army_sub_unit_militia_max_org_factor #0.05
+	modifier_army_sub_unit_militia_defence_factor = ITA_re_modifier_army_sub_unit_militia_defence_factor #0.05
+	modifier_army_sub_unit_militia_attack_factor = ITA_re_modifier_army_sub_unit_militia_attack_factor #0.05
+	modifier_army_sub_unit_militia_speed_factor = ITA_re_modifier_army_sub_unit_militia_speed_factor #0.05
+	special_forces_out_of_supply_factor = ITA_re_special_forces_out_of_supply_factor # 0.1
+	conscription_factor = ITA_re_conscription_factor #0.1
+	promote_cost_factor = ITA_re_promote_cost_factor #-0.2
+	command_power_gain_mult = ITA_re_command_power_gain_mult #0.15
+	non_core_manpower = ITA_re_non_core_manpower #0.15
+	army_attack_factor = ITA_re_army_attack_factor #0.05
+	modifier_army_sub_unit_cavalry_defence_factor = ITA_re_modifier_army_sub_unit_cavalry_defence_factor #0.05
+	max_command_power_mult = ITA_re_max_command_power_mult #0.15
+	supply_node_range = ITA_re_supply_node_range #0.1
+	supply_consumption_factor = ITA_re_supply_consumption_factor #-0.05
+	acclimatization_hot_climate_gain_factor = ITA_re_acclimatization_hot_climate_gain_factor #0.15
+	heat_attrition_factor = ITA_re_heat_attrition_factor #-0.1
+	modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor
+	modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor
+
+	#DANNES STUFF
+	army_infantry_attack_factor = ITA_re_infantry_attack
+	motorized_attack_factor = ITA_re_motorized_attack
+	mechanized_attack_factor = ITA_re_mechanized_attack
+	out_of_supply_factor = ITA_re_out_of_supply
+	army_armor_attack_factor = ITA_re_armor_attack
+	modifier_army_sub_unit_irregular_infantry_max_org_factor = ITA_re_irregular_org
+}
+
+ITA_regio_esercito_3_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regio_esercito_3
+
+	max_dig_in_factor = ITA_re_army_max_dig_in_factor #0.1
+
+	land_doctrine_cost_factor = ITA_re_land_doctrine_cost_factor #0.1
+	army_speed_factor = ITA_re_army_speed_factor #-0.1
+	army_org_factor = ITA_re_army_army_org_factor #-0.1
+	org_loss_when_moving = ITA_re_org_loss_when_moving #0.15
+
+	# later stuff
+	army_morale_factor = ITA_re_army_morale_factor #0.05
+	army_leader_cost_factor = ITA_re_army_leader_cost_factor #-0.15
+	experience_gain_factor = ITA_re_experience_gain_factor #0.1
+	modifier_army_sub_unit_infantry_defence_factor = ITA_re_modifier_army_sub_unit_infantry_defence_factor #0.05
+	army_core_defence_factor = ITA_re_army_core_defence_factor #0.05
+	modifier_army_sub_unit_cavalry_speed_factor = ITA_re_modifier_army_sub_unit_cavalry_speed_factor # 0.05
+	modifier_army_sub_unit_cavalry_attack_factor = ITA_re_modifier_army_sub_unit_cavalry_attack_factor #0.03
+	unit_cavalry_design_cost_factor = ITA_re_unit_cavalry_design_cost_factor #-0.25
+	unit_camelry_design_cost_factor = ITA_re_unit_camelry_design_cost_factor #-0.25
+	special_forces_cap = ITA_re_special_forces_cap # 0.5
+	special_forces_attack_factor = ITA_re_special_forces_attack_factor #0.03
+	special_forces_defence_factor = ITA_re_special_forces_defence_factor #0.03
+	modifier_army_sub_unit_mountaineers_defence_factor = ITA_re_modifier_army_sub_unit_mountaineers_defence_factor #0.05
+	modifier_army_sub_unit_mountaineers_max_org_factor = ITA_re_modifier_army_sub_unit_mountaineers_max_org_factor #0.05
+	modifier_army_sub_unit_paratrooper_max_org_factor = ITA_re_modifier_army_sub_unit_paratrooper_max_org_factor #0.05
+	modifier_army_sub_unit_militia_max_org_factor = ITA_re_modifier_army_sub_unit_militia_max_org_factor #0.05
+	modifier_army_sub_unit_militia_defence_factor = ITA_re_modifier_army_sub_unit_militia_defence_factor #0.05
+	modifier_army_sub_unit_militia_attack_factor = ITA_re_modifier_army_sub_unit_militia_attack_factor #0.05
+	modifier_army_sub_unit_militia_speed_factor = ITA_re_modifier_army_sub_unit_militia_speed_factor #0.05
+	special_forces_out_of_supply_factor = ITA_re_special_forces_out_of_supply_factor # 0.1
+	conscription_factor = ITA_re_conscription_factor #0.1
+	promote_cost_factor = ITA_re_promote_cost_factor #-0.2
+	command_power_gain_mult = ITA_re_command_power_gain_mult #0.15
+	non_core_manpower = ITA_re_non_core_manpower #0.15
+	army_attack_factor = ITA_re_army_attack_factor #0.05
+	modifier_army_sub_unit_cavalry_defence_factor = ITA_re_modifier_army_sub_unit_cavalry_defence_factor #0.05
+	max_command_power_mult = ITA_re_max_command_power_mult #0.15
+	supply_node_range = ITA_re_supply_node_range #0.1
+	supply_consumption_factor = ITA_re_supply_consumption_factor #-0.05
+	acclimatization_hot_climate_gain_factor = ITA_re_acclimatization_hot_climate_gain_factor #0.15
+	heat_attrition_factor = ITA_re_heat_attrition_factor #-0.1
+	modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor
+	modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor
+
+	#DANNES STUFF
+	army_infantry_attack_factor = ITA_re_infantry_attack
+	motorized_attack_factor = ITA_re_motorized_attack
+	mechanized_attack_factor = ITA_re_mechanized_attack
+	out_of_supply_factor = ITA_re_out_of_supply
+	army_armor_attack_factor = ITA_re_armor_attack
+	modifier_army_sub_unit_irregular_infantry_max_org_factor = ITA_re_irregular_org
+}
+
+
+#### ALTERNATIVE NAMES ####
+# ALT NAME
+ITA_regio_esercito_alt_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regio_esercito_1
+
+	#ANY CHANGE IN THESE INITIAL MODIFIERS NEEDS TO BE APPLIED TO THE FAKE NS FOR BOOKMARKS!
+	max_dig_in_factor = ITA_re_army_max_dig_in_factor #0.1
+	land_doctrine_cost_factor = ITA_re_land_doctrine_cost_factor #0.1
+	army_speed_factor = ITA_re_army_speed_factor #-0.1
+	army_org_factor = ITA_re_army_army_org_factor #-0.1
+	org_loss_when_moving = ITA_re_org_loss_when_moving #0.15
+
+	# later stuff
+	army_morale_factor = ITA_re_army_morale_factor #0.05
+	army_leader_cost_factor = ITA_re_army_leader_cost_factor #-0.15
+	experience_gain_factor = ITA_re_experience_gain_factor #0.1
+	modifier_army_sub_unit_infantry_defence_factor = ITA_re_modifier_army_sub_unit_infantry_defence_factor #0.05
+	army_core_defence_factor = ITA_re_army_core_defence_factor #0.05
+	modifier_army_sub_unit_cavalry_speed_factor = ITA_re_modifier_army_sub_unit_cavalry_speed_factor # 0.05
+	modifier_army_sub_unit_cavalry_attack_factor = ITA_re_modifier_army_sub_unit_cavalry_attack_factor #0.03
+	unit_cavalry_design_cost_factor = ITA_re_unit_cavalry_design_cost_factor #-0.25
+	unit_camelry_design_cost_factor = ITA_re_unit_camelry_design_cost_factor #-0.25
+	special_forces_cap = ITA_re_special_forces_cap # 0.5
+	special_forces_attack_factor = ITA_re_special_forces_attack_factor #0.03
+	special_forces_defence_factor = ITA_re_special_forces_defence_factor #0.03
+	modifier_army_sub_unit_mountaineers_defence_factor = ITA_re_modifier_army_sub_unit_mountaineers_defence_factor #0.05
+	modifier_army_sub_unit_mountaineers_max_org_factor = ITA_re_modifier_army_sub_unit_mountaineers_max_org_factor #0.05
+	modifier_army_sub_unit_paratrooper_max_org_factor = ITA_re_modifier_army_sub_unit_paratrooper_max_org_factor #0.05
+	modifier_army_sub_unit_militia_max_org_factor = ITA_re_modifier_army_sub_unit_militia_max_org_factor #0.05
+	modifier_army_sub_unit_militia_defence_factor = ITA_re_modifier_army_sub_unit_militia_defence_factor #0.05
+	modifier_army_sub_unit_militia_attack_factor = ITA_re_modifier_army_sub_unit_militia_attack_factor #0.05
+	modifier_army_sub_unit_militia_speed_factor = ITA_re_modifier_army_sub_unit_militia_speed_factor #0.05
+	special_forces_out_of_supply_factor = ITA_re_special_forces_out_of_supply_factor # 0.1
+	conscription_factor = ITA_re_conscription_factor #0.1
+	promote_cost_factor = ITA_re_promote_cost_factor #-0.2
+	command_power_gain_mult = ITA_re_command_power_gain_mult #0.15
+	non_core_manpower = ITA_re_non_core_manpower #0.15
+	army_attack_factor = ITA_re_army_attack_factor #0.05
+	modifier_army_sub_unit_cavalry_defence_factor = ITA_re_modifier_army_sub_unit_cavalry_defence_factor #0.05
+	max_command_power_mult = ITA_re_max_command_power_mult #0.15
+	supply_node_range = ITA_re_supply_node_range #0.1
+	supply_consumption_factor = ITA_re_supply_consumption_factor #-0.05
+	acclimatization_hot_climate_gain_factor = ITA_re_acclimatization_hot_climate_gain_factor #0.15
+	heat_attrition_factor = ITA_re_heat_attrition_factor #-0.1
+	modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor
+	modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor
+
+	#DANNES STUFF
+	army_infantry_attack_factor = ITA_re_infantry_attack
+	motorized_attack_factor = ITA_re_motorized_attack
+	mechanized_attack_factor = ITA_re_mechanized_attack
+	out_of_supply_factor = ITA_re_out_of_supply
+	army_armor_attack_factor = ITA_re_armor_attack
+	modifier_army_sub_unit_irregular_infantry_max_org_factor = ITA_re_irregular_org
+}
+
+### ALT NAME ###
+ITA_regio_esercito_2_alt_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regio_esercito_2
+
+	max_dig_in_factor = ITA_re_army_max_dig_in_factor #0.1
+
+	land_doctrine_cost_factor = ITA_re_land_doctrine_cost_factor #0.1
+	army_speed_factor = ITA_re_army_speed_factor #-0.1
+	army_org_factor = ITA_re_army_army_org_factor #-0.1
+	org_loss_when_moving = ITA_re_org_loss_when_moving #0.15
+
+	# later stuff
+	army_morale_factor = ITA_re_army_morale_factor #0.05
+	army_leader_cost_factor = ITA_re_army_leader_cost_factor #-0.15
+	experience_gain_factor = ITA_re_experience_gain_factor #0.1
+	modifier_army_sub_unit_infantry_defence_factor = ITA_re_modifier_army_sub_unit_infantry_defence_factor #0.05
+	army_core_defence_factor = ITA_re_army_core_defence_factor #0.05
+	modifier_army_sub_unit_cavalry_speed_factor = ITA_re_modifier_army_sub_unit_cavalry_speed_factor # 0.05
+	modifier_army_sub_unit_cavalry_attack_factor = ITA_re_modifier_army_sub_unit_cavalry_attack_factor #0.03
+	unit_cavalry_design_cost_factor = ITA_re_unit_cavalry_design_cost_factor #-0.25
+	unit_camelry_design_cost_factor = ITA_re_unit_camelry_design_cost_factor #-0.25
+	special_forces_cap = ITA_re_special_forces_cap # 0.5
+	special_forces_attack_factor = ITA_re_special_forces_attack_factor #0.03
+	special_forces_defence_factor = ITA_re_special_forces_defence_factor #0.03
+	modifier_army_sub_unit_mountaineers_defence_factor = ITA_re_modifier_army_sub_unit_mountaineers_defence_factor #0.05
+	modifier_army_sub_unit_mountaineers_max_org_factor = ITA_re_modifier_army_sub_unit_mountaineers_max_org_factor #0.05
+	modifier_army_sub_unit_paratrooper_max_org_factor = ITA_re_modifier_army_sub_unit_paratrooper_max_org_factor #0.05
+	modifier_army_sub_unit_militia_max_org_factor = ITA_re_modifier_army_sub_unit_militia_max_org_factor #0.05
+	modifier_army_sub_unit_militia_defence_factor = ITA_re_modifier_army_sub_unit_militia_defence_factor #0.05
+	modifier_army_sub_unit_militia_attack_factor = ITA_re_modifier_army_sub_unit_militia_attack_factor #0.05
+	modifier_army_sub_unit_militia_speed_factor = ITA_re_modifier_army_sub_unit_militia_speed_factor #0.05
+	special_forces_out_of_supply_factor = ITA_re_special_forces_out_of_supply_factor # 0.1
+	conscription_factor = ITA_re_conscription_factor #0.1
+	promote_cost_factor = ITA_re_promote_cost_factor #-0.2
+	command_power_gain_mult = ITA_re_command_power_gain_mult #0.15
+	non_core_manpower = ITA_re_non_core_manpower #0.15
+	army_attack_factor = ITA_re_army_attack_factor #0.05
+	modifier_army_sub_unit_cavalry_defence_factor = ITA_re_modifier_army_sub_unit_cavalry_defence_factor #0.05
+	max_command_power_mult = ITA_re_max_command_power_mult #0.15
+	supply_node_range = ITA_re_supply_node_range #0.1
+	supply_consumption_factor = ITA_re_supply_consumption_factor #-0.05
+	acclimatization_hot_climate_gain_factor = ITA_re_acclimatization_hot_climate_gain_factor #0.15
+	heat_attrition_factor = ITA_re_heat_attrition_factor #-0.1
+	modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor
+	modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor
+
+	#DANNES STUFF
+	army_infantry_attack_factor = ITA_re_infantry_attack
+	motorized_attack_factor = ITA_re_motorized_attack
+	mechanized_attack_factor = ITA_re_mechanized_attack
+	out_of_supply_factor = ITA_re_out_of_supply
+	army_armor_attack_factor = ITA_re_armor_attack
+	modifier_army_sub_unit_irregular_infantry_max_org_factor = ITA_re_irregular_org
+}
+
+### ALT NAME ###
+ITA_regio_esercito_3_alt_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regio_esercito_3
+
+	max_dig_in_factor = ITA_re_army_max_dig_in_factor #0.1
+
+	land_doctrine_cost_factor = ITA_re_land_doctrine_cost_factor #0.1
+	army_speed_factor = ITA_re_army_speed_factor #-0.1
+	army_org_factor = ITA_re_army_army_org_factor #-0.1
+	org_loss_when_moving = ITA_re_org_loss_when_moving #0.15
+
+	# later stuff
+	army_morale_factor = ITA_re_army_morale_factor #0.05
+	army_leader_cost_factor = ITA_re_army_leader_cost_factor #-0.15
+	experience_gain_factor = ITA_re_experience_gain_factor #0.1
+	modifier_army_sub_unit_infantry_defence_factor = ITA_re_modifier_army_sub_unit_infantry_defence_factor #0.05
+	army_core_defence_factor = ITA_re_army_core_defence_factor #0.05
+	modifier_army_sub_unit_cavalry_speed_factor = ITA_re_modifier_army_sub_unit_cavalry_speed_factor # 0.05
+	modifier_army_sub_unit_cavalry_attack_factor = ITA_re_modifier_army_sub_unit_cavalry_attack_factor #0.03
+	unit_cavalry_design_cost_factor = ITA_re_unit_cavalry_design_cost_factor #-0.25
+	unit_camelry_design_cost_factor = ITA_re_unit_camelry_design_cost_factor #-0.25
+	special_forces_cap = ITA_re_special_forces_cap # 0.5
+	special_forces_attack_factor = ITA_re_special_forces_attack_factor #0.03
+	special_forces_defence_factor = ITA_re_special_forces_defence_factor #0.03
+	modifier_army_sub_unit_mountaineers_defence_factor = ITA_re_modifier_army_sub_unit_mountaineers_defence_factor #0.05
+	modifier_army_sub_unit_mountaineers_max_org_factor = ITA_re_modifier_army_sub_unit_mountaineers_max_org_factor #0.05
+	modifier_army_sub_unit_paratrooper_max_org_factor = ITA_re_modifier_army_sub_unit_paratrooper_max_org_factor #0.05
+	modifier_army_sub_unit_militia_max_org_factor = ITA_re_modifier_army_sub_unit_militia_max_org_factor #0.05
+	modifier_army_sub_unit_militia_defence_factor = ITA_re_modifier_army_sub_unit_militia_defence_factor #0.05
+	modifier_army_sub_unit_militia_attack_factor = ITA_re_modifier_army_sub_unit_militia_attack_factor #0.05
+	modifier_army_sub_unit_militia_speed_factor = ITA_re_modifier_army_sub_unit_militia_speed_factor #0.05
+	special_forces_out_of_supply_factor = ITA_re_special_forces_out_of_supply_factor # 0.1
+	conscription_factor = ITA_re_conscription_factor #0.1
+	promote_cost_factor = ITA_re_promote_cost_factor #-0.2
+	command_power_gain_mult = ITA_re_command_power_gain_mult #0.15
+	non_core_manpower = ITA_re_non_core_manpower #0.15
+	army_attack_factor = ITA_re_army_attack_factor #0.05
+	modifier_army_sub_unit_cavalry_defence_factor = ITA_re_modifier_army_sub_unit_cavalry_defence_factor #0.05
+	max_command_power_mult = ITA_re_max_command_power_mult #0.15
+	supply_node_range = ITA_re_supply_node_range #0.1
+	supply_consumption_factor = ITA_re_supply_consumption_factor #-0.05
+	acclimatization_hot_climate_gain_factor = ITA_re_acclimatization_hot_climate_gain_factor #0.15
+	heat_attrition_factor = ITA_re_heat_attrition_factor #-0.1
+	modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_defence_factor
+	modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor = ITA_re_modifier_army_sub_unit_blackshirt_assault_battalion_max_org_factor
+
+	#DANNES STUFF
+	army_infantry_attack_factor = ITA_re_infantry_attack
+	motorized_attack_factor = ITA_re_motorized_attack
+	mechanized_attack_factor = ITA_re_mechanized_attack
+	out_of_supply_factor = ITA_re_out_of_supply
+	army_armor_attack_factor = ITA_re_armor_attack
+	modifier_army_sub_unit_irregular_infantry_max_org_factor = ITA_re_irregular_org
+}
+
+# REGIA AERONAUTICA
+ITA_regia_aeronautica_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_aeronautica_1
+
+	air_ace_generation_chance_factor = ITA_ra_air_ace_generation_chance_factor #0.1
+	air_superiority_bonus_in_combat = ITA_ra_air_superiority_bonus_in_combat #0.05
+
+	air_doctrine_cost_factor = ITA_ra_air_doctrine_cost_factor #0.1
+	air_nav_efficiency = ITA_ra_air_nav_efficiency #-0.1
+	air_night_penalty = ITA_ra_air_night_penalty #-0.15
+	air_weather_penalty = ITA_ra_air_weather_penalty #-0.15
+	air_accidents_factor = ITA_ra_air_accidents_factor #0.05
+
+	#  later stuff
+	air_training_xp_gain_factor = ITA_ra_air_training_xp_gain_factor #0.1
+	strategic_bomb_visibility = ITA_ra_strategic_bomb_visibility #-o.1
+	air_strategic_bomber_bombing_factor = ITA_ra_air_strategic_bomber_bombing_factor #0.05
+	air_range_factor = ITA_ra_air_range_factor #0.05
+	air_superiority_efficiency = ITA_ra_air_superiority_efficiency # 0.05
+	air_intercept_efficiency = ITA_ra_air_intercept_efficiency # 0.05
+	air_mission_xp_gain_factor = ITA_ra_air_mission_xp_gain_factor #0.05
+
+	#DANNES STUFF
+	air_agility_factor = ITA_ra_air_agility_factor
+	ground_attack_factor = ITA_ra_ground_attack_factor
+	air_cas_present_factor = ITA_ra_air_cas_present_factor
+	air_mission_efficiency = ITA_ra_air_mission_efficiency
+	air_attack_factor = ITA_ra_air_attack
+}
+
+ITA_regia_aeronautica_2_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_aeronautica_2
+
+	air_ace_generation_chance_factor = ITA_ra_air_ace_generation_chance_factor #0.1
+	air_superiority_bonus_in_combat = ITA_ra_air_superiority_bonus_in_combat #0.05
+
+	air_doctrine_cost_factor = ITA_ra_air_doctrine_cost_factor #0.1
+	air_nav_efficiency = ITA_ra_air_nav_efficiency #-0.1
+	air_night_penalty = ITA_ra_air_night_penalty #-0.15
+	air_weather_penalty = ITA_ra_air_weather_penalty #-0.15
+	air_accidents_factor = ITA_ra_air_accidents_factor #0.05
+
+	#  later stuff
+	air_training_xp_gain_factor = ITA_ra_air_training_xp_gain_factor #0.1
+	strategic_bomb_visibility = ITA_ra_strategic_bomb_visibility #-o.1
+	air_strategic_bomber_bombing_factor = ITA_ra_air_strategic_bomber_bombing_factor #0.05
+	air_range_factor = ITA_ra_air_range_factor #0.05
+	air_superiority_efficiency = ITA_ra_air_superiority_efficiency # 0.05
+	air_intercept_efficiency = ITA_ra_air_intercept_efficiency # 0.05
+	air_mission_xp_gain_factor = ITA_ra_air_mission_xp_gain_factor #0.05
+
+	#DANNES STUFF
+	air_agility_factor = ITA_ra_air_agility_factor
+	ground_attack_factor = ITA_ra_ground_attack_factor
+	air_cas_present_factor = ITA_ra_air_cas_present_factor
+	air_mission_efficiency = ITA_ra_air_mission_efficiency
+	air_attack_factor = ITA_ra_air_attack
+}
+
+ITA_regia_aeronautica_3_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_aeronautica_3
+
+	air_ace_generation_chance_factor = ITA_ra_air_ace_generation_chance_factor #0.1
+	air_superiority_bonus_in_combat = ITA_ra_air_superiority_bonus_in_combat #0.05
+
+	air_doctrine_cost_factor = ITA_ra_air_doctrine_cost_factor #0.1
+	air_nav_efficiency = ITA_ra_air_nav_efficiency #-0.1
+	air_night_penalty = ITA_ra_air_night_penalty #-0.15
+	air_weather_penalty = ITA_ra_air_weather_penalty #-0.15
+	air_accidents_factor = ITA_ra_air_accidents_factor #0.05
+
+	#  later stuff
+	air_training_xp_gain_factor = ITA_ra_air_training_xp_gain_factor #0.1
+	strategic_bomb_visibility = ITA_ra_strategic_bomb_visibility #-o.05
+	air_strategic_bomber_bombing_factor = ITA_ra_air_strategic_bomber_bombing_factor #0.05
+	air_range_factor = ITA_ra_air_range_factor #0.05
+	air_superiority_efficiency = ITA_ra_air_superiority_efficiency # 0.05
+	air_intercept_efficiency = ITA_ra_air_intercept_efficiency # 0.05
+	air_mission_xp_gain_factor = ITA_ra_air_mission_xp_gain_factor #0.05
+
+	#DANNES STUFF
+	air_agility_factor = ITA_ra_air_agility_factor
+	ground_attack_factor = ITA_ra_ground_attack_factor
+	air_cas_present_factor = ITA_ra_air_cas_present_factor
+	air_mission_efficiency = ITA_ra_air_mission_efficiency
+	air_attack_factor = ITA_ra_air_attack
+}
+
+
+### ALTERNATIVE NAMES ###
+#ALT NAME
+ITA_regia_aeronautica_alt_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_aeronautica_1
+
+	air_ace_generation_chance_factor = ITA_ra_air_ace_generation_chance_factor #0.1
+	air_superiority_bonus_in_combat = ITA_ra_air_superiority_bonus_in_combat #0.05
+
+	air_doctrine_cost_factor = ITA_ra_air_doctrine_cost_factor #0.1
+	air_nav_efficiency = ITA_ra_air_nav_efficiency #-0.1
+	air_night_penalty = ITA_ra_air_night_penalty #-0.15
+	air_weather_penalty = ITA_ra_air_weather_penalty #-0.15
+	air_accidents_factor = ITA_ra_air_accidents_factor #0.05
+
+	#  later stuff
+	air_training_xp_gain_factor = ITA_ra_air_training_xp_gain_factor #0.1
+	strategic_bomb_visibility = ITA_ra_strategic_bomb_visibility #-o.1
+	air_strategic_bomber_bombing_factor = ITA_ra_air_strategic_bomber_bombing_factor #0.05
+	air_range_factor = ITA_ra_air_range_factor #0.05
+	air_superiority_efficiency = ITA_ra_air_superiority_efficiency # 0.05
+	air_intercept_efficiency = ITA_ra_air_intercept_efficiency # 0.05
+	air_mission_xp_gain_factor = ITA_ra_air_mission_xp_gain_factor #0.05
+
+	#DANNES STUFF
+	air_agility_factor = ITA_ra_air_agility_factor
+	ground_attack_factor = ITA_ra_ground_attack_factor
+	air_cas_present_factor = ITA_ra_air_cas_present_factor
+	air_mission_efficiency = ITA_ra_air_mission_efficiency
+	air_attack_factor = ITA_ra_air_attack
+}
+
+#ALT NAME
+ITA_regia_aeronautica_2_alt_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_aeronautica_2
+
+	air_ace_generation_chance_factor = ITA_ra_air_ace_generation_chance_factor #0.1
+	air_superiority_bonus_in_combat = ITA_ra_air_superiority_bonus_in_combat #0.05
+
+	air_doctrine_cost_factor = ITA_ra_air_doctrine_cost_factor #0.1
+	air_nav_efficiency = ITA_ra_air_nav_efficiency #-0.1
+	air_night_penalty = ITA_ra_air_night_penalty #-0.15
+	air_weather_penalty = ITA_ra_air_weather_penalty #-0.15
+	air_accidents_factor = ITA_ra_air_accidents_factor #0.05
+
+	#  later stuff
+	air_training_xp_gain_factor = ITA_ra_air_training_xp_gain_factor #0.1
+	strategic_bomb_visibility = ITA_ra_strategic_bomb_visibility #-o.1
+	air_strategic_bomber_bombing_factor = ITA_ra_air_strategic_bomber_bombing_factor #0.05
+	air_range_factor = ITA_ra_air_range_factor #0.05
+	air_superiority_efficiency = ITA_ra_air_superiority_efficiency # 0.05
+	air_intercept_efficiency = ITA_ra_air_intercept_efficiency # 0.05
+	air_mission_xp_gain_factor = ITA_ra_air_mission_xp_gain_factor #0.05
+
+	#DANNES STUFF
+	air_agility_factor = ITA_ra_air_agility_factor
+	ground_attack_factor = ITA_ra_ground_attack_factor
+	air_cas_present_factor = ITA_ra_air_cas_present_factor
+	air_mission_efficiency = ITA_ra_air_mission_efficiency
+	air_attack_factor = ITA_ra_air_attack
+}
+
+#ALT NAME
+ITA_regia_aeronautica_3_alt_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_aeronautica_3
+
+	air_ace_generation_chance_factor = ITA_ra_air_ace_generation_chance_factor #0.1
+	air_superiority_bonus_in_combat = ITA_ra_air_superiority_bonus_in_combat #0.05
+
+	air_doctrine_cost_factor = ITA_ra_air_doctrine_cost_factor #0.1
+	air_nav_efficiency = ITA_ra_air_nav_efficiency #-0.1
+	air_night_penalty = ITA_ra_air_night_penalty #-0.15
+	air_weather_penalty = ITA_ra_air_weather_penalty #-0.15
+	air_accidents_factor = ITA_ra_air_accidents_factor #0.05
+
+	#  later stuff
+	air_training_xp_gain_factor = ITA_ra_air_training_xp_gain_factor #0.1
+	strategic_bomb_visibility = ITA_ra_strategic_bomb_visibility #-o.05
+	air_strategic_bomber_bombing_factor = ITA_ra_air_strategic_bomber_bombing_factor #0.05
+	air_range_factor = ITA_ra_air_range_factor #0.05
+	air_superiority_efficiency = ITA_ra_air_superiority_efficiency # 0.05
+	air_intercept_efficiency = ITA_ra_air_intercept_efficiency # 0.05
+	air_mission_xp_gain_factor = ITA_ra_air_mission_xp_gain_factor #0.05
+
+	#DANNES STUFF
+	air_agility_factor = ITA_ra_air_agility_factor
+	ground_attack_factor = ITA_ra_ground_attack_factor
+	air_cas_present_factor = ITA_ra_air_cas_present_factor
+	air_mission_efficiency = ITA_ra_air_mission_efficiency
+	air_attack_factor = ITA_ra_air_attack
+}
+
+# REGIA MARINA
+ITA_regia_marina_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_marina_1
+
+	naval_has_potf_in_combat_attack = ITA_rm_naval_has_potf_in_combat_attack #0.1
+	screening_efficiency = ITA_rm_screening_efficiency #0.05
+
+	naval_doctrine_cost_factor = ITA_rm_naval_doctrine_cost_factor #0.1
+	naval_coordination = ITA_rm_naval_coordination #-0.05
+	naval_detection = ITA_rm_naval_detection #-0.1
+	spotting_chance = ITA_rm_spotting_chance #-0.1
+
+	# later stuff
+	convoy_raiding_efficiency_factor = ITA_rm_convoy_raiding_efficiency_factor #0.05
+	naval_strike_attack_factor = ITA_rm_naval_strike_attack_factor #0.1
+	navy_submarine_attack_factor = ITA_rm_navy_submarine_attack_factor #0.1
+	navy_capital_ship_attack_factor = ITA_rm_navy_capital_ship_attack_factor #0.05
+	naval_morale_factor = ITA_rm_naval_morale_factor #0.1
+	strike_force_movement_org_loss = ITA_rm_strike_force_movement_org_loss #-0.05
+	special_forces_cap = ITA_rm_special_forces_cap # 0.02
+	amphibious_invasion = ITA_rm_amphibious_invasion #0.05
+	naval_invasion_capacity = ITA_rm_naval_invasion_capacity #10
+	invasion_preparation = ITA_rm_invasion_preparation #-0.1
+	naval_strike_agility_factor = ITA_rm_naval_strike_agility_factor #0.05
+	naval_critical_score_chance_factor = ITA_rm_naval_critical_score_chance_factor #0.02
+	sub_retreat_speed = ITA_rm_sub_retreat_speed #0.05
+	navy_screen_attack_factor = ITA_rm_navy_screen_attack_factor #0.05
+	decryption_factor = ITA_rm_decryption_factor #0.05
+	navy_intel_factor = ITA_rm_navy_intel_factor #0.1
+	naval_invasion_prep_speed = ITA_rm_naval_invasion_prep_speed #0.15
+}
+
+ITA_regia_marina_2_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_marina_2
+
+	naval_has_potf_in_combat_attack = ITA_rm_naval_has_potf_in_combat_attack #0.1
+	screening_efficiency = ITA_rm_screening_efficiency #0.05
+
+	naval_doctrine_cost_factor = ITA_rm_naval_doctrine_cost_factor #0.1
+	naval_coordination = ITA_rm_naval_coordination #-0.05
+	naval_detection = ITA_rm_naval_detection #-0.1
+	spotting_chance = ITA_rm_spotting_chance #-0.1
+
+	# later stuff
+	convoy_raiding_efficiency_factor = ITA_rm_convoy_raiding_efficiency_factor #0.05
+	naval_strike_attack_factor = ITA_rm_naval_strike_attack_factor #0.1
+	navy_submarine_attack_factor = ITA_rm_navy_submarine_attack_factor #0.1
+	navy_capital_ship_attack_factor = ITA_rm_navy_capital_ship_attack_factor #0.05
+	naval_morale_factor = ITA_rm_naval_morale_factor #0.1
+	strike_force_movement_org_loss = ITA_rm_strike_force_movement_org_loss #-0.05
+	special_forces_cap = ITA_rm_special_forces_cap # 0.02
+	amphibious_invasion = ITA_rm_amphibious_invasion #0.05
+	naval_invasion_capacity = ITA_rm_naval_invasion_capacity #10
+	invasion_preparation = ITA_rm_invasion_preparation #-0.1
+	naval_strike_agility_factor = ITA_rm_naval_strike_agility_factor #0.05
+	naval_critical_score_chance_factor = ITA_rm_naval_critical_score_chance_factor #0.02
+	sub_retreat_speed = ITA_rm_sub_retreat_speed #0.05
+	navy_screen_attack_factor = ITA_rm_navy_screen_attack_factor #0.05
+	decryption_factor = ITA_rm_decryption_factor #0.05
+	navy_intel_factor = ITA_rm_navy_intel_factor #0.1
+	naval_invasion_prep_speed = ITA_rm_naval_invasion_prep_speed #0.15
+}
+
+ITA_regia_marina_3_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_marina_3
+
+	naval_has_potf_in_combat_attack = ITA_rm_naval_has_potf_in_combat_attack #0.1
+	screening_efficiency = ITA_rm_screening_efficiency #0.05
+
+	naval_doctrine_cost_factor = ITA_rm_naval_doctrine_cost_factor #0.1
+	naval_coordination = ITA_rm_naval_coordination #-0.05
+	naval_detection = ITA_rm_naval_detection #-0.1
+	spotting_chance = ITA_rm_spotting_chance #-0.1
+
+	# later stuff
+	convoy_raiding_efficiency_factor = ITA_rm_convoy_raiding_efficiency_factor #0.05
+	naval_strike_attack_factor = ITA_rm_naval_strike_attack_factor #0.1
+	navy_submarine_attack_factor = ITA_rm_navy_submarine_attack_factor #0.1
+	navy_capital_ship_attack_factor = ITA_rm_navy_capital_ship_attack_factor #0.05
+	naval_morale_factor = ITA_rm_naval_morale_factor #0.1
+	strike_force_movement_org_loss = ITA_rm_strike_force_movement_org_loss #-0.05
+	special_forces_cap = ITA_rm_special_forces_cap # 0.02
+	amphibious_invasion = ITA_rm_amphibious_invasion #0.05
+	naval_invasion_capacity = ITA_rm_naval_invasion_capacity #10
+	invasion_preparation = ITA_rm_invasion_preparation #-0.1
+	naval_strike_agility_factor = ITA_rm_naval_strike_agility_factor #0.05
+	naval_critical_score_chance_factor = ITA_rm_naval_critical_score_chance_factor #0.02
+	sub_retreat_speed = ITA_rm_sub_retreat_speed #0.05
+	navy_screen_attack_factor = ITA_rm_navy_screen_attack_factor #0.05
+	decryption_factor = ITA_rm_decryption_factor #0.05
+	navy_intel_factor = ITA_rm_navy_intel_factor #0.1
+	naval_invasion_prep_speed = ITA_rm_naval_invasion_prep_speed #0.15
+}
+
+
+### ALTERNATIVE NAMES ###
+#ALT NAME
+ITA_regia_marina_alt_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_marina_1
+
+	naval_has_potf_in_combat_attack = ITA_rm_naval_has_potf_in_combat_attack #0.1
+	screening_efficiency = ITA_rm_screening_efficiency #0.05
+
+	naval_doctrine_cost_factor = ITA_rm_naval_doctrine_cost_factor #0.1
+	naval_coordination = ITA_rm_naval_coordination #-0.05
+	naval_detection = ITA_rm_naval_detection #-0.1
+	spotting_chance = ITA_rm_spotting_chance #-0.1
+
+	# later stuff
+	convoy_raiding_efficiency_factor = ITA_rm_convoy_raiding_efficiency_factor #0.05
+	naval_strike_attack_factor = ITA_rm_naval_strike_attack_factor #0.1
+	navy_submarine_attack_factor = ITA_rm_navy_submarine_attack_factor #0.1
+	navy_capital_ship_attack_factor = ITA_rm_navy_capital_ship_attack_factor #0.05
+	naval_morale_factor = ITA_rm_naval_morale_factor #0.1
+	strike_force_movement_org_loss = ITA_rm_strike_force_movement_org_loss #-0.05
+	special_forces_cap = ITA_rm_special_forces_cap # 0.02
+	amphibious_invasion = ITA_rm_amphibious_invasion #0.05
+	naval_invasion_capacity = ITA_rm_naval_invasion_capacity #10
+	invasion_preparation = ITA_rm_invasion_preparation #-0.1
+	naval_strike_agility_factor = ITA_rm_naval_strike_agility_factor #0.05
+	naval_critical_score_chance_factor = ITA_rm_naval_critical_score_chance_factor #0.02
+	sub_retreat_speed = ITA_rm_sub_retreat_speed #0.05
+	navy_screen_attack_factor = ITA_rm_navy_screen_attack_factor #0.05
+	decryption_factor = ITA_rm_decryption_factor #0.05
+	navy_intel_factor = ITA_rm_navy_intel_factor #0.1
+	naval_invasion_prep_speed = ITA_rm_naval_invasion_prep_speed #0.15
+}
+
+#ALT NAME
+ITA_regia_marina_2_alt_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_marina_2
+
+	naval_has_potf_in_combat_attack = ITA_rm_naval_has_potf_in_combat_attack #0.1
+	screening_efficiency = ITA_rm_screening_efficiency #0.05
+
+	naval_doctrine_cost_factor = ITA_rm_naval_doctrine_cost_factor #0.1
+	naval_coordination = ITA_rm_naval_coordination #-0.05
+	naval_detection = ITA_rm_naval_detection #-0.1
+	spotting_chance = ITA_rm_spotting_chance #-0.1
+
+	# later stuff
+	convoy_raiding_efficiency_factor = ITA_rm_convoy_raiding_efficiency_factor #0.05
+	naval_strike_attack_factor = ITA_rm_naval_strike_attack_factor #0.1
+	navy_submarine_attack_factor = ITA_rm_navy_submarine_attack_factor #0.1
+	navy_capital_ship_attack_factor = ITA_rm_navy_capital_ship_attack_factor #0.05
+	naval_morale_factor = ITA_rm_naval_morale_factor #0.1
+	strike_force_movement_org_loss = ITA_rm_strike_force_movement_org_loss #-0.05
+	special_forces_cap = ITA_rm_special_forces_cap # 0.02
+	amphibious_invasion = ITA_rm_amphibious_invasion #0.05
+	naval_invasion_capacity = ITA_rm_naval_invasion_capacity #10
+	invasion_preparation = ITA_rm_invasion_preparation #-0.1
+	naval_strike_agility_factor = ITA_rm_naval_strike_agility_factor #0.05
+	naval_critical_score_chance_factor = ITA_rm_naval_critical_score_chance_factor #0.02
+	sub_retreat_speed = ITA_rm_sub_retreat_speed #0.05
+	navy_screen_attack_factor = ITA_rm_navy_screen_attack_factor #0.05
+	decryption_factor = ITA_rm_decryption_factor #0.05
+	navy_intel_factor = ITA_rm_navy_intel_factor #0.1
+	naval_invasion_prep_speed = ITA_rm_naval_invasion_prep_speed #0.15
+}
+
+#ALT NAME
+ITA_regia_marina_3_alt_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ITA_regia_marina_3
+
+	naval_has_potf_in_combat_attack = ITA_rm_naval_has_potf_in_combat_attack #0.1
+	screening_efficiency = ITA_rm_screening_efficiency #0.05
+
+	naval_doctrine_cost_factor = ITA_rm_naval_doctrine_cost_factor #0.1
+	naval_coordination = ITA_rm_naval_coordination #-0.05
+	naval_detection = ITA_rm_naval_detection #-0.1
+	spotting_chance = ITA_rm_spotting_chance #-0.1
+
+	# later stuff
+	convoy_raiding_efficiency_factor = ITA_rm_convoy_raiding_efficiency_factor #0.05
+	naval_strike_attack_factor = ITA_rm_naval_strike_attack_factor #0.1
+	navy_submarine_attack_factor = ITA_rm_navy_submarine_attack_factor #0.1
+	navy_capital_ship_attack_factor = ITA_rm_navy_capital_ship_attack_factor #0.05
+	naval_morale_factor = ITA_rm_naval_morale_factor #0.1
+	strike_force_movement_org_loss = ITA_rm_strike_force_movement_org_loss #-0.05
+	special_forces_cap = ITA_rm_special_forces_cap # 0.02
+	amphibious_invasion = ITA_rm_amphibious_invasion #0.05
+	naval_invasion_capacity = ITA_rm_naval_invasion_capacity #10
+	invasion_preparation = ITA_rm_invasion_preparation #-0.1
+	naval_strike_agility_factor = ITA_rm_naval_strike_agility_factor #0.05
+	naval_critical_score_chance_factor = ITA_rm_naval_critical_score_chance_factor #0.02
+	sub_retreat_speed = ITA_rm_sub_retreat_speed #0.05
+	navy_screen_attack_factor = ITA_rm_navy_screen_attack_factor #0.05
+	decryption_factor = ITA_rm_decryption_factor #0.05
+	navy_intel_factor = ITA_rm_navy_intel_factor #0.1
+	naval_invasion_prep_speed = ITA_rm_naval_invasion_prep_speed #0.15
+}
+
+ITA_international_aid = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_goods_red_bonus
+
+	consumer_goods_factor = ITA_consumer_goods_from_leftist_aid
+}
+
+ITA_peace_keepers_of_europe = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_can_wartime_prices_and_trade_board
+
+	consumer_goods_factor = ITA_peace_keepers_consumer_goods_factor
+	war_support_factor = ITA_peace_keepers_war_support_factor
+	weekly_manpower = ITA_peace_keepers_weekly_manpower
+}
+
+###### STATE MODIFIERS #####
+
+ITA_italian_highways_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+
+	state_production_speed_infrastructure_factor = 0.15
+}
+
+ITA_libyan_railway_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_railways
+
+	state_production_speed_rail_way_factor = 0.25
+	compliance_gain = 0.01
+}
+
+ITA_pacified_italian_east_africa_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_factory_worker_militias
+
+	state_production_speed_rail_way_factor = 0.1
+	state_production_speed_infrastructure_factor = 0.1
+	resistance_decay = 0.1
+}
+
+ITA_fronte_militare_clandestino_modifier = { #In a RSI state
+	enable = { always = yes }
+	remove_trigger = {
+		ROOT = { is_controlled_by = RDS } # ROOT refers to the state on which the modifier is added
+	}
+	icon = GFX_modifiers_SOV_invaders_must_die
+
+	#INITIAL (FRONTE MILITARE CLANDESTINO)
+	required_garrison_factor = 2.ITA_fronte_militare_clandestino_required_garrison_factor #0.15
+	resistance_growth_on_our_occupied_states = 2.ITA_fronte_militare_clandestino_resistance_growth_on_our_occupied_states #0.1
+
+	#GAPPISTI
+	resistance_damage_to_garrison_on_our_occupied_states = 2.ITA_fronte_militare_clandestino_resistance_damage_to_garrison_on_our_occupied_states #0.1
+	resistance_target_on_our_occupied_states = 2.ITA_fronte_militare_clandestino_resistance_target_on_our_occupied_states #0.1
+
+	#PARTISAN REPUBLICS
+	compliance_growth_on_our_occupied_states = 2.ITA_fronte_militare_clandestino_compliance_growth_on_our_occupied_states #-0.1
+}
+
+ITA_cooperatives_for_intensive_exploitation_dm = {
+	enable = { always = yes }
+	remove_trigger = { # ROOT refers to the state on which the modifier is added
+		ROOT = {
+			OR = {
+				NOT = { is_controlled_by = ITA }
+				controller = {
+					OR = {
+						has_government = neutrality
+						has_government = fascism
+					}
+				}
+			}
+		}
+	}
+	icon = GFX_modifiers_generic_supply
+
+	compliance_growth = 0.01
+	local_resources = 0.2
+	local_supplies = 0.1
+}
+
+ITA_anti_colonialism_sentiment = {
+	enable = { always = yes }
+	remove_trigger = { # ROOT refers to the state on which the modifier is added
+		ROOT = {	
+			OR = {
+				is_core_of = controller
+				controller = {
+					OR = {
+						NOT = { has_country_flag = ITA_refused_decolonization_flag }
+						capital_scope = {
+							is_on_continent = africa
+						}
+					}
+				}
+			}
+		}
+	}
+	icon = GFX_modifiers_bul_macedonian_revolutionaries
+
+	resistance_target = 0.15
+	resistance_damage_to_garrison = 0.15
+	local_factory_sabotage = 0.15
+	local_resources = -0.15
+}
+
+ITA_mafia_on_the_rise_no_lar = {
+	enable = { always = yes }
+	remove_trigger = { # ROOT refers to the state on which the modifier is added
+		ROOT = {
+			is_controlled_by = ITA
+			controller = {
+				always = no
+			}
+		}
+	}
+	icon = GFX_modifiers_ITA_mafia_on_the_rise
+
+	state_resources_factor = -0.15
+	local_supplies_for_controller = -0.15
+	state_production_speed_buildings_factor = -0.15
+	local_non_core_supply_impact_factor = 0.15
+}
+
+ITA_mafia_on_the_rise = {
+	enable = { always = yes }
+	remove_trigger = { # ROOT refers to the state on which the modifier is added
+		ROOT = {
+			is_controlled_by = ITA
+			controller = {
+				always = no
+			}
+		}
+	}
+	icon = GFX_modifiers_ITA_mafia_on_the_rise
+
+	local_intel_to_enemies = 0.25
+	state_resources_factor = -0.15
+	local_supplies_for_controller = -0.15
+	state_production_speed_buildings_factor = -0.15
+	enemy_operative_detection_chance_factor_over_occupied_tag = -0.15
+	local_non_core_supply_impact_factor = 0.15
+}
+
+ITA_established_mafia_no_lar = {
+	enable = { always = yes }
+	remove_trigger = { # ROOT refers to the state on which the modifier is added
+		ROOT = {
+			NOT = { is_controlled_by = ITA }
+		}
+	}
+	icon = GFX_modifiers_ITA_established_mafia
+
+	state_resources_factor = 0.15
+	local_supplies_for_controller = 0.15
+	state_production_speed_buildings_factor = -0.10
+}
+
+ITA_established_mafia = {
+	enable = { always = yes }
+	remove_trigger = { # ROOT refers to the state on which the modifier is added
+		ROOT = {
+			NOT = { is_controlled_by = ITA }
+		}
+	}
+	icon = GFX_modifiers_ITA_established_mafia
+
+	local_intel_to_enemies = 0.15
+	state_resources_factor = 0.15
+	local_supplies_for_controller = 0.15
+	state_production_speed_buildings_factor = -0.10
+	enemy_operative_detection_chance_factor_over_occupied_tag = 0.15
+}
+
+ITA_novus_ordo_modifier = {
+	enable = { always = yes  }
+	icon = modifiers_generic_military_industry
+	local_non_core_manpower = 0.25
+	local_resources_factor = 0.15
+	compliance_growth = 0.1
+	resistance_decay = 0.05
+	production_speed_arms_factory_factor = 0.2
+	local_factories = 0.5
+}
+
+ITA_expanded_corporatism_modifier = {
+	enable = { always = yes  }
+	icon = GFX_modifiers_generic_fascist_corporatism
+	local_resources_factor = 0.1
+	local_factories = 0.2
+	local_supplies = 0.1
+	compliance_growth = 0.05
+}
+
+
+###################################################################################################
+###################################################################################################
+###################################################################################################
+
+ ######  ##      ## #### ######## ######## ######## ########  ##          ###    ##    ## ########
+##    ## ##  ##  ##  ##     ##         ##  ##       ##     ## ##         ## ##   ###   ## ##     ##
+##       ##  ##  ##  ##     ##        ##   ##       ##     ## ##        ##   ##  ####  ## ##     ##
+ ######  ##  ##  ##  ##     ##       ##    ######   ########  ##       ##     ## ## ## ## ##     ##
+      ## ##  ##  ##  ##     ##      ##     ##       ##   ##   ##       ######### ##  #### ##     ##
+##    ## ##  ##  ##  ##     ##     ##      ##       ##    ##  ##       ##     ## ##   ### ##     ##
+ ######   ###  ###  ####    ##    ######## ######## ##     ## ######## ##     ## ##    ## ########
+
+###################################################################################################
+###################################################################################################
+###################################################################################################
+
+SWI_dormant_citizen_militia = {
+	enable = { always = yes }
+	remove_trigger = {
+		ROOT = {
+			has_country_flag = SWI_militias_turned_into_regulars
+		}
+	}
+	icon = GFX_idea_prc_low_popular_support3
+	modifier_army_sub_unit_militia_attack_factor = -0.5
+	modifier_army_sub_unit_militia_defence_factor = -0.5
+	modifier_army_sub_unit_militia_speed_factor = -0.5
+	modifier_army_sub_unit_militia_max_org_factor = -0.5
+	modifier_army_sub_unit_militia_org_recovery_cap_factor = -0.7
+}
+
+SWI_active_citizen_militia = {
+	enable = { always = yes }
+	remove_trigger = {
+		ROOT = {
+			has_country_flag = SWI_militias_turned_into_regulars
+		}
+	}
+	icon = GFX_idea_generic_manpower_bonus
+
+	industrial_capacity_factory = SWI_citizen_militia_industrial_capacity_factory
+	industrial_capacity_dockyard = SWI_citizen_militia_industrial_capacity_dockyard
+	production_speed_buildings_factor = SWI_citizen_militia_production_speed_buildings_factor
+	training_time_factor = SWI_citizen_militia_training_time_factor
+	civilian_factory_use = SWI_citizen_militia_civ_factory_use
+
+}
+
+SWI_fake_active_citizen_militia_for_the_tooltip = { # I swear this is the last time I use Dynamic Modifiers
+	enable = { always = yes }
+	icon = GFX_idea_generic_manpower_bonus
+	industrial_capacity_factory = -0.1
+	industrial_capacity_dockyard = -0.1
+	production_speed_buildings_factor = -0.1
+	training_time_factor = 0.1
+	civilian_factory_use = 1
+
+}
+
+SWI_gold_trade_with_switzerland = {
+	enable = { 
+		NOT = {
+			has_war_with = SWI
+		}
+	}
+	icon = GFX_idea_SPR_seize_the_gold_reserves
+
+	consumer_goods_factor = SWI_gold_trade_consumer_goods_factor
+	production_speed_buildings_factor = SWI_gold_trade_building_speed_factor
+	research_speed_factor = SWI_gold_trade_research_speed_factor
+	production_lack_of_resource_penalty_factor = SWI_gold_trade_lack_of_resource_penalty_factor
+	production_factory_max_efficiency_factor = SWI_gold_trade_factory_max_efficiency_factor
+}
+
+SWI_swiss_gold_market = {
+	enable = { 
+		always = yes
+	 }
+	icon = GFX_idea_SPR_seize_the_gold_reserves
+
+	consumer_goods_factor = SWI_gold_trade_consumer_goods_factor
+	production_speed_buildings_factor = SWI_gold_trade_building_speed_factor
+	research_speed_factor = SWI_gold_trade_research_speed_factor
+	production_lack_of_resource_penalty_factor = SWI_gold_trade_lack_of_resource_penalty_factor
+	production_factory_max_efficiency_factor = SWI_gold_trade_factory_max_efficiency_factor
+}
+
+SWI_seized_gold = {
+	enable = { always = yes }
+	icon = GFX_idea_SPR_seize_the_gold_reserves
+
+	consumer_goods_factor = SWI_gold_seized_consumer_goods_factor
+	production_speed_buildings_factor = SWI_gold_seized_building_speed_factor
+	research_speed_factor = SWI_gold_seized_research_speed_factor
+	production_lack_of_resource_penalty_factor = SWI_gold_seized_lack_of_resource_penalty_factor
+	production_factory_max_efficiency_factor = SWI_gold_seized_factory_max_efficiency_factor
+}
+
+SWI_stole_our_gold_reserves = {
+	enable = { always = yes }
+	icon = GFX_idea_usa_great_depression_3
+
+	consumer_goods_factor = SWI_gold_seized_bad_consumer_goods_factor
+	production_speed_buildings_factor = SWI_gold_seized_bad_building_speed_factor
+	research_speed_factor = SWI_gold_seized_bad_research_speed_factor
+	production_lack_of_resource_penalty_factor = SWI_gold_seized_bad_lack_of_resource_penalty_factor
+	production_factory_max_efficiency_factor = SWI_gold_seized_bad_factory_max_efficiency_factor
+}
+
+#### State Modifiers ####
+
+SWI_attack_from_the_mountains = {
+	enable = { always = yes } 
+	army_attack_factor = 2
+	state_production_speed_bunker_factor = -0.35
+	icon = GFX_modifiers_generic_military_plans
+
+}
+
+SWI_frontier_defense = {
+	enable = { always = yes} 
+	icon = GFX_modifiers_SOV_invaders_must_die
+	army_defence_factor = 1.5
+}
+
+SWI_heer_und_haus_mod = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SWI_spiritual_resistance
+
+	resistance_activity =  0.3
+	resistance_growth = 0.2
+	resistance_decay = -0.3
+}
+
+SWI_Ortswehren_dynamic_mod = {
+	enable = { always = yes } 
+	icon = GFX_modifiers_generic_military_plans 
+
+	army_defence_factor = 0.25
+	land_reinforce_rate = 0.03
+	fortification_collateral_chance = -0.2
+	cas_damage_reduction = 0.1
+	max_dig_in_factor = 0.2
+
+}
+
+SWI_citizen_supply_mandate_mod = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_military_plans 
+
+	local_supplies = 0.5
+}
+
+SWI_alpine_redoubt_dynamic_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_defense
+
+	army_defence_factor = 0.2
+	enemy_army_bonus_air_superiority_factor = -0.15
+	cas_damage_reduction = 0.1
+	production_speed_bunker_factor = 0.35
+	production_speed_anti_air_building_factor = 0.2
+}
+
+SWI_infrastructure_rigged_to_blow = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+
+	production_speed_buildings_factor = -0.15
+}
+
+# === Merged from toa_dynamic_modifiers.txt ===
+#	Example:
+#
+#	example_dynamic_modifier = {
+#		icon = "GFX_idea_unknown" # optional, will show up in guis if icon is specified
+#		enable = { always = yes } #optional, the modifier won't apply if not enabled
+#		remove_trigger = { always = no } #optional, will remove the modifier if true
+#       attacker_modifier = no  # if yes this modifier will also be read in combat for
+#                               # people engaging in the combat even if not in the state
+#
+#		# list of modifiers
+#		fuel_cost = 321
+#		max_fuel = var_max_fuel # will be taken from a variable
+#	}
+#
+#
+#	In a script file:
+#
+#	effect = {
+#		add_dynamic_modifier = {
+#			modifier = example_dynamic_modifier
+#			scope = GER # optional, if you specify this your dynamic modifier scoped to this scope (root is the effect scope)
+#			days = 14 # optional, will be removed after this many days passes
+#		}
+#	}
+#
+#	can be added to countries, states or unit leaders
+#	will only updated daily, unless forced by force_update_dynamic_modifier effect
+
+
+###### COUNTRY MODIFIERS
+
+#The Chilean Army
+CHL_army_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_CHL_ejercito_de_chile
+
+	experience_gain_army_factor = JUNO_army_modifier_experience_gain_army_factor
+	experience_loss_factor = JUNO_army_modifier_experience_loss_factor
+	experience_gain_army = JUNO_army_modifier_experience_gain_army
+	production_speed_arms_factory_factor = JUNO_army_production_speed_arms_factory_factor
+	army_org_factor = JUNO_army_modifier_army_org_factor
+	operative_slot = JUNO_army_operative_slot
+	supply_combat_penalties_on_core_factor = JUNO_supply_combat_penalties_on_core_factor
+	production_speed_supply_node_factor = JUNO_modifier_production_speed_supply_node_factor
+	army_core_defence_factor = JUNO_army_modifier_army_core_defence_factor
+	army_armor_defence_factor = JUNO_army_modifier_army_armor_defence_factor
+	army_armor_attack_factor = JUNO_army_modifier_army_armor_attack_factor
+	army_attack_speed_factor = JUNO_army_modifier_army_attack_speed_factor
+	army_artillery_attack_factor = JUNO_army_modifier_army_artillery_attack_factor
+	army_artillery_defence_factor = JUNO_army_modifier_army_artillery_defence_factor
+	production_speed_anti_air_building_factor = JUNO_army_modifier_production_speed_anti_air_building_factor
+	conscription_factor = JUNO_army_modifier_conscription_factor
+	training_time_factor = JUNO_army_modifier_training_time_factor
+	conscription = JUNO_army_modifier_conscription
+	army_defence_factor = JUNO_army_modifier_army_defence_factor
+	army_attack_factor = JUNO_army_modifier_army_attack_factor
+	special_forces_cap = JUNO_army_modifier_special_forces_cap
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory
+	special_forces_out_of_supply_factor = JUNO_army_modifier_special_forces_out_of_supply_factor
+	extra_marine_supply_grace = JUNO_army_modifier_extra_marine_supply_grace
+	max_planning_factor = JUNO_army_modifier_max_planning_factor
+	planning_speed = JUNO_army_modifier_planning_speed_factor
+	max_command_power_mult = JUNO_army_modifier_max_command_power_mult
+	command_power_gain_mult = JUNO_army_modifier_command_power_gain_mult
+	acclimatization_cold_climate_gain_factor = JUNO_army_modifier_acclimatization_cold_climate_gain_factor
+	acclimatization_hot_climate_gain_factor = JUNO_army_modifier_acclimatization_hot_climate_gain_factor
+}
+
+#The Brazilian Army
+BRA_army_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_BRA_army
+
+	experience_gain_army_factor = JUNO_army_modifier_experience_gain_army_factor
+	experience_loss_factor = JUNO_army_modifier_experience_loss_factor
+	experience_gain_army = JUNO_army_modifier_experience_gain_army
+	production_speed_arms_factory_factor = JUNO_army_production_speed_arms_factory_factor
+	army_org_factor = JUNO_army_modifier_army_org_factor
+	operative_slot = JUNO_army_operative_slot
+	supply_combat_penalties_on_core_factor = JUNO_supply_combat_penalties_on_core_factor
+	production_speed_supply_node_factor = JUNO_modifier_production_speed_supply_node_factor
+	army_core_defence_factor = JUNO_army_modifier_army_core_defence_factor
+	army_armor_defence_factor = JUNO_army_modifier_army_armor_defence_factor
+	army_armor_attack_factor = JUNO_army_modifier_army_armor_attack_factor
+	army_attack_speed_factor = JUNO_army_modifier_army_attack_speed_factor
+	army_artillery_attack_factor = JUNO_army_modifier_army_artillery_attack_factor
+	army_artillery_defence_factor = JUNO_army_modifier_army_artillery_defence_factor
+	production_speed_anti_air_building_factor = JUNO_army_modifier_production_speed_anti_air_building_factor
+	conscription_factor = JUNO_army_modifier_conscription_factor
+	training_time_factor = JUNO_army_modifier_training_time_factor
+	conscription = JUNO_army_modifier_conscription
+	army_defence_factor = JUNO_army_modifier_army_defence_factor
+	army_attack_factor = JUNO_army_modifier_army_attack_factor
+	special_forces_cap = JUNO_army_modifier_special_forces_cap
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory
+	special_forces_out_of_supply_factor = JUNO_army_modifier_special_forces_out_of_supply_factor
+	extra_marine_supply_grace = JUNO_army_modifier_extra_marine_supply_grace
+	max_planning_factor = JUNO_army_modifier_max_planning_factor
+	planning_speed = JUNO_army_modifier_planning_speed_factor
+	max_command_power_mult = JUNO_army_modifier_max_command_power_mult
+	command_power_gain_mult = JUNO_army_modifier_command_power_gain_mult
+	acclimatization_cold_climate_gain_factor = JUNO_army_modifier_acclimatization_cold_climate_gain_factor
+	acclimatization_hot_climate_gain_factor = JUNO_army_modifier_acclimatization_hot_climate_gain_factor
+}
+
+# The Argentine Army
+ARG_army_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ARG_army
+
+	experience_gain_army_factor = JUNO_army_modifier_experience_gain_army_factor
+	experience_loss_factor = JUNO_army_modifier_experience_loss_factor
+	experience_gain_army = JUNO_army_modifier_experience_gain_army
+	production_speed_arms_factory_factor = JUNO_army_production_speed_arms_factory_factor
+	army_org_factor = JUNO_army_modifier_army_org_factor
+	operative_slot = JUNO_army_operative_slot
+	supply_combat_penalties_on_core_factor = JUNO_supply_combat_penalties_on_core_factor
+	production_speed_supply_node_factor = JUNO_modifier_production_speed_supply_node_factor
+	army_core_defence_factor = JUNO_army_modifier_army_core_defence_factor
+	army_armor_defence_factor = JUNO_army_modifier_army_armor_defence_factor
+	army_armor_attack_factor = JUNO_army_modifier_army_armor_attack_factor
+	army_attack_speed_factor = JUNO_army_modifier_army_attack_speed_factor
+	army_artillery_attack_factor = JUNO_army_modifier_army_artillery_attack_factor
+	army_artillery_defence_factor = JUNO_army_modifier_army_artillery_defence_factor
+	production_speed_anti_air_building_factor = JUNO_army_modifier_production_speed_anti_air_building_factor
+	conscription_factor = JUNO_army_modifier_conscription_factor
+	training_time_factor = JUNO_army_modifier_training_time_factor
+	conscription = JUNO_army_modifier_conscription
+	army_defence_factor = JUNO_army_modifier_army_defence_factor
+	army_attack_factor = JUNO_army_modifier_army_attack_factor
+	special_forces_cap = JUNO_army_modifier_special_forces_cap
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory
+	special_forces_out_of_supply_factor = JUNO_army_modifier_special_forces_out_of_supply_factor
+	extra_marine_supply_grace = JUNO_army_modifier_extra_marine_supply_grace
+	max_planning_factor = JUNO_army_modifier_max_planning_factor
+	planning_speed = JUNO_army_modifier_planning_speed_factor
+	max_command_power_mult = JUNO_army_modifier_max_command_power_mult
+	command_power_gain_mult = JUNO_army_modifier_command_power_gain_mult
+	acclimatization_cold_climate_gain_factor = JUNO_army_modifier_acclimatization_cold_climate_gain_factor
+	acclimatization_hot_climate_gain_factor = JUNO_army_modifier_acclimatization_hot_climate_gain_factor
+}
+
+#The Paraguayan Army
+PAR_army_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_PAR_army
+
+	experience_gain_army_factor = JUNO_army_modifier_experience_gain_army_factor
+	experience_loss_factor = JUNO_army_modifier_experience_loss_factor
+	experience_gain_army = JUNO_army_modifier_experience_gain_army
+	production_speed_arms_factory_factor = JUNO_army_production_speed_arms_factory_factor
+	army_org_factor = JUNO_army_modifier_army_org_factor
+	operative_slot = JUNO_army_operative_slot
+	supply_combat_penalties_on_core_factor = JUNO_supply_combat_penalties_on_core_factor
+	production_speed_supply_node_factor = JUNO_modifier_production_speed_supply_node_factor
+	army_core_defence_factor = JUNO_army_modifier_army_core_defence_factor
+	army_armor_defence_factor = JUNO_army_modifier_army_armor_defence_factor
+	army_armor_attack_factor = JUNO_army_modifier_army_armor_attack_factor
+	army_attack_speed_factor = JUNO_army_modifier_army_attack_speed_factor
+	army_artillery_attack_factor = JUNO_army_modifier_army_artillery_attack_factor
+	army_artillery_defence_factor = JUNO_army_modifier_army_artillery_defence_factor
+	production_speed_anti_air_building_factor = JUNO_army_modifier_production_speed_anti_air_building_factor
+	conscription_factor = JUNO_army_modifier_conscription_factor
+	training_time_factor = JUNO_army_modifier_training_time_factor
+	conscription = JUNO_army_modifier_conscription
+	army_defence_factor = JUNO_army_modifier_army_defence_factor
+	army_attack_factor = JUNO_army_modifier_army_attack_factor
+	special_forces_cap = JUNO_army_modifier_special_forces_cap
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory
+	special_forces_out_of_supply_factor = JUNO_army_modifier_special_forces_out_of_supply_factor
+	extra_marine_supply_grace = JUNO_army_modifier_extra_marine_supply_grace
+	max_planning_factor = JUNO_army_modifier_max_planning_factor
+	planning_speed = JUNO_army_modifier_planning_speed_factor
+	max_command_power_mult = JUNO_army_modifier_max_command_power_mult
+	command_power_gain_mult = JUNO_army_modifier_command_power_gain_mult
+	acclimatization_cold_climate_gain_factor = JUNO_army_modifier_acclimatization_cold_climate_gain_factor
+	acclimatization_hot_climate_gain_factor = JUNO_army_modifier_acclimatization_hot_climate_gain_factor
+}
+
+#The Uruguyan Army
+URG_army_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_URG_army
+
+	experience_gain_army_factor = JUNO_army_modifier_experience_gain_army_factor
+	experience_loss_factor = JUNO_army_modifier_experience_loss_factor
+	experience_gain_army = JUNO_army_modifier_experience_gain_army
+	production_speed_arms_factory_factor = JUNO_army_production_speed_arms_factory_factor
+	army_org_factor = JUNO_army_modifier_army_org_factor
+	operative_slot = JUNO_army_operative_slot
+	supply_combat_penalties_on_core_factor = JUNO_supply_combat_penalties_on_core_factor
+	production_speed_supply_node_factor = JUNO_modifier_production_speed_supply_node_factor
+	army_core_defence_factor = JUNO_army_modifier_army_core_defence_factor
+	army_armor_defence_factor = JUNO_army_modifier_army_armor_defence_factor
+	army_armor_attack_factor = JUNO_army_modifier_army_armor_attack_factor
+	army_attack_speed_factor = JUNO_army_modifier_army_attack_speed_factor
+	army_artillery_attack_factor = JUNO_army_modifier_army_artillery_attack_factor
+	army_artillery_defence_factor = JUNO_army_modifier_army_artillery_defence_factor
+	production_speed_anti_air_building_factor = JUNO_army_modifier_production_speed_anti_air_building_factor
+	conscription_factor = JUNO_army_modifier_conscription_factor
+	training_time_factor = JUNO_army_modifier_training_time_factor
+	conscription = JUNO_army_modifier_conscription
+	army_defence_factor = JUNO_army_modifier_army_defence_factor
+	army_attack_factor = JUNO_army_modifier_army_attack_factor
+	special_forces_cap = JUNO_army_modifier_special_forces_cap
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory
+	special_forces_out_of_supply_factor = JUNO_army_modifier_special_forces_out_of_supply_factor
+	extra_marine_supply_grace = JUNO_army_modifier_extra_marine_supply_grace
+	max_planning_factor = JUNO_army_modifier_max_planning_factor
+	planning_speed = JUNO_army_modifier_planning_speed_factor
+	max_command_power_mult = JUNO_army_modifier_max_command_power_mult
+	command_power_gain_mult = JUNO_army_modifier_command_power_gain_mult
+	acclimatization_cold_climate_gain_factor = JUNO_army_modifier_acclimatization_cold_climate_gain_factor
+	acclimatization_hot_climate_gain_factor = JUNO_army_modifier_acclimatization_hot_climate_gain_factor
+}
+
+# Other South American Armies
+south_american_army_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_MEX_politicised_army_2
+
+	experience_gain_army_factor = JUNO_army_modifier_experience_gain_army_factor
+	experience_loss_factor = JUNO_army_modifier_experience_loss_factor
+	experience_gain_army = JUNO_army_modifier_experience_gain_army
+	production_speed_arms_factory_factor = JUNO_army_production_speed_arms_factory_factor
+	army_org_factor = JUNO_army_modifier_army_org_factor
+	operative_slot = JUNO_army_operative_slot
+	supply_combat_penalties_on_core_factor = JUNO_supply_combat_penalties_on_core_factor
+	production_speed_supply_node_factor = JUNO_modifier_production_speed_supply_node_factor
+	army_core_defence_factor = JUNO_army_modifier_army_core_defence_factor
+	army_armor_defence_factor = JUNO_army_modifier_army_armor_defence_factor
+	army_armor_attack_factor = JUNO_army_modifier_army_armor_attack_factor
+	army_attack_speed_factor = JUNO_army_modifier_army_attack_speed_factor
+	army_artillery_attack_factor = JUNO_army_modifier_army_artillery_attack_factor
+	army_artillery_defence_factor = JUNO_army_modifier_army_artillery_defence_factor
+	production_speed_anti_air_building_factor = JUNO_army_modifier_production_speed_anti_air_building_factor
+	conscription_factor = JUNO_army_modifier_conscription_factor
+	training_time_factor = JUNO_army_modifier_training_time_factor
+	conscription = JUNO_army_modifier_conscription
+	army_defence_factor = JUNO_army_modifier_army_defence_factor
+	army_attack_factor = JUNO_army_modifier_army_attack_factor
+	special_forces_cap = JUNO_army_modifier_special_forces_cap
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory
+	special_forces_out_of_supply_factor = JUNO_army_modifier_special_forces_out_of_supply_factor
+	extra_marine_supply_grace = JUNO_army_modifier_extra_marine_supply_grace
+	max_planning_factor = JUNO_army_modifier_max_planning_factor
+	planning_speed = JUNO_army_modifier_planning_speed_factor
+	max_command_power_mult = JUNO_army_modifier_max_command_power_mult
+	command_power_gain_mult = JUNO_army_modifier_command_power_gain_mult
+	acclimatization_cold_climate_gain_factor = JUNO_army_modifier_acclimatization_cold_climate_gain_factor
+	acclimatization_hot_climate_gain_factor = JUNO_army_modifier_acclimatization_hot_climate_gain_factor
+}
+
+# Air Modifiers
+
+# The Chilean Airforce
+CHL_airforce_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_CHL_fuerza_aerea_de_chile
+
+	air_doctrine_cost_factor =  JUNO_airforce_modifier_air_doctrine_cost_factor
+	air_ace_generation_chance_factor = JUNO_airforce_modifier_air_ace_generation_chance_factor
+	air_range_factor = JUNO_airforce_modifier_air_range_factor
+	air_superiority_efficiency = JUNO_airforce_modifier_air_superiority_efficiency
+	air_intercept_efficiency = JUNO_airforce_modifier_air_intercept_efficiency
+	air_mission_xp_gain_factor = JUNO_airforce_modifier_air_mission_xp_gain_factor
+	air_agility_factor = JUNO_airforce_modifier_air_agility_factor
+	ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	experience_gain_air = JUNO_airforce_modifier_experience_gain_air
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory_airfoce
+	conscription_factor = JUNO_airforce_modifier_conscription_factor
+	air_strategic_bomber_bombing_factor = JUNO_airforce_modifier_air_strategic_bomber_bombing_factor
+	air_cas_present_factor = JUNO_airforce_modifier_air_cas_present_factor
+	#ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	air_defence_factor = JUNO_airforce_modifier_air_defence_factor
+}
+
+# The Brazilian Airforce
+BRA_airforce_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_BRA_air_force
+
+	air_doctrine_cost_factor =  JUNO_airforce_modifier_air_doctrine_cost_factor
+	air_ace_generation_chance_factor = JUNO_airforce_modifier_air_ace_generation_chance_factor
+	air_range_factor = JUNO_airforce_modifier_air_range_factor
+	air_superiority_efficiency = JUNO_airforce_modifier_air_superiority_efficiency
+	air_intercept_efficiency = JUNO_airforce_modifier_air_intercept_efficiency
+	air_mission_xp_gain_factor = JUNO_airforce_modifier_air_mission_xp_gain_factor
+	air_agility_factor = JUNO_airforce_modifier_air_agility_factor
+	ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	experience_gain_air = JUNO_airforce_modifier_experience_gain_air
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory_airfoce
+	conscription_factor = JUNO_airforce_modifier_conscription_factor
+	air_strategic_bomber_bombing_factor = JUNO_airforce_modifier_air_strategic_bomber_bombing_factor
+	air_cas_present_factor = JUNO_airforce_modifier_air_cas_present_factor
+	#ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	air_defence_factor = JUNO_airforce_modifier_air_defence_factor
+}
+
+# The Argentine Airforce
+ARG_airforce_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ARG_air_force
+
+	air_doctrine_cost_factor =  JUNO_airforce_modifier_air_doctrine_cost_factor
+	air_ace_generation_chance_factor = JUNO_airforce_modifier_air_ace_generation_chance_factor
+	air_range_factor = JUNO_airforce_modifier_air_range_factor
+	air_superiority_efficiency = JUNO_airforce_modifier_air_superiority_efficiency
+	air_intercept_efficiency = JUNO_airforce_modifier_air_intercept_efficiency
+	air_mission_xp_gain_factor = JUNO_airforce_modifier_air_mission_xp_gain_factor
+	air_agility_factor = JUNO_airforce_modifier_air_agility_factor
+	ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	experience_gain_air = JUNO_airforce_modifier_experience_gain_air
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory_airfoce
+	conscription_factor = JUNO_airforce_modifier_conscription_factor
+	air_strategic_bomber_bombing_factor = JUNO_airforce_modifier_air_strategic_bomber_bombing_factor
+	air_cas_present_factor = JUNO_airforce_modifier_air_cas_present_factor
+	#ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	air_defence_factor = JUNO_airforce_modifier_air_defence_factor
+}
+
+# The Paraguayan Airforce
+PAR_airforce_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_PAR_airforce
+
+	air_doctrine_cost_factor =  JUNO_airforce_modifier_air_doctrine_cost_factor
+	air_ace_generation_chance_factor = JUNO_airforce_modifier_air_ace_generation_chance_factor
+	air_range_factor = JUNO_airforce_modifier_air_range_factor
+	air_superiority_efficiency = JUNO_airforce_modifier_air_superiority_efficiency
+	air_intercept_efficiency = JUNO_airforce_modifier_air_intercept_efficiency
+	air_mission_xp_gain_factor = JUNO_airforce_modifier_air_mission_xp_gain_factor
+	air_agility_factor = JUNO_airforce_modifier_air_agility_factor
+	ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	experience_gain_air = JUNO_airforce_modifier_experience_gain_air
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory_airfoce
+	conscription_factor = JUNO_airforce_modifier_conscription_factor
+	air_strategic_bomber_bombing_factor = JUNO_airforce_modifier_air_strategic_bomber_bombing_factor
+	air_cas_present_factor = JUNO_airforce_modifier_air_cas_present_factor
+	#ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	air_defence_factor = JUNO_airforce_modifier_air_defence_factor
+}
+
+# The Uruguayan Airforce
+URG_airforce_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_URG_airforce
+
+	air_doctrine_cost_factor =  JUNO_airforce_modifier_air_doctrine_cost_factor
+	air_ace_generation_chance_factor = JUNO_airforce_modifier_air_ace_generation_chance_factor
+	air_range_factor = JUNO_airforce_modifier_air_range_factor
+	air_superiority_efficiency = JUNO_airforce_modifier_air_superiority_efficiency
+	air_intercept_efficiency = JUNO_airforce_modifier_air_intercept_efficiency
+	air_mission_xp_gain_factor = JUNO_airforce_modifier_air_mission_xp_gain_factor
+	air_agility_factor = JUNO_airforce_modifier_air_agility_factor
+	ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	experience_gain_air = JUNO_airforce_modifier_experience_gain_air
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory_airfoce
+	conscription_factor = JUNO_airforce_modifier_conscription_factor
+	air_strategic_bomber_bombing_factor = JUNO_airforce_modifier_air_strategic_bomber_bombing_factor
+	air_cas_present_factor = JUNO_airforce_modifier_air_cas_present_factor
+	#ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	air_defence_factor = JUNO_airforce_modifier_air_defence_factor
+}
+
+# Other South American Airforces
+south_american_airforce_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_air_bonus
+
+	air_doctrine_cost_factor =  JUNO_airforce_modifier_air_doctrine_cost_factor
+	air_ace_generation_chance_factor = JUNO_airforce_modifier_air_ace_generation_chance_factor
+	air_range_factor = JUNO_airforce_modifier_air_range_factor
+	air_superiority_efficiency = JUNO_airforce_modifier_air_superiority_efficiency
+	air_intercept_efficiency = JUNO_airforce_modifier_air_intercept_efficiency
+	air_mission_xp_gain_factor = JUNO_airforce_modifier_air_mission_xp_gain_factor
+	air_agility_factor = JUNO_airforce_modifier_air_agility_factor
+	ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	experience_gain_air = JUNO_airforce_modifier_experience_gain_air
+	industrial_capacity_factory = JUNO_army_modifier_industrial_capacity_factory_airfoce
+	conscription_factor = JUNO_airforce_modifier_conscription_factor
+	air_strategic_bomber_bombing_factor = JUNO_airforce_modifier_air_strategic_bomber_bombing_factor
+	air_cas_present_factor = JUNO_airforce_modifier_air_cas_present_factor
+	#ground_attack_factor = JUNO_airforce_modifier_ground_attack_factor
+	air_defence_factor = JUNO_airforce_modifier_air_defence_factor
+}
+
+### Navy Modifiers ###
+
+# The Chilean Navy
+CHL_navy_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_CHL_armada_de_chile
+
+	experience_gain_navy = JUNO_navy_experience_gain_navy_factor 
+	mines_planting_by_fleets_factor = JUNO_navy_mines_planting_by_fleets_factor
+	navy_anti_air_attack_factor = JUNO_navy_navy_anti_air_attack_factor
+	navy_spirit_category_type_cost_factor = JUNO_navy_navy_spirit_category_type_cost_factor
+	convoy_retreat_speed = JUNO_navy_convoy_retreat_speed
+	refit_speed = JUNO_navy_refit_speed
+	spotting_chance = JUNO_navy_spotting_chance
+	repair_speed_factor = JUNO_navy_repair_speed_factor
+	production_speed_dockyard_factor = JUNO_navy_production_speed_dockyard_factor
+	industrial_capacity_dockyard = JUNO_navy_industrial_capacity_dockyard
+	extra_marine_supply_grace = JUNO_navy_extra_marine_supply_grace
+	naval_invasion_capacity = JUNO_navy_naval_invasion_capacity
+	naval_mines_effect_reduction = JUNO_navy_naval_mines_effect_reduction
+	experience_gain_navy_unit_factor = JUNO_navy_experience_gain_navy_unit_factor
+	naval_coordination = JUNO_navy_naval_coordination
+	naval_equipment_upgrade_xp_cost = JUNO_navy_naval_equipment_upgrade_xp_cost
+	naval_morale_factor = JUNO_naval_morale_factor
+	screening_efficiency =	JUNO_screening_efficiency
+	convoy_escort_efficiency =	JUNO_convoy_escort_efficiency		
+	navy_capital_ship_defence_factor =	JUNO_navy_capital_ship_defence_factor  
+	naval_accidents_chance = JUNO_naval_accidents_chance
+	navy_screen_defence_factor = JUNO_navy_screen_defence_factor
+	production_speed_coastal_bunker_factor = JUNO_modifier_production_speed_coastal_bunker_factor
+
+}
+
+# The Brazilian Navy
+BRA_navy_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_BRA_navy
+
+	experience_gain_navy = JUNO_navy_experience_gain_navy_factor 
+	mines_planting_by_fleets_factor = JUNO_navy_mines_planting_by_fleets_factor
+	navy_anti_air_attack_factor = JUNO_navy_navy_anti_air_attack_factor
+	navy_spirit_category_type_cost_factor = JUNO_navy_navy_spirit_category_type_cost_factor
+	convoy_retreat_speed = JUNO_navy_convoy_retreat_speed
+	refit_speed = JUNO_navy_refit_speed
+	spotting_chance = JUNO_navy_spotting_chance
+	repair_speed_factor = JUNO_navy_repair_speed_factor
+	production_speed_dockyard_factor = JUNO_navy_production_speed_dockyard_factor
+	industrial_capacity_dockyard = JUNO_navy_industrial_capacity_dockyard
+	extra_marine_supply_grace = JUNO_navy_extra_marine_supply_grace
+	naval_invasion_capacity = JUNO_navy_naval_invasion_capacity
+	naval_mines_effect_reduction = JUNO_navy_naval_mines_effect_reduction
+	experience_gain_navy_unit_factor = JUNO_navy_experience_gain_navy_unit_factor
+	naval_coordination = JUNO_navy_naval_coordination
+	naval_equipment_upgrade_xp_cost = JUNO_navy_naval_equipment_upgrade_xp_cost
+	naval_morale_factor = JUNO_naval_morale_factor
+	screening_efficiency =	JUNO_screening_efficiency
+	convoy_escort_efficiency =	JUNO_convoy_escort_efficiency		
+	navy_capital_ship_defence_factor =	JUNO_navy_capital_ship_defence_factor  
+	naval_accidents_chance = JUNO_naval_accidents_chance
+	navy_screen_defence_factor = JUNO_navy_screen_defence_factor
+	production_speed_coastal_bunker_factor = JUNO_modifier_production_speed_coastal_bunker_factor
+	modifier_army_sub_unit_marine_attack_factor = JUNO_navy_marine_attack_factor
+	modifier_army_sub_unit_marine_defence_factor = JUNO_navy_marine_defence_factor
+	modifier_army_sub_unit_marine_max_org_factor = JUNO_navy_marine_org_factor
+}
+
+# The Argentine Navy
+ARG_navy_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_ARG_navy
+
+	experience_gain_navy = JUNO_navy_experience_gain_navy_factor 
+	mines_planting_by_fleets_factor = JUNO_navy_mines_planting_by_fleets_factor
+	navy_anti_air_attack_factor = JUNO_navy_navy_anti_air_attack_factor
+	navy_spirit_category_type_cost_factor = JUNO_navy_navy_spirit_category_type_cost_factor
+	convoy_retreat_speed = JUNO_navy_convoy_retreat_speed
+	refit_speed = JUNO_navy_refit_speed
+	spotting_chance = JUNO_navy_spotting_chance
+	repair_speed_factor = JUNO_navy_repair_speed_factor
+	production_speed_dockyard_factor = JUNO_navy_production_speed_dockyard_factor
+	industrial_capacity_dockyard = JUNO_navy_industrial_capacity_dockyard
+	extra_marine_supply_grace = JUNO_navy_extra_marine_supply_grace
+	naval_invasion_capacity = JUNO_navy_naval_invasion_capacity
+	naval_mines_effect_reduction = JUNO_navy_naval_mines_effect_reduction
+	experience_gain_navy_unit_factor = JUNO_navy_experience_gain_navy_unit_factor
+	naval_coordination = JUNO_navy_naval_coordination
+	naval_equipment_upgrade_xp_cost = JUNO_navy_naval_equipment_upgrade_xp_cost
+	naval_morale_factor = JUNO_naval_morale_factor
+	screening_efficiency =	JUNO_screening_efficiency
+	convoy_escort_efficiency =	JUNO_convoy_escort_efficiency		
+	navy_capital_ship_defence_factor =	JUNO_navy_capital_ship_defence_factor  
+	naval_accidents_chance = JUNO_naval_accidents_chance
+	navy_screen_defence_factor = JUNO_navy_screen_defence_factor
+	#production_speed_bunker_factor = JUNO_modifier_production_speed_bunker_factor
+	production_speed_coastal_bunker_factor = JUNO_modifier_production_speed_coastal_bunker_factor
+}
+
+# The Paraguayan Navy
+PAR_navy_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_PAR_navy
+
+	experience_gain_navy = JUNO_navy_experience_gain_navy_factor 
+	mines_planting_by_fleets_factor = JUNO_navy_mines_planting_by_fleets_factor
+	navy_anti_air_attack_factor = JUNO_navy_navy_anti_air_attack_factor
+	navy_spirit_category_type_cost_factor = JUNO_navy_navy_spirit_category_type_cost_factor
+	convoy_retreat_speed = JUNO_navy_convoy_retreat_speed
+	refit_speed = JUNO_navy_refit_speed
+	spotting_chance = JUNO_navy_spotting_chance
+	repair_speed_factor = JUNO_navy_repair_speed_factor
+	production_speed_dockyard_factor = JUNO_navy_production_speed_dockyard_factor
+	industrial_capacity_dockyard = JUNO_navy_industrial_capacity_dockyard
+	extra_marine_supply_grace = JUNO_navy_extra_marine_supply_grace
+	naval_invasion_capacity = JUNO_navy_naval_invasion_capacity
+	naval_mines_effect_reduction = JUNO_navy_naval_mines_effect_reduction
+	experience_gain_navy_unit_factor = JUNO_navy_experience_gain_navy_unit_factor
+	naval_coordination = JUNO_navy_naval_coordination
+	naval_equipment_upgrade_xp_cost = JUNO_navy_naval_equipment_upgrade_xp_cost
+	naval_morale_factor = JUNO_naval_morale_factor
+	screening_efficiency =	JUNO_screening_efficiency
+	convoy_escort_efficiency =	JUNO_convoy_escort_efficiency		
+	navy_capital_ship_defence_factor =	JUNO_navy_capital_ship_defence_factor  
+	naval_accidents_chance = JUNO_naval_accidents_chance
+	navy_screen_defence_factor = JUNO_navy_screen_defence_factor
+	production_speed_coastal_bunker_factor = JUNO_modifier_production_speed_coastal_bunker_factor
+
+}
+
+# The Uruguayan Navy
+URG_navy_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_URG_navy
+
+	experience_gain_navy = JUNO_navy_experience_gain_navy_factor 
+	mines_planting_by_fleets_factor = JUNO_navy_mines_planting_by_fleets_factor
+	navy_anti_air_attack_factor = JUNO_navy_navy_anti_air_attack_factor
+	navy_spirit_category_type_cost_factor = JUNO_navy_navy_spirit_category_type_cost_factor
+	convoy_retreat_speed = JUNO_navy_convoy_retreat_speed
+	refit_speed = JUNO_navy_refit_speed
+	spotting_chance = JUNO_navy_spotting_chance
+	repair_speed_factor = JUNO_navy_repair_speed_factor
+	production_speed_dockyard_factor = JUNO_navy_production_speed_dockyard_factor
+	industrial_capacity_dockyard = JUNO_navy_industrial_capacity_dockyard
+	extra_marine_supply_grace = JUNO_navy_extra_marine_supply_grace
+	naval_invasion_capacity = JUNO_navy_naval_invasion_capacity
+	naval_mines_effect_reduction = JUNO_navy_naval_mines_effect_reduction
+	experience_gain_navy_unit_factor = JUNO_navy_experience_gain_navy_unit_factor
+	naval_coordination = JUNO_navy_naval_coordination
+	naval_equipment_upgrade_xp_cost = JUNO_navy_naval_equipment_upgrade_xp_cost
+	naval_morale_factor = JUNO_naval_morale_factor
+	screening_efficiency =	JUNO_screening_efficiency
+	convoy_escort_efficiency =	JUNO_convoy_escort_efficiency		
+	navy_capital_ship_defence_factor =	JUNO_navy_capital_ship_defence_factor  
+	naval_accidents_chance = JUNO_naval_accidents_chance
+	navy_screen_defence_factor = JUNO_navy_screen_defence_factor
+	production_speed_coastal_bunker_factor = JUNO_modifier_production_speed_coastal_bunker_factor
+
+}
+
+# Other South American Navy
+south_american_navy_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_generic_navy_bonus
+
+	experience_gain_navy = JUNO_navy_experience_gain_navy_factor 
+	mines_planting_by_fleets_factor = JUNO_navy_mines_planting_by_fleets_factor
+	navy_anti_air_attack_factor = JUNO_navy_navy_anti_air_attack_factor
+	navy_spirit_category_type_cost_factor = JUNO_navy_navy_spirit_category_type_cost_factor
+	convoy_retreat_speed = JUNO_navy_convoy_retreat_speed
+	refit_speed = JUNO_navy_refit_speed
+	spotting_chance = JUNO_navy_spotting_chance
+	repair_speed_factor = JUNO_navy_repair_speed_factor
+	production_speed_dockyard_factor = JUNO_navy_production_speed_dockyard_factor
+	industrial_capacity_dockyard = JUNO_navy_industrial_capacity_dockyard
+	extra_marine_supply_grace = JUNO_navy_extra_marine_supply_grace
+	naval_invasion_capacity = JUNO_navy_naval_invasion_capacity
+	naval_mines_effect_reduction = JUNO_navy_naval_mines_effect_reduction
+	experience_gain_navy_unit_factor = JUNO_navy_experience_gain_navy_unit_factor
+	naval_coordination = JUNO_navy_naval_coordination
+	naval_equipment_upgrade_xp_cost = JUNO_navy_naval_equipment_upgrade_xp_cost
+	naval_morale_factor = JUNO_naval_morale_factor
+	screening_efficiency =	JUNO_screening_efficiency
+	convoy_escort_efficiency =	JUNO_convoy_escort_efficiency		
+	navy_capital_ship_defence_factor =	JUNO_navy_capital_ship_defence_factor  
+	naval_accidents_chance = JUNO_naval_accidents_chance
+	navy_screen_defence_factor = JUNO_navy_screen_defence_factor
+	production_speed_coastal_bunker_factor = JUNO_modifier_production_speed_coastal_bunker_factor
+}
+
+### POLITICAL MODIFIERS ###
+
+CHL_mapuche_nationalism_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+	icon = GFX_idea_CHL_mapuche_nationalism_dynamic_modifier
+	stability_factor = CHL_mapuche_nationalism_stability_factor
+	production_speed_buildings_factor = CHL_mapuche_nationalism_production_speed_buildings_factor
+	war_support_factor = CHL_mapuche_nationalism_war_support_factor
+	conscription_factor = CHL_mapuche_nationalism_recruitable_population_factor
+	consumer_goods_factor = CHL_mapuche_nationalism_consumer_goods_factor
+	political_power_factor = CHL_mapuche_nationalism_political_power_factor
+	industrial_capacity_dockyard = CHL_mapuche_nationalism_industrial_capacity_dockyard
+	industrial_capacity_factory = CHL_mapuche_nationalism_industrial_capacity_factory
+	research_speed_factor = CHL_mapuche_nationalism_research_speed_factor
+	army_core_defence_factor = CHL_mapuche_nationalism_army_core_defence_factor
+	compliance_gain = CHL_mapuche_nationalism_modifier_compliance_gain
+	resistance_target_on_our_occupied_states = CHL_mapuche_nationalism_resistance_target_on_our_occupied_states
+	army_org_factor = CHL_mapuche_nationalism_army_org_factor
+	army_morale_factor = CHL_mapuche_nationalism_army_morale_factor
+}
+
+### Economic Modifiers ###
+
+#The Chilean Economy
+CHL_chilean_economy_dynamic_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+
+	icon = GFX_idea_CHL_chilean_economy
+
+	stability_factor = CHL_economy_stability_factor
+	consumer_goods_factor = CHL_economy_consumer_goods_factor
+	production_speed_buildings_factor = CHL_economy_production_speed_buildings_factor
+	local_resources_factor = CHL_economy_local_resources_factor
+	industrial_capacity_dockyard = CHL_economy_industrial_capacity_dockyard
+	industrial_capacity_factory = CHL_economy_industrial_capacity_factory
+	political_advisor_cost_factor = CHL_economy_political_advisor_cost_factor
+	min_export = CHL_economy_min_export_factor
+}
+
+BRA_undiversified_economy_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+	icon = GFX_idea_great_depression
+	production_factory_efficiency_gain_factor = BRA_economy_production_efficiency_gain_factor
+	production_factory_max_efficiency_factor = BRA_economy_production_max_efficiency_factor
+	industrial_capacity_factory = BRA_economy_industrial_capacity_factor
+}
+
+BRA_weak_government = { #NATIONAL SPIRIT
+	enable = { always = yes }
+	icon = GFX_idea_FRA_scw_intervention_republicans_focus
+	stability_factor = BRA_weak_government_stability_factor
+	political_power_factor = BRA_weak_government_pp_factor
+	neutrality_drift = BRA_weak_government_neutrality_factor
+	command_power_gain_mult = BRA_weak_government_command_power_factor
+}
+
+BRA_aftermath_of_the_coup = { #NATIONAL SPIRIT
+	enable = { always = yes }
+	icon = GFX_idea_trotskyite_plot
+	stability_factor = BRA_coup_stability_factor
+	communism_drift = BRA_coup_communism_factor
+	democratic_drift = BRA_coup_democratic_factor
+	fascism_drift = BRA_coup_fascism_factor
+	neutrality_drift = BRA_coup_neutrality_factor
+}
+
+BRA_estado_novo_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+	icon = GFX_idea_BRA_estado_novo
+	stability_factor = BRA_estado_novo_stability_factor
+	neutrality_drift = BRA_estado_novo_neutrality_factor
+	communism_drift = BRA_estado_novo_communism_factor
+	democratic_drift = BRA_estado_novo_democratic_factor
+	fascism_drift = BRA_estado_novo_fascism_factor
+	production_speed_buildings_factor = BRA_estado_novo_production_speed_buildings_factor
+	war_support_factor = BRA_estado_novo_war_support_factor
+	conscription_factor = BRA_estado_novo_recruitable_population_factor
+	consumer_goods_factor = BRA_estado_novo_consumer_goods_factor
+	political_power_factor = BRA_estado_novo_political_power_factor
+	production_factory_max_efficiency_factor = BRA_estado_novo_production_factory_max_efficiency_factor
+	industrial_capacity_factory = BRA_estado_novo_industrial_capacity_factory
+	industrial_capacity_dockyard = BRA_estado_novo_industrial_capacity_dockyard
+	production_speed_arms_factory_factor = BRA_estado_novo_production_speed_arms_factory_factor
+	production_speed_dockyard_factor = BRA_estado_novo_production_speed_dockyard_factor
+	production_speed_industrial_complex_factor = BRA_estado_novo_production_speed_industrial_complex_factor
+}
+
+BRA_estado_moderno_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+	icon = GFX_idea_BRA_estado_moderno
+	stability_factor = BRA_estado_moderno_stability_factor
+	neutrality_drift = BRA_estado_moderno_neutrality_factor
+	communism_drift = BRA_estado_moderno_communism_factor
+	democratic_drift = BRA_estado_moderno_democratic_factor
+	fascism_drift = BRA_estado_moderno_fascism_factor
+	production_speed_buildings_factor = BRA_estado_moderno_production_speed_buildings_factor
+	war_support_factor = BRA_estado_moderno_war_support_factor
+	conscription_factor = BRA_estado_moderno_recruitable_population_factor
+	consumer_goods_factor = BRA_estado_moderno_consumer_goods_factor
+	political_power_factor = BRA_estado_moderno_political_power_factor
+	production_factory_max_efficiency_factor = BRA_estado_moderno_production_factory_max_efficiency_factor
+	industrial_capacity_factory = BRA_estado_moderno_industrial_capacity_factory
+	industrial_capacity_dockyard = BRA_estado_moderno_industrial_capacity_dockyard
+	production_speed_arms_factory_factor = BRA_estado_moderno_production_speed_arms_factory_factor
+	production_speed_dockyard_factor = BRA_estado_moderno_production_speed_dockyard_factor
+	production_speed_industrial_complex_factor = BRA_estado_moderno_production_speed_industrial_complex_factor
+}
+
+ARG_political_corruption_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+	icon = GFX_idea_ARG_political_corruption_modifier 
+	political_power_factor = ARG_corruption_political_power_factor
+	production_factory_max_efficiency_factor = ARG_corruption_production_factory_max_efficiency_factor
+	production_speed_buildings_factor = ARG_corruption_production_speed_buildings_factor
+	war_support_factor = ARG_corruption_war_support_factor
+}
+
+ARG_corruption_crackdown_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+	icon = GFX_idea_great_depression 
+	stability_factor = ARG_corruption_crackdown_stability_factor
+	production_factory_max_efficiency_factor = ARG_corruption_crackdown_production_factory_max_efficiency_factor
+	neutrality_drift = ARG_corruption_crackdown_neutrality_factor
+	fascism_drift = ARG_corruption_crackdown_fascism_factor
+	war_support_factor = ARG_corruption_crackdown_war_support_factor
+}
+
+ARG_anti_corruption_modifier = { #NATIONAL SPIRIT
+	enable = { always = yes }
+	icon = GFX_idea_great_depression 
+	stability_factor = ARG_anti_corruption_stability_factor
+	production_factory_max_efficiency_factor = ARG_anti_corruption_production_factory_max_efficiency_factor
+	neutrality_drift = ARG_anti_corruption_neutrality_factor
+	democratic_drift = ARG_anti_corruption_democratic_factor
+	war_support_factor = ARG_anti_corruption_war_support_factor
+}
+
+ARG_international_loan_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_NOR_printing_money
+	political_power_cost = ARG_loan_political_power_cost
+	local_resources_factor = ARG_loan_local_resources_factor
+	production_speed_buildings_factor = ARG_loan_production_speed_buildings_factor
+	industrial_capacity_factory = ARG_loan_industrial_capacity_factory
+	industrial_capacity_dockyard = ARG_loan_industrial_capacity_dockyard
+}
+
+ARG_growing_nationalism_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_ARG_growing_nationalism_modifier
+	fascism_drift = ARG_growing_nationalism_fascism_drift
+	conscription_factor = ARG_growing_nationalism_recruitable_population_factor
+	stability_factor = ARG_growing_nationalism_stability_factor
+	war_support_factor = ARG_growing_nationalism_war_support_factor
+	democratic_drift = ARG_growing_nationalism_democratic_drift
+	political_power_factor = ARG_growing_nationalism_political_power_factor
+}
+
+###### STATE MODIFIERS #####
+
+BRA_neglected_state_dynamic_modifier = { #STATE MODIFIER
+	enable = { always = yes }
+	icon = GFX_modifiers_BRA_neglected_state
+	state_production_speed_buildings_factor = BRA_state_development_production_speed # $MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR$
+	local_building_slots_factor = BRA_state_development_local_building_slots_factor # $MODIFIER_LOCAL_BUILDING_SLOTS$
+	# Later
+	local_factories = BRA_state_development_local_factories
+	state_resources_factor = BRA_state_development_state_resources_factor
+	remove_trigger = {
+		NOT = { OWNER = { original_tag = BRA } }
+	}
+}
+
+BRA_growing_state_dynamic_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ETH_state_development
+	state_production_speed_buildings_factor = BRA_state_development_production_speed # $MODIFIER_STATE_PRODUCTION_SPEED_BUILDINGS_FACTOR$
+	local_building_slots_factor = BRA_state_development_local_building_slots_factor # $MODIFIER_LOCAL_BUILDING_SLOTS$
+	# Later
+	local_factories = BRA_state_development_local_factories
+	state_resources_factor = BRA_state_development_state_resources_factor
+}
+
+CHL_public_works_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+
+	state_production_speed_infrastructure_factor = 0.15
+	state_production_speed_buildings_factor = 0.1
+}
+
+CHL_protecting_mapuche_lands_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_demilitarize_zone
+
+	state_production_speed_buildings_factor = -1
+	local_resources = -0.75
+	army_core_defence_factor = 0.2
+}
+
+CHL_state_supporting_resistance_modifier = {
+	enable = { always = yes  }
+	icon = GFX_modifiers_bul_macedonian_revolutionaries
+	resistance_damage_to_garrison = 0.2
+	resistance_activity = 0.25
+	resistance_growth = 0.5
+	resistance_target = 0.85
+	compliance_growth = -0.2
+}
+
+CHL_deeper_mines_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+
+	state_resources_factor = 0.15
+	state_production_speed_infrastructure_factor = 0.15
+	state_production_speed_buildings_factor = -0.1
+}
+
+
+BRA_new_capital_modifier = { #State Modifier
+	enable = { always = yes }
+	icon = GFX_decision_generic_electricity
+	
+	state_production_speed_infrastructure_factor = 0.1
+	state_production_speed_rail_way_factor = 0.1
+	local_manpower = 0.1
+
+}
+
+BRA_cangaceiro_state = {
+	enable = { always = yes }
+	icon = GFX_modifiers_BRA_cangaco_state
+	state_resources_factor = -0.1
+	state_production_speed_infrastructure_factor = -0.1
+	state_production_speed_buildings_factor = -0.1
+	local_manpower = -0.2
+	remove_trigger = {
+		NOT = { OWNER = { original_tag = BRA } }
+	}
+}
+
+ARG_federal_intervention_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_defense 
+	army_core_defence_factor = 0.05
+	local_manpower = 0.04
+	local_org_regain = 0.05
+}
+
+ARG_military_owned_state = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_invaders_must_die
+	conscription_factor = -0.02
+	state_production_speed_buildings_factor = -0.1
+	army_speed_factor_for_controller = -0.1
+}
+
+BRA_amazonian_settlement_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense 
+	local_supplies = 0.1
+	local_resources = 0.1
+	state_production_speed_infrastructure_factor = 0.15
+}
+
+JUNO_immigration_promoted = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_immigration_promoted 
+	local_manpower = 0.4
+	state_production_speed_buildings_factor = 0.05
+}
+
+
+idea_PAR_river_navy = { #STATE MODIFIER
+	remove_trigger = { 
+ 
+
+	}
+	icon = GFX_MODIFIER_NAVAL_INVASION_DIVISION_CAP
+	army_core_defence_factor = 0.2
+	resistance_target = 0.5
+	resistance_growth_on_our_occupied_states = 0.25
+	resistance_activity = 1
+	resistance_damage_to_garrison_on_our_occupied_states = 1
+	resistance_garrison_penetration_chance = 1
+}
+
+idea_URG_ruralism_good = { #STATE MODIFIER
+	remove_trigger = { 
+ 
+
+	}
+
+	icon = GFX_modifiers_ETH_state_development
+	local_building_slots_factor = 0.5
+
+	local_manpower = 2
+	local_resources_factor = 0.5
+	state_production_speed_buildings_factor = 0.25
+}
+
+idea_URG_ruralism_good_2 = { #STATE MODIFIER
+	remove_trigger = { 
+ 
+
+	}
+
+	icon = GFX_modifiers_ETH_state_development
+	local_building_slots_factor = 0.75
+
+	local_manpower = 3
+	local_resources_factor = 1
+	state_production_speed_buildings_factor = 0.35
+}
+
+idea_URG_ruralism_bad = { #STATE MODIFIER
+	remove_trigger = { 
+ 
+
+	}
+	icon = BRA_neglected_state_dynamic_modifier
+	state_production_speed_buildings_factor = -0.1
+}
+
+idea_URG_ruralism_bad_2 = { #STATE MODIFIER
+	remove_trigger = { 
+ 
+
+	}
+	icon = BRA_neglected_state_dynamic_modifier
+	state_production_speed_buildings_factor = -0.18
+}
+
+# === Merged from WUW_dynamic_modifiers.txt ===
+#	Example:
+#
+#	example_dynamic_modifier = {
+#		icon = "GFX_idea_unknown" # optional, will show up in guis if icon is specified
+#		enable = { always = yes } #optional, the modifier won't apply if not enabled
+#		remove_trigger = { always = no } #optional, will remove the modifier if true
+#       attacker_modifier = no  # if yes this modifier will also be read in combat for
+#                               # people engaging in the combat even if not in the state
+#
+#		# list of modifiers
+#		fuel_cost = 321
+#		max_fuel = var_max_fuel # will be taken from a variable
+#	}
+#
+#
+#	In a script file:
+#
+#	effect = {
+#		add_dynamic_modifier = {
+#			modifier = example_dynamic_modifier
+#			scope = GER # optional, if you specify this your dynamic modifier scoped to this scope (root is the effect scope)
+#			days = 14 # optional, will be removed after this many days passes
+#		}
+#	}
+#
+#	can be added to countries, states or unit leaders
+#	will only updated daily, unless forced by force_update_dynamic_modifier effect
+
+############# Bunker boosts ##############
+FRA_maginot_line_dynamic_modifier = { #State Modifer
+	enable = { always = yes }
+
+	icon = GFX_modifiers_generic_defense
+    state_bunker_max_level_terrain_limit = 6
+}
+
+
+############# RAIDS RELATED ##############
+#TODO_TA Remove or make proper modifier
+dam_blown_modifier = { #State Modifier
+	enable = { always = yes }
+
+	icon = GFX_decision_hol_inundate_water_lines
+	
+	local_supply_impact_factor = 0.5
+	disable_strategic_redeployment = 1
+	state_resources_factor = -0.25
+	local_manpower = -0.5
+	army_speed_factor_for_controller = -0.25
+}
+
+kiel_canal_damaged_modifier = { #State Modifier
+	enable = { always = yes }
+
+	icon = GFX_decision_hol_inundate_water_lines
+	
+	custom_modifier_tooltip = kiel_canal_damaged_tt
+}
+
+panama_canal_damaged_modifier = { #State Modifier
+	enable = { always = yes }
+
+	icon = GFX_decision_hol_inundate_water_lines
+	
+	custom_modifier_tooltip = kiel_canal_damaged_tt
+}
+
+
+refinery_damaged_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_resource	
+	state_resources_oil_factor = -0.5
+} 
+refinery_critically_damaged_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_resource	
+	state_resources_oil_factor = -0.75
+}
+refinery_lightly_damaged_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_resource	
+	state_resources_oil_factor = -0.25
+}  
+
+steel_mines_damaged_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_resource	
+	#state_resources_factor = -0.5
+	state_resources_steel_factor = -0.5
+} 
+steel_mines_critically_damaged_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_resource	
+	#state_resources_factor = -0.75
+	state_resources_steel_factor = -0.75
+}
+steel_mines_lightly_damaged_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_resource	
+	#state_resources_factor = -0.25
+	state_resources_steel_factor = -0.25
+}
+
+pathfinder_infiltration_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_FIN_motti_tactics_modifier	
+	disable_strategic_redeployment = yes 
+	no_supply_grace = 20
+	naval_invasion_penalty = -0.1
+}
+
+eben_emael_raided_critical_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_BEL_eben_emael_raided
+	max_dig_in_factor = -0.5
+	land_bunker_effectiveness_factor = -0.75
+}
+
+eben_emael_raided_success_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_BEL_eben_emael_raided
+	max_dig_in_factor = -0.25
+	land_bunker_effectiveness_factor = -0.75
+}  
+
+eben_emael_raided_limited_success_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_BEL_eben_emael_raided
+	land_bunker_effectiveness_factor = -0.5
+} 
+
+
+##### Nuclear Fallout ####
+
+fallout_atomic = {
+	enable = { always = yes }
+	icon = GFX_modifiers_radiation
+	army_defence_factor = -0.25
+	army_speed_factor = -0.3
+	max_dig_in_factor = -0.5 
+	industry_repair_factor = -0.4
+	industry_free_repair_factor = -0.4
+	repair_speed_infrastructure_factor = -0.4
+	repair_speed_rail_way_factor = -0.4
+	local_resources_factor = -0.4
+	state_production_speed_buildings_factor = -0.4
+}
+
+fallout_thermonuclear = {
+	enable = { always = yes }
+	icon = GFX_modifiers_radiation
+	army_defence_factor = -0.5
+	army_speed_factor = -0.65
+	max_dig_in_factor = -0.9
+	industry_repair_factor = -0.75
+	industry_free_repair_factor = -0.75
+	repair_speed_infrastructure_factor = -0.75
+	repair_speed_rail_way_factor = -0.75
+	local_resources_factor = -0.75
+	state_production_speed_buildings_factor = -0.75
+}
+
+##### Stronghold Network SP reward #####
+
+sp_land_stronghold_network_collapse_workers_drafted = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	industry_repair_factor = -0.5
+	industry_free_repair_factor = -0.5
+	repair_speed_infrastructure_factor = -0.5
+	repair_speed_rail_way_factor = -0.5
+	local_resources_factor = -0.5
+	state_production_speed_buildings_factor = -0.5
+}

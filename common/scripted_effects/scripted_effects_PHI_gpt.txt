@@ -1,0 +1,203 @@
+# Country scope: freeze the inventory when PHI actually enters the war against Japan.
+tz_PHI_evacuate_industry = {
+	if = {
+		limit = {
+			has_war_with = JAP
+			NOT = { has_country_flag = tz_PHI_industry_evacuated }
+			686 = { is_owned_and_controlled_by = PHI }
+		}
+		set_country_flag = tz_PHI_industry_evacuated
+		set_temp_variable = { tz_PHI_civs_to_install = 0 }
+		set_temp_variable = { tz_PHI_mils_to_install = 0 }
+		set_temp_variable = { tz_PHI_docks_to_install = 0 }
+		every_owned_state = {
+			limit = { is_core_of = PHI is_controlled_by = PHI NOT = { state = 686 } }
+			if = {
+				limit = { industrial_complex > 0 }
+				set_temp_variable = { tz_PHI_source_count = industrial_complex_level }
+				add_to_temp_variable = { tz_PHI_civs_to_install = tz_PHI_source_count }
+				remove_building = { type = industrial_complex level = tz_PHI_source_count }
+			}
+			if = {
+				limit = { arms_factory > 0 }
+				set_temp_variable = { tz_PHI_source_count = arms_factory_level }
+				add_to_temp_variable = { tz_PHI_mils_to_install = tz_PHI_source_count }
+				remove_building = { type = arms_factory level = tz_PHI_source_count }
+			}
+			if = {
+				limit = { check_variable = { building_level@dockyard > 0 } }
+				set_temp_variable = { tz_PHI_source_count = building_level@dockyard }
+				add_to_temp_variable = { tz_PHI_docks_to_install = tz_PHI_source_count }
+				remove_building = { type = dockyard level = tz_PHI_source_count }
+			}
+		}
+		if = {
+			limit = { check_variable = { tz_PHI_civs_to_install > 0 } }
+			tz_PHI_install_puerto_rico_civs = yes
+		}
+		if = {
+			limit = { check_variable = { tz_PHI_mils_to_install > 0 } }
+			tz_PHI_install_puerto_rico_mils = yes
+		}
+		if = {
+			limit = { check_variable = { tz_PHI_docks_to_install > 0 } }
+			tz_PHI_install_puerto_rico_docks = yes
+		}
+	}
+}
+
+# The state can hit its shared slot limit or separate dockyard cap. Record only the
+# difference between the requested and actually placed levels as offsite industry.
+tz_PHI_install_puerto_rico_civs = {
+	686 = {
+		set_temp_variable = { tz_PHI_offsite_count = tz_PHI_civs_to_install }
+		add_to_temp_variable = { tz_PHI_offsite_count = industrial_complex_level }
+		add_extra_state_shared_building_slots = tz_PHI_civs_to_install
+		add_building_construction = { type = industrial_complex level = tz_PHI_civs_to_install instant_build = yes }
+		subtract_from_temp_variable = { tz_PHI_offsite_count = industrial_complex_level }
+	}
+	if = {
+		limit = { check_variable = { tz_PHI_offsite_count > 0 } }
+		add_to_variable = { tz_PHI_puerto_rico_civs = tz_PHI_offsite_count }
+		add_offsite_building = { type = industrial_complex level = tz_PHI_offsite_count }
+		set_country_flag = tz_PHI_puerto_rico_offsite_active
+	}
+}
+
+tz_PHI_install_puerto_rico_mils = {
+	686 = {
+		set_temp_variable = { tz_PHI_offsite_count = tz_PHI_mils_to_install }
+		add_to_temp_variable = { tz_PHI_offsite_count = arms_factory_level }
+		add_extra_state_shared_building_slots = tz_PHI_mils_to_install
+		add_building_construction = { type = arms_factory level = tz_PHI_mils_to_install instant_build = yes }
+		subtract_from_temp_variable = { tz_PHI_offsite_count = arms_factory_level }
+	}
+	if = {
+		limit = { check_variable = { tz_PHI_offsite_count > 0 } }
+		add_to_variable = { tz_PHI_puerto_rico_mils = tz_PHI_offsite_count }
+		add_offsite_building = { type = arms_factory level = tz_PHI_offsite_count }
+		set_country_flag = tz_PHI_puerto_rico_offsite_active
+	}
+}
+
+tz_PHI_install_puerto_rico_docks = {
+	686 = {
+		set_temp_variable = { tz_PHI_offsite_count = tz_PHI_docks_to_install }
+		add_to_temp_variable = { tz_PHI_offsite_count = building_level@dockyard }
+		add_extra_state_shared_building_slots = tz_PHI_docks_to_install
+		add_building_construction = { type = dockyard level = tz_PHI_docks_to_install instant_build = yes }
+		subtract_from_temp_variable = { tz_PHI_offsite_count = building_level@dockyard }
+	}
+	if = {
+		limit = { check_variable = { tz_PHI_offsite_count > 0 } }
+		add_to_variable = { tz_PHI_puerto_rico_docks = tz_PHI_offsite_count }
+		add_offsite_building = { type = dockyard level = tz_PHI_offsite_count }
+		set_country_flag = tz_PHI_puerto_rico_offsite_active
+	}
+}
+
+# State scope: this is the ordinary focus reward location. Wartime rewards follow
+# the evacuated industry while Puerto Rico is held; peacetime awards stay local.
+tz_PHI_award_civ = {
+	if = {
+		limit = {
+			686 = { is_owned_and_controlled_by = PHI }
+			OR = {
+				state = 686
+				PHI = {
+					has_country_flag = tz_PHI_industry_evacuated
+					OR = { has_war_with = JAP has_capitulated = yes }
+				}
+			}
+		}
+		PHI = {
+			set_temp_variable = { tz_PHI_civs_to_install = 1 }
+			tz_PHI_install_puerto_rico_civs = yes
+		}
+	}
+	else_if = {
+		limit = { is_owned_and_controlled_by = PHI }
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+}
+
+tz_PHI_award_mil = {
+	if = {
+		limit = {
+			686 = { is_owned_and_controlled_by = PHI }
+			OR = {
+				state = 686
+				PHI = {
+					has_country_flag = tz_PHI_industry_evacuated
+					OR = { has_war_with = JAP has_capitulated = yes }
+				}
+			}
+		}
+		PHI = {
+			set_temp_variable = { tz_PHI_mils_to_install = 1 }
+			tz_PHI_install_puerto_rico_mils = yes
+		}
+	}
+	else_if = {
+		limit = { is_owned_and_controlled_by = PHI }
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+
+
+tz_PHI_update_puerto_rico_offsite = {
+	if = {
+		limit = {
+			has_country_flag = tz_PHI_puerto_rico_offsite_active
+			NOT = { 686 = { is_owned_and_controlled_by = PHI } }
+		}
+		clr_country_flag = tz_PHI_puerto_rico_offsite_active
+		set_temp_variable = { tz_PHI_offsite_multiplier = -1 }
+		tz_PHI_apply_puerto_rico_offsite = yes
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = tz_PHI_puerto_rico_offsite_active }
+			686 = { is_owned_and_controlled_by = PHI }
+			OR = {
+				has_variable = tz_PHI_puerto_rico_civs
+				has_variable = tz_PHI_puerto_rico_mils
+				has_variable = tz_PHI_puerto_rico_docks
+			}
+		}
+		set_country_flag = tz_PHI_puerto_rico_offsite_active
+		set_temp_variable = { tz_PHI_offsite_multiplier = 1 }
+		tz_PHI_apply_puerto_rico_offsite = yes
+	}
+}
+
+tz_PHI_apply_puerto_rico_offsite = {
+	if = {
+		limit = { has_variable = tz_PHI_puerto_rico_civs }
+		set_temp_variable = { tz_PHI_offsite_change = tz_PHI_puerto_rico_civs }
+		multiply_temp_variable = { tz_PHI_offsite_change = tz_PHI_offsite_multiplier }
+		add_offsite_building = { type = industrial_complex level = tz_PHI_offsite_change }
+	}
+	if = {
+		limit = { has_variable = tz_PHI_puerto_rico_mils }
+		set_temp_variable = { tz_PHI_offsite_change = tz_PHI_puerto_rico_mils }
+		multiply_temp_variable = { tz_PHI_offsite_change = tz_PHI_offsite_multiplier }
+		add_offsite_building = { type = arms_factory level = tz_PHI_offsite_change }
+	}
+	if = {
+		limit = { has_variable = tz_PHI_puerto_rico_docks }
+		set_temp_variable = { tz_PHI_offsite_change = tz_PHI_puerto_rico_docks }
+		multiply_temp_variable = { tz_PHI_offsite_change = tz_PHI_offsite_multiplier }
+		add_offsite_building = { type = dockyard level = tz_PHI_offsite_change }
+	}
+}
+
+# Country scope: the Armed Forces of the Philippines dynamic modifier grows with each military focus.
+tz_PHI_af_ensure = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = tz_PHI_armed_forces } } }
+		add_dynamic_modifier = { modifier = tz_PHI_armed_forces }
+	}
+}

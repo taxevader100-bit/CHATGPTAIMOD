@@ -1,0 +1,460 @@
+add_namespace = italy
+add_namespace = horsttool
+
+# === From Italy.txt ===
+###########################
+# Italian Events
+###########################
+
+
+# Albania Yields
+country_event = {
+	id = italy.1
+	title = italy.1.t
+	desc = italy.1.d
+	picture = GFX_report_event_royal_parade
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = italy.1.a
+		hidden_effect = {
+			country_event = { days = 1 id = news.22 }
+		}
+		}
+}
+
+
+# Albania Receives Ultimatum
+country_event = {
+	id = italy.3
+	title = italy.3.t
+	desc = italy.3.d
+	picture = GFX_report_event_albanian_king_zog
+	
+	is_triggered_only = yes
+	
+	option = { # Yield
+		name = italy.3.a
+			    if = { 
+    limit = { is_ai = yes }
+		ITA = {
+			country_event = { days = 1 id = italy.1 }
+		}
+		custom_effect_tooltip = GAME_OVER_TT
+	}
+	}
+}
+
+
+# Italian-German Treaty (Germans)
+country_event = {
+	id = italy.5
+	title = italy.5.t
+	desc = italy.5.d
+	picture = GFX_report_event_german_italian_pact
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = italy.5.a	#sounds good
+		    if = { 
+    limit = { tag = GER }
+		ITA = {
+			country_event = { days = 1 id = italy.6 }
+		}
+		# REVISIT Balance research bonus, also in event below
+		add_tech_bonus = {
+			bonus = 1.0
+			uses = 1
+			technology = tech_mountaineers2
+		}
+		add_doctrine_cost_reduction = {
+			cost_reduction = 0.5
+			uses = 2
+			category = naval_doctrine
+		}
+		}
+	}
+	
+}
+
+# Germans Accept Italian-German Treaty
+country_event = {
+	id = italy.6
+	title = italy.6.t
+	desc = italy.6.d
+	picture = GFX_report_event_physics_lab_01
+
+	is_triggered_only = yes
+	
+	option = {
+		name = italy.6.a
+		# REVISIT Balance research bonus
+		
+		    if = { 
+    limit = { tag = ITA }
+		
+		add_tech_bonus = {
+			name = synth_bonus
+			bonus = 1.0
+			uses = 1
+			category = synth_resources
+		}
+		add_tech_bonus = {
+			name = armor_bonus
+			bonus = 1.0
+			uses = 2
+			category = armor
+		}
+		ITA = {
+			add_opinion_modifier = { target = GER modifier = ger_ita_tech_treaty }
+		}
+		}
+	}
+}
+
+
+# Request Balearic Islands from Spain
+country_event = {
+	id = italy.9
+	title = italy.9.t
+	desc = italy.9.d
+	picture = GFX_report_event_merchant_ship_01
+
+	is_triggered_only = yes
+	
+	option = {
+		name = italy.9.a
+
+		
+		country_event = { id = italy.10 }
+
+
+		hidden_effect = {
+			news_event = { id = news.190 }
+		}
+		}
+
+}
+
+# Spain Gives Up Balearic Islands
+country_event = {
+	id = italy.10
+	title = italy.10.t
+	desc = italy.10.d
+	picture = GFX_report_event_merchant_ship_01
+
+	is_triggered_only = yes
+	
+	option = {
+		name = italy.10.a
+
+	
+		remove_opinion_modifier = { target = ITA modifier = ita_supported_spain_civil_war }
+	
+	}
+}
+
+ country_event = {
+   id = italy.144
+   title = italy.144.t
+   desc = italy.144.d
+   picture = GFX_fate_eth
+   fire_only_once = yes
+ is_triggered_only = yes
+   option = {
+   name = italy.144.a
+    if = { 
+    limit = { tag = ITA }
+	add_threat = 3
+		}	
+		}
+				}
+
+
+ country_event = {
+   id = italy.145
+   title = italy.145.t
+   desc = italy.145.d
+   picture = GFX_report_event_italy_startup
+   fire_only_once = yes
+ is_triggered_only = yes
+   option = {
+   name = italy.145.a
+   }
+}
+
+   
+       country_event = {
+   id = italy.150
+   title = italy.150.t
+   desc = italy.150.d
+   picture = GFX_BandaKoch
+   fire_only_once = yes
+ is_triggered_only = yes
+   
+   
+      option = {
+   name = italy.150.a
+  if = { 
+    limit = { tag = ITA }
+			add_popularity = { ideology = fascism popularity = 0.3 }
+			
+   			add_tech_bonus = {
+				bonus = 3.0
+				uses = 1
+				technology = tech_military_police
+			}
+   }
+   }
+   }
+   
+    country_event = {
+   id = italy.151
+   title = italy.151.t
+   desc = italy.151.d
+   picture = GFX_gran_sasso
+   fire_only_once = yes
+ is_triggered_only = yes
+   
+   
+      option = {
+   name = italy.151.a
+
+     if = { 
+    limit = { tag = ITA }
+   set_cosmetic_tag =  RSI
+   remove_ideas = victor_emmanuel
+   }
+   }
+   }
+   
+   
+       country_event = {
+   id = italy.159
+   title = italy.159.t
+   desc = italy.159.d
+   picture = GFX_gran_sasso
+   fire_only_once = yes
+ is_triggered_only = yes
+   
+   
+      option = {
+   name = italy.151.a
+
+     if = { 
+    limit = { NOT = { IRQ = { controls_state = 656 } } }
+	IRQ = {	give_resource_rights = { receiver = ROM state = 291   }}
+	IRQ = {	give_resource_rights = { receiver = ROM state = 676   }}
+   }
+   
+        if = { 
+    limit = { IRQ = { controls_state = 656 }  }
+	IRQ = {	give_resource_rights = { receiver = ROM state = 656   }}
+   }
+   
+   }
+   }
+
+# === From R56_Italy.txt ===
+###########################
+# News Events
+###########################
+
+
+# Horst used a cheat
+news_event = {
+	id = horsttool.1
+	title = "Horsttool"
+	
+	desc = " [From.Getname] gave [Root.cheat_selected] to [From.From.Owner.Getname]"
+	picture = GFX_news_event_001
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay..."
+		clear_variable=this.selected_cheat 
+		clear_variable=this.target_country
+		 }
+		
+	}
+	
+news_event = {
+	id = horsttool.2
+	title = "Horsttool"
+	
+	desc = ""
+	picture = GFX_news_event_001
+		
+	is_triggered_only = yes
+	
+	immediate = { 
+
+	}
+	
+	hidden = yes
+	
+	option = {
+		name = "This should not be visible"
+		
+			clr_country_flag = player_or_ai_present
+	set_country_flag = player_or_ai_present
+		
+		 }
+		
+	}
+
+
+news_event = {
+	id = horsttool.3
+	title = "Horsttool"
+	
+	desc = ""
+	picture = GFX_news_event_001
+		
+	is_triggered_only = yes
+	
+		hidden = yes
+
+	immediate = { 
+	
+	
+	if = { limit = { GER = { NOT = { has_country_flag = player_or_ai_present } } } 
+	add_to_array = {
+    array = check_tagswitch
+    value = GER.id
+}
+	var:host = { country_event = { id =  horsttool.4 } }        
+		}
+		
+			if = { limit = { ITA = { NOT = { has_country_flag = player_or_ai_present } } } 
+	add_to_array = {
+    array = check_tagswitch
+    value = ITA.id
+}
+	var:host = { country_event = { id =  horsttool.4 } }        
+		}
+		
+			if = { limit = { JAP = { NOT = { has_country_flag = player_or_ai_present } } } 
+	add_to_array = {
+    array = check_tagswitch
+    value = JAP.id
+}
+	var:host = { country_event = { id =  horsttool.4 } }        
+		}
+		
+			if = { limit = { SOV = { NOT = { has_country_flag = player_or_ai_present } } } 
+	add_to_array = {
+    array = check_tagswitch
+    value = SOV.id
+}
+	var:host = { country_event = { id =  horsttool.4 } }        
+		}
+		
+			if = { limit = { FRA = { NOT = { has_country_flag = player_or_ai_present } } } 
+	add_to_array = {
+    array = check_tagswitch
+    value = FRA.id
+}
+	var:host = { country_event = { id =  horsttool.4 } }        
+		}
+		
+			if = { limit = { ENG = { NOT = { has_country_flag = player_or_ai_present } } } 
+	add_to_array = {
+    array = check_tagswitch
+    value = ENG.id
+}
+	var:host = { country_event = { id =  horsttool.4 } }        
+		}
+		
+			if = { limit = { USA = { NOT = { has_country_flag = player_or_ai_present } } } 
+	add_to_array = {
+    array = check_tagswitch
+    value = USA.id
+}
+	var:host = { country_event = { id =  horsttool.4 } }        
+		}
+		
+
+		}
+	
+	option = {
+		name = "This shit really should not be visible"
+		 }
+		
+	}
+	
+	news_event = {
+	id = horsttool.4
+	title = "Horsttool"
+	
+	desc = "Cheatdar has detected array?check_tagswitch nation(s) as either AI DISABLED or TAGSWITCHER"
+	picture = GFX_news_event_001
+		
+	is_triggered_only = yes
+	
+		option = {
+		name = "F"
+		
+		clear_array = check_tagswitch
+		
+		
+		 }
+		 
+
+		 }
+		news_event = {
+	id = horsttool.10
+	title = "Horsttool"
+	
+	desc = " [From.Getname] removed a civilian factory from [From.From.Owner.Getname]"
+	picture = GFX_news_event_001
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay..."
+		 }
+		
+	}
+	
+	news_event = {
+	id = horsttool.11
+	title = "Horsttool"
+	
+	desc = " [From.Getname] gave a civilian factory to [From.From.Owner.Getname]"
+	picture = GFX_news_event_001
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay..."
+		 }
+		
+	}
+	
+		news_event = {
+	id = horsttool.30
+	title = "How to use Horsttool"
+	
+	desc = "Click MARK STATE to mark all the states you which to be targeted by a certain effect and then click on the effect you wish to apply. The effect will then apply to the markeeted states and remove all previously marked states."
+	picture = GFX_news_event_001
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay..."
+		 }
+		
+	}
+

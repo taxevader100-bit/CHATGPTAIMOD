@@ -149,9 +149,6 @@ political_actions = {
 	}
 }
 
-propaganda_efforts = {
-	
-}
 
 operations = {
 
@@ -1320,11 +1317,11 @@ economy_decisions = {
 				}
 				AND = {
 					has_government = communism
-					threat > 90
+					threat > 0.9
 				}
 				AND = {
 					has_government = democratic
-					threat > 100
+					NOT = { threat < 1.0 }
 				}
 			}
 		}

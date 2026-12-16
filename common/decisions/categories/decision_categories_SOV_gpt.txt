@@ -1,0 +1,165 @@
+################
+#### SOVIET ####
+################
+
+# Duplicate SOV_industry_relocation removed (defined below)
+SOV_mrp  = {
+	allowed = {
+		original_tag = SOV
+	}
+
+	available = {
+	}
+
+	visible = {
+	}
+}
+
+# Duplicate SOV_great_patriotic_war removed (defined below)
+
+SOV_barb_debuff_category = {
+	priority = 999
+
+	icon = ger_mefo_bills
+
+	picture = GFX_decision_cat_generic_mefo_bills
+
+	allowed = {
+		original_tag = SOV
+	}
+}
+################
+#### SOVIET ####
+################
+
+####### NO STEP BACK! #######
+
+SOV_paranoia_system = {
+
+	priority = 101
+
+	icon = SOV_paranoia
+
+	scripted_gui = sov_paranoia_system_ui
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		OR = {
+			has_country_flag = SOV_paranoia_system_active_flag
+			has_country_flag = SOV_third_moscow_trial_flag
+			has_country_flag = SOV_debug_show_paranoia_system_flag #Debug
+
+			# So Opposition can get rid of the Anti-Soviet Military Thinking NS
+			has_idea = SOV_anti_soviet_military_thinking_banned_army
+			has_idea = SOV_anti_soviet_military_thinking_banned_navy
+			has_idea = SOV_anti_soviet_military_thinking_banned_airforce
+			SOV_is_stalinist = yes
+			has_country_flag = SOV_assassinated_stalin_flag
+		}
+	}
+
+	visible_when_empty = yes
+}
+
+SOV_propaganda_campaigns = {
+	priority = 100
+
+	icon = SOV_propaganda
+
+	scripted_gui = sov_propaganda_campaigns_ui
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		OR = {
+			has_completed_focus = SOV_expand_the_agitprop
+			has_country_flag = SOV_debug_show_propaganda_system_flag #Debug
+		}
+	}
+}
+
+SOV_gosproyektstroy_decision_category = {
+	priority = 29
+
+	icon = generic_industry
+
+	picture = SOV_civil_puppet_interaction 
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		OR = {
+			has_idea = SOV_gosproyektstroy_1
+			has_country_flag = SOV_gosproyektstroy_level_2_flag
+			has_country_flag = SOV_gosproyektstroy_level_3_flag
+		}
+	}
+}
+
+SOV_industry_relocation = {
+	priority = 12
+
+	icon = generic
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		has_completed_focus = SOV_move_industry_to_the_urals
+	}
+}
+
+
+SOV_great_patriotic_war = {
+	priority = 200
+
+	icon = sov_great_patriotic_war
+	
+	allowed = {
+		original_tag = SOV
+	}
+	visible = {
+		any_enemy_country = {
+			SOV_is_major_not_original_sov = yes
+		}
+	}	
+}
+
+SOV_national_academy_of_sciences_dec_cat = {
+	priority = 30
+
+	icon = SOV_soviet_academy_of_sciences
+
+	picture = GFX_decision_cat_picture_soviet_national_academy_of_sciences 
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		always = no
+		has_civil_war = no
+	}
+}
+
+SOV_right_opposition_army_reform_cat = {
+	priority = 95
+
+	icon = military_operation
+
+	allowed = {
+		original_tag = SOV
+	}
+
+	visible = {
+		has_dynamic_modifier = { modifier = SOV_nep_military_neglect_dynamic_modifier }
+	}
+}

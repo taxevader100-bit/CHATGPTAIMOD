@@ -1,0 +1,1167 @@
+# Allows you to create your own dynamic keys
+# to be called in localization.
+# defined_text -> this is it, we're defining the text
+# text -> a discrete entry that can be picked to display in loc.
+# trigger -> determines if a text entry will be picked or not.
+# (The triggers need to be valid for the scope the key is called in
+# (eg Root or From.From).)
+# localization_key -> points to the localization key
+# that'll be used if trigger passes
+
+
+defined_text = {
+	name = BRA_federal_development_key
+	text = {
+		trigger = {
+			original_tag = BRA
+			always = no
+			has_government = neutrality
+		}
+		localization_key = BRA_imperial_development_key
+	}
+	text = {
+		trigger = {
+			original_tag = BRA
+			has_government = communism
+		}
+		localization_key = BRA_wealth_redistribution_key
+	}
+	text = {
+		trigger = {
+			original_tag = BRA
+			has_government = fascism
+		}
+		localization_key = BRA_land_reform_key
+	}
+	text = {
+		localization_key = BRA_federal_development_key
+	}
+}
+
+defined_text = {
+	name = BRA_kgbrazil_key
+	text = {
+		trigger = {
+			original_tag = BRA
+			has_dlc = "La Resistance" 
+			has_intelligence_agency = no
+			NOT = { always = no }
+		}
+		localization_key = BRA_create_kgbrazil_with_agents
+	}
+
+	text = {
+		trigger = {
+			original_tag = BRA
+			has_government = communism
+			always = no
+		}
+		localization_key = BRA_kgbrazil_cangaco
+	}
+
+	text = {
+		trigger = {
+			original_tag = BRA
+			has_dlc = "La Resistance" 
+			has_intelligence_agency = yes
+			NOT = { always = no }
+		}
+		localization_key = BRA_kgbrazil_just_add_operatives
+	}
+
+	text = {
+		#trigger = {
+		#	original_tag = BRA
+		#	NOT = {
+		#		has_dlc = "La Resistance" 
+		#	}
+		#}
+		localization_key = BRA_kgbrazil_no_lar
+	}
+}
+
+defined_text = {
+	name = BRA_kgbrazil_desc_key
+	text = {
+		trigger = {
+			original_tag = BRA
+			has_dlc = "La Resistance" 
+			has_intelligence_agency = no
+		}
+		localization_key = BRA_create_kgbrazil_with_agents_desc
+	}
+
+	text = {
+		trigger = {
+			original_tag = BRA
+			has_dlc = "La Resistance" 
+			has_intelligence_agency = yes
+		}
+		localization_key = BRA_kgbrazil_just_add_operatives_desc
+	}
+
+	text = {
+		trigger = {
+			original_tag = BRA
+			NOT = {
+				has_dlc = "La Resistance" 
+			}
+		}
+		localization_key = BRA_kgbrazil_no_lar_desc
+	}
+}
+
+# === From tz_brazil_vanilla_scripted_loc.txt ===
+# Vanilla 1.20 scripted localisation used by the Brazil tree and the shared South American military branch.
+defined_text = {
+	name = SMB_navy_desc_key
+	text = {
+		trigger = {
+			tag = CHL
+		}
+		localization_key = SMB_CHL_navy_desc
+	}
+	text = {
+		localization_key = SMB_navy_desc_default
+	}
+}
+
+defined_text = {
+	name = SMB_naval_academy_desc_key
+	text = {
+		trigger = {
+			tag = CHL
+		}
+		localization_key = SMB_naval_academy_CHL_desc
+	}
+	text = {
+		localization_key = SMB_naval_academy_default_desc
+	}
+}
+
+defined_text = {
+	name = SMB_army_key
+	text = {
+		trigger = {
+			tag = BRA
+		}
+		localization_key = SMB_army_BRA
+	}
+	text = {
+		trigger = {
+			tag = ARG
+		}
+		localization_key = SMB_army_ARG
+	}
+	text = {
+		trigger = {
+			tag = CHL
+		}
+		localization_key = SMB_army_CHL
+	}
+	text = {
+		trigger = {
+			tag = PAR
+		}
+		localization_key = SMB_army_PAR
+	}
+	text = {
+		trigger = {
+			tag = URG
+		}
+		localization_key = SMB_army_URG
+	}
+	text = {
+		localization_key = SMB_army_default
+	}
+}
+
+defined_text = {
+	name = SMB_army_desc_key
+	#text = {
+	#	trigger = {
+	#		tag = CHL
+	#	}
+	#	localization_key = SMB_army_CHL_desc 
+	#}
+	text = {
+		localization_key = SMB_army_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_military_facilities_key
+	text = {
+		trigger = {
+			tag = BRA
+		}
+		localization_key = SMB_military_facilities_BRA
+	}
+	text = {
+		localization_key = SMB_military_facilities_default
+	}
+}
+
+defined_text = { 
+	name = SMB_military_facilities_desc_key
+	text = {
+		localization_key = SMB_military_facilities_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_department_of_propaganda_key
+	text = {
+		localization_key = SMB_department_of_propaganda_default
+	}
+}
+
+defined_text = { 
+	name = SMB_department_of_propaganda_desc_key
+	text = {
+		localization_key = SMB_department_of_propaganda_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_logistics_department_key
+	text = {
+		trigger = { original_tag = BRA }
+		localization_key = SMB_logistics_department_BRA
+	}
+	text = {
+		localization_key = SMB_logistics_department_default
+	}
+}
+
+defined_text = { 
+	name = SMB_logistics_department_desc_key
+	text = {
+		localization_key = SMB_logistics_department_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_support_company_key
+	#text = {
+	#	trigger = {
+	#		tag = BRA
+	#	}
+	#	localization_key = SMB_support_company_bra
+	#}
+	text = {
+		localization_key = SMB_support_company_default
+	}
+}
+
+defined_text = { 
+	name = SMB_support_company_desc_key
+	text = {
+		localization_key = SMB_support_company_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_department_of_military_intelligence_key
+	text = {
+		localization_key = SMB_department_of_military_intelligence_default
+	}
+}
+
+defined_text = { 
+	name = SMB_department_of_military_intelligence_desc_key
+	text = {
+		localization_key = SMB_department_of_military_intelligence_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_motorized_key
+	text = {
+		localization_key = SMB_motorized_default
+	}
+}
+
+defined_text = { 
+	name = SMB_motorized_desc_key
+	text = {
+		localization_key = SMB_motorized_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_tank_warfare_key
+	text = {
+		trigger = {
+			tag = CHL
+		}
+		localization_key = SMB_tank_warfare_default_CHL
+	}
+	text = {
+		localization_key = SMB_tank_warfare_default
+	}
+}
+
+defined_text = { 
+	name = SMB_tank_warfare_desc_key
+	text = {
+		localization_key = SMB_tank_warfare_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_domestic_production_key
+	text = {
+		trigger = {
+			tag = BRA
+		}
+		localization_key = SMB_domestic_production_BRA
+	}
+	text = {
+		localization_key = SMB_domestic_production_default
+	}
+}
+
+defined_text = { 
+	name = SMB_domestic_production_desc_key
+	text = {
+		localization_key = SMB_domestic_production_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_mechanized_troops_key
+	text = {
+		localization_key = SMB_mechanized_troops_default
+	}
+}
+
+defined_text = { 
+	name = SMB_mechanized_troops_desc_key
+	text = {
+		localization_key = SMB_mechanized_troops_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_army_academy_key
+	text = {
+		trigger = {
+			tag = BRA
+		}
+		localization_key = SMB_army_academy_BRA
+	}
+	text = {
+		localization_key = SMB_army_academy_default
+	}
+}
+
+defined_text = { 
+	name = SMB_army_academy_desc_key
+	text = {
+		localization_key = SMB_army_academy_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_regular_infantry_key
+	text = {
+		localization_key = SMB_regular_infantry_default
+	}
+}
+
+defined_text = { 
+	name = SMB_regular_infantry_desc_key
+	text = {
+		localization_key = SMB_regular_infantry_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_artillery_key
+	text = {
+		trigger = {
+			tag = CHL
+		}
+		localization_key = SMB_artillery_CHL
+	}
+	text = {
+		localization_key = SMB_artillery_default
+	}
+}
+
+defined_text = { 
+	name = SMB_artillery_desc_key
+	text = {
+		localization_key = SMB_artillery_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_foreign_designs_key
+	text = {
+		localization_key = SMB_foreign_designs_default
+	}
+}
+
+defined_text = { 
+	name = SMB_foreign_designs_desc_key
+	text = {
+		localization_key = SMB_foreign_designs_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_foreign_advisors_key
+	text = {
+		localization_key = SMB_foreign_advisors_default
+	}
+}
+
+defined_text = { 
+	name = SMB_foreign_advisors_desc_key
+	text = {
+		localization_key = SMB_foreign_advisors_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_army_professionalism_key
+	text = {
+		trigger = {
+			tag = CHL
+		}
+		localization_key = SMB_army_professionalism_CHL
+	}
+	text = {
+		localization_key = SMB_army_professionalism_default
+	}
+}
+
+defined_text = { 
+	name = SMB_army_professionalism_desc_key
+	text = {
+		localization_key = SMB_army_professionalism_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_conscription_key
+	text = {
+		trigger = {
+			tag = CHL
+		}
+		localization_key = SMB_conscription_CHL
+	}
+	text = {
+		localization_key = SMB_conscription_default
+	}
+}
+
+defined_text = { 
+	name = SMB_conscription_desc_key
+	text = {
+		localization_key = SMB_conscription_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_experimental_weapons_department_key
+	text = {
+		localization_key = SMB_experimental_weapons_department_default
+	}
+}
+
+defined_text = { 
+	name = SMB_experimental_weapons_department_desc_key
+	text = {
+		localization_key = SMB_experimental_weapons_department_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_nuclear_program_key
+	text = {
+		trigger = {
+			tag = BRA
+		}
+		localization_key = SMB_nuclear_program_key_BRA
+	}
+	text = {
+		localization_key = SMB_nuclear_program_default
+	}
+}
+
+defined_text = { 
+	name = SMB_nuclear_program_desc_key
+	text = {
+		localization_key = SMB_nuclear_program_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_key
+	text = {
+		trigger = {
+			original_tag = BRA
+		}
+		localization_key = SMB_special_forces_BRA
+	}
+	text = {
+		localization_key = SMB_special_forces_default
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_desc_key
+	text = {
+		localization_key = SMB_special_forces_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_1_key
+	text = {
+		localization_key = SMB_special_forces_option_1_default
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_1_desc_key
+	text = {
+		localization_key = SMB_special_forces_option_1_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_2_key
+	text = {
+		trigger = {
+			original_tag = BRA
+		}
+		localization_key = SMB_special_forces_option_2_BRA
+	}
+	text = {
+		trigger = {
+			original_tag = CHL
+		}
+		localization_key = SMB_special_forces_option_2_CHL
+	}
+	text = {
+		localization_key = SMB_special_forces_option_2_default
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_2_desc_key
+	text = {
+		trigger = {
+			original_tag = CHL
+		}
+		localization_key = SMB_special_forces_option_2_CHL_desc
+	}
+	text = {
+		localization_key = SMB_special_forces_option_2_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_3_key
+	text = {
+		trigger = {
+			original_tag = BRA
+		}
+		localization_key = SMB_special_forces_option_3_BRA
+	}
+	text = {
+		localization_key = SMB_special_forces_option_3_default
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_3_desc_key
+	text = {
+		localization_key = SMB_special_forces_option_3_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_2_continuation_key
+	text = {
+		localization_key = SMB_special_forces_option_2_continuation_default
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_2_continuation_desc_key
+	text = {
+		localization_key = SMB_special_forces_option_2_continuation_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_1_continuation_key
+	text = {
+		localization_key = SMB_special_forces_option_1_continuation_default
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_1_continuation_desc_key
+	text = {
+		localization_key = SMB_special_forces_option_1_continuation_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_3_continuation_key
+	text = {
+		localization_key = SMB_special_forces_option_3_continuation_default
+	}
+}
+
+defined_text = { 
+	name = SMB_special_forces_option_3_continuation_desc_key
+	text = {
+		localization_key = SMB_special_forces_option_3_continuation_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_air_defense_key
+	text = {
+		localization_key = SMB_air_defense_default
+	}
+}
+
+defined_text = { 
+	name = SMB_air_defense_desc_key
+	text = {
+		localization_key = SMB_air_defense_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_air_force_key
+	text = {
+		trigger = {
+			tag = BRA
+		}
+		localization_key = SMB_air_force_BRA
+	}
+	text = {
+		trigger = {
+			tag = ARG
+		}
+		localization_key = SMB_air_force_ARG
+	}
+	text = {
+		trigger = {
+			tag = CHL
+		}
+		localization_key = SMB_air_force_CHL
+	}
+	text = {
+		trigger = {
+			tag = PAR
+		}
+		localization_key = SMB_air_force_PAR
+	}
+	text = {
+		trigger = {
+			tag = URG
+		}
+		localization_key = SMB_air_force_URG
+	}
+	text = {
+		localization_key = SMB_air_force_default
+	}
+}
+
+defined_text = { 
+	name = SMB_air_force_desc_key
+	text = {
+		localization_key = SMB_air_force_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_air_academy_key
+	text = {
+		trigger = { original_tag = BRA }
+		localization_key = SMB_air_academy_BRA
+	}
+	text = {
+		localization_key = SMB_air_academy_default
+	}
+}
+
+defined_text = { 
+	name = SMB_air_academy_desc_key
+	text = {
+		localization_key = SMB_air_academy_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_construct_air_bases_key
+	text = {
+		localization_key = SMB_construct_air_bases_default
+	}
+}
+
+defined_text = { 
+	name = SMB_construct_air_bases_desc_key
+	text = {
+		localization_key = SMB_construct_air_bases_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_domestic_designs_key
+	text = {
+		localization_key = SMB_domestic_designs_default
+	}
+}
+
+defined_text = { 
+	name = SMB_domestic_designs_desc_key
+	text = {
+		localization_key = SMB_domestic_designs_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_license_designs_key
+	text = {
+		localization_key = SMB_license_designs_default
+	}
+}
+
+defined_text = { 
+	name = SMB_license_designs_desc_key
+	text = {
+		localization_key = SMB_license_designs_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_purchase_aircraft_key
+	text = {
+		localization_key = SMB_purchase_aircraft_default
+	}
+}
+
+defined_text = { 
+	name = SMB_purchase_aircraft_desc_key
+	text = {
+		localization_key = SMB_purchase_aircraft_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_establish_aircraft_industry_key
+	text = {
+		trigger = {
+			tag = BRA
+		}
+		localization_key = SMB_establish_aircraft_industry_BRA
+	}
+	text = {
+		localization_key = SMB_establish_aircraft_industry_default
+	}
+}
+
+defined_text = { 
+	name = SMB_establish_aircraft_industry_desc_key
+	text = {
+		localization_key = SMB_establish_aircraft_industry_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_flying_fortress_key
+	text = {
+		localization_key = SMB_flying_fortress_default
+	}
+}
+
+defined_text = { 
+	name = SMB_flying_fortress_desc_key
+	text = {
+		localization_key = SMB_flying_fortress_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_tactical_air_force_key
+	text = {
+		localization_key = SMB_tactical_air_force_default
+	}
+}
+
+defined_text = { 
+	name = SMB_tactical_air_force_desc_key
+	text = {
+		localization_key = SMB_tactical_air_force_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_nimble_air_force_key
+	text = {
+		localization_key = SMB_nimble_air_force_default
+	}
+}
+
+defined_text = { 
+	name = SMB_nimble_air_force_desc_key
+	text = {
+		localization_key = SMB_nimble_air_force_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_strategic_bombing_key
+	text = {
+		localization_key = SMB_strategic_bombing_default
+	}
+}
+
+defined_text = { 
+	name = SMB_strategic_bombing_desc_key
+	text = {
+		localization_key = SMB_strategic_bombing_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_army_support_key
+	text = {
+		localization_key = SMB_army_support_default
+	}
+}
+
+defined_text = { 
+	name = SMB_army_support_desc_key
+	text = {
+		localization_key = SMB_army_support_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_winning_the_air_war_key
+	text = {
+		localization_key = SMB_winning_the_air_war_default
+	}
+}
+
+defined_text = { 
+	name = SMB_winning_the_air_war_desc_key
+	text = {
+		localization_key = SMB_winning_the_air_war_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_naval_support_key
+	text = {
+		localization_key = SMB_naval_support_default
+	}
+}
+
+defined_text = { 
+	name = SMB_naval_support_desc_key
+	text = {
+		localization_key = SMB_naval_support_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_air_modifier_boost_1_key
+	text = {
+		localization_key = SMB_air_modifier_boost_1_default
+	}
+}
+
+defined_text = { 
+	name = SMB_air_modifier_boost_1_desc_key
+	text = {
+		localization_key = SMB_air_modifier_boost_1_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_air_modifier_boost_2_key
+	text = {
+		localization_key = SMB_air_modifier_boost_2_default
+	}
+}
+
+defined_text = { 
+	name = SMB_air_modifier_boost_2_desc_key
+	text = {
+		localization_key = SMB_air_modifier_boost_2_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_air_doctrine_key
+	text = {
+		localization_key = SMB_air_doctrine_default
+	}
+}
+
+defined_text = { 
+	name = SMB_air_doctrine_desc_key
+	text = {
+		localization_key = SMB_air_doctrine_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_aircraft_carriers_key
+	text = {
+		localization_key = SMB_aircraft_carriers_default
+	}
+}
+
+defined_text = { 
+	name = SMB_joint_operative_command_key
+	text = {
+		localization_key = SMB_joint_operative_command_default
+	}
+}
+
+defined_text = { 
+	name = SMB_joint_operative_command_desc_key
+	text = {
+		localization_key = SMB_joint_operative_command_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_war_planning_office_key
+	text = {
+		localization_key = SMB_war_planning_office_default
+	}
+}
+
+defined_text = { 
+	name = SMB_war_planning_office_desc_key
+	text = {
+		localization_key = SMB_war_planning_office_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_women_in_aviation_key
+	text = {
+		localization_key = SMB_women_in_aviation_default
+	}
+}
+
+defined_text = { 
+	name = SMB_women_in_aviation_desc_key
+	text = {
+		localization_key = SMB_women_in_aviation_default_desc
+	}
+}
+
+defined_text = { 
+	name = SMB_navy_key
+	text = {
+		trigger = {
+			tag = BRA
+		}
+		localization_key = SMB_navy_BRA
+	}
+	text = {
+		trigger = {
+			tag = ARG
+		}
+		localization_key = SMB_navy_ARG
+	}
+	text = {
+		trigger = {
+			tag = CHL
+		}
+		localization_key = SMB_navy_CHL
+	}
+	text = {
+		trigger = {
+			tag = PAR
+		}
+		localization_key = SMB_navy_PAR
+	}
+	text = {
+		trigger = {
+			tag = URG
+		}
+		localization_key = SMB_navy_URG
+	}
+	text = {
+		localization_key = SMB_navy_default
+	}
+}
+
+defined_text = { 
+	name = SMB_naval_academy_key
+	text = {
+		trigger = { original_tag = BRA }
+		localization_key = SMB_naval_academy_BRA
+	}
+	text = {
+		trigger = { original_tag = CHL }
+		localization_key = SMB_naval_academy_CHL
+	}
+	text = {
+		localization_key = SMB_naval_academy_default
+	}
+}
+
+defined_text = { 
+	name = SMB_construct_naval_bases_key
+	text = {
+		localization_key = SMB_construct_naval_bases_default
+	}
+}
+
+defined_text = { 
+	name = SMB_naval_foreign_advisors_key
+	text = {
+		localization_key = SMB_naval_foreign_advisors_default
+	}
+}
+
+defined_text = { 
+	name = SMB_purchase_destroyers_and_subs_key
+	text = {
+		localization_key = SMB_purchase_destroyers_and_subs_default
+	}
+}
+
+defined_text = { 
+	name = SMB_reescalate_the_naval_arms_race_key
+	text = {
+		trigger = { original_tag = BRA}
+		localization_key = SMB_reescalate_the_naval_arms_race_BRA
+	}
+	text = {
+		localization_key = SMB_reescalate_the_naval_arms_race_default
+	}
+}
+
+defined_text = { 
+	name = SMB_blue_water_fleet_key
+	text = {
+		localization_key = SMB_blue_water_fleet_default
+	}
+}
+
+defined_text = { 
+	name = SMB_coastal_fleet_key
+	text = {
+		localization_key = SMB_coastal_fleet_default
+	}
+}
+
+defined_text = { 
+	name = SMB_purchase_cruisers_and_dreadnoughts_key
+	text = {
+		trigger = {
+			original_tag = BRA
+		}
+		localization_key = SMB_purchase_cruisers_and_dreadnoughts_BRA
+	}
+	text = {
+		localization_key = SMB_purchase_cruisers_and_dreadnoughts_default
+	}
+}
+
+defined_text = { 
+	name = SMB_minelaying_key
+	text = {
+		localization_key = SMB_minelaying_default
+	}
+}
+
+defined_text = { 
+	name = SMB_escort_fleet_key
+	text = {
+		localization_key = SMB_escort_fleet_default
+	}
+}
+
+defined_text = { 
+	name = SMB_raiding_fleet_key
+	text = {
+		localization_key = SMB_raiding_fleet_default
+	}
+}
+
+defined_text = { 
+	name = SMB_degaussing_key
+	text = {
+		localization_key = SMB_degaussing_default
+	}
+}
+
+defined_text = { 
+	name = SMB_naval_invasion_key
+	text = {
+		localization_key = SMB_naval_invasion_default
+	}
+}
+
+defined_text = { 
+	name = SMB_cruiser_subs_key
+	text = {
+		localization_key = SMB_cruiser_subs_default
+	}
+}
+
+defined_text = { 
+	name = SMB_midget_subs_key
+	text = {
+		localization_key = SMB_midget_subs_default
+	}
+}
+
+defined_text = { 
+	name = SMB_expand_repair_yards_key
+	text = {
+		localization_key = SMB_expand_repair_yards_default
+	}
+}
+
+defined_text = { 
+	name = SMB_enlarge_naval_facilities_key
+	text = {
+		localization_key = SMB_enlarge_naval_facilities_default
+	}
+}
+
+defined_text = { 
+	name = SMB_merchant_marine_key
+	text = {
+		trigger = {
+			original_tag = BRA
+		}
+		localization_key = SMB_merchant_marine_BRA
+	}
+	text = {
+		localization_key = SMB_merchant_marine_default
+	}
+}
+
+defined_text = { 
+	name = SMB_fortification_effort_key
+	text = {
+		trigger = { original_tag = BRA }
+		localization_key = SMB_fortification_effort_BRA
+	}
+	text = {
+		localization_key = SMB_fortification_effort_default
+	}
+}

@@ -1,0 +1,357 @@
+SIA_increase_military_approval = {
+	if = {
+		limit = { NOT = { has_country_flag = SIA_turn_off_the_khana_ratsadon } }
+
+		#custom_effect_tooltip = SIA_increase_military_support_tt
+		if = {
+			limit = {
+				has_idea = idea_SIA_military_rebellious
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_military_rebellious
+				add_idea = idea_SIA_military_opposition
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_military_opposition
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_military_opposition
+				add_idea = idea_SIA_military_neutral
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_military_neutral
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_military_neutral
+				add_idea = idea_SIA_military_slight_support
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_military_slight_support
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_military_slight_support
+				add_idea = idea_SIA_military_full_support
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_military_full_support
+			}
+		}
+	}
+}
+
+SIA_decrease_military_approval = {
+	if = {
+		limit = { NOT = { has_country_flag = SIA_turn_off_the_khana_ratsadon } }
+
+		#custom_effect_tooltip = SIA_decrease_military_approval_tt
+		if = {
+			limit = {
+				has_idea = idea_SIA_military_rebellious
+			}
+
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_military_opposition
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_military_opposition
+				add_idea = idea_SIA_military_rebellious
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_military_neutral
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_military_neutral
+				add_idea = idea_SIA_military_opposition
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_military_slight_support
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_military_slight_support
+				add_idea = idea_SIA_military_neutral
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_military_full_support
+			}
+
+			swap_ideas = {
+				remove_idea = idea_SIA_military_full_support
+				add_idea = idea_SIA_military_slight_support
+			}
+		}
+	}
+}
+
+SIA_increase_civilian_approval = {
+	if = {
+		limit = { NOT = { has_country_flag = SIA_turn_off_the_khana_ratsadon } }
+
+		#custom_effect_tooltip = SIA_increase_civilian_approval_tt
+		if = {
+			limit = {
+				has_idea = idea_SIA_civilian_rebellious
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_civilian_rebellious
+				add_idea = idea_SIA_civilian_opposition
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_civilian_opposition
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_civilian_opposition
+				add_idea = idea_SIA_civilian_neutral
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_civilian_neutral
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_civilian_neutral
+				add_idea = idea_SIA_civilian_slight_support
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_civilian_slight_support
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_civilian_slight_support
+				add_idea = idea_SIA_civilian_full_support
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_civilian_full_support
+			}
+		}
+	}
+}
+
+SIA_decrease_civilian_approval = {
+	if = {
+		limit = { NOT = { has_country_flag = SIA_turn_off_the_khana_ratsadon } }
+
+		#custom_effect_tooltip = SIA_decrease_civilian_approval_tt
+		if = {
+			limit = {
+				has_idea = idea_SIA_civilian_rebellious
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_civilian_opposition
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_civilian_opposition
+				add_idea = idea_SIA_civilian_rebellious
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_civilian_neutral
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_civilian_neutral
+				add_idea = idea_SIA_civilian_opposition
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_civilian_slight_support
+			}
+			swap_ideas = {
+				remove_idea = idea_SIA_civilian_slight_support
+				add_idea = idea_SIA_civilian_neutral
+			}
+		}
+		else_if = {
+			limit = {
+				has_idea = idea_SIA_civilian_full_support
+			}
+
+			swap_ideas = {
+				remove_idea = idea_SIA_civilian_full_support
+				add_idea = idea_SIA_civilian_slight_support
+			}
+		}
+	}
+}
+
+SIA_add_cultural_mandate_modifier_if_i_dont_have_it = {
+	if = {
+		limit = {
+			NOT = {
+				has_dynamic_modifier = {
+					modifier = idea_SIA_thai_cultural_mandates
+				}
+			}
+		}
+
+		add_dynamic_modifier = {
+			modifier = idea_SIA_thai_cultural_mandates
+		}
+	}
+
+	set_variable = { SIA_thai_cultural_mandates_pp_cost = SIA_thai_cultural_mandates_pp_cost_base } #first one is free
+}
+
+SIA_pick_propaganda_campaign_slot_effect = {
+	hidden_effect = {
+		if = {
+			limit = {
+				check_variable = { SIA_poster_left_icon_frame = constant:propaganda.SIA.propaganda_empty_slot_index }
+			}
+			set_variable = { SIA_poster_left_icon_frame = SIA_new_propaganda_campaign }
+			set_variable = { SIA_new_propaganda_campaign_duration_left = SIA_new_propaganda_campaign_duration }
+			#Ageing posters
+			set_variable = { SIA_propaganda_left_poster_to_age = SIA_poster_left_icon_frame } #This is used to prevent the system to break if a propaganda campaign is cancelled
+			hidden_effect = {
+				country_event = { id = TAOG_siam_movie_campaign_events.101 days = constant:propaganda.SIA.default_propaganda_campaign_old_days }
+				if = { #Debug -> Faster time
+					limit = {
+						has_country_flag = SIA_debug_fast_propaganda_campaigns_flag
+					}
+					set_country_flag = { flag = SIA_propaganda_left_days_remaining_flag days = 5 }
+				}
+				else = { #Regular time
+					if = {
+						limit = { check_variable = { SIA_new_propaganda_campaign_duration_left = 0 } }
+						set_variable = { SIA_new_propaganda_campaign_duration_left = constant:propaganda.SIA.default_propaganda_campaign_duration }
+					}
+					set_country_flag = { flag = SIA_propaganda_left_days_remaining_flag days = var:SIA_new_propaganda_campaign_duration_left }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { SIA_poster_center_icon_frame = constant:propaganda.SIA.propaganda_empty_slot_index }
+			}
+			set_variable = { SIA_poster_center_icon_frame = SIA_new_propaganda_campaign }
+			set_variable = { SIA_new_propaganda_campaign_duration_center = SIA_new_propaganda_campaign_duration }
+			#Ageing posters
+			set_variable = { SIA_propaganda_center_poster_to_age = SIA_poster_center_icon_frame } #This is used to prevent the system to break if a propaganda campaign is cancelled
+			hidden_effect = {
+				country_event = { id = TAOG_siam_movie_campaign_events.102 days = constant:propaganda.SIA.default_propaganda_campaign_old_days }
+				if = { #Debug -> Faster time
+					limit = {
+						has_country_flag = SIA_debug_fast_propaganda_campaigns_flag
+					}
+					set_country_flag = { flag = SIA_propaganda_center_days_remaining_flag days = 5 }
+				}
+				else = { #Regular time
+					if = {
+						limit = { check_variable = { SIA_new_propaganda_campaign_duration_center = 0 } }
+						set_variable = { SIA_new_propaganda_campaign_duration_center = constant:propaganda.SIA.default_propaganda_campaign_duration }
+					}
+					set_country_flag = { flag = SIA_propaganda_center_days_remaining_flag days = var:SIA_new_propaganda_campaign_duration_center }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { SIA_poster_right_icon_frame = constant:propaganda.SIA.propaganda_empty_slot_index }
+			}
+			set_variable = { SIA_poster_right_icon_frame = SIA_new_propaganda_campaign }
+			set_variable = { SIA_new_propaganda_campaign_duration_right = SIA_new_propaganda_campaign_duration }
+			#Ageing posters
+			set_variable = { SIA_propaganda_right_poster_to_age = SIA_poster_right_icon_frame } #This is used to prevent the system to break if a propaganda campaign is cancelled
+			hidden_effect = {
+				country_event = { id = TAOG_siam_movie_campaign_events.103 days = constant:propaganda.SIA.default_propaganda_campaign_old_days }
+				if = { #Debug -> Faster time
+					limit = {
+						has_country_flag = SIA_debug_fast_propaganda_campaigns_flag
+					}
+					set_country_flag = { flag = SIA_propaganda_right_days_remaining_flag days = 5 }
+				}
+				else = { #Regular time
+					if = {
+						limit = { check_variable = { SIA_new_propaganda_campaign_duration_right = 0 } }
+						set_variable = { SIA_new_propaganda_campaign_duration_right = constant:propaganda.SIA.default_propaganda_campaign_duration }
+					}
+					set_country_flag = { flag = SIA_propaganda_right_days_remaining_flag days = var:SIA_new_propaganda_campaign_duration_right }
+				}
+			}
+		}
+		set_variable = { SIA_new_propaganda_campaign = 0 } # Reset var
+		add_to_variable = { SIA_propaganda_campaigns_taken = 1 } #Update propaganda campaigns counter
+	}
+}
+
+SIA_reset_propaganda_campaign_slot_effect = {
+	hidden_effect = {
+		if = {
+			limit = {
+				check_variable = { SIA_poster_left_icon_frame = SIA_propaganda_campaign_to_remove }
+			}
+			set_variable = { SIA_poster_left_icon_frame = constant:propaganda.SIA.propaganda_empty_slot_index }
+			#Clear aged posters
+			clear_variable = SIA_propaganda_left_poster_to_age
+			clr_country_flag = SIA_propaganda_left_slot_is_old_flag
+		}
+		else_if = {
+			limit = {
+				check_variable = { SIA_poster_center_icon_frame = SIA_propaganda_campaign_to_remove }
+			}
+			set_variable = { SIA_poster_center_icon_frame = constant:propaganda.SIA.propaganda_empty_slot_index }
+			#Clear aged posters
+			clear_variable = SIA_propaganda_center_poster_to_age
+			clr_country_flag = SIA_propaganda_center_slot_is_old_flag
+		}
+		else_if = { #This could be turned into an else, but leaving it like this to hopefully make it easier to see
+			limit = {
+				check_variable = { SIA_poster_right_icon_frame = SIA_propaganda_campaign_to_remove }
+			}
+			set_variable = { SIA_poster_right_icon_frame = constant:propaganda.SIA.propaganda_empty_slot_index }
+			#Clear aged posters
+			clear_variable = SIA_propaganda_right_poster_to_age
+			clr_country_flag = SIA_propaganda_right_slot_is_old_flag
+		}
+		set_variable = { SIA_propaganda_campaign_to_remove = 0 } # Reset var
+	}
+}
+
+SIA_calc_dem_cw = {
+	set_variable = { SIA_dem_event_count_cw_scale = 0.75 }
+	multiply_variable  = { SIA_dem_event_count_cw_scale = SIA_dem_event_count }
+	set_variable = { SIA_dem_party_popularity_cw_scale = party_popularity@democratic }
+	multiply_variable =  { SIA_dem_party_popularity_cw_scale  = 0.25 }
+	add_to_variable = { SIA_dem_event_count_cw_scale = SIA_dem_party_popularity_cw_scale }
+}
+
+# Each building comes with its own extra shared slot.
+SIA_tz_add_civilian_factory = {
+	random_owned_controlled_state = {
+		limit = { is_core_of = ROOT }
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+	}
+}
+
+SIA_tz_add_military_factory = {
+	random_owned_controlled_state = {
+		limit = { is_core_of = ROOT }
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+	}
+}
+
