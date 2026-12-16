@@ -621,6 +621,506 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = GER_anschluss
+		icon = GFX_focus_GER_anschluss2
+		prerequisite = { focus = GER_rhineland }
+
+		available = { date > 1936.8.1 }
+
+		cancel_if_invalid = no
+		x = 0
+		y = 1
+		relative_position_id = GER_rhineland
+		cost = 10
+
+		completion_reward = {
+			GER_economy_up = yes
+			army_experience = 25
+			add_political_power = 75
+			add_war_support = 0.1
+			add_stability = 0.05
+			add_named_threat = { threat = 10 name = germany.4.t }
+			if = {
+				limit = { has_game_rule = { rule = sr_no_asia option = ENABLE_sr_no_asia } }
+				add_named_threat = { threat = 20 name = JAP_CHITWO }
+				USA = {
+					add_political_power = 100
+					add_war_support = 0.10
+					air_experience = 300
+					army_experience = 100
+					air_experience  = 100
+				}
+				RAJ = { add_ideas = the_price_of_no_asia }
+				SOV = { army_experience = 200 air_experience  = 300 }
+				GER = { air_experience  = 300 }
+				ITA = { air_experience  = 300 }
+
+				ENG = { army_experience = 150 }
+                FRA = { army_experience = 150 }	
+				CAN = { army_experience = 150 }
+				SAF = {	army_experience = 150 }
+				RAJ = {	army_experience = 150 }
+				AST = {	army_experience = 150 }
+				NZL = { army_experience = 150 }	
+
+				ROM = { army_experience = 150 }		
+				HUN = { army_experience = 150 }	
+				BUL = { army_experience = 150 }
+				IF = { limit = { country_exists = YUG } YUG = { army_experience = 100 } }
+				IF = { limit = { country_exists = YUG } MIN = { army_experience = 1000 air_experience  = 1000 } }
+			}
+			if = {
+				limit = {
+					country_exists = AUS
+					AUS = {
+						has_civil_war = no
+						OR = {
+							owns_state = 4
+							owns_state = 152
+							owns_state = 153
+						}
+					}
+				}
+
+				AUS = {
+					country_event = germany.28
+				}				
+				custom_effect_tooltip = anschluss_mefo_bills_tt
+			}
+			
+		4 = { add_core_of = GER }
+		152 = { add_core_of = GER }
+		153 = {	add_core_of = GER }
+		153 = {	add_core_of = GER }
+		347 = {	add_core_of = GER }
+		848 = {	add_core_of = GER }
+		AUS = {
+			every_unit_leader = {
+				set_nationality = GER
+			}
+		}
+		AUS = { set_equipment_fraction = 0.0 }
+		annex_country = { target = AUS transfer_troops = yes }
+		set_country_flag = AUS_annexed
+		custom_effect_tooltip = anschluss_mefo_bills_tt
+		hidden_effect = { 
+			GER_mefo_bills_level_down = yes
+			GER_mefo_bills_level_down = yes		
+		}
+		custom_effect_tooltip = anschluss_mefo_bills_double_reduction
+		add_to_variable = { var = GER_mefo_bill_counter value = -10 }
+		hidden_effect = {
+			set_temp_variable = { tz_gdu_super_card = 1 }
+			tz_gdu_super_announce = yes
+					AUS = { 
+					remove_state_core = 152 
+					remove_state_core = 153
+					remove_state_core = 4
+					remove_state_core = 347
+					}
+			}
+		}
+
+	}
+
+	focus = {
+		id = GER_demand_sudetenland
+		icon = GFX_focus_generic_attack_czechoslovakia
+		prerequisite = { focus = GER_anschluss }
+		will_lead_to_war_with = FRA
+		available = {
+	
+		}
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		x = 0
+		y = 1
+		relative_position_id = GER_anschluss
+		cost = 10
+
+		completion_reward = {
+		
+		GER= {
+		
+				
+				
+				
+			#First Vienna Award effects
+			if = { limit = {country_exists = HUN } HUN = {
+				country_event = { id = germany.51 }
+				add_opinion_modifier = { target = GER modifier = GER_first_vienna_award_GER }
+			} }
+			every_country = {
+				limit = {
+					controls_state = 43
+				}
+				transfer_state = 664
+			}
+			664 = { set_compliance = 60 }
+			hidden_effect = { CZE = { 				remove_state_core = 664  }}
+			every_other_country = {
+				limit = {
+					is_faction_leader = yes
+				}
+				reverse_add_opinion_modifier = { target = HUN modifier = GER_first_vienna_award_other }
+			}
+			#############################
+
+
+				ENG = {
+					country_event = germany.40
+				}
+				
+				
+						69 = { add_core_of = GER }
+		GER = { transfer_state = 69 }
+		74 = { add_core_of = GER }
+		GER = { transfer_state = 74 }
+		set_country_flag = sudetenland_acquired
+		add_war_support = 0.1
+		add_stability = 0.05
+				hidden_effect = { 
+				set_temp_variable = { tz_gdu_super_card = 10 }
+				tz_gdu_super_announce = yes
+				set_province_name = { id = 11401 name = "Reichenberg" }
+				set_province_name = { id = 3585 name = "Karlsbad" }
+				set_province_name = { id = 3583 name = "Ostrau" }
+						72 = { add_core_of = POL }
+		POL = { transfer_state = 72 }
+		74 = { add_state_modifier = { modifier = { local_building_slots_factor = 0.40  } } }
+		69 = { add_state_modifier = { modifier = { local_building_slots_factor = 0.40  } } }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GER_end_of_czechoslovakia
+		icon = GFX_focus_GER_fate_of_czechoslovakia
+		prerequisite = { focus = GER_demand_sudetenland }
+		available = { 
+		}
+
+		bypass = {
+
+		}
+
+		x = 0
+		y = 1
+		relative_position_id = GER_demand_sudetenland
+		cost = 10
+		ai_will_do = {
+			factor = 10
+		}
+
+
+		completion_reward = {
+			GER_economy_up = yes
+            add_timed_idea = {
+                idea = German_tank_bonus
+                days = 365
+            }
+			every_country = {
+				limit = {
+					is_in_faction_with = GER
+				}
+				add_timed_idea = {
+                idea = German_tank_bonus
+                days = 365
+         	   }
+			}
+			set_global_flag = end_of_czechoslovakia
+			
+			if = {
+				limit = {
+					ROM = {
+						NOT = {
+							has_completed_focus = ROM_codreanu_ascendant
+						}
+					}
+				}
+				every_country = {
+					limit = { controls_state = 43 }
+					transfer_state = 76
+				}
+				76 = {
+					add_manpower = -1500000
+				}
+				46 = {
+					add_manpower = 1523069
+				}
+			}
+			
+			GER = { 
+				transfer_state = 9
+				transfer_state = 75
+			}
+			  if = {
+				limit = {
+					CZE = {
+						is_ai = yes
+					}
+				}
+				every_country = {
+					limit = {
+						controls_state = 43
+					}
+					transfer_state = 70
+					transfer_state = 71
+					transfer_state = 73
+				}
+			  }
+			  every_country = {
+					limit = {
+						controls_state = 43
+					}
+					transfer_state = 908
+				}
+			CZE = {
+					set_cosmetic_tag = CZE_SLO	
+					set_politics = {
+						ruling_party = fascism
+						elections_allowed = no
+					}
+				add_popularity = {
+					ideology = fascism
+					popularity = 1.0
+				
+				}
+			}
+
+			
+			add_to_faction = CZE
+
+			add_war_support = 0.1
+
+			ENG = {
+				add_war_support = 0.1
+				}
+			FRA = {
+				add_war_support = 0.1
+			}	
+			
+			add_to_variable = { var = GER_mefo_bill_counter value = -5 }
+			GER_mefo_bills_level_down = yes
+			add_named_threat = { threat = 5 name = GER_end_of_czechoslovakia }
+			custom_effect_tooltip = end_of_czechoslovakia_mefo_bills_tt
+			hidden_effect = {
+				set_temp_variable = { tz_gdu_super_card = 3 }
+				tz_gdu_super_announce = yes
+				set_province_name = { id = 6418 name = "Pilsen" }
+				set_province_name = { id = 11542 name = "Prag" }
+				set_province_name = { id = 9569 name = "Tabor" }
+				set_province_name = { id = 3569 name = "Brünn" }
+				set_province_name = { id = 6562 name = "Olmütz" }
+				#set_province_name = { id = 9692 name = "Preßburg" }
+				#set_province_name = { id = 11539 name = "Sillein" }
+				#set_province_name = { id = 6573 name = "Kaschau" }
+				#set_province_name = { id = 3581 name = "Eperies" }
+				#set_province_name = { id = 3548 name = "Munkatsch" }
+
+				set_province_name = { id = 9692 name = "Pozsony" }
+				set_province_name = { id = 11539 name = "Zsolna" }
+				set_province_name = { id = 6573 name = "Kassa" }
+				set_province_name = { id = 3581 name = "Eperjes" }
+				set_province_name = { id = 3548 name = "Munkács" }
+				9 = { add_state_modifier = { modifier = { local_building_slots_factor = 0.40  } } }
+				75 = { add_state_modifier = { modifier = { local_building_slots_factor = 0.40  } } }
+				70 = { set_compliance = 60 }
+				71 = { set_compliance = 60 }
+				73 = { set_compliance = 60 }
+				9 = { set_compliance = 85 }
+				75 = { set_compliance = 85 }
+			}
+		}
+	}
+
+	focus = {
+		id = GER_danzig_or_war
+		icon = GFX_focus_GER_fall_weis
+		prerequisite = { focus = GER_demand_memel }
+		prerequisite = { focus = GER_mol_rib_pact }
+		prerequisite = { focus = GER_end_of_czechoslovakia }
+		will_lead_to_war_with = POL
+		available = {
+			date > 1939.8.25
+		}
+
+		bypass = {
+
+		}
+		cancel_if_invalid = no
+		x = 0
+		y = 1
+		relative_position_id = GER_end_of_czechoslovakia
+		
+		cost = 0.2
+		ai_will_do = {
+			factor = 10	
+		}
+		completion_reward = {
+			hidden_effect ={
+				FRA = {
+				activate_mission = FRA_TZAR_RELOCATION_CIV
+				activate_mission = FRA_TZAR_RELOCATION_MIL
+				activate_mission = FRA_held
+				}
+			}
+			if = {
+				limit = {
+					has_completed_focus = GER_four_year_plan
+						
+					}
+				
+				activate_mission = GER_economic_strain
+				activate_mission = GER_capitulate_POL
+				activate_mission = GER_capitulate_FRA
+			}
+			every_country = {
+						limit = {
+							AND = {
+								is_in_faction_with = GER
+								NOT = {
+									tag = ITA
+								}
+							}
+						}
+						declare_war_on = {
+							target = POL
+							type = annex_everything
+						}
+					}
+			# custom_effect_tooltip = GER_speer_reminder_tt
+			# custom_effect_tooltip = available_theorist 
+			# show_ideas_tooltip = speer
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = italy_war
+						option = COMPASS_ENBALED
+					}
+				}
+				ITA = {
+					declare_war_on = {
+					target = ENG
+					type = annex_everything
+				}
+				declare_war_on = {
+					target = SAF
+					type = annex_everything
+				}
+				declare_war_on = {
+					target = CAN
+					type = annex_everything
+				}
+				}
+			}
+			362 = {	add_core_of = GER }
+			86 = {	add_core_of = GER }
+			807 = {	add_core_of = GER }
+			762 = {	add_core_of = GER }
+			188 = {	add_core_of = GER }
+				
+			add_timed_idea= {  idea = german_wartime_economy days = 600 }
+
+			custom_effect_tooltip = "   "
+			
+			
+			POL = { country_event = { id = germany.86 } }
+			add_named_threat = { threat = 5 name = GER_danzig_or_war }
+
+			hidden_effect = {
+				add_political_power = 150
+				GER = {	remove_resource_rights = 724 add_state_core = 85 }
+
+				ENG = { add_war_support = 0.1 }
+				FRA = { add_war_support = 0.1 }
+				SAF = {	country_event = tfv_south_africa.133 }
+				ENG = { country_event = britain.24
+					125 = {
+					add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = arms_factory
+							level = 2
+							instant_build = yes
+						}
+					}
+					129 = {
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = arms_factory
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				SPR = { country_event = spain.29 } 
+			}
+			
+		}
+	}
+
+			focus = {
+				id = GER_fall_gelb
+		
+				prerequisite = { focus = GER_danzig_or_war }
+				icon = GFX_focus_benelux_inv
+				available = {
+					Date < 1940.6.1
+					NOT={ EFR = { owns_state = 26 } }
+				}
+				x = -4
+				y = 1
+		
+				relative_position_id = GER_danzig_or_war
+				cost = 1
+				ai_will_do = { factor = 1000 }
+		
+				will_lead_to_war_with = BEL
+				will_lead_to_war_with = HOL
+				will_lead_to_war_with = FRA
+
+				available_if_capitulated = no
+				completion_reward = {
+					FRA = {
+# removed invalid decision: activate_mission = FRA_tzar_war22
+					}
+					every_country = {
+						limit = {
+							AND = {
+								is_in_faction_with = GER
+								NOT = {
+									tag = ITA
+								}
+							}
+						}
+						declare_war_on = {
+							target = HOL
+							type = annex_everything
+						}
+						declare_war_on = {
+							target = BEL
+							type = annex_everything
+						}
+					}
+					hidden_effect = { news_event = { hours = 6 id = news.234 } }
+					GER = { add_timed_idea = { idea = GER_fall_gelb days = 120 } }
+					hidden_effect={  
+						if = { limit = {country_exists = ROM } ROM = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
+						if = { limit = {country_exists = HUN } HUN = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
+						if = { limit = {country_exists = BUL } BUL = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
+						#FIN = { add_timed_idea = { idea = GER_fall_gelb days = 60 } }
+						ITA = { add_timed_idea = { idea = GER_fall_gelb days = 120 } }
+						if = { limit = {country_exists = SPR } SPR = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
+						if = { limit = { country_exists = YUG } YUG = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
+						}
+					}
+				}
+
+	focus = {
 		id = GER_Goring5
 		icon = GFX_focus_SWI_abandon_neutrality
 		prerequisite = { focus = GER_fall_gelb }
@@ -1148,6 +1648,160 @@ focus_tree = {
 	}
 
 	focus = {
+		id = GER_grosraumwirtschaft
+		icon = GFX_focus_GER_the_four_year_plan
+		prerequisite = { focus = GER_economic_integration}
+		x = -6
+		y = 2
+		relative_position_id = GER_four_year_plan
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+		
+		completion_reward = {
+			add_ideas = GER_grosraumwirtschaft
+				every_state = { 
+			limit = { OR = {is_core_of = GER is_core_of = AUS } }
+			add_state_modifier = { modifier = { local_building_slots_factor = 0.50  } }
+			}
+		}
+	}
+
+	focus = {
+		id = GER_align_hungary
+		text = "Align The Axis"
+		icon = GFX_focus_GER_subjugate_romanian_economy
+		prerequisite = { focus = GER_grosraumwirtschaft focus = GER_autobahn}
+		x = 1
+		y = 1
+		relative_position_id = GER_grosraumwirtschaft
+		cost = 3
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			NOT = { has_war_with = HUN }
+		}
+
+		bypass = {
+			#HUN = { is_in_faction_with = ROOT  }
+		}
+		
+		completion_reward = {
+			ROM = { add_timed_idea = { idea = GER_align_hungary days = 730 } }
+			HUN = { add_timed_idea = { idea = GER_align_hungary days = 730 } }
+			BUL = { add_timed_idea = { idea = GER_align_hungary days = 730 } }	
+			if = { limit = { country_exists = YUG } YUG = { add_timed_idea = { idea = GER_align_hungary days = 730 } } }
+		}
+	}
+
+	focus = {
+		id = GER_integrate_war_economies
+		icon = GFX_focus_NORDIC_com_army
+		prerequisite = { focus = GER_align_hungary }
+		prerequisite = {focus = GER_autobahn}
+		available = { }
+		x = 1
+		y = 1
+		relative_position_id = GER_align_hungary
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+
+
+		available_if_capitulated = no
+		
+		completion_reward = {
+			GER_economy_down = yes
+			60 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			}
+
+			# hidden_effect = {
+			# 	GER = { 
+			# 		remove_relation_modifier = { target = ITA modifier = stahlpakt }
+			# 		remove_relation_modifier = { target = ROM modifier = stahlpakt }
+			# 		remove_relation_modifier = { target = HUN modifier = stahlpakt }
+			# 		remove_relation_modifier = { target = SPR modifier = stahlpakt }
+			# 		remove_relation_modifier = { target = BUL modifier = stahlpakt }
+			# 		if = { limit = { country_exists = YUG } 
+			# 			remove_relation_modifier = { target = YUG modifier = stahlpakt }
+			# 		}
+			# 	}
+			# }
+			# SPR = { add_relation_modifier = { target = GER modifier = stahlpakt } }
+			# ROM = { add_relation_modifier = { target = GER modifier = stahlpakt } }
+			# HUN = { add_relation_modifier = { target = GER modifier = stahlpakt } }
+			# BUL = { add_relation_modifier = { target = GER modifier = stahlpakt } }
+				41 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
+				}
+				43	 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
+				}
+				46 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
+				}
+				48 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
+				}
+				70 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
+				}
+				109 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
+				}
+				2 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
+				}
+
+			
+				hidden_effect = {
+					if = { limit = { HUN = { has_tech = fuel_refining2 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+					if = { limit = { HUN = { has_tech = fuel_refining3 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+					if = { limit = { HUN = { has_tech = fuel_refining4 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+					if = { limit = { HUN = { has_tech = fuel_refining5 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+				}
+		
+				hidden_effect = {
+					if = { limit = { ROM = { has_tech = fuel_refining2 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+					if = { limit = { ROM = { has_tech = fuel_refining3 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+					if = { limit = { ROM = { has_tech = fuel_refining4 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+					if = { limit = { ROM = { has_tech = fuel_refining5 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+				}
+				hidden_effect = {
+					if = { limit = { BUL = { has_tech = fuel_refining2 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+					if = { limit = { BUL = { has_tech = fuel_refining3 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+					if = { limit = { BUL = { has_tech = fuel_refining4 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+					if = { limit = { BUL = { has_tech = fuel_refining5 } } 
+					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
+				}
+			}		
+		}	
+
+	focus = {
 		id = GER_synthetic_rubber
 		icon = GFX_focus_GER_subsidize_hoesch_benzin
 		prerequisite = { focus = GER_integrate_war_economies }
@@ -1175,6 +1829,66 @@ focus_tree = {
 			}
 		}
 	}
+		focus = {
+			id = GER_establish_the_Einheitspakt
+			icon = GFX_focus_NORDIC_com_capstone_civilian
+			prerequisite = { focus = GER_align_hungary  }
+			prerequisite = { focus = GER_grosraumwirtschaft}
+			relative_position_id = GER_align_hungary
+			available = {}
+			x = -1
+			y = 1
+			cost = 5
+			ai_will_do = {
+				factor = 12
+			}
+			
+			
+			
+			completion_reward = {
+				add_ideas = GER_Einheitspakt_Member
+				every_country = {
+							
+							limit = {
+								is_in_faction_with = GER
+							}
+							add_ideas = GER_Einheitspakt_Member
+						}
+				CZE = {
+					add_ideas = GER_Einheitspakt_Member
+				}
+				41 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
+				}
+				43	 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
+				}
+				46 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
+				}
+				48 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
+				}
+				70 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
+				}
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
+				}
+				2 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
+				}
+				
+			}
+		}
+
 	focus = {
 		id = GER_synthetic_rubber_schacht
 		icon = GFX_focus_ITA_italian_irredentism
@@ -1335,161 +2049,10 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = GER_grosraumwirtschaft
-		icon = GFX_focus_GER_the_four_year_plan
-		prerequisite = { focus = GER_economic_integration}
-		x = -6
-		y = 2
-		relative_position_id = GER_four_year_plan
-		cost = 5
-		ai_will_do = {
-			factor = 1
-		}
-		
-		completion_reward = {
-			add_ideas = GER_grosraumwirtschaft
-				every_state = { 
-			limit = { OR = {is_core_of = GER is_core_of = AUS } }
-			add_state_modifier = { modifier = { local_building_slots_factor = 0.50  } }
-			}
-		}
-	}
-
-	focus = {
-		id = GER_align_hungary
-		text = "Align The Axis"
-		icon = GFX_focus_GER_subjugate_romanian_economy
-		prerequisite = { focus = GER_grosraumwirtschaft focus = GER_autobahn}
-		x = 1
-		y = 1
-		relative_position_id = GER_grosraumwirtschaft
-		cost = 3
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-			NOT = { has_war_with = HUN }
-		}
-
-		bypass = {
-			#HUN = { is_in_faction_with = ROOT  }
-		}
-		
-		completion_reward = {
-			ROM = { add_timed_idea = { idea = GER_align_hungary days = 730 } }
-			HUN = { add_timed_idea = { idea = GER_align_hungary days = 730 } }
-			BUL = { add_timed_idea = { idea = GER_align_hungary days = 730 } }	
-			if = { limit = { country_exists = YUG } YUG = { add_timed_idea = { idea = GER_align_hungary days = 730 } } }
-		}
-	}
 
 
 
-	focus = {
-		id = GER_integrate_war_economies
-		icon = GFX_focus_NORDIC_com_army
-		prerequisite = { focus = GER_align_hungary }
-		prerequisite = {focus = GER_autobahn}
-		available = { }
-		x = 1
-		y = 1
-		relative_position_id = GER_align_hungary
-		cost = 5
-		ai_will_do = {
-			factor = 1
-		}
 
-
-		available_if_capitulated = no
-		
-		completion_reward = {
-			GER_economy_down = yes
-			60 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
-			}
-
-			# hidden_effect = {
-			# 	GER = { 
-			# 		remove_relation_modifier = { target = ITA modifier = stahlpakt }
-			# 		remove_relation_modifier = { target = ROM modifier = stahlpakt }
-			# 		remove_relation_modifier = { target = HUN modifier = stahlpakt }
-			# 		remove_relation_modifier = { target = SPR modifier = stahlpakt }
-			# 		remove_relation_modifier = { target = BUL modifier = stahlpakt }
-			# 		if = { limit = { country_exists = YUG } 
-			# 			remove_relation_modifier = { target = YUG modifier = stahlpakt }
-			# 		}
-			# 	}
-			# }
-			# SPR = { add_relation_modifier = { target = GER modifier = stahlpakt } }
-			# ROM = { add_relation_modifier = { target = GER modifier = stahlpakt } }
-			# HUN = { add_relation_modifier = { target = GER modifier = stahlpakt } }
-			# BUL = { add_relation_modifier = { target = GER modifier = stahlpakt } }
-				41 = {
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
-				}
-				43	 = {
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
-				}
-				46 = {
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
-				}
-				48 = {
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
-				}
-				70 = {
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
-				}
-				109 = {
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
-				}
-				2 = {
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = { type = arms_factory level = 4 instant_build = yes }	
-				}
-
-			
-				hidden_effect = {
-					if = { limit = { HUN = { has_tech = fuel_refining2 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-					if = { limit = { HUN = { has_tech = fuel_refining3 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-					if = { limit = { HUN = { has_tech = fuel_refining4 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-					if = { limit = { HUN = { has_tech = fuel_refining5 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-				}
-		
-				hidden_effect = {
-					if = { limit = { ROM = { has_tech = fuel_refining2 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-					if = { limit = { ROM = { has_tech = fuel_refining3 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-					if = { limit = { ROM = { has_tech = fuel_refining4 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-					if = { limit = { ROM = { has_tech = fuel_refining5 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-				}
-				hidden_effect = {
-					if = { limit = { BUL = { has_tech = fuel_refining2 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-					if = { limit = { BUL = { has_tech = fuel_refining3 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-					if = { limit = { BUL = { has_tech = fuel_refining4 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-					if = { limit = { BUL = { has_tech = fuel_refining5 } } 
-					modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 } }
-				}
-			}		
-		}	
 	
 
 		focus = {
@@ -1672,6 +2235,69 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = GER_army_innovation
+		icon = GFX_focus_GER_appease_the_wehrmacht
+		prerequisite = { focus = GER_rhineland }
+		relative_position_id = GER_rhineland
+		x = -6
+		y = 1
+		cost = 7
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = {
+				name = land_doc_bonus
+				bonus = 1.00
+				uses = 1
+				technology = improved_infantry_weapons
+			}
+			add_tech_bonus = {
+				name = land_doc_bonus
+				bonus = 1.00
+				uses = 1
+				technology = artillery1
+			}
+			add_tech_bonus = {
+				name = land_doc_bonus
+				bonus = 1.00
+				uses = 1
+				technology = antitank2
+			}
+			add_tech_bonus = {
+				name = land_doc_bonus
+				bonus = 1.00
+				uses = 1
+				technology = tech_engineers2
+			}
+			add_tech_bonus = {
+				name = land_doc_bonus
+				bonus = 1.00
+				uses = 1
+				technology = tech_recon2
+			}
+			add_tech_bonus = {
+				name = land_doc_bonus
+				bonus = 1.00
+				uses = 1
+				technology = tech_signal_company2
+			}
+			add_tech_bonus = {
+				name = land_doc_bonus
+				bonus = 1.00
+				uses = 1
+				technology = tech_field_hospital2
+			}
+			# custom_effect_tooltip = available_chief_of_army
+			# show_ideas_tooltip = walther_von_brauchitsch		
+		}
+	}
+
+	focus = {
 		id = GER_tank_designer
 		text = "Panzerwaffe Development Program"
 		icon = GFX_focus_GER_combined_arms_historical
@@ -1733,68 +2359,6 @@ focus_tree = {
 			custom_effect_tooltip = "Unlocks an upgrade for Man MIO"
 			custom_effect_tooltip = "     "
 			custom_effect_tooltip = ger_man_tt
-		}
-	}
-	focus = {
-		id = GER_army_innovation
-		icon = GFX_focus_GER_appease_the_wehrmacht
-		prerequisite = { focus = GER_rhineland }
-		relative_position_id = GER_rhineland
-		x = -6
-		y = 1
-		cost = 7
-		ai_will_do = {
-			factor = 1
-		}
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			army_experience = 25
-			add_tech_bonus = {
-				name = land_doc_bonus
-				bonus = 1.00
-				uses = 1
-				technology = improved_infantry_weapons
-			}
-			add_tech_bonus = {
-				name = land_doc_bonus
-				bonus = 1.00
-				uses = 1
-				technology = artillery1
-			}
-			add_tech_bonus = {
-				name = land_doc_bonus
-				bonus = 1.00
-				uses = 1
-				technology = antitank2
-			}
-			add_tech_bonus = {
-				name = land_doc_bonus
-				bonus = 1.00
-				uses = 1
-				technology = tech_engineers2
-			}
-			add_tech_bonus = {
-				name = land_doc_bonus
-				bonus = 1.00
-				uses = 1
-				technology = tech_recon2
-			}
-			add_tech_bonus = {
-				name = land_doc_bonus
-				bonus = 1.00
-				uses = 1
-				technology = tech_signal_company2
-			}
-			add_tech_bonus = {
-				name = land_doc_bonus
-				bonus = 1.00
-				uses = 1
-				technology = tech_field_hospital2
-			}
-			# custom_effect_tooltip = available_chief_of_army
-			# show_ideas_tooltip = walther_von_brauchitsch		
 		}
 	}
 	
@@ -2118,323 +2682,8 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = GER_anschluss
-		icon = GFX_focus_GER_anschluss2
-		prerequisite = { focus = GER_rhineland }
-
-		available = { date > 1936.8.1 }
-
-		cancel_if_invalid = no
-		x = 0
-		y = 1
-		relative_position_id = GER_rhineland
-		cost = 10
-
-		completion_reward = {
-			GER_economy_up = yes
-			army_experience = 25
-			add_political_power = 75
-			add_war_support = 0.1
-			add_stability = 0.05
-			add_named_threat = { threat = 10 name = germany.4.t }
-			if = {
-				limit = { has_game_rule = { rule = sr_no_asia option = ENABLE_sr_no_asia } }
-				add_named_threat = { threat = 20 name = JAP_CHITWO }
-				USA = {
-					add_political_power = 100
-					add_war_support = 0.10
-					air_experience = 300
-					army_experience = 100
-					air_experience  = 100
-				}
-				RAJ = { add_ideas = the_price_of_no_asia }
-				SOV = { army_experience = 200 air_experience  = 300 }
-				GER = { air_experience  = 300 }
-				ITA = { air_experience  = 300 }
-
-				ENG = { army_experience = 150 }
-                FRA = { army_experience = 150 }	
-				CAN = { army_experience = 150 }
-				SAF = {	army_experience = 150 }
-				RAJ = {	army_experience = 150 }
-				AST = {	army_experience = 150 }
-				NZL = { army_experience = 150 }	
-
-				ROM = { army_experience = 150 }		
-				HUN = { army_experience = 150 }	
-				BUL = { army_experience = 150 }
-				IF = { limit = { country_exists = YUG } YUG = { army_experience = 100 } }
-				IF = { limit = { country_exists = YUG } MIN = { army_experience = 1000 air_experience  = 1000 } }
-			}
-			if = {
-				limit = {
-					country_exists = AUS
-					AUS = {
-						has_civil_war = no
-						OR = {
-							owns_state = 4
-							owns_state = 152
-							owns_state = 153
-						}
-					}
-				}
-
-				AUS = {
-					country_event = germany.28
-				}				
-				custom_effect_tooltip = anschluss_mefo_bills_tt
-			}
-			
-		4 = { add_core_of = GER }
-		152 = { add_core_of = GER }
-		153 = {	add_core_of = GER }
-		153 = {	add_core_of = GER }
-		347 = {	add_core_of = GER }
-		848 = {	add_core_of = GER }
-		AUS = {
-			every_unit_leader = {
-				set_nationality = GER
-			}
-		}
-		AUS = { set_equipment_fraction = 0.0 }
-		annex_country = { target = AUS transfer_troops = yes }
-		set_country_flag = AUS_annexed
-		custom_effect_tooltip = anschluss_mefo_bills_tt
-		hidden_effect = { 
-			GER_mefo_bills_level_down = yes
-			GER_mefo_bills_level_down = yes		
-		}
-		custom_effect_tooltip = anschluss_mefo_bills_double_reduction
-		add_to_variable = { var = GER_mefo_bill_counter value = -10 }
-		hidden_effect = {
-			set_temp_variable = { tz_gdu_super_card = 1 }
-			tz_gdu_super_announce = yes
-					AUS = { 
-					remove_state_core = 152 
-					remove_state_core = 153
-					remove_state_core = 4
-					remove_state_core = 347
-					}
-			}
-		}
-
-	}
-
-	focus = {
-		id = GER_demand_sudetenland
-		icon = GFX_focus_generic_attack_czechoslovakia
-		prerequisite = { focus = GER_anschluss }
-		will_lead_to_war_with = FRA
-		available = {
-	
-		}
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		x = 0
-		y = 1
-		relative_position_id = GER_anschluss
-		cost = 10
-
-		completion_reward = {
-		
-		GER= {
-		
-				
-				
-				
-			#First Vienna Award effects
-			if = { limit = {country_exists = HUN } HUN = {
-				country_event = { id = germany.51 }
-				add_opinion_modifier = { target = GER modifier = GER_first_vienna_award_GER }
-			} }
-			every_country = {
-				limit = {
-					controls_state = 43
-				}
-				transfer_state = 664
-			}
-			664 = { set_compliance = 60 }
-			hidden_effect = { CZE = { 				remove_state_core = 664  }}
-			every_other_country = {
-				limit = {
-					is_faction_leader = yes
-				}
-				reverse_add_opinion_modifier = { target = HUN modifier = GER_first_vienna_award_other }
-			}
-			#############################
 
 
-				ENG = {
-					country_event = germany.40
-				}
-				
-				
-						69 = { add_core_of = GER }
-		GER = { transfer_state = 69 }
-		74 = { add_core_of = GER }
-		GER = { transfer_state = 74 }
-		set_country_flag = sudetenland_acquired
-		add_war_support = 0.1
-		add_stability = 0.05
-				hidden_effect = { 
-				set_temp_variable = { tz_gdu_super_card = 10 }
-				tz_gdu_super_announce = yes
-				set_province_name = { id = 11401 name = "Reichenberg" }
-				set_province_name = { id = 3585 name = "Karlsbad" }
-				set_province_name = { id = 3583 name = "Ostrau" }
-						72 = { add_core_of = POL }
-		POL = { transfer_state = 72 }
-		74 = { add_state_modifier = { modifier = { local_building_slots_factor = 0.40  } } }
-		69 = { add_state_modifier = { modifier = { local_building_slots_factor = 0.40  } } }
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = GER_end_of_czechoslovakia
-		icon = GFX_focus_GER_fate_of_czechoslovakia
-		prerequisite = { focus = GER_demand_sudetenland }
-		available = { 
-		}
-
-		bypass = {
-
-		}
-
-		x = 0
-		y = 1
-		relative_position_id = GER_demand_sudetenland
-		cost = 10
-		ai_will_do = {
-			factor = 10
-		}
-
-
-		completion_reward = {
-			GER_economy_up = yes
-            add_timed_idea = {
-                idea = German_tank_bonus
-                days = 365
-            }
-			every_country = {
-				limit = {
-					is_in_faction_with = GER
-				}
-				add_timed_idea = {
-                idea = German_tank_bonus
-                days = 365
-         	   }
-			}
-			set_global_flag = end_of_czechoslovakia
-			
-			if = {
-				limit = {
-					ROM = {
-						NOT = {
-							has_completed_focus = ROM_codreanu_ascendant
-						}
-					}
-				}
-				every_country = {
-					limit = { controls_state = 43 }
-					transfer_state = 76
-				}
-				76 = {
-					add_manpower = -1500000
-				}
-				46 = {
-					add_manpower = 1523069
-				}
-			}
-			
-			GER = { 
-				transfer_state = 9
-				transfer_state = 75
-			}
-			  if = {
-				limit = {
-					CZE = {
-						is_ai = yes
-					}
-				}
-				every_country = {
-					limit = {
-						controls_state = 43
-					}
-					transfer_state = 70
-					transfer_state = 71
-					transfer_state = 73
-				}
-			  }
-			  every_country = {
-					limit = {
-						controls_state = 43
-					}
-					transfer_state = 908
-				}
-			CZE = {
-					set_cosmetic_tag = CZE_SLO	
-					set_politics = {
-						ruling_party = fascism
-						elections_allowed = no
-					}
-				add_popularity = {
-					ideology = fascism
-					popularity = 1.0
-				
-				}
-			}
-
-			
-			add_to_faction = CZE
-
-			add_war_support = 0.1
-
-			ENG = {
-				add_war_support = 0.1
-				}
-			FRA = {
-				add_war_support = 0.1
-			}	
-			
-			add_to_variable = { var = GER_mefo_bill_counter value = -5 }
-			GER_mefo_bills_level_down = yes
-			add_named_threat = { threat = 5 name = GER_end_of_czechoslovakia }
-			custom_effect_tooltip = end_of_czechoslovakia_mefo_bills_tt
-			hidden_effect = {
-				set_temp_variable = { tz_gdu_super_card = 3 }
-				tz_gdu_super_announce = yes
-				set_province_name = { id = 6418 name = "Pilsen" }
-				set_province_name = { id = 11542 name = "Prag" }
-				set_province_name = { id = 9569 name = "Tabor" }
-				set_province_name = { id = 3569 name = "Brünn" }
-				set_province_name = { id = 6562 name = "Olmütz" }
-				#set_province_name = { id = 9692 name = "Preßburg" }
-				#set_province_name = { id = 11539 name = "Sillein" }
-				#set_province_name = { id = 6573 name = "Kaschau" }
-				#set_province_name = { id = 3581 name = "Eperies" }
-				#set_province_name = { id = 3548 name = "Munkatsch" }
-
-				set_province_name = { id = 9692 name = "Pozsony" }
-				set_province_name = { id = 11539 name = "Zsolna" }
-				set_province_name = { id = 6573 name = "Kassa" }
-				set_province_name = { id = 3581 name = "Eperjes" }
-				set_province_name = { id = 3548 name = "Munkács" }
-				9 = { add_state_modifier = { modifier = { local_building_slots_factor = 0.40  } } }
-				75 = { add_state_modifier = { modifier = { local_building_slots_factor = 0.40  } } }
-				70 = { set_compliance = 60 }
-				71 = { set_compliance = 60 }
-				73 = { set_compliance = 60 }
-				9 = { set_compliance = 85 }
-				75 = { set_compliance = 85 }
-			}
-		}
-	}
 	
 	focus = { #should already be signed in 39
 		id = GER_mol_rib_pact
@@ -2547,130 +2796,6 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = GER_danzig_or_war
-		icon = GFX_focus_GER_fall_weis
-		prerequisite = { focus = GER_demand_memel }
-		prerequisite = { focus = GER_mol_rib_pact }
-		prerequisite = { focus = GER_end_of_czechoslovakia }
-		will_lead_to_war_with = POL
-		available = {
-			date > 1939.8.25
-		}
-
-		bypass = {
-
-		}
-		cancel_if_invalid = no
-		x = 0
-		y = 1
-		relative_position_id = GER_end_of_czechoslovakia
-		
-		cost = 0.2
-		ai_will_do = {
-			factor = 10	
-		}
-		completion_reward = {
-			hidden_effect ={
-				FRA = {
-				activate_mission = FRA_TZAR_RELOCATION_CIV
-				activate_mission = FRA_TZAR_RELOCATION_MIL
-				activate_mission = FRA_held
-				}
-			}
-			if = {
-				limit = {
-					has_completed_focus = GER_four_year_plan
-						
-					}
-				
-				activate_mission = GER_economic_strain
-				activate_mission = GER_capitulate_POL
-				activate_mission = GER_capitulate_FRA
-			}
-			every_country = {
-						limit = {
-							AND = {
-								is_in_faction_with = GER
-								NOT = {
-									tag = ITA
-								}
-							}
-						}
-						declare_war_on = {
-							target = POL
-							type = annex_everything
-						}
-					}
-			# custom_effect_tooltip = GER_speer_reminder_tt
-			# custom_effect_tooltip = available_theorist 
-			# show_ideas_tooltip = speer
-			if = {
-				limit = {
-					has_game_rule = {
-						rule = italy_war
-						option = COMPASS_ENBALED
-					}
-				}
-				ITA = {
-					declare_war_on = {
-					target = ENG
-					type = annex_everything
-				}
-				declare_war_on = {
-					target = SAF
-					type = annex_everything
-				}
-				declare_war_on = {
-					target = CAN
-					type = annex_everything
-				}
-				}
-			}
-			362 = {	add_core_of = GER }
-			86 = {	add_core_of = GER }
-			807 = {	add_core_of = GER }
-			762 = {	add_core_of = GER }
-			188 = {	add_core_of = GER }
-				
-			add_timed_idea= {  idea = german_wartime_economy days = 600 }
-
-			custom_effect_tooltip = "   "
-			
-			
-			POL = { country_event = { id = germany.86 } }
-			add_named_threat = { threat = 5 name = GER_danzig_or_war }
-
-			hidden_effect = {
-				add_political_power = 150
-				GER = {	remove_resource_rights = 724 add_state_core = 85 }
-
-				ENG = { add_war_support = 0.1 }
-				FRA = { add_war_support = 0.1 }
-				SAF = {	country_event = tfv_south_africa.133 }
-				ENG = { country_event = britain.24
-					125 = {
-					add_extra_state_shared_building_slots = 2
-						add_building_construction = {
-							type = arms_factory
-							level = 2
-							instant_build = yes
-						}
-					}
-					129 = {
-						add_extra_state_shared_building_slots = 2
-						add_building_construction = {
-							type = arms_factory
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				SPR = { country_event = spain.29 } 
-			}
-			
-		}
-	}
 	
 	focus = {
 		id = GER_weserubung
@@ -2837,69 +2962,6 @@ focus_tree = {
 	}
 	
 	focus = {
-		id = GER_challenge_british_naval_dominance
-		icon = GFX_focus_generic_navy_battleship2
-		mutually_exclusive = { focus = GER_u_boat_effort } 
-		prerequisite = { focus = GER_naval_rearmament }
-		available = {
-			NOT = { has_war_with = ENG }
-		}
-		cancel_if_invalid = yes
-		x = -1
-		y = 1
-		relative_position_id = GER_naval_rearmament
-		cost = 1
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas = USA_ships_for_victory_idea_v2
-		}
-	}
-	
-	focus = {
-		id = GER_naval_effort3
-		icon = GFX_focus_GER_plan_z
-		prerequisite = { focus = GER_challenge_british_naval_dominance }
-		x = 0
-		y = 1
-		relative_position_id = GER_challenge_british_naval_dominance
-		cost = 1
-
-		available_if_capitulated = yes
-		completion_reward = {
-		navy_experience = 500
-	every_state = { limit = { is_coastal = yes is_core_of = GER   }		
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = dockyard
-					level = 1
-					instant_build = yes
-				}
-			  }		
-			set_technology = { 
-			smoke_generator = 1
-			fire_control_methods_2 = 1
-			damage_control_2 = 1
-			improved_depth_charges = 1 
-			improved_sonar = 1 
-			#improved_airplane_launcher = 1
-			basic_cruiser_armor_scheme = 1
-			magnetic_detonator = 1
-			basic_light_shell = 1
-			basic_medium_shell = 1
-			basic_heavy_shell = 1 
-			damage_control_1 = 1 
-			fire_control_methods_1 = 1
-			early_ship_hull_carrier = 1
-			basic_heavy_armor_scheme = 1 
-			popup = no
-			}
-			}
-
-		}
-	
-	focus = {
 		id = GER_naval_rearmament
 		text = "Deutschland's Destiny at Sea"
 		icon = GFX_goal_generic_build_navy
@@ -2978,6 +3040,70 @@ focus_tree = {
 			}
 		}
 	}
+
+	focus = {
+		id = GER_challenge_british_naval_dominance
+		icon = GFX_focus_generic_navy_battleship2
+		mutually_exclusive = { focus = GER_u_boat_effort } 
+		prerequisite = { focus = GER_naval_rearmament }
+		available = {
+			NOT = { has_war_with = ENG }
+		}
+		cancel_if_invalid = yes
+		x = -1
+		y = 1
+		relative_position_id = GER_naval_rearmament
+		cost = 1
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas = USA_ships_for_victory_idea_v2
+		}
+	}
+	
+	focus = {
+		id = GER_naval_effort3
+		icon = GFX_focus_GER_plan_z
+		prerequisite = { focus = GER_challenge_british_naval_dominance }
+		x = 0
+		y = 1
+		relative_position_id = GER_challenge_british_naval_dominance
+		cost = 1
+
+		available_if_capitulated = yes
+		completion_reward = {
+		navy_experience = 500
+	every_state = { limit = { is_coastal = yes is_core_of = GER   }		
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			  }		
+			set_technology = { 
+			smoke_generator = 1
+			fire_control_methods_2 = 1
+			damage_control_2 = 1
+			improved_depth_charges = 1 
+			improved_sonar = 1 
+			#improved_airplane_launcher = 1
+			basic_cruiser_armor_scheme = 1
+			magnetic_detonator = 1
+			basic_light_shell = 1
+			basic_medium_shell = 1
+			basic_heavy_shell = 1 
+			damage_control_1 = 1 
+			fire_control_methods_1 = 1
+			early_ship_hull_carrier = 1
+			basic_heavy_armor_scheme = 1 
+			popup = no
+			}
+			}
+
+		}
+	
 	
 	focus = {
 		id = GER_plan_z
@@ -3095,6 +3221,34 @@ focus_tree = {
 		}
 	}
 	
+	focus = {
+	    id = GER_kreigsmarine
+		prerequisite = { focus = GER_plan_z }
+		relative_position_id = GER_plan_z
+		x = 1
+		y = 1
+		icon = GFX_focus_generic_naval_discipline
+		cost = 5
+		available = {
+		   
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = amph_bonus
+				bonus = 1.0
+				uses = 1
+				technology = engine_tech_3
+			}
+			set_technology = { marines = 1 }
+			add_doctrine_cost_reduction = {
+				name = GER_kriegmariner
+				cost_reduction = 0.75
+				uses = 3
+				category = special_forces_doctrine
+			}
+		}
+	}
+
 	focus = {
 		id = GER_Carrier_Effort
 		icon = GFX_goal_generic_navy_carrier
@@ -3386,33 +3540,6 @@ focus_tree = {
 		}
 	}
 	
-	focus = {
-	    id = GER_kreigsmarine
-		prerequisite = { focus = GER_plan_z }
-		relative_position_id = GER_plan_z
-		x = 1
-		y = 1
-		icon = GFX_focus_generic_naval_discipline
-		cost = 5
-		available = {
-		   
-		}
-		completion_reward = {
-			add_tech_bonus = {
-				name = amph_bonus
-				bonus = 1.0
-				uses = 1
-				technology = engine_tech_3
-			}
-			set_technology = { marines = 1 }
-			add_doctrine_cost_reduction = {
-				name = GER_kriegmariner
-				cost_reduction = 0.75
-				uses = 3
-				category = special_forces_doctrine
-			}
-		}
-	}
 	
 	focus = {
 	    id = GER_bismarck
@@ -4070,62 +4197,6 @@ focus_tree = {
 			}
 		}
 
-			focus = {
-				id = GER_fall_gelb
-		
-				prerequisite = { focus = GER_danzig_or_war }
-				icon = GFX_focus_benelux_inv
-				available = {
-					Date < 1940.6.1
-					NOT={ EFR = { owns_state = 26 } }
-				}
-				x = -4
-				y = 1
-		
-				relative_position_id = GER_danzig_or_war
-				cost = 1
-				ai_will_do = { factor = 1000 }
-		
-				will_lead_to_war_with = BEL
-				will_lead_to_war_with = HOL
-				will_lead_to_war_with = FRA
-
-				available_if_capitulated = no
-				completion_reward = {
-					FRA = {
-# removed invalid decision: activate_mission = FRA_tzar_war22
-					}
-					every_country = {
-						limit = {
-							AND = {
-								is_in_faction_with = GER
-								NOT = {
-									tag = ITA
-								}
-							}
-						}
-						declare_war_on = {
-							target = HOL
-							type = annex_everything
-						}
-						declare_war_on = {
-							target = BEL
-							type = annex_everything
-						}
-					}
-					hidden_effect = { news_event = { hours = 6 id = news.234 } }
-					GER = { add_timed_idea = { idea = GER_fall_gelb days = 120 } }
-					hidden_effect={  
-						if = { limit = {country_exists = ROM } ROM = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
-						if = { limit = {country_exists = HUN } HUN = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
-						if = { limit = {country_exists = BUL } BUL = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
-						#FIN = { add_timed_idea = { idea = GER_fall_gelb days = 60 } }
-						ITA = { add_timed_idea = { idea = GER_fall_gelb days = 120 } }
-						if = { limit = {country_exists = SPR } SPR = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
-						if = { limit = { country_exists = YUG } YUG = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
-						}
-					}
-				}
 
 				focus = {
 					id = GER_exploit_foreign_workers
@@ -4354,6 +4425,90 @@ focus_tree = {
 					}
 					}
 
+			focus = {
+				id = GER_ussr_war_goal
+				icon = GFX_focus_barb
+				prerequisite = { focus = GER_prepare_army focus = GER_prepare_railways focus = GER_prepare_airbases}
+				will_lead_to_war_with = SOV
+		
+				cancel = {
+					NOT = { country_exists = SOV }
+				}
+				x = 0
+				y = 2
+		
+				available = { date > 1941.6.10 }
+		
+				relative_position_id = GER_anti_comitern_pact
+				cost = 2
+
+				select_effect = {
+					SOV = {
+						country_event = { id = soviet.301 days = 1 }
+					}
+				}
+		
+				completion_reward = {
+					if = {
+						limit = {
+							has_completed_focus = GER_four_year_plan	
+						}
+						#activate_mission = GER_economic_strain2
+					}
+					every_country = {
+						limit = {
+							AND = {
+								is_in_faction_with = GER
+								NOT = {
+									tag = ITA
+								}
+							}
+						}
+						declare_war_on = {
+							target = SOV
+							type = annex_everything
+						}
+					}
+					hidden_effect = {
+						SOV = {
+							country_event = {
+								id = sov_hidden_branch.1
+								days = 1
+							}
+						}
+												SOV = {
+				add_dynamic_modifier = { modifier = SOV_barb_debuff_dynamic_modifier }
+				add_timed_idea = { idea = Soviet_Planning days = 21 }
+			}
+					}	
+					create_wargoal = { type = annex_everything target = SOV }
+					
+								activate_mission = GER_barbarossa_mission_moscow
+								activate_mission = GER_barbarossa_mission_kiev
+								activate_mission = GER_barbarossa_mission_lenin
+					
+					hidden_effect = { 
+						ENG = { diplomatic_relation = {
+							country = SOV
+							relation = docking_rights
+							active = yes
+							}
+						}
+					}
+					
+					GER = { add_timed_idea = { idea = GER_barbarossa days = 160 }  }
+					hidden_effect={
+						ITA = { add_timed_idea = { idea = GER_barbarossa_ITA days = 160 } }
+						if = { limit = {country_exists = SPR } SPR = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
+						if = { limit = {country_exists = ROM } ROM = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
+						if = { limit = {country_exists = HUN } HUN = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
+						if = { limit = {country_exists = BUL } BUL = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
+						if = { limit = {country_exists = YUG } YUG = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
+						if = { limit = {country_exists = CZE } CZE = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
+					}	
+				}
+			}
+
 					focus = { 
 						id = GER_total_war
 						icon = GFX_focus_total_war
@@ -4460,89 +4615,6 @@ focus_tree = {
 					}
 			
 				
-			focus = {
-				id = GER_ussr_war_goal
-				icon = GFX_focus_barb
-				prerequisite = { focus = GER_prepare_army focus = GER_prepare_railways focus = GER_prepare_airbases}
-				will_lead_to_war_with = SOV
-		
-				cancel = {
-					NOT = { country_exists = SOV }
-				}
-				x = 0
-				y = 2
-		
-				available = { date > 1941.6.10 }
-		
-				relative_position_id = GER_anti_comitern_pact
-				cost = 2
-
-				select_effect = {
-					SOV = {
-						country_event = { id = soviet.301 days = 1 }
-					}
-				}
-		
-				completion_reward = {
-					if = {
-						limit = {
-							has_completed_focus = GER_four_year_plan	
-						}
-						#activate_mission = GER_economic_strain2
-					}
-					every_country = {
-						limit = {
-							AND = {
-								is_in_faction_with = GER
-								NOT = {
-									tag = ITA
-								}
-							}
-						}
-						declare_war_on = {
-							target = SOV
-							type = annex_everything
-						}
-					}
-					hidden_effect = {
-						SOV = {
-							country_event = {
-								id = sov_hidden_branch.1
-								days = 1
-							}
-						}
-												SOV = {
-				add_dynamic_modifier = { modifier = SOV_barb_debuff_dynamic_modifier }
-				add_timed_idea = { idea = Soviet_Planning days = 21 }
-			}
-					}	
-					create_wargoal = { type = annex_everything target = SOV }
-					
-								activate_mission = GER_barbarossa_mission_moscow
-								activate_mission = GER_barbarossa_mission_kiev
-								activate_mission = GER_barbarossa_mission_lenin
-					
-					hidden_effect = { 
-						ENG = { diplomatic_relation = {
-							country = SOV
-							relation = docking_rights
-							active = yes
-							}
-						}
-					}
-					
-					GER = { add_timed_idea = { idea = GER_barbarossa days = 160 }  }
-					hidden_effect={
-						ITA = { add_timed_idea = { idea = GER_barbarossa_ITA days = 160 } }
-						if = { limit = {country_exists = SPR } SPR = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
-						if = { limit = {country_exists = ROM } ROM = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
-						if = { limit = {country_exists = HUN } HUN = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
-						if = { limit = {country_exists = BUL } BUL = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
-						if = { limit = {country_exists = YUG } YUG = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
-						if = { limit = {country_exists = CZE } CZE = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
-					}	
-				}
-			}
 	focus = {
 		id = GER_collaborators
 		icon = GFX_focus_generic_fascist_troops
@@ -5747,65 +5819,6 @@ focus_tree = {
 					add_ideas = GER_Endsieg_3
 					}
 				}
-		focus = {
-			id = GER_establish_the_Einheitspakt
-			icon = GFX_focus_NORDIC_com_capstone_civilian
-			prerequisite = { focus = GER_align_hungary  }
-			prerequisite = { focus = GER_grosraumwirtschaft}
-			relative_position_id = GER_align_hungary
-			available = {}
-			x = -1
-			y = 1
-			cost = 5
-			ai_will_do = {
-				factor = 12
-			}
-			
-			
-			
-			completion_reward = {
-				add_ideas = GER_Einheitspakt_Member
-				every_country = {
-							
-							limit = {
-								is_in_faction_with = GER
-							}
-							add_ideas = GER_Einheitspakt_Member
-						}
-				CZE = {
-					add_ideas = GER_Einheitspakt_Member
-				}
-				41 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
-				}
-				43	 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
-				}
-				46 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
-				}
-				48 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
-				}
-				70 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
-				}
-				109 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
-				}
-				2 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }	
-				}
-				
-			}
-		}
 	 		
 }
 

@@ -760,39 +760,6 @@ ideas = {
 					}
 				}
 	
-		ROM_second_treaty_of_moscow = {
-					picture = neutrality_idea
-		
-					removal_cost = -1
-					
-					allowed = {
-						original_tag = ROM
-					}
-		
-					cancel = {
-						has_war_with = SOV
-					}
-		
-					rule = {
-						can_access_market = no
-					}
-					
-					on_remove = {
-						remove_relation_rule_override = {
-							target = SOV
-							can_send_volunteers = yes
-						}
-						remove_relation_rule_override = {
-							target = SOV
-							can_access_market = yes
-						}
-					}
-		
-					modifier = {
-						communism_acceptance = 50
-						custom_modifier_tooltip = ROM_neutrality_trade_treaty_arms_market_tt
-					}
-				}
 	
 		ROM_the_final_stand = {
 					picture = FRA_scw_intervention_republicans_focus

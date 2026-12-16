@@ -1052,6 +1052,140 @@ focus_tree = {
 	# Pacific war: the exile entry is independent of unfinished homeland defenses.
 
 	focus = {
+		id = PHI_national_defense_act
+		icon = GFX_focus_PHI_national_defense_act
+		overlay = GFX_focus_fast_overlay_generic_clock
+		x = 46
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			remove_ideas = tz_PHI_developing_army
+			army_experience = 20
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = PHI_war_plan_orange
+		icon = GFX_focus_PHI_war_plan_orange
+		prerequisite = { focus = PHI_national_defense_act }
+		relative_position_id = PHI_national_defense_act
+		x = -7
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_max_dig_in = 3 tooltip = max_dig_in_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_fortify_corregidor
+		icon = GFX_focus_PHI_fortify_corregidor
+		prerequisite = { focus = PHI_war_plan_orange focus = PHI_beach_defense_strategy }
+		relative_position_id = PHI_war_plan_orange
+		x = 1
+		y = 1
+		cost = 5
+		available = {
+			controls_province = 10265
+		}
+		completion_reward = {
+			if = {
+				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 1 province = 10265 } } controls_province = 10265 }
+				327 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 10265 }
+				}
+			}
+			if = {
+				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = coastal_bunker size > 1 province = 10265 } } controls_province = 10265 }
+				327 = {
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 10265 }
+				}
+			}
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = PHI_coastal_artillery
+		icon = GFX_focus_FIN_coastal_defense
+		prerequisite = { focus = PHI_fortify_corregidor }
+		relative_position_id = PHI_fortify_corregidor
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = tz_PHI_armed_forces_tt
+			add_to_variable = { tz_PHI_af_army_attack_factor = 0.03 tooltip = army_attack_factor_tt }
+			hidden_effect = { tz_PHI_af_ensure = yes }
+			show_ideas_tooltip = PHI_godofredo_juliano
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = PHI_bastion_bataan
+		icon = GFX_goal_fortify_the_westwall
+		prerequisite = { focus = PHI_coastal_artillery }
+		relative_position_id = PHI_coastal_artillery
+		x = 0
+		y = 1
+		cost = 5
+		completion_reward = {
+			if = {
+				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 1 province = 7351 } } controls_province = 7351 }
+				327 = {
+					add_building_construction = { type = bunker level = 2 instant_build = yes province = 7351 }
+				}
+			}
+			if = {
+				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 0 province = 10165 } } controls_province = 10165 }
+				327 = {
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = 10165 }
+				}
+			}
+			if = {
+				limit = { 623 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 0 province = 4423 } } controls_province = 4423 }
+				623 = {
+					add_building_construction = { type = bunker level = 1 instant_build = yes province = 4423 }
+				}
+			}
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = PHI_the_concrete_battleship
+		icon = GFX_focus_PHI_the_concrete_battleship
+		prerequisite = { focus = PHI_bastion_bataan }
+		relative_position_id = PHI_bastion_bataan
+		x = 0
+		y = 1
+		cost = 5
+		completion_reward = {
+			if = {
+				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = coastal_bunker size > 1 province = 7351 } } controls_province = 7351 }
+				327 = {
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 7351 }
+				}
+			}
+			if = {
+				limit = { 623 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = coastal_bunker size > 1 province = 1415 } } controls_province = 1415 }
+				623 = {
+					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 1415 }
+				}
+			}
+			add_ideas = tz_PHI_harbor_defense
+		}
+	}
+
+	focus = {
 		id = PHI_subject_surrender
 		icon = GFX_focus_generic_surrender
 		x = 0
@@ -1250,37 +1384,7 @@ focus_tree = {
 
 	# Army modernization and coastal defense
 
-	focus = {
-		id = PHI_national_defense_act
-		icon = GFX_focus_PHI_national_defense_act
-		overlay = GFX_focus_fast_overlay_generic_clock
-		x = 46
-		y = 1
-		cost = 5
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP FOCUS_FILTER_NAVY_XP }
-		completion_reward = {
-			remove_ideas = tz_PHI_developing_army
-			army_experience = 20
-			add_command_power = 20
-		}
-	}
 
-	focus = {
-		id = PHI_war_plan_orange
-		icon = GFX_focus_PHI_war_plan_orange
-		prerequisite = { focus = PHI_national_defense_act }
-		relative_position_id = PHI_national_defense_act
-		x = -7
-		y = 1
-		cost = 5
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			custom_effect_tooltip = tz_PHI_armed_forces_tt
-			add_to_variable = { tz_PHI_af_max_dig_in = 3 tooltip = max_dig_in_tt }
-			hidden_effect = { tz_PHI_af_ensure = yes }
-			army_experience = 15
-		}
-	}
 
 	focus = {
 		id = PHI_beach_defense_strategy
@@ -1299,107 +1403,9 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = PHI_fortify_corregidor
-		icon = GFX_focus_PHI_fortify_corregidor
-		prerequisite = { focus = PHI_war_plan_orange focus = PHI_beach_defense_strategy }
-		relative_position_id = PHI_war_plan_orange
-		x = 1
-		y = 1
-		cost = 5
-		available = {
-			controls_province = 10265
-		}
-		completion_reward = {
-			if = {
-				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 1 province = 10265 } } controls_province = 10265 }
-				327 = {
-					add_building_construction = { type = bunker level = 2 instant_build = yes province = 10265 }
-				}
-			}
-			if = {
-				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = coastal_bunker size > 1 province = 10265 } } controls_province = 10265 }
-				327 = {
-					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 10265 }
-				}
-			}
-			add_command_power = 15
-		}
-	}
 
-	focus = {
-		id = PHI_coastal_artillery
-		icon = GFX_focus_FIN_coastal_defense
-		prerequisite = { focus = PHI_fortify_corregidor }
-		relative_position_id = PHI_fortify_corregidor
-		x = 0
-		y = 1
-		cost = 5
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			custom_effect_tooltip = tz_PHI_armed_forces_tt
-			add_to_variable = { tz_PHI_af_army_attack_factor = 0.03 tooltip = army_attack_factor_tt }
-			hidden_effect = { tz_PHI_af_ensure = yes }
-			show_ideas_tooltip = PHI_godofredo_juliano
-			army_experience = 15
-		}
-	}
 
-	focus = {
-		id = PHI_bastion_bataan
-		icon = GFX_goal_fortify_the_westwall
-		prerequisite = { focus = PHI_coastal_artillery }
-		relative_position_id = PHI_coastal_artillery
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-			if = {
-				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 1 province = 7351 } } controls_province = 7351 }
-				327 = {
-					add_building_construction = { type = bunker level = 2 instant_build = yes province = 7351 }
-				}
-			}
-			if = {
-				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 0 province = 10165 } } controls_province = 10165 }
-				327 = {
-					add_building_construction = { type = bunker level = 1 instant_build = yes province = 10165 }
-				}
-			}
-			if = {
-				limit = { 623 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = bunker size > 0 province = 4423 } } controls_province = 4423 }
-				623 = {
-					add_building_construction = { type = bunker level = 1 instant_build = yes province = 4423 }
-				}
-			}
-			add_command_power = 15
-		}
-	}
 
-	focus = {
-		id = PHI_the_concrete_battleship
-		icon = GFX_focus_PHI_the_concrete_battleship
-		prerequisite = { focus = PHI_bastion_bataan }
-		relative_position_id = PHI_bastion_bataan
-		x = 0
-		y = 1
-		cost = 5
-		completion_reward = {
-			if = {
-				limit = { 327 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = coastal_bunker size > 1 province = 7351 } } controls_province = 7351 }
-				327 = {
-					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 7351 }
-				}
-			}
-			if = {
-				limit = { 623 = { is_owned_and_controlled_by = ROOT free_building_slots = { building = coastal_bunker size > 1 province = 1415 } } controls_province = 1415 }
-				623 = {
-					add_building_construction = { type = coastal_bunker level = 2 instant_build = yes province = 1415 }
-				}
-			}
-			add_ideas = tz_PHI_harbor_defense
-		}
-	}
 
 	focus = {
 		id = PHI_philippine_scouts

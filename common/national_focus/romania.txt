@@ -1494,6 +1494,74 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = ROM_look_to_the_past
+		icon = GFX_focus_generic_tank_assault
+
+		relative_position_id = ROM_funding_for_the_academies
+		x = -2
+		y = 1
+
+		cost = 5
+
+		prerequisite = {
+			focus = ROM_funding_for_the_academies
+		}
+
+		mutually_exclusive = {
+			focus = ROM_learn_from_the_past
+		}
+
+		completion_reward = {
+			add_ideas = TZ_ROM_armored_forces_doctrine
+			custom_effect_tooltip = generic_skip_one_line_tt
+			random_army_leader = {
+				limit = { NOT = { has_trait = panzer_leader } }
+				add_unit_leader_trait = panzer_leader
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_doctrine_cost_reduction = {
+				name = ROM_look_to_the_past
+				cost_reduction = 0.25
+				uses = 2
+				category = land_doctrine
+			}
+			army_experience = 25
+		}
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
+	}
+
+	focus = {
+		id = ROM_learn_from_the_past
+		icon = GFX_focus_ROM_expand_the_vanatore_de_munte
+
+		relative_position_id = ROM_look_to_the_past
+		x = 4
+
+		cost = 5
+
+		prerequisite = {
+			focus = ROM_funding_for_the_academies
+		}
+
+		mutually_exclusive = {
+			focus = ROM_look_to_the_past
+		}
+		completion_reward = {
+			add_ideas = TZ_ROM_special_forces_doctrine
+			army_experience = 25
+			custom_effect_tooltip = generic_skip_one_line_tt
+			every_army_leader = {
+				random_select_amount = 2
+				limit = { NOT = { has_trait = brilliant_strategist } }
+				add_unit_leader_trait = brilliant_strategist
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			show_unit_leaders_tooltip = ROM_constantin_atanasescu			
+		}
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_HISTORICAL }
+	}
+
+	focus = {
 		id = ROM_expand_the_vanatore_de_munte
 		icon = GFX_focus_ROM_expand_the_vanatore_de_munte
 
@@ -1528,42 +1596,6 @@ focus_tree = {
 				uses = 1
 				category = mountaineers_tech
 			}
-		}
-		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
-	}
-	focus = {
-		id = ROM_look_to_the_past
-		icon = GFX_focus_generic_tank_assault
-
-		relative_position_id = ROM_funding_for_the_academies
-		x = -2
-		y = 1
-
-		cost = 5
-
-		prerequisite = {
-			focus = ROM_funding_for_the_academies
-		}
-
-		mutually_exclusive = {
-			focus = ROM_learn_from_the_past
-		}
-
-		completion_reward = {
-			add_ideas = TZ_ROM_armored_forces_doctrine
-			custom_effect_tooltip = generic_skip_one_line_tt
-			random_army_leader = {
-				limit = { NOT = { has_trait = panzer_leader } }
-				add_unit_leader_trait = panzer_leader
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_doctrine_cost_reduction = {
-				name = ROM_look_to_the_past
-				cost_reduction = 0.25
-				uses = 2
-				category = land_doctrine
-			}
-			army_experience = 25
 		}
 		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
 	}
@@ -1617,36 +1649,6 @@ focus_tree = {
 			}
 			army_experience = 20
 		}
-	}
-	focus = {
-		id = ROM_learn_from_the_past
-		icon = GFX_focus_ROM_expand_the_vanatore_de_munte
-
-		relative_position_id = ROM_look_to_the_past
-		x = 4
-
-		cost = 5
-
-		prerequisite = {
-			focus = ROM_funding_for_the_academies
-		}
-
-		mutually_exclusive = {
-			focus = ROM_look_to_the_past
-		}
-		completion_reward = {
-			add_ideas = TZ_ROM_special_forces_doctrine
-			army_experience = 25
-			custom_effect_tooltip = generic_skip_one_line_tt
-			every_army_leader = {
-				random_select_amount = 2
-				limit = { NOT = { has_trait = brilliant_strategist } }
-				add_unit_leader_trait = brilliant_strategist
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			show_unit_leaders_tooltip = ROM_constantin_atanasescu			
-		}
-		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_HISTORICAL }
 	}
 	focus = {
 		id = ROM_artillery_studies

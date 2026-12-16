@@ -11,124 +11,11 @@ ideas = {
 			}
 		}
 
-		ROM_mil_police = {
-
-			picture = generic_secret_police
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			modifier = {				
-				resistance_damage_to_garrison = -0.25
-				non_core_manpower = 0.15
-				#foreign_subversive_activites = -0.4
-			}
-		}
 		
-		r56_ROM_christian_education_centers = {
-
-			picture = generic_soldiers_bad
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-			
-			modifier = {
-				#weekly_manpower = 100
-				#conscription_factor = 0.1
-				army_core_attack_factor = 0.1
-				army_core_defence_factor = 0.1
-			}
-		}	
 		
-		ROM_legion_mihail = {
-
-			picture = SOV_crowning_jewel_of_russia
-
-			removal_cost = -1
-
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				conscription_factor = -0.25
-				#non_core_manpower = 0.15
-				army_attack_factor = 0.08
-			}
-		}
 		
-		r56_ROM_border_deterrence = {
-
-			picture = generic_fortify_the_borders
-
-			removal_cost = -1
-
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				production_speed_bunker_factor = 0.2
-				production_speed_coastal_bunker_factor = 0.1
-			}
-		}
 		
-		r56_ROM_seat_of_balkan_orthodoxy = {
-	
-			picture = SOV_crowning_jewel_of_russia
-	
-			removal_cost = -1
-			
-			allowed = {
-				always = no 
-			}
-	
-			allowed_civil_war = {
-				original_tag = ROM
-				NOT = { has_government = communism }
-			}
-			
-			modifier = {
-				communism_drift = -0.1
-				#stability_factor = 0.15
-				#political_power_gain = 0.15
-				consumer_goods_expected_value = -0.03
-				#compliance_growth_on_our_occupied_states = -0.25			
-			}
-		}
 		
-		r56_ROM_expanded_iron_guard = {
-
-			picture = generic_fascist_army
-
-			removal_cost = -1
-			
-			allowed = {
-				always = no # Added via focus
-			}
-			modifier = {
-				conscription = 0.035
-				stability_factor = -0.05
-			}
-		}
 		
 		ROM_winter_mountain_training = {
 			allowed = {
@@ -149,27 +36,6 @@ ideas = {
 			}
 		}
 		
-		ROM_hungarian_pressure = {
-
-			picture = anti_soviet_pact
-			
-			removal_cost = -1
-
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				NOT = {
-					has_government = communism
-				}
-			}
-			
-			modifier = {
-				stability_factor = -0.05
-			}	
-		
-		}
 		
 		ROM_swamp_greater_romania = {
 
@@ -194,48 +60,7 @@ ideas = {
 			
 		}
 		
-		ROM_governate_tranistria = {
-
-			picture = anti_soviet_pact
-			
-			removal_cost = -1
-
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				NOT = {
-					has_government = communism
-				}
-			}
-			
-			modifier = {
-				non_core_manpower = 0.2
-				compliance_gain = 0.15
-			}
-		}
 		
-		ROM_anglo_romanian_trade_agreement = {
-
-			picture = anti_soviet_pact
-			
-			removal_cost = -1
-
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				NOT = {
-					has_government = communism
-				}
-			}
-			
-			modifier = {
-				consumer_goods_expected_value = -0.03
-			}
-		}
 		
 		ROM_iron_guard_violence = {
 
@@ -259,48 +84,7 @@ ideas = {
 			}
 		}
 		
-		ROM_iron_guard_violence2 = {
-
-			picture = anti_soviet_pact
-			
-			removal_cost = -1
-
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				NOT = {
-					has_government = communism
-				}
-			}
-			
-			modifier = {
-				#fascism_drift = 0.01
-				stability_factor = -0.15
-			}
-		}
 		
-		ROM_public_outrage = {
-
-			picture = anti_soviet_pact
-			
-			removal_cost = -1
-
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				NOT = {
-					has_government = communism
-				}
-			}
-			
-			modifier = {
-				stability_factor = -0.40
-			}
-		}
 		
 		ROM_revenge_against_soviet = {
 
@@ -324,49 +108,7 @@ ideas = {
 			}
 		}
 	
-		ROM_revenge_against_germany = {
 
-			picture = generic_communism_drift_bonus
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				NOT = {
-					has_government = fascism
-				}
-			}
-			
-			modifier = {
-				communism_drift = 0.1
-				communism_acceptance = 100
-			}
-		}
-
-		ROM_romanian_volunteer_brigades = {
-
-			picture = generic_volunteer_expedition_bonus
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-
-			rule = { can_send_volunteers = yes }
-			
-			modifier = {
-				send_volunteer_divisions_required = -1
-				send_volunteer_size = 1
-			}
-		}
 
 		ROM_fortify_the_borders = {
 
@@ -388,53 +130,6 @@ ideas = {
 			}
 		}
 
-		ROM_flexible_foreign_policy = {
-
-			picture = generic_flexible_foreign_policy
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-
-			rule = {
-				can_join_opposite_factions = yes
-			}
-			
-			modifier = {
-				improve_relations_maintain_cost_factor = -0.75
-			}
-		}
-
-		ROM_flexible_foreign_policy_2 = {
-
-			picture = generic_flexible_foreign_policy2
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-
-			rule = {
-				can_join_opposite_factions = yes
-			}
-			
-			modifier = {
-				join_faction_tension = -1.0
-				improve_relations_maintain_cost_factor = -0.75
-			}
-		}
-
 		ROM_king_carol_ii_hedonist = {
 
 			removal_cost = -1
@@ -449,122 +144,6 @@ ideas = {
 
 			modifier = {
 						consumer_goods_expected_value = 0.02
-			}
-		}
-
-		ROM_The_Price_for_Oil = {
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				has_government = neutrality
-			}
-
-			modifier = {
-						consumer_goods_expected_value = 0.1
-						industrial_capacity_factory = -0.10
-						
-			}
-		}
-
-		ROM_king_carol_ii_consumer_penalty = { 
-
-			picture = ROM_carol_ii_greed
-
-			removal_cost = -1
-			
-			available = { NOT = { ROM = { has_country_flag = ROM_carol_abdicated }}}
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				has_government = neutrality
-			}
-
-			modifier = {
-				consumer_goods_expected_value = 0.1
-			}
-		}
-
-		ROM_king_carol_ii_factory_penalty = { 
-
-			picture = ROM_carol_ii_greed
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				has_government = neutrality
-			}
-
-			modifier = {
-				industrial_capacity_factory = -0.20
-			}
-		}
-
-		ROM_king_carol_ii_factory_paid_with_pp = { 
-
-			picture = ROM_carol_ii_deal
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				has_government = neutrality
-			}
-
-			modifier = {
-				production_factory_efficiency_gain_factor = -0.05
-			}
-		}
-
-		ROM_king_carol_ii_paid_with_pp = { 
-
-			picture = ROM_carol_ii_deal
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				has_government = neutrality
-			}
-
-			modifier = {
-				consumer_goods_expected_value = 0.03
-			}
-		}
-
-		ROM_king_carol_ii_handled = {
-
-			picture = generic_king_handled
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				has_government = democratic
-			}
-			
-			modifier = {
-				democratic_drift = 0.02
 			}
 		}
 
@@ -585,42 +164,6 @@ ideas = {
 			}
 		}
 
-		ROM_the_sentinel_of_the_motherland_2 = {
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}			
-
-			modifier = {
-				army_morale_factor = 0.1
-				conscription = 0.02
-			}
-		}
-
-		ROM_king_carol_emptied_accounts = {
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			modifier = {
-				consumer_goods_expected_value = 0.10
-				political_power_gain = -0.25
-			}
-		}
-
 		ROM_figurehead_king_michael = {
 
 			removal_cost = -1
@@ -638,25 +181,6 @@ ideas = {
 			}
 		}
 
-		ROM_securitate = {
-
-			picture = generic_secret_police
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			modifier = {				
-				resistance_damage_to_garrison = -0.1
-				foreign_subversive_activites = -0.4
-			}
-		}
 
 		ROM_iron_guard = {
 
@@ -675,43 +199,6 @@ ideas = {
 				army_core_attack_factor = 0.05
 				army_core_defence_factor = 0.05
 				conscription = 0.02
-			}
-		}
-
-		ROM_constitutional_guarantees = {
-
-			picture = generic_constitutional_guarantees
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			modifier = {
-				industrial_capacity_factory = 0.05
-			}
-		}
-
-		ROM_preserve_greater_romania = {
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			modifier = {
-				guarantee_tension = -1.0
-				guarantee_cost = -0.5
 			}
 		}
 
@@ -734,102 +221,6 @@ ideas = {
 			}
 		}
 
-		ROM_a_deal_with_the_devil_2 = {
-
-			picture = generic_deal_with_the_devil
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-				has_government = communism
-			}
-			
-			modifier = {
-				communism_drift = 0.01
-				conscription = 0.01
-			}
-		}
-
-		ROM_agrarian_reform = {
-
-			picture = generic_agrarian_society
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			modifier = {
-				consumer_goods_expected_value = -0.05
-			}
-		}
-
-		ROM_exploit_the_baita_mines = {
-
-			picture = generic_exploit_mines
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			modifier = {
-				production_speed_nuclear_reactor_factor = 0.25
-			}
-		}
-
-		ROM_war_preparation = {
-
-			picture = generic_war_preparation
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			modifier = {
-				army_defence_factor = 0.1
-			}
-		}
-
-		ROM_army_war_college = {
-
-			picture = generic_army_war_college
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			modifier = {
-				army_leader_cost_factor = -0.5
-			}
-		}
-
 		ROM_local_development = {
 			
 			allowed = {
@@ -848,44 +239,6 @@ ideas = {
 
 			modifier = {
 				industrial_capacity_factory = 0.05
-			}
-		}
-
-		ROM_acquire_licenses = {
-
-			picture = generic_license_production
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			modifier = {
-				license_air_purchase_cost = -0.1
-			}
-		}
-
-		ROM_acquire_modern_tanks = {
-
-			picture = generic_acquire_tanks
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			modifier = {
-				license_armor_purchase_cost = -0.75
 			}
 		}
 
@@ -987,48 +340,7 @@ ideas = {
 			}
 		}
 
-		ROM_coastal_defense_ships_2 = {
-
-			picture = generic_coastal_defense_ships
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-			
-			equipment_bonus = { #If you change this - Change the custom tooltip too: ROM_coastal_defense_ships_tech_tt
-				ship_hull_cruiser = {
-					armor_value = 0.2
-					lg_attack = 0.1
-					build_cost_ic = -0.1
-					instant = yes
-				}
-			
-				ship_hull_light = {
-					torpedo_attack = 0.2
-					instant = yes
-				}
-			}
-		}
 	
-		ROM_reichwerksgalati = {
-			picture = generic_coastal_defense_ships
-
-			removal_cost = -1
-			
-			allowed = {
-				original_tag = ROM
-			}
-
-			allowed_civil_war = {
-
-			}
-		}
 	}
 
 	# political_advisor = {

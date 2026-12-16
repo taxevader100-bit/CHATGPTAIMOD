@@ -80,6 +80,26 @@ focus_tree = {
 	}
 
 focus = {
+	id = RAJ_expand_the_zamindari_system
+	icon = GFX_goal_generic_dangerous_deal
+	prerequisite = { focus = RAJ_his_majestys_loyal_government }
+	
+	x = 0
+	y = 1
+	relative_position_id = RAJ_his_majestys_loyal_government
+	cost = 5
+
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
+	completion_reward = {
+		custom_effect_tooltip = RAJ_a_loyal_government_tt
+        add_to_variable = { RAJ_loyal_government_production_speed_buildings_factor = 0.05 tooltip = production_speed_buildings_factor_tt }
+        add_to_variable = { RAJ_a_loyal_government_political_advisor_cost_factor = -0.20 tooltip = political_advisor_cost_factor_tt }
+	}
+}
+
+focus = {
 	id = RAJ_concessions_to_the_industrialists
 	icon = GFX_focus_RAJ_appoint_a_c_suite
 	prerequisite = { focus = RAJ_expand_the_zamindari_system }
@@ -111,25 +131,6 @@ focus = {
 	}
 }
 
-focus = {
-	id = RAJ_expand_the_zamindari_system
-	icon = GFX_goal_generic_dangerous_deal
-	prerequisite = { focus = RAJ_his_majestys_loyal_government }
-	
-	x = 0
-	y = 1
-	relative_position_id = RAJ_his_majestys_loyal_government
-	cost = 5
-
-
-	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
-
-	completion_reward = {
-		custom_effect_tooltip = RAJ_a_loyal_government_tt
-        add_to_variable = { RAJ_loyal_government_production_speed_buildings_factor = 0.05 tooltip = production_speed_buildings_factor_tt }
-        add_to_variable = { RAJ_a_loyal_government_political_advisor_cost_factor = -0.20 tooltip = political_advisor_cost_factor_tt }
-	}
-}
 
 focus = {
 	id = RAJ_crown_commodities
@@ -750,6 +751,45 @@ focus = {
     }
 
     focus = {
+        id = RAJ_national_planning_committee
+        icon = GFX_focus_generic_public_works
+        prerequisite = { focus = RAJ_uplifting_the_people_of_india }
+        x = -1
+        y = 1
+        relative_position_id = RAJ_uplifting_the_people_of_india
+        
+        cost = 5
+
+        ai_will_do = {
+            factor = 1
+        }
+
+        available = {
+
+        }
+        
+        bypass = {
+
+        }
+
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = no
+
+        search_filters = {FOCUS_FILTER_INDUSTRY}
+
+        completion_reward = {
+            
+            custom_effect_tooltip = idea_RAJ_independence_movement_tt
+            add_to_variable = { RAJ_independence_movement_civ = 0.15 tooltip = production_speed_industrial_complex_factor_tt }
+            custom_effect_tooltip = generic_skip_one_line_tt
+            438 = { set_state_category = town }
+            435 = { set_state_category = town }
+            
+        }
+    }
+
+    focus = {
         id = RAJ_tenancy_reforms
         icon = GFX_focus_generic_low_cost_housing
         prerequisite = { focus = RAJ_national_planning_committee }
@@ -796,44 +836,6 @@ focus = {
         }
     }
 
-    focus = {
-        id = RAJ_national_planning_committee
-        icon = GFX_focus_generic_public_works
-        prerequisite = { focus = RAJ_uplifting_the_people_of_india }
-        x = -1
-        y = 1
-        relative_position_id = RAJ_uplifting_the_people_of_india
-        
-        cost = 5
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        available = {
-
-        }
-        
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-
-        search_filters = {FOCUS_FILTER_INDUSTRY}
-
-        completion_reward = {
-            
-            custom_effect_tooltip = idea_RAJ_independence_movement_tt
-            add_to_variable = { RAJ_independence_movement_civ = 0.15 tooltip = production_speed_industrial_complex_factor_tt }
-            custom_effect_tooltip = generic_skip_one_line_tt
-            438 = { set_state_category = town }
-            435 = { set_state_category = town }
-            
-        }
-    }
 	
 	
     focus = {
@@ -4031,6 +4033,121 @@ focus = {
 	
     
 	focus = {
+		id = RAJ_patiala_imperialinf
+		icon = GFX_sikh_military_02
+		prerequisite = { focus = RAJ_maharajas }
+	
+		x = 0
+		y = 1
+		relative_position_id = RAJ_maharajas
+
+		cost = 5
+
+		available = { 
+		
+		}
+
+		bypass = {
+
+		}
+		
+		completion_reward = {
+			custom_effect_tooltip = RAJ_army_dynamic_modifier_tt
+            add_to_variable = { RAJ_infantry_attack = 0.03 tooltip = army_infantry_attack_factor_tt }
+            custom_effect_tooltip = "Raises ten 25% equipped divisions"
+			division_template = {
+					name = "Imperial Service Troops"
+					priority = 2
+					division_names_group = RAJ_INF_01
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 1 y = 3 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+						infantry = { x = 2 y = 3 }
+						infantry = { x = 2 y = 4 }
+						infantry = { x = 2 y = 5 }
+						artillery_brigade = { x = 3 y = 0 }
+						artillery_brigade = { x = 3 y = 1 }
+						artillery_brigade = { x = 3 y = 2 }
+						anti_tank_brigade = { x = 4 y = 0 }
+						anti_tank_brigade = { x = 4 y = 1 }
+						anti_tank_brigade = { x = 4 y = 2 }
+						anti_air_brigade = { x = 4 y = 3}
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						artillery = { x = 0 y = 2 }
+						anti_air = { x = 0 y = 3 }
+						signal_company = { x = 0 y = 4 }
+						logistics_company = { x = 0 y = 5 }
+						anti_tank = { x = 0 y = 6 }
+					}
+				}
+
+				random_owned_controlled_state = {
+					prioritize = { 440 }
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
+						owner = ROOT
+					}
+				}
+		}
+	}
+
+	focus = {
 		id = RAJ_bikaner_lightinf
 		icon = GFX_bikaner
 		prerequisite = { focus = RAJ_scindia_own focus = RAJ_Mysore_lancers }
@@ -4147,120 +4264,6 @@ focus = {
 	
 	}
 	
-	focus = {
-		id = RAJ_patiala_imperialinf
-		icon = GFX_sikh_military_02
-		prerequisite = { focus = RAJ_maharajas }
-	
-		x = 0
-		y = 1
-		relative_position_id = RAJ_maharajas
-
-		cost = 5
-
-		available = { 
-		
-		}
-
-		bypass = {
-
-		}
-		
-		completion_reward = {
-			custom_effect_tooltip = RAJ_army_dynamic_modifier_tt
-            add_to_variable = { RAJ_infantry_attack = 0.03 tooltip = army_infantry_attack_factor_tt }
-            custom_effect_tooltip = "Raises ten 25% equipped divisions"
-			division_template = {
-					name = "Imperial Service Troops"
-					priority = 2
-					division_names_group = RAJ_INF_01
-					regiments = {
-						infantry = { x = 0 y = 0 }
-						infantry = { x = 0 y = 1 }
-						infantry = { x = 0 y = 2 }
-						infantry = { x = 0 y = 3 }
-						infantry = { x = 1 y = 0 }
-						infantry = { x = 1 y = 1 }
-						infantry = { x = 1 y = 2 }
-						infantry = { x = 1 y = 3 }
-						infantry = { x = 2 y = 0 }
-						infantry = { x = 2 y = 1 }
-						infantry = { x = 2 y = 2 }
-						infantry = { x = 2 y = 3 }
-						infantry = { x = 2 y = 4 }
-						infantry = { x = 2 y = 5 }
-						artillery_brigade = { x = 3 y = 0 }
-						artillery_brigade = { x = 3 y = 1 }
-						artillery_brigade = { x = 3 y = 2 }
-						anti_tank_brigade = { x = 4 y = 0 }
-						anti_tank_brigade = { x = 4 y = 1 }
-						anti_tank_brigade = { x = 4 y = 2 }
-						anti_air_brigade = { x = 4 y = 3}
-					}
-					support = {
-						engineer = { x = 0 y = 0 }
-						recon = { x = 0 y = 1 }
-						artillery = { x = 0 y = 2 }
-						anti_air = { x = 0 y = 3 }
-						signal_company = { x = 0 y = 4 }
-						logistics_company = { x = 0 y = 5 }
-						anti_tank = { x = 0 y = 6 }
-					}
-				}
-
-				random_owned_controlled_state = {
-					prioritize = { 440 }
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-					create_unit = {
-						division = "name = \"Imperial Service Troop\" division_template = \"Imperial Service Troops\" start_experience_factor = 0.80 start_equipment_factor = 0.25" 
-						owner = ROOT
-					}
-				}
-		}
-	}
 
 	focus = {
 		id = RAJ_scindia_own
@@ -5324,6 +5327,44 @@ focus = {
 	}
 
     focus = {
+        id = RAJ_black_swan_sloops
+        icon = GFX_focus_generic_destroyer
+        prerequisite = { focus = RAJ_expand_mazagon_dock focus = RAJ_found_scindia_shipyard }
+        x = 0
+        y = 2
+        relative_position_id = RAJ_royal_indian_navy_dlc
+
+        cost = 1
+
+        ai_will_do = {
+            factor = 20
+        }
+
+        available = {
+            
+        }
+
+        bypass = {
+
+        }
+
+        cancel_if_invalid = yes
+        continue_if_invalid = no
+        available_if_capitulated = no
+
+        search_filters = {FOCUS_FILTER_INTERNATIONAL_TRADE}
+
+        completion_reward = {
+            add_ideas = RAJ_sloop_production
+            custom_effect_tooltip = generic_skip_one_line_tt
+
+            custom_effect_tooltip = idea_RAJ_royal_indian_navy_tt
+            add_to_variable = { RAJ_royal_indian_navy_screen_defence_factor = 0.05 tooltip = navy_screen_defence_factor_tt }
+            add_to_variable = { RAJ_royal_indian_navy_navy_anti_air_attack_factor = 0.5 tooltip = navy_anti_air_attack_factor_tt }
+        }
+    }
+
+    focus = {
         id = RAJ_obtain_british_naval_contracts
         icon = GFX_focus_RAJ_british_investors
         prerequisite = { focus = RAJ_black_swan_sloops }
@@ -5436,43 +5477,6 @@ focus = {
 
 
 
-    focus = {
-        id = RAJ_black_swan_sloops
-        icon = GFX_focus_generic_destroyer
-        prerequisite = { focus = RAJ_expand_mazagon_dock focus = RAJ_found_scindia_shipyard }
-        x = 0
-        y = 2
-        relative_position_id = RAJ_royal_indian_navy_dlc
-
-        cost = 1
-
-        ai_will_do = {
-            factor = 20
-        }
-
-        available = {
-            
-        }
-
-        bypass = {
-
-        }
-
-        cancel_if_invalid = yes
-        continue_if_invalid = no
-        available_if_capitulated = no
-
-        search_filters = {FOCUS_FILTER_INTERNATIONAL_TRADE}
-
-        completion_reward = {
-            add_ideas = RAJ_sloop_production
-            custom_effect_tooltip = generic_skip_one_line_tt
-
-            custom_effect_tooltip = idea_RAJ_royal_indian_navy_tt
-            add_to_variable = { RAJ_royal_indian_navy_screen_defence_factor = 0.05 tooltip = navy_screen_defence_factor_tt }
-            add_to_variable = { RAJ_royal_indian_navy_navy_anti_air_attack_factor = 0.5 tooltip = navy_anti_air_attack_factor_tt }
-        }
-    }
 
     focus = {
         id = RAJ_indian_cruiser_development

@@ -1,7 +1,5 @@
 # is_controlled_by_axis_country_except_vichy = { CONTROLLER = { is_in_faction_with_axis_except_vichy = yes } }
 is_controlled_by_allied_country = { CONTROLLER = { is_in_faction_with_allies = yes } }
-is_controlled_by_axis_country = { CONTROLLER = { is_in_faction_with_axis = yes } }
-is_controlled_by_axis_or_japan = { CONTROLLER = { is_in_faction_with_axis_or_japan = yes } }
 
 #Dont change the order of these. They go from the most likely to most unlikely for efficiency
 is_in_faction_with_allies = {
@@ -18,19 +16,6 @@ is_in_faction_with_allies = {
 	}
 }
 
-is_in_faction_with_axis = {
-	OR = {
-		is_in_array = { GER.allies = THIS }
-		original_tag = EFR
-		original_tag = BUL
-		original_tag = FIN
-		original_tag = SPR
-		original_tag = GER
-		original_tag = ITA
-		original_tag = HUN
-		original_tag = ROM
-	}
-}
 
 # is_in_faction_with_axis_except_vichy = {
 # 	OR = {
@@ -45,19 +30,6 @@ is_in_faction_with_axis = {
 # 	}
 # }
 
-is_in_faction_with_axis_or_japan = {
-	OR = {
-		is_in_array = { GER.allies = THIS }
-		is_in_array = { JAP.allies = THIS }
-		original_tag = BUL
-		original_tag = FIN
-		original_tag = SPR
-		original_tag = GER
-		original_tag = ITA
-		original_tag = HUN
-		original_tag = ROM
-	}
-}
 
 # is_navy_major = {
 # 	OR = {

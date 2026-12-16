@@ -11,34 +11,8 @@ HMP_usa_total_mob = {
 }
 
 #Add to scripted triggers if more levels of hyper inflation is added
-USA_depression_clear_all = {
-	remove_ideas = {
-		great_depression
-		great_depression_2
-		great_depression_3
-	}
-}
 
 #Important to put HIGHEST first
-USA_great_depression_level_up = {
-	# level 5 not relevant. Cannot go above.
-	custom_effect_tooltip = USA_great_depression_up_tt
-	if = {
-		limit = { has_idea = great_depression_2 }
-		swap_ideas = {
-			remove_idea = great_depression_2
-			add_idea = great_depression
-		}
-	}
-	else_if = {
-		limit = { has_idea = great_depression_3 }
-		swap_ideas = {
-			remove_idea = great_depression_3
-			add_idea = great_depression_2
-		}
-	}
-	
-}
 
 #Important to put LOWEST first
 USA_great_depression_level_down = {
@@ -77,27 +51,12 @@ USA_congress_get_quorum = {
 	round_variable = quorum_high
 	USA_recalc_congress_icon_frames = yes
 }
-USA_congress_remove_state = {
-	custom_effect_tooltip = mtg_usa_congress_remove_state_tt
-	subtract_from_variable = { senators_total = 2 }
-	clamp_variable = { var = senators_support max = senators_total min = 0 }
-	USA_congress_get_quorum = yes
-	USA_recalc_congress_icon_frames = yes
-}
 USA_congress_add_state = {
 	custom_effect_tooltip = mtg_usa_congress_add_state_tt
 	add_to_variable = { senators_total = 2 }
 	add_to_variable = { senators_support = 2 }
 	USA_congress_get_quorum = yes
 	USA_recalc_congress_icon_frames = yes
-}
-USA_congress_small_opposition = {
-	custom_effect_tooltip = mtg_usa_congress_small_opposition_tt
-	hidden_effect = {
-		USA_senate_small_opposition = yes
-		USA_house_small_opposition = yes
-		
-	}
 }
 
 USA_senate_small_opposition = {
@@ -225,10 +184,6 @@ USA_congress_medium_oppositiona = {
 	}
 }
 
-
-
-
-
 USA_senate_medium_opposition = {
 	custom_effect_tooltip = mtg_usa_senate_medium_opposition_tt
 	set_temp_variable = { temp_factor = random }
@@ -271,90 +226,7 @@ USA_house_medium_support = {
 	clamp_variable = { var = representatives_support max = representatives_total min = 0 }
 	USA_recalc_congress_icon_frames = yes
 }
-USA_senate_large_opposition = {
-	custom_effect_tooltip = mtg_usa_senate_large_opposition_tt
-	set_temp_variable = { temp_factor = random }
-	multiply_temp_variable = { temp_factor = -25 }
-	clamp_temp_variable = { var = temp_factor max = 25 min = -10 }
-	add_to_variable = { senators_support = temp_factor }
-	round_variable = senators_support
-	clamp_variable = { var = senators_support max = senators_total min = 0 }
-	USA_recalc_congress_icon_frames = yes
-}
 
-USA_house_large_opposition = {
-	custom_effect_tooltip = mtg_usa_house_large_opposition_tt
-	set_temp_variable = { temp_factor = random }
-	multiply_temp_variable = { temp_factor = -100 }
-	clamp_temp_variable = { var = temp_factor max = -50 min = -100 }
-	add_to_variable = { representatives_support = temp_factor }
-	round_variable = representatives_support
-	clamp_variable = { var = representatives_support max = representatives_total min = 0 }
-	USA_recalc_congress_icon_frames = yes
-}
-USA_senate_large_support = {
-	custom_effect_tooltip = mtg_usa_senate_large_support_tt
-	set_temp_variable = { temp_factor = random }
-	multiply_temp_variable = { temp_factor = 30 }
-	clamp_temp_variable = { var = temp_factor max = 30 min = 15 }
-	add_to_variable = { senators_support = temp_factor }
-	round_variable = senators_support
-	clamp_variable = { var = senators_support max = senators_total min = 0 }
-	USA_recalc_congress_icon_frames = yes
-}
-
-USA_house_large_support = {
-	custom_effect_tooltip = mtg_usa_house_large_support_tt
-	set_temp_variable = { temp_factor = random }
-	multiply_temp_variable = { temp_factor = 125 }
-	clamp_temp_variable = { var = temp_factor max = 125 min = 80 }
-	add_to_variable = { representatives_support = temp_factor }
-	round_variable = representatives_support
-	clamp_variable = { var = representatives_support max = representatives_total min = 0 }
-	USA_recalc_congress_icon_frames = yes
-}
-USA_congress_medium_opposition = {
-	custom_effect_tooltip = mtg_usa_congress_medium_opposition_tt
-	hidden_effect = {
-		USA_senate_medium_opposition = yes
-		USA_house_medium_opposition = yes
-		
-	}
-}
-
-USA_congress_large_opposition = {
-	custom_effect_tooltip = mtg_usa_congress_large_opposition_tt
-	hidden_effect = {
-		USA_senate_large_opposition = yes
-		USA_house_large_opposition = yes
-		
-	}
-}
-USA_congress_small_support = {
-	custom_effect_tooltip = mtg_usa_congress_small_support_tt
-	hidden_effect = {
-		USA_senate_small_support = yes
-		USA_house_small_support = yes
-		
-	}
-}
-
-USA_congress_medium_support = {
-	custom_effect_tooltip = mtg_usa_congress_medium_support_tt
-	hidden_effect = {
-		USA_senate_medium_support = yes
-		USA_house_medium_support = yes
-		
-	}
-}
-USA_congress_large_support = {
-	custom_effect_tooltip = mtg_usa_congress_large_support_tt
-	hidden_effect = {
-		USA_senate_large_support = yes
-		USA_house_large_support = yes
-		
-	}
-}
 USA_election_senate = {
 	set_variable = { var = senators_for_reelection value = senators_total } #not temp because needed for events
 	multiply_variable = { senators_for_reelection = 0.3 }
@@ -475,52 +347,6 @@ USA_calc_stars = {
 	}
 }
 
-USA_set_president_effect = {
-	if = {
-		limit = {
-			has_country_leader = { ruling_only = yes name = "Alf Landon" }
-		}
-		create_country_leader = {
-			name = "Alf Landon"
-			desc = "POLITICS_ALF_LANDON_DESC"
-			picture = "GFX_tz_santa_usa_usa_alf_landon"
-			expire = "1965.1.1"
-			ideology = oligarchism
-			traits = {
-			}
-		}
-	}
-	if = {
-		limit = {
-			has_country_leader = { ruling_only = yes name = "Wendell Wilkie" }
-		}
-		create_country_leader = {
-			name = "Wendell Wilkie"
-			desc = "POLITICS_WENDELL_WILKIE_DESC"
-			picture = "GFX_tz_santa_usa_usa_wendell_willkie"
-			expire = "1965.1.1"
-			ideology = oligarchism
-			traits = {
-				
-			}
-		}
-	}
-	if = {
-		limit = {
-			has_country_leader = { ruling_only = yes name = "Thomas E. Dewey" }
-		}
-		create_country_leader = {
-			name = "Thomas E. Dewey"
-			desc = "POLITICS_THOMAS_DEWEY_DESC"
-			picture = "GFX_tz_santa_usa_usa_thomas_dewey"
-			expire = "1965.1.1"
-			ideology = oligarchism
-			traits = {
-				
-			}
-		}
-	}
-}
 USA_island_hopping_level_up = {
 	
 	if = {

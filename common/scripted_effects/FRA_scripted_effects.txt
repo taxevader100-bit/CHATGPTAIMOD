@@ -1,54 +1,6 @@
-remove_worker_shortage_effect = {	
-	if = {
-		limit = { has_idea = FRA_worker_shortage }
-		remove_ideas = FRA_worker_shortage
-	}
-	else_if = {
-		limit = { has_idea = FRA_full_employment }
-		remove_ideas = FRA_full_employment
-	}
-}
-fra_small_eco_upgrade_effect = {
-	FRA = {
-		add_to_variable = { FRA_cg = -0.04 }
-		add_to_variable = { FRA_output = 0.05 }
-		add_to_variable = { FRA_eff_ret = 0.015 }
-	}
-}
-fra_big_eco_upgrade_effect = {
-	FRA = {
-		add_to_variable = { FRA_cg = -0.04 }
-		add_to_variable = { FRA_cap = 0.025 }
-		add_to_variable = { FRA_output = 0.05 }
-	}
-}
 fra_cg_upgrade_effect = {
 	FRA = {
 		add_to_variable = { FRA_cg = -0.08 }
-	}
-}
-remove_occupation_cost_effect = {
-	if = {
-		limit = { has_idea = FRA_occupation_costs_1 }
-		remove_ideas = FRA_occupation_costs_1
-	}
-	else_if = {
-		limit = {
-			has_idea = FRA_occupation_costs_2
-		}
-		remove_ideas = FRA_occupation_costs_2
-	}
-	else_if = {
-		limit = {
-			has_idea = FRA_occupation_costs_3
-		}
-		remove_ideas = FRA_occupation_costs_3
-	}
-	else_if = {
-		limit = {
-			has_idea = FRA_occupation_costs_4
-		}
-		remove_ideas = FRA_occupation_costs_4
 	}
 }
 
@@ -84,55 +36,6 @@ reduce_occupation_cost_effect = {
 			add_idea = FRA_occupation_costs_3
 		}
 	}
-}
-
-increase_occupation_cost_effect = {
-	if = {
-		limit = {
-			has_idea = FRA_occupation_costs_3
-		}
-		swap_ideas = {
-			remove_idea = FRA_occupation_costs_3
-			add_idea = FRA_occupation_costs_4
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = FRA_occupation_costs_2
-		}
-		swap_ideas = {
-			remove_idea = FRA_occupation_costs_2
-			add_idea = FRA_occupation_costs_3
-		}
-	}
-	else_if = {
-		limit = {
-			has_idea = FRA_occupation_costs_1
-		}
-		swap_ideas = {
-			remove_idea = FRA_occupation_costs_1
-			add_idea = FRA_occupation_costs_2
-		}
-	}
-	else_if = {
-		limit = { 
-			NOT = { 
-				has_idea = FRA_occupation_costs_1
-				has_idea = FRA_occupation_costs_2
-				has_idea = FRA_occupation_costs_3
-				has_idea = FRA_occupation_costs_4 
-			}
-		}
-		add_ideas = FRA_occupation_costs_1
-	}
-}
-
-FRA_right_wing_riot_effect = {
-		country_event = lar_france_political_violence.1
-}
-
-FRA_communism_riot_effect = {
-		country_event = lar_france_political_violence.2
 }
 
 FRA_fix_africa = {

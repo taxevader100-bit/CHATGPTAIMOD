@@ -24,27 +24,6 @@ ideas = {
 			}
 		}
 
-		BRA_defense_of_the_fatherland_idea = {
-			
-			allowed = {
-				always = yes
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			removal_cost = -1
-			
-			picture = SPR_seize_the_gold_reserves
-			
-			modifier = {
-				army_defence_factor = 0.1
-				army_attack_factor = 0.1
-				industrial_capacity_factory = 0.05
-				industrial_capacity_dockyard = 0.05
-			}
-		}
 
 		BRA_rail_investment = {
 			
@@ -118,69 +97,6 @@ ideas = {
 			}
 		}
 
-		BRA_undiversified_economy_modifier_dummy_idea = {
-			allowed = {
-				always = no
-			}
-			removal_cost = -1
-			picture = great_depression
-			modifier = {
-				production_factory_efficiency_gain_factor = -0.2
-				production_factory_max_efficiency_factor = -0.2
-				industrial_capacity_factory = -0.2
-			}
-		}
-		BRA_weak_government_dummy_idea = {
-			allowed = {
-				always = no
-			}
-			removal_cost = -1
-			picture = FRA_scw_intervention_republicans_focus
-			modifier = {
-				stability_factor = -0.2
-				political_power_factor = -0.2
-				neutrality_drift = 0.02
-			}
-		}
-		BRA_aftermath_of_the_coup_dummy_idea = {
-			allowed = {
-				always = no
-			}
-			removal_cost = -1
-			picture = trotskyite_plot
-			modifier = {
-				stability_factor = -0.1
-				communism_drift = 0.02
-				democratic_drift = 0.02
-			}
-		}
-
-		BRA_army_dummy_idea = {
-			allowed = {
-				always = no
-			}
-			removal_cost = -1
-			picture = BRA_army
-			modifier = {
-				experience_gain_army = 0.02
-			}
-		}
-
-		BRA_estado_novo_dummy_idea = {
-			allowed = {
-				always = no
-			}
-			removal_cost = -1
-			picture = BRA_estado_novo
-			modifier = {
-				stability_factor = 0.1
-				neutrality_drift = 0.3
-				production_speed_arms_factory_factor = 0.05
-				production_speed_dockyard_factor = 0.05
-				production_speed_industrial_complex_factor = 0.05
-			}
-		}
-
 		BRA_radio_nacional_idea = { 
 
 			allowed = {
@@ -196,31 +112,6 @@ ideas = {
 				drift_defence_factor = 0.3
 				#democratic_drift = 0.1
 				stability_factor = 0.05
-			}
-		}
-
-		BRA_anaue_idea = {
-			allowed = {
-				tag = BRA
-			}
-			removal_cost = -1
-			picture = generic_manpower_bonus
-			modifier = {
-				army_core_defence_factor = 0.1
-				army_core_attack_factor = 0.1
-			}
-		}
-
-
-		BRA_ethical_internationalism_idea = {
-			allowed = {
-				tag = BRA
-			}
-			removal_cost = -1
-			picture = generic_manpower_bonus
-			modifier = {
-				justify_war_goal_time = -0.3
-				army_attack_factor = 0.05
 			}
 		}
 
@@ -351,23 +242,6 @@ ideas = {
 			}
 		}
 
-		BRA_unwilling_subjects = {
-			picture = bra_monarchist_uprising
-
-			allowed = {
-				original_tag = BRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				war_support_factor = -0.1
-				conscription_factor = -0.1
-				army_attack_factor = -0.1
-			}
-		}
 
 		BRA_federal_republic = {
 			picture = BRA_us_of_brazil
@@ -498,44 +372,6 @@ ideas = {
 			}
 		}
 
-		BRA_collectivized_agriculture = {
-			picture = generic_agrarian_reform
-
-			allowed = {
-				original_tag = BRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				consumer_goods_factor = -0.1
-				industrial_capacity_factory = 0.1
-				communism_drift = 0.01
-
-			}
-		}
-
-		BRA_atheist_state = {
-
-			picture = generic_research_bonus
-
-			allowed = {
-				original_tag = BRA
-			}
-
-			allowed_civil_war = {
-				always = no
-			}
-
-			modifier = {
-				stability_factor = -0.1
-				research_speed_factor = 0.15
-				political_power_factor = -0.1
-			}
-		}
-
 		BRA_article_138 = {
 			picture = HUN_treaty_of_triannon
 
@@ -551,43 +387,6 @@ ideas = {
 				stability_factor = 0.1
 				political_power_factor = 0.15
 				research_speed_factor = 0.05
-			}
-		}
-
-
-		BRA_king_vassouras = {
-			picture = bra_monarchist_uprising
-
-			allowed = {
-				original_tag = BRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				neutrality_drift = 0.02
-				economy_cost_factor = -0.1
-				trade_laws_cost_factor = -0.1
-			}
-		}
-
-		BRA_king_petropolis = {
-			picture = bra_monarchist_uprising
-
-			allowed = {
-				original_tag = BRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				neutrality_drift = 0.02
-				air_accidents_factor = 0.05
-				army_speed_factor = 0.02
 			}
 		}
 
@@ -648,39 +447,6 @@ ideas = {
 			}
 		}
 
-		BRA_romanticize_the_old_empire_idea = {
-			picture = por_monarchist_uprising
-			allowed = {
-				original_tag = BRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				neutrality_drift = 0.03
-				political_power_factor = -0.05
-			}
-		}
-
-		BRA_undermine_democracy_idea = {
-			picture = EST_democratic_opposition
-			allowed = {
-				original_tag = BRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				democratic_drift = -0.03
-				political_power_factor = -0.05
-				stability_factor = -0.1
-			}
-		}
-
 		BRA_army_reward = {
 			picture = MEX_politicised_army
 			allowed = {
@@ -698,21 +464,6 @@ ideas = {
 			}
 		}
 
-		BRA_navy_reward	= {
-			picture = jap_interservice_rivalry_navy_dominant
-			allowed = {
-				original_tag = BRA
-			}
-
-			allowed_civil_war = {
-				always = no
-			}
-
-			modifier = {
-				#consumer_goods_factor = 0.05
-				production_speed_dockyard_factor = 0.1
-			}
-		}	
 
 		BRA_psad_idea = {
 			picture = BRA_dasp
@@ -768,62 +519,6 @@ ideas = {
 			}
 		}
 
-		BRA_radicalized_proletariat = {
-
-			picture = citizen_militia_2
-
-			allowed = {
-				original_tag = BRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			modifier = {
-				stability_factor = -0.1
-				communism_drift = 0.03
-			}
-		}
-
-		BRA_international_brigades = {
-
-			picture = ast_volunteer_defence_corps
-
-			allowed = {
-				original_tag = BRA
-			}
-
-			allowed_civil_war = {
-				always = no
-			}
-
-			modifier = {
-				send_volunteer_size = 3
-				send_volunteer_divisions_required = -0.25
-				send_volunteers_tension = -0.20
-			}
-		}
-
-		BRA_proletarian_equality = {
-
-			picture = generic_women_in_the_army
-
-			allowed = {
-				original_tag = BRA
-			}
-
-			allowed_civil_war = {
-				always = no
-			}
-
-			modifier = {
-				#female_random_army_leader_chance = 0.35
-				conscription_factor = 0.1
-				stability_factor = -0.05
-				communism_drift = 0.03
-			}
-		}
 		BRA_liberated_by_communist_brazil = {
 
 			picture = generic_communism_drift_bonus
@@ -842,24 +537,6 @@ ideas = {
 			}
 		}
 
-		BRA_expanding_the_revolution = {
-			picture = home_of_revolution
-
-			allowed = {
-				original_tag = BRA
-				has_government = communism
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				supply_consumption_factor = -0.25
-				conscription_factor = 0.05
-				army_attack_factor = 0.1
-			}
-		}
 		
 		BRA_promoting_communism = {
 
@@ -878,16 +555,6 @@ ideas = {
 			}
 		}
 
-		BRA_sway_the_neighbors_lar = {
-			allowed = {
-				tag = BRA
-			}
-			removal_cost = -1
-			picture = generic_spy_coup
-			modifier = {
-				operative_slot = 1
-			}
-		}
 
 		BRA_war_bonds = {
 			allowed = { always = no }
@@ -916,16 +583,6 @@ ideas = {
 			}
 		}
 
-		BRA_panama_push = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture =  MEX_politicised_army
-
-			modifier = { 
-				army_speed_factor = 0.10
-				army_attack_factor = 0.10
-			}
-		}
 
 		BRA_brown_water_navy_idea = {
 			picture = eng_preparing_the_second_front

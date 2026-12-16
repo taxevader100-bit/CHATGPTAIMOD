@@ -32,19 +32,6 @@ characters = {
 	}
 
 	#TODO: This should be a country leader token added to Stalin in the appropriate event/focus/whatever
-	SOV_tsar_iosif_stalin = {
-		name = "Tsar Joseph I"
-		portraits = {
-			civilian = {
-				large = "GFX_tz_santa_sov_sov_tsar_stalin"
-			}
-		}
-		country_leader = {
-			ideology = despotism
-			expire = "1953.3.1.1"
-			id = -1
-		}
-	}
 
 	# Kerensky and Rodzaevsky moved to the bottom of the file
 
@@ -684,44 +671,6 @@ SOV_boris_shaposhnikov={
 		}
 	}
 }
-SOV_nikolai_berzarin={
-	name="Nikolai Berzarin (New Inf General)"
-	portraits={
-		army = {
-			large = "gfx/leaders/SOV/Portrait_Soviet_Nikolay_Berzarin.dds"
-			small="gfx/interface/ideas/idea_SOV_nikolai_berzarin.dds"
-		}
-	}
-	corps_commander={
-		traits={liked_by_stalin old_guard trait_reckless infantry_officer war_hero infantry_leader skilled_staffer ranger infantry_expert }
-		skill=5
-		attack_skill=4
-		defense_skill=7
-		planning_skill=3
-		logistics_skill=5
-		legacy_id=-1
-		visible = { has_completed_focus = SOV_Siberian_troops }
-	}
-}
-SOV_alexander_gorbatov={
-	name="Alexander Gorbatov"
-	portraits={
-		army = {
-			large = "gfx/leaders/SOV/Portrait_Soviet_Aleksandr_Gorbatov.dds"
-			small="gfx/interface/ideas/idea_SOV_alexander_gorbatov.dds"
-		}
-	}
-	corps_commander={
-		traits={ liked_by_stalin career_officer trait_reckless harsh_leader cavalry_officer infantry_leader }
-		skill=5
-		attack_skill=4
-		defense_skill=4
-		planning_skill=4
-		logistics_skill=4
-		legacy_id=-1
-		visible = { has_completed_focus = SOV_Siberian_troops }
-	}
-}
 SOV_dmitry_lelyushenko={
 	name="Dmitry Lelyushenko (New Tank Commander)"
 	portraits={
@@ -803,26 +752,6 @@ SOV_kirill_moskalenko={
 		visible = { has_completed_focus = SOV_lessons_of_war }
 	}
 }
-SOV_nikolai_vatutin={
-	name="Nikolai Vatutin"
-	portraits={
-		army={
-			small="gfx/interface/ideas/idea_SOV_nikolai_fyodorovich_vatutin.dds"
-		}
-		army={
-			large="gfx/leaders/SOV/Portrait_Soviet_Nikolai_Fyodorovich_Vatutin.dds"
-		}
-	}
-	corps_commander={
-		traits={ trait_reckless infantry_officer infantry_leader trickster trait_engineer }
-		skill=4
-		attack_skill=3
-		defense_skill=4
-		planning_skill=3
-		logistics_skill=3
-		legacy_id=4011
-	}
-}
 SOV_grigory_kulik={
 	name="Grigory Kulik (USE FOR INF)"
 	portraits={
@@ -880,46 +809,6 @@ SOV_filipp_golikov={
 		legacy_id=4013
 	}
 }
-SOV_georgiy_zakharov={
-	name="Georgiy Zakharov"
-	portraits={
-		army={
-			small="gfx/interface/ideas/idea_SOV_georgiy_zakharov.dds"
-		}
-		army={
-			large="gfx/leaders/SOV/Portrait_Soviet_Georgiy_Zakharov.dds"
-		}
-	}
-	field_marshal={
-		traits={ old_guard career_officer politically_connected organizer infantry_leader }
-		skill=3
-		attack_skill=4
-		defense_skill=2
-		planning_skill=1
-		logistics_skill=3
-		legacy_id=4025
-	}
-}
-SOV_max_reyter={
-	name="Max Reyter"
-	portraits={
-		army={
-			small="gfx/interface/ideas/idea_SOV_max_andreyevich.dds"
-		}
-		army={
-			large="gfx/leaders/SOV/Portrait_Soviet_Max_Andreyevich.dds"
-		}
-	}
-	corps_commander={
-		traits={ old_guard career_officer trait_reckless infantry_leader }
-		skill=2
-		attack_skill=3
-		defense_skill=1
-		planning_skill=2
-		logistics_skill=2
-		legacy_id=4026
-	}
-}
 SOV_maksim_purkayev={
 	name="(Use for Infantry) Maksim Purkayev"
 	portraits={
@@ -938,100 +827,6 @@ SOV_maksim_purkayev={
 		planning_skill=2
 		logistics_skill=6
 		legacy_id=4016
-	}
-}
-SOV_andrei_grechko={
-	name="Andrei Grechko"
-	portraits={
-		army={
-			small="gfx/interface/ideas/idea_SOV_andrei_antonovich_grechko.dds"
-		}
-		army={
-			large="gfx/leaders/SOV/Portrait_Soviet_Andrei_Antonovich_Grechko.dds"
-		}
-	}
-	corps_commander={
-		traits={ harsh_leader cavalry_officer infantry_leader trickster trait_mountaineer hill_fighter }
-		skill=2
-		attack_skill=2
-		defense_skill=2
-		planning_skill=2
-		logistics_skill=1
-		legacy_id=4020
-	}
-}
-SOV_vasily_chuikov={
-	name="Vasily Chuikov (Use as Tank Marshal)"
-	portraits={
-		army = {
-			large = "gfx/leaders/SOV/Portrait_Soviet_Vasily_Chuykov.dds"
-			small="gfx/interface/ideas/idea_SOV_vasily_chuikov.dds"
-		}
-	}
-	field_marshal={
-		traits={ liked_by_stalin brilliant_strategist career_officer trait_cautious urban_assault_specialist panzer_leader ranger aggressive_assaulter inspirational_leader panzer_expert }
-		skill=4
-		attack_skill=4
-		defense_skill=2
-		planning_skill=3
-		logistics_skill=6
-		legacy_id=4031
-	}
-}
-SOV_filipp_oktyabrskiy={
-	name="Filipp Oktyabrskiy"
-	portraits={
-		army={
-			small="gfx/interface/ideas/idea_SOV_filipp_oktyabrsky.dds"
-		}
-		army={
-			large="gfx/leaders/SOV/Portrait_Soviet_Filipp_Oktyabrsky.dds"
-		}
-	}
-	advisor = {
-		slot = high_command
-		idea_token = filipp_oktyabrskiy
-		ledger = navy
-		allowed = {
-			original_tag = SOV
-		}
-		available = {
-		}
-		traits = {
-			navy_capital_ship_2
-		}
-		cost = 150
-		ai_will_do = {
-			factor = 0.200
-		}
-	}
-	navy_leader={
-		traits={ spotter ironside arctic_water_expert green_water_expert concealment_expert big_guns_expert }
-		skill=4
-		attack_skill=7
-		defense_skill=4
-		maneuvering_skill=5
-		coordination_skill=4
-		legacy_id=-1
-	}
-}
-SOV_arseniy_golovko={
-	name="Arseniy Golovko"
-	portraits={
-		army={
-		}
-		army={
-			large="gfx/leaders/SOV/Portrait_Soviet_Arseniy_Golovko.dds"
-		}
-	}
-	navy_leader={
-		traits={ seawolf fleet_protector spotter arctic_water_expert concealment_expert }
-		skill=4
-		attack_skill=4
-		defense_skill=3
-		maneuvering_skill=3
-		coordination_skill=6
-		legacy_id=409
 	}
 }
 
@@ -1585,8 +1380,6 @@ SOV_arseniy_golovko={
 			}
 		}
 	}
-
-
 
 	SOV_pyotr_krasnov = {
 		name = SOV_pyotr_krasnov

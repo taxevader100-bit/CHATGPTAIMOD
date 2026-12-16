@@ -128,18 +128,6 @@ JAP_add_or_modify_imperial_way = {
 	}
 }
 
-JAP_add_or_modify_communist_party_modifier = {
-	IF = {
-		limit = {
-			NOT = { has_dynamic_modifier = { modifier = JAP_communist_party_modifier } }
-		}
-		custom_effect_tooltip = JAP_add_communist_party_modifier_tt
-		hidden_effect = { add_dynamic_modifier = { modifier = JAP_communist_party_modifier } }
-	}
-	ELSE = {
-		custom_effect_tooltip = JAP_modify_communist_party_modifier_tt
-	}
-}
 
 JAP_setup_faction_wide_aoe_effects_from = {
 	
@@ -378,84 +366,6 @@ JAP_setup_faction_wide_aoe_effects_JAP = {
 
 }
 
-JAP_setup_faction_wide_aoe_effects_root_this = {
-	
-	IF = {
-		limit = {
-			NOT = {
-				has_dlc = "No Compromise, No Surrender"
-			}
-			ROOT = {
-				always = no
-				is_in_tech_sharing_group = jap_geacps_research
-			}
-			THIS = {
-				NOT = {
-					is_in_tech_sharing_group = jap_geacps_research
-				}
-			}
-		}
-		THIS = {
-			add_to_tech_sharing_group = jap_geacps_research 
-		}
-		custom_effect_tooltip = generic_skip_one_line_tt
-	}
-
-	IF = {
-		limit = {
-			ROOT = {
-				OR = {
-					always = no
-					always = no
-				}
-			}
-			THIS = {
-				NOT = {
-					has_idea = JAP_yen_bloc_idea
-				}
-			}
-		}
-		THIS = {
-			add_ideas = JAP_yen_bloc_idea
-		}
-		custom_effect_tooltip = generic_skip_one_line_tt
-	}
-
-	IF = {
-		limit = {
-			ROOT = {
-				always = no
-			}
-			THIS = {
-				NOT = {
-					has_idea = JAP_ministry_of_greater_east_asia_idea
-				}
-			}
-		}
-		THIS = {
-			add_ideas = JAP_ministry_of_greater_east_asia_idea
-		}
-		custom_effect_tooltip = generic_skip_one_line_tt
-	}
-
-	IF = {
-		limit = {
-			ROOT = {
-				always = no
-			}
-			THIS = {
-				NOT = {
-					has_idea = JAP_ministry_of_pan_asian_development_idea
-				}
-			}
-		}
-		THIS = {
-			add_ideas = JAP_ministry_of_pan_asian_development_idea
-		}
-		custom_effect_tooltip = generic_skip_one_line_tt
-	}
-
-}
 
 JAP_small_army_faction_gain = {
 	if = {

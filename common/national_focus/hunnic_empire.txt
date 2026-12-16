@@ -3321,46 +3321,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = wuw_HUN_expand_on_the_weiss_wm_16
-		icon = GFX_goal_generic_air_bomber
-		prerequisite = { focus = wuw_HUN_repulo_muszaki_intezet }
-		#mutually_exclusive = { focus = wuw_HUN_hungarian_tradition }
-		x = -1
-		y = 1
-		relative_position_id = wuw_HUN_repulo_muszaki_intezet
-
-		search_filters = { FOCUS_FILTER_RESEARCH }
-
-		cost = 5
-
-		ai_will_do = {
-			factor = 3
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = wuw_HUN_expand_on_the_weiss_wm_16
-				bonus = 0.3
-				ahead_reduction = 1
-				uses = 2
-				category = medium_air
-			}
-		}
-	}
-
-	focus = {
 		id = wuw_HUN_establish_the_mavag_aircraft_factory
 		icon = GFX_focus_HUN_establish_the_mavag_aircraft_factory
 		prerequisite = { focus = wuw_HUN_make_the_magyar_legiero_known }
@@ -3414,7 +3374,6 @@ focus_tree = {
 		}
 	}
 
-
 	focus = {
 		id = wuw_HUN_repulo_muszaki_intezet
 		icon = GFX_goal_generic_air_doctrine
@@ -3447,6 +3406,49 @@ focus_tree = {
 			add_ideas = HUN_indigenous_designs
 		}
 	}
+
+	focus = {
+		id = wuw_HUN_expand_on_the_weiss_wm_16
+		icon = GFX_goal_generic_air_bomber
+		prerequisite = { focus = wuw_HUN_repulo_muszaki_intezet }
+		#mutually_exclusive = { focus = wuw_HUN_hungarian_tradition }
+		x = -1
+		y = 1
+		relative_position_id = wuw_HUN_repulo_muszaki_intezet
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 3
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = wuw_HUN_expand_on_the_weiss_wm_16
+				bonus = 0.3
+				ahead_reduction = 1
+				uses = 2
+				category = medium_air
+			}
+		}
+	}
+
+
+
 
 	focus = {
 		id = wuw_HUN_develop_laszlo_vargas_design
@@ -3553,6 +3555,47 @@ focus_tree = {
 #
 	#	}
 	#}
+
+	focus = {
+		id = wuw_HUN_quantity_over_quality
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus = wuw_HUN_invest_in_ludovica_academy }
+		
+		x = -4
+		y = 1
+		relative_position_id = wuw_HUN_invest_in_ludovica_academy
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		available = {
+			
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+
+		completion_reward = {
+
+			add_tech_bonus = {
+				name = wuw_HUN_quantity_over_quality
+				bonus = 0.5
+				uses = 2
+				category = armor
+			}
+
+		}
+	}
 
 	focus = {
 		id = wuw_HUN_form_the_gyorshadtest
@@ -3794,6 +3837,40 @@ focus_tree = {
 	}
 
 	focus = {
+		id = wuw_HUN_expand_the_army
+		icon = GFX_focus_HUN_expand_the_army
+		prerequisite = { focus = wuw_HUN_invest_in_ludovica_academy }
+		
+		x = 3
+		y = 1
+		relative_position_id = wuw_HUN_invest_in_ludovica_academy
+
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available = {
+			
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_ideas = HUN_rapid_army_expansion
+		}
+	}
+
+	focus = {
 		id = wuw_HUN_magyar_kiralyi_csendorseg
 		icon = GFX_focus_generic_manpower
 		prerequisite = { focus = wuw_HUN_expand_the_army }
@@ -3956,80 +4033,7 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = wuw_HUN_quantity_over_quality
-		icon = GFX_focus_generic_combined_arms
-		prerequisite = { focus = wuw_HUN_invest_in_ludovica_academy }
-		
-		x = -4
-		y = 1
-		relative_position_id = wuw_HUN_invest_in_ludovica_academy
 
-		search_filters = { FOCUS_FILTER_RESEARCH }
-
-		cost = 5
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		available = {
-			
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-
-			add_tech_bonus = {
-				name = wuw_HUN_quantity_over_quality
-				bonus = 0.5
-				uses = 2
-				category = armor
-			}
-
-		}
-	}
-
-	focus = {
-		id = wuw_HUN_expand_the_army
-		icon = GFX_focus_HUN_expand_the_army
-		prerequisite = { focus = wuw_HUN_invest_in_ludovica_academy }
-		
-		x = 3
-		y = 1
-		relative_position_id = wuw_HUN_invest_in_ludovica_academy
-
-		search_filters = { FOCUS_FILTER_MANPOWER }
-
-		cost = 5
-
-		ai_will_do = {
-			factor = 10
-		}
-
-		available = {
-			
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-			add_ideas = HUN_rapid_army_expansion
-		}
-	}
 
 	focus = {
 		id = wuw_HUN_the_turan

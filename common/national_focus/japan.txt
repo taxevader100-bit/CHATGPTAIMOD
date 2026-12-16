@@ -1295,6 +1295,137 @@ focus_tree = {
 	}
 
 	focus = {
+		id = JAP_revisit_the_thirteen_demands
+		icon = GFX_focus_generic_treaty
+		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
+		x = -8
+		y = 1
+		relative_position_id = JAP_sea_purge_the_kodoha_faction
+
+		prerequisite = { focus = JAP_sea_purge_the_kodoha_faction focus = JAP_revere_the_emperor_destroy_the_traitors }
+
+		text = TZ_JAP_revisit_the_demands
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			JAP_army_faction_is_not_subdued = yes
+		}
+
+		bypass = {
+			OR = {
+				has_war_with = CHI
+				has_subject = CHI
+			}
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = JAP_reinforce_the_beijing_garrison
+		icon = GFX_focus_JAP_reinforce_the_east_hebei_garrisons
+		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
+		x = 0
+		y = 1
+		relative_position_id = JAP_revisit_the_thirteen_demands
+
+		prerequisite = { focus = JAP_revisit_the_thirteen_demands }
+
+		text = TZ_JAP_reinforce_beijing_garrison
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			is_subject = no
+			NOT = { is_ally_with = CHI }
+		}
+
+		bypass = {
+			OR = { has_war_with = CHI NOT = { country_exists = CHI } }
+		}
+
+		will_lead_to_war_with = CHI
+		
+		
+		
+		 
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_ANNEXATION FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			add_timed_idea = { idea = JAP_surprise_invasion_idea days = 245 }
+			add_war_support = 0.05
+			declare_war_on = { target = CHI type = annex_everything }
+						if = {
+							limit = {
+								has_war_with = CHI
+								MIN = {
+									is_subject_of = ROOT
+									NOT = { has_war_with = CHI }
+								}
+							}
+							MIN = {
+								add_to_war = {
+									targeted_alliance = ROOT
+									enemy = CHI
+									hostility_reason = asked_to_join
+								}
+							}
+						}
+						add_ideas = JAP_intervene_in_china_5
+
+						hidden_effect = {
+							news_event = { id = news.334 }
+
+							USA = {
+								add_political_power = 100
+								add_war_support = 0.10
+								air_experience = 300
+								army_experience = 50
+							}
+							SOV = { army_experience = 200 air_experience  = 300 }
+							GER = { air_experience  = 300 }
+							ITA = { air_experience  = 300 }
+							ENG = { army_experience = 150 }
+			                FRA = { army_experience = 150 }	
+							CAN = { army_experience = 150 }
+							NOR = { army_experience = 150 }
+							SAF = {	army_experience = 150 }
+							MON = {	army_experience = 150 }
+							RAJ = {	army_experience = 150 }
+							AST = {	army_experience = 150 }
+							MIN = { army_experience = 350 }
+							NZL = { army_experience = 150 }	
+							ROM = { army_experience = 100 }		
+							HUN = { army_experience = 100 }	
+							BUL = { army_experience = 100 }
+							IF = { limit = { country_exists = YUG } YUG = { army_experience = 100 } }
+							IF = { limit = { country_exists = SIA } SIA = { army_experience = 300 air_experience = 300 } }
+
+						}
+		}
+	}
+
+	focus = {
 		id = JAP_sea_national_defense_state
 
 		icon = GFX_goal_generic_military_sphere
@@ -1497,193 +1628,6 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = JAP_revisit_the_thirteen_demands
-		icon = GFX_focus_generic_treaty
-		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = -8
-		y = 1
-		relative_position_id = JAP_sea_purge_the_kodoha_faction
-
-		prerequisite = { focus = JAP_sea_purge_the_kodoha_faction focus = JAP_revere_the_emperor_destroy_the_traitors }
-
-		text = TZ_JAP_revisit_the_demands
-		cost = 3
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-			JAP_army_faction_is_not_subdued = yes
-		}
-
-		bypass = {
-			OR = {
-				has_war_with = CHI
-				has_subject = CHI
-			}
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
-
-		completion_reward = {
-			add_political_power = 25
-		}
-	}
-
-	focus = {
-		id = JAP_mongol_autonomous_state
-		icon = GFX_focus_generic_attack_mongolia
-		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = -2
-		y = 1
-		relative_position_id = JAP_strategic_offensives
-
-		prerequisite = { focus = JAP_strategic_offensives }
-
-		mutually_exclusive = {
-			focus = JAP_reorganized_national_government
-		}
-		text = TZ_JAP_north_china_administration
-		cost = 3
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-			MIN = { is_subject_of = ROOT }
-			608 = {
-				is_owned_by = ROOT
-				is_controlled_by = ROOT
-			}
-		}
-
-		bypass = { }
-
-		will_lead_to_war_with = MON
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_ANNEXATION }
-
-		completion_reward = {
-			every_owned_state = {
-				limit = {
-					is_controlled_by = ROOT
-					OR = {
-						state = 608
-						state = 621
-						state = 746
-						state = 615
-						state = 614
-						state = 622
-						state = 597
-					}
-				}
-				transfer_state_to = MIN
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_reinforce_the_beijing_garrison
-		icon = GFX_focus_JAP_reinforce_the_east_hebei_garrisons
-		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
-		x = 0
-		y = 1
-		relative_position_id = JAP_revisit_the_thirteen_demands
-
-		prerequisite = { focus = JAP_revisit_the_thirteen_demands }
-
-		text = TZ_JAP_reinforce_beijing_garrison
-		cost = 5
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-			is_subject = no
-			NOT = { is_ally_with = CHI }
-		}
-
-		bypass = {
-			OR = { has_war_with = CHI NOT = { country_exists = CHI } }
-		}
-
-		will_lead_to_war_with = CHI
-		
-		
-		
-		 
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_ANNEXATION FOCUS_FILTER_MANPOWER }
-
-		completion_reward = {
-			add_timed_idea = { idea = JAP_surprise_invasion_idea days = 245 }
-			add_war_support = 0.05
-			declare_war_on = { target = CHI type = annex_everything }
-						if = {
-							limit = {
-								has_war_with = CHI
-								MIN = {
-									is_subject_of = ROOT
-									NOT = { has_war_with = CHI }
-								}
-							}
-							MIN = {
-								add_to_war = {
-									targeted_alliance = ROOT
-									enemy = CHI
-									hostility_reason = asked_to_join
-								}
-							}
-						}
-						add_ideas = JAP_intervene_in_china_5
-
-						hidden_effect = {
-							news_event = { id = news.334 }
-
-							USA = {
-								add_political_power = 100
-								add_war_support = 0.10
-								air_experience = 300
-								army_experience = 50
-							}
-							SOV = { army_experience = 200 air_experience  = 300 }
-							GER = { air_experience  = 300 }
-							ITA = { air_experience  = 300 }
-							ENG = { army_experience = 150 }
-			                FRA = { army_experience = 150 }	
-							CAN = { army_experience = 150 }
-							NOR = { army_experience = 150 }
-							SAF = {	army_experience = 150 }
-							MON = {	army_experience = 150 }
-							RAJ = {	army_experience = 150 }
-							AST = {	army_experience = 150 }
-							MIN = { army_experience = 350 }
-							NZL = { army_experience = 150 }	
-							ROM = { army_experience = 100 }		
-							HUN = { army_experience = 100 }	
-							BUL = { army_experience = 100 }
-							IF = { limit = { country_exists = YUG } YUG = { army_experience = 100 } }
-							IF = { limit = { country_exists = SIA } SIA = { army_experience = 300 air_experience = 300 } }
-
-						}
-		}
-	}
 
 	focus = {
 		id = JAP_strategic_offensives
@@ -1771,6 +1715,65 @@ focus_tree = {
 			}
 		}
 	}
+
+	focus = {
+		id = JAP_mongol_autonomous_state
+		icon = GFX_focus_generic_attack_mongolia
+		#mutually_exclusive = { focus = JAP_the_harakiri_debate }
+		x = -2
+		y = 1
+		relative_position_id = JAP_strategic_offensives
+
+		prerequisite = { focus = JAP_strategic_offensives }
+
+		mutually_exclusive = {
+			focus = JAP_reorganized_national_government
+		}
+		text = TZ_JAP_north_china_administration
+		cost = 3
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			MIN = { is_subject_of = ROOT }
+			608 = {
+				is_owned_by = ROOT
+				is_controlled_by = ROOT
+			}
+		}
+
+		bypass = { }
+
+		will_lead_to_war_with = MON
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_ANNEXATION }
+
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					OR = {
+						state = 608
+						state = 621
+						state = 746
+						state = 615
+						state = 614
+						state = 622
+						state = 597
+					}
+				}
+				transfer_state_to = MIN
+			}
+		}
+	}
+
+
 
 	focus = {
 		id = JAP_reorganized_national_government

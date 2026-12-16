@@ -554,8 +554,6 @@ country_event = {
 	
 }
 
-
-
 # German Joint Air Research
 country_event = {
 	id = germany.78
@@ -712,18 +710,6 @@ country_event = {
 }
 
 # (Hidden)
-country_event = {
-	id = germany.112
-	
-	is_triggered_only = yes
-
-	hidden = yes
-	
-	immediate = {
-		every_other_country = {
-		}
-	}
-}
 
 country_event = {
 	id = germany.120
@@ -831,32 +817,6 @@ country_event = {
     }
 }
 add_namespace = ger_industry_choice
-  country_event = {
-    id = ger_industry_choice.1
-    title = "Deciding our industrial future."
-    desc = "To prepare for the upcoming war we must mobilize and prepare our resources. Schacht's plan is to create a huge network of factories. While Goring's plan is to quickly expand our military arms production with focus on quality of our factories."
-    picture = GFX_report_event_germany_startup
-    fire_only_once = yes
-	is_triggered_only = yes
-    option = {
-    name = "Schacht's ideas might not be suited for our plans but Furher hopefully has his own vision."
-    GER = {
-    set_country_flag = Schacht_won
-    mark_focus_tree_layout_dirty = yes
-    }
-    }
-    option = {
-    name = "Goring's 4 year plan seem to be the best choice."
-     GER = {
-    set_country_flag = Goring_won
-    mark_focus_tree_layout_dirty = yes
-    }
-
-    }
-}
-
-
-
 
 #   country_event = {
 #     id = germany.555
@@ -876,20 +836,4 @@ add_namespace = ger_industry_choice
 # 		add_threat = -8.1
 #     } }
 # }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

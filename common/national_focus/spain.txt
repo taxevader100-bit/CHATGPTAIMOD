@@ -186,6 +186,33 @@ focus_tree = {
 			}
 		}
 	
+	focus = { 
+		ai_will_do = { factor = 1 }
+		id = SPA_the_national_and_popular_army_of_spain
+		prerequisite = { focus = SPA_unify_the_nationalist_front }
+		
+		icon = GFX_goal_generic_army_doctrines
+		x = 3
+		y = 1
+		relative_position_id = SPA_unify_the_nationalist_front
+		cost = 10
+
+		available_if_capitulated = yes
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			army_experience = 10
+		173 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
 		focus = { 
 		ai_will_do = { factor = 1 }
 		id = SPA_expand_conscription
@@ -506,32 +533,6 @@ focus_tree = {
 	}
 
 
-	focus = { 
-		ai_will_do = { factor = 1 }
-		id = SPA_the_national_and_popular_army_of_spain
-		prerequisite = { focus = SPA_unify_the_nationalist_front }
-		
-		icon = GFX_goal_generic_army_doctrines
-		x = 3
-		y = 1
-		relative_position_id = SPA_unify_the_nationalist_front
-		cost = 10
-
-		available_if_capitulated = yes
-
-		search_filters = {FOCUS_FILTER_INDUSTRY}
-		completion_reward = {
-			army_experience = 10
-		173 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
 	
 		focus = { 
 		ai_will_do = { factor = 1 }
@@ -966,6 +967,40 @@ focus_tree = {
 
 	focus = { 
 		ai_will_do = { factor = 1 }
+		id = SPA_autarky
+		available = {
+		}
+		bypass = {
+		}
+		prerequisite = { focus = SPA_national_recovery }
+		
+		icon = GFX_goal_generic_oil_refinery
+		x = 2
+		y = 1
+		relative_position_id = SPA_national_recovery
+		cost = 5
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+				SPR_recovery_from_civil_war = yes
+			add_tech_bonus = {
+				name = HOL_make_use_of_our_riches
+				bonus = 1.0
+				uses = 2
+				category = excavation_tech
+			}
+			add_tech_bonus = {
+				name = HOL_expand_curacao_oil_refineries
+				bonus = 1.0
+				uses = 1
+				category = synth_resources
+			}
+		}
+	}
+
+	focus = { 
+		ai_will_do = { factor = 1 }
 		id = SPA_the_duty_to_work
 		available = {
 		
@@ -1044,39 +1079,6 @@ focus_tree = {
 	}
 
 	
-	focus = { 
-		ai_will_do = { factor = 1 }
-		id = SPA_autarky
-		available = {
-		}
-		bypass = {
-		}
-		prerequisite = { focus = SPA_national_recovery }
-		
-		icon = GFX_goal_generic_oil_refinery
-		x = 2
-		y = 1
-		relative_position_id = SPA_national_recovery
-		cost = 5
-
-		available_if_capitulated = yes
-		search_filters = {FOCUS_FILTER_RESEARCH}
-		completion_reward = {
-				SPR_recovery_from_civil_war = yes
-			add_tech_bonus = {
-				name = HOL_make_use_of_our_riches
-				bonus = 1.0
-				uses = 2
-				category = excavation_tech
-			}
-			add_tech_bonus = {
-				name = HOL_expand_curacao_oil_refineries
-				bonus = 1.0
-				uses = 1
-				category = synth_resources
-			}
-		}
-	}
 
 	focus = { 
 		ai_will_do = { factor = 1 }

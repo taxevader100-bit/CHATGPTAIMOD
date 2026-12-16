@@ -287,6 +287,155 @@ focus_tree = {
 	}
 
 	focus = {
+		id = general_rearmament_focus
+		prerequisite = { focus = limited_rearmament_focus focus = ENG_build_civs }
+		available = {
+			OR = { 
+				date > 1938.2.1
+				GER = { has_completed_focus = GER_anschluss }
+				AND = {
+					date > 1937.4.1
+					has_completed_focus = limited_rearmament_focus
+				}
+			}
+ 		}
+
+		continue_if_invalid = yes
+
+		icon = GFX_goal_generic_consumer_goods
+		x = 1
+		y = 2
+		relative_position_id = limited_rearmament_focus
+		cost = 10
+		ai_will_do = {
+			factor = 1
+		}	
+		completion_reward = {
+		
+			add_research_slot = 1
+		
+			 add_ideas =  british_austerity_idea
+            }
+		}
+
+	focus = {
+		id = air_rearmament_focus
+		prerequisite = { focus = general_rearmament_focus  }
+		icon = GFX_goal_generic_air_doctrine
+		x = 0
+		y = 1
+		relative_position_id = general_rearmament_focus
+		cost = 5
+		ai_will_do = {
+			factor = 3
+		}
+
+		bypass = {
+			custom_trigger_tooltip =  {
+				tooltip = air_focus_bypass_tt
+				NOT = {
+					any_owned_state = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+				}
+			}
+		}
+
+		complete_tooltip = {
+
+		}
+
+		completion_reward = {
+		add_tech_bonus = {
+			technology = aa_cannon_2
+			uses = 1
+			bonus = 0.5
+			}
+		
+			air_experience = 25
+			126 = {
+				set_building_level = {
+					type = air_base
+					level = 20
+					instant_build = yes
+				}
+			}
+			122 = {
+				set_building_level = {
+					type = air_base
+					level = 10
+					instant_build = yes
+				}
+			}
+			338 = {
+				set_building_level = {
+					type = air_base
+					level = 10
+					instant_build = yes
+				}
+			}
+			132 = {
+				set_building_level = {
+					type = air_base
+					level = 10
+					instant_build = yes
+				}
+			}
+			129 = {
+				set_building_level = {
+					type = air_base
+					level = 10
+					instant_build = yes
+				}
+			}
+			123	 = {
+				set_building_level = {
+					type = air_base
+					level = 10
+					instant_build = yes
+				}
+			}
+			356	 = {
+				set_building_level = {
+					type = air_base
+					level = 10
+					instant_build = yes
+				}
+			}
+			808	 = {
+				set_building_level = {
+					type = air_base
+					level = 10
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = aircraft_production_focus
+		prerequisite = { focus = air_rearmament_focus }
+		icon = GFX_goal_generic_air_production
+		x = -1
+		y = 1
+		relative_position_id = air_rearmament_focus
+		cost = 5
+		ai_will_do = {
+			factor = 3
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = {
+			air_experience = 50
+			add_ideas = british_fighter_discount
+		}
+	}
+
+	focus = {
 		id = tizard_mission_focus
 		available = {
 			SOV = { has_war_with = GER }
@@ -377,37 +526,6 @@ focus_tree = {
 		}
 	}
 	
-	focus = {
-		id = general_rearmament_focus
-		prerequisite = { focus = limited_rearmament_focus focus = ENG_build_civs }
-		available = {
-			OR = { 
-				date > 1938.2.1
-				GER = { has_completed_focus = GER_anschluss }
-				AND = {
-					date > 1937.4.1
-					has_completed_focus = limited_rearmament_focus
-				}
-			}
- 		}
-
-		continue_if_invalid = yes
-
-		icon = GFX_goal_generic_consumer_goods
-		x = 1
-		y = 2
-		relative_position_id = limited_rearmament_focus
-		cost = 10
-		ai_will_do = {
-			factor = 1
-		}	
-		completion_reward = {
-		
-			add_research_slot = 1
-		
-			 add_ideas =  british_austerity_idea
-            }
-		}
 	
 	
 	focus = {
@@ -539,102 +657,6 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = air_rearmament_focus
-		prerequisite = { focus = general_rearmament_focus  }
-		icon = GFX_goal_generic_air_doctrine
-		x = 0
-		y = 1
-		relative_position_id = general_rearmament_focus
-		cost = 5
-		ai_will_do = {
-			factor = 3
-		}
-
-		bypass = {
-			custom_trigger_tooltip =  {
-				tooltip = air_focus_bypass_tt
-				NOT = {
-					any_owned_state = {
-						free_building_slots = {
-							building = air_base
-							size > 1
-						}
-					}
-				}
-			}
-		}
-
-		complete_tooltip = {
-
-		}
-
-		completion_reward = {
-		add_tech_bonus = {
-			technology = aa_cannon_2
-			uses = 1
-			bonus = 0.5
-			}
-		
-			air_experience = 25
-			126 = {
-				set_building_level = {
-					type = air_base
-					level = 20
-					instant_build = yes
-				}
-			}
-			122 = {
-				set_building_level = {
-					type = air_base
-					level = 10
-					instant_build = yes
-				}
-			}
-			338 = {
-				set_building_level = {
-					type = air_base
-					level = 10
-					instant_build = yes
-				}
-			}
-			132 = {
-				set_building_level = {
-					type = air_base
-					level = 10
-					instant_build = yes
-				}
-			}
-			129 = {
-				set_building_level = {
-					type = air_base
-					level = 10
-					instant_build = yes
-				}
-			}
-			123	 = {
-				set_building_level = {
-					type = air_base
-					level = 10
-					instant_build = yes
-				}
-			}
-			356	 = {
-				set_building_level = {
-					type = air_base
-					level = 10
-					instant_build = yes
-				}
-			}
-			808	 = {
-				set_building_level = {
-					type = air_base
-					level = 10
-					instant_build = yes
-				}
-			}
-		}
-	}
 
 	#focus = {
 		#id = fighter_command_focus
@@ -712,25 +734,6 @@ focus_tree = {
 			#}
 		#}
 	#}
-	focus = {
-		id = aircraft_production_focus
-		prerequisite = { focus = air_rearmament_focus }
-		icon = GFX_goal_generic_air_production
-		x = -1
-		y = 1
-		relative_position_id = air_rearmament_focus
-		cost = 5
-		ai_will_do = {
-			factor = 3
-		}
-
-		available_if_capitulated = yes
-
-		completion_reward = {
-			air_experience = 50
-			add_ideas = british_fighter_discount
-		}
-	}
 	focus = {
 		id = uk_jet_focus
 		prerequisite = { focus = tizard_mission_focus }
@@ -1287,6 +1290,86 @@ focus_tree = {
 		}
 	}
 
+		focus = {
+			id = ENG_home_defence
+			prerequisite = { focus = uk_empire_focus }
+			icon = GFX_focus_generic_home_defense
+			x = -3
+			y = 1
+	
+			relative_position_id = uk_empire_focus
+			cost = 10
+			ai_will_do = {
+				factor = 1
+			}	
+			completion_reward = {
+				add_war_support = 0.1
+				# Ipswich
+				army_experience = 25
+				navy_experience = 25
+				air_experience = 25
+	
+				125 = {
+					if = {
+						limit = { is_controlled_by = ROOT }
+						#Plymouth
+						set_building_level = {
+							type = coastal_bunker
+							level = 3
+							province = 271
+							instant_build = yes
+						}
+					}
+				}
+				# Greater London Area
+				126 = {
+					if = {
+						limit = { is_controlled_by = ROOT }
+						#London
+						set_building_level = {
+							type = coastal_bunker
+							level = 3
+							province = 11374
+							instant_build = yes
+						}
+					}
+				}
+				# Sussex
+				127 = {
+					if = {
+						limit = { is_controlled_by = ROOT }
+						#Dover
+						set_building_level = {
+							type = coastal_bunker
+							level = 3
+							province = 3501
+							instant_build = yes
+						}
+						#Portsmouth
+						set_building_level = {
+							type = coastal_bunker
+							level = 5
+							province = 9458
+							instant_build = yes
+						}
+					}								
+				}
+				# Cornwall
+				123 = {
+					if = {
+						limit = { is_controlled_by = ROOT }
+						#Plymouth
+						set_building_level = {
+							type = coastal_bunker
+							level = 3
+							province = 540
+							instant_build = yes
+						}
+					}
+				}
+			}
+		}
+
 	focus = {
 		id = air_defense_focus
 		prerequisite = { focus = ENG_home_defence }
@@ -1781,85 +1864,6 @@ focus_tree = {
 
 		}
 
-		focus = {
-			id = ENG_home_defence
-			prerequisite = { focus = uk_empire_focus }
-			icon = GFX_focus_generic_home_defense
-			x = -3
-			y = 1
-	
-			relative_position_id = uk_empire_focus
-			cost = 10
-			ai_will_do = {
-				factor = 1
-			}	
-			completion_reward = {
-				add_war_support = 0.1
-				# Ipswich
-				army_experience = 25
-				navy_experience = 25
-				air_experience = 25
-	
-				125 = {
-					if = {
-						limit = { is_controlled_by = ROOT }
-						#Plymouth
-						set_building_level = {
-							type = coastal_bunker
-							level = 3
-							province = 271
-							instant_build = yes
-						}
-					}
-				}
-				# Greater London Area
-				126 = {
-					if = {
-						limit = { is_controlled_by = ROOT }
-						#London
-						set_building_level = {
-							type = coastal_bunker
-							level = 3
-							province = 11374
-							instant_build = yes
-						}
-					}
-				}
-				# Sussex
-				127 = {
-					if = {
-						limit = { is_controlled_by = ROOT }
-						#Dover
-						set_building_level = {
-							type = coastal_bunker
-							level = 3
-							province = 3501
-							instant_build = yes
-						}
-						#Portsmouth
-						set_building_level = {
-							type = coastal_bunker
-							level = 5
-							province = 9458
-							instant_build = yes
-						}
-					}								
-				}
-				# Cornwall
-				123 = {
-					if = {
-						limit = { is_controlled_by = ROOT }
-						#Plymouth
-						set_building_level = {
-							type = coastal_bunker
-							level = 3
-							province = 540
-							instant_build = yes
-						}
-					}
-				}
-			}
-		}
 
 	focus = {
 		id = ENG_blood_sweat_toil_tears

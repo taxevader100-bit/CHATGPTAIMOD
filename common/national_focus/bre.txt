@@ -325,32 +325,6 @@ focus_tree = {
 	}
 	
 	focus = {
-		id = BFE_quit_india
-		icon = GFX_goal_generic_propaganda
-		prerequisite = { focus = BFE_national_congress}
-		x = 0
-		y = 1
-		relative_position_id = BFE_national_congress
-
-		cost = 2
-
-		available = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = yes
-
-		completion_reward = {
-			add_ideas = RAJ_quit_india_movement
-			hidden_effect = {
-				news_event = { id = news.282 hours = 6 }
-			}
-		}
-	}
-	
-	focus = {
 		id = BFE_national_congress
 		icon = GFX_congress_01
 		prerequisite = { focus = BFE_india }
@@ -379,6 +353,33 @@ focus_tree = {
 			hidden_effect = { news_event = { id = news.283 hours = 12 } }
 		}
 	}
+
+	focus = {
+		id = BFE_quit_india
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = BFE_national_congress}
+		x = 0
+		y = 1
+		relative_position_id = BFE_national_congress
+
+		cost = 2
+
+		available = {
+
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_ideas = RAJ_quit_india_movement
+			hidden_effect = {
+				news_event = { id = news.282 hours = 6 }
+			}
+		}
+	}
+	
 	
 	focus = {
 		id = BFE_muslim_league

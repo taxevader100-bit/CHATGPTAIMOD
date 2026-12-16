@@ -1670,6 +1670,31 @@ focus_tree = {
 	}
 
 	focus = {
+		id = SOV_expand_aviation_institutes
+
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = SOV_expand_the_aircraft_industry focus = SOV_foster_flying_clubs }
+		x = 1
+		y = 1
+		relative_position_id = SOV_expand_the_aircraft_industry
+		cost = 2
+
+		available = {
+
+		}
+		
+		search_filters = {FOCUS_FILTER_AIR_XP}
+
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_airforce_ns_intro
+			add_to_variable = { SOV_soviet_airforce_air_accidents_factor = -0.25 tooltip = air_accidents_factor_tt }
+			add_to_variable = { SOV_soviet_airforce_air_weather_penalty = -0.1 tooltip = air_weather_penalty_tt }
+			add_to_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = 0.05 tooltip = air_training_xp_gain_factor_tt }
+			add_to_variable = { SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor = -0.15 tooltip = air_wing_xp_loss_when_killed_factor_tt }
+		}
+	}
+
+	focus = {
 		id = SOV_raskovas_aviation_group
 
 		icon = GFX_goal_generic_CAS
@@ -1758,30 +1783,6 @@ focus_tree = {
 	}
 
 
-	focus = {
-		id = SOV_expand_aviation_institutes
-
-		icon = GFX_focus_generic_military_academy
-		prerequisite = { focus = SOV_expand_the_aircraft_industry focus = SOV_foster_flying_clubs }
-		x = 1
-		y = 1
-		relative_position_id = SOV_expand_the_aircraft_industry
-		cost = 2
-
-		available = {
-
-		}
-		
-		search_filters = {FOCUS_FILTER_AIR_XP}
-
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_airforce_ns_intro
-			add_to_variable = { SOV_soviet_airforce_air_accidents_factor = -0.25 tooltip = air_accidents_factor_tt }
-			add_to_variable = { SOV_soviet_airforce_air_weather_penalty = -0.1 tooltip = air_weather_penalty_tt }
-			add_to_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = 0.05 tooltip = air_training_xp_gain_factor_tt }
-			add_to_variable = { SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor = -0.15 tooltip = air_wing_xp_loss_when_killed_factor_tt }
-		}
-	}
 
 
 ##     ## #### ##       #### ########    ###    ########  ##    ## 
@@ -2223,6 +2224,530 @@ focus_tree = {
 
 
 	focus = {
+		id = SOV_desperate_measures
+		icon = GFX_goal_generic_war_with_comintern
+		prerequisite = { focus = SOV_strengthen_the_mobilization_plan }
+		x = 0
+		y = 1
+		relative_position_id = SOV_strengthen_the_mobilization_plan
+		cost = 5
+
+		available = {
+			OR = {
+			any_enemy_country = {
+				has_war_with = SOV
+			}
+			date>1941.7.1
+			NOT = {
+				ENG = {
+					controls_state = 118
+				}
+			}
+			}
+		}
+		
+		search_filters = {}
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = SOV_desperate_measures_ns
+				days = 200
+			}
+			army_experience = 50
+			custom_effect_tooltip = SOV_desperate_measures_decisions_unlocked_tt
+			hidden_effect = {
+
+
+
+
+				add_victory_points = { province = 11225 value = 5 }
+				# Behind urals, so kuibyshev doesn't make you cap quite as quickly
+				add_victory_points = { province = 10256 value = 5 }
+				add_victory_points = { province = 9292 value = 5 }
+				add_victory_points = { province = 11375 value = 50 }
+				add_victory_points = { province = 1821 value = 5 }
+				add_victory_points = { province = 7661 value = 30 }
+				# Kuibyshev
+				251 = {
+					if = {
+						limit = { is_controlled_by = ROOT }
+						add_building_construction = {
+							type = bunker level = 4 province = 11225 instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker level = 4 province = 9243 instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker level = 4 province = 9299 instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker level = 4 province = 6275 instant_build = yes
+						}
+					}
+				}
+				400 = {
+					if = {
+						limit = { 400 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}					
+				247 = {
+					if = {
+						limit = { 247 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}					
+				250 = {
+					if = {
+						limit = { 250 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}		
+				349 = {
+					if = {
+						limit = { 349 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}		
+				353 = {
+					if = {
+						limit = { 353 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}						
+				300 = {
+					if = {
+						limit = { 300 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}		
+				256 = {
+					if = {
+						limit = { 256 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}						
+				302 = {
+					if = {
+						limit = { 302 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}				
+				264 = {
+					if = {
+						limit = { 264 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				# 264 = {
+				# 	if = {
+				# 		limit = { 264 = { is_controlled_by = ROOT } }
+				# 		add_building_construction = {
+				# 			type = infrastructure
+				# 			level = 2
+				# 			instant_build = yes
+				# 		}
+				# 	}
+				# }						
+				350 = {
+					if = {
+						limit = { 350 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}				
+				510 = {
+					if = {
+						limit = { 510 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}				
+				49 = {
+					if = {
+						limit = { 49 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				403 = {
+					if = {
+						limit = { 403 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}					
+				352 = {
+					if = {
+						limit = { 352 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 3
+							instant_build = yes
+						}
+					}
+				}				
+				# Sharya
+				# 811 = {
+				# 	if = {
+				# 		limit = { 811 = { is_controlled_by = ROOT } }
+				# 		add_building_construction = {
+				# 			type = infrastructure
+				# 			level = 1
+				# 			instant_build = yes
+				# 		}
+				# 	}
+				# }
+				399 = {
+					if = {
+						limit = { 399 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				# Buzuluk
+				# 807 = {
+				# 	if = {
+				# 		limit = { 807 = { is_controlled_by = ROOT } }
+				# 		add_building_construction = {
+				# 			type = infrastructure
+				# 			level = 6
+				# 			instant_build = yes
+				# 		}
+				# 	}
+				# }
+				399 = {
+					if = {
+						limit = { 399 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				400 = {
+					if = {
+						limit = { 400 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				301 = {
+					if = {
+						limit = { 301 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				508 = {
+					if = {
+						limit = { 508 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				407 = {
+					if = {
+						limit = { 407 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				406 = {
+					if = {
+						limit = { 406 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 4
+							instant_build = yes
+						}
+					}
+				}
+				587 = {
+					if = {
+						limit = { 587 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 3
+							instant_build = yes
+						}
+					}
+				}
+				584 = {
+					if = {
+						limit = { 584 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				251 = {
+					if = {
+						limit = { 251 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 5
+							instant_build = yes
+						}
+					}
+				}
+				512 = {
+					if = {
+						limit = { 512 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				348 = {
+					if = {
+						limit = { 348 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				401 = {
+					if = {
+						limit = { 401 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 3
+							instant_build = yes
+						}
+					}
+				}
+				652 = {
+					if = {
+						limit = { 652 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 3
+							instant_build = yes
+						}
+					}
+				}
+				239 = {
+					if = {
+						limit = { 239 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				249 = {
+					if = {
+						limit = { 249 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				256 = {
+					if = {
+						limit = { 256 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				250 = {
+					if = {
+						limit = { 250 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				351 = {
+					if = {
+						limit = { 351 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				255 = {
+					if = {
+						limit = { 255 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				352 = {
+					if = {
+						limit = { 352 = { is_controlled_by = ROOT } }
+						add_building_construction = {
+							type = infrastructure
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = SOV_desperate_measures_decisions_unlocked_tt
+		}
+	}
+
+	focus = {
+		id = SOV_lessons_of_war
+		text = "Lessons of War"
+		icon = GFX_focus_generic_join_comintern
+		prerequisite = { focus = SOV_winter_offensive }
+		x = 0
+		y = 8
+		relative_position_id = SOV_desperate_measures
+		cost = 2
+
+		available = {
+			date>1943.1.1
+			has_completed_focus = SOV_military_reorganization
+		}
+		
+		search_filters = {FOCUS_FILTER_ARMY_XP}
+
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_barb_debuff_ns_intro
+			add_to_variable = { SOV_barb_debuff_air_superiority_efficiency = 0.175 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { SOV_barb_debuff_army_bonus_air_superiority_factor = 0.05 tooltip = army_bonus_air_superiority_factor_tt }
+			add_to_variable = { SOV_barb_debuff_air_intercept_efficiency = 0.15 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { SOV_barb_debuff_enemy_army_bonus_air_superiority_factor = -0.175 tooltip = enemy_army_bonus_air_superiority_factor_tt }
+			add_to_variable = { SOV_barb_debuff_army_org_factor = 0.1 tooltip = army_org_factor_tt }
+			add_to_variable = { SOV_barb_debuff_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = SOV_modify_airforce_ns_intro
+			add_to_variable = { SOV_soviet_airforce_air_night_penalty = -0.1 tooltip = air_night_penalty_tt }
+			add_to_variable = { SOV_soviet_airforce_air_mission_efficiency = 0.1 tooltip = air_mission_efficiency_tt }
+			add_to_variable = { SOV_soviet_airforce_air_cas_present_factor = 0.1 tooltip = air_cas_present_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			hidden_effect = {
+				if = { limit = { has_idea = ivan_konev } remove_ideas = ivan_konev }
+				add_ideas = konstantin_rokossovsky
+			}
+
+			hidden_effect = {
+				set_technology = { masterful_blitz = 1 popup = no }
+			}
+			custom_effect_tooltip = SOV_the_glory_of_the_red_army_masterful_blitz_tactic_tt
+			custom_effect_tooltip = SOV_masterful_blitz_change
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = SOV_war_for_communism_generals
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { SOV_the_red_army_experience_gain_army_factor = 0.1 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { SOV_the_red_army_experience_loss_factor = -0.25 tooltip = experience_loss_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			unlock_decision_tooltip = SOV_order_227
+			custom_effect_tooltip = SOV_lessons_of_war_unlock_military_operations_tt
+
+			custom_effect_tooltip = SOV_lessons_of_war_cowed_trait_tt
+			hidden_effect = {
+				every_army_leader = {
+					limit = {
+						has_trait = trait_SOV_cowed_by_stalin_army
+					}
+					remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_army
+				}
+				every_navy_leader = {
+					limit = {
+						has_trait = trait_SOV_cowed_by_stalin_navy
+					}
+					remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_navy
+				}
+			}
+		}
+	}
+
+	focus = {
 		id = SOV_soviet_atomic_bomb_project
 		icon = GFX_focus_wonderweapons
 		prerequisite = { focus = SOV_lessons_of_war }
@@ -2270,6 +2795,38 @@ focus_tree = {
 			activate_mission = SOV_TZ_relocate_industry_mil
 			activate_mission = SOV_TZ_relocate_industry_civ
 			}
+		}
+	}
+
+	focus = {
+		id = SOV_winter_offensive
+		icon = GFX_focus_SOV_organization_centralization_discipline
+		prerequisite = { focus = SOV_Siberian_troops }
+		x = 0
+		y = 6
+		relative_position_id = SOV_desperate_measures
+		cost = 0.2
+
+		available = {
+			date>1941.11.1
+			date<1942.3.1
+		}
+		bypass = {
+			date>1942.3.1
+		}
+		
+		search_filters = {FOCUS_FILTER_ARMY_XP}
+
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_barb_debuff_ns_intro
+			add_to_variable = { SOV_barb_debuff_air_superiority_efficiency = 0.1 tooltip = air_superiority_efficiency_tt }
+			add_to_variable = { SOV_barb_debuff_army_bonus_air_superiority_factor = 0.025 tooltip = army_bonus_air_superiority_factor_tt }
+			add_to_variable = { SOV_barb_debuff_air_intercept_efficiency = 0.1 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { SOV_barb_debuff_enemy_army_bonus_air_superiority_factor = -0.075 tooltip = enemy_army_bonus_air_superiority_factor_tt }
+			add_to_variable = { SOV_barb_debuff_army_org_factor = 0.1 tooltip = army_org_factor_tt }
+			add_to_variable = { SOV_barb_debuff_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_timed_idea = { idea = SOV_winter_offensive days = 60 }
 		}
 	}
 
@@ -2910,454 +3467,6 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = SOV_desperate_measures
-		icon = GFX_goal_generic_war_with_comintern
-		prerequisite = { focus = SOV_strengthen_the_mobilization_plan }
-		x = 0
-		y = 1
-		relative_position_id = SOV_strengthen_the_mobilization_plan
-		cost = 5
-
-		available = {
-			OR = {
-			any_enemy_country = {
-				has_war_with = SOV
-			}
-			date>1941.7.1
-			NOT = {
-				ENG = {
-					controls_state = 118
-				}
-			}
-			}
-		}
-		
-		search_filters = {}
-
-		completion_reward = {
-			add_timed_idea = {
-				idea = SOV_desperate_measures_ns
-				days = 200
-			}
-			army_experience = 50
-			custom_effect_tooltip = SOV_desperate_measures_decisions_unlocked_tt
-			hidden_effect = {
-
-
-
-
-				add_victory_points = { province = 11225 value = 5 }
-				# Behind urals, so kuibyshev doesn't make you cap quite as quickly
-				add_victory_points = { province = 10256 value = 5 }
-				add_victory_points = { province = 9292 value = 5 }
-				add_victory_points = { province = 11375 value = 50 }
-				add_victory_points = { province = 1821 value = 5 }
-				add_victory_points = { province = 7661 value = 30 }
-				# Kuibyshev
-				251 = {
-					if = {
-						limit = { is_controlled_by = ROOT }
-						add_building_construction = {
-							type = bunker level = 4 province = 11225 instant_build = yes
-						}
-						add_building_construction = {
-							type = bunker level = 4 province = 9243 instant_build = yes
-						}
-						add_building_construction = {
-							type = bunker level = 4 province = 9299 instant_build = yes
-						}
-						add_building_construction = {
-							type = bunker level = 4 province = 6275 instant_build = yes
-						}
-					}
-				}
-				400 = {
-					if = {
-						limit = { 400 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}					
-				247 = {
-					if = {
-						limit = { 247 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}					
-				250 = {
-					if = {
-						limit = { 250 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}		
-				349 = {
-					if = {
-						limit = { 349 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}		
-				353 = {
-					if = {
-						limit = { 353 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}						
-				300 = {
-					if = {
-						limit = { 300 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}		
-				256 = {
-					if = {
-						limit = { 256 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}						
-				302 = {
-					if = {
-						limit = { 302 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}				
-				264 = {
-					if = {
-						limit = { 264 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				# 264 = {
-				# 	if = {
-				# 		limit = { 264 = { is_controlled_by = ROOT } }
-				# 		add_building_construction = {
-				# 			type = infrastructure
-				# 			level = 2
-				# 			instant_build = yes
-				# 		}
-				# 	}
-				# }						
-				350 = {
-					if = {
-						limit = { 350 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}				
-				510 = {
-					if = {
-						limit = { 510 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}				
-				49 = {
-					if = {
-						limit = { 49 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				403 = {
-					if = {
-						limit = { 403 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}					
-				352 = {
-					if = {
-						limit = { 352 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 3
-							instant_build = yes
-						}
-					}
-				}				
-				# Sharya
-				# 811 = {
-				# 	if = {
-				# 		limit = { 811 = { is_controlled_by = ROOT } }
-				# 		add_building_construction = {
-				# 			type = infrastructure
-				# 			level = 1
-				# 			instant_build = yes
-				# 		}
-				# 	}
-				# }
-				399 = {
-					if = {
-						limit = { 399 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}
-				# Buzuluk
-				# 807 = {
-				# 	if = {
-				# 		limit = { 807 = { is_controlled_by = ROOT } }
-				# 		add_building_construction = {
-				# 			type = infrastructure
-				# 			level = 6
-				# 			instant_build = yes
-				# 		}
-				# 	}
-				# }
-				399 = {
-					if = {
-						limit = { 399 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}
-				400 = {
-					if = {
-						limit = { 400 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}
-				301 = {
-					if = {
-						limit = { 301 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				508 = {
-					if = {
-						limit = { 508 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				407 = {
-					if = {
-						limit = { 407 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
-				}
-				406 = {
-					if = {
-						limit = { 406 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 4
-							instant_build = yes
-						}
-					}
-				}
-				587 = {
-					if = {
-						limit = { 587 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 3
-							instant_build = yes
-						}
-					}
-				}
-				584 = {
-					if = {
-						limit = { 584 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				251 = {
-					if = {
-						limit = { 251 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 5
-							instant_build = yes
-						}
-					}
-				}
-				512 = {
-					if = {
-						limit = { 512 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				348 = {
-					if = {
-						limit = { 348 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				401 = {
-					if = {
-						limit = { 401 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 3
-							instant_build = yes
-						}
-					}
-				}
-				652 = {
-					if = {
-						limit = { 652 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 3
-							instant_build = yes
-						}
-					}
-				}
-				239 = {
-					if = {
-						limit = { 239 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				249 = {
-					if = {
-						limit = { 249 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				256 = {
-					if = {
-						limit = { 256 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				250 = {
-					if = {
-						limit = { 250 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				351 = {
-					if = {
-						limit = { 351 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				255 = {
-					if = {
-						limit = { 255 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-				352 = {
-					if = {
-						limit = { 352 = { is_controlled_by = ROOT } }
-						add_building_construction = {
-							type = infrastructure
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
-			}
-			custom_effect_tooltip = SOV_desperate_measures_decisions_unlocked_tt
-		}
-	}
 
 	focus = {
 		id = SOV_Siberian_troops
@@ -3551,111 +3660,6 @@ focus_tree = {
 						division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
 						owner = SOV
 					}
-				}
-			}
-		}
-	}
-	focus = {
-		id = SOV_winter_offensive
-		icon = GFX_focus_SOV_organization_centralization_discipline
-		prerequisite = { focus = SOV_Siberian_troops }
-		x = 0
-		y = 6
-		relative_position_id = SOV_desperate_measures
-		cost = 0.2
-
-		available = {
-			date>1941.11.1
-			date<1942.3.1
-		}
-		bypass = {
-			date>1942.3.1
-		}
-		
-		search_filters = {FOCUS_FILTER_ARMY_XP}
-
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_barb_debuff_ns_intro
-			add_to_variable = { SOV_barb_debuff_air_superiority_efficiency = 0.1 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { SOV_barb_debuff_army_bonus_air_superiority_factor = 0.025 tooltip = army_bonus_air_superiority_factor_tt }
-			add_to_variable = { SOV_barb_debuff_air_intercept_efficiency = 0.1 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { SOV_barb_debuff_enemy_army_bonus_air_superiority_factor = -0.075 tooltip = enemy_army_bonus_air_superiority_factor_tt }
-			add_to_variable = { SOV_barb_debuff_army_org_factor = 0.1 tooltip = army_org_factor_tt }
-			add_to_variable = { SOV_barb_debuff_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_timed_idea = { idea = SOV_winter_offensive days = 60 }
-		}
-	}
-	focus = {
-		id = SOV_lessons_of_war
-		text = "Lessons of War"
-		icon = GFX_focus_generic_join_comintern
-		prerequisite = { focus = SOV_winter_offensive }
-		x = 0
-		y = 8
-		relative_position_id = SOV_desperate_measures
-		cost = 2
-
-		available = {
-			date>1943.1.1
-			has_completed_focus = SOV_military_reorganization
-		}
-		
-		search_filters = {FOCUS_FILTER_ARMY_XP}
-
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_barb_debuff_ns_intro
-			add_to_variable = { SOV_barb_debuff_air_superiority_efficiency = 0.175 tooltip = air_superiority_efficiency_tt }
-			add_to_variable = { SOV_barb_debuff_army_bonus_air_superiority_factor = 0.05 tooltip = army_bonus_air_superiority_factor_tt }
-			add_to_variable = { SOV_barb_debuff_air_intercept_efficiency = 0.15 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { SOV_barb_debuff_enemy_army_bonus_air_superiority_factor = -0.175 tooltip = enemy_army_bonus_air_superiority_factor_tt }
-			add_to_variable = { SOV_barb_debuff_army_org_factor = 0.1 tooltip = army_org_factor_tt }
-			add_to_variable = { SOV_barb_debuff_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			custom_effect_tooltip = SOV_modify_airforce_ns_intro
-			add_to_variable = { SOV_soviet_airforce_air_night_penalty = -0.1 tooltip = air_night_penalty_tt }
-			add_to_variable = { SOV_soviet_airforce_air_mission_efficiency = 0.1 tooltip = air_mission_efficiency_tt }
-			add_to_variable = { SOV_soviet_airforce_air_cas_present_factor = 0.1 tooltip = air_cas_present_factor_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			hidden_effect = {
-				if = { limit = { has_idea = ivan_konev } remove_ideas = ivan_konev }
-				add_ideas = konstantin_rokossovsky
-			}
-
-			hidden_effect = {
-				set_technology = { masterful_blitz = 1 popup = no }
-			}
-			custom_effect_tooltip = SOV_the_glory_of_the_red_army_masterful_blitz_tactic_tt
-			custom_effect_tooltip = SOV_masterful_blitz_change
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			custom_effect_tooltip = SOV_war_for_communism_generals
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
-			add_to_variable = { SOV_the_red_army_experience_gain_army_factor = 0.1 tooltip = experience_gain_army_factor_tt }
-			add_to_variable = { SOV_the_red_army_experience_loss_factor = -0.25 tooltip = experience_loss_factor_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			unlock_decision_tooltip = SOV_order_227
-			custom_effect_tooltip = SOV_lessons_of_war_unlock_military_operations_tt
-
-			custom_effect_tooltip = SOV_lessons_of_war_cowed_trait_tt
-			hidden_effect = {
-				every_army_leader = {
-					limit = {
-						has_trait = trait_SOV_cowed_by_stalin_army
-					}
-					remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_army
-				}
-				every_navy_leader = {
-					limit = {
-						has_trait = trait_SOV_cowed_by_stalin_navy
-					}
-					remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_navy
 				}
 			}
 		}
@@ -4402,33 +4406,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_the_workers_dictatorship
-		icon = GFX_focus_spr_masters_of_our_own_fate
-		prerequisite = { focus = SOV_organization_centralization_discipline }
-		x = 1
-		y = 1
-		relative_position_id = SOV_organization_centralization_discipline
-		cost = 5
-
-		available = {
-
-		}
-		
-		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
-
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_the_politburo_ns_intro
-			add_to_variable = { SOV_the_politburo_political_power_factor = 0.05 tooltip = political_power_factor_tt }
-			add_to_variable = { SOV_the_politburo_max_surrender_limit_offset = 0.05 tooltip = max_surrender_limit_offset_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			add_political_power = 50
-
-			SOV_paranoia_low_decrease_effect = yes
-		}
-	}
-
-	focus = {
 		id = SOV_organization_centralization_discipline
 		icon = GFX_focus_SOV_organization_centralization_discipline
 		prerequisite = { focus = SOV_the_collectivization_process }
@@ -4462,6 +4439,34 @@ focus_tree = {
 			SOV_paranoia_medium_decrease_effect = yes
 		}
 	}
+
+	focus = {
+		id = SOV_the_workers_dictatorship
+		icon = GFX_focus_spr_masters_of_our_own_fate
+		prerequisite = { focus = SOV_organization_centralization_discipline }
+		x = 1
+		y = 1
+		relative_position_id = SOV_organization_centralization_discipline
+		cost = 5
+
+		available = {
+
+		}
+		
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_politburo_ns_intro
+			add_to_variable = { SOV_the_politburo_political_power_factor = 0.05 tooltip = political_power_factor_tt }
+			add_to_variable = { SOV_the_politburo_max_surrender_limit_offset = 0.05 tooltip = max_surrender_limit_offset_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_political_power = 50
+
+			SOV_paranoia_low_decrease_effect = yes
+		}
+	}
+
 
 	focus = {
 		id = SOV_the_military_conspiracy

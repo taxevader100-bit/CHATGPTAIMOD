@@ -179,14 +179,6 @@ ideas = {
 			}
 		}
 		
-		SWI_spirit_of_saint_bernard_idea = {
-			picture = SWI_spirit_of_saint_bernard
-			allowed = { always = no }
-			removal_cost = -1
-			modifier = {
-				experience_loss_factor = -0.10
-			}
-		}
 		
 		CZE_arms_industry = {
 			picture = man_five_year_plan_industry
@@ -536,85 +528,9 @@ ideas = {
 			}
 		}
 
-		GER_triumph_britain_idea = {
-			
-			allowed = {
-				always = no
-			}
-
-			picture = generic_manpower_bonus
-			
-			removal_cost = -1
 	
-			modifier = {
-				production_speed_dockyard_factor = 0.15
-				industrial_capacity_dockyard = 0.05
-				production_factory_efficiency_gain_factor = 0.05
-				naval_doctrine_cost_factor = -0.09
-			}
-			research_bonus = {
-				naval_equipment = 0.1
-			}				
-		}	
-	
-		ENG_triumph_sealion_idea = {
-		
-			picture = chi_war_of_resistance	
-			
-			allowed = { 
-				always = no 
-			}
-			
-			removal_cost = -1 
-			
-			modifier = { 
-				stability_factor = 0.025
-				army_morale_factor = 0.05
-				production_factory_efficiency_gain_factor = 40
-				industry_repair_factor = 4
-			}
-		}		
-	
-		AXIS_fail_sealion_idea = {
-		
-			picture = chi_war_of_resistance	
-			
-			allowed = { 
-				always = no 
-			}
-			
-			removal_cost = -1 
-			
-			modifier = { 
-				army_morale_factor = -0.025
-				industrial_capacity_factory = -0.025
-				industrial_capacity_dockyard = -0.025
-			}
-		}
-
-		allies_defeat_in_egypt = {
-			picture = HUN_treaty_of_triannon
-			allowed = {
-				always = no
-			}
-
-			cancel={
-				446={is_controlled_by_ROOT_or_ally = yes}
-				447={is_controlled_by_ROOT_or_ally = yes}
-			}
-			
-			
-			removal_cost = -1
 	
 
-			modifier = {
-				heat_attrition_factor = -0.50
-				acclimatization_hot_climate_gain_factor = 1.0
-				dig_in_speed = 0.20
-				army_speed_factor = 0.05
-				army_morale_factor = 0.05
-			}
-		}
 
 		ALLIES_AST_capitulated_idea = { 
 		
@@ -633,22 +549,6 @@ ideas = {
 		}
 		
 		
-		ALLIES_NZL_capitulated_idea = { 
-		
-			picture = chi_war_of_resistance	
-			
-			allowed = { 
-				always = no 
-			}
-			
-			removal_cost = -1 
-			
-			modifier = { 
-				stability_factor = -0.025
-				war_support_factor = -0.025
-				industrial_capacity_factory = -0.025
-			}
-		}
 
 		ALLIES_RAJ_capitulated_idea = { 
 		
@@ -716,25 +616,6 @@ ideas = {
 			}
 		}
 
-		axis_lack_of_winter_equip = { 
-			
-			allowed = { 
-				always = no 
-			}
-			
-			cancel = {
-				GER = {
-					has_war_with = SOV 
-				}
-			}
-			removal_cost = -1 
-			
-			picture = scuffed_acclim
-			
-			modifier = { 
-				acclimatization_cold_climate_gain_factor = -0.75 
-			}
-		}
 
 		empty_barb_speed = {
 			picture = HUN_treaty_of_triannon
@@ -1233,40 +1114,6 @@ ideas = {
 			}
 		}
 
-		comintern_closed_eco_trade = {
-			allowed = { always = no }
-	
-				allowed_civil_war = {
-					NOT = {
-						has_government = democratic
-					}
-				}
-				
-				picture = generic_production_bonus
-				
-				removal_cost = -1
-		
-				targeted_modifier = {
-					tag = HUN
-					extra_trade_to_target_factor = 1.0
-					trade_cost_for_target_factor = -0.6
-				}
-				targeted_modifier = {
-					tag = ROM
-					extra_trade_to_target_factor = 1.0
-					trade_cost_for_target_factor = -0.6
-				}
-				targeted_modifier = {
-					tag = BUL
-					extra_trade_to_target_factor = 1.0
-					trade_cost_for_target_factor = -0.6
-				}
-				targeted_modifier = {
-					tag = YUG
-					extra_trade_to_target_factor = 1.0
-					trade_cost_for_target_factor = -0.6
-				}
-		}
 
 		cold_war_timer = {
 			picture = HUN_treaty_of_triannon
@@ -1280,17 +1127,6 @@ ideas = {
 			}
 		}
 
-		allied_no_surrender = {
-			picture = HUN_treaty_of_triannon
-			allowed = {
-				always = no
-			}
-			
-			removal_cost = -1
-
-			modifier = {
-			}
-		}
 
 		GER_triumph_dday_idea = { 
 		

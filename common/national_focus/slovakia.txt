@@ -157,6 +157,86 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = SLO_nation_reborn
+		icon = GFX_focus_ITA_generic_fascist_workers
+		x = 18
+		y = 0
+		text = "Nation Reborn"
+		cost = 5
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+		GER = {
+				has_completed_focus = GER_end_of_czechoslovakia
+				}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_stability = 0.2
+			add_research_slot = 1
+			70 = {
+				add_extra_state_shared_building_slots = 6
+				
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				
+				add_building_construction = {
+					type = industrial_complex
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SLO_german_advisors
+		prerequisite = {focus = SLO_nation_reborn}
+		mutually_exclusive = {focus = SLO_slovakian_goverment}
+		icon = GFX_focus_SWI_fortify_border_with_germany
+		relative_position_id = SLO_nation_reborn
+		x = -4
+		y = 1
+		text = "German Advisors"
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_political_power = -100
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
 		id = SLO_university_of_bratislava
 		icon = GFX_focus_research2
 		x = -1
@@ -237,37 +317,6 @@ focus_tree = {
 			}
 		}
 	}
-		focus = {
-		id = Czech_small_arms
-		icon = GFX_goal_generic_army_artillery
-		x = 0
-		y = 1
-		relative_position_id = Czech_tanks
-		prerequisite = {focus = Czech_tanks}
-		cost = 10
-		text = "Czech Howitzers"
-		ai_will_do = {
-			factor = 4
-		}
-
-		available = {
-			NOT = {
-				
-			}
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 8000 producer = CZE }
-		}
-	}
 	focus = {
 		id = Czech_tanks
 		icon = GFX_focus_ITA_ferrea_mole_ferreo_cuore
@@ -337,6 +386,38 @@ focus_tree = {
 					custom_effect_tooltip = SLO_Czech_mediums_tt
 			}
 		}
+
+		focus = {
+		id = Czech_small_arms
+		icon = GFX_goal_generic_army_artillery
+		x = 0
+		y = 1
+		relative_position_id = Czech_tanks
+		prerequisite = {focus = Czech_tanks}
+		cost = 10
+		text = "Czech Howitzers"
+		ai_will_do = {
+			factor = 4
+		}
+
+		available = {
+			NOT = {
+				
+			}
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 8000 producer = CZE }
+		}
+	}
 	focus = {
 		id = Slovak_small_arms
 		icon = GFX_focus_ETH_freedom_at_gunpoint
@@ -410,6 +491,49 @@ focus_tree = {
 			add_ideas = ROM_local_development 
 		}
 	}
+	focus = {
+		id = SLO_give_up_carapthia
+		prerequisite = {focus = SLO_german_investments}
+		prerequisite = {FOCUS = SLO_german_Porsche}
+		icon = GFX_focus_hun_assassinate_horthy
+		relative_position_id = SLO_german_advisors
+		x = 2
+		y = 2
+
+		cost = 10
+
+		ai_will_do = {
+			factor = 4
+		}
+		text = "Surrender Carpathia"
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			70 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			HUN = {
+				transfer_state = 73
+			}
+			add_stability = -0.1
+		}
+	}
+
 	focus = {
 		id = SLO_promote_military
 		icon = GFX_goal_rhineland
@@ -496,84 +620,6 @@ focus_tree = {
 
 ### main tree after germany annexes czechoslovakia
 	focus = {
-		id = SLO_nation_reborn
-		icon = GFX_focus_ITA_generic_fascist_workers
-		x = 18
-		y = 0
-		text = "Nation Reborn"
-		cost = 5
-
-		ai_will_do = {
-			factor = 4
-		}
-
-		available = {
-		GER = {
-				has_completed_focus = GER_end_of_czechoslovakia
-				}
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			add_stability = 0.2
-			add_research_slot = 1
-			70 = {
-				add_extra_state_shared_building_slots = 6
-				
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-				
-				add_building_construction = {
-					type = industrial_complex
-					level = 4
-					instant_build = yes
-				}
-			}
-		}
-	}
-	focus = {
-		id = SLO_german_advisors
-		prerequisite = {focus = SLO_nation_reborn}
-		mutually_exclusive = {focus = SLO_slovakian_goverment}
-		icon = GFX_focus_SWI_fortify_border_with_germany
-		relative_position_id = SLO_nation_reborn
-		x = -4
-		y = 1
-		text = "German Advisors"
-		cost = 10
-
-		ai_will_do = {
-			factor = 4
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			add_political_power = -100
-			add_stability = -0.05
-		}
-	}
-	focus = {
 		id = SLO_german_investments
 		prerequisite = {focus = SLO_german_advisors focus = SLO_slovakian_goverment}
 		icon = GFX_focus_generic_tank_production
@@ -626,48 +672,6 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-		}
-	}
-	focus = {
-		id = SLO_give_up_carapthia
-		prerequisite = {focus = SLO_german_investments}
-		prerequisite = {FOCUS = SLO_german_Porsche}
-		icon = GFX_focus_hun_assassinate_horthy
-		relative_position_id = SLO_german_advisors
-		x = 2
-		y = 2
-
-		cost = 10
-
-		ai_will_do = {
-			factor = 4
-		}
-		text = "Surrender Carpathia"
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			70 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-			HUN = {
-				transfer_state = 73
-			}
-			add_stability = -0.1
 		}
 	}
 	focus = {

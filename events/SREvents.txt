@@ -396,24 +396,6 @@ country_event = {
 }
 ###########################################################################3
 # Russian Mud Events #
-country_event = {
-	id = srevents.800 #spring mud
-	title = "Spring Mud Season"
-	desc = "The Spring Mud Season has begun!"
-	picture = GFX_report_event_german_italian_pact
-	hidden = yes 
-	fire_only_once = no
-	is_triggered_only = yes
-
-	immediate = {
-		news_event = { id = news.401 hours = 1 }
-	}
-	
-	option = {
-		every_state = { limit = { is_core_of = SOV } add_province_modifier = { static_modifiers = { mud_simulator } province = { all_provinces = yes }  } }
-		SWE = { country_event = { id = srevents.801 days = 40 } }
-	}
-}
 news_event = {
 	id = news.401
 	title = "Spring Mud Season"
@@ -426,26 +408,6 @@ news_event = {
 
 	option = {
 		name = news.401.a
-	}
-}
-country_event = {
-	id = srevents.802 #fall mud
-	title = "Fall Mud Season"
-	desc = news.402.d
-	picture = GFX_report_event_german_italian_pact
- 
-	fire_only_once = no
-	is_triggered_only = yes
-	hidden = yes
-
-	immediate = {
-		news_event = { id = news.402 hours = 1 }
-	}
- 
-	
-	option = {
-		every_state = { limit = { is_core_of = SOV } add_province_modifier = { static_modifiers = { mud_simulator } province = { all_provinces = yes }  } }
-		SWE = { country_event = { id = srevents.801 days = 40 } }
 	}
 }
 news_event = {

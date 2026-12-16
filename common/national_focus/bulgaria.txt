@@ -96,6 +96,97 @@ focus_tree = {
 	}
 	
 	focus = {
+		id = BUL_negotiate_bulgarian_rearmament
+
+		prerequisite = { focus = BUL_acquire_modern_tools }
+		icon = GFX_focus_generic_combined_arms
+		relative_position_id = BUL_acquire_modern_tools
+		x = 1
+		y = 1
+		cost = 5
+
+		bypass = {
+			hidden_trigger = {
+				NOT = { has_idea = BUL_army_restrictions }
+			}
+		}
+
+		available = {
+
+		}
+		
+		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER}
+		completion_reward = {
+			remove_ideas = BUL_army_restrictions
+			set_technology = { bicycle_infantry = 1 }
+		}
+	}
+
+	focus = {
+		id = BUL_darzhavna_voenna_fabrika
+
+		prerequisite = { focus = BUL_negotiate_bulgarian_rearmament }
+		icon = GFX_goal_generic_construct_mil_factory
+		relative_position_id = BUL_negotiate_bulgarian_rearmament
+		x = -2
+		y = 1
+		cost = 10
+
+		available = {
+			212 = {
+				is_owned_by = BUL
+			}
+		}
+		
+		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			212 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			mio:BUL_dar_organization = {
+					add_mio_size = 2
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_found_dvf_sopot
+
+		prerequisite = { focus = BUL_darzhavna_voenna_fabrika }
+		icon = GFX_goal_generic_army_artillery
+		relative_position_id = BUL_darzhavna_voenna_fabrika
+		x = 0
+		y = 1
+		cost = 10
+
+		available = {
+			212 = {
+				is_owned_by = BUL
+			}
+		}
+		
+		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			212 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			mio:BUL_dvf_organization = {
+					add_mio_size = 2
+			}
+		}
+	}
+
+	focus = {
 		id = BUL_artillery_modernization
 		icon = GFX_goal_generic_army_artillery2
 		prerequisite = { focus = BUL_expand_the_tobacco_industry }
@@ -342,32 +433,6 @@ focus_tree = {
 	############## ARMY CUM ####################
 	############################################
 	
-	focus = {
-		id = BUL_negotiate_bulgarian_rearmament
-
-		prerequisite = { focus = BUL_acquire_modern_tools }
-		icon = GFX_focus_generic_combined_arms
-		relative_position_id = BUL_acquire_modern_tools
-		x = 1
-		y = 1
-		cost = 5
-
-		bypass = {
-			hidden_trigger = {
-				NOT = { has_idea = BUL_army_restrictions }
-			}
-		}
-
-		available = {
-
-		}
-		
-		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER}
-		completion_reward = {
-			remove_ideas = BUL_army_restrictions
-			set_technology = { bicycle_infantry = 1 }
-		}
-	}
 
 	focus = {
 		id = BUL_reorganize_the_military_industry
@@ -511,67 +576,25 @@ focus_tree = {
 		}
 	}
 	
+
+
 	focus = {
-		id = BUL_darzhavna_voenna_fabrika
+		id = BUL_national_military_academy
 
 		prerequisite = { focus = BUL_negotiate_bulgarian_rearmament }
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_generic_military_academy
 		relative_position_id = BUL_negotiate_bulgarian_rearmament
-		x = -2
+		x = 4
 		y = 1
-		cost = 10
+		cost = 5
 
 		available = {
-			212 = {
-				is_owned_by = BUL
-			}
+
 		}
 		
-		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
+		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			212 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-			mio:BUL_dar_organization = {
-					add_mio_size = 2
-			}
-		}
-	}
-
-	focus = {
-		id = BUL_found_dvf_sopot
-
-		prerequisite = { focus = BUL_darzhavna_voenna_fabrika }
-		icon = GFX_goal_generic_army_artillery
-		relative_position_id = BUL_darzhavna_voenna_fabrika
-		x = 0
-		y = 1
-		cost = 10
-
-		available = {
-			212 = {
-				is_owned_by = BUL
-			}
-		}
-		
-		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
-		completion_reward = {
-			212 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-			mio:BUL_dvf_organization = {
-					add_mio_size = 2
-			}
+			army_experience = 200
 		}
 	}
 
@@ -618,25 +641,6 @@ focus_tree = {
 		}
 	}
 	
-	focus = {
-		id = BUL_national_military_academy
-
-		prerequisite = { focus = BUL_negotiate_bulgarian_rearmament }
-		icon = GFX_focus_generic_military_academy
-		relative_position_id = BUL_negotiate_bulgarian_rearmament
-		x = 4
-		y = 1
-		cost = 5
-
-		available = {
-
-		}
-		
-		search_filters = {FOCUS_FILTER_RESEARCH}
-		completion_reward = {
-			army_experience = 200
-		}
-	}
 
 
 
