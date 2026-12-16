@@ -514,7 +514,6 @@ focus_tree = {
 		text = "Africa Taken"
 		icon = GFX_focus_ITA_mare_nostrum
 		prerequisite = { focus = GER_A_Stable_Economy }
-		x = 0
 		x = 1
 		y = 1
 		relative_position_id = GER_A_Stable_Economy
@@ -631,6 +630,7 @@ focus_tree = {
 		}
 		x = 2
 		y = 2
+		relative_position_id = GER_fall_gelb
 		cost = 5
 		ai_will_do = {
 			factor = 12
@@ -737,6 +737,7 @@ focus_tree = {
 		text = "Seize Swiss Gold"
 		x = 3
 		y = 1
+		relative_position_id = GER_fall_gelb
 
 		cost = 5
 
@@ -1152,6 +1153,7 @@ focus_tree = {
 		prerequisite = { focus = GER_integrate_war_economies }
 		x = 0
 		y = 1
+		relative_position_id = GER_integrate_war_economies
 		cost = 10
 		ai_will_do = {
 			factor = 4
@@ -1180,6 +1182,7 @@ focus_tree = {
 		prerequisite = { focus = GER_establish_the_Einheitspakt }
 		x = 0
 		y = 1
+		relative_position_id = GER_establish_the_Einheitspakt
 		cost = 10
 		ai_will_do = {
 			factor = 4
@@ -1675,6 +1678,7 @@ focus_tree = {
 		prerequisite = { focus = GER_army_innovation }
 		x = 0
 		y = 2
+		relative_position_id = GER_army_innovation
 		cost = 2
 		ai_will_do = {
 			factor = 1
@@ -2204,7 +2208,8 @@ focus_tree = {
 		custom_effect_tooltip = anschluss_mefo_bills_double_reduction
 		add_to_variable = { var = GER_mefo_bill_counter value = -10 }
 		hidden_effect = {
-			news_event = { hours = 6 id = news.36 }
+			set_temp_variable = { tz_gdu_super_card = 1 }
+			tz_gdu_super_announce = yes
 					AUS = { 
 					remove_state_core = 152 
 					remove_state_core = 153
@@ -2276,6 +2281,8 @@ focus_tree = {
 		add_war_support = 0.1
 		add_stability = 0.05
 				hidden_effect = { 
+				set_temp_variable = { tz_gdu_super_card = 10 }
+				tz_gdu_super_announce = yes
 				set_province_name = { id = 11401 name = "Reichenberg" }
 				set_province_name = { id = 3585 name = "Karlsbad" }
 				set_province_name = { id = 3583 name = "Ostrau" }
@@ -2400,6 +2407,8 @@ focus_tree = {
 			add_named_threat = { threat = 5 name = GER_end_of_czechoslovakia }
 			custom_effect_tooltip = end_of_czechoslovakia_mefo_bills_tt
 			hidden_effect = {
+				set_temp_variable = { tz_gdu_super_card = 3 }
+				tz_gdu_super_announce = yes
 				set_province_name = { id = 6418 name = "Pilsen" }
 				set_province_name = { id = 11542 name = "Prag" }
 				set_province_name = { id = 9569 name = "Tabor" }
@@ -2838,6 +2847,7 @@ focus_tree = {
 		cancel_if_invalid = yes
 		x = -1
 		y = 1
+		relative_position_id = GER_naval_rearmament
 		cost = 1
 		ai_will_do = {
 			factor = 1
@@ -3091,6 +3101,7 @@ focus_tree = {
 		prerequisite = { focus = GER_kreigsmarine }
 		x = 0
 		y = 1
+		relative_position_id = GER_kreigsmarine
 		cost = 1
 		#ai_will_do = {
 		#	factor = 1
@@ -3568,6 +3579,7 @@ focus_tree = {
 		cancel_if_invalid = no	
 		x = -3
 		y = 1
+		relative_position_id = GER_fall_gelb
 		cost = 10
 		ai_will_do = {
 			factor = 10
@@ -4348,6 +4360,7 @@ focus_tree = {
 						prerequisite = { focus = GER_ussr_war_goal }
 						x = -2
 						y = 2
+						relative_position_id = GER_ussr_war_goal
 
 						bypass = {
 							has_global_flag = total_war
@@ -4401,6 +4414,7 @@ focus_tree = {
 						prerequisite = { focus = GER_ussr_war_goal }
 						x = 2
 						y = 1
+						relative_position_id = GER_ussr_war_goal
 						icon = GFX_focus_ETH_the_patriots
 						available = {
 							#NOT = { has_idea = GER_fall_blau }
@@ -4847,6 +4861,10 @@ focus_tree = {
 					# add_ideas = GER_armaments_miracle
 					custom_effect_tooltip = "   "
 					add_ideas = tot_economic_mobilisation
+					hidden_effect = {
+						set_temp_variable = { tz_gdu_super_card = 2 }
+						tz_gdu_super_announce = yes
+					}
 					custom_effect_tooltip = "   "
 					random_owned_controlled_state = {
 						limit = {

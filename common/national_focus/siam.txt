@@ -1150,8 +1150,8 @@
 		id = SIA_industrialization_drive
 		icon = GFX_focus_generic_industry_1
 		prerequisite = { focus = SIA_the_khana_ratsadon }
-		x = 29
-		y = 0
+		x = 30
+		y = 1
 		relative_position_id = SIA_the_khana_ratsadon
 		#prerequisite = { focus = SIA_for_the_preservation_of_siamese_independence }
 		#mutually_exclusive = { focus = SIA_for_the_preservation_of_siamese_independence }
@@ -1163,17 +1163,6 @@
 		#allow_branch = {
 		#}
 
-        offset = {
-            x = 4
-            y = 0
-            trigger = {
-                has_game_rule = {
-                    rule = obsolete_focus_branches_visibility
-                    option = HIDE
-                }
-                has_completed_focus = SIA_phibuns_premiership
-            }
-        }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
@@ -2429,9 +2418,8 @@
 	focus = {
 		id = SIA_the_army_of_siam
 		icon = GFX_focus_SIA_army_of_siam
-		x = 18
+		x = 49
 		y = 0
-		relative_position_id = SIA_industrialization_drive
 		#prerequisite = { focus = }
 		#mutually_exclusive = { focus =  }
 		cost = 5
@@ -2721,9 +2709,9 @@
 		id = SIA_reluctant_submission
 		icon = GFX_focus_generic_surrender
 		prerequisite = { focus = SIA_phibuns_premiership }
-		x = 15
-		y = 0
-		relative_position_id = SIA_the_army_of_siam
+		x = 8
+		y = 1
+		relative_position_id = SIA_phibuns_premiership
 		#prerequisite = { focus = }
 
 		cost = 5
@@ -2770,9 +2758,9 @@
 	focus = {
 		id = SIA_the_phayap_army
 		icon = GFX_focus_generic_army_attack
-		x = 64
+		x = 0
 		y = 1
-		relative_position_id = SIA_the_khana_ratsadon
+		relative_position_id = SIA_reluctant_submission
 		prerequisite = { focus = SIA_reluctant_submission }
 		cost = 5
 		ai_will_do = {
@@ -2843,7 +2831,7 @@
 	focus = {
 		id = SIA_joint_asian_military_command
 		icon = GFX_goal_generic_military_sphere
-		x = 2
+		x = 1
 		y = 1
 		relative_position_id = SIA_the_phayap_army
 		prerequisite = { focus = SIA_the_phayap_army }
@@ -2891,9 +2879,9 @@
 		id = SIA_standing_our_ground
 		icon = GFX_goal_generic_defence
 		prerequisite = { focus = SIA_the_army_of_siam }
-		x = 8
-		y = 0
-		relative_position_id = SIA_reluctant_submission
+		x = 15
+		y = 1
+		relative_position_id = SIA_the_army_of_siam
 		#prerequisite = { focus = }
 
 		cost = 5
@@ -2934,8 +2922,9 @@
 	focus = {
 		id = SIA_get_off_our_shores
 		icon = GFX_focus_ARG_establish_the_free_association
-		x = 75
+		x = 3
 		y = 1
+		relative_position_id = SIA_standing_our_ground
 		prerequisite = { focus = SIA_standing_our_ground }
 		#mutually_exclusive = { focus = }
 		cost = 1
@@ -2980,8 +2969,9 @@
 	focus = {
 		id = SIA_aid_for_resources
 		icon = GFX_focus_GER_factories_for_resources
-		x = 73
+		x = 1
 		y = 1
+		relative_position_id = SIA_standing_our_ground
 		prerequisite = { focus = SIA_standing_our_ground }
 		#mutually_exclusive = { focus =  }
 		cost = 5

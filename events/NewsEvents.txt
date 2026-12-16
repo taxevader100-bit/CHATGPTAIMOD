@@ -739,7 +739,7 @@ news_event = {
 			create_country_leader = {
 				name = "Rajani Palme Dutt"
 				desc = "POLITICS_PALME_DUTT_DESC"
-				picture = "Portrait_Britain_Palme_Dutt.dds"
+				picture = "GFX_tz_santa_eng_britain_palme_dutt"
 				expire = "1965.1.1"
 				ideology = leninism
 				traits = {
@@ -880,47 +880,6 @@ news_event = {
 		trigger = {
 			original_tag = FRA 
 			has_government = democratic
-		}
-	}
-}
-
-# Anschluss of Austria
-news_event = {
-	id = news.36
-	title = news.36.t
-	desc = news.36.d
-	picture = GFX_news_event_german_speech
-	
-	major = yes
-	
-	is_triggered_only = yes
-	
-	option = {
-		name = news.36.a
-		trigger = {
-			NOT = {
-				TAG = GER
-				TAG = ITA
-				TAG = FRA
-				TAG = ENG
-			}
-		}
-	}
-	option = {
-		name = news.36.b
-		trigger = { TAG = GER }
-	}
-	option = {
-		name = news.36.c
-		trigger = { TAG = ITA }
-	}
-	option = {
-		name = news.36.e
-		trigger = {
-			OR = {
-				TAG = FRA
-				TAG = ENG
-			}
 		}
 	}
 }
@@ -2815,7 +2774,7 @@ news_event = {
 			create_country_leader = {
 				name = "Harry Pollitt"
 				desc = "POLITICS_HARRY_POLLITT_DESC"
-				picture = "portrait_eng_harry_pollitt.dds"
+				picture = "GFX_tz_santa_eng_eng_harry_pollitt"
 				expire = "1965.1.1"
 				ideology = leninism
 				traits = {

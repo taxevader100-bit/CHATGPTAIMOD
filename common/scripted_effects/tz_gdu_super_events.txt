@@ -1,0 +1,49 @@
+# Card IDs correspond to the scripted GUI and scripted localisation.
+tz_gdu_super_announce = {
+	if = {
+		limit = { NOT = { is_in_array = { global.tz_gdu_super_seen = tz_gdu_super_card } } }
+		add_to_array = { global.tz_gdu_super_seen = tz_gdu_super_card }
+		every_country = {
+			limit = { is_ai = no }
+			add_to_array = { tz_gdu_super_pending = tz_gdu_super_card }
+			if = {
+				limit = { NOT = { check_variable = { tz_gdu_super_current > 0 } } }
+				tz_gdu_super_show_next = yes
+			}
+		}
+	}
+}
+
+# Do not replace an open card or play audio for a card waiting in the queue.
+tz_gdu_super_show_next = {
+	if = {
+		limit = { check_variable = { tz_gdu_super_pending^num > 0 } }
+		set_variable = { tz_gdu_super_current = tz_gdu_super_pending^0 }
+		remove_from_array = { array = tz_gdu_super_pending index = 0 }
+		if = {
+			limit = { check_variable = { tz_gdu_super_current = 1 } }
+			country_event = tz_gdu_super_audio.1
+		}
+		else_if = {
+			limit = { check_variable = { tz_gdu_super_current = 4 } }
+			country_event = tz_gdu_super_audio.4
+		}
+		else_if = {
+			limit = { check_variable = { tz_gdu_super_current = 6 } }
+			country_event = tz_gdu_super_audio.6
+		}
+		else_if = {
+			limit = { check_variable = { tz_gdu_super_current = 7 } }
+			country_event = tz_gdu_super_audio.7
+		}
+		else_if = {
+			limit = { check_variable = { tz_gdu_super_current = 8 } }
+			country_event = tz_gdu_super_audio.8
+		}
+		else_if = {
+			limit = { check_variable = { tz_gdu_super_current = 9 } }
+			country_event = tz_gdu_super_audio.9
+		}
+	}
+	else = { clear_variable = tz_gdu_super_current }
+}
