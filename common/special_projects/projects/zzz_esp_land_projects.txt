@@ -1,0 +1,815 @@
+###############################################################################
+# Expanded Special Projects (1936-1955) - LAND PROJECTS (12)
+###############################################################################
+
+# 1. Active Infrared Night Vision System (1944 - Vampir / FG 1250 / M3)
+sp_esp_land_infrared_night_vision = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_infrared_night_vision
+	project_tags = sp_tag_tank
+
+	ai_will_do = { base = 2 }
+
+	available = {
+		FROM = { has_tech = radio }
+	}
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+	resource_cost = {
+		resources = { steel = 3 tungsten = 2 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "No Step Back" }
+			esp_tank_ir_sight
+		}
+		country_effects = {
+			add_ideas = esp_idea_infrared_night_vision
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_ir_battery_pack_reward = {
+			fire_only_once = yes
+			threshold = { min = 30 max = 85 }
+			weight = { base = 100 }
+			option = {
+				token = esp_ir_battery_pack_opt_a
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+						army_experience = 15
+					}
+				}
+			}
+			option = {
+				token = esp_ir_battery_pack_opt_b
+				iteration_output = {
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.high
+							specialization = specialization_land
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 2. Armored Rocket Barrage System (1943 - Calliope / Panzerwerfer / BM-31)
+sp_esp_land_armored_rocket_barrage = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_armored_rocket_barrage
+	project_tags = { sp_tag_tank sp_tag_rocket }
+
+	ai_will_do = { base = 2 }
+
+	available = {
+		FROM = { has_tech = rocket_artillery }
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { steel = 5 tungsten = 3 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "No Step Back" }
+			esp_tank_rocket_rack
+		}
+		country_effects = {
+			add_ideas = esp_idea_armored_rocket_barrage
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_rocket_rack_salvo_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_rocket_rack_salvo_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_rocket_rack_salvo_opt_b
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 3. Airborne Assault Armor & Heavy Airdrop (1943-1951 - Tetrarch / M22 / ASU-57)
+sp_esp_land_airborne_assault_armor = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_airborne_assault_armor
+	project_tags = { sp_tag_tank sp_tag_aircraft }
+
+	ai_will_do = { base = 1.5 }
+
+	available = {
+		FROM = {
+			has_tech = paratroopers
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				has_tech = gwtank
+			}
+			else = {
+				has_tech = gwtank
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { steel = 4 aluminium = 4 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_subunits = {
+			esp_airborne_armor_company
+		}
+		country_effects = {
+			add_ideas = esp_idea_airborne_assault_armor
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_airborne_chute_test_reward = {
+			fire_only_once = yes
+			threshold = { min = 20 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_airborne_chute_test_opt_a
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_airborne_chute_test_opt_b
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 4. Wire-Guided Anti-Tank Missiles (1944-1955 - Ruhrstahl X-7 / SS.10)
+sp_esp_land_early_atgm = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_early_atgm
+	project_tags = { sp_tag_artillery sp_tag_rocket }
+
+	ai_will_do = { base = 2 }
+
+	available = {
+		FROM = {
+			has_tech = interwar_antitank
+			has_tech = rocket_artillery
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { steel = 4 tungsten = 4 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.large
+
+	project_output = {
+		enable_subunits = {
+			esp_atgm_company
+		}
+		country_effects = {
+			add_ideas = esp_idea_early_atgm
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_test_failure_2
+	}
+
+	unique_prototype_rewards = {
+		esp_atgm_wire_spool_reward = {
+			fire_only_once = yes
+			threshold = { min = 30 max = 85 }
+			weight = { base = 100 }
+			option = {
+				token = esp_atgm_wire_spool_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_atgm_wire_spool_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+						army_experience = 20
+					}
+				}
+			}
+		}
+	}
+}
+
+# 5. Field Penicillin Mass-Production & Freeze-Dried Plasma (1942-1945)
+sp_esp_land_penicillin_plasma = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_penicillin_plasma
+	project_tags = sp_tag_artillery
+
+	ai_will_do = { base = 3 }
+
+	available = {
+		FROM = { has_tech = tech_field_hospital }
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+	resource_cost = {
+		resources = { rubber = 2 aluminium = 2 }
+	}
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			add_ideas = esp_idea_penicillin_plasma
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_resource_scarcity
+	}
+
+	unique_prototype_rewards = {
+		esp_penicillin_strain_reward = {
+			fire_only_once = yes
+			threshold = { min = 20 max = 75 }
+			weight = { base = 100 }
+			option = {
+				token = esp_penicillin_strain_opt_a
+				iteration_output = {
+					country_effects = {
+						add_manpower = 15000
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_penicillin_strain_opt_b
+				iteration_output = {
+					country_effects = {
+						add_war_support = 0.05
+						add_stability = 0.03
+					}
+				}
+			}
+		}
+	}
+}
+
+# 6. Antonov A-40 "Flying Tank" (1942 - Soviet Glider Tank)
+sp_esp_land_flying_tank = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_flying_tank
+	project_tags = { sp_tag_tank sp_tag_aircraft }
+
+	ai_will_do = { base = 1 }
+
+	available = {
+		FROM = {
+			has_tech = paratroopers
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				has_tech = gwtank
+			}
+			else = {
+				has_tech = gwtank
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { steel = 3 aluminium = 5 rubber = 2 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "No Step Back" }
+			esp_tank_glider_wings
+		}
+		enable_subunits = {
+			esp_flying_tank_company
+		}
+		country_effects = {
+			add_ideas = esp_idea_flying_tank
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_test_failure_2
+	}
+
+	unique_prototype_rewards = {
+		esp_a40_tow_cable_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_a40_tow_cable_opt_a
+				iteration_output = {
+					country_effects = {
+						air_experience = 20
+						army_experience = 20
+					}
+				}
+			}
+			option = {
+				token = esp_a40_tow_cable_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 7. Goliath Remote Demolition & Unmanned Breaching Vehicles (1942-1945)
+sp_esp_land_goliath_demolition = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_goliath_demolition
+	project_tags = sp_tag_tank
+
+	ai_will_do = { base = 1.5 }
+
+	available = {
+		FROM = {
+			has_tech = tech_engineers
+			has_tech = radio
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+	resource_cost = {
+		resources = { steel = 4 tungsten = 2 }
+	}
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		enable_subunits = {
+			esp_goliath_company
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_goliath_charge_reward = {
+			fire_only_once = yes
+			threshold = { min = 20 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_goliath_charge_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_goliath_charge_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 8. Canal Defence Light (CDL) Dazzle Searchlight Tank (1942-1945)
+sp_esp_land_canal_defence_light = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_canal_defence_light
+	project_tags = sp_tag_tank
+
+	ai_will_do = { base = 1.5 }
+
+	available = {
+		FROM = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				has_tech = gwtank
+			}
+			else = {
+				has_tech = gwtank
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+	resource_cost = {
+		resources = { steel = 3 chromium = 2 }
+	}
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "No Step Back" }
+			esp_tank_cdl_turret
+		}
+		country_effects = {
+			add_ideas = esp_idea_canal_defence_light
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_cdl_strobe_shutter_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_cdl_strobe_shutter_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_cdl_strobe_shutter_opt_b
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+					}
+				}
+			}
+		}
+	}
+}
+
+# 9. Cultivator No. 6 "White Rabbit" Giant Trencher (1940-1941)
+sp_esp_land_cultivator_trencher = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_cultivator_trencher
+	project_tags = sp_tag_tank
+
+	ai_will_do = { base = 1 }
+
+	available = {
+		FROM = {
+			has_tech = tech_engineers
+			has_tech = motorised_infantry
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+	resource_cost = {
+		resources = { steel = 8 tungsten = 2 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_subunits = {
+			esp_trencher_company
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_test_failure_2
+	}
+
+	unique_prototype_rewards = {
+		esp_cultivator_blade_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_cultivator_blade_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_cultivator_blade_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 10. Kugelpanzer Spherical Armored Recon Vehicle (1944)
+sp_esp_land_kugelpanzer = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_kugelpanzer
+	project_tags = sp_tag_tank
+
+	ai_will_do = { base = 1 }
+
+	available = {
+		FROM = { has_tech = radio }
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+	resource_cost = {
+		resources = { steel = 3 }
+	}
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		enable_subunits = {
+			esp_kugelpanzer_recon
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_kugel_gyro_reward = {
+			fire_only_once = yes
+			threshold = { min = 20 max = 75 }
+			weight = { base = 100 }
+			option = {
+				token = esp_kugel_gyro_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_kugel_gyro_opt_b
+				iteration_output = {
+					country_effects = {
+						army_experience = 20
+					}
+				}
+			}
+		}
+	}
+}
+
+# 11. The Great Panjandrum Rocket Breaching Wheel (1943-1944)
+sp_esp_land_panjandrum = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_panjandrum
+	project_tags = { sp_tag_artillery sp_tag_rocket }
+
+	ai_will_do = { base = 1 }
+
+	available = {
+		FROM = {
+			has_tech = rocket_artillery
+			has_tech = tech_engineers
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+	resource_cost = {
+		resources = { steel = 3 rubber = 2 }
+	}
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		enable_subunits = {
+			esp_panjandrum_company
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_test_failure_2
+	}
+
+	unique_prototype_rewards = {
+		esp_panjandrum_beach_chaos_reward = {
+			fire_only_once = yes
+			threshold = { min = 20 max = 80 }
+			weight = { base = 120 }
+			option = {
+				token = esp_panjandrum_beach_chaos_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_panjandrum_beach_chaos_opt_b
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 12. Tauchpanzer Submersible Diving Tank (1940)
+sp_esp_land_submersible_tank = {
+	specialization = specialization_land
+	icon = GFX_sp_esp_land_submersible_tank
+	project_tags = sp_tag_tank
+
+	ai_will_do = { base = 1.5 }
+
+	available = {
+		FROM = {
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+				has_tech = mtg_transport
+			}
+			else = {
+				has_tech = transport
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				has_tech = gwtank
+			}
+			else = {
+				has_tech = gwtank
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+		specialization_naval = 1
+	}
+	resource_cost = {
+		resources = { steel = 4 rubber = 4 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.small
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "No Step Back" }
+			esp_tank_snorkel_seal
+		}
+		country_effects = {
+			add_ideas = esp_idea_submersible_tank
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_tauchpanzer_valve_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_tauchpanzer_valve_opt_a
+				iteration_output = {
+					country_effects = {
+						navy_experience = 15
+						army_experience = 15
+					}
+				}
+			}
+			option = {
+				token = esp_tauchpanzer_valve_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}

@@ -1155,3 +1155,5 @@ NDefines.NNavy.CONVOY_LOSS_HISTORY_TIMEOUT_MONTHS = 3               -- down from
 NDefines.NMilitary.REINFORCEMENT_REQUEST_DAYS_FREQUENCY = 10        -- vanilla 7 (fewer reinforcement scans)
 NDefines.NMilitary.REINFORCEMENT_REQUEST_MAX_WAITING_DAYS = 20      -- vanilla 14
 NDefines_Graphics.NGraphics.WEATHER_DISTANCE_CUTOFF = 50            -- cuts weather rendering overhead
+
+NDefines.NProject.BREAKTHROUGH_DAILY_SCIENTIST_SKILL_GAIN = 15      -- vanilla 5 (triples scientist breakthrough gain: 0.15% per skill level per day)

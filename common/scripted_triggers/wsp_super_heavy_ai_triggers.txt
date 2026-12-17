@@ -1,0 +1,91 @@
+# Country-scope helpers; conditions preserved from the original super-heavy AI profile.
+wsp_sh_priority_super_heavy_generic_0 = {
+	is_major = yes
+	num_of_military_factories > 150
+	date > 1943.6.1
+	NOT = {
+		has_tech = radio_tech_3
+	}
+	NOT = {
+		has_government = democratic
+	}
+}
+wsp_sh_priority_super_heavy_generic_1 = {
+	is_special_project_completed = sp:sp_land_land_cruiser
+}
+wsp_sh_priority_super_heavy_generic_2 = {
+	has_country_flag = sp_land_walkers_completed
+	num_of_military_factories > 119
+	OR = {
+		has_tech = walker_unlock_super_heavy
+	}
+	has_tech = motorised_infantry
+}
+wsp_sh_enable_wsp_super_heavy_budget_mot_super_heavy_generic = {
+	has_country_flag = sp_land_walkers_completed
+	num_of_military_factories > 119
+	OR = {
+		has_tech = walker_unlock_super_heavy
+	}
+	has_tech = motorised_infantry
+}
+wsp_sh_enable_wsp_super_heavy_standard_mot_super_heavy_generic = {
+	has_country_flag = sp_land_walkers_completed
+	num_of_military_factories > 179
+	OR = {
+		has_tech = walker_unlock_super_heavy
+	}
+	has_tech = motorised_infantry
+}
+wsp_sh_enable_wsp_super_heavy_standard_mec_super_heavy_generic = {
+	has_country_flag = sp_land_walkers_completed
+	num_of_military_factories > 179
+	OR = {
+		has_tech = walker_unlock_super_heavy
+	}
+	has_tech = mechanised_infantry
+}
+wsp_sh_enable_wsp_super_heavy_premium_mot_super_heavy_generic = {
+	has_country_flag = sp_land_walkers_completed
+	num_of_military_factories > 249
+	OR = {
+		has_tech = walker_unlock_super_heavy
+	}
+	has_tech = motorised_infantry
+}
+wsp_sh_enable_wsp_super_heavy_premium_mec_super_heavy_generic = {
+	has_country_flag = sp_land_walkers_completed
+	num_of_military_factories > 249
+	OR = {
+		has_tech = walker_unlock_super_heavy
+	}
+	has_tech = mechanised_infantry
+}
+wsp_sh_enable_wsp_super_heavy_premium_mot_arty_super_heavy_generic = {
+	has_country_flag = sp_land_walkers_completed
+	num_of_military_factories > 249
+	OR = {
+		has_tech = walker_unlock_super_heavy
+	}
+	has_tech = motorised_infantry
+	has_country_flag = sp_walker_modules_completed
+	OR = {
+		has_tech = artillery1
+		has_tech = artillery3
+		has_tech = artillery5
+	}
+}
+wsp_sh_enable_wsp_super_heavy_premium_mec_arty_super_heavy_generic = {
+	has_country_flag = sp_land_walkers_completed
+	num_of_military_factories > 249
+	OR = {
+		has_tech = walker_unlock_super_heavy
+	}
+	has_tech = mechanised_infantry
+	has_country_flag = sp_walker_modules_completed
+	OR = {
+		has_tech = artillery1
+		has_tech = artillery3
+		has_tech = artillery5
+	}
+}

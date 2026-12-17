@@ -197,7 +197,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 4
 
 		available = {
 			# was: Japan and China opinion > 14, no war and no existing non-aggression pact (removed)
@@ -342,7 +342,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 10
+		cost = 4
 
 		available = {
 			# was: non-aggression pact with Japan or China (removed; the pact-based factory rewards below still need one)
@@ -2111,7 +2111,7 @@ focus_tree = {
 				limit = {
 					is_fully_controlled_by = ROOT
 				}
-				prioritize = { 979 } #New Guinea
+				prioritize = { 523 } #New Guinea
 
 				add_building_construction = {
 					type = air_base
@@ -2248,13 +2248,6 @@ focus_tree = {
 
 			has_global_flag = LoN_disbanded_flag
 
-            979 = { #New Guineas
-            	is_owned_by = ROOT
-				is_controlled_by = ROOT
-				compliance > 70
-				resistance < 10
-			}
-
 			737 = { #Bismarck
 				is_owned_by = ROOT
 				is_controlled_by = ROOT
@@ -2262,19 +2255,26 @@ focus_tree = {
 				resistance < 10
 			}
 
-			1070 = { #Bougainville
+			634 = { #Solomon Islands
 				is_owned_by = ROOT
 				is_controlled_by = ROOT
 				compliance > 70
 				resistance < 10
 			}
 
-			1073 = { #Interior Papua
+			919 = { #Inland (impassable)
 				is_owned_by = ROOT
 				is_controlled_by = ROOT
 			}
 
 			523 = { #Papua
+				is_owned_by = ROOT
+				is_controlled_by = ROOT
+				compliance > 70
+				resistance < 10
+			}
+
+			669 = { #West Papua
 				is_owned_by = ROOT
 				is_controlled_by = ROOT
 				compliance > 70
@@ -2289,19 +2289,19 @@ focus_tree = {
 	
 		completion_reward = {
 
-			979 = {
-				add_core_of = ROOT
-			}
 			737 = {
 				add_core_of = ROOT
 			}
-			1070 = {
+			634 = {
 				add_core_of = ROOT
 			}
-			1073 = {
+			919 = {
 				add_core_of = ROOT
 			}
 			523 = {
+				add_core_of = ROOT
+			}
+			669 = { #West Papua
 				add_core_of = ROOT
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -2465,7 +2465,7 @@ focus_tree = {
 					is_coastal = yes
 					is_fully_controlled_by = ROOT
 				}
-				prioritize = { 979 12237 } #Lae, New Guinea
+				prioritize = { 523 12237 } #Lae, New Guinea
 
 				add_building_construction = { 
 					type = coastal_bunker 
@@ -2484,7 +2484,7 @@ focus_tree = {
 					is_coastal = yes
 					is_fully_controlled_by = ROOT
 				}
-				prioritize = { 979 10251 } #New Guinea
+				prioritize = { 523 10251 } #New Guinea
 
 				add_building_construction = { 
 					type = coastal_bunker 
@@ -4487,6 +4487,7 @@ focus = {
 		available_if_capitulated = no
 	
 		completion_reward = {
+			set_technology = { northern_territory_recon_support_tech = 1 popup = no }
 			army_experience = 15
 			add_tech_bonus = { name = AST_northern_territory_reconnaissance_unit bonus = 0.5 uses = 1 category = recon_tech }
 			AST_add_or_modify_AST_australian_military_forces_spirit = yes
@@ -4703,6 +4704,10 @@ focus = {
 		available_if_capitulated = no
 	
 		completion_reward = {
+			if = {
+				limit = { 517 = { is_owned_and_controlled_by = ROOT land_facility < 1 } }
+				517 = { add_building_construction = { type = land_facility level = 1 instant_build = yes province = 7798 } }
+			}
 			add_dynamic_modifier = { 
 				modifier = AST_australian_military_forces_spirit
 			}
@@ -5678,6 +5683,10 @@ focus = {
 		available_if_capitulated = no
 	
 		completion_reward = {
+			if = {
+				limit = { 519 = { is_owned_and_controlled_by = ROOT air_facility < 1 } }
+				519 = { add_building_construction = { type = air_facility level = 1 instant_build = yes province = 12910 } }
+			}
 			AST_add_or_modify_air_defence_spirit = yes
 			add_to_variable = { AST_royal_australian_air_force_spirit_static_anti_air_hit_chance_factor = 0.1 tooltip = static_anti_air_hit_chance_factor_tt }
 			add_war_support = 0.025
@@ -5924,7 +5933,7 @@ focus = {
 	
 		completion_reward = {
 			AST_add_or_modify_air_defence_spirit = yes
-			add_to_variable = { AST_royal_australian_air_force_spirit_cas_damage_reduction = 0.15 tooltip = cas_damage_reduction_tt }
+			add_to_variable = { AST_royal_australian_air_force_spirit_cas_damage_reduction = 0.05 tooltip = cas_damage_reduction_tt }
 		}
 
 		search_filters = { }
@@ -5952,7 +5961,7 @@ focus = {
 	
 		completion_reward = {
 			AST_add_or_modify_air_defence_spirit = yes
-			add_to_variable = { AST_royal_australian_air_force_spirit_enemy_army_bonus_air_superiority_factor = -0.15 tooltip = enemy_army_bonus_air_superiority_factor_tt }
+			add_to_variable = { AST_royal_australian_air_force_spirit_enemy_army_bonus_air_superiority_factor = -0.05 tooltip = enemy_army_bonus_air_superiority_factor_tt }
 		}
 
 		search_filters = {  }
@@ -6148,7 +6157,7 @@ focus = {
 			}
 			AST_add_or_modify_air_defence_spirit = yes
 			add_to_variable = { AST_royal_australian_air_force_spirit_static_anti_air_hit_chance_factor = 0.1 tooltip = static_anti_air_hit_chance_factor_tt }
-			add_to_variable = { AST_royal_australian_air_force_spirit_enemy_army_bonus_air_superiority_factor = -0.10 tooltip = enemy_army_bonus_air_superiority_factor_tt }
+			add_to_variable = { AST_royal_australian_air_force_spirit_enemy_army_bonus_air_superiority_factor = -0.05 tooltip = enemy_army_bonus_air_superiority_factor_tt }
 		}
 
 		search_filters = {  }
@@ -6181,6 +6190,10 @@ focus = {
 		available_if_capitulated = no
 	
 		completion_reward = {
+			if = {
+				limit = { 285 = { is_owned_and_controlled_by = ROOT naval_facility < 1 } }
+				285 = { add_building_construction = { type = naval_facility level = 1 instant_build = yes province = 12406 } }
+			}
 			add_dynamic_modifier = { modifier = AST_royal_australian_navy_spirit } 
 
 			custom_effect_tooltip = generic_skip_one_line_tt	
@@ -6721,7 +6734,7 @@ focus = {
 
 		completion_reward = {
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_special_forces_training_time_factor = -0.10 tooltip = special_forces_training_time_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_training_time_factor = -0.20 tooltip = special_forces_training_time_factor_tt }
 			add_tech_bonus = { name = AST_independent_companies bonus = 1 uses = 2 category = special_forces }
 		}
 
@@ -6743,9 +6756,9 @@ focus = {
 
 		completion_reward = {
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_special_forces_out_of_supply_factor = 0.15 tooltip = special_forces_out_of_supply_factor_tt }
-			add_to_variable = { AST_independent_companies_special_forces_attack_factor = 0.05 tooltip = special_forces_attack_factor_tt }
-			add_to_variable = { AST_independent_companies_special_forces_training_time_factor = -0.15 tooltip = special_forces_training_time_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_out_of_supply_factor = -0.30 tooltip = special_forces_out_of_supply_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_attack_factor = 0.10 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_training_time_factor = -0.30 tooltip = special_forces_training_time_factor_tt }
 		}
 
 		search_filters = {  }
@@ -6769,7 +6782,7 @@ focus = {
 			custom_effect_tooltip = AST_jungle_warfare_tech_tt
 			add_tech_bonus = { name = AST_jungle_training_centre_canungra bonus = 1 ahead_reduction = 1 uses = 2 technology = jungletroops technology = jungletroops2 }
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_attrition = -0.05 tooltip = attrition_tt }
+			add_to_variable = { AST_independent_companies_attrition = -0.10 tooltip = attrition_tt }
 		}
 
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -6791,8 +6804,8 @@ focus = {
 		completion_reward = {
 			army_experience = 25
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_special_forces_out_of_supply_factor = 0.10 tooltip = special_forces_out_of_supply_factor_tt }
-			add_to_variable = { AST_independent_companies_special_forces_defence_factor = 0.05 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_out_of_supply_factor = -0.20 tooltip = special_forces_out_of_supply_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_defence_factor = 0.10 tooltip = special_forces_defence_factor_tt }
 		}
 
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -6816,9 +6829,9 @@ focus = {
 			set_technology = { AST_commando_tech = 1 popup = no }
 			custom_effect_tooltip = AST_commando_tech_tt
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_special_forces_defence_factor = 0.05 tooltip = special_forces_defence_factor_tt }
-			add_to_variable = { AST_independent_companies_special_forces_attack_factor = 0.05 tooltip = special_forces_attack_factor_tt }
-			add_to_variable = { AST_independent_companies_army_infantry_defence_factor = 0.05 tooltip = army_infantry_defence_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_defence_factor = 0.10 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_attack_factor = 0.10 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { AST_independent_companies_army_infantry_defence_factor = 0.10 tooltip = army_infantry_defence_factor_tt }
 		}
 
 		search_filters = {  }
@@ -6894,6 +6907,7 @@ focus = {
 		available_if_capitulated = no
 
 		completion_reward = {
+			add_ideas = AST_light_tank_production_idea
 			add_tech_bonus = { name = AST_light_tank_programme bonus = 1 ahead_reduction = 1 uses = 2 technology = basic_light_tank_chassis technology = improved_light_tank_chassis technology = advanced_light_tank_chassis }
 			random_owned_controlled_state = {
 				limit = { is_core_of = ROOT is_fully_controlled_by = ROOT }
@@ -6946,9 +6960,9 @@ focus = {
 		completion_reward = {
 			army_experience = 50
 			AST_add_or_modify_desert_rats_spirit = yes
-			add_to_variable = { AST_desert_rats_army_armor_attack_factor = 0.05 tooltip = army_armor_attack_factor_tt }
-			add_to_variable = { AST_desert_rats_army_armor_defence_factor = 0.1 tooltip = army_armor_defence_factor_tt }
-			add_to_variable = { AST_desert_rats_army_armor_speed_factor = 0.05 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { AST_desert_rats_army_armor_attack_factor = 0.1 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { AST_desert_rats_army_armor_defence_factor = 0.15 tooltip = army_armor_defence_factor_tt }
+			add_to_variable = { AST_desert_rats_army_armor_speed_factor = 0.1 tooltip = army_armor_speed_factor_tt }
 		}
 
 		search_filters = { FOCUS_FILTER_ARMY_XP }

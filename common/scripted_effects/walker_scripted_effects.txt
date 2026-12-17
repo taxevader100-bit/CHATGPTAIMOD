@@ -1,0 +1,178 @@
+# Extra chassis unlock scripts were leftovers from other-mod adaptations.
+
+walker_try_unlock_800mm = {
+	if = {
+		limit = {
+			has_tech = railway_gun
+			OR = {
+				has_country_flag = sp_walker_modules_completed
+				is_special_project_completed = sp:sp_walker_modules
+			}
+			NOT = { has_tech = walker_lc_800mm_unlock }
+		}
+		set_technology = { walker_lc_800mm_unlock = 1 popup = no }
+	}
+}
+
+# Keep equipment unlocks aligned with the tank technologies actually researched.
+walker_sync_chassis_unlocks = {
+	# Expansion modules (legs, class systems, hardpoints, cabins). Also covers saves where the projects were already finished.
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			NOT = { has_tech = walker_unlock_modules_sp1 }
+		}
+		set_technology = { walker_unlock_modules_sp1 = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_walker_modules_completed
+			NOT = { has_tech = walker_unlock_modules_sp2 }
+		}
+		set_technology = { walker_unlock_modules_sp2 = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			OR = { has_tech = basic_light_tank_chassis has_tech = basic_light_tank }
+			NOT = { has_tech = walker_unlock_light_early }
+		}
+		set_technology = { walker_unlock_light_early = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			OR = { has_tech = improved_light_tank_chassis has_tech = improved_light_tank }
+			NOT = { has_tech = walker_unlock_light_improved }
+		}
+		set_technology = { walker_unlock_light_improved = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			OR = { has_tech = advanced_light_tank_chassis has_tech = advanced_light_tank }
+			NOT = { has_tech = walker_unlock_light_advanced }
+		}
+		set_technology = { walker_unlock_light_advanced = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			OR = {
+				has_tech = basic_medium_tank_chassis
+				has_tech = basic_medium_tank
+			}
+			NOT = { has_tech = walker_unlock_medium_basic }
+		}
+		set_technology = { walker_unlock_medium_basic = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			OR = {
+				has_tech = improved_medium_tank_chassis
+				has_tech = improved_medium_tank
+			}
+			NOT = { has_tech = walker_unlock_medium_improved }
+		}
+		set_technology = { walker_unlock_medium_improved = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			OR = {
+				has_tech = advanced_medium_tank_chassis
+				has_tech = advanced_medium_tank
+			}
+			NOT = { has_tech = walker_unlock_medium_advanced }
+		}
+		set_technology = { walker_unlock_medium_advanced = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			OR = {
+				has_tech = basic_heavy_tank_chassis
+				has_tech = basic_heavy_tank
+			}
+			NOT = { has_tech = walker_unlock_heavy_basic }
+		}
+		set_technology = { walker_unlock_heavy_basic = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			OR = {
+				has_tech = improved_heavy_tank_chassis
+				has_tech = improved_heavy_tank
+			}
+			NOT = { has_tech = walker_unlock_heavy_improved }
+		}
+		set_technology = { walker_unlock_heavy_improved = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			OR = {
+				has_tech = advanced_heavy_tank_chassis
+				has_tech = advanced_heavy_tank
+			}
+			NOT = { has_tech = walker_unlock_heavy_advanced }
+		}
+		set_technology = { walker_unlock_heavy_advanced = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			OR = {
+				has_tech = radio_tech_3
+				has_tech = main_battle_tank
+			}
+			NOT = { has_tech = walker_unlock_modern }
+		}
+		set_technology = { walker_unlock_modern = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			OR = {
+				has_tech = super_heavy_tank_chassis
+				has_tech = super_heavy_tank
+			}
+			NOT = { has_tech = walker_unlock_super_heavy }
+		}
+		set_technology = { walker_unlock_super_heavy = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_walker_modules_completed
+			OR = { has_tech = basic_light_tank_chassis has_tech = basic_light_tank }
+			NOT = { has_tech = walker_unlock_sponson_early }
+		}
+		set_technology = { walker_unlock_sponson_early = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_walker_modules_completed
+			OR = { has_tech = improved_light_tank_chassis has_tech = improved_light_tank }
+			NOT = { has_tech = walker_unlock_sponson_improved }
+		}
+		set_technology = { walker_unlock_sponson_improved = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_walker_modules_completed
+			OR = { has_tech = advanced_light_tank_chassis has_tech = advanced_light_tank }
+			NOT = { has_tech = walker_unlock_sponson_advanced }
+		}
+		set_technology = { walker_unlock_sponson_advanced = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_country_flag = sp_land_walkers_completed
+			is_special_project_completed = sp:sp_land_land_cruiser
+			NOT = { has_tech = walker_unlock_land_cruiser }
+		}
+		set_technology = { walker_unlock_land_cruiser = 1 popup = no }
+	}
+}

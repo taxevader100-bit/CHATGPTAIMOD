@@ -1,0 +1,52 @@
+# Citadel mortar unlocks with walker-modules SP. Startup/monthly cover saves that already finished it.
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				walker_try_unlock_800mm = yes
+				walker_sync_chassis_unlocks = yes
+			}
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			walker_try_unlock_800mm = yes
+			walker_sync_chassis_unlocks = yes
+
+            # Let capable AI countries switch from a tank doctrine at the normal 100 XP cost.
+            if = {
+                limit = {
+                    is_ai = yes
+                    has_country_flag = sp_land_walkers_completed
+                    num_of_military_factories > 24
+                    has_army_experience > 99
+                    NOT = { has_doctrine = walker_terrain_warfare }
+                    OR = {
+                        has_doctrine = new_mobile_warfare
+                        has_doctrine = superior_firepower
+                        has_doctrine = grand_battleplan
+                        has_doctrine = mass_assault
+                    }
+                }
+                set_sub_doctrine = walker_terrain_warfare
+                army_experience = -100
+            }
+		}
+	}
+
+	# Unlock newly researched tank generations on the next daily country tick.
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_country_flag = sp_land_walkers_completed
+						has_country_flag = sp_walker_modules_completed
+					}
+				}
+				walker_sync_chassis_unlocks = yes
+			}
+		}
+	}
+}

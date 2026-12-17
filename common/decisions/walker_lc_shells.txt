@@ -1,0 +1,165 @@
+walker_lc_shell_program = {
+
+	walker_lc_shell_rocket = {
+		icon = generic_research
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = sp_land_walkers_completed
+			is_special_project_completed = sp:sp_land_land_cruiser
+			has_tech = railway_gun
+			NOT = { has_idea = walker_lc_shell_rocket }
+		}
+
+		available = {
+			OR = {
+				is_special_project_completed = sp:sp_air_jet_engine
+				is_special_project_completed = sp:sp_air_axial_jet_engine
+				has_tech = experimental_rockets
+			}
+			custom_trigger_tooltip = {
+				tooltip = walker_lc_shell_program_not_busy
+				NOT = { has_country_flag = walker_lc_shell_program_active }
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = walker_lc_shell_program_active
+		}
+
+		remove_effect = {
+			clr_country_flag = walker_lc_shell_program_active
+			add_ideas = walker_lc_shell_rocket
+		}
+
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+	}
+
+	walker_lc_shell_cluster = {
+		icon = generic_industry
+		cost = 50
+		days_remove = 65
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = sp_land_walkers_completed
+			is_special_project_completed = sp:sp_land_land_cruiser
+			has_tech = railway_gun
+			NOT = { has_idea = walker_lc_shell_cluster }
+		}
+
+		available = {
+			has_tech = artillery4
+			custom_trigger_tooltip = {
+				tooltip = walker_lc_shell_program_not_busy
+				NOT = { has_country_flag = walker_lc_shell_program_active }
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = walker_lc_shell_program_active
+		}
+
+		remove_effect = {
+			clr_country_flag = walker_lc_shell_program_active
+			add_ideas = walker_lc_shell_cluster
+		}
+
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+	}
+
+	walker_lc_shell_napalm = {
+		icon = generic_ignite_civil_war
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = sp_land_walkers_completed
+			is_special_project_completed = sp:sp_land_land_cruiser
+			has_tech = railway_gun
+			NOT = { has_idea = walker_lc_shell_napalm }
+		}
+
+		available = {
+			has_tech = fuel_refining2
+			custom_trigger_tooltip = {
+				tooltip = walker_lc_shell_program_not_busy
+				NOT = { has_country_flag = walker_lc_shell_program_active }
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = walker_lc_shell_program_active
+		}
+
+		remove_effect = {
+			clr_country_flag = walker_lc_shell_program_active
+			add_ideas = walker_lc_shell_napalm
+		}
+
+		ai_will_do = {
+			base = 8
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+	}
+
+	walker_lc_shell_nuclear = {
+		icon = generic_research
+		cost = 100
+		days_remove = 90
+		fire_only_once = yes
+
+		visible = {
+			has_country_flag = sp_land_walkers_completed
+			is_special_project_completed = sp:sp_land_land_cruiser
+			has_tech = railway_gun
+			NOT = { has_idea = walker_lc_shell_nuclear }
+		}
+
+		available = {
+			OR = {
+				has_tech = nuclear_reactor_heavy_water
+				is_special_project_completed = sp:sp_nuclear_reactor
+			}
+			custom_trigger_tooltip = {
+				tooltip = walker_lc_shell_program_not_busy
+				NOT = { has_country_flag = walker_lc_shell_program_active }
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = walker_lc_shell_program_active
+		}
+
+		remove_effect = {
+			clr_country_flag = walker_lc_shell_program_active
+			add_ideas = walker_lc_shell_nuclear
+		}
+
+		ai_will_do = {
+			base = 15
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+		}
+	}
+}

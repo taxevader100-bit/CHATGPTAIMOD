@@ -1,0 +1,548 @@
+# Walker module expansion: legs, class systems, shoulder hardpoints, control cabins,
+# plus walker-only special modules. Unlocked by hidden techs walker_unlock_modules_sp1/sp2.
+equipment_modules = {
+
+	# ---------------- Legs (walker_legs_slot) ----------------
+	walker_legs_biped = {
+		abbreviation = "wlb"
+		category = walker_legs_two
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = -0.1
+		}
+		multiply_stats = {
+			maximum_speed = 0.15
+			breakthrough = 0.05
+			build_cost_ic = -0.05
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_legs_reverse_joint = {
+		abbreviation = "wlrj"
+		category = walker_legs_two
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = -0.15
+		}
+		multiply_stats = {
+			maximum_speed = 0.25
+			breakthrough = 0.08
+			defense = -0.08
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_legs_quadruped = {
+		abbreviation = "wlq"
+		category = walker_legs_four
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_legs_hexapod = {
+		abbreviation = "wlh"
+		category = walker_legs_six
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = 0.12
+		}
+		multiply_stats = {
+			defense = 0.1
+			maximum_speed = -0.12
+			build_cost_ic = 0.12
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_legs_octopod = {
+		abbreviation = "wlo"
+		category = walker_legs_eight
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = 0.18
+		}
+		multiply_stats = {
+			armor_value = 0.08
+			defense = 0.1
+			maximum_speed = -0.2
+			build_cost_ic = 0.2
+		}
+		build_cost_resources = {
+			steel = 1
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+
+	# ---------------- Class systems (walker_class_slot) ----------------
+	walker_silent_step_pads = {
+		abbreviation = "wssp"
+		category = walker_class_light
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 4
+			reliability = 0.05
+			build_cost_ic = 0.3
+		}
+		build_cost_resources = {
+			rubber = 1
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_wire_cutter_claws = {
+		abbreviation = "wwcc"
+		category = walker_class_light
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 3
+			soft_attack = 1
+			build_cost_ic = 0.3
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_sprint_governor_removed = {
+		abbreviation = "wsgr"
+		category = walker_class_light
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			maximum_speed = 2
+			reliability = -0.15
+			fuel_consumption = 0.5
+			build_cost_ic = 0.2
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_swivel_sponson_mounts = {
+		abbreviation = "wssm"
+		category = walker_class_sponson
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 5
+			build_cost_ic = 0.5
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_sponson_fire_director = {
+		abbreviation = "wsfd"
+		category = walker_class_sponson
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 4
+			build_cost_ic = 1
+		}
+		multiply_stats = {
+			soft_attack = 0.06
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_manipulator_arm = {
+		abbreviation = "wma"
+		category = walker_class_medium
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 5
+			soft_attack = 3
+			reliability = -0.05
+			build_cost_ic = 1
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_modular_refit_rails = {
+		abbreviation = "wmrr"
+		category = walker_class_medium
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = 0.05
+			build_cost_ic = -0.3
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_breaching_fist = {
+		abbreviation = "wbf"
+		category = walker_class_heavy
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 4
+			maximum_speed = -0.5
+			build_cost_ic = 1
+		}
+		multiply_stats = {
+			breakthrough = 0.1
+		}
+		build_cost_resources = {
+			steel = 1
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_tail_strut = {
+		abbreviation = "wts"
+		category = walker_class_heavy
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			build_cost_ic = 1
+		}
+		multiply_stats = {
+			soft_attack = 0.06
+			hard_attack = 0.06
+			maximum_speed = -0.05
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_gait_sync_link = {
+		abbreviation = "wgsl"
+		category = walker_class_modern
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = 0.05
+			build_cost_ic = 2.5
+		}
+		multiply_stats = {
+			breakthrough = 0.4
+			defense = 0.4
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_fire_control_computer = {
+		abbreviation = "wfcc"
+		category = walker_class_modern
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			build_cost_ic = 2
+		}
+		multiply_stats = {
+			hard_attack = 0.08
+			soft_attack = 0.05
+		}
+		build_cost_resources = {
+			tungsten = 1
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_field_workshop_bay = {
+		abbreviation = "wfwb"
+		category = walker_class_super_heavy
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = 0.25
+			build_cost_ic = 3
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_flak_crown = {
+		abbreviation = "wfc"
+		category = walker_class_super_heavy
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			air_attack = 10
+			defense = 3
+			build_cost_ic = 2.5
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_rear_tail_gun = {
+		abbreviation = "wrtg"
+		category = walker_class_super_heavy
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 8
+			soft_attack = 5
+			build_cost_ic = 2.5
+		}
+		build_cost_resources = {
+			steel = 1
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_lc_boiler_plant = {
+		abbreviation = "wlbp"
+		category = walker_class_lc
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			maximum_speed = -1
+			build_cost_ic = 4
+		}
+		multiply_stats = {
+			fuel_consumption = -0.4
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_lc_assault_gondola = {
+		abbreviation = "wlag"
+		category = walker_class_lc
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 18
+			soft_attack = 12
+			defense = 4
+			reliability = -0.05
+			build_cost_ic = 8
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+
+	# ---------------- Shoulder hardpoints (walker_hardpoint_slot) ----------------
+	walker_shoulder_rocket_pods = {
+		abbreviation = "wsrp"
+		category = walker_hardpoint_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 6
+			breakthrough = 2
+			reliability = -0.05
+			build_cost_ic = 1
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_shoulder_spigot_mortar = {
+		abbreviation = "wss2"
+		category = walker_hardpoint_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 5
+			breakthrough = 5
+			maximum_speed = -0.5
+			build_cost_ic = 1.5
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_close_defense_launchers = {
+		abbreviation = "wcdl"
+		category = walker_hardpoint_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 5
+			breakthrough = 1
+			build_cost_ic = 0.75
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_flame_back_tank = {
+		abbreviation = "wfbt"
+		category = walker_hardpoint_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 5
+			breakthrough = 3
+			reliability = -0.08
+			fuel_consumption = 0.5
+			build_cost_ic = 1
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+
+	# ---------------- Control cabins (walker_cabin_slot) ----------------
+	walker_glazed_cockpit = {
+		abbreviation = "wgc"
+		category = walker_cabin_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			build_cost_ic = 0.3
+		}
+		multiply_stats = {
+			soft_attack = 0.05
+			breakthrough = 0.04
+			defense = -0.05
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_armored_capsule = {
+		abbreviation = "wac"
+		category = walker_cabin_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hardness = 0.03
+			build_cost_ic = 0.5
+		}
+		multiply_stats = {
+			defense = 0.05
+			soft_attack = -0.04
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_command_cabin = {
+		abbreviation = "wcc"
+		category = walker_cabin_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+		}
+		multiply_stats = {
+			breakthrough = 0.06
+			defense = 0.04
+			build_cost_ic = 0.06
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_gait_computer = {
+		abbreviation = "wgc8"
+		category = walker_cabin_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = 0.1
+		}
+		multiply_stats = {
+			maximum_speed = 0.05
+			build_cost_ic = 0.08
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+
+	# ---------------- Modules for existing slots (engine, dampener, special) ----------------
+	walker_steam_leg_drive = {
+		abbreviation = "wsld"
+		category = walker_engine_type
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			build_cost_ic = 0.5
+			fuel_consumption = 0.8
+			maximum_speed = -1
+			reliability = -0.1
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_anchor_spikes = {
+		abbreviation = "was"
+		category = walker_special_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			entrenchment = 2
+			defense = 6
+			maximum_speed = -1
+			build_cost_ic = 0.75
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_knee_armor = {
+		abbreviation = "wka"
+		category = walker_special_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			hardness = 0.05
+			maximum_speed = -0.5
+			build_cost_ic = 0.75
+		}
+		multiply_stats = {
+			armor_value = 0.05
+		}
+		build_cost_resources = {
+			steel = 1
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_crows_nest_mast = {
+		abbreviation = "wcnm"
+		category = walker_special_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			recon = 2
+			soft_attack = 2
+			hardness = -0.03
+			build_cost_ic = 0.5
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_gyro_cradle = {
+		abbreviation = "wgc3"
+		category = walker_special_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			reliability = -0.05
+			build_cost_ic = 1.5
+		}
+		multiply_stats = {
+			breakthrough = 0.08
+			hard_attack = 0.05
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_trench_stride = {
+		abbreviation = "wts4"
+		category = walker_dampener_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			breakthrough = 6
+			maximum_speed = 0.5
+			reliability = -0.15
+			fuel_consumption = 1
+			build_cost_ic = 1
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+	walker_sound_locator_mast = {
+		abbreviation = "wslm"
+		category = walker_special_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 2
+			build_cost_ic = 1
+		}
+		multiply_stats = {
+			air_attack = 0.15
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_recoil_spades = {
+		abbreviation = "wrs"
+		category = walker_special_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			maximum_speed = -1.5
+			reliability = 0.05
+			build_cost_ic = 0.75
+		}
+		multiply_stats = {
+			soft_attack = 0.1
+			breakthrough = -0.05
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+	walker_hunters_crouch = {
+		abbreviation = "whc"
+		category = walker_special_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			defense = 8
+			maximum_speed = -1
+			build_cost_ic = 1
+		}
+		multiply_stats = {
+			hard_attack = 0.05
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 2
+	}
+}

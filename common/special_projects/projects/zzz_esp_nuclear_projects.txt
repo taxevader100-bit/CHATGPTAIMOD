@@ -1,0 +1,627 @@
+###############################################################################
+# Expanded Special Projects (1936-1955) - NUCLEAR & FRONTIER SCIENCE PROJECTS (10)
+###############################################################################
+
+# 33. Early Electronic Digital Computers (1943-1946 - Colossus / ENIAC)
+sp_esp_nuclear_electronic_computer = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_esp_nuclear_electronic_computer
+	project_tags = sp_tag_radar
+
+	ai_will_do = { base = 3 }
+
+	available = {
+		FROM = { has_tech = improved_computing_machine }
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 1
+	}
+	resource_cost = {
+		resources = { tungsten = 3 aluminium = 3 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_ideas = esp_idea_electronic_computer
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_nuclear_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_generic_electronics_tech_reward
+	}
+
+	unique_prototype_rewards = {
+		esp_eniac_vacuum_tube_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_eniac_vacuum_tube_opt_a
+				iteration_output = {
+					country_effects = {
+						add_tech_bonus = {
+							name = esp_eniac_electronics_bonus
+							bonus = 0.75
+							uses = 1
+							category = electronics
+						}
+					}
+				}
+			}
+			option = {
+				token = esp_eniac_vacuum_tube_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 34. Transistor & Solid-State Miniaturization (1947-1954 - Bell Labs)
+sp_esp_nuclear_transistor = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_esp_nuclear_transistor
+	project_tags = sp_tag_radar
+
+	ai_will_do = { base = 3 }
+
+	special_project_parent = {
+		sp_esp_nuclear_electronic_computer
+	}
+	available = {
+		FROM = { has_tech = advanced_computing_machine }
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 1
+	}
+	resource_cost = {
+		resources = { tungsten = 4 chromium = 3 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.large
+
+	project_output = {
+		country_effects = {
+			add_ideas = esp_idea_transistor
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_nuclear_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_generic_electronics_tech_reward
+		sp_nuclear_generic_industry_tech_reward
+	}
+
+	unique_prototype_rewards = {
+		esp_germanium_crystal_reward = {
+			fire_only_once = yes
+			threshold = { min = 30 max = 85 }
+			weight = { base = 100 }
+			option = {
+				token = esp_germanium_crystal_opt_a
+				iteration_output = {
+					country_effects = {
+						add_tech_bonus = {
+							name = esp_transistor_industry_bonus
+							bonus = 0.75
+							uses = 1
+							category = industry
+						}
+					}
+				}
+			}
+			option = {
+				token = esp_germanium_crystal_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 35. Gaseous Diffusion & Heavy Water Enrichment (1943-1945 - K-25 / Vemork)
+sp_esp_nuclear_gaseous_diffusion = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_esp_nuclear_gaseous_diffusion
+	project_tags = { sp_tag_nuclear_power sp_tag_nuclear_warfare }
+
+	ai_will_do = { base = 2.5 }
+
+	special_project_parent = {
+		sp_nuclear_reactor
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 1
+	}
+	resource_cost = {
+		resources = { steel = 6 chromium = 5 tungsten = 4 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		country_effects = {
+			add_ideas = esp_idea_gaseous_diffusion
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_nuclear_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_generic_industry_tech_reward
+		sp_nuclear_reactor_radioactive_leak_stabilized_reward
+	}
+
+	unique_prototype_rewards = {
+		esp_diffusion_barrier_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_diffusion_barrier_opt_a
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_diffusion_barrier_opt_b
+				iteration_output = {
+					scientist_effects = {
+						add_scientist_xp = {
+							experience = constant:sp_scientist_xp_gain.high
+							specialization = specialization_nuclear
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 36. Fischer-Tropsch Coal Liquefaction & Buna Synthetic Rubber (1936-1945)
+sp_esp_nuclear_coal_liquefaction = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_esp_nuclear_coal_liquefaction
+	project_tags = sp_tag_nuclear_power
+
+	ai_will_do = { base = 2.5 }
+
+	available = {
+		FROM = {
+			has_tech = synth_oil_experiments
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 1
+	}
+	resource_cost = {
+		resources = { steel = 6 }
+	}
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			add_ideas = esp_idea_coal_liquefaction
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_nuclear_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_generic_industry_tech_reward
+	}
+
+	unique_prototype_rewards = {
+		esp_catalyst_breakthrough_reward = {
+			fire_only_once = yes
+			threshold = { min = 20 max = 75 }
+			weight = { base = 100 }
+			option = {
+				token = esp_catalyst_breakthrough_opt_a
+				iteration_output = {
+					country_effects = {
+						add_fuel = 100000
+					}
+				}
+			}
+			option = {
+				token = esp_catalyst_breakthrough_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 37. Sonnengewehr Orbital Sun Gun (1944-1945 - Hermann Oberth)
+sp_esp_nuclear_sun_gun = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_esp_nuclear_sun_gun
+	project_tags = { sp_tag_nuclear_warfare sp_tag_rocket }
+
+	ai_will_do = { base = 0.8 }
+
+	special_project_parent = {
+		sp_rockets_long_range_ballistic_missile
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 2
+		specialization_air = 2
+	}
+	resource_cost = {
+		resources = { aluminium = 12 tungsten = 8 chromium = 8 }
+	}
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		country_effects = {
+			add_ideas = esp_idea_sun_gun
+			add_stability = 0.08
+			add_war_support = 0.12
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_nuclear_scientist_xp_generic_reward
+		sp_nuclear_war_support_generic_reward
+		sp_nuclear_major_political_interference_generic_reward
+	}
+
+	unique_prototype_rewards = {
+		esp_sodium_mirror_reward = {
+			fire_only_once = yes
+			threshold = { min = 35 max = 85 }
+			weight = { base = 100 }
+			option = {
+				token = esp_sodium_mirror_opt_a
+				iteration_output = {
+					country_effects = {
+						add_war_support = 0.05
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_sodium_mirror_opt_b
+				iteration_output = {
+					country_effects = {
+						add_political_power = 120
+					}
+				}
+			}
+		}
+	}
+}
+
+# 38. Ku-Go High-Power Microwave Death Ray (1944 - Noborito Research Institute)
+sp_esp_nuclear_ku_go_death_ray = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_esp_nuclear_ku_go_death_ray
+	project_tags = { sp_tag_radar sp_tag_artillery }
+
+	ai_will_do = { base = 1 }
+
+	breakthrough_cost = {
+		specialization_nuclear = 1
+		specialization_land = 1
+	}
+	resource_cost = {
+		resources = { tungsten = 6 chromium = 4 aluminium = 4 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.large
+
+	project_output = {
+		enable_subunits = {
+			esp_microwave_ray_company
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_nuclear_scientist_xp_generic_reward
+		sp_nuclear_generic_electronics_tech_reward
+		sp_nuclear_minor_progress_generic_reward
+	}
+
+	unique_prototype_rewards = {
+		esp_kugo_magnetron_overdrive_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_kugo_magnetron_overdrive_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 20
+						air_experience = 20
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_kugo_magnetron_overdrive_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 39. Schallkanone Low-Frequency Sound Cannon (1944 - Zippermeyer)
+sp_esp_nuclear_sound_cannon = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_esp_nuclear_sound_cannon
+	project_tags = sp_tag_artillery
+
+	ai_will_do = { base = 1 }
+
+	available = {
+		FROM = { has_tech = radio }
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 1
+		specialization_land = 1
+	}
+	resource_cost = {
+		resources = { steel = 5 tungsten = 3 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_subunits = {
+			esp_sound_cannon_company
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_nuclear_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_generic_electronics_tech_reward
+	}
+
+	unique_prototype_rewards = {
+		esp_sound_dish_resonance_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_sound_dish_resonance_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 20
+						air_experience = 20
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_sound_dish_resonance_opt_b
+				iteration_output = {
+					country_effects = {
+						army_experience = 25
+					}
+				}
+			}
+		}
+	}
+}
+
+# 40. Chrysler TV-8 Nuclear-Powered Tank (1955)
+sp_esp_nuclear_tv8_nuclear_tank = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_esp_nuclear_tv8_nuclear_tank
+	project_tags = { sp_tag_nuclear_power sp_tag_tank }
+
+	ai_will_do = { base = 1 }
+
+	special_project_parent = {
+		sp_nuclear_reactor
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 1
+		specialization_land = 2
+	}
+	resource_cost = {
+		resources = { steel = 8 chromium = 6 tungsten = 4 }
+	}
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "No Step Back" }
+			esp_tank_nuclear_engine
+		}
+		country_effects = {
+			add_ideas = esp_idea_tv8_nuclear_tank
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_nuclear_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_reactor_radioactive_leak_stabilized_reward
+	}
+
+	unique_prototype_rewards = {
+		esp_tv8_turret_shielding_reward = {
+			fire_only_once = yes
+			threshold = { min = 30 max = 85 }
+			weight = { base = 100 }
+			option = {
+				token = esp_tv8_turret_shielding_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 20
+						air_experience = 20
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_tv8_turret_shielding_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 41. M65 "Atomic Annie" Tactical Nuclear Artillery (1953)
+sp_esp_nuclear_atomic_annie = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_esp_nuclear_atomic_annie
+	project_tags = { sp_tag_nuclear_warfare sp_tag_artillery }
+
+	ai_will_do = { base = 1.5 }
+
+	special_project_parent = {
+		sp_nuclear_bomb
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 2
+		specialization_land = 1
+	}
+	resource_cost = {
+		resources = { steel = 8 tungsten = 6 chromium = 4 }
+	}
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		enable_subunits = {
+			esp_atomic_artillery_company
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_nuclear_scientist_xp_generic_reward
+		sp_nuclear_bomb_theoretical_breakthrough_generic_reward
+		sp_nuclear_bomb_accident_generic_reward
+	}
+
+	unique_prototype_rewards = {
+		esp_atomic_annie_shell_yield_reward = {
+			fire_only_once = yes
+			threshold = { min = 30 max = 85 }
+			weight = { base = 100 }
+			option = {
+				token = esp_atomic_annie_shell_yield_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 20
+						air_experience = 20
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_atomic_annie_shell_yield_opt_b
+				iteration_output = {
+					country_effects = {
+						army_experience = 35
+					}
+				}
+			}
+		}
+	}
+}
+
+# 42. NB-36H Nuclear-Powered Strategic Bomber (1955)
+sp_esp_nuclear_nb36h_bomber = {
+	specialization = specialization_nuclear
+	icon = GFX_sp_esp_nuclear_nb36h_bomber
+	project_tags = { sp_tag_nuclear_power sp_tag_aircraft }
+
+	ai_will_do = { base = 1 }
+
+	special_project_parent = {
+		sp_nuclear_reactor
+		sp_air_intercontinental_bomber
+	}
+
+	breakthrough_cost = {
+		specialization_nuclear = 2
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { aluminium = 10 chromium = 6 tungsten = 4 }
+	}
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_nuclear_engine
+		}
+		country_effects = {
+			add_ideas = esp_idea_nb36h_bomber
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_nuclear_scientist_xp_generic_reward
+		sp_nuclear_minor_progress_generic_reward
+		sp_nuclear_reactor_radioactive_leak_stabilized_reward
+	}
+
+	unique_prototype_rewards = {
+		esp_nb36h_lead_cockpit_reward = {
+			fire_only_once = yes
+			threshold = { min = 30 max = 85 }
+			weight = { base = 100 }
+			option = {
+				token = esp_nb36h_lead_cockpit_opt_a
+				iteration_output = {
+					country_effects = {
+						army_experience = 20
+						air_experience = 20
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_nb36h_lead_cockpit_opt_b
+				iteration_output = {
+					country_effects = {
+						air_experience = 35
+					}
+				}
+			}
+		}
+	}
+}

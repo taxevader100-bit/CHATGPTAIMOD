@@ -1,0 +1,376 @@
+ideas = {
+	country = {
+		esp_idea_infrared_night_vision = {
+			picture = generic_research_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				land_night_attack = 0.25
+				army_armor_attack_factor = 0.05
+			}
+		}
+
+		esp_idea_armored_rocket_barrage = {
+			picture = generic_artillery_regiments
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = 0.12
+				army_armor_attack_factor = 0.06
+				breakthrough_factor = 0.05
+			}
+		}
+
+		esp_idea_airborne_assault_armor = {
+			picture = generic_air_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				special_forces_attack_factor = 0.08
+				paradrop_organization_factor = 0.25
+			}
+		}
+
+		esp_idea_early_atgm = {
+			picture = generic_artillery_regiments
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_infantry_attack_factor = 0.05
+				army_infantry_defence_factor = 0.05
+			}
+			equipment_bonus = {
+				anti_tank_equipment = {
+					ap_attack = 0.20
+					hard_attack = 0.15
+					instant = yes
+				}
+			}
+		}
+
+		esp_idea_penicillin_plasma = {
+			picture = generic_manpower_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				experience_loss_factor = -0.20
+				attrition = -0.15
+				weekly_manpower = 150
+			}
+		}
+
+		esp_idea_flying_tank = {
+			picture = generic_armor_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_speed_factor = 0.08
+				special_forces_cap = 0.05
+			}
+		}
+
+		esp_idea_canal_defence_light = {
+			picture = generic_armor_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				land_night_attack = 0.15
+				army_armor_attack_factor = 0.06
+				army_armor_defence_factor = 0.06
+			}
+		}
+
+		esp_idea_submersible_tank = {
+			picture = generic_navy_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				amphibious_invasion = 0.15
+				river_crossing_factor = -0.25
+			}
+		}
+
+		esp_idea_glide_bomb = {
+			picture = generic_air_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_nav_efficiency = 0.20
+				naval_strike_attack_factor = 0.15
+				naval_strike_targetting_factor = 0.15
+			}
+		}
+
+		esp_idea_night_maritime_radar = {
+			picture = generic_air_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_night_penalty = -0.25
+				navy_submarine_detection_factor = 0.15
+				air_detection = 0.15
+			}
+		}
+
+		esp_idea_chaff_ecm = {
+			picture = generic_air_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_strategic_bomber_defence_factor = 0.18
+				air_cas_present_factor = 0.08
+			}
+		}
+
+		esp_idea_turboprop_engine = {
+			picture = generic_air_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_range_factor = 0.18
+				air_fuel_consumption_factor = -0.15
+			}
+		}
+
+		esp_idea_early_aam = {
+			picture = generic_air_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_superiority_efficiency = 0.15
+				air_intercept_efficiency = 0.18
+			}
+		}
+
+		esp_idea_aerial_refueling = {
+			picture = generic_air_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_range_factor = 0.30
+			}
+		}
+
+		esp_idea_silbervogel = {
+			picture = strategic_bombing_focus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_strategic_bomber_bombing_factor = 0.20
+				air_range_factor = 0.25
+				air_strategic_bomber_defence_factor = 0.12
+			}
+		}
+
+		esp_idea_vtol_triebflugel = {
+			picture = generic_air_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_intercept_efficiency = 0.15
+				air_agility_factor = 0.12
+			}
+		}
+
+		esp_idea_flying_pancake = {
+			picture = generic_air_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_agility_factor = 0.10
+				air_carrier_night_penalty_reduction_factor = 0.15
+			}
+		}
+
+		esp_idea_bat_pigeon_weapons = {
+			picture = strategic_bombing_focus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_strategic_bomber_bombing_factor = 0.15
+				naval_strike_targetting_factor = 0.10
+			}
+		}
+
+		esp_idea_mistel_fugo = {
+			picture = strategic_bombing_focus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_strategic_bomber_bombing_factor = 0.15
+				air_nav_efficiency = 0.10
+			}
+		}
+
+		esp_idea_hedgehog_squid = {
+			picture = generic_navy_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				navy_submarine_detection_factor = 0.20
+				navy_anti_air_attack_factor = 0.05
+				convoy_escort_efficiency = 0.20
+			}
+		}
+
+		esp_idea_acoustic_torpedo = {
+			picture = generic_navy_submarines
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				navy_submarine_attack_factor = 0.18
+				naval_torpedo_hit_chance_factor = 0.15
+			}
+		}
+
+		esp_idea_blind_fire_radar = {
+			picture = generic_navy_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				navy_capital_ship_attack_factor = 0.15
+				navy_screen_attack_factor = 0.10
+				naval_detection = 0.15
+			}
+		}
+
+		esp_idea_mulberry_pluto = {
+			picture = generic_sea_focused_navy
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				naval_invasion_capacity = 10
+				invasion_preparation = -0.25
+				no_supply_grace = 72
+				production_speed_naval_base_factor = 0.35
+			}
+		}
+
+		esp_idea_angled_deck_catapult = {
+			picture = generic_navy_carrier_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				sortie_efficiency = 0.25
+				carrier_capacity_penalty_reduction = -0.20
+			}
+		}
+
+		esp_idea_maiale_frogmen = {
+			picture = generic_navy_submarines
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				navy_submarine_attack_factor = 0.12
+				naval_coordination = 0.08
+				special_forces_attack_factor = 0.08
+			}
+		}
+
+		esp_idea_tsunami_bomb = {
+			picture = generic_coastal_defense_ships
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				shore_bombardment_bonus = 0.35
+				amphibious_invasion = 0.25
+				naval_invasion_penalty = -0.25
+			}
+		}
+
+		esp_idea_rocket_lct_concrete = {
+			picture = liberty_ships_focus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				shore_bombardment_bonus = 0.15
+				naval_invasion_capacity = 8
+			}
+			equipment_bonus = {
+				convoy = {
+					build_cost_ic = -0.25
+					instant = yes
+				}
+			}
+		}
+
+		esp_idea_electronic_computer = {
+			picture = generic_research_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.10
+				decryption_factor = 0.25
+				encryption_factor = 0.20
+				planning_speed = 0.15
+			}
+		}
+
+		esp_idea_transistor = {
+			picture = generic_research_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.08
+				production_factory_efficiency_gain_factor = 0.12
+				line_change_production_efficiency_factor = 0.15
+				intel_network_gain_factor = 0.15
+			}
+		}
+
+		esp_idea_gaseous_diffusion = {
+			picture = generic_research_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				nuclear_production_factor = 0.35
+				production_speed_nuclear_reactor_factor = 0.35
+			}
+		}
+
+		esp_idea_coal_liquefaction = {
+			picture = generic_production_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				fuel_gain_factor_from_states = 0.35
+				production_speed_synthetic_refinery_factor = 0.30
+				local_resources_factor = 0.10
+			}
+		}
+
+		esp_idea_sun_gun = {
+			picture = strategic_bombing_focus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_strategic_bomber_bombing_factor = 0.30
+				war_support_factor = 0.15
+				army_morale_factor = 0.10
+				enemy_justify_war_goal_time = 0.50
+			}
+		}
+
+		esp_idea_tv8_nuclear_tank = {
+			picture = generic_armor_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_fuel_consumption_factor = -0.15
+				army_armor_speed_factor = 0.10
+				army_armor_defence_factor = 0.10
+			}
+		}
+
+		esp_idea_nb36h_bomber = {
+			picture = strategic_bombing_focus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_range_factor = 0.35
+				air_fuel_consumption_factor = -0.25
+				air_strategic_bomber_defence_factor = 0.15
+			}
+		}
+	}
+}

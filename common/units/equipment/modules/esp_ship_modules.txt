@@ -1,0 +1,127 @@
+equipment_modules = {
+	limit = {
+		has_dlc = "Man the Guns"
+	}
+
+	# 1. Hedgehog & Squid Triple-Barreled ASW Mortar
+	esp_ship_squid_asw = {
+		abbreviation = "sqd"
+		category = ship_depth_charge
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			sub_attack = 32
+			sub_detection = 6
+			build_cost_ic = 220
+		}
+		can_convert_from = {
+			module_category = ship_depth_charge
+			convert_cost_ic = 140
+		}
+		multiply_stats = {
+			naval_speed = -0.01
+		}
+		xp_cost = 2
+	}
+
+	# 2a. Surface Acoustic Homing Torpedo Launcher
+	esp_ship_acoustic_torpedo = {
+		abbreviation = "act"
+		category = ship_torpedo
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			torpedo_attack = 34
+			sub_attack = 10
+			build_cost_ic = 280
+		}
+		can_convert_from = {
+			module_category = ship_torpedo
+			convert_cost_ic = 180
+		}
+		multiply_stats = {
+			naval_speed = -0.02
+		}
+		xp_cost = 3
+	}
+
+	# 2b. Submarine Acoustic Homing Torpedo Tubes (T5 Zaunkonig)
+	esp_ship_acoustic_torpedo_sub = {
+		abbreviation = "ats"
+		category = ship_torpedo_sub
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			torpedo_attack = 36
+			build_cost_ic = 240
+		}
+		can_convert_from = {
+			module_category = ship_torpedo_sub
+			convert_cost_ic = 150
+		}
+		xp_cost = 3
+	}
+
+	# 3. Naval Blind-Fire Gun Director Radar (Mk 8 / Mk 13)
+	esp_ship_blind_fire_radar = {
+		abbreviation = "bfr"
+		category = ship_radar
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			naval_light_gun_hit_chance_factor = 0.16
+			naval_heavy_gun_hit_chance_factor = 0.16
+			surface_detection = 24
+			sub_detection = 16
+			build_cost_ic = 240
+		}
+		multiply_stats = {
+			anti_air_attack = 0.15
+		}
+		can_convert_from = {
+			module_category = ship_radar
+			convert_cost_ic = 130
+		}
+		xp_cost = 3
+	}
+
+	# 4. Angled Flight Deck & Steam Catapult (1950-1954)
+	esp_ship_angled_deck = {
+		abbreviation = "afd"
+		category = ship_deck_space
+		gfx = esp_ship_angled_deck
+
+		add_equipment_type = capital_ship
+		add_stats = {
+			carrier_size = 3
+			build_cost_ic = 1950
+			carrier_surface_detection = 12
+			carrier_sub_detection = 8
+		}
+		manpower = 600
+		multiply_stats = {
+			naval_speed = -0.04
+		}
+		dismantle_cost_ic = 800
+		xp_cost = 4
+	}
+
+	# 5. Maiale Human Torpedo Frogman Bay (Decima MAS)
+	esp_ship_maiale_bay = {
+		abbreviation = "mlt"
+		category = ship_torpedo_sub
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			torpedo_attack = 28
+			surface_visibility = -1.5
+			sub_visibility = -2.0
+			build_cost_ic = 210
+		}
+		can_convert_from = {
+			module_category = ship_torpedo_sub
+			convert_cost_ic = 120
+		}
+		xp_cost = 2
+	}
+}
