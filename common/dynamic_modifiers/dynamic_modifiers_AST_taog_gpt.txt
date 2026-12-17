@@ -1,0 +1,310 @@
+
+AST_eminent_successors_spirit = { 
+	enable = { always = yes }
+	icon = GFX_idea_prc_low_popular_support	
+
+	political_advisor_cost_factor = AST_eminent_successors_political_advisor_cost_factor
+	army_chief_cost_factor = AST_eminent_successors_army_chief_cost_factor
+
+}
+
+AST_strength_in_numbers_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_immigration	
+
+	monthly_population = AST_strength_in_numbers_monthly_population
+	weekly_manpower = AST_strength_in_numbers_weekly_manpower
+	conscription = AST_strength_in_numbers_conscription
+	conscription_factor = AST_strength_in_numbers_conscription_factor
+	stability_factor = AST_strength_in_numbers_stability_factor
+	non_core_manpower = AST_strength_in_numbers_non_core_manpower
+
+}
+
+
+
+
+AST_british_war_cabinet_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_commission
+
+	remove_trigger = { 
+		NOT = {
+			is_subject_of = ENG
+		}
+	}
+
+	stability_factor = AST_british_war_cabinet_stability_factor
+	political_power_factor = AST_british_war_cabinet_political_power_factor
+	war_support_factor = AST_british_war_cabinet_war_support_factor
+
+}
+
+AST_war_is_coming_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_war_preparation
+
+	production_speed_arms_factory_factor = AST_war_is_coming_production_speed_arms_factory_factor
+	production_speed_dockyard_factor = AST_war_is_coming_production_speed_dockyard_factor
+	conversion_cost_civ_to_mil_factor = AST_war_is_coming_conversion_cost_civ_to_mil_factor
+	war_support_factor = AST_war_is_coming_war_support_factor
+	operative_slot = AST_war_is_coming_operative_slot
+}
+
+AST_no_foreign_battlefields_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_RAJ_independence_movement
+
+	remove_trigger = { 
+		is_subject = no
+	}
+
+	autonomy_gain = AST_no_foreign_battlefields_autonomy_gain
+}
+
+AST_war_angst_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_army_problems	
+
+	stability_factor = AST_war_angst_stability_factor
+	stability_weekly = AST_war_angst_stability_weekly_factor
+
+}
+
+AST_pacific_fleet_hub_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_sea_focused_navy
+
+	repair_speed_factor = AST_pacific_fleet_hub_repair_speed_factor
+	industrial_capacity_dockyard = AST_pacific_fleet_hub_industrial_capacity_dockyard
+	production_speed_dockyard_factor = AST_pacific_fleet_hub_production_speed_dockyard_factor
+
+}
+
+AST_royal_australian_navy_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_AST_royal_australian_navy
+
+	navy_org_factor = AST_royal_australian_navy_spirit_navy_org_factor
+	spotting_chance = AST_royal_australian_navy_spirit_spotting_chance
+	navy_weather_penalty = AST_royal_australian_navy_spirit_navy_weather_penalty
+	navy_max_range_factor = AST_royal_australian_navy_spirit_navy_max_range_factor
+	invasion_preparation = AST_royal_australian_navy_spirit_invasion_preparation
+	naval_invasion_penalty = AST_royal_australian_navy_spirit_naval_invasion_penalty
+	navy_intel_factor = AST_royal_australian_navy_spirit_navy_intel_factor
+	airforce_intel_factor = AST_royal_australian_navy_spirit_airforce_intel_factor
+	navy_casualty_on_sink = AST_royal_australian_navy_spirit_navy_casualty_on_sink
+	air_wing_xp_loss_when_killed_factor = AST_royal_australian_navy_spirit_air_wing_xp_loss_when_killed_factor
+	naval_speed_factor = AST_royal_australian_navy_spirit_naval_speed_factor
+	naval_coordination = AST_royal_australian_navy_spirit_naval_coordination
+	naval_hit_chance = AST_royal_australian_navy_spirit_naval_hit_chance
+	naval_invasion_capacity = AST_royal_australian_navy_spirit_naval_invasion_capacity
+}
+
+AST_royal_australian_air_force_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_AST_royal_australian_air_force
+
+	air_accidents_factor = AST_royal_australian_air_force_spirit_air_accidents_factor
+	air_mission_efficiency = AST_royal_australian_air_force_spirit_air_mission_efficiency
+	experience_gain_air_factor = AST_royal_australian_air_force_spirit_experience_gain_air_factor
+	air_ace_generation_chance_factor = AST_royal_australian_air_force_spirit_air_ace_generation_chance_factor
+	ace_effectiveness_factor = AST_royal_australian_air_force_spirit_ace_effectiveness_factor
+	air_interception_detect_factor = AST_royal_australian_air_force_spirit_air_interception_detect_factor
+	airforce_intel_factor = AST_royal_australian_air_force_spirit_airforce_intel_factor
+	air_attack_factor = AST_royal_australian_air_force_spirit_air_attack_factor
+	air_defence_factor = AST_royal_australian_air_force_spirit_air_defence_factor
+	air_close_air_support_org_damage_factor = AST_royal_australian_air_force_spirit_air_close_air_support_org_damage_factor
+	air_cas_efficiency = AST_royal_australian_air_force_spirit_air_cas_efficiency 
+	air_superiority_efficiency = AST_royal_australian_air_force_spirit_air_superiority_efficiency 
+	production_speed_air_base_factor = AST_royal_australian_air_force_spirit_production_speed_air_base_factor
+	static_anti_air_hit_chance_factor = AST_royal_australian_air_force_spirit_static_anti_air_hit_chance_factor
+	static_anti_air_damage_factor = AST_royal_australian_air_force_spirit_static_anti_air_damage_factor
+	enemy_army_bonus_air_superiority_factor = AST_royal_australian_air_force_spirit_enemy_army_bonus_air_superiority_factor
+	army_bonus_air_superiority_factor = AST_royal_australian_air_force_spirit_army_bonus_air_superiority_factor
+	cas_damage_reduction = AST_royal_australian_air_force_spirit_cas_damage_reduction
+	production_speed_radar_station_factor = AST_royal_australian_air_force_spirit_production_speed_radar_station_factor
+	production_speed_anti_air_building_factor = AST_royal_australian_air_force_spirit_production_speed_anti_air_building_factor
+}
+
+
+
+
+
+AST_imperial_pressure_spirit = { 
+	enable = { always = yes }
+	icon = GFX_idea_AST_imperial_pressure	
+
+	remove_trigger = { 
+		OR = {
+			NOT = {
+				is_subject_of = ENG
+			}
+
+			AND = {
+				ENG = {
+					has_government = communism
+				}
+				AST = {
+					has_government = communism
+				}
+			}
+
+			AND = {
+				ENG = {
+					has_government = fascism
+				}
+				AST = {
+					has_government = fascism
+				}
+			}
+		}
+
+	}
+
+	democratic_drift = AST_imperial_pressure_democratic_drift
+	stability_factor = AST_imperial_pressure_stability_factor
+
+}
+
+AST_forging_australias_future_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_AST_forging_australias_future
+
+	stability_factor = AST_forging_australias_future_spirit_stability_factor
+	consumer_goods_expected_value = AST_forging_australias_future_spirit_consumer_goods_factor
+	production_speed_buildings_factor = AST_forging_australias_future_spirit_production_speed_buildings_factor
+	production_speed_supply_node_factor = AST_forging_australias_future_spirit_production_speed_supply_node_factor
+	production_speed_rail_way_factor = AST_forging_australias_future_spirit_production_speed_rail_way_factor
+	production_speed_infrastructure_factor = AST_forging_australias_future_spirit_production_speed_infrastructure_factor
+	resource_trade_cost_bonus_per_factory = AST_forging_australias_future_spirit_resource_trade_cost_bonus_per_factory
+	local_resources_factor = AST_forging_australias_future_spirit_local_resources_factor
+	local_resource_gain_efficiency_per_infrastructure = AST_forging_australias_future_spirit_local_resource_gain_efficiency_per_infrastructure
+	production_factory_start_efficiency_factor = AST_forging_australias_future_spirit_production_factory_start_efficiency_factor
+	research_speed_factor = AST_forging_australias_future_spirit_research_speed_factor
+	production_lack_of_resource_penalty_factor = AST_forging_australias_future_spirit_production_lack_of_resource_penalty_factor
+	industrial_capacity_factory = AST_forging_australias_future_spirit_industrial_capacity_factory
+	industrial_capacity_dockyard = AST_forging_australias_future_spirit_industrial_capacity_dockyard
+	political_power_gain = AST_forging_australias_future_spirit_political_power_gain
+	cic_construction_boost_factor = AST_forging_australias_future_spirit_cic_construction_boost_factor
+	trade_opinion_factor = AST_forging_australias_future_spirit_trade_opinion_factor
+	overlord_trade_cost_factor = AST_forging_australias_future_spirit_overlord_trade_cost_factor
+	extra_trade_to_overlord_factor = AST_forging_australias_future_spirit_extra_trade_to_overlord_factor
+	convoy_retreat_speed = AST_forging_australias_future_spirit_convoy_retreat_speed
+	trade_laws_cost_factor = AST_forging_australias_future_spirit_trade_laws_cost_factor
+	production_factory_efficiency_gain_factor = AST_forging_australias_future_spirit_production_factory_efficiency_gain_factor
+	production_factory_max_efficiency_factor = AST_forging_australias_future_spirit_production_factory_max_efficiency_factor
+	monthly_population = AST_forging_australias_future_spirit_monthly_population
+	line_change_production_efficiency_factor = AST_forging_australias_future_spirit_line_change_production_efficiency_factor
+	special_project_speed_factor = AST_forging_australias_future_spirit_special_project_speed_factor
+	production_speed_facility_factor = AST_forging_australias_future_spirit_production_speed_facility_factor
+	conscription_factor = AST_forging_australias_future_spirit_conscription_factor
+}
+
+AST_australian_military_forces_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_AST_australian_military_forces
+
+	army_org_factor = AST_australian_military_forces_spirit_army_org_factor
+	army_org = AST_australian_military_forces_spirit_army_org
+	coordination_bonus = AST_australian_military_forces_spirit_coordination_bonus
+	army_org_regain = AST_australian_military_forces_spirit_army_org_regain
+	army_defence_factor = AST_australian_military_forces_spirit_army_defence_factor
+	army_attack_factor = AST_australian_military_forces_spirit_army_attack_factor
+	army_core_attack_factor = AST_australian_military_forces_spirit_army_core_attack_factor
+	army_core_defence_factor = AST_australian_military_forces_spirit_army_core_defence_factor
+	army_non_core_attack_factor = AST_australian_military_forces_spirit_army_non_core_attack_factor
+	army_non_core_defence_factor = AST_australian_military_forces_spirit_army_non_core_defence_factor
+	max_dig_in = AST_australian_military_forces_spirit_max_dig_in
+	production_speed_supply_node_factor = AST_australian_military_forces_spirit_production_speed_supply_node_factor
+	acclimatization_hot_climate_gain_factor = AST_australian_military_forces_spirit_acclimatization_hot_climate_gain_factor
+	attrition = AST_australian_military_forces_spirit_attrition
+	terrain_penalty_reduction = AST_australian_military_forces_spirit_terrain_penalty_reduction
+	heat_attrition_factor = AST_australian_military_forces_spirit_heat_attrition_factor
+	supply_consumption_factor = AST_australian_military_forces_spirit_supply_consumption_factor
+	army_speed_factor = AST_australian_military_forces_spirit_army_speed_factor
+	recon_factor = AST_australian_military_forces_spirit_recon_factor
+}
+
+AST_citizen_army_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_citizen_militia_1
+
+	army_non_core_attack_factor = AST_citizen_army_spirit_army_non_core_attack_factor
+	army_non_core_defence_factor = AST_citizen_army_spirit_army_non_core_defence_factor
+}
+
+# ---- Path spirits (specialisation pass) ----
+AST_imperial_partnership_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_AST_imperial_pressure
+
+	research_speed_factor = AST_imperial_partnership_research_speed_factor
+	political_power_factor = AST_imperial_partnership_political_power_factor
+	production_speed_dockyard_factor = AST_imperial_partnership_production_speed_dockyard_factor
+	experience_gain_army_factor = AST_imperial_partnership_experience_gain_army_factor
+	supply_consumption_factor = AST_imperial_partnership_supply_consumption_factor
+	stability_factor = AST_imperial_partnership_stability_factor
+}
+
+AST_home_front_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_AST_australian_comforts_fund_idea
+
+	stability_factor = AST_home_front_stability_factor
+	war_support_weekly = AST_home_front_war_support_weekly
+	production_speed_arms_factory_factor = AST_home_front_production_speed_arms_factory_factor
+	production_factory_max_efficiency_factor = AST_home_front_production_factory_max_efficiency_factor
+	industrial_capacity_factory = AST_home_front_industrial_capacity_factory
+}
+
+AST_fortress_australia_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_ast_volunteer_defence_corps
+
+	army_core_defence_factor = AST_fortress_australia_army_core_defence_factor
+	stability_factor = AST_fortress_australia_stability_factor
+	production_speed_anti_air_building_factor = AST_fortress_australia_production_speed_anti_air_building_factor
+	production_speed_bunker_factor = AST_fortress_australia_production_speed_bunker_factor
+	production_speed_coastal_bunker_factor = AST_fortress_australia_production_speed_coastal_bunker_factor
+}
+
+AST_pacific_power_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_AST_a_sense_of_place
+
+	command_power_gain_mult = AST_pacific_power_command_power_gain_mult
+	army_attack_factor = AST_pacific_power_army_attack_factor
+	production_speed_naval_base_factor = AST_pacific_power_production_speed_naval_base_factor
+	local_resources_factor = AST_pacific_power_local_resources_factor
+}
+
+AST_american_partnership_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_AST_american_car_and_foundry
+
+	research_speed_factor = AST_american_partnership_research_speed_factor
+	production_factory_efficiency_gain_factor = AST_american_partnership_production_factory_efficiency_gain_factor
+	line_change_production_efficiency_factor = AST_american_partnership_line_change_production_efficiency_factor
+}
+
+AST_independent_companies_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_AST_australian_military_forces
+
+	special_forces_cap = AST_independent_companies_special_forces_cap
+	special_forces_attack_factor = AST_independent_companies_special_forces_attack_factor
+	special_forces_defence_factor = AST_independent_companies_special_forces_defence_factor
+	special_forces_out_of_supply_factor = AST_independent_companies_special_forces_out_of_supply_factor
+	special_forces_training_time_factor = AST_independent_companies_special_forces_training_time_factor
+	army_infantry_defence_factor = AST_independent_companies_army_infantry_defence_factor
+}
+
+AST_desert_rats_spirit = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_armor
+
+	army_armor_attack_factor = AST_desert_rats_army_armor_attack_factor
+	army_armor_defence_factor = AST_desert_rats_army_armor_defence_factor
+	army_armor_speed_factor = AST_desert_rats_army_armor_speed_factor
+}
