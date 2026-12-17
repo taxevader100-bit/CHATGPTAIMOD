@@ -4,9 +4,9 @@ add_ideas = no_training
 oob = "POL_1936"
 if = {
 	limit = { has_dlc = "Man the Guns" }
-		set_naval_oob = "POL_1936_naval_mtg"
+		# (vanilla navy restore) set_naval_oob = "POL_1936_naval_mtg"
 	else = {
-		set_naval_oob = "POL_1936_naval_legacy"
+		# (vanilla navy restore) set_naval_oob = "POL_1936_naval_legacy"
 	}
 }
 
@@ -249,4 +249,41 @@ if = {
 			rear_1_custom_slot = ship_depth_charge_1
 		}
 	}
+}
+
+### Vanilla navy restore: starting fleets and ship designs from the base game ###
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_naval_oob = "POL_1936_naval_mtg"
+	create_equipment_variant = {
+		name = "Wilk Class"				
+		type = ship_hull_submarine_2
+		name_group = POL_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+			rear_1_custom_slot = ship_torpedo_sub_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Wicher Class"				
+		type = ship_hull_light_1
+		name_group = POL_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			fixed_ship_engine_slot = light_ship_engine_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_naval_oob = "POL_1936_naval_legacy"
 }
