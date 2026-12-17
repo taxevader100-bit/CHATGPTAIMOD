@@ -125,6 +125,13 @@ recruit_character = CHI_chiang_kaishek
 ### Vanilla navy restore: starting fleets and ship designs from the base game ###
 if = {
 	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		early_ship_hull_light = 1
+		early_ship_hull_cruiser = 1
+		basic_battery = 1
+		basic_torpedo = 1
+		coastal_defense_ships = 1
+	}
 	set_naval_oob = "CHI_1936_naval_mtg"
 	create_equipment_variant = {
 		name = "Chiang Feng Class"			
@@ -207,5 +214,10 @@ if = {
 }
 if = {
 	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		early_destroyer = 1
+		early_heavy_cruiser = 1
+		early_light_cruiser = 1
+	}
 	set_naval_oob = "CHI_1936_naval_legacy"
 }

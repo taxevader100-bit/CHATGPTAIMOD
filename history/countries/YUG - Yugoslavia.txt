@@ -112,7 +112,6 @@ if = {
 	set_technology = {
 		early_destroyer = 1
 		early_light_cruiser = 1
-		early_submarine = 1
 		transport = 1
 	}
 }
@@ -204,18 +203,6 @@ recruit_character = CRO_sismundo_pejacevic
 
 if = {
 	limit = { has_dlc = "Man the Guns" }
-	# Submarines #
-	create_equipment_variant = {
-		name = "Hrabri Class"				
-		type = ship_hull_submarine_2
-		name_group = YUG_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
-	}
 	# Destroyers #
 	create_equipment_variant = {
 		name = "Dubrovnik Class"				
@@ -258,17 +245,6 @@ if = {
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_naval_oob = "YUG_1936_naval_mtg"
-	create_equipment_variant = {
-		name = "Hrabri Class"				
-		type = ship_hull_submarine_2
-		name_group = YUG_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
-	}
 	create_equipment_variant = {
 		name = "Dubrovnik Class"				
 		type = ship_hull_light_2

@@ -91,7 +91,6 @@ if = {
 		early_destroyer = 1
 		early_light_cruiser = 1
 		early_heavy_cruiser = 1
-		early_submarine = 1
 		transport = 1
 	}
 	# (vanilla navy restore) set_naval_oob = "AST_1936_naval_legacy"
@@ -368,44 +367,6 @@ if = {
 if = {
 	limit = { has_dlc = "Man the Guns" } 
 	### Variants ###
-	# Submarines #
-	create_equipment_variant = {
-		name = "SS1"
-		type = ship_hull_cruiser_submarine
-		name_group = ENG_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_2
-			front_1_custom_slot = ship_extra_fuel_tank
-			mid_1_custom_slot = empty
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "SS2"
-		type = ship_hull_submarine_2
-		name_group = ENG_SS_HISTORICAL
-		parent_version = 2
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_2
-			fixed_ship_engine_slot = sub_ship_engine_2
-			rear_1_custom_slot = ship_torpedo_sub_2
-		}
-	}
-	create_equipment_variant = {
-		name = "SS3"
-		type = ship_hull_submarine_1
-		name_group = ENG_SS_HISTORICAL
-		parent_version = 2
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-	}
 	# Destroyers #
 	create_equipment_variant = {
 		name = "Torp DD1"

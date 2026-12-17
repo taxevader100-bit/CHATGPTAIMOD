@@ -49,7 +49,6 @@ set_grand_doctrine = grand_battleplan
 if = {
 	limit = { not = { has_dlc = "Man the Guns" } }
 	set_technology = {
-		early_submarine = 1
 		early_destroyer = 1
 		early_light_cruiser = 1
 		early_heavy_cruiser = 1
@@ -317,31 +316,6 @@ if = {
 }
 if = {
 	limit = { has_dlc = "Man the Guns" }
-	# Submarines #
-	create_equipment_variant = {
-		name = "Katsonis Class"				
-		type = ship_hull_submarine_1
-		name_group = GRE_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Glafkos Class"				
-		type = ship_hull_submarine_2
-		name_group = GRE_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
-	}
 	# Destroyers #
 	create_equipment_variant = {
 		name = "Aetos Class"					
@@ -469,30 +443,6 @@ if = {
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_naval_oob = "GRE_1936_naval_mtg"
-	create_equipment_variant = {
-		name = "Katsonis Class"				
-		type = ship_hull_submarine_1
-		name_group = GRE_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Glafkos Class"				
-		type = ship_hull_submarine_2
-		name_group = GRE_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
-	}
 	create_equipment_variant = {
 		name = "Aetos Class"					
 		type = ship_hull_light_1

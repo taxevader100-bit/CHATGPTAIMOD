@@ -4461,42 +4461,7 @@ completion_reward = {
 				name = ITA_midget_submarines
 				bonus = 1.0
 				uses = 1
-				category = ss_tech
-			}
-
-			###########
-			### MTG ###
-			###########
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}
-				# set_technology = { midget_submarines = 1 } # submarines disabled in this mod
-
-				create_equipment_variant = {
-					name = "CB Class"
-					type = ship_hull_midget_submarine
-					allow_without_tech = yes # Display tooltip as if we have the tech.
-					name_group = ITA_SS_HISTORICAL #TODO_Manu: Namelist
-					parent_version = 0
-					allow_without_tech = yes # Display tooltip as if we have the tech.
-					modules = {
-						fixed_ship_torpedo_slot = ship_torpedo_sub_2
-						fixed_ship_engine_slot = sub_ship_engine_2
-					}
-				}
-
-				add_equipment_production = {
-					equipment = {
-						type = ship_hull_midget_submarine
-						creator = "ITA"
-						version_name = "CB Class"
-					}
-					name = "Ammiraglio Millo"
-					requested_factories = 1
-					progress = 0.35
-					amount = 2
-				}
+				category = dd_tech
 			}
 
 			random_owned_controlled_state = {
@@ -4513,20 +4478,6 @@ completion_reward = {
 				}
 			}
 
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}
-				if = {
-					limit = {
-						has_completed_focus = ITA_cooperation_programs
-					}
-# removed invalid decision: unlock_decision_tooltip = ITA_export_midget_submarines
-				}
-				else = {
-					custom_effect_tooltip = ITA_midget_submarines_decision_tt
-				}
-			}
 		}
 	}
 
@@ -7253,7 +7204,7 @@ completion_reward = {
 				name = ITA_sea_wolves_bba
 				bonus = 1.0
 				uses = 1
-				category = ss_tech
+				category = dd_tech
 			}
 			add_doctrine_cost_reduction = {
 				name = ITA_sea_wolves_bba
