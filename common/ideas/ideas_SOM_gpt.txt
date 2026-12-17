@@ -1,5 +1,20 @@
 ideas = {
 	country = {
+		SOM_fight_for_survival = {
+			picture = SOM_fight_for_survival
+			allowed = { original_tag = SOM }
+			removal_cost = -1
+			cancel = { date > 1941.01.01 }
+			modifier = {
+				army_core_attack_factor = 0.30
+				army_core_defence_factor = 0.30
+				supply_consumption_factor = -0.30
+				cas_damage_reduction = 0.05
+				army_speed_factor = 0.10
+				attrition = -0.25
+				enemy_army_bonus_air_superiority_factor = -0.10
+			}
+		}
 		SOM_idea_governatorato_di_mogadiscio = {
 			picture = ITA_aoi
 			allowed = { original_tag = SOM }
@@ -87,7 +102,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.05
-				army_defence_factor = 0.05
+				army_core_defence_factor = 0.05
 			}
 		}
 		SOM_spirito_degli_ascari_2 = {
@@ -97,7 +112,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.10
-				army_defence_factor = 0.05
+				army_core_defence_factor = 0.05
 			}
 		}
 		SOM_spirito_degli_ascari_3 = {
@@ -107,7 +122,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.15
-				army_defence_factor = 0.10
+				army_core_defence_factor = 0.10
 			}
 		}
 		SOM_spirito_degli_ascari_4 = {
@@ -117,7 +132,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.20
-				army_defence_factor = 0.10
+				army_core_defence_factor = 0.10
 				out_of_supply_factor = -0.10
 			}
 		}
@@ -154,8 +169,7 @@ ideas = {
 			allowed = { original_tag = SOM }
 			removal_cost = -1
 			modifier = {
-				army_defence_factor = 0.05
-				army_core_defence_factor = 0.05
+				army_core_defence_factor = 0.10
 			}
 		}
 		SOM_arditi_del_corno = {
@@ -164,8 +178,8 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				special_forces_cap = 0.10
-				special_forces_attack_factor = 0.05
-				special_forces_defence_factor = 0.05
+				army_core_attack_factor = 0.05
+				army_core_defence_factor = 0.05
 				special_forces_training_time_factor = -0.10
 			}
 		}
@@ -176,8 +190,8 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				special_forces_cap = 0.20
-				special_forces_attack_factor = 0.10
-				special_forces_defence_factor = 0.10
+				army_core_attack_factor = 0.10
+				army_core_defence_factor = 0.10
 				special_forces_training_time_factor = -0.15
 			}
 		}
@@ -188,8 +202,8 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				special_forces_cap = 0.30
-				special_forces_attack_factor = 0.15
-				special_forces_defence_factor = 0.15
+				army_core_attack_factor = 0.15
+				army_core_defence_factor = 0.15
 				special_forces_training_time_factor = -0.20
 				special_forces_out_of_supply_factor = -0.15
 			}
