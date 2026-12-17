@@ -1,0 +1,348 @@
+### South Africa focus tree spirits (adapted from The British Empire mod, retuned for multiplayer)
+ideas = {
+	country = {
+
+		### Politics
+		SAF_imperial_and_national_defence = {
+			picture = ast_volunteer_defence_corps
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				acclimatization_hot_climate_gain_factor = 0.25
+				army_org_regain = 0.05
+				supply_combat_penalties_on_core_factor = -0.10
+				conscription = 0.005
+			}
+		}
+
+		SAF_intelligence_directorate = {
+			picture = generic_intel_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				foreign_subversive_activites = -0.25
+				stability_factor = 0.03
+			}
+		}
+
+		### Economy / industry
+		SAF_food_production_agreement = {
+			picture = PER_food_for_all_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.05
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		SAF_ford_south_africa = {
+			picture = ENG_crossley_motors
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				motorized_equipment = { build_cost_ic = -0.10 instant = yes }
+				mechanized_equipment = { build_cost_ic = -0.10 instant = yes }
+				armored_car_chassis = { build_cost_ic = -0.10 instant = yes }
+			}
+		}
+
+		SAF_powerhouse_of_africa = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		### Army
+		SAF_south_african_commandos = {
+			picture = SWE_land_air_warfare
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				heat_attrition_factor = -0.20
+				acclimatization_hot_climate_gain_factor = 0.25
+				special_forces_out_of_supply_factor = -0.20
+			}
+		}
+
+		SAF_long_range_desert_group = {
+			picture = aggressive_reconnaisance_spirit
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				recon_factor = 0.10
+				motorized_attack_factor = 0.05
+				army_fuel_consumption_factor = -0.05
+			}
+		}
+
+		### Armour (desert tank specialisation)
+		SAF_armoured_car_regiments = {
+			picture = BEL_minerva_imperia_armored_car_organization
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				recon_factor = 0.05
+			}
+			equipment_bonus = {
+				armored_car_chassis = { soft_attack = 0.10 hardness = 0.10 maximum_speed = 0.05 }
+			}
+		}
+
+		SAF_desert_supply_columns = {
+			picture = generic_supply_line
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				heat_attrition_factor = -0.20
+				army_fuel_consumption_factor = -0.10
+				supply_consumption_factor = -0.05
+				acclimatization_hot_climate_gain_factor = 0.25
+			}
+		}
+
+		SAF_armoured_corps_1 = {
+			name = SAF_armoured_corps
+			picture = generic_acquire_tanks
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.04
+				army_armor_defence_factor = 0.04
+			}
+		}
+
+		SAF_armoured_corps_2 = {
+			name = SAF_armoured_corps
+			picture = generic_armor
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.07
+				army_armor_defence_factor = 0.07
+				army_armor_speed_factor = 0.03
+				breakthrough_factor = 0.05
+			}
+		}
+
+		SAF_armoured_corps_3 = {
+			name = SAF_vanguard_of_the_eighth_army
+			picture = generic_armor
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.11
+				army_armor_defence_factor = 0.11
+				army_armor_speed_factor = 0.05
+				breakthrough_factor = 0.11
+				heat_attrition_factor = -0.35
+			}
+		}
+
+		### Air
+		SAF_air_defence_command_1 = {
+			name = SAF_air_defence_command
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				enemy_army_bonus_air_superiority_factor = -0.08
+				static_anti_air_damage_factor = 0.10
+				static_anti_air_hit_chance_factor = 0.05
+				production_speed_anti_air_building_factor = 0.15
+			}
+			equipment_bonus = {
+				anti_air_equipment = { air_attack = 0.10 instant = yes }
+			}
+		}
+
+		SAF_air_defence_command_2 = {
+			name = SAF_air_defence_command
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				enemy_army_bonus_air_superiority_factor = -0.12
+				static_anti_air_damage_factor = 0.15
+				static_anti_air_hit_chance_factor = 0.10
+				production_speed_anti_air_building_factor = 0.20
+			}
+			equipment_bonus = {
+				anti_air_equipment = { air_attack = 0.15 instant = yes }
+			}
+		}
+
+		SAF_air_defence_command_3 = {
+			name = SAF_air_defence_command
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				enemy_army_bonus_air_superiority_factor = -0.18
+				static_anti_air_damage_factor = 0.20
+				static_anti_air_hit_chance_factor = 0.15
+				production_speed_anti_air_building_factor = 0.25
+				production_speed_radar_station_factor = 0.15
+			}
+			equipment_bonus = {
+				anti_air_equipment = { air_attack = 0.20 instant = yes }
+			}
+		}
+
+		SAF_army_air_liaison = {
+			picture = generic_air_african_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_bonus_air_superiority_factor = 0.10
+			}
+		}
+
+		### Navy
+		SAF_integrate_with_royal_navy = {
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				refit_ic_cost = -0.10
+				refit_speed = 0.10
+				repair_speed_factor = 0.10
+				naval_coordination = 0.05
+			}
+		}
+		### Political paths
+		SAF_the_right_to_serve = {
+			picture = generic_army_african_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = -0.15
+				army_morale_factor = 0.05
+			}
+		}
+
+		SAF_native_officer_recruitment = {
+			picture = generic_army_african_4
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				experience_gain_army_factor = 0.15
+				training_time_army_factor = -0.10
+			}
+		}
+
+		SAF_spirit_of_the_zulu_war = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+			}
+		}
+
+		SAF_guardian_of_southern_africa = {
+			picture = generic_political_support
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.10
+			}
+		}
+
+		SAF_eastern_group_supply_council = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.03
+				line_change_production_efficiency_factor = 0.10
+			}
+		}
+
+		SAF_union_of_all_south_africans = {
+			picture = generic_army_african_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.10
+				war_support_factor = 0.10
+			}
+		}
+
+		SAF_afrikaner_volunteers = {
+			picture = generic_army_african_4
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.10
+				war_support_factor = 0.05
+			}
+		}
+
+		SAF_industrial_townships = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.10
+			}
+		}
+
+		SAF_volkseenheid = {
+			picture = generic_political_support
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_gain = 0.15
+				consumer_goods_expected_value = -0.05
+			}
+		}
+
+		### Economy
+		SAF_maize_and_gold = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_expected_value = -0.03
+				production_speed_industrial_complex_factor = 0.10
+				local_resources_factor = 0.05
+			}
+		}
+	}
+}

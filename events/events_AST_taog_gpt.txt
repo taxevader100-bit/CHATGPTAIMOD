@@ -789,10 +789,10 @@ country_event = { #INS/SIA/FRA/ENG: Australia requests resource rights
 					has_country_flag = AST_ins_resources_flag
 				}
 			}
-			var:1051.controller = { 
+			var:335.controller = { 
 				give_resource_rights = { #Edit effect_tooltip in AST_diplomatic_events.31 if changed
 					receiver = AST
-					state = 1051 
+					state = 335 
 				}
 			}
 
@@ -802,10 +802,10 @@ country_event = { #INS/SIA/FRA/ENG: Australia requests resource rights
 						has_country_flag = AST_mal_resources_flag
 					}
 				}
-				var:1064.controller = { 
+				var:336.controller = { 
 					give_resource_rights = { #Edit effect_tooltip in AST_diplomatic_events.31 if changed
 						receiver = AST
-						state = 1064 
+						state = 336 
 					}
 				}
 			}
@@ -846,22 +846,22 @@ country_event = { #INS/SIA/FRA/ENG: Australia requests resource rights
 					AST = { 
 						has_country_flag = AST_ins_resources_flag 
 					}
-					var:1051.controller = { 
+					var:335.controller = { 
 						is_subject_of = ROOT
 					}
 				}
-				var:1051.controller = { country_event = { id = AST_diplomatic_events.31 hours = 3 } }
+				var:335.controller = { country_event = { id = AST_diplomatic_events.31 hours = 3 } }
 
 				ELSE_IF = {
 					limit = {
 						AST = { 
 							has_country_flag = AST_mal_resources_flag 
 						}
-						var:1064.controller = {
+						var:336.controller = {
 							is_subject_of = ROOT
 						}
 					}
-					var:1064.controller = { country_event = { id = AST_diplomatic_events.31 hours = 3 } }
+					var:336.controller = { country_event = { id = AST_diplomatic_events.31 hours = 3 } }
 				}	
 
 				ELSE_IF = {
@@ -924,7 +924,7 @@ country_event = { #Subject is informed that their overlord agrees to Australia r
 			effect_tooltip = {
 				give_resource_rights = { #Effect_tooltip for AST_diplomatic_events.30 
 					receiver = AST
-					state = 1051 
+					state = 335 
 				}
 			}
 
@@ -937,7 +937,7 @@ country_event = { #Subject is informed that their overlord agrees to Australia r
 				effect_tooltip = {
 					give_resource_rights = { #Effect_tooltip for AST_diplomatic_events.30 
 						receiver = AST
-						state = 1064 
+						state = 336 
 					}
 				}
 			}
@@ -994,7 +994,7 @@ country_event = { #INS/MAL/BRM/FRA agrees to Australia request of resource right
 				FROM = { 
 					give_resource_rights = { #Effect_tooltip for AST_diplomatic_events.30 
 						receiver = AST
-						state = 1051 
+						state = 335 
 					}
 				}
 			}
@@ -1009,7 +1009,7 @@ country_event = { #INS/MAL/BRM/FRA agrees to Australia request of resource right
 					FROM = { 
 						give_resource_rights = { #Effect_tooltip for AST_diplomatic_events.30 
 							receiver = AST
-							state = 1064 
+							state = 336 
 						}
 					}
 				}
