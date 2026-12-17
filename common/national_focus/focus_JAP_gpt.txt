@@ -1625,27 +1625,19 @@ focus_tree = {
 		}
 
 		available = {
-			any_controlled_state = {
-				is_core_of = CHI
-				NOT = { is_core_of = ROOT }
-				OR = {
-					is_owned_by = CHI
-					is_owned_by = ROOT
-				}
-			}
 			OR = {
 				NOT = { country_exists = CHI }
+				CHI = { has_capitulated = yes }
 				AND = {
-					has_war_with = CHI
 					OR = {
-						CHI = { has_capitulated = yes }
-						AND = {
-							NOT = { date < 1939.1.1 }
-							CHI = { surrender_progress > 0.5 }
-							613 = {
-								is_owned_by = CHI
-								is_controlled_by = ROOT
-							}
+						date > 1940.1.1
+						CHI = { surrender_progress > 0.5 }
+					}
+					custom_trigger_tooltip = {
+						tooltip = JAP_china_timer_tt
+						has_country_flag = {
+							flag = JAP_china_timer
+							days > 540
 						}
 					}
 				}
@@ -1654,8 +1646,8 @@ focus_tree = {
 
 		bypass = { }
 
-		cancel_if_invalid = yes
-		continue_if_invalid = no
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		available_if_capitulated = no
 
 		search_filters = { FOCUS_FILTER_HISTORICAL }
@@ -1664,17 +1656,14 @@ focus_tree = {
 			custom_effect_tooltip = TZ_JAP_settle_the_china_war_tt
 			hidden_effect = {
 				if = {
-					limit = {
-						NOT = { date < 1939.1.1 }
-						has_war_with = CHI
-						CHI = {
-							has_capitulated = no
-							surrender_progress > 0.5
-						}
-						613 = {
+					limit = { country_exists = CHI }
+					CHI = { set_equipment_fraction = 0 }
+					every_state = {
+						limit = {
 							is_owned_by = CHI
-							is_controlled_by = ROOT
+							impassable = no
 						}
+						transfer_state_to = ROOT
 					}
 					annex_country = { target = CHI transfer_troops = no }
 				}
@@ -3509,7 +3498,6 @@ focus_tree = {
 		}
 
 		available = {
-			has_war_with_major = yes
 		}
 
 		cancel_if_invalid = yes
@@ -5457,7 +5445,6 @@ focus_tree = {
 		}
 
 		available = {
-			has_war_with_major = yes
 		}
 
 		bypass = {
@@ -5498,7 +5485,6 @@ focus_tree = {
 		}
 
 		available = {
-			has_war_with_major = yes
 			JAP_army_faction_is_at_least_influential = yes
 		}
 
@@ -5936,7 +5922,6 @@ focus_tree = {
 		}
 
 		available = {
-			has_war_with_major = yes
 		}
 
 		bypass = {
@@ -7483,7 +7468,6 @@ focus_tree = {
 		}
 
 		available = {
-			has_war_with_major = yes
 			JAP_naval_faction_is_at_least_influential = yes
 		}
 
@@ -7535,7 +7519,6 @@ focus_tree = {
 		}
 
 		available = {
-			has_war_with_major = yes
 			JAP_naval_faction_is_at_least_influential = yes
 		}
 
@@ -7982,7 +7965,6 @@ focus_tree = {
 		}
 
 		available = {
-			has_war_with_major = yes
 			#JAP_army_faction_is_at_least_influential = yes
 		}
 
@@ -8148,7 +8130,6 @@ focus_tree = {
 		}
 
 		available = {
-			has_war_with_major = yes
 		}
 
 		bypass = {
@@ -8701,7 +8682,6 @@ focus_tree = {
 		}
 
 		available = {
-			has_war_with_major = yes
 			JAP_naval_faction_is_at_least_influential = yes
 		}
 
@@ -8866,7 +8846,6 @@ focus_tree = {
 		}
 
 		available = {
-			has_war_with_major = yes
 		}
 
 		bypass = {
@@ -8907,7 +8886,6 @@ focus_tree = {
 		}
 
 		available = {
-			has_war_with_major = yes
 		}
 
 		bypass = {
