@@ -5042,7 +5042,8 @@ focus_tree = {
 			hidden_effect = {
 				add_dynamic_modifier = { modifier = SOV_revolutionary_vanguard_dynamic_modifier }
 			}
-			set_variable = { SOV_vanguard_production_speed_buildings_factor = -0.35 tooltip = production_speed_buildings_factor_tt }
+			add_research_slot = 2
+			set_variable = { SOV_vanguard_production_speed_buildings_factor = -0.50 tooltip = production_speed_buildings_factor_tt }
 			set_variable = { SOV_vanguard_research_speed_factor = 0.50 tooltip = research_speed_factor_tt }
 			set_variable = { SOV_vanguard_special_project_speed_factor = 0.50 tooltip = special_project_speed_factor_tt }
 			add_breakthrough_points = { specialization = all value = 999 }
@@ -5190,6 +5191,18 @@ focus_tree = {
 				uses = 1
 				category = armor
 			}
+			add_advisor_role = {
+				character = SOV_mikhail_tukhachevsky
+				advisor = {
+					slot = army_chief
+					idea_token = SOV_mikhail_tukhachevsky_chief
+					ledger = army
+					cost = 100
+					traits = {
+						SOV_tukhachevsky_deep_battle_chief
+					}
+				}
+			}
 			hidden_effect = {
 				SOV_mikhail_tukhachevsky = {
 					add_unit_leader_trait = trait_SOV_trotskyist
@@ -5219,6 +5232,18 @@ focus_tree = {
 				uses = 1
 				category = motorized_equipment
 				category = cat_mechanized_equipment
+			}
+			add_advisor_role = {
+				character = SOV_vitaly_primakov
+				advisor = {
+					slot = high_command
+					idea_token = SOV_vitaly_primakov_hc
+					ledger = army
+					cost = 100
+					traits = {
+						army_CombinedArms_2
+					}
+				}
 			}
 			hidden_effect = {
 				SOV_vitaly_primakov = {
@@ -5278,22 +5303,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 
 		completion_reward = {
-			if = {
-				limit = {
-					has_country_leader_with_trait = permanent_revolutionary
-				}
-				swap_ruler_traits = { remove = permanent_revolutionary add = triumphant_revolutionary }
-			}
-			else = {
-				effect_tooltip = {
-					swap_ruler_traits = { remove = permanent_revolutionary add = triumphant_revolutionary }
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_send_volunteer_size = 4 tooltip = send_volunteer_size_tt }
-			add_to_variable = { SOV_vanguard_air_volunteer_cap = 200 tooltip = air_volunteer_cap_tt }
-			add_to_variable = { SOV_vanguard_planning_speed = 0.10 tooltip = planning_speed_factor_tt }
+			add_to_variable = { SOV_vanguard_planning_speed = 1.0 tooltip = planning_speed_factor_tt }
 		}
 	}
 
@@ -5451,6 +5462,7 @@ focus_tree = {
 			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
 			add_to_variable = { SOV_the_red_army_max_command_power_mult = 0.10 tooltip = max_command_power_mult_tt }
 			add_to_variable = { SOV_the_red_army_land_doctrine_cost_factor = -0.10 tooltip = land_doctrine_cost_factor_tt }
+			add_to_variable = { SOV_the_red_army_army_core_defence_factor = 0.10 tooltip = army_core_defence_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			army_experience = 100
 			if = {
@@ -6630,7 +6642,6 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			date > 1941.6.1
 		}
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }

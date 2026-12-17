@@ -81,6 +81,18 @@ DIPLOMACY_GENERATE_WARGOAL_ENABLE_TRIGGER = { always = no }
 		if = { limit = {   ROOT = {  AND = { NOT = { tag = CAN } NOT = { tag = SAF }
 		 OR = { CAN = { has_idea = allied_rearmament } SAF = { has_idea = allied_rearmament } } }  }  }
 		   FROM = { NOT = {  OR = { tag = CAN tag = SAF } } } }
+		if = {
+			limit = { FROM = { original_tag = SOV } }
+			custom_trigger_tooltip = {
+				tooltip = SOV_license_requires_centre_or_right_tt
+				FROM = {
+					OR = {
+						has_completed_focus = SOV_the_centre
+						has_completed_focus = SOV_the_right_opposition
+					}
+				}
+			}
+		}
 }
 
 DIPLOMACY_REQUEST_LICENSED_PRODUCTION_ENABLE_TRIGGER = {
@@ -89,6 +101,18 @@ DIPLOMACY_REQUEST_LICENSED_PRODUCTION_ENABLE_TRIGGER = {
 			SAF = { has_idea = allied_rearmament } 
 			FRA = { has_idea = allied_rearmament } } } } }
 		FROM = { NOT = {  OR = { tag = CAN tag = SAF } } } }
+		if = {
+			limit = { FROM = { original_tag = SOV } }
+			custom_trigger_tooltip = {
+				tooltip = SOV_license_requires_centre_or_right_tt
+				FROM = {
+					OR = {
+						has_completed_focus = SOV_the_centre
+						has_completed_focus = SOV_the_right_opposition
+					}
+				}
+			}
+		}
 }
 DIPLOMACY_MANAGE_LICENSED_PRODUCTION_EXISTING_ENABLE_TRIGGER = {
 		if = { limit = { ROOT = {  AND = { NOT = { tag = CAN } NOT = { tag = SAF } NOT = { tag = FRA }
@@ -96,6 +120,18 @@ DIPLOMACY_MANAGE_LICENSED_PRODUCTION_EXISTING_ENABLE_TRIGGER = {
 		 		SAF = { has_idea = allied_rearmament } 
 				FRA = { has_idea = allied_rearmament } } } } }
 		   FROM = { NOT = {  OR = { tag = CAN tag = SAF } } } }
+		if = {
+			limit = { FROM = { original_tag = SOV } }
+			custom_trigger_tooltip = {
+				tooltip = SOV_license_requires_centre_or_right_tt
+				FROM = {
+					OR = {
+						has_completed_focus = SOV_the_centre
+						has_completed_focus = SOV_the_right_opposition
+					}
+				}
+			}
+		}
 }
 
 DIPLOMACY_RETURN_EXP_FORCE_ENABLE_TRIGGER = {
