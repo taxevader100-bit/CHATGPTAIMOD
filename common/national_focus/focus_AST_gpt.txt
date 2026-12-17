@@ -3414,8 +3414,10 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			725 = {
+			# was: own Nauru (725), which Australia cannot get in this mod
+			872 = { # North Queensland phosphate fields
 				is_owned_and_controlled_by = ROOT
+				infrastructure > 2
 			}
 		}
 
@@ -6711,7 +6713,7 @@ focus = {
 		mutually_exclusive = { focus = AST_australian_armoured_corps }
 		relative_position_id = AST_second_australian_imperial_force
 		x = -4
-		y = 3
+		y = 4 # was 3; mutually exclusive line no longer runs through Australian Regular Army
 
 		cost = 5
 
@@ -6719,7 +6721,7 @@ focus = {
 
 		completion_reward = {
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_special_forces_cap = 0.05 tooltip = special_forces_cap_tt }
+			add_to_variable = { AST_independent_companies_special_forces_training_time_factor = -0.10 tooltip = special_forces_training_time_factor_tt }
 			add_tech_bonus = { name = AST_independent_companies bonus = 1 uses = 2 category = special_forces }
 		}
 
@@ -6767,7 +6769,7 @@ focus = {
 			custom_effect_tooltip = AST_jungle_warfare_tech_tt
 			add_tech_bonus = { name = AST_jungle_training_centre_canungra bonus = 1 ahead_reduction = 1 uses = 2 technology = jungletroops technology = jungletroops2 }
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_special_forces_cap = 0.05 tooltip = special_forces_cap_tt }
+			add_to_variable = { AST_independent_companies_attrition = -0.05 tooltip = attrition_tt }
 		}
 
 		search_filters = { FOCUS_FILTER_RESEARCH }
@@ -6789,7 +6791,7 @@ focus = {
 		completion_reward = {
 			army_experience = 25
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_special_forces_cap = 0.05 tooltip = special_forces_cap_tt }
+			add_to_variable = { AST_independent_companies_special_forces_out_of_supply_factor = 0.10 tooltip = special_forces_out_of_supply_factor_tt }
 			add_to_variable = { AST_independent_companies_special_forces_defence_factor = 0.05 tooltip = special_forces_defence_factor_tt }
 		}
 
@@ -6814,7 +6816,7 @@ focus = {
 			set_technology = { AST_commando_tech = 1 popup = no }
 			custom_effect_tooltip = AST_commando_tech_tt
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_special_forces_cap = 0.05 tooltip = special_forces_cap_tt }
+			add_to_variable = { AST_independent_companies_special_forces_defence_factor = 0.05 tooltip = special_forces_defence_factor_tt }
 			add_to_variable = { AST_independent_companies_special_forces_attack_factor = 0.05 tooltip = special_forces_attack_factor_tt }
 			add_to_variable = { AST_independent_companies_army_infantry_defence_factor = 0.05 tooltip = army_infantry_defence_factor_tt }
 		}
@@ -6830,7 +6832,7 @@ focus = {
 		mutually_exclusive = { focus = AST_independent_companies }
 		relative_position_id = AST_second_australian_imperial_force
 		x = 4
-		y = 3
+		y = 4 # was 3; mutually exclusive line no longer runs through Australian Regular Army
 
 		cost = 5
 
@@ -7005,10 +7007,10 @@ focus = {
 	focus = {
 		id = AST_a_national_housing_commission
 		icon = GFX_focus_generic_low_cost_housing
-		prerequisite = { focus = AST_lang_plan }
-		relative_position_id = AST_lang_plan
+		prerequisite = { focus = AST_lang_is_right } # was AST_lang_plan; moved so its line crosses nothing
+		relative_position_id = AST_lang_is_right
 		x = -2
-		y = 2
+		y = 1
 
 		cost = 10
 
@@ -7127,7 +7129,7 @@ focus = {
 		icon = GFX_focus_generic_bad_medical
 		prerequisite = { focus = AST_until_the_tide_of_battle_swings }
 		relative_position_id = AST_until_the_tide_of_battle_swings
-		x = -3 # was -4; moved off the election panel
+		x = 6 # end of the row, clear of Walls and Whispers and the election panel
 		y = 1
 
 		cost = 5
@@ -7171,7 +7173,7 @@ focus = {
 		icon = GFX_focus_AST_riling_veterans
 		prerequisite = { focus = AST_solidarity_by_the_empire }
 		relative_position_id = AST_solidarity_by_the_empire
-		x = 0
+		x = 1 # was 0; line no longer crosses Australian War Cabinet
 		y = 2
 
 		cost = 5
