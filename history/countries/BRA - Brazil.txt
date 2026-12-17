@@ -280,7 +280,6 @@ IF = {
 		NOT = { has_dlc = "Man the Guns"}
 	}
 	set_technology = {
-		early_submarine = 1
 		early_destroyer = 1
 		early_light_cruiser = 1
 		early_heavy_cruiser = 1
@@ -294,8 +293,6 @@ IF = {
 	set_technology = {
 		
 		
-		early_ship_hull_submarine = 1
-		basic_ship_hull_submarine = 1
 		early_ship_hull_light = 1
 		early_ship_hull_cruiser = 1
 		early_ship_hull_heavy = 1
@@ -423,7 +420,6 @@ set_grand_doctrine = new_strategic_destruction
 	IF = {
 		limit = { NOT = { has_dlc = "Man the Guns" } }
 		set_technology = {
-			basic_submarine = 1
 			basic_destroyer = 1
 		}
 		set_naval_oob = "tz_BRA_1936_naval_legacy"
@@ -509,37 +505,10 @@ IF = {
 		}
 		obsolete = yes
 	}
-	create_equipment_variant = {
-		name = "Humaytá Class"
-		type = ship_hull_submarine_2
-		name_group = BRA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_2
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
-	}
 }
 
 # 1939 Start #
 1939.1.1 = {
-	IF = {
-		limit = {
-			has_dlc = "Man the Guns"
-		}
-		create_equipment_variant = {
-			name = "Tupi Class"
-			type = ship_hull_submarine_2
-			name_group = BRA_SS_HISTORICAL
-			parent_version = 0
-			modules = {
-				fixed_ship_torpedo_slot = ship_torpedo_sub_1
-				fixed_ship_engine_slot = sub_ship_engine_1
-				rear_1_custom_slot = ship_torpedo_sub_1
-			}
-		}
-	}
 }
 
 ### Vanilla navy restore: starting fleets and ship designs from the base game ###
@@ -599,17 +568,6 @@ if = {
 			rear_1_custom_slot = ship_depth_charge_1
 		}
 		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Humaytá Class"
-		type = ship_hull_submarine_2
-		name_group = BRA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_2
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
 	}
 }
 if = {

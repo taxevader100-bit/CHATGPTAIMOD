@@ -12,31 +12,13 @@ set_popularities = {
 ### Vanilla navy restore: starting fleets and ship designs from the base game ###
 if = {
 	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		early_ship_hull_light = 1
+		early_ship_hull_cruiser = 1
+		basic_battery = 1
+		coastal_defense_ships = 1
+	}
 	set_naval_oob = "FIN_1936_naval_mtg"
-	create_equipment_variant = {
-		name = "Vetehinen Class"								
-		type = ship_hull_submarine_1
-		name_group = FIN_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-	}
-	create_equipment_variant = {
-		name = "Vesikko Class"								
-		type = ship_hull_submarine_1
-		name_group = FIN_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-	}
 	create_equipment_variant = {
 		name = "Väinämöinen Class"				
 		type = ship_hull_cruiser_coastal_defense_ship
@@ -58,5 +40,8 @@ if = {
 }
 if = {
 	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		early_heavy_cruiser = 1
+	}
 	set_naval_oob = "FIN_1936_naval_legacy"
 }

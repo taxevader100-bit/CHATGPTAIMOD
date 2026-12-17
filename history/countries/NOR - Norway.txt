@@ -48,7 +48,6 @@ if = {
 	limit = { not = { has_dlc = "Man the Guns" } }
 	set_technology = {
 		early_destroyer = 1
-		early_submarine = 1
 		early_heavy_cruiser = 1
 	}
 }
@@ -131,7 +130,6 @@ if = {
 	set_grand_doctrine = new_fleet_in_being
 	set_sub_doctrine = grand_assault
 	set_sub_doctrine = line_of_battle
-	set_sub_doctrine = submarine_fleet_operations
 	if = {
 		limit = { not = { has_dlc = "Man the Guns" } }
 		set_technology = {
@@ -181,21 +179,6 @@ if = {
 	limit = { not = { has_dlc = "Man the Guns" } }
 	### Ship Variants ###
 }
-if = {
-	limit = { has_dlc = "Man the Guns" }
-	# Submarines #
-	create_equipment_variant = {
-		name = "A & B Class"						
-		type = ship_hull_submarine_1
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-	}
-}
 # 1939 Start #
 1939.1.1 = {
 	if = {
@@ -227,17 +210,6 @@ if = {
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_naval_oob = "NOR_1936_naval_mtg"
-	create_equipment_variant = {
-		name = "A & B Class"						
-		type = ship_hull_submarine_1
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-	}
 	create_equipment_variant = {
 		name = "Draug Class"							
 		type = ship_hull_light_1

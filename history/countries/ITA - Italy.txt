@@ -398,7 +398,6 @@ add_equipment_to_stockpile = {
 if = {
 	limit = { not = { has_dlc = "Man the Guns" } }
 		set_technology = {
-		early_submarine = 1
 		early_destroyer = 1
 		early_light_cruiser = 1
 		early_heavy_cruiser = 1
@@ -988,30 +987,6 @@ recruit_character = ITA_curio_bernardis
 
 	### Submarine Variants	
 
-	create_equipment_variant = {
-		name = "Bandiera Class"
-		type = ship_hull_submarine_1
-		name_group = ITA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Calvi Class"
-		type = ship_hull_submarine_2
-		name_group = ITA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
-	}
 
 ### Vanilla navy restore: starting fleets and ship designs from the base game ###
 if = {
@@ -1295,81 +1270,10 @@ if = {
 			rear_1_custom_slot = ship_heavy_battery_2
 		}
 	}
-	create_equipment_variant = {
-		name = "Mameli Class"
-		type = ship_hull_submarine_1
-		name_group = ITA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Bandiera Class"
-		type = ship_hull_submarine_1
-		name_group = ITA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Sirena Class"
-		type = ship_hull_submarine_1
-		name_group = ITA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Calvi Class"
-		type = ship_hull_submarine_2
-		name_group = ITA_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
-	}
 }
 if = {
 	limit = { NOT = { has_dlc = "Man the Guns" } }
 	set_naval_oob = "ITA_1936_naval_legacy"
-	create_equipment_variant = {
-		name = "Bandiera Class"
-		type = submarine_1
-		upgrades = {
-			ship_reliability_upgrade = 1
-			sub_engine_upgrade = 1
-			sub_stealth_upgrade = 1
-			sub_torpedo_upgrade = 1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Sirena Class"
-		type = submarine_1
-		upgrades = {
-			ship_reliability_upgrade = 2
-			sub_engine_upgrade = 2
-			sub_stealth_upgrade = 2
-			sub_torpedo_upgrade = 2
-		}
-	}
 	create_equipment_variant = {
 		name = "Navigatori Class"
 		type = destroyer_1

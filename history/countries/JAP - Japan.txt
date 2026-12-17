@@ -446,8 +446,6 @@ if = {
 if = {
 	limit = { not = { has_dlc = "Man the Guns" } }
 	set_technology = {
-		early_submarine = 1
-		basic_submarine = 1
 		early_destroyer = 1
 		early_light_cruiser = 1
 		basic_light_cruiser = 1
@@ -1276,18 +1274,6 @@ if = {
 			}
 		}	
 		### Submarine Variants	
-		create_equipment_variant = {
-			name = "Kaidai III Class"
-			type = submarine_1
-			parent_version = 0
-			upgrades = {
-				ship_reliability_upgrade = 3
-				sub_engine_upgrade = 3
-				sub_stealth_upgrade = 1
-				sub_torpedo_upgrade = 2
-			}
-			obsolete = yes
-		}	
 }
 if = {
 	limit = { has_dlc = "Man the Guns"}
@@ -1425,18 +1411,6 @@ if = {
 		}
 
 		### Submarine Variants	
-		create_equipment_variant = {
-			name = "Kaidai III Class"
-			type = ship_hull_submarine_1
-			name_group = JAP_SS_HISTORICAL
-			parent_version = 0
-			modules = {
-				fixed_ship_torpedo_slot = ship_torpedo_sub_1
-				fixed_ship_engine_slot = sub_ship_engine_1
-				rear_1_custom_slot = ship_torpedo_sub_1
-				fixed_ship_secondaries_slot = ship_secondaries_1
-			}
-		}
 
 if = {
 	limit = {
@@ -2284,54 +2258,4 @@ create_equipment_variant = {
 		rear_1_custom_slot = ship_depth_charge_1
 	}
 	obsolete = yes
-}
-create_equipment_variant = {
-	name = "Kaidai III Class"
-	type = ship_hull_submarine_2
-	name_group = JAP_SS_HISTORICAL
-	design_team = mio:JAP_sasebo_naval_arsenal_organization
-	parent_version = 0
-	modules = {
-		fixed_ship_torpedo_slot = ship_torpedo_sub_1
-		fixed_ship_engine_slot = sub_ship_engine_1
-		rear_1_custom_slot = ship_torpedo_sub_1
-	}
-}
-create_equipment_variant = {
-	name = "Kaichū IV Class"
-	type = ship_hull_submarine_1
-	design_team = mio:JAP_sasebo_naval_arsenal_organization
-	parent_version = 0
-	modules = {
-		fixed_ship_torpedo_slot = ship_torpedo_sub_1
-		fixed_ship_engine_slot = sub_ship_engine_1
-		rear_1_custom_slot = ship_torpedo_sub_1
-		fixed_ship_secondaries_slot = ship_secondaries_1
-	}
-}
-create_equipment_variant = {
-	name = "Kiraisen Class"
-	type = ship_hull_submarine_2
-	name_group = JAP_SS_HISTORICAL
-	design_team = mio:JAP_sasebo_naval_arsenal_organization
-	parent_version = 0
-	modules = {
-		fixed_ship_torpedo_slot = ship_torpedo_sub_1
-		fixed_ship_engine_slot = sub_ship_engine_1
-		rear_1_custom_slot = ship_torpedo_sub_1
-	}
-}
-create_equipment_variant = {
-	name = "I-1 Class"
-	type = ship_hull_cruiser_submarine
-	name_group = JAP_SS_HISTORICAL
-	design_team = mio:JAP_sasebo_naval_arsenal_organization
-	parent_version = 0
-	modules = {
-		fixed_ship_torpedo_slot = ship_torpedo_sub_1
-		fixed_ship_engine_slot = sub_ship_engine_1
-		front_1_custom_slot = ship_light_battery_sub
-		mid_1_custom_slot = empty
-		rear_1_custom_slot = ship_torpedo_sub_1
-	}
 }

@@ -342,30 +342,6 @@ if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_naval_oob = "SPR_1936_naval_mtg"
 	create_equipment_variant = {
-		name = "B Class"				
-		type = ship_hull_submarine_1
-		parent_version = 0
-		name_group = SPR_SS_HISTORICAL
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = ship_torpedo_sub_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "C Class"				
-		type = ship_hull_submarine_2
-		name_group = SPR_SS_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_torpedo_slot = ship_torpedo_sub_1
-			fixed_ship_engine_slot = sub_ship_engine_2
-			rear_1_custom_slot = ship_torpedo_sub_1
-		}
-	}
-	create_equipment_variant = {
 		name = "Alsedo Class"				
 		type = ship_hull_light_1
 		name_group = SPR_DD_HISTORICAL
@@ -513,16 +489,6 @@ if = {
 if = {
 	limit = { NOT = { has_dlc = "Man the Guns" } }
 	set_naval_oob = "SPR_1936_naval_legacy"
-	create_equipment_variant = {
-		name = "C Class"
-		type = submarine_1
-		upgrades = {
-			ship_reliability_upgrade = 1
-			sub_engine_upgrade = 1
-			sub_stealth_upgrade = 1
-			sub_torpedo_upgrade = 1
-		}
-	}
 	create_equipment_variant = {
 		name = "Príncipe Alfonso Class"
 		type = light_cruiser_1
