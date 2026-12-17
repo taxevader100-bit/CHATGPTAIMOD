@@ -1543,32 +1543,6 @@ if = {
 	}
 }
 
-if = {
-	limit = { has_dlc = "By Blood Alone" }
-		set_air_oob = "JAP_1936_air_bba"
-		set_technology = {
-			aa_lmg = 1
-			#engines_1 = 1
-			#engines_2 = 1
-			#early_bombs = 1
-			#aircraft_construction = 1
-			iw_small_airframe = 1
-			iw_medium_airframe = 1
-			basic_small_airframe = 1
-			#air_torpedoe_1 = 1
-		}
-	else = {
-		set_air_oob = "JAP_1936_air_legacy"
-		set_technology = {
-			# cv_naval_bomber1 = 1 # invalid tech removed
-			
-			# naval_bomber1 = 1 # invalid tech removed
-			
-			
-		}
-	}
-}
-
 }
 
 ### Vanilla navy restore: starting fleets and ship designs from the base game ###
@@ -1579,6 +1553,21 @@ if = {
 if = {
 	limit = { NOT = { has_dlc = "Man the Guns" } }
 	set_naval_oob = "JAP_1936_naval_legacy"
+}
+
+# Air OOB must load after the naval OOB: it assigns air wings to the carriers Ryujo, Kaga and Akagi.
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "JAP_1936_air_bba"
+	set_technology = {
+		aa_lmg = 1
+		iw_small_airframe = 1
+		iw_medium_airframe = 1
+		basic_small_airframe = 1
+	}
+}
+else = {
+	set_air_oob = "JAP_1936_air_legacy"
 }
 create_equipment_variant = {
 	name = "Akagi Class"
