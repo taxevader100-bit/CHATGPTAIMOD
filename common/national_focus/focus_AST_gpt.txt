@@ -38,6 +38,16 @@ focus_tree = {
 
 	shared_focus = ALLIED_cum
 
+	inlay_window = { #Empty version to show before ast_right_vs_left_campaign_inlay_window is unlocked
+		id = ast_right_vs_left_campaign_empty_inlay_window
+		position = { x = 2497 y = 510 } # vanilla 4705, shifted 23 columns left with the removed paths
+	}
+
+	inlay_window = {
+		id = ast_right_vs_left_campaign_inlay_window
+		position = { x = 2497 y = 510 }
+	}
+
 
 
 #### Template ###
@@ -7117,7 +7127,7 @@ focus = {
 		icon = GFX_focus_generic_bad_medical
 		prerequisite = { focus = AST_until_the_tide_of_battle_swings }
 		relative_position_id = AST_until_the_tide_of_battle_swings
-		x = -4
+		x = -3 # was -4; moved off the election panel
 		y = 1
 
 		cost = 5
