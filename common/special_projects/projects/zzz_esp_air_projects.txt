@@ -1,0 +1,800 @@
+###############################################################################
+# Expanded Special Projects (1936-1955) - AIR & ROCKET PROJECTS (12)
+###############################################################################
+
+# 13. Radio-Guided Anti-Ship Glide Bomb (1943-1945 - Fritz-X / Hs 293 / Bat)
+sp_esp_air_glide_bomb = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_glide_bomb
+	project_tags = { sp_tag_aircraft sp_tag_guided_bomb }
+
+	ai_will_do = { base = 2 }
+
+	available = {
+		FROM = { has_tech = radio }
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { aluminium = 4 steel = 3 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_glide_bomb
+		}
+		country_effects = {
+			add_ideas = esp_idea_glide_bomb
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_glide_bomb_flare_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_glide_bomb_flare_opt_a
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_glide_bomb_flare_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 14. Airborne Night & Maritime Search Radar (1941-1945 - H2S / Lichtenstein)
+sp_esp_air_night_maritime_radar = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_night_maritime_radar
+	project_tags = { sp_tag_aircraft sp_tag_radar }
+
+	ai_will_do = { base = 2.5 }
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { aluminium = 3 tungsten = 2 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_adv_radar
+		}
+		country_effects = {
+			add_ideas = esp_idea_night_maritime_radar
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_air_radar_magnetron_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_air_radar_magnetron_opt_a
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+					}
+				}
+			}
+			option = {
+				token = esp_air_radar_magnetron_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 15. Chaff & Electronic Countermeasures (1943-1945 - Window / APT-1)
+sp_esp_air_chaff_ecm = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_chaff_ecm
+	project_tags = { sp_tag_aircraft sp_tag_radar }
+
+	ai_will_do = { base = 2 }
+	available = {
+		FROM = { has_tech = radio }
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { aluminium = 5 }
+	}
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_ecm_pod
+			esp_air_ecm_pod_large
+		}
+		country_effects = {
+			add_ideas = esp_idea_chaff_ecm
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_major_progress_1
+	}
+
+	unique_prototype_rewards = {
+		esp_chaff_strip_length_reward = {
+			fire_only_once = yes
+			threshold = { min = 20 max = 75 }
+			weight = { base = 100 }
+			option = {
+				token = esp_chaff_strip_length_opt_a
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_chaff_strip_length_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 16. Turboprop Aircraft Engines (1945-1952 - Trent / Gannet / Tu-95)
+sp_esp_air_turboprop_engine = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_turboprop_engine
+	project_tags = { sp_tag_aircraft sp_tag_jet }
+
+	ai_will_do = { base = 2 }
+
+	special_project_parent = {
+		sp_air_jet_engine
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { aluminium = 6 tungsten = 3 chromium = 2 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_turboprop_1x
+			esp_air_turboprop_2x
+			esp_air_turboprop_4x
+		}
+		country_effects = {
+			add_ideas = esp_idea_turboprop_engine
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_aerodynamics_advancements_reward
+		sp_air_generic_reward_scientist_xp_2
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_turboprop_gearbox_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_turboprop_gearbox_opt_a
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_turboprop_gearbox_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 17. Early Air-to-Air Missiles (1944-1955 - Ruhrstahl X-4 / AIM-4 Falcon)
+sp_esp_air_early_aam = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_early_aam
+	project_tags = { sp_tag_aircraft sp_tag_rocket }
+
+	ai_will_do = { base = 2 }
+
+	special_project_parent = {
+		sp_air_jet_engine
+	}
+
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+	resource_cost = {
+		resources = { aluminium = 5 tungsten = 4 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.large
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_early_aam
+		}
+		country_effects = {
+			add_ideas = esp_idea_early_aam
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_reward_scientist_xp_2
+		sp_air_generic_reward_air_xp_2
+		sp_air_generic_reward_major_progress_2
+		sp_air_generic_reward_test_failure_2
+	}
+
+	unique_prototype_rewards = {
+		esp_aam_acoustic_fuze_reward = {
+			fire_only_once = yes
+			threshold = { min = 30 max = 85 }
+			weight = { base = 100 }
+			option = {
+				token = esp_aam_acoustic_fuze_opt_a
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_aam_acoustic_fuze_opt_b
+				iteration_output = {
+					country_effects = {
+						air_experience = 30
+					}
+				}
+			}
+		}
+	}
+}
+
+# 18. Aerial Refueling System (1948-1950 - KB-29 Flying Boom / Probe-and-Drogue)
+sp_esp_air_aerial_refueling = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_aerial_refueling
+	project_tags = sp_tag_aircraft
+
+	ai_will_do = { base = 2 }
+
+	available = {
+		FROM = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				has_tech = basic_large_airframe
+			}
+			else = {
+				has_tech = basic_large_airframe
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { aluminium = 5 rubber = 4 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_refueling_probe
+			esp_air_refueling_probe_medium
+		}
+		country_effects = {
+			add_ideas = esp_idea_aerial_refueling
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_aerodynamics_advancements_reward
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_major_progress_1
+	}
+
+	unique_prototype_rewards = {
+		esp_refuel_boom_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_refuel_boom_opt_a
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_refuel_boom_opt_b
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 19. Silbervogel Suborbital Skip-Glide Bomber (1944 - Eugen Sanger)
+sp_esp_air_silbervogel = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_silbervogel
+	project_tags = { sp_tag_aircraft sp_tag_rocket }
+
+	ai_will_do = { base = 1 }
+
+	special_project_parent = {
+		sp_rockets_ballistic_missile
+	}
+
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+	resource_cost = {
+		resources = { aluminium = 8 tungsten = 6 chromium = 4 }
+	}
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_silbervogel_booster
+		}
+		country_effects = {
+			add_ideas = esp_idea_silbervogel
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_aerodynamics_advancements_reward
+		sp_air_generic_reward_scientist_xp_3
+		sp_air_generic_reward_major_progress_2
+		sp_air_generic_reward_test_failure_3
+	}
+
+	unique_prototype_rewards = {
+		esp_silbervogel_reentry_reward = {
+			fire_only_once = yes
+			threshold = { min = 35 max = 85 }
+			weight = { base = 100 }
+			option = {
+				token = esp_silbervogel_reentry_opt_a
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_silbervogel_reentry_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+						air_experience = 35
+					}
+				}
+			}
+		}
+	}
+}
+
+# 20. Triebflugel VTOL Ramjet Interceptor (1944 / XFY-1 1954)
+sp_esp_air_vtol_triebflugel = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_vtol_triebflugel
+	project_tags = { sp_tag_aircraft sp_tag_jet }
+
+	ai_will_do = { base = 1 }
+
+	special_project_parent = {
+		sp_air_jet_engine
+	}
+
+	breakthrough_cost = {
+		specialization_air = 2
+	}
+	resource_cost = {
+		resources = { aluminium = 6 tungsten = 4 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.large
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_vtol_rotor
+		}
+		country_effects = {
+			add_ideas = esp_idea_vtol_triebflugel
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_aerodynamics_advancements_reward
+		sp_air_generic_reward_scientist_xp_2
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_test_failure_2
+	}
+
+	unique_prototype_rewards = {
+		esp_vtol_tail_landing_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_vtol_tail_landing_opt_a
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_vtol_tail_landing_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 21. Flying Pancake & Canard Aerodynamics (1942-1947 XF5U / 1945 J7W Shinden)
+sp_esp_air_flying_pancake = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_flying_pancake
+	project_tags = sp_tag_aircraft
+
+	ai_will_do = { base = 1.5 }
+
+	available = {
+		FROM = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				has_tech = basic_small_airframe
+			}
+			else = {
+				has_tech = basic_small_airframe
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { aluminium = 5 rubber = 2 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_canard_pancake_frame
+		}
+		country_effects = {
+			add_ideas = esp_idea_flying_pancake
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_aerodynamics_advancements_reward
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_major_progress_1
+	}
+
+	unique_prototype_rewards = {
+		esp_pancake_stall_test_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_pancake_stall_test_opt_a
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_pancake_stall_test_opt_b
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+					}
+				}
+			}
+		}
+	}
+}
+
+# 22. Project X-Ray Bat Bomb & Project ORCON Pigeon Guidance (1943-1944)
+sp_esp_air_bat_pigeon_weapons = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_bat_pigeon_weapons
+	project_tags = { sp_tag_aircraft sp_tag_bomb sp_tag_guided_bomb }
+
+	ai_will_do = { base = 1 }
+
+	available = {
+		FROM = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				has_tech = basic_medium_airframe
+			}
+			else = {
+				has_tech = basic_medium_airframe
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { rubber = 2 aluminium = 2 }
+	}
+	prototype_time = sp_time.prototype.short
+	complexity = sp_complexity.small
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_bat_incendiary
+			esp_air_pigeon_guidance
+		}
+		country_effects = {
+			add_ideas = esp_idea_bat_pigeon_weapons
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_bat_hangar_fire_reward = {
+			fire_only_once = yes
+			threshold = { min = 20 max = 80 }
+			weight = { base = 120 }
+			option = {
+				token = esp_bat_hangar_fire_opt_a
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_bat_hangar_fire_opt_b
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 23. Mistel Composite Aircraft & Fu-Go Balloon Bombs (1944)
+sp_esp_air_mistel_fugo = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_mistel_fugo
+	project_tags = { sp_tag_aircraft sp_tag_bomb }
+
+	ai_will_do = { base = 1 }
+
+	available = {
+		FROM = {
+			if = {
+				limit = { has_dlc = "By Blood Alone" }
+				has_tech = basic_medium_airframe
+			}
+			else = {
+				has_tech = basic_medium_airframe
+			}
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+	}
+	resource_cost = {
+		resources = { aluminium = 4 steel = 3 rubber = 2 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_equipment_modules = {
+			limit = { has_dlc = "By Blood Alone" }
+			esp_air_mistel_warhead
+		}
+		country_effects = {
+			add_ideas = esp_idea_mistel_fugo
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_test_failure_1
+	}
+
+	unique_prototype_rewards = {
+		esp_fugo_jetstream_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_fugo_jetstream_opt_a
+				iteration_output = {
+					country_effects = {
+						add_war_support = 0.04
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_fugo_jetstream_opt_b
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 24. Windkanone & Vortex Atmospheric Anti-Air Cannon (1944-1945)
+sp_esp_air_wind_cannon = {
+	specialization = specialization_air
+	icon = GFX_sp_esp_air_wind_cannon
+	project_tags = { sp_tag_artillery sp_tag_aircraft }
+
+	ai_will_do = { base = 1 }
+
+	available = {
+		FROM = { has_tech = interwar_antiair }
+	}
+
+	breakthrough_cost = {
+		specialization_air = 1
+		specialization_land = 1
+	}
+	resource_cost = {
+		resources = { steel = 5 tungsten = 2 }
+	}
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
+
+	project_output = {
+		enable_subunits = {
+			esp_wind_cannon_aa
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_air_generic_reward_scientist_xp_1
+		sp_air_generic_reward_air_xp_1
+		sp_air_generic_reward_major_progress_1
+		sp_air_generic_reward_test_failure_2
+	}
+
+	unique_prototype_rewards = {
+		esp_vortex_ring_reward = {
+			fire_only_once = yes
+			threshold = { min = 25 max = 80 }
+			weight = { base = 100 }
+			option = {
+				token = esp_vortex_ring_opt_a
+				iteration_output = {
+					country_effects = {
+						air_experience = 25
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+			option = {
+				token = esp_vortex_ring_opt_b
+				iteration_output = {
+					country_effects = {
+						FROM = { add_project_progress_ratio = constant:sp_progress.gain.medium }
+					}
+				}
+			}
+		}
+	}
+}

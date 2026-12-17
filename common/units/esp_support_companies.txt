@@ -1,0 +1,601 @@
+sub_units = {
+
+	# 1. Airborne Assault Armor Company (Tetrarch / M22 Locust / ASU-57)
+	esp_airborne_armor_company = {
+		abbreviation = "AAR"
+		sprite = light_armor
+		map_icon_category = armored
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			armor
+			support
+		}
+		group = support
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_all_armor
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 2
+		max_organisation = 15
+		default_morale = 0.3
+		manpower = 300
+		training_time = 120
+		weight = 0.1
+		supply_consumption = 0.08
+		can_be_parachuted = yes
+
+		defense = -0.35
+		breakthrough = -0.25
+		soft_attack = -0.35
+		hard_attack = 0.10
+		ap_attack = 0.35
+		armor_value = -0.35
+
+		essential = {
+			light_tank_chassis
+			support_equipment
+		}
+		need = {
+			light_tank_chassis = 18
+			support_equipment = 15
+		}
+	}
+
+	# 2. Wire-Guided Anti-Tank Missile Company (X-7 Rotkappchen / SS.10)
+	esp_atgm_company = {
+		abbreviation = "ATGM"
+		sprite = anti_tank
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+		group = support
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_anti_tank
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 1.5
+		max_organisation = 10
+		default_morale = 0.2
+		manpower = 200
+		training_time = 120
+		weight = 0.1
+		supply_consumption = 0.09
+		can_be_parachuted = yes
+
+		soft_attack = 0.15
+		hard_attack = 0.65
+		ap_attack = 0.85
+		defense = 0.25
+
+		essential = {
+			anti_tank_equipment
+			support_equipment
+		}
+		need = {
+			anti_tank_equipment = 20
+			support_equipment = 25
+		}
+	}
+
+	# 3. Antonov A-40 Flying Glider Tank Company
+	esp_flying_tank_company = {
+		abbreviation = "FLTK"
+		sprite = light_armor
+		map_icon_category = armored
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			armor
+			support
+		}
+		group = support
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_all_armor
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 2
+		max_organisation = 15
+		default_morale = 0.35
+		manpower = 250
+		training_time = 120
+		weight = 0.1
+		supply_consumption = 0.08
+		recon = 1
+		can_be_parachuted = yes
+
+		breakthrough = 0.15
+		soft_attack = -0.25
+		hard_attack = -0.25
+		armor_value = -0.40
+
+		battalion_mult = {
+			category = category_special_forces
+			breakthrough = 0.15
+			soft_attack = 0.10
+		}
+
+		essential = {
+			light_tank_chassis
+			support_equipment
+		}
+		need = {
+			light_tank_chassis = 15
+			support_equipment = 20
+		}
+	}
+
+	# 4. Goliath Remote Demolition Company (Goliath / TT-26)
+	esp_goliath_company = {
+		abbreviation = "GOL"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+		group = support
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 1.5
+		max_organisation = 15
+		default_morale = 0.25
+		manpower = 150
+		training_time = 100
+		weight = 0.1
+		supply_consumption = 0.07
+		can_be_parachuted = no
+
+		soft_attack = 0.35
+		hard_attack = 0.30
+		breakthrough = 0.30
+
+		fort = {
+			attack = 0.35
+		}
+		urban = {
+			attack = 0.25
+			defence = 0.15
+		}
+
+		essential = {
+			support_equipment
+		}
+		need = {
+			support_equipment = 45
+			infantry_equipment = 20
+		}
+	}
+
+	# 5. Cultivator No. 6 Heavy Trencher Assault Company
+	esp_trencher_company = {
+		abbreviation = "TRCH"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+		group = support
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 2.0
+		max_organisation = 20
+		default_morale = 0.3
+		manpower = 350
+		training_time = 120
+		weight = 0.15
+		supply_consumption = 0.10
+		entrenchment = 8
+		can_be_parachuted = no
+
+		fort = {
+			attack = 0.25
+			defence = 0.25
+		}
+		plains = {
+			defence = 0.15
+		}
+		hills = {
+			defence = 0.10
+		}
+
+		battalion_mult = {
+			category = category_all_infantry
+			defense = 0.10
+			breakthrough = 0.10
+		}
+
+		essential = {
+			support_equipment
+		}
+		need = {
+			support_equipment = 50
+			motorized_equipment = 15
+		}
+	}
+
+	# 6. Kugelpanzer Spherical Armored Recon Company
+	esp_kugelpanzer_recon = {
+		abbreviation = "KUGL"
+		sprite = light_armor
+		map_icon_category = armored
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+		group = support
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_recon
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 1.5
+		max_organisation = 25
+		default_morale = 0.35
+		manpower = 120
+		training_time = 90
+		weight = 0.05
+		supply_consumption = 0.02
+		recon = 3
+		can_be_parachuted = yes
+
+		forest = { movement = 0.15 }
+		hills = { movement = 0.15 }
+		mountain = { movement = 0.15 }
+		jungle = { movement = 0.15 }
+		marsh = { movement = 0.15 }
+		plains = { movement = 0.15 }
+		desert = { movement = 0.15 }
+
+		essential = {
+			support_equipment
+		}
+		need = {
+			support_equipment = 30
+			infantry_equipment = 20
+		}
+	}
+
+	# 7. The Great Panjandrum Rocket Breaching Wheel Company
+	esp_panjandrum_company = {
+		abbreviation = "PANJ"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+		group = support
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 1.0
+		max_organisation = 10
+		default_morale = 0.2
+		manpower = 150
+		training_time = 90
+		weight = 0.1
+		supply_consumption = 0.10
+		can_be_parachuted = no
+
+		soft_attack = 0.45
+		breakthrough = 0.40
+
+		amphibious = {
+			attack = 0.35
+		}
+		fort = {
+			attack = 0.40
+		}
+
+		essential = {
+			support_equipment
+			rocket_artillery_equipment
+		}
+		need = {
+			support_equipment = 35
+			rocket_artillery_equipment = 18
+		}
+	}
+
+	# 8. Windkanone Atmospheric Vortex Anti-Air Company
+	esp_wind_cannon_aa = {
+		abbreviation = "WND"
+		sprite = anti_air
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			infantry
+			support
+		}
+		group = support
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_anti_air
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 1.5
+		max_organisation = 15
+		default_morale = 0.25
+		manpower = 200
+		training_time = 110
+		weight = 0.1
+		supply_consumption = 0.03
+		can_be_parachuted = no
+
+		air_attack = 0.85
+		defense = 0.20
+
+		essential = {
+			anti_air_equipment
+			support_equipment
+		}
+		need = {
+			anti_air_equipment = 15
+			support_equipment = 30
+		}
+	}
+
+	# 9. Ku-Go High-Power Microwave Death Ray Experimental Company
+	esp_microwave_ray_company = {
+		abbreviation = "KUGO"
+		sprite = artillery
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			artillery
+			support
+		}
+		group = support
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_artillery
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 1.5
+		max_organisation = 15
+		default_morale = 0.25
+		manpower = 250
+		training_time = 150
+		weight = 0.2
+		supply_consumption = 0.16
+		can_be_parachuted = no
+
+		soft_attack = 0.75
+		defense = 0.35
+		breakthrough = 0.35
+		air_attack = 0.35
+
+		battalion_mult = {
+			category = category_all_infantry
+			soft_attack = 0.12
+		}
+
+		essential = {
+			artillery_equipment
+			support_equipment
+		}
+		need = {
+			artillery_equipment = 18
+			support_equipment = 55
+		}
+	}
+
+	# 10. Schallkanone Acoustic Shockwave Cannon Company
+	esp_sound_cannon_company = {
+		abbreviation = "SONC"
+		sprite = artillery
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			artillery
+			support
+		}
+		group = support
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_artillery
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 1.5
+		max_organisation = 20
+		default_morale = 0.30
+		manpower = 220
+		training_time = 130
+		weight = 0.15
+		supply_consumption = 0.12
+		can_be_parachuted = no
+
+		soft_attack = 0.55
+		breakthrough = 0.45
+		defense = 0.30
+
+		urban = {
+			attack = 0.25
+			defence = 0.20
+		}
+		fort = {
+			attack = 0.20
+		}
+
+		essential = {
+			artillery_equipment
+			support_equipment
+		}
+		need = {
+			artillery_equipment = 16
+			support_equipment = 45
+		}
+	}
+
+	# 11. M65 "Atomic Annie" Tactical Nuclear Artillery Company (1953)
+	esp_atomic_artillery_company = {
+		abbreviation = "NUKA"
+		sprite = artillery
+		map_icon_category = infantry
+		priority = 0
+		ai_priority = 0
+		active = no
+		affects_speed = no
+
+		type = {
+			artillery
+			support
+		}
+		group = support
+		categories = {
+			category_front_line
+			category_support_battalions
+			category_divisional_support_battalions
+			category_army
+			category_artillery
+		}
+
+		regimental = no
+		combat_width = 0
+
+		max_strength = 2.0
+		max_organisation = 15
+		default_morale = 0.25
+		manpower = 400
+		training_time = 180
+		weight = 0.3
+		supply_consumption = 0.32
+		can_be_parachuted = no
+
+		soft_attack = 1.35
+		hard_attack = 0.80
+		breakthrough = 0.85
+		defense = 0.45
+
+		fort = {
+			attack = 0.65
+		}
+		urban = {
+			attack = 0.40
+		}
+
+		essential = {
+			artillery_equipment
+			support_equipment
+		}
+		need = {
+			artillery_equipment = 30
+			support_equipment = 60
+		}
+	}
+}

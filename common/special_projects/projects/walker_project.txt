@@ -1,0 +1,257 @@
+sp_land_walkers = {
+	specialization = specialization_land
+
+	project_tags = sp_tag_tank
+	ai_will_do = {
+        base = 2
+        modifier = { factor = 0 ROOT = { num_of_military_factories < 25 } }
+        modifier = {
+            factor = 0
+            ROOT = {
+                NOT = {
+                    OR = {
+                        has_tech = basic_light_tank_chassis
+                        has_tech = basic_light_tank
+                        has_tech = basic_medium_tank_chassis
+                        has_tech = basic_medium_tank
+                        has_tech = basic_heavy_tank_chassis
+                        has_tech = basic_heavy_tank
+                    }
+                }
+            }
+        }
+        modifier = { factor = 2 ROOT = { is_major = yes } }
+        modifier = { factor = 2 ROOT = { num_of_military_factories > 49 } }
+        modifier = {
+            factor = 1.5
+            ROOT = {
+                OR = {
+                    has_tech = basic_medium_tank_chassis
+                    has_tech = basic_medium_tank
+                }
+            }
+        }
+    }
+
+	allowed = {
+		has_dlc = "No Step Back"
+		has_dlc = "Gotterdammerung"
+	}
+
+	available = {
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	prototype_time = sp_time.prototype.short
+
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			set_country_flag = sp_land_walkers_completed
+			walker_sync_chassis_unlocks = yes
+
+			add_design_template_bonus = {
+				name = sp_land_walker
+				uses = 1
+				cost_factor = 1
+				equipment = walker_chassis
+				equipment = walker_chassis_medium
+				equipment = walker_chassis_heavy
+				equipment = walker_chassis_modern
+				equipment = walker_chassis_super_heavy
+				equipment = walker_chassis_land_cruiser
+			}
+
+			add_design_template_bonus = {
+				name = sp_land_walker
+				uses = 2
+				cost_factor = 0.5
+				equipment = walker_chassis
+				equipment = walker_chassis_medium
+				equipment = walker_chassis_heavy
+				equipment = walker_chassis_modern
+				equipment = walker_chassis_super_heavy
+				equipment = walker_chassis_land_cruiser
+			}
+		}
+
+		enable_equipment_modules = {
+			walker_pneumatic_damper
+			walker_lc_load_frame
+			# Expansion modules (also granted by hidden tech walker_unlock_modules_sp1)
+			walker_legs_biped
+			walker_legs_quadruped
+			walker_legs_hexapod
+			walker_silent_step_pads
+			walker_wire_cutter_claws
+			walker_swivel_sponson_mounts
+			walker_manipulator_arm
+			walker_breaching_fist
+			walker_gait_sync_link
+			walker_field_workshop_bay
+			walker_flak_crown
+			walker_lc_boiler_plant
+			walker_shoulder_rocket_pods
+			walker_glazed_cockpit
+			walker_armored_capsule
+			walker_steam_leg_drive
+			walker_anchor_spikes
+			walker_knee_armor
+			walker_crows_nest_mast
+			walker_sound_locator_mast
+			walker_recoil_spades
+		}
+
+		enable_subunits = {
+			walkers_light
+			walkers_light_recon
+			walkers_medium
+			walkers_heavy
+			walkers_modern
+			walkers_super_heavy
+			walkers_light_artillery
+			walkers_light_destroyer
+			walkers_light_aa
+			walkers_medium_artillery
+			walkers_medium_destroyer
+			walkers_medium_aa
+			walkers_heavy_artillery
+			walkers_heavy_destroyer
+			walkers_heavy_aa
+			walkers_modern_artillery
+			walkers_modern_destroyer
+			walkers_modern_aa
+			walkers_super_heavy_artillery
+			walkers_super_heavy_destroyer
+			walkers_super_heavy_aa
+			walkers_flame
+			walkers_medium_flame
+			walkers_heavy_flame
+			walkers_modern_flame
+			walkers_super_heavy_flame
+			walkers_light_support_aa
+			walkers_light_support_destroyer
+			walkers_medium_support_aa
+			walkers_medium_support_destroyer
+			walkers_heavy_support_aa
+			walkers_heavy_support_destroyer
+			walkers_modern_support_aa
+			walkers_modern_support_destroyer
+			walker_land_cruiser
+		}
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		sp_land_generic_reward_resource_scarcity
+	}
+}
+
+sp_walker_modules = {
+	specialization = specialization_land
+
+	project_tags = sp_tag_tank
+
+	icon = GFX_sp_walker_modules
+	ai_will_do = {
+        base = 1
+        modifier = { factor = 0 ROOT = { num_of_military_factories < 35 } }
+        modifier = { factor = 0 ROOT = { NOT = { has_country_flag = sp_land_walkers_completed } } }
+        modifier = { factor = 3 ROOT = { has_country_flag = sp_land_walkers_completed } }
+        modifier = { factor = 2 ROOT = { is_major = yes } }
+        modifier = { factor = 1.5 ROOT = { num_of_military_factories > 59 } }
+    }
+
+	allowed = {
+		has_dlc = "No Step Back"
+		has_dlc = "Gotterdammerung"
+	}
+
+	available = {
+		FROM = {
+			has_country_flag = sp_land_walkers_completed
+			has_tech = assembly_line_production
+			has_tech = railway_gun
+		}
+	}
+
+	breakthrough_cost = {
+		specialization_land = 1
+	}
+
+	prototype_time = sp_time.prototype.short
+
+	complexity = sp_complexity.small
+
+	project_output = {
+		country_effects = {
+			set_country_flag = sp_walker_modules_completed
+			walker_sync_chassis_unlocks = yes
+			walker_try_unlock_800mm = yes
+			add_design_template_bonus = {
+				name = sp_walker_modules
+				uses = 1
+				cost_factor = 1
+				equipment = walker_sponson_chassis_0
+				equipment = walker_sponson_chassis_1
+				equipment = walker_sponson_chassis_2
+			}
+		}
+		enable_equipment_modules = {
+			walker_hydropneumatic_recuperator
+			walker_fixed_sponson_turret
+			walker_oscillating_autoloader
+			walker_lc_800mm_bombard
+			# Expansion modules (also granted by hidden tech walker_unlock_modules_sp2)
+			walker_legs_reverse_joint
+			walker_legs_octopod
+			walker_sprint_governor_removed
+			walker_sponson_fire_director
+			walker_modular_refit_rails
+			walker_tail_strut
+			walker_fire_control_computer
+			walker_rear_tail_gun
+			walker_lc_assault_gondola
+			walker_shoulder_spigot_mortar
+			walker_close_defense_launchers
+			walker_command_cabin
+			walker_gait_computer
+			walker_gyro_cradle
+			walker_trench_stride
+			walker_hunters_crouch
+			walker_flame_back_tank
+		}
+
+	}
+
+	generic_prototype_rewards = {
+		sp_land_generic_reward_scientist_xp_1
+		sp_land_generic_reward_scientist_xp_2
+		sp_land_generic_reward_scientist_xp_3
+		sp_land_generic_reward_army_xp_1
+		sp_land_generic_reward_army_xp_2
+		sp_land_generic_reward_army_xp_3
+		sp_land_generic_reward_major_progress_1
+		sp_land_generic_reward_major_progress_2
+		sp_land_generic_reward_major_progress_3
+		sp_land_generic_reward_test_failure_1
+		sp_land_generic_reward_test_failure_2
+		sp_land_generic_reward_test_failure_3
+		sp_land_generic_reward_resource_scarcity
+	}
+}

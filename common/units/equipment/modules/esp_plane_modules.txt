@@ -1,0 +1,454 @@
+equipment_modules = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+
+	# 1. Radio-Guided Anti-Ship Glide Bomb (Fritz-X / Hs 293 / ASM-N-2 Bat)
+	esp_air_glide_bomb = {
+		abbreviation = "glb"
+		category = nav_bomber_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { naval_bomber maritime_patrol_plane }
+
+		add_stats = {
+			build_cost_ic = 6
+		}
+		xp_cost = 2
+		allow_mission_type = {
+			naval_bomber
+			port_strike
+			naval_patrol
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+			}
+			add_stats = {
+				naval_strike_attack = 22
+				naval_strike_targetting = 16
+				air_agility = -6
+				weight = 6
+			}
+		}
+		dismantle_cost_ic = 1.0
+	}
+
+	# 2. Airborne Night & Maritime Search Radar (H2S / Lichtenstein)
+	esp_air_adv_radar = {
+		abbreviation = "adr"
+		category = plane_special_module_air_ground_radar
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 3.5
+			weight = 2
+			night_penalty = -0.35
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+				interception
+				air_superiority
+			}
+			add_stats = {
+				air_bombing = 5
+				surface_detection = 16
+				sub_detection = 12
+			}
+		}
+		xp_cost = 2
+		dismantle_cost_ic = 0.5
+	}
+
+	# 3a. Chaff & Electronic Countermeasures Pod (Medium)
+	esp_air_ecm_pod = {
+		abbreviation = "ecm"
+		category = plane_special_module_medium
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = 10
+			build_cost_ic = 3.0
+			weight = 2
+			night_penalty = -0.15
+		}
+		multiply_stats = {
+			air_defence = 0.15
+		}
+		xp_cost = 2
+		dismantle_cost_ic = 0.5
+	}
+
+	# 3b. Chaff & Electronic Countermeasures Pod (Large)
+	esp_air_ecm_pod_large = {
+		abbreviation = "ecml"
+		category = plane_special_module_large
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = 16
+			build_cost_ic = 4.5
+			weight = 3
+			night_penalty = -0.20
+		}
+		multiply_stats = {
+			air_defence = 0.20
+		}
+		xp_cost = 2
+		dismantle_cost_ic = 0.8
+	}
+
+	# 4a. Single Turboprop Engine
+	esp_air_turboprop_1x = {
+		abbreviation = "tp1"
+		category = plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			thrust = 22
+			build_cost_ic = 15
+			fuel_consumption = 0.15
+		}
+		multiply_stats = {
+			air_range = 0.35
+			maximum_speed = 0.20
+		}
+		build_cost_resources = {
+			aluminium = 1
+		}
+		xp_cost = 2
+	}
+
+	# 4b. Twin Turboprop Engines (Medium Airframe)
+	esp_air_turboprop_2x = {
+		abbreviation = "tp2"
+		category = medium_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			thrust = 42
+			build_cost_ic = 28
+			fuel_consumption = 0.28
+		}
+		multiply_stats = {
+			air_range = 0.40
+			maximum_speed = 0.22
+		}
+		build_cost_resources = {
+			aluminium = 2
+		}
+		xp_cost = 2
+	}
+
+	# 4c. Quad Turboprop Engines (Large Airframe - Tu-95 style)
+	esp_air_turboprop_4x = {
+		abbreviation = "tp4"
+		category = quad_large_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			thrust = 84
+			build_cost_ic = 52
+			fuel_consumption = 0.50
+		}
+		multiply_stats = {
+			air_range = 0.50
+			maximum_speed = 0.25
+		}
+		build_cost_resources = {
+			aluminium = 3
+		}
+		xp_cost = 3
+	}
+
+	# 5. Early Air-to-Air Missiles (Ruhrstahl X-4 / AIM-4 Falcon)
+	esp_air_early_aam = {
+		abbreviation = "aam"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+
+		add_stats = {
+			air_attack = 24
+			weight = 4
+			air_agility = -3
+			build_cost_ic = 5.5
+		}
+		allow_mission_type = {
+			air_superiority
+			interception
+		}
+		mission_type_stats = {
+			limit = {
+				interception
+			}
+			add_stats = {
+				air_attack = 10
+			}
+		}
+		xp_cost = 3
+		dismantle_cost_ic = 1.0
+	}
+
+	# 6a. Aerial Refueling Probe (Large)
+	esp_air_refueling_probe = {
+		abbreviation = "afr"
+		category = plane_special_module_large
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 3.0
+			weight = 2
+		}
+		multiply_stats = {
+			air_range = 0.65
+		}
+		xp_cost = 2
+		dismantle_cost_ic = 0.5
+	}
+
+	# 6b. Aerial Refueling Probe (Medium)
+	esp_air_refueling_probe_medium = {
+		abbreviation = "afrm"
+		category = plane_special_module_medium
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 2.0
+			weight = 2
+		}
+		multiply_stats = {
+			air_range = 0.55
+		}
+		xp_cost = 2
+		dismantle_cost_ic = 0.5
+	}
+
+	# 7. Silbervogel Suborbital Skip-Glide Booster Kit
+	esp_air_silbervogel_booster = {
+		abbreviation = "sbv"
+		category = plane_special_module_large
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			thrust = 30
+			air_bombing = 14
+			air_defence = 12
+			build_cost_ic = 18.0
+			weight = 8
+		}
+		multiply_stats = {
+			air_range = 1.20
+			maximum_speed = 0.65
+		}
+		build_cost_resources = {
+			tungsten = 2
+			chromium = 1
+		}
+		xp_cost = 5
+		dismantle_cost_ic = 2.0
+	}
+
+	# 8. Triebflugel Ramjet Rotor VTOL Propulsion
+	esp_air_vtol_rotor = {
+		abbreviation = "vtl"
+		category = plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			thrust = 28
+			air_agility = 16
+			build_cost_ic = 17
+			fuel_consumption = 0.35
+		}
+		multiply_stats = {
+			maximum_speed = 0.45
+			air_agility = 0.20
+			air_range = -0.25
+		}
+		mission_type_stats = {
+			limit = {
+				interception
+			}
+			add_stats = {
+				air_attack = 8
+				air_agility = 8
+			}
+		}
+		xp_cost = 4
+	}
+
+	# 9. Flying Pancake & Canard High-Lift Airframe Kit (XF5U / J7W Shinden)
+	esp_air_canard_pancake_frame = {
+		abbreviation = "cnp"
+		category = plane_special_module_small
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_agility = 12
+			air_defence = 5
+			maximum_speed = 35
+			build_cost_ic = 3.5
+			weight = 1
+		}
+		multiply_stats = {
+			air_agility = 0.15
+		}
+		xp_cost = 2
+		dismantle_cost_ic = 0.8
+	}
+
+	# 10a. Project X-Ray Bat Incendiary Bomb Bay
+	esp_air_bat_incendiary = {
+		abbreviation = "bat"
+		category = strat_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = strategic_bomber
+
+		add_stats = {
+			build_cost_ic = 4.0
+		}
+		allow_mission_type = {
+			strategic_bomber
+		}
+		mission_type_stats = {
+			limit = {
+				strategic_bomber
+			}
+			add_stats = {
+				air_bombing = 24
+				weight = 5
+			}
+		}
+		xp_cost = 2
+		dismantle_cost_ic = 0.5
+	}
+
+	# 10b. Project ORCON Pigeon Optical Guidance Kit
+	esp_air_pigeon_guidance = {
+		abbreviation = "pgn"
+		category = plane_special_module_small
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 1.5
+			weight = 1
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				cas
+			}
+			add_stats = {
+				naval_strike_targetting = 12
+				air_ground_attack = 6
+			}
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 0.3
+	}
+
+	# 11. Mistel Composite Giant Shaped-Charge Warhead
+	esp_air_mistel_warhead = {
+		abbreviation = "mst"
+		category = tac_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = tactical_bomber
+
+		add_stats = {
+			build_cost_ic = 8.0
+		}
+		allow_mission_type = {
+			cas
+			port_strike
+			naval_bomber
+			strategic_bomber
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+			}
+			add_stats = {
+				naval_strike_attack = 28
+				naval_strike_targetting = 10
+				weight = 10
+			}
+		}
+		mission_type_stats = {
+			limit = {
+				strategic_bomber
+				cas
+			}
+			add_stats = {
+				air_bombing = 20
+				air_ground_attack = 16
+				weight = 10
+			}
+		}
+		xp_cost = 3
+		dismantle_cost_ic = 1.0
+	}
+
+	# 12. Mk 24 "Fido" Air-Dropped Acoustic Homing Anti-Submarine Torpedo
+	esp_air_fido_torpedo = {
+		abbreviation = "fid"
+		category = nav_bomber_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { naval_bomber maritime_patrol_plane }
+
+		add_stats = {
+			build_cost_ic = 5.0
+		}
+		allow_mission_type = {
+			naval_bomber
+			naval_patrol
+			port_strike
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				naval_patrol
+			}
+			add_stats = {
+				naval_strike_attack = 18
+				naval_strike_targetting = 14
+				sub_detection = 10
+				weight = 5
+			}
+		}
+		xp_cost = 2
+		dismantle_cost_ic = 0.8
+	}
+
+	# 13. NB-36H Airborne Nuclear Reactor Propulsion (1955)
+	esp_air_nuclear_engine = {
+		abbreviation = "ane"
+		category = quad_large_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			thrust = 110
+			build_cost_ic = 95
+			fuel_consumption = 0.02
+			air_defence = 10
+		}
+		multiply_stats = {
+			air_range = 2.0
+			maximum_speed = 0.25
+		}
+		build_cost_resources = {
+			aluminium = 3
+			chromium = 2
+		}
+		xp_cost = 5
+	}
+}
