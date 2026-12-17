@@ -86,10 +86,10 @@ set_technology = {
 }
 if = {
 	limit = { has_dlc = "Man the Guns" }
- 	set_naval_oob = "SIA_1936_naval_mtg"
+ 	# (vanilla navy restore) set_naval_oob = "SIA_1936_naval_mtg"
  	set_technology = { early_ship_hull_light = 1 basic_battery = 1 basic_torpedo = 1 coastal_defense_ships = 1 early_ship_hull_submarine = 1 early_ship_hull_heavy = 1 early_ship_hull_cruiser = 1 }
 	else = {
-		set_naval_oob = "SIA_1936_naval_legacy"
+		# (vanilla navy restore) set_naval_oob = "SIA_1936_naval_legacy"
 		set_technology = { early_submarine = 1 early_destroyer = 1 early_light_cruiser = 1 early_heavy_cruiser = 1 }
 	}
 }
@@ -215,4 +215,80 @@ if = {
 			rear_1_custom_slot = ship_depth_charge_1
 		}
 	}
+}
+
+### Vanilla navy restore: starting fleets and ship designs from the base game ###
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_naval_oob = "SIA_1936_naval_mtg"
+	create_equipment_variant = {
+		name = "Phra Ruang Class"				
+		type = ship_hull_light_1
+		name_group = SIA_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			fixed_ship_engine_slot = light_ship_engine_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Ratanakosindra Class"		# HTMS Ratanakosindra, HTMS Sukhothai - built 1924-1930
+		type = ship_hull_cruiser_1
+		name_group = SIA_CL_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_medium_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			mid_1_custom_slot = ship_torpedo_1
+			mid_2_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_light_battery_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Trad Class"					# Trad, Phuket, Surasdra, Pattani - built 1935-1936
+		type = ship_hull_light_1
+		name_group = SIA_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_torpedo_slot = ship_torpedo_2
+			fixed_ship_engine_slot = light_ship_engine_2
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+	create_equipment_variant = {
+		name = "CMB Class"					# Thornycroft coastal motor torpedo boats - built around 1935
+		type = ship_hull_light_1
+		name_group = SIA_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			fixed_ship_engine_slot = light_ship_engine_2
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_naval_oob = "SIA_1936_naval_legacy"
 }
