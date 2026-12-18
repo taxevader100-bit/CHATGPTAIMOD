@@ -92,15 +92,24 @@ on_actions = {
 	}
 	}
 
-	# Christmas: schedule every country's first 25 December (all bookmarks start on 1 January).
+	# Christmas 1936-1945: all bookmarks start on 1 January 1936, so 25 December is
+	# day 358 of each year (the game has no leap years).
 	on_startup = {
 		effect = {
 			if = {
 				limit = { NOT = { has_global_flag = gpt_xmas_started } }
 				set_global_flag = gpt_xmas_started
 				every_country = {
-					set_country_flag = { flag = gpt_xmas_scheduled days = 359 }
-					country_event = { id = gpt_xmas.1 days = 358 }
+					country_event = { id = gpt_xmas.1 days = 358 }	# 1936
+					country_event = { id = gpt_xmas.1 days = 723 }	# 1937
+					country_event = { id = gpt_xmas.1 days = 1088 }	# 1938
+					country_event = { id = gpt_xmas.1 days = 1453 }	# 1939
+					country_event = { id = gpt_xmas.1 days = 1818 }	# 1940
+					country_event = { id = gpt_xmas.1 days = 2183 }	# 1941
+					country_event = { id = gpt_xmas.1 days = 2548 }	# 1942
+					country_event = { id = gpt_xmas.1 days = 2913 }	# 1943
+					country_event = { id = gpt_xmas.1 days = 3278 }	# 1944
+					country_event = { id = gpt_xmas.1 days = 3643 }	# 1945
 				}
 			}
 		}

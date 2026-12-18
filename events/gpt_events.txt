@@ -6806,26 +6806,25 @@ country_event = {
 	immediate = { sound_effect = tz_gdu_super_stalingrad }
 }
 
-# Every 25 December each country gets one off-map civilian factory.
-# Each country runs its own yearly chain; the flag outlives the 365-day reschedule,
-# so a country whose chain was lost (annexed, newly released) is picked up the next Christmas.
+# Christmas 1936-1945: every country gets one off-map civilian factory.
+# Scheduled at game start on every country (see gpt_mechanics_on_actions.txt); the first copy
+# to fire each 25 December does the work for the whole world, so countries that are released
+# later still get their factory and an annexed scheduler does not lose the year.
 country_event = {
 	id = gpt_xmas.1
 	hidden = yes
 	is_triggered_only = yes
 	immediate = {
-		set_country_flag = { flag = gpt_xmas_scheduled days = 366 }
-		country_event = { id = gpt_xmas.1 days = 365 }
-		add_offsite_building = { type = industrial_complex level = 1 }
-		every_country = {
-			limit = { NOT = { has_country_flag = gpt_xmas_scheduled } }
-			set_country_flag = { flag = gpt_xmas_scheduled days = 366 }
-			country_event = gpt_xmas.1
-		}
 		if = {
-			limit = { NOT = { has_global_flag = gpt_xmas_card_shown } }
-			set_global_flag = { flag = gpt_xmas_card_shown days = 30 }
-			tz_gdu_super_announce_christmas = yes
+			limit = { NOT = { has_global_flag = gpt_xmas_today } }
+			set_global_flag = { flag = gpt_xmas_today days = 30 }
+			every_country = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+			# Christmas card; it repeats every year, so drop it from the once-per-game seen list first.
+			remove_from_array = { array = global.tz_gdu_super_seen value = 13 }
+			set_temp_variable = { tz_gdu_super_card = 13 }
+			tz_gdu_super_announce = yes
 		}
 	}
 }
