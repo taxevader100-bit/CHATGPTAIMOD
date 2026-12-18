@@ -1408,23 +1408,6 @@ focus_tree = {
 		completion_reward = {
 			if = {
 				limit = {
-					country_exists = SOV
-					NOT = {
-						has_war_with = SOV
-					}
-				}
-				custom_effect_tooltip = ROM_construct_the_traian_line_tt
-				effect_tooltip = {
-					add_timed_idea = {
-						idea = ROM_anti_soviet_operation_plans
-						days = 180
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-
-			if = {
-				limit = {
 					78 = {
 						is_fully_controlled_by = ROOT
 					}
@@ -2397,6 +2380,17 @@ focus_tree = {
 					add_extra_state_shared_building_slots = 1
 					add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
 					add_resource = { type = oil amount = 8 }
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_idea = ROM_the_war_in_the_east_idea
+					}
+				}
+				add_timed_idea = {
+					days = 120
+					idea = ROM_the_war_in_the_east_idea
 				}
 			}
 		}
@@ -4484,17 +4478,6 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			if = {
-				limit = {
-					NOT = {
-						has_idea = ROM_the_war_in_the_east_idea
-					}
-				}
-				add_timed_idea = {
-					days = 120
-					idea = ROM_the_war_in_the_east_idea
-				}
-			}
 			activate_mission = ROM_envelop_the_black_sea_mission
 			set_country_flag = ROM_envelop_black_sea_flag
 		}
