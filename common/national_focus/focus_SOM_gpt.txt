@@ -690,6 +690,23 @@
 	}
 
 	focus = {
+		id = SOM_guns_of_the_bastion
+		icon = GFX_goal_generic_army_artillery2
+		x = 16
+		y = 10
+		prerequisite = { focus = SOM_the_phoenix_rises_again }
+		cost = 5
+		ai_will_do = { factor = 10 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL_CHARACTER FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = available_military_high_command
+			show_ideas_tooltip = SOM_maxamed_cabdi_rooble
+			add_ideas = SOM_maxamed_cabdi_rooble
+		}
+	}
+
+	focus = {
 		id = SOM_regio_corpo_truppe_coloniali
 		icon = GFX_focus_ITA_strengthen_ascari_corps
 		x = 31
