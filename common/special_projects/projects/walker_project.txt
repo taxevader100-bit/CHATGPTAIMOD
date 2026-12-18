@@ -39,15 +39,19 @@ sp_land_walkers = {
 	}
 
 	available = {
+		FROM = {
+			OR = { has_tech = improved_light_tank_chassis has_tech = improved_light_tank }
+			OR = { has_tech = basic_medium_tank_chassis has_tech = basic_medium_tank }
+		}
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 	}
 
-	prototype_time = sp_time.prototype.short
+	prototype_time = sp_time.prototype.medium
 
-	complexity = sp_complexity.small
+	complexity = sp_complexity.medium
 
 	project_output = {
 		country_effects = {
@@ -60,10 +64,6 @@ sp_land_walkers = {
 				cost_factor = 1
 				equipment = walker_chassis
 				equipment = walker_chassis_medium
-				equipment = walker_chassis_heavy
-				equipment = walker_chassis_modern
-				equipment = walker_chassis_super_heavy
-				equipment = walker_chassis_land_cruiser
 			}
 
 			add_design_template_bonus = {
@@ -72,10 +72,6 @@ sp_land_walkers = {
 				cost_factor = 0.5
 				equipment = walker_chassis
 				equipment = walker_chassis_medium
-				equipment = walker_chassis_heavy
-				equipment = walker_chassis_modern
-				equipment = walker_chassis_super_heavy
-				equipment = walker_chassis_land_cruiser
 			}
 		}
 
@@ -110,38 +106,18 @@ sp_land_walkers = {
 			walkers_light
 			walkers_light_recon
 			walkers_medium
-			walkers_heavy
-			walkers_modern
-			walkers_super_heavy
 			walkers_light_artillery
 			walkers_light_destroyer
 			walkers_light_aa
 			walkers_medium_artillery
 			walkers_medium_destroyer
 			walkers_medium_aa
-			walkers_heavy_artillery
-			walkers_heavy_destroyer
-			walkers_heavy_aa
-			walkers_modern_artillery
-			walkers_modern_destroyer
-			walkers_modern_aa
-			walkers_super_heavy_artillery
-			walkers_super_heavy_destroyer
-			walkers_super_heavy_aa
 			walkers_flame
 			walkers_medium_flame
-			walkers_heavy_flame
-			walkers_modern_flame
-			walkers_super_heavy_flame
 			walkers_light_support_aa
 			walkers_light_support_destroyer
 			walkers_medium_support_aa
 			walkers_medium_support_destroyer
-			walkers_heavy_support_aa
-			walkers_heavy_support_destroyer
-			walkers_modern_support_aa
-			walkers_modern_support_destroyer
-			walker_land_cruiser
 		}
 	}
 
@@ -187,22 +163,32 @@ sp_walker_modules = {
 			has_country_flag = sp_land_walkers_completed
 			has_tech = assembly_line_production
 			has_tech = railway_gun
+			OR = { has_tech = improved_heavy_tank_chassis has_tech = improved_heavy_tank }
 		}
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 	}
 
-	prototype_time = sp_time.prototype.short
+	prototype_time = sp_time.prototype.long
 
-	complexity = sp_complexity.small
+	complexity = sp_complexity.large
 
 	project_output = {
 		country_effects = {
 			set_country_flag = sp_walker_modules_completed
 			walker_sync_chassis_unlocks = yes
 			walker_try_unlock_800mm = yes
+			add_design_template_bonus = {
+				name = sp_land_walker
+				uses = 1
+				cost_factor = 1
+				equipment = walker_chassis_heavy
+				equipment = walker_chassis_modern
+				equipment = walker_chassis_super_heavy
+				equipment = walker_chassis_land_cruiser
+			}
 			add_design_template_bonus = {
 				name = sp_walker_modules
 				uses = 1
@@ -234,6 +220,29 @@ sp_walker_modules = {
 			walker_trench_stride
 			walker_hunters_crouch
 			walker_flame_back_tank
+		}
+
+		enable_subunits = {
+			walkers_heavy
+			walkers_modern
+			walkers_super_heavy
+			walkers_heavy_artillery
+			walkers_heavy_destroyer
+			walkers_heavy_aa
+			walkers_modern_artillery
+			walkers_modern_destroyer
+			walkers_modern_aa
+			walkers_super_heavy_artillery
+			walkers_super_heavy_destroyer
+			walkers_super_heavy_aa
+			walkers_heavy_flame
+			walkers_modern_flame
+			walkers_super_heavy_flame
+			walkers_heavy_support_aa
+			walkers_heavy_support_destroyer
+			walkers_modern_support_aa
+			walkers_modern_support_destroyer
+			walker_land_cruiser
 		}
 
 	}
