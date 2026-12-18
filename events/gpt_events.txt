@@ -30,6 +30,7 @@ add_namespace = BA_romania_transylvanian_reclamation
 add_namespace = wtt_japan
 add_namespace = wtt_news
 add_namespace = tz_gdu_super_audio
+add_namespace = gpt_xmas
 
 # === From SREvents.txt ===
 
@@ -6803,5 +6804,55 @@ country_event = {
 	hidden = yes
 	is_triggered_only = yes
 	immediate = { sound_effect = tz_gdu_super_stalingrad }
+}
+
+# Every 25 December each country gets one off-map civilian factory.
+# Each country runs its own yearly chain; the flag outlives the 365-day reschedule,
+# so a country whose chain was lost (annexed, newly released) is picked up the next Christmas.
+country_event = {
+	id = gpt_xmas.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		set_country_flag = { flag = gpt_xmas_scheduled days = 366 }
+		country_event = { id = gpt_xmas.1 days = 365 }
+		add_offsite_building = { type = industrial_complex level = 1 }
+		every_country = {
+			limit = { NOT = { has_country_flag = gpt_xmas_scheduled } }
+			set_country_flag = { flag = gpt_xmas_scheduled days = 366 }
+			country_event = gpt_xmas.1
+		}
+		if = {
+			limit = { NOT = { has_global_flag = gpt_xmas_card_shown } }
+			set_global_flag = { flag = gpt_xmas_card_shown days = 30 }
+			tz_gdu_super_announce_christmas = yes
+		}
+	}
+}
+
+# Christmas card: play a random song from the Christmas radio.
+country_event = {
+	id = tz_gdu_super_audio.13
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		random_list = {
+			1 = { play_song = "xmas_last_christmas" }
+			1 = { play_song = "xmas_feliz_navidad" }
+			1 = { play_song = "xmas_merry_little_christmas" }
+			1 = { play_song = "xmas_holly_jolly" }
+			1 = { play_song = "xmas_jingle_bell_rock" }
+			1 = { play_song = "xmas_let_it_snow" }
+			1 = { play_song = "xmas_rocking_around" }
+			1 = { play_song = "xmas_santa_baby" }
+			1 = { play_song = "xmas_sleigh_ride" }
+			1 = { play_song = "xmas_winter_wonderland" }
+			1 = { play_song = "xmas_most_wonderful_time" }
+			1 = { play_song = "xmas_do_they_know" }
+			1 = { play_song = "xmas_wonderful_christmastime" }
+			1 = { play_song = "xmas_little_saint_nick" }
+			1 = { play_song = "xmas_run_rudolph_run" }
+		}
+	}
 }
 

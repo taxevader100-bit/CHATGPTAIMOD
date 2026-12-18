@@ -92,6 +92,20 @@ on_actions = {
 	}
 	}
 
+	# Christmas: schedule every country's first 25 December (all bookmarks start on 1 January).
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = gpt_xmas_started } }
+				set_global_flag = gpt_xmas_started
+				every_country = {
+					set_country_flag = { flag = gpt_xmas_scheduled days = 359 }
+					country_event = { id = gpt_xmas.1 days = 358 }
+				}
+			}
+		}
+	}
+
 	# === From balkan_war_mechanic.txt ===
 
 
@@ -354,6 +368,7 @@ on_actions = {
 					#If = { limit = { country_exists = SAF } SAF = { transfer_state = 292 292 = { set_compliance = 70 } transfer_state = 544 544 = { set_compliance = 70 } country_event = { id = srevents.17 days = 1 } } }
 					
 					#country_event = { id = srevents.16 days = 1 }
+				#}
 				}
 				
 				

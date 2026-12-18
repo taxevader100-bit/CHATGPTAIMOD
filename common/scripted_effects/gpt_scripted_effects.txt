@@ -1187,6 +1187,18 @@ tz_gdu_super_announce = {
 	}
 }
 
+# Christmas repeats every year, so it bypasses the once-per-game seen list.
+tz_gdu_super_announce_christmas = {
+	every_country = {
+		limit = { is_ai = no }
+		add_to_array = { tz_gdu_super_pending = 13 }
+		if = {
+			limit = { NOT = { check_variable = { tz_gdu_super_current > 0 } } }
+			tz_gdu_super_show_next = yes
+		}
+	}
+}
+
 # Do not replace an open card or play audio for a card waiting in the queue.
 tz_gdu_super_show_next = {
 	if = {
@@ -1216,6 +1228,10 @@ tz_gdu_super_show_next = {
 		else_if = {
 			limit = { check_variable = { tz_gdu_super_current = 9 } }
 			country_event = tz_gdu_super_audio.9
+		}
+		else_if = {
+			limit = { check_variable = { tz_gdu_super_current = 13 } }
+			country_event = tz_gdu_super_audio.13
 		}
 	}
 	else = { clear_variable = tz_gdu_super_current }
