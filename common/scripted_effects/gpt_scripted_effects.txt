@@ -1218,7 +1218,7 @@ tz_gdu_super_show_next = {
 			country_event = tz_gdu_super_audio.9
 		}
 		else_if = {
-			limit = { check_variable = { tz_gdu_super_current = 13 } }
+			limit = { check_variable = { tz_gdu_super_current > 12 } check_variable = { tz_gdu_super_current < 23 } }
 			country_event = tz_gdu_super_audio.13
 		}
 	}

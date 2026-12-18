@@ -6807,9 +6807,9 @@ country_event = {
 }
 
 # Christmas 1936-1945: every country gets one off-map civilian factory.
-# Scheduled at game start on every country (see gpt_mechanics_on_actions.txt); the first copy
-# to fire each 25 December does the work for the whole world, so countries that are released
-# later still get their factory and an annexed scheduler does not lose the year.
+# Scheduled at game start on every country (see gpt_mechanics_on_actions.txt). Like the other
+# super events, each Christmas has its own card (13 = 1936 ... 22 = 1945) that is announced once
+# per game; the seen list stops the other countries' copies from repeating the gift or the card.
 country_event = {
 	id = gpt_xmas.1
 	hidden = yes
@@ -6829,15 +6829,21 @@ country_event = {
 		}
 	}
 	immediate = {
+		if = { limit = { date < 1937.1.1 } set_temp_variable = { tz_gdu_super_card = 13 } }
+		else_if = { limit = { date < 1938.1.1 } set_temp_variable = { tz_gdu_super_card = 14 } }
+		else_if = { limit = { date < 1939.1.1 } set_temp_variable = { tz_gdu_super_card = 15 } }
+		else_if = { limit = { date < 1940.1.1 } set_temp_variable = { tz_gdu_super_card = 16 } }
+		else_if = { limit = { date < 1941.1.1 } set_temp_variable = { tz_gdu_super_card = 17 } }
+		else_if = { limit = { date < 1942.1.1 } set_temp_variable = { tz_gdu_super_card = 18 } }
+		else_if = { limit = { date < 1943.1.1 } set_temp_variable = { tz_gdu_super_card = 19 } }
+		else_if = { limit = { date < 1944.1.1 } set_temp_variable = { tz_gdu_super_card = 20 } }
+		else_if = { limit = { date < 1945.1.1 } set_temp_variable = { tz_gdu_super_card = 21 } }
+		else = { set_temp_variable = { tz_gdu_super_card = 22 } }
 		if = {
-			limit = { NOT = { has_global_flag = gpt_xmas_today } }
-			set_global_flag = { flag = gpt_xmas_today days = 30 }
+			limit = { NOT = { is_in_array = { global.tz_gdu_super_seen = tz_gdu_super_card } } }
 			every_country = {
 				add_offsite_building = { type = industrial_complex level = 1 }
 			}
-			# Christmas card; it repeats every year, so drop it from the once-per-game seen list first.
-			remove_from_array = { array = global.tz_gdu_super_seen value = 13 }
-			set_temp_variable = { tz_gdu_super_card = 13 }
 			tz_gdu_super_announce = yes
 		}
 	}
