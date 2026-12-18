@@ -284,8 +284,8 @@ NDefines.NNavy.RESOURCE_EXPORT_PRIORITY = 3									-- Default convoy priority f
 NDefines.NNavy.RESOURCE_ORIGIN_PRIORITY = 4									-- Default convoy priority for resources shipped internally   - was 5 in vanilla
 
 ---------------------------------------------------------------
-NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 300
-NDefines.NGame.LAG_DAYS_FOR_PAUSE = 100    							-- 
+NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 30							-- vanilla 10 | days a client can lag behind the host before the game slows down
+NDefines.NGame.LAG_DAYS_FOR_PAUSE = 50								-- vanilla 25 | kept above LAG_DAYS_FOR_LOWER_SPEED so the game slows before it pauses
 NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 12 							-- WAS 48 | drastically cuts down on save file sizes after WW2 starts and well into barbarossa
 NDefines.NGame.MESSAGE_TIMEOUT_DAYS = 14					     	 -- WAS 60 	| less messages lying around at the top of your screen
 NDefines.NGame.GAME_SPEED_SECONDS = { 0.25, 0.15, 0.08, 0.04, 0.0 } -- 0.375, 0.175, 0.1, 0.035, 0.0 game speeds for each level. Must be 5 entries with last one 0 for unbound
