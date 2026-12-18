@@ -6807,10 +6807,10 @@ country_event = {
 }
 
 # Christmas 1936-1945: every country gets one off-map civilian factory.
-# Scheduled at game start on every country (see gpt_mechanics_on_actions.txt). Like the other
-# super events, each Christmas has its own card (13 = 1936 ... 22 = 1945) that is announced once
-# per game; the seen list stops the other countries' copies from repeating the gift or the card.
-country_event = {
+# Scheduled once per Christmas at game start on state 1 (see gpt_mechanics_on_actions.txt); a state
+# always exists, so exactly one copy fires each 25 December. Like the other super events, each
+# Christmas has its own card (13 = 1936 ... 22 = 1945) that is announced once per game.
+state_event = {
 	id = gpt_xmas.1
 	hidden = yes
 	is_triggered_only = yes
