@@ -2830,6 +2830,12 @@ focus_tree = {
 			add_to_variable = { SOV_barb_debuff_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_timed_idea = { idea = SOV_winter_offensive days = 60 }
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					country_event = tz_gdu_super_audio.11
+				}
+			}
 		}
 	}
 
@@ -3735,6 +3741,12 @@ focus_tree = {
 			add_timed_idea = {
 				idea = SOV_operation_uranus
 				days = 45
+			}
+			hidden_effect = {
+				every_country = {
+					limit = { is_ai = no }
+					country_event = tz_gdu_super_audio.12
+				}
 			}
 		}
 	}
