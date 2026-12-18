@@ -92,24 +92,25 @@ on_actions = {
 	}
 	}
 
-	# Christmas 1936-1945: all bookmarks start on 1 January 1936, so 25 December is
-	# day 358 of each year (the game has no leap years).
+	# Christmas 1936-1945. Events can only be delayed by a day count, so each line is the
+	# count from the 1 January 1936 start to that 25 December (365-day years, no leap years).
+	# gpt_xmas.1 only fires on these exact dates.
 	on_startup = {
 		effect = {
 			if = {
 				limit = { NOT = { has_global_flag = gpt_xmas_started } }
 				set_global_flag = gpt_xmas_started
 				every_country = {
-					country_event = { id = gpt_xmas.1 days = 358 }	# 1936
-					country_event = { id = gpt_xmas.1 days = 723 }	# 1937
-					country_event = { id = gpt_xmas.1 days = 1088 }	# 1938
-					country_event = { id = gpt_xmas.1 days = 1453 }	# 1939
-					country_event = { id = gpt_xmas.1 days = 1818 }	# 1940
-					country_event = { id = gpt_xmas.1 days = 2183 }	# 1941
-					country_event = { id = gpt_xmas.1 days = 2548 }	# 1942
-					country_event = { id = gpt_xmas.1 days = 2913 }	# 1943
-					country_event = { id = gpt_xmas.1 days = 3278 }	# 1944
-					country_event = { id = gpt_xmas.1 days = 3643 }	# 1945
+					country_event = { id = gpt_xmas.1 days = 358 }	# 1936.12.25
+					country_event = { id = gpt_xmas.1 days = 723 }	# 1937.12.25
+					country_event = { id = gpt_xmas.1 days = 1088 }	# 1938.12.25
+					country_event = { id = gpt_xmas.1 days = 1453 }	# 1939.12.25
+					country_event = { id = gpt_xmas.1 days = 1818 }	# 1940.12.25
+					country_event = { id = gpt_xmas.1 days = 2183 }	# 1941.12.25
+					country_event = { id = gpt_xmas.1 days = 2548 }	# 1942.12.25
+					country_event = { id = gpt_xmas.1 days = 2913 }	# 1943.12.25
+					country_event = { id = gpt_xmas.1 days = 3278 }	# 1944.12.25
+					country_event = { id = gpt_xmas.1 days = 3643 }	# 1945.12.25
 				}
 			}
 		}

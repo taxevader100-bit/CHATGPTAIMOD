@@ -6814,6 +6814,20 @@ country_event = {
 	id = gpt_xmas.1
 	hidden = yes
 	is_triggered_only = yes
+	trigger = {
+		OR = {
+			AND = { date > 1936.12.24 date < 1936.12.26 }
+			AND = { date > 1937.12.24 date < 1937.12.26 }
+			AND = { date > 1938.12.24 date < 1938.12.26 }
+			AND = { date > 1939.12.24 date < 1939.12.26 }
+			AND = { date > 1940.12.24 date < 1940.12.26 }
+			AND = { date > 1941.12.24 date < 1941.12.26 }
+			AND = { date > 1942.12.24 date < 1942.12.26 }
+			AND = { date > 1943.12.24 date < 1943.12.26 }
+			AND = { date > 1944.12.24 date < 1944.12.26 }
+			AND = { date > 1945.12.24 date < 1945.12.26 }
+		}
+	}
 	immediate = {
 		if = {
 			limit = { NOT = { has_global_flag = gpt_xmas_today } }
