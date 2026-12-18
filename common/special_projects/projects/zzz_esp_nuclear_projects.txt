@@ -257,6 +257,9 @@ sp_esp_nuclear_coal_liquefaction = {
 # 37. Sonnengewehr Orbital Sun Gun (1944-1945 - Hermann Oberth)
 sp_esp_nuclear_sun_gun = {
 	specialization = specialization_nuclear
+	available = {
+		FROM = { has_tech = experimental_rockets has_tech = improved_large_airframe } # ESP rebalance: extra prerequisites
+	}
 	icon = GFX_sp_esp_nuclear_sun_gun
 	project_tags = { sp_tag_nuclear_warfare sp_tag_rocket }
 
@@ -267,13 +270,13 @@ sp_esp_nuclear_sun_gun = {
 	}
 
 	breakthrough_cost = {
-		specialization_nuclear = 2
+		specialization_nuclear = 3
 		specialization_air = 2
 	}
 	resource_cost = {
 		resources = { aluminium = 12 tungsten = 8 chromium = 8 }
 	}
-	prototype_time = sp_time.prototype.long
+	prototype_time = sp_time.prototype.very_long
 	complexity = sp_complexity.large
 
 	project_output = {
@@ -319,19 +322,22 @@ sp_esp_nuclear_sun_gun = {
 # 38. Ku-Go High-Power Microwave Death Ray (1944 - Noborito Research Institute)
 sp_esp_nuclear_ku_go_death_ray = {
 	specialization = specialization_nuclear
+	available = {
+		FROM = { has_tech = centimetric_radar } # ESP rebalance: extra prerequisites
+	}
 	icon = GFX_sp_esp_nuclear_ku_go_death_ray
 	project_tags = { sp_tag_radar sp_tag_artillery }
 
 	ai_will_do = { base = 1 }
 
 	breakthrough_cost = {
-		specialization_nuclear = 1
+		specialization_nuclear = 2
 		specialization_land = 1
 	}
 	resource_cost = {
 		resources = { tungsten = 6 chromium = 4 aluminium = 4 }
 	}
-	prototype_time = sp_time.prototype.medium
+	prototype_time = sp_time.prototype.long
 	complexity = sp_complexity.large
 
 	project_output = {
@@ -382,18 +388,19 @@ sp_esp_nuclear_sound_cannon = {
 	ai_will_do = { base = 1 }
 
 	available = {
+		FROM = { has_tech = radio_detection } # ESP rebalance: extra prerequisites
 		FROM = { has_tech = radio }
 	}
 
 	breakthrough_cost = {
-		specialization_nuclear = 1
+		specialization_nuclear = 2
 		specialization_land = 1
 	}
 	resource_cost = {
 		resources = { steel = 5 tungsten = 3 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_subunits = {
@@ -437,6 +444,9 @@ sp_esp_nuclear_sound_cannon = {
 # 40. Chrysler TV-8 Nuclear-Powered Tank (1955)
 sp_esp_nuclear_tv8_nuclear_tank = {
 	specialization = specialization_nuclear
+	available = {
+		FROM = { has_tech = atomic_research has_tech = improved_heavy_tank_chassis } # ESP rebalance: extra prerequisites
+	}
 	icon = GFX_sp_esp_nuclear_tv8_nuclear_tank
 	project_tags = { sp_tag_nuclear_power sp_tag_tank }
 
@@ -447,13 +457,13 @@ sp_esp_nuclear_tv8_nuclear_tank = {
 	}
 
 	breakthrough_cost = {
-		specialization_nuclear = 1
+		specialization_nuclear = 2
 		specialization_land = 2
 	}
 	resource_cost = {
 		resources = { steel = 8 chromium = 6 tungsten = 4 }
 	}
-	prototype_time = sp_time.prototype.long
+	prototype_time = sp_time.prototype.very_long
 	complexity = sp_complexity.large
 
 	project_output = {
@@ -502,6 +512,9 @@ sp_esp_nuclear_tv8_nuclear_tank = {
 # 41. M65 "Atomic Annie" Tactical Nuclear Artillery (1953)
 sp_esp_nuclear_atomic_annie = {
 	specialization = specialization_nuclear
+	available = {
+		FROM = { has_tech = atomic_research has_tech = artillery3 } # ESP rebalance: extra prerequisites
+	}
 	icon = GFX_sp_esp_nuclear_atomic_annie
 	project_tags = { sp_tag_nuclear_warfare sp_tag_artillery }
 
@@ -512,13 +525,13 @@ sp_esp_nuclear_atomic_annie = {
 	}
 
 	breakthrough_cost = {
-		specialization_nuclear = 2
+		specialization_nuclear = 3
 		specialization_land = 1
 	}
 	resource_cost = {
 		resources = { steel = 8 tungsten = 6 chromium = 4 }
 	}
-	prototype_time = sp_time.prototype.long
+	prototype_time = sp_time.prototype.very_long
 	complexity = sp_complexity.large
 
 	project_output = {
@@ -563,6 +576,9 @@ sp_esp_nuclear_atomic_annie = {
 # 42. NB-36H Nuclear-Powered Strategic Bomber (1955)
 sp_esp_nuclear_nb36h_bomber = {
 	specialization = specialization_nuclear
+	available = {
+		FROM = { has_tech = atomic_research has_tech = improved_large_airframe } # ESP rebalance: extra prerequisites
+	}
 	icon = GFX_sp_esp_nuclear_nb36h_bomber
 	project_tags = { sp_tag_nuclear_power sp_tag_aircraft }
 
@@ -574,13 +590,13 @@ sp_esp_nuclear_nb36h_bomber = {
 	}
 
 	breakthrough_cost = {
-		specialization_nuclear = 2
+		specialization_nuclear = 3
 		specialization_air = 1
 	}
 	resource_cost = {
 		resources = { aluminium = 10 chromium = 6 tungsten = 4 }
 	}
-	prototype_time = sp_time.prototype.long
+	prototype_time = sp_time.prototype.very_long
 	complexity = sp_complexity.large
 
 	project_output = {

@@ -11,6 +11,7 @@ sp_esp_naval_hedgehog_squid = {
 	ai_will_do = { base = 2.5 }
 
 	available = {
+		FROM = { has_tech = improved_sonar } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "Man the Guns" }
@@ -24,13 +25,13 @@ sp_esp_naval_hedgehog_squid = {
 	}
 
 	breakthrough_cost = {
-		specialization_naval = 1
+		specialization_naval = 2
 	}
 	resource_cost = {
 		resources = { steel = 5 }
 	}
-	prototype_time = sp_time.prototype.short
-	complexity = sp_complexity.small
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
 
 	project_output = {
 		enable_equipment_modules = {
@@ -84,6 +85,7 @@ sp_esp_naval_acoustic_torpedo = {
 	ai_will_do = { base = 2.5 }
 
 	available = {
+		FROM = { has_tech = improved_ship_torpedo_launcher } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "Man the Guns" }
@@ -96,13 +98,13 @@ sp_esp_naval_acoustic_torpedo = {
 	}
 
 	breakthrough_cost = {
-		specialization_naval = 1
+		specialization_naval = 2
 	}
 	resource_cost = {
 		resources = { steel = 4 tungsten = 3 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_equipment_modules = {
@@ -155,19 +157,22 @@ sp_esp_naval_acoustic_torpedo = {
 # 27. Naval Blind-Fire Gun Director Radar (1942-1945 - Mk 8 / Mk 13)
 sp_esp_naval_blind_fire_radar = {
 	specialization = specialization_naval
+	available = {
+		FROM = { has_tech = radio_detection has_tech = fire_control_methods_1 } # ESP rebalance: extra prerequisites
+	}
 	icon = GFX_sp_esp_naval_blind_fire_radar
 	project_tags = { sp_tag_surface_ship sp_tag_radar }
 
 	ai_will_do = { base = 2.5 }
 
 	breakthrough_cost = {
-		specialization_naval = 1
+		specialization_naval = 2
 	}
 	resource_cost = {
 		resources = { steel = 4 tungsten = 3 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_equipment_modules = {
@@ -221,6 +226,7 @@ sp_esp_naval_mulberry_pluto = {
 	ai_will_do = { base = 2 }
 
 	available = {
+		FROM = { has_tech = naval_invasion_tactics } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "Man the Guns" }
@@ -233,14 +239,14 @@ sp_esp_naval_mulberry_pluto = {
 	}
 
 	breakthrough_cost = {
-		specialization_naval = 1
+		specialization_naval = 2
 		specialization_land = 1
 	}
 	resource_cost = {
 		resources = { steel = 8 rubber = 3 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		country_effects = {
@@ -293,6 +299,7 @@ sp_esp_naval_angled_deck_catapult = {
 		sp_air_jet_engine
 	}
 	available = {
+		FROM = { has_tech = improved_ship_hull_carrier } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "Man the Guns" }
@@ -305,13 +312,13 @@ sp_esp_naval_angled_deck_catapult = {
 	}
 
 	breakthrough_cost = {
-		specialization_naval = 1
+		specialization_naval = 2
 		specialization_air = 1
 	}
 	resource_cost = {
 		resources = { steel = 8 chromium = 3 }
 	}
-	prototype_time = sp_time.prototype.medium
+	prototype_time = sp_time.prototype.long
 	complexity = sp_complexity.large
 
 	project_output = {
@@ -366,6 +373,7 @@ sp_esp_naval_maiale_torpedo = {
 	ai_will_do = { base = 1.5 }
 
 	available = {
+		FROM = { has_tech = improved_ship_hull_submarine } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "Man the Guns" }
@@ -378,13 +386,13 @@ sp_esp_naval_maiale_torpedo = {
 	}
 
 	breakthrough_cost = {
-		specialization_naval = 1
+		specialization_naval = 2
 	}
 	resource_cost = {
 		resources = { steel = 3 rubber = 2 }
 	}
-	prototype_time = sp_time.prototype.short
-	complexity = sp_complexity.small
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
 
 	project_output = {
 		enable_equipment_modules = {
@@ -437,6 +445,7 @@ sp_esp_naval_tsunami_bomb = {
 	ai_will_do = { base = 1 }
 
 	available = {
+		FROM = { has_tech = atomic_research } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "Man the Guns" }
@@ -449,12 +458,12 @@ sp_esp_naval_tsunami_bomb = {
 	}
 
 	breakthrough_cost = {
-		specialization_naval = 2
+		specialization_naval = 3
 	}
 	resource_cost = {
 		resources = { steel = 6 tungsten = 4 }
 	}
-	prototype_time = sp_time.prototype.medium
+	prototype_time = sp_time.prototype.long
 	complexity = sp_complexity.large
 
 	project_output = {
@@ -504,6 +513,7 @@ sp_esp_naval_rocket_lct_concrete = {
 	ai_will_do = { base = 2 }
 
 	available = {
+		FROM = { has_tech = rocket_artillery2 } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "Man the Guns" }
@@ -517,13 +527,13 @@ sp_esp_naval_rocket_lct_concrete = {
 	}
 
 	breakthrough_cost = {
-		specialization_naval = 1
+		specialization_naval = 2
 	}
 	resource_cost = {
 		resources = { steel = 4 }
 	}
-	prototype_time = sp_time.prototype.short
-	complexity = sp_complexity.small
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
 
 	project_output = {
 		country_effects = {

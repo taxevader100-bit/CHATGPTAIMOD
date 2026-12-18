@@ -11,16 +11,17 @@ sp_esp_land_infrared_night_vision = {
 	ai_will_do = { base = 2 }
 
 	available = {
+		FROM = { has_tech = radio_detection has_tech = improved_medium_tank_chassis } # ESP rebalance: extra prerequisites
 		FROM = { has_tech = radio }
 	}
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 	}
 	resource_cost = {
 		resources = { steel = 3 tungsten = 2 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_equipment_modules = {
@@ -77,18 +78,19 @@ sp_esp_land_armored_rocket_barrage = {
 	ai_will_do = { base = 2 }
 
 	available = {
+		FROM = { has_tech = rocket_artillery2 has_tech = basic_medium_tank_chassis } # ESP rebalance: extra prerequisites
 		FROM = { has_tech = rocket_artillery }
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 		specialization_air = 1
 	}
 	resource_cost = {
 		resources = { steel = 5 tungsten = 3 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_equipment_modules = {
@@ -143,6 +145,7 @@ sp_esp_land_airborne_assault_armor = {
 	ai_will_do = { base = 1.5 }
 
 	available = {
+		FROM = { has_tech = paratroopers2 has_tech = basic_light_tank_chassis } # ESP rebalance: extra prerequisites
 		FROM = {
 			has_tech = paratroopers
 			if = {
@@ -156,14 +159,14 @@ sp_esp_land_airborne_assault_armor = {
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 		specialization_air = 1
 	}
 	resource_cost = {
 		resources = { steel = 4 aluminium = 4 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_subunits = {
@@ -216,6 +219,7 @@ sp_esp_land_early_atgm = {
 	ai_will_do = { base = 2 }
 
 	available = {
+		FROM = { has_tech = antitank2 has_tech = rocket_artillery2 } # ESP rebalance: extra prerequisites
 		FROM = {
 			has_tech = interwar_antitank
 			has_tech = rocket_artillery
@@ -223,13 +227,13 @@ sp_esp_land_early_atgm = {
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 		specialization_air = 1
 	}
 	resource_cost = {
 		resources = { steel = 4 tungsten = 4 }
 	}
-	prototype_time = sp_time.prototype.medium
+	prototype_time = sp_time.prototype.long
 	complexity = sp_complexity.large
 
 	project_output = {
@@ -284,17 +288,18 @@ sp_esp_land_penicillin_plasma = {
 	ai_will_do = { base = 3 }
 
 	available = {
+		FROM = { has_tech = tech_field_hospital2 } # ESP rebalance: extra prerequisites
 		FROM = { has_tech = tech_field_hospital }
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 	}
 	resource_cost = {
 		resources = { rubber = 2 aluminium = 2 }
 	}
-	prototype_time = sp_time.prototype.short
-	complexity = sp_complexity.small
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
 
 	project_output = {
 		country_effects = {
@@ -344,6 +349,7 @@ sp_esp_land_flying_tank = {
 	ai_will_do = { base = 1 }
 
 	available = {
+		FROM = { has_tech = paratroopers2 has_tech = improved_light_tank_chassis } # ESP rebalance: extra prerequisites
 		FROM = {
 			has_tech = paratroopers
 			if = {
@@ -357,14 +363,14 @@ sp_esp_land_flying_tank = {
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 		specialization_air = 1
 	}
 	resource_cost = {
 		resources = { steel = 3 aluminium = 5 rubber = 2 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_equipment_modules = {
@@ -421,6 +427,7 @@ sp_esp_land_goliath_demolition = {
 	ai_will_do = { base = 1.5 }
 
 	available = {
+		FROM = { has_tech = tech_engineers2 } # ESP rebalance: extra prerequisites
 		FROM = {
 			has_tech = tech_engineers
 			has_tech = radio
@@ -428,13 +435,13 @@ sp_esp_land_goliath_demolition = {
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 	}
 	resource_cost = {
 		resources = { steel = 4 tungsten = 2 }
 	}
-	prototype_time = sp_time.prototype.short
-	complexity = sp_complexity.small
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
 
 	project_output = {
 		enable_subunits = {
@@ -484,6 +491,7 @@ sp_esp_land_canal_defence_light = {
 	ai_will_do = { base = 1.5 }
 
 	available = {
+		FROM = { has_tech = basic_medium_tank_chassis has_tech = radio_detection } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "No Step Back" }
@@ -496,13 +504,13 @@ sp_esp_land_canal_defence_light = {
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 	}
 	resource_cost = {
 		resources = { steel = 3 chromium = 2 }
 	}
-	prototype_time = sp_time.prototype.short
-	complexity = sp_complexity.small
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
 
 	project_output = {
 		enable_equipment_modules = {
@@ -556,6 +564,7 @@ sp_esp_land_cultivator_trencher = {
 	ai_will_do = { base = 1 }
 
 	available = {
+		FROM = { has_tech = tech_engineers2 } # ESP rebalance: extra prerequisites
 		FROM = {
 			has_tech = tech_engineers
 			has_tech = motorised_infantry
@@ -563,13 +572,13 @@ sp_esp_land_cultivator_trencher = {
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 	}
 	resource_cost = {
 		resources = { steel = 8 tungsten = 2 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_subunits = {
@@ -619,17 +628,18 @@ sp_esp_land_kugelpanzer = {
 	ai_will_do = { base = 1 }
 
 	available = {
+		FROM = { has_tech = basic_light_tank_chassis } # ESP rebalance: extra prerequisites
 		FROM = { has_tech = radio }
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 	}
 	resource_cost = {
 		resources = { steel = 3 }
 	}
-	prototype_time = sp_time.prototype.short
-	complexity = sp_complexity.small
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
 
 	project_output = {
 		enable_subunits = {
@@ -679,6 +689,7 @@ sp_esp_land_panjandrum = {
 	ai_will_do = { base = 1 }
 
 	available = {
+		FROM = { has_tech = tech_engineers2 } # ESP rebalance: extra prerequisites
 		FROM = {
 			has_tech = rocket_artillery
 			has_tech = tech_engineers
@@ -686,13 +697,13 @@ sp_esp_land_panjandrum = {
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 	}
 	resource_cost = {
 		resources = { steel = 3 rubber = 2 }
 	}
-	prototype_time = sp_time.prototype.short
-	complexity = sp_complexity.small
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
 
 	project_output = {
 		enable_subunits = {
@@ -743,6 +754,7 @@ sp_esp_land_submersible_tank = {
 	ai_will_do = { base = 1.5 }
 
 	available = {
+		FROM = { has_tech = basic_medium_tank_chassis } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "Man the Guns" }
@@ -762,14 +774,14 @@ sp_esp_land_submersible_tank = {
 	}
 
 	breakthrough_cost = {
-		specialization_land = 1
+		specialization_land = 2
 		specialization_naval = 1
 	}
 	resource_cost = {
 		resources = { steel = 4 rubber = 4 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.small
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.medium
 
 	project_output = {
 		enable_equipment_modules = {

@@ -11,17 +11,18 @@ sp_esp_air_glide_bomb = {
 	ai_will_do = { base = 2 }
 
 	available = {
+		FROM = { has_tech = improved_medium_airframe } # ESP rebalance: extra prerequisites
 		FROM = { has_tech = radio }
 	}
 
 	breakthrough_cost = {
-		specialization_air = 1
+		specialization_air = 2
 	}
 	resource_cost = {
 		resources = { aluminium = 4 steel = 3 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_equipment_modules = {
@@ -69,19 +70,22 @@ sp_esp_air_glide_bomb = {
 # 14. Airborne Night & Maritime Search Radar (1941-1945 - H2S / Lichtenstein)
 sp_esp_air_night_maritime_radar = {
 	specialization = specialization_air
+	available = {
+		FROM = { has_tech = radio_detection has_tech = improved_medium_airframe } # ESP rebalance: extra prerequisites
+	}
 	icon = GFX_sp_esp_air_night_maritime_radar
 	project_tags = { sp_tag_aircraft sp_tag_radar }
 
 	ai_will_do = { base = 2.5 }
 
 	breakthrough_cost = {
-		specialization_air = 1
+		specialization_air = 2
 	}
 	resource_cost = {
 		resources = { aluminium = 3 tungsten = 2 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_equipment_modules = {
@@ -133,17 +137,18 @@ sp_esp_air_chaff_ecm = {
 
 	ai_will_do = { base = 2 }
 	available = {
+		FROM = { has_tech = radio_detection } # ESP rebalance: extra prerequisites
 		FROM = { has_tech = radio }
 	}
 
 	breakthrough_cost = {
-		specialization_air = 1
+		specialization_air = 2
 	}
 	resource_cost = {
 		resources = { aluminium = 5 }
 	}
-	prototype_time = sp_time.prototype.short
-	complexity = sp_complexity.small
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
 
 	project_output = {
 		enable_equipment_modules = {
@@ -191,6 +196,9 @@ sp_esp_air_chaff_ecm = {
 # 16. Turboprop Aircraft Engines (1945-1952 - Trent / Gannet / Tu-95)
 sp_esp_air_turboprop_engine = {
 	specialization = specialization_air
+	available = {
+		FROM = { has_tech = improved_medium_airframe has_tech = improved_small_airframe } # ESP rebalance: extra prerequisites
+	}
 	icon = GFX_sp_esp_air_turboprop_engine
 	project_tags = { sp_tag_aircraft sp_tag_jet }
 
@@ -201,13 +209,13 @@ sp_esp_air_turboprop_engine = {
 	}
 
 	breakthrough_cost = {
-		specialization_air = 1
+		specialization_air = 2
 	}
 	resource_cost = {
 		resources = { aluminium = 6 tungsten = 3 chromium = 2 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_equipment_modules = {
@@ -257,6 +265,9 @@ sp_esp_air_turboprop_engine = {
 # 17. Early Air-to-Air Missiles (1944-1955 - Ruhrstahl X-4 / AIM-4 Falcon)
 sp_esp_air_early_aam = {
 	specialization = specialization_air
+	available = {
+		FROM = { has_tech = improved_small_airframe has_tech = radio_detection } # ESP rebalance: extra prerequisites
+	}
 	icon = GFX_sp_esp_air_early_aam
 	project_tags = { sp_tag_aircraft sp_tag_rocket }
 
@@ -267,12 +278,12 @@ sp_esp_air_early_aam = {
 	}
 
 	breakthrough_cost = {
-		specialization_air = 2
+		specialization_air = 3
 	}
 	resource_cost = {
 		resources = { aluminium = 5 tungsten = 4 }
 	}
-	prototype_time = sp_time.prototype.medium
+	prototype_time = sp_time.prototype.long
 	complexity = sp_complexity.large
 
 	project_output = {
@@ -327,6 +338,7 @@ sp_esp_air_aerial_refueling = {
 	ai_will_do = { base = 2 }
 
 	available = {
+		FROM = { has_tech = improved_large_airframe } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "By Blood Alone" }
@@ -339,13 +351,13 @@ sp_esp_air_aerial_refueling = {
 	}
 
 	breakthrough_cost = {
-		specialization_air = 1
+		specialization_air = 2
 	}
 	resource_cost = {
 		resources = { aluminium = 5 rubber = 4 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_equipment_modules = {
@@ -393,6 +405,9 @@ sp_esp_air_aerial_refueling = {
 # 19. Silbervogel Suborbital Skip-Glide Bomber (1944 - Eugen Sanger)
 sp_esp_air_silbervogel = {
 	specialization = specialization_air
+	available = {
+		FROM = { has_tech = improved_large_airframe has_tech = experimental_rockets } # ESP rebalance: extra prerequisites
+	}
 	icon = GFX_sp_esp_air_silbervogel
 	project_tags = { sp_tag_aircraft sp_tag_rocket }
 
@@ -403,12 +418,12 @@ sp_esp_air_silbervogel = {
 	}
 
 	breakthrough_cost = {
-		specialization_air = 2
+		specialization_air = 3
 	}
 	resource_cost = {
 		resources = { aluminium = 8 tungsten = 6 chromium = 4 }
 	}
-	prototype_time = sp_time.prototype.long
+	prototype_time = sp_time.prototype.very_long
 	complexity = sp_complexity.large
 
 	project_output = {
@@ -458,6 +473,9 @@ sp_esp_air_silbervogel = {
 # 20. Triebflugel VTOL Ramjet Interceptor (1944 / XFY-1 1954)
 sp_esp_air_vtol_triebflugel = {
 	specialization = specialization_air
+	available = {
+		FROM = { has_tech = improved_small_airframe has_tech = experimental_rockets } # ESP rebalance: extra prerequisites
+	}
 	icon = GFX_sp_esp_air_vtol_triebflugel
 	project_tags = { sp_tag_aircraft sp_tag_jet }
 
@@ -468,12 +486,12 @@ sp_esp_air_vtol_triebflugel = {
 	}
 
 	breakthrough_cost = {
-		specialization_air = 2
+		specialization_air = 3
 	}
 	resource_cost = {
 		resources = { aluminium = 6 tungsten = 4 }
 	}
-	prototype_time = sp_time.prototype.medium
+	prototype_time = sp_time.prototype.long
 	complexity = sp_complexity.large
 
 	project_output = {
@@ -528,6 +546,7 @@ sp_esp_air_flying_pancake = {
 	ai_will_do = { base = 1.5 }
 
 	available = {
+		FROM = { has_tech = improved_small_airframe } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "By Blood Alone" }
@@ -540,13 +559,13 @@ sp_esp_air_flying_pancake = {
 	}
 
 	breakthrough_cost = {
-		specialization_air = 1
+		specialization_air = 2
 	}
 	resource_cost = {
 		resources = { aluminium = 5 rubber = 2 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_equipment_modules = {
@@ -600,6 +619,7 @@ sp_esp_air_bat_pigeon_weapons = {
 	ai_will_do = { base = 1 }
 
 	available = {
+		FROM = { has_tech = improved_medium_airframe } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "By Blood Alone" }
@@ -612,13 +632,13 @@ sp_esp_air_bat_pigeon_weapons = {
 	}
 
 	breakthrough_cost = {
-		specialization_air = 1
+		specialization_air = 2
 	}
 	resource_cost = {
 		resources = { rubber = 2 aluminium = 2 }
 	}
-	prototype_time = sp_time.prototype.short
-	complexity = sp_complexity.small
+	prototype_time = sp_time.prototype.medium
+	complexity = sp_complexity.medium
 
 	project_output = {
 		enable_equipment_modules = {
@@ -674,6 +694,7 @@ sp_esp_air_mistel_fugo = {
 	ai_will_do = { base = 1 }
 
 	available = {
+		FROM = { has_tech = improved_medium_airframe } # ESP rebalance: extra prerequisites
 		FROM = {
 			if = {
 				limit = { has_dlc = "By Blood Alone" }
@@ -686,13 +707,13 @@ sp_esp_air_mistel_fugo = {
 	}
 
 	breakthrough_cost = {
-		specialization_air = 1
+		specialization_air = 2
 	}
 	resource_cost = {
 		resources = { aluminium = 4 steel = 3 rubber = 2 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_equipment_modules = {
@@ -747,18 +768,19 @@ sp_esp_air_wind_cannon = {
 	ai_will_do = { base = 1 }
 
 	available = {
+		FROM = { has_tech = antiair2 } # ESP rebalance: extra prerequisites
 		FROM = { has_tech = interwar_antiair }
 	}
 
 	breakthrough_cost = {
-		specialization_air = 1
+		specialization_air = 2
 		specialization_land = 1
 	}
 	resource_cost = {
 		resources = { steel = 5 tungsten = 2 }
 	}
-	prototype_time = sp_time.prototype.medium
-	complexity = sp_complexity.medium
+	prototype_time = sp_time.prototype.long
+	complexity = sp_complexity.large
 
 	project_output = {
 		enable_subunits = {
