@@ -6807,14 +6807,25 @@ country_event = {
 }
 
 # Christmas 1936-1945: every country gets one off-map civilian factory.
-# Scheduled once per Christmas at game start on state 1 (see gpt_mechanics_on_actions.txt); a state
-# always exists, so exactly one copy fires each 25 December. Like the other super events, each
-# Christmas has its own card (13 = 1936 ... 22 = 1945) that is announced once per game.
-state_event = {
+# Scheduled at game start on the eight majors (see gpt_mechanics_on_actions.txt). Only one of them
+# fires it: the first in the order GER, ENG, SOV, USA, FRA, ITA, JAP, CHI that still exists. Each
+# copy works that out on its own, so exactly one copy goes through even if they all run at once.
+# Like the other super events, each Christmas has its own card (13 = 1936 ... 22 = 1945).
+country_event = {
 	id = gpt_xmas.1
 	hidden = yes
 	is_triggered_only = yes
 	trigger = {
+		OR = {
+			tag = GER
+			AND = { tag = ENG NOT = { country_exists = GER } }
+			AND = { tag = SOV NOT = { country_exists = GER country_exists = ENG } }
+			AND = { tag = USA NOT = { country_exists = GER country_exists = ENG country_exists = SOV } }
+			AND = { tag = FRA NOT = { country_exists = GER country_exists = ENG country_exists = SOV country_exists = USA } }
+			AND = { tag = ITA NOT = { country_exists = GER country_exists = ENG country_exists = SOV country_exists = USA country_exists = FRA } }
+			AND = { tag = JAP NOT = { country_exists = GER country_exists = ENG country_exists = SOV country_exists = USA country_exists = FRA country_exists = ITA } }
+			AND = { tag = CHI NOT = { country_exists = GER country_exists = ENG country_exists = SOV country_exists = USA country_exists = FRA country_exists = ITA country_exists = JAP } }
+		}
 		OR = {
 			AND = { date > 1936.12.24 date < 1936.12.26 }
 			AND = { date > 1937.12.24 date < 1937.12.26 }

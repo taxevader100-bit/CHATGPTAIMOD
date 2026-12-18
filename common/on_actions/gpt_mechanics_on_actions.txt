@@ -100,17 +100,18 @@ on_actions = {
 			if = {
 				limit = { NOT = { has_global_flag = gpt_xmas_started } }
 				set_global_flag = gpt_xmas_started
-				1 = {
-					state_event = { id = gpt_xmas.1 days = 358 trigger_for = controller }	# 1936.12.25
-					state_event = { id = gpt_xmas.1 days = 723 trigger_for = controller }	# 1937.12.25
-					state_event = { id = gpt_xmas.1 days = 1088 trigger_for = controller }	# 1938.12.25
-					state_event = { id = gpt_xmas.1 days = 1453 trigger_for = controller }	# 1939.12.25
-					state_event = { id = gpt_xmas.1 days = 1818 trigger_for = controller }	# 1940.12.25
-					state_event = { id = gpt_xmas.1 days = 2183 trigger_for = controller }	# 1941.12.25
-					state_event = { id = gpt_xmas.1 days = 2548 trigger_for = controller }	# 1942.12.25
-					state_event = { id = gpt_xmas.1 days = 2913 trigger_for = controller }	# 1943.12.25
-					state_event = { id = gpt_xmas.1 days = 3278 trigger_for = controller }	# 1944.12.25
-					state_event = { id = gpt_xmas.1 days = 3643 trigger_for = controller }	# 1945.12.25
+				every_country = {
+					limit = { OR = { tag = GER tag = ENG tag = SOV tag = USA tag = FRA tag = ITA tag = JAP tag = CHI } }
+					country_event = { id = gpt_xmas.1 days = 358 }	# 1936.12.25
+					country_event = { id = gpt_xmas.1 days = 723 }	# 1937.12.25
+					country_event = { id = gpt_xmas.1 days = 1088 }	# 1938.12.25
+					country_event = { id = gpt_xmas.1 days = 1453 }	# 1939.12.25
+					country_event = { id = gpt_xmas.1 days = 1818 }	# 1940.12.25
+					country_event = { id = gpt_xmas.1 days = 2183 }	# 1941.12.25
+					country_event = { id = gpt_xmas.1 days = 2548 }	# 1942.12.25
+					country_event = { id = gpt_xmas.1 days = 2913 }	# 1943.12.25
+					country_event = { id = gpt_xmas.1 days = 3278 }	# 1944.12.25
+					country_event = { id = gpt_xmas.1 days = 3643 }	# 1945.12.25
 				}
 			}
 		}
