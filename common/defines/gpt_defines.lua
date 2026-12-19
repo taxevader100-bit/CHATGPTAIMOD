@@ -224,6 +224,7 @@ NDefines.NBuildings.RADAR_INTEL_EFFECT = 160			-- Province covered by radar incr
 
 NDefines.NTechnology.USE_BONUS_REGRET_TIMER = 10						-- Number of days the player has to regret using a limited tech bonus
 NDefines.NMilitary.NAVAL_INVASION_PLANNING_BONUS_MALUS = 0
+NDefines.NMilitary.NAVAL_INVASION_PLANNING_BONUS_GAIN = 0.08	-- vanilla 0.02; +300%
 
 NDefines.NMilitary.RETREAT_SPEED_FACTOR = 0.5                   -- speed bonus when retreating
 NDefines.NMilitary.WITHDRAWING_SPEED_FACTOR = 0.35               -- speed bonus when withdrawing

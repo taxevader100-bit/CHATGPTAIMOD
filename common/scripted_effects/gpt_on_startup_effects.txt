@@ -65,6 +65,11 @@ startup_ideas = {
 	SPR = { add_ideas = prewar_training }
 	SIA = { add_ideas = prewar_training }
 	if = { limit = { EFR = { is_ai = no } } EFR = { add_ideas = prewar_training } }
+	# First week of Pre-War Training mastery; on_weekly in gpt_mechanics_on_actions.txt continues it
+	every_country = {
+		limit = { has_idea = prewar_training has_war = no }
+		add_daily_mastery = { amount = 2.5 days = 7 name = prewar_training }
+	}
 }
 
 croatia_player = {

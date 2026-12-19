@@ -1,15 +1,15 @@
 armored_spearhead = {
+    # Specialty: Tank breakthrough and attack
     track = armor
     name = SUBDOCTRINE_ARMORED_SPEARHEAD
     description = SUBDOCTRINE_ARMORED_SPEARHEAD_DESC
     icon = GFX_doctrine_armored_spearhead_medium
-
     xp_cost = 100
     xp_type = army
-
     available = {
         always = yes
     }
+
     visible = {
         has_dlc = "La Resistance"
     }
@@ -27,71 +27,58 @@ armored_spearhead = {
         }
     }
 
+
     # EFFECTS
     enable_tactic = tactic_breakthrough
+    category_tanks = {
+        breakthrough = 0.05
+    }
 
     rewards = {
-        force_concentration = {
-        #1
-            category_tanks= {
+        armored_spearhead = {
+            category_tanks = {
+                soft_attack = 0.05
+                hard_attack = 0.05
+            }
+        }
+        schwerpunk = {
+            category_tanks = {
+                breakthrough = 0.1
+            }
+        }
+        schwerpunk_2 = {
+            category_tanks = {
                 max_organisation = 3
-                default_morale = 0.05
-            }
-        }
-        armored_breakthrough_exploits = {
-        #2
-            category_all_armor = {
-                breakthrough = 0.075
-            }
-        }
-        local_reserves = {
-        #3
-            armored_car = {
                 default_morale = 0.1
-                max_organisation = 7
-            }
-            light_armor = {
-                default_morale = 0.1
-                max_organisation = 3
-            }
-			category_self_propelled_anti_air_regimental_support = {			
-                max_organisation = 5
-                air_attack = 0.05
-			}
-        }
-        tactical_reconnaissance = {
-        #4
-            category_all_armor = {
-                breakthrough = 0.075
             }
         }
-        assault_detachments = {
-        #5
-            armored_car = {
-                default_morale = 0.2
-                max_organisation = 3
-                breakthrough = 0.2
+        armored_operations = {
+            category_tanks = {
+                breakthrough = 0.1
             }
-            category_tanks= {
-                max_organisation = 5
-                breakthrough = 0.10
+        }
+        blitzkrieg = {
+            category_tanks = {
+                breakthrough = 0.1
+                soft_attack = 0.1
+                hard_attack = 0.05
             }
         }
     }
 }
 
 armored_spearhead_no_lar = {
+    # Specialty: Tank breakthrough and attack
     track = armor
     name = SUBDOCTRINE_ARMORED_SPEARHEAD
     description = SUBDOCTRINE_ARMORED_SPEARHEAD_DESC
     icon = GFX_doctrine_armored_spearhead_medium
-
     xp_cost = 100
     xp_type = army
-
     available = {
         always = yes
     }
+
     visible = {
         NOT = {
             has_dlc = "La Resistance"
@@ -111,60 +98,54 @@ armored_spearhead_no_lar = {
         }
     }
 
+
     # EFFECTS
     enable_tactic = tactic_breakthrough
+    category_tanks = {
+        breakthrough = 0.05
+    }
 
     rewards = {
-        force_concentration = {
-        #1
-            category_tanks= {
+        armored_spearhead = {
+            category_tanks = {
+                soft_attack = 0.05
+                hard_attack = 0.05
+            }
+        }
+        schwerpunk = {
+            category_tanks = {
+                breakthrough = 0.1
+            }
+        }
+        schwerpunk_2 = {
+            category_tanks = {
                 max_organisation = 3
-                default_morale = 0.05
-            }
-        }
-        armored_breakthrough_exploits = {
-        #2
-            category_all_armor = {
-                breakthrough = 0.075
-            }
-        }
-        local_reserves = {
-        #3
-            recon = {
-                max_organisation = 10
-            }
-
-            light_armor = {
                 default_morale = 0.1
-                max_organisation = 3
             }
         }
-        tactical_reconnaissance = {
-        #4
-            category_all_armor = {
-                breakthrough = 0.075
+        armored_operations = {
+            category_tanks = {
+                breakthrough = 0.1
             }
         }
-        assault_detachments = {
-        #5
-            
-             category_tanks= {
-                max_organisation = 5
-                breakthrough = 0.10
+        blitzkrieg = {
+            category_tanks = {
+                breakthrough = 0.1
+                soft_attack = 0.1
+                hard_attack = 0.05
             }
         }
     }
 }
 
 armored_infantry_support = {
+    # Specialty: Heavy tanks: defence and infantry fire support
     track = armor
     name = SUBDOCTRINE_ARMORED_INFANTRY_SUPPORT
     description = SUBDOCTRINE_ARMORED_INFANTRY_SUPPORT_DESC
     icon = GFX_doctrine_armored_infantry_support_medium
-
     xp_cost = 100
     xp_type = army
-
     available = {
         always = yes
     }
@@ -189,8 +170,14 @@ armored_infantry_support = {
         }
     }
 
+
     # EFFECTS
-    enable_tactic = tactic_blitz
+    heavy_armor = {
+        max_organisation = 3
+    }
+    super_heavy_armor = {
+        max_organisation = 3
+    }
     effect = {
         add_tech_bonus = {
             bonus = 1
@@ -200,80 +187,67 @@ armored_infantry_support = {
         }
     }
 
-
     rewards = {
-        mobile_reserves = {
-        #1
-            medium_armor = {
-                breakthrough = 0.05
+        combined_arms = {
+            heavy_armor = {
+                defense = 0.1
+            }
+            super_heavy_armor = {
+                defense = 0.1
+            }
+        }
+        tactical_control = {
+            heavy_armor = {
+                default_morale = 0.1
+            }
+            super_heavy_armor = {
+                default_morale = 0.1
+            }
+        }
+        combined_arms_2 = {
+            heavy_armor = {
                 soft_attack = 0.1
             }
-            heavy_armor = {
-                breakthrough = 0.05
+            super_heavy_armor = {
                 soft_attack = 0.1
             }
         }
-		
-        armored_cohorts = {
-        #2
-            medium_armor = {
-                max_organisation = 5
+        mechanized_wave = {
+            heavy_armor = {
+                defense = 0.15
             }
+            super_heavy_armor = {
+                defense = 0.15
+            }
+        }
+        tactical_control_2 = {
             heavy_armor = {
                 max_organisation = 5
+                defense = 0.1
+                soft_attack = 0.05
             }
-			category_tank_destroyer_regimental_support = {			
-				max_organisation = 5
-			}
-        }
-		
-        maintenance_routines = {
-        #3
-            armored_maintenance = {
-                battalion_mult = {
-                    category = category_all_armor
-                    max_strength = 0.15
-                    add = yes
-                }
+            super_heavy_armor = {
+                max_organisation = 5
+                defense = 0.1
+                soft_attack = 0.05
             }
-        }
-		
-        fuel_rationing = {
-        #4
-            heavy_armor = {
-                supply_consumption = -0.08
-            }
-        }
-		
-        mobile_armored_strongpoints = {
-        #5
-            category_all_infantry = {
-                breakthrough = 0.05
-            }
-            heavy_armor = {
-                breakthrough = 0.1
-            }
-			heavy_sp_anti_air_brigade = {
-				air_attack = 0.05
-			}
         }
     }
 }
 
 streamlined_deployment = {
+    # Specialty: Medium tanks en masse: sustained soft attack
     track = armor
     name = SUBDOCTRINE_STREAMLINED_DEPLOYMENT
     description = SUBDOCTRINE_STREAMLINED_DEPLOYMENT_DESC
     icon = GFX_doctrine_streamlined_deployment_medium
-
     xp_cost = 100
     xp_type = army
-
     available = {
         always = yes
     }
 
-        ai_will_do = {
+    ai_will_do = {
 
         base = 1
         modifier = {
@@ -287,82 +261,78 @@ streamlined_deployment = {
 
     }
 
-    category_all_armor = {
-        soft_attack = 0.1
-        breakthrough = 0.075
-    }
 
+    # EFFECTS
+    medium_armor = {
+        soft_attack = 0.05
+    }
+    amphibious_medium_armor = {
+        soft_attack = 0.05
+    }
 
     rewards = {
-        flexible_armored_battalions = {
-
-            unit_medium_armor_design_cost_factor = -0.5
-            unit_light_armor_design_cost_factor  = -0.5
-            light_tank_recon = {
-                battalion_mult = {
-                    category = category_all_armor
-                    max_organisation = 2
-                    add = yes
-                }
-            }
-
-        }
         mechanized_wave = {
-            mechanized = {
-                max_organisation = 5
-                default_morale = 0.1
-            }
-            category_all_armor = {
-                default_morale = 0.05
-            }
-        }
-        tank_desant = {
-            armored_signal = {
-                battalion_mult = {
-                    category = category_light_infantry
-                    maximum_speed = 0.05
-                }
-            }
-            light_tank_recon = {
-                battalion_mult = {
-                    category = category_light_infantry
-                    maximum_speed = 0.05
-                }
-            }
-        }
-        full_front_deployment = {
-            category_all_armor = {
-                reliability = 0.05
-                supply_consumption = -0.02
-            }
-
-        }
-        continuous_offensives = {
-            category_all_armor = {
-                default_morale = 0.05
+            medium_armor = {
                 max_organisation = 3
-				breakthrough = 0.075
+            }
+            amphibious_medium_armor = {
+                max_organisation = 3
+            }
+        }
+        vast_offensives = {
+            medium_armor = {
+                soft_attack = 0.1
+            }
+            amphibious_medium_armor = {
+                soft_attack = 0.1
+            }
+        }
+        mechanized_wave_2 = {
+            medium_armor = {
+                default_morale = 0.15
+            }
+            amphibious_medium_armor = {
+                default_morale = 0.15
+            }
+        }
+        breakthrough_priority = {
+            medium_armor = {
+                soft_attack = 0.05
+                max_organisation = 3
+            }
+            amphibious_medium_armor = {
+                soft_attack = 0.05
+                max_organisation = 3
+            }
+        }
+        continuous_offensive = {
+            medium_armor = {
+                soft_attack = 0.1
+                max_organisation = 5
+                default_morale = 0.05
+            }
+            amphibious_medium_armor = {
+                soft_attack = 0.1
+                max_organisation = 5
+                default_morale = 0.05
             }
         }
     }
-
-
 }
 
 mobile_defense = {
+    # Specialty: Armour organisation and morale for elastic counter-attacks
     track = armor
     name = SUBDOCTRINE_MOBILE_DEFENSE
     description = SUBDOCTRINE_MOBILE_DEFENSE_DESC
     icon = GFX_doctrine_mobile_defense_medium
-
     xp_cost = 100
     xp_type = army
-
     available = {
         always = yes
     }
 
-        ai_will_do = {
+    ai_will_do = {
 
         base = 1
         modifier = {
@@ -380,88 +350,56 @@ mobile_defense = {
 
     }
 
-    armored_engineer = {
-        battalion_mult = {
-            category = category_all_armor
-            entrenchment = 0.02
-			add = yes
-        }
-    }
+
+    # EFFECTS
+    enable_tactic = tactic_elastic_defense
     category_all_armor = {
-        defense = 0.075
+        max_organisation = 2
     }
 
     rewards = {
-
-        mechanized_offensive = {
-            mechanized = {
-                defense = 0.1
-                soft_attack = 0.1
+        mobile_defence = {
+            category_all_armor = {
+                max_organisation = 3
             }
         }
-		
-        advance_under_fire = {
-            light_armor = {
-                breakthrough = 0.1
-                default_morale = 0.2
-            }
-            medium_armor = {
-                breakthrough = 0.1
+        elastic_defence = {
+            category_all_armor = {
                 default_morale = 0.1
             }
         }
-		
-        attached_support = {
-            assault_engineer = {
-                max_organisation = 10
-            }
-            armored_engineer = {
-                max_organisation = 10
-            }
-            armored_signal = {
-                max_organisation = 10
-            }
-			category_self_propelled_anti_air_regimental_support = {			
-                max_organisation = 10
-			}
-        }
-		
-        combined_anti_armor = {
-            anti_tank = {
-                battalion_mult = {
-                    category = category_all_armor
-                    hard_attack = 0.05
-                    ap_attack = 0.05
-
-                }
-            }
-			category_tank_destroyer_regimental_support = {			
-                max_organisation = 10
-			}
-        }
-		
-        tank_on_tank_engagement = {
+        tactical_control = {
             category_all_armor = {
-                hard_attack = 0.1
-                soft_attack = 0.1
-                ap_attack = 0.05
+                max_organisation = 3
             }
-        }    
+        }
+        backhand_blow = {
+            enable_tactic = tactic_backhand_blow
+            category_all_armor = {
+                default_morale = 0.1
+            }
+        }
+        modern_blitzkrieg = {
+            category_all_armor = {
+                max_organisation = 5
+                default_morale = 0.15
+            }
+        }
     }
 }
 
 armored_cavalry = {
+    # Specialty: Light tanks and armoured cars: speed and exploitation
     track = armor
     name = SUBDOCTRINE_ARMORED_CAVALRY
     description = SUBDOCTRINE_ARMORED_CAVALRY_DESC
     icon = GFX_doctrine_armored_cavalry_medium
-
     xp_cost = 100
     xp_type = army
-
     available = {
         always = yes
     }
+
     visible = {
        AND = {
             has_dlc = "No Compromise, No Surrender"
@@ -482,107 +420,115 @@ armored_cavalry = {
 
     }
 
-    armored_car = {
-        max_organisation = 5
-        defense = 0.1
-    }
-    mechanized =  {
-        max_organisation = 5
-        defense = 0.05
-    }
+
     # EFFECTS
+    light_armor = {
+        maximum_speed = 0.1
+    }
+    amphibious_light_armor = {
+        maximum_speed = 0.1
+    }
+    airborne_light_armor = {
+        maximum_speed = 0.1
+    }
+    armored_car = {
+        maximum_speed = 0.1
+    }
+
     rewards = {
-        cruiser_tanks = {
+        firebrigades = {
+            light_armor = {
+                max_organisation = 3
+            }
+            amphibious_light_armor = {
+                max_organisation = 3
+            }
+            airborne_light_armor = {
+                max_organisation = 3
+            }
+            armored_car = {
+                max_organisation = 3
+            }
+        }
+        armored_spearhead = {
+            light_armor = {
+                breakthrough = 0.1
+            }
+            amphibious_light_armor = {
+                breakthrough = 0.1
+            }
+            airborne_light_armor = {
+                breakthrough = 0.1
+            }
+            armored_car = {
+                breakthrough = 0.1
+            }
+        }
+        firebrigades_2 = {
             light_armor = {
                 maximum_speed = 0.1
-                max_organisation = 5
-                breakthrough = 0.05
             }
-        }
-        quick_response_force = {
-            motorized_military_police = {
-                    battalion_mult = {
-                        category = category_vehicle_infantry
-                        suppression_factor = 0.05
-                    }
-    
+            amphibious_light_armor = {
+                maximum_speed = 0.1
+            }
+            airborne_light_armor = {
+                maximum_speed = 0.1
             }
             armored_car = {
-                suppression_factor = 0.2
+                maximum_speed = 0.1
             }
         }
-        speed_as_armour = {
+        backhand_blow = {
             light_armor = {
-                maximum_speed = 0.05
-                breakthrough = 0.05
-            }
-            armored_car = {
-                maximum_speed = 0.05
-                breakthrough = 0.1
-                soft_attack = 0.1
-    
-            }
-            mechanized = {
-                maximum_speed = 0.05
-                breakthrough = 0.05
-            }
-        }
-        fighting_reconnaissance = {
-            armored_car_recon = {
-                max_organisation = 3
-                 soft_attack = 0.05
-            }
-            light_tank_recon = {
-                max_organisation = 2
-                soft_attack = 0.05
-            }
-            anti_tank = {
-                ap_attack = 0.10
-            }
-            mot_artillery_brigade = {
-                max_organisation = 5
-                soft_attack = 0.05
-                default_morale = 0.1
-            }
-        }
-        sustained_deployments = {
-            armored_car = {
-                max_organisation = 5
-                soft_attack = 0.05
-                default_morale = 0.2
-            }
-            light_armor = {
-                max_organisation = 5
-                soft_attack = 0.05
-                hard_attack = 0.1
                 default_morale = 0.15
             }
-            mechanized = {
-                max_organisation = 5
-                soft_attack = 0.05
-                default_morale = 0.1 
+            amphibious_light_armor = {
+                default_morale = 0.15
             }
-            motorized = {
-                max_organisation = 5
-                soft_attack = 0.05
-                default_morale = 0.1
+            airborne_light_armor = {
+                default_morale = 0.15
+            }
+            armored_car = {
+                default_morale = 0.15
+            }
+        }
+        modern_blitzkrieg = {
+            light_armor = {
+                breakthrough = 0.1
+                soft_attack = 0.1
+                max_organisation = 3
+            }
+            amphibious_light_armor = {
+                breakthrough = 0.1
+                soft_attack = 0.1
+                max_organisation = 3
+            }
+            airborne_light_armor = {
+                breakthrough = 0.1
+                soft_attack = 0.1
+                max_organisation = 3
+            }
+            armored_car = {
+                breakthrough = 0.1
+                soft_attack = 0.1
+                max_organisation = 3
             }
         }
     }
 }
 
 armored_cavalry_no_lar = {
+    # Specialty: Light tanks: speed and exploitation
     track = armor
     name = SUBDOCTRINE_ARMORED_CAVALRY
     description = SUBDOCTRINE_ARMORED_CAVALRY_DESC
     icon = GFX_doctrine_armored_cavalry_medium
-
     xp_cost = 100
     xp_type = army
-
     available = {
         always = yes
     }
+
     visible = {
         has_dlc = "No Compromise, No Surrender"
         NOT = {
@@ -603,96 +549,91 @@ armored_cavalry_no_lar = {
 
     }
 
-    motorized = {
-        max_organisation = 5
-        defense = 0.1
-    }
-    mechanized =  {
-        max_organisation = 5
-        defense = 0.05
-    }
+
     # EFFECTS
+    light_armor = {
+        maximum_speed = 0.1
+    }
+    amphibious_light_armor = {
+        maximum_speed = 0.1
+    }
+    airborne_light_armor = {
+        maximum_speed = 0.1
+    }
+
     rewards = {
-        cruiser_tanks = {
+        firebrigades = {
+            light_armor = {
+                max_organisation = 3
+            }
+            amphibious_light_armor = {
+                max_organisation = 3
+            }
+            airborne_light_armor = {
+                max_organisation = 3
+            }
+        }
+        armored_spearhead = {
+            light_armor = {
+                breakthrough = 0.1
+            }
+            amphibious_light_armor = {
+                breakthrough = 0.1
+            }
+            airborne_light_armor = {
+                breakthrough = 0.1
+            }
+        }
+        firebrigades_2 = {
             light_armor = {
                 maximum_speed = 0.1
-                max_organisation = 5
-                breakthrough = 0.05
+            }
+            amphibious_light_armor = {
+                maximum_speed = 0.1
+            }
+            airborne_light_armor = {
+                maximum_speed = 0.1
             }
         }
-        quick_response_force = {
-            motorized_military_police = {
-                    battalion_mult = {
-                        category = category_vehicle_infantry
-                        suppression_factor = 0.05
-                    }
-    
-            }
-            
-        }
-        speed_as_armour = {
+        backhand_blow = {
             light_armor = {
-                maximum_speed = 0.05
-                breakthrough = 0.05
-            }
-            motorized = {
-                maximum_speed = 0.05
-    
-            }
-            mechanized = {
-                maximum_speed = 0.05
-                breakthrough = 0.05
-            }
-        }
-        fighting_reconnaissance = {
-            recon = {
-                max_organisation = 3
-                 soft_attack = 0.05
-            }
-            light_tank_recon = {
-                max_organisation = 2
-                soft_attack = 0.05
-            }
-            anti_tank = {
-                max_organisation = 2
-                ap_attack = 0.05
-            }
-        }
-        sustained_deployments = {
-            light_armor = {
-                max_organisation = 5
-                soft_attack = 0.05
-                hard_attack = 0.1
                 default_morale = 0.15
             }
-            mechanized = {
-                max_organisation = 5
-                soft_attack = 0.05
-                default_morale = 0.1
+            amphibious_light_armor = {
+                default_morale = 0.15
             }
-            motorized = {
-                max_organisation = 5
-                soft_attack = 0.05
-                default_morale = 0.1
+            airborne_light_armor = {
+                default_morale = 0.15
             }
-            mot_artillery_brigade = {
-                max_organisation = 5
-                soft_attack = 0.05
-                default_morale = 0.1
+        }
+        modern_blitzkrieg = {
+            light_armor = {
+                breakthrough = 0.1
+                soft_attack = 0.1
+                max_organisation = 3
+            }
+            amphibious_light_armor = {
+                breakthrough = 0.1
+                soft_attack = 0.1
+                max_organisation = 3
+            }
+            airborne_light_armor = {
+                breakthrough = 0.1
+                soft_attack = 0.1
+                max_organisation = 3
             }
         }
     }
 }
 
 tank_destroyer_force = {
-     track = armor
+    # Specialty: Tank destroyers: hard attack
+    track = armor
     name = SUBDOCTRINE_TANK_DESTROYER_FORCE
     description = SUBDOCTRINE_TANK_DESTROYER_FORCE_DESC
     icon = GFX_doctrine_tank_destroyer_force_medium
-
     xp_cost = 100
     xp_type = army
-
     visible = {
         has_dlc = "No Compromise, No Surrender"
     }
@@ -701,60 +642,41 @@ tank_destroyer_force = {
 
         base = 0
 
-    }  
+    }
 
-    category_all_armor = {
-        defense = 0.075
-        hard_attack = 0.1
-        ap_attack = 0.1
+
+    # EFFECTS
+    category_tank_destroyers = {
+        hard_attack = 0.05
     }
 
     rewards = {
-
-        mobile_anti_tank = {
-            mot_anti_tank_brigade = {
-                max_organisation = 8
+        mechanised_offensive = {
+            category_tank_destroyers = {
                 hard_attack = 0.1
-                ap_attack = 0.1
-            }
-
-        }
-        committed_operational_units = {
-            assault_engineer = {
-                battalion_mult = {
-                    category = category_tank_destroyers
-                    reliability = 0.02
-                    soft_attack = 0.05
-                    hard_attack = 0.1
-                }
             }
         }
-        redeployment_priority = {
+        deep_operations = {
             category_tank_destroyers = {
-                supply_consumption = -0.02
-                default_morale = 0.1
+                defense = 0.1
             }
         }
-
-        independent_counterattacks = {
+        mobile_defence = {
             category_tank_destroyers = {
                 max_organisation = 5
-                initiative = 0.01
             }
         }
-
-        selfsufficient_battalion = {
-            armored_signal = {
-                battalion_mult = {
-                    category = category_tank_destroyers
-                    hard_attack = 0.1
-                    ap_attack = 0.1
-
-                }
+        concentrated_fire_plans = {
+            category_tank_destroyers = {
+                hard_attack = 0.15
             }
-			category_tank_destroyer_regimental_support = {			
-                max_organisation = 5
-			}
+        }
+        mechanised_offensive_2 = {
+            category_tank_destroyers = {
+                hard_attack = 0.1
+                breakthrough = 0.15
+                default_morale = 0.05
+            }
         }
     }
 }
