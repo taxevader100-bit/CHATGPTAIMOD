@@ -799,4 +799,21 @@ on_startup = {
 			}
 		}
 	}
+
+	# Pre-War Training: +2.5 doctrine mastery per day on every active track while at peace
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					has_idea = prewar_training
+					has_war = no
+				}
+				add_daily_mastery = {
+					amount = 2.5
+					days = 7
+					name = prewar_training
+				}
+			}
+		}
+	}
 }
