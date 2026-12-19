@@ -1,0 +1,8 @@
+# Called from every non-vanilla special project's output: +1.5% consumer goods per completed project.
+esp_add_project_cg = {
+	add_to_variable = { esp_sp_cg_factor = 0.015 tooltip = consumer_goods_factor_tt }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = esp_special_project_cg_modifier } } }
+		add_dynamic_modifier = { modifier = esp_special_project_cg_modifier }
+	}
+}
