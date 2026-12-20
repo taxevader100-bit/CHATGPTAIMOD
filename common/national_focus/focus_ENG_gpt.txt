@@ -1022,36 +1022,36 @@ focus_tree = {
 		}
 	}
 	
-	focus = {
-		id = ENG_anti_non_contact_committee
-		prerequisite = { focus = naval_rearmament_focus }
-		icon = GFX_goal_generic_occupy_states_coastal
-		##overlay = GFX_focus_fast_overlay_generic_clock
-		x = 2
-		y = 1
-		relative_position_id = naval_rearmament_focus
-		cost = 5
-		ai_will_do = {
-			factor = 1
-		}
+	# focus = {
+	# 	id = ENG_anti_non_contact_committee
+	# 	prerequisite = { focus = naval_rearmament_focus }
+	# 	icon = GFX_goal_generic_occupy_states_coastal
+	# 	##overlay = GFX_focus_fast_overlay_generic_clock
+	# 	x = 2
+	# 	y = 1
+	# 	relative_position_id = naval_rearmament_focus
+	# 	cost = 5
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
 
-		available_if_capitulated = yes
-		search_filters = {FOCUS_FILTER_RESEARCH}
-		completion_reward = {
-			add_tech_bonus = {
-				name = ENG_anti_non_contact_committee
-				bonus = 1.0
-				uses = 1
-				category = naval_minelaying
-			}
-			add_tech_bonus = {
-				name = ENG_anti_non_contact_committee
-				bonus = 1.0
-				uses = 2
-				category = naval_minesweeping
-			}
-		}
-	}
+	# 	available_if_capitulated = yes
+	# 	search_filters = {FOCUS_FILTER_RESEARCH}
+	# 	completion_reward = {
+	# 		add_tech_bonus = {
+	# 			name = ENG_anti_non_contact_committee
+	# 			bonus = 1.0
+	# 			uses = 1
+	# 			category = naval_minelaying
+	# 		}
+	# 		add_tech_bonus = {
+	# 			name = ENG_anti_non_contact_committee
+	# 			bonus = 1.0
+	# 			uses = 2
+	# 			category = naval_minesweeping
+	# 		}
+	# 	}
+	# }
 
 	focus = {
 		id = ENG_secure_the_imperial_shipping_routes
@@ -1107,33 +1107,33 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = ENG_a_s_warfare
-		prerequisite = { focus = uk_destroyer_focus }
-		icon = GFX_goal_generic_navy_anti_submarine
-		##overlay = GFX_focus_fast_overlay_generic_clock
-		x = 0
-		y = 3
-		relative_position_id = uk_destroyer_focus
-		cost = 5
-		ai_will_do = {
-			factor = 1
-		}
+	# focus = {
+	# 	id = ENG_a_s_warfare
+	# 	prerequisite = { focus = uk_destroyer_focus }
+	# 	icon = GFX_goal_generic_navy_anti_submarine
+	# 	##overlay = GFX_focus_fast_overlay_generic_clock
+	# 	x = 0
+	# 	y = 3
+	# 	relative_position_id = uk_destroyer_focus
+	# 	cost = 5
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
 
-		available_if_capitulated = yes
+	# 	available_if_capitulated = yes
 
 		
-		search_filters = {FOCUS_FILTER_RESEARCH}
-		completion_reward = {
-			add_tech_bonus = {
-				name = ENG_asw_warfare
-				bonus = 1.0
-				ahead_reduction = 2
-				uses = 2
-				category = asw_tech
-			}	
-		}
-	}
+	# 	search_filters = {FOCUS_FILTER_RESEARCH}
+	# 	completion_reward = {
+	# 		add_tech_bonus = {
+	# 			name = ENG_asw_warfare
+	# 			bonus = 1.0
+	# 			ahead_reduction = 2
+	# 			uses = 2
+	# 			category = asw_tech
+	# 		}	
+	# 	}
+	# }
 
 	focus = {
 		id = uk_convoy_focus
@@ -1155,33 +1155,33 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = ENG_anti_submarine_training_school
-		prerequisite = { focus = uk_convoy_focus }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		##overlay = GFX_focus_fast_overlay_generic_clock
-		x = 0
-		y = 1
+	# focus = {
+	# 	id = ENG_anti_submarine_training_school
+	# 	prerequisite = { focus = uk_convoy_focus }
+	# 	icon = GFX_goal_generic_navy_doctrines_tactics
+	# 	##overlay = GFX_focus_fast_overlay_generic_clock
+	# 	x = 0
+	# 	y = 1
 		
-		relative_position_id = uk_convoy_focus
-		cost = 5
-		ai_will_do = {
-			factor = 1
-		}
+	# 	relative_position_id = uk_convoy_focus
+	# 	cost = 5
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
 
-		available_if_capitulated = yes
-		search_filters = {FOCUS_FILTER_RESEARCH}
-		completion_reward = {
-			add_mastery_bonus = {
-				name = ENG_anti_submarine_training_school
-				bonus = 0.25
-				days = 180
-				track = screens
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = ENG_anti_submarine_training_school
-		}
-	}
+	# 	available_if_capitulated = yes
+	# 	search_filters = {FOCUS_FILTER_RESEARCH}
+	# 	completion_reward = {
+	# 		add_mastery_bonus = {
+	# 			name = ENG_anti_submarine_training_school
+	# 			bonus = 0.25
+	# 			days = 180
+	# 			track = screens
+	# 		}
+	# 		custom_effect_tooltip = generic_skip_one_line_tt
+	# 		add_ideas = ENG_anti_submarine_training_school
+	# 	}
+	# }
 
 	focus = {
 		id = uk_waves_focus
@@ -2704,14 +2704,76 @@ focus_tree = {
 		
 		relative_position_id = ENG_committee_of_imperial_defence
 
-		cost = 3
+		cost = 5
 
 		ai_will_do = {
 			factor = 1
 		}
 
 		completion_reward = {
-			
+			build_railway = {
+                level = 5
+                start_province = 4076
+                target_province = 12589
+            }
+			build_railway = {
+                level = 5
+                start_province = 12806
+                target_province = 12725
+            }
+	
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
+			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ENG_blue_nile
+		prerequisite = { focus = ENG_far_flung_empire_focus }
+		icon = GFX_focus_PER_embrace_opulence
+		# mutually_exclusive = { focus = ENG_destroyer_bases }
+		x = -2
+		y = 1
+		relative_position_id = ENG_far_flung_empire_focus
+		cost = 5
+
+		available = {
+			551 = {
+				CONTROLLER = {
+					OR = {
+						tag = ENG
+						is_subject_of = ENG
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { 
+			551 = {
+                add_building_construction = {
+                    type = dam
+                    level = 1
+                    instant_build = yes
+                    province = {
+                        id = 12806
+                    }
+                }
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+				}
+				add_extra_state_shared_building_slots = 10
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
+			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -2815,10 +2877,14 @@ focus_tree = {
 				# 	level = 1
 				# 	instant_build = yes
 				# }	
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_dynamic_modifier = {
+					modifier = ENG_da_rock
+				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.05 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -2953,15 +3019,39 @@ focus_tree = {
 	}
 
 	######### asia
+	focus = {
+		id = ENG_asia
+		prerequisite = { focus = ENG_far_flung_empire_focus }
+		icon = GFX_focus_PER_embrace_opulence
+		# mutually_exclusive = { focus = ENG_destroyer_bases }
+		x = 4
+		y = 1
+		relative_position_id = ENG_far_flung_empire_focus
+		cost = 5
+
+		available = {
+			
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { 
+			
+		}
+	}
 
 	focus = {
 		id = singapore_focus
-		prerequisite = { focus = ENG_far_flung_empire_focus }
+		prerequisite = { focus = ENG_asia }
 		icon = GFX_goal_generic_fortify_city
 		mutually_exclusive = { focus = ENG_defence_depth }
-		x = -4
+		x = -1
 		y = 1
-		relative_position_id = ENG_far_flung_empire_focus
+		relative_position_id = ENG_asia
 		cost = 3	
 
 		available = {
@@ -3028,7 +3118,7 @@ focus_tree = {
 	}
 	focus = {
 		id = ENG_defence_depth
-		prerequisite = { focus = ENG_far_flung_empire_focus }
+		prerequisite = { focus = ENG_asia }
 		icon = GFX_goal_fortify_the_westwall
 		mutually_exclusive = { focus = singapore_focus }
 		x = 2
@@ -3188,29 +3278,29 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = ENG_cape_to_cairo
-		icon = GFX_focus_generic_africa_infrastructure
-		prerequisite = { focus = uk_mediterranean_focus }
-		relative_position_id = uk_mediterranean_focus
-		x = 3
-		y = 1
+	# focus = {
+	# 	id = ENG_cape_to_cairo
+	# 	icon = GFX_focus_generic_africa_infrastructure
+	# 	prerequisite = { focus = uk_mediterranean_focus }
+	# 	relative_position_id = uk_mediterranean_focus
+	# 	x = 3
+	# 	y = 1
 		
-		cost = 3
+	# 	cost = 3
 
-		completion_reward = {
-			 build_railway = {
-                level = 5
-                start_province = 4076
-                target_province = 12589
-            }
-			build_railway = {
-                level = 5
-                start_province = 12806
-                target_province = 12725
-            }
-		}
-	}
+	# 	completion_reward = {
+	# 		 build_railway = {
+    #             level = 5
+    #             start_province = 4076
+    #             target_province = 12589
+    #         }
+	# 		build_railway = {
+    #             level = 5
+    #             start_province = 12806
+    #             target_province = 12725
+    #         }
+	# 	}
+	# }
 
 	# focus = {
 	# 	id = ENG_west_africa_command
@@ -3273,9 +3363,34 @@ focus_tree = {
 	# }
 
 	focus = {
+		id = ENG_middle_east
+		prerequisite = { focus = ENG_far_flung_empire_focus }
+		icon = GFX_focus_PER_embrace_opulence
+		# mutually_exclusive = { focus = ENG_destroyer_bases }
+		x = -4
+		y = 1
+		relative_position_id = ENG_far_flung_empire_focus
+		cost = 5
+
+		available = {
+			
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { 
+			
+		}
+	}
+
+	focus = {
 		id = ENG_pro_arab
 		icon = GFX_focus_IRQ_arab_free_legion
-		prerequisite = { focus = uk_mediterranean_focus }
+		prerequisite = { focus = ENG_middle_east }
 		relative_position_id = uk_mediterranean_focus
 		mutually_exclusive = { focus = ENG_pro_jewish }
 		x = -5
@@ -3293,7 +3408,7 @@ focus_tree = {
 	focus = {
 		id = ENG_pro_jewish
 		icon = GFX_focus_generic_urban_training
-		prerequisite = { focus = uk_mediterranean_focus }
+		prerequisite = { focus = ENG_middle_east }
 		relative_position_id = uk_mediterranean_focus
 		mutually_exclusive = { focus = ENG_pro_arab }
 		x = -3
