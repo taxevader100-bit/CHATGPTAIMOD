@@ -330,6 +330,10 @@ add_timed_idea = { idea = france_production_regrowth days = 30 }
 create_faction = "Greater East-Asian Co-Prosperity Sphere"
 add_to_faction = JAP
 add_to_faction = MIN
+# Siam starts locked into the Co-Prosperity Sphere (leaving and kicking are disabled diplomatic actions)
+SIA = { set_rule = { can_join_factions = yes } }
+add_to_faction = SIA
+SIA = { set_rule = { can_join_factions = no } }
 
 set_faction_spymaster = yes	
 
