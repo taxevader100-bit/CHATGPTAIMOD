@@ -2458,42 +2458,42 @@ focus_tree = {
 
 		completion_reward = {
 			275 = {
-				add_extra_state_shared_building_slots = 4
+				add_extra_state_shared_building_slots = 5
 				add_building_construction = {
 					type = industrial_complex
-					level = 4
+					level = 5
 					instant_build = yes
 				}
 			}
 			285 = {
-				add_extra_state_shared_building_slots = 4
+				add_extra_state_shared_building_slots = 5
 				add_building_construction = {
 					type = industrial_complex
-					level = 4
+					level = 5
 					instant_build = yes
 				}
 			}
 			429 = {
-				add_extra_state_shared_building_slots = 4
+				add_extra_state_shared_building_slots = 5
 				add_building_construction = {
 					type = industrial_complex
-					level = 4
+					level = 5
 					instant_build = yes
 				}
 			}
 			276 = {
-				add_extra_state_shared_building_slots = 4
+				add_extra_state_shared_building_slots = 5
 				add_building_construction = {
 					type = industrial_complex
-					level = 4
+					level = 5
 					instant_build = yes
 				}
 			}
 			284 = {
-				add_extra_state_shared_building_slots = 4
+				add_extra_state_shared_building_slots = 5
 				add_building_construction = {
 					type = industrial_complex
-					level = 4
+					level = 5
 					instant_build = yes
 				}
 			}
@@ -2731,7 +2731,7 @@ focus_tree = {
 	focus = {
 		id = ENG_blue_nile
 		prerequisite = { focus = ENG_far_flung_empire_focus }
-		icon = GFX_focus_PER_embrace_opulence
+		icon = GFX_focus_PRC_construct_the_banqiao_dam
 		# mutually_exclusive = { focus = ENG_destroyer_bases }
 		x = -2
 		y = 1
@@ -2789,7 +2789,8 @@ focus_tree = {
 					}
 				}
 			}
-		} 
+		}
+		bypass_if_unavailable = yes 
 		icon = GFX_goal_generic_construct_military
 		x = 0
 		y = 1
@@ -2848,7 +2849,7 @@ focus_tree = {
 	focus = {
 		id = uk_rock_focus 
 		prerequisite = { focus = uk_mediterranean_focus }
-		
+		bypass_if_unavailable = yes 
 		available = {
 			118 = { is_owned_and_controlled_by = ENG }
 		} 
@@ -2900,7 +2901,7 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-
+		 
 		available = {
 			183 = {
 				CONTROLLER = {
@@ -2913,7 +2914,7 @@ focus_tree = {
 		}
 
 		available_if_capitulated = yes
-
+		bypass_if_unavailable = yes 
 		completion_reward = {
 			183 = {
 					add_building_construction = {
@@ -3022,7 +3023,7 @@ focus_tree = {
 	focus = {
 		id = ENG_asia
 		prerequisite = { focus = ENG_far_flung_empire_focus }
-		icon = GFX_focus_PER_embrace_opulence
+		icon = GFX_focus_GER_south_east_asian_natural_wealth
 		# mutually_exclusive = { focus = ENG_destroyer_bases }
 		x = 4
 		y = 1
@@ -3040,7 +3041,33 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		completion_reward = { 
-			
+			422 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			336 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+			326 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = dockyard
+					level = 4
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
+			add_to_variable = { ENG_budgetary_strain = 0.2 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -3249,6 +3276,30 @@ focus_tree = {
 					compare = greater_than_or_equals 
 				}
 			}
+			690 = {
+				CONTROLLER = {
+					OR = {
+						tag = ENG
+						is_subject_of = ENG
+					}
+				}
+			}
+			693 = {
+				CONTROLLER = {
+					OR = {
+						tag = ENG
+						is_subject_of = ENG
+					}
+				}
+			}
+			689 = {
+				CONTROLLER = {
+					OR = {
+						tag = ENG
+						is_subject_of = ENG
+					}
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -3365,7 +3416,7 @@ focus_tree = {
 	focus = {
 		id = ENG_middle_east
 		prerequisite = { focus = ENG_far_flung_empire_focus }
-		icon = GFX_focus_PER_embrace_opulence
+		icon = GFX_focus_IRQ_anglo_iraqi_oil_expansion
 		# mutually_exclusive = { focus = ENG_destroyer_bases }
 		x = -4
 		y = 1
@@ -3373,7 +3424,38 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			
+			454 = {
+				CONTROLLER = {
+					OR = {
+						tag = ENG
+						is_subject_of = ENG
+					}
+				}
+			}
+			455 = {
+				CONTROLLER = {
+					OR = {
+						tag = ENG
+						is_subject_of = ENG
+					}
+				}
+			}
+			656 = {
+				CONTROLLER = {
+					OR = {
+						tag = ENG
+						is_subject_of = ENG
+					}
+				}
+			}
+			658 = {
+				CONTROLLER = {
+					OR = {
+						tag = ENG
+						is_subject_of = ENG
+					}
+				}
+			}
 		}
 
 		ai_will_do = {
@@ -3381,9 +3463,43 @@ focus_tree = {
 		}
 
 		available_if_capitulated = yes
-
+		bypass_if_unavailable = yes 
 		completion_reward = { 
-			
+			454 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			455 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			656 = { 
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 3
+					instant_build = yes
+				}
+			}
+			658 = { 
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 3
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
+			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
