@@ -6124,6 +6124,17 @@ focus_tree = {
 
 		completion_reward = {
 			set_country_flag = picked_bukharin
+			if = {
+				limit = { country_exists = MON }
+				MON = {
+					add_ideas = MON_bukharin_development_aid
+					capital_scope = {
+						add_extra_state_shared_building_slots = 10
+						add_building_construction = { type = industrial_complex level = 5 instant_build = yes }
+						add_building_construction = { type = arms_factory level = 5 instant_build = yes }
+					}
+				}
+			}
 			mark_focus_tree_layout_dirty = yes
 			add_political_power = 75
 			add_stability = -0.05

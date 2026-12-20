@@ -32,6 +32,8 @@ duplicate_archetypes = {
 		archetype = light_tank_chassis
 		type = { armor anti_tank }
 		for_each = {
+			# Use the best base hard attack in this class so no TD tier loses gun damage.
+			hard_attack = { set = 0 }
 			variant_name = { find_and_replace = { "chassis" "equipment" } }
 		}
 	}
@@ -77,6 +79,7 @@ duplicate_archetypes = {
 		archetype = medium_tank_chassis
 		type = { armor anti_tank }
 		for_each = {
+			hard_attack = { set = 1.5 }
 			variant_name = { find_and_replace = { "chassis" "equipment" } }
 		}
 	}
@@ -122,6 +125,7 @@ duplicate_archetypes = {
 		archetype = heavy_tank_chassis
 		type = { armor anti_tank }
 		for_each = {
+			hard_attack = { set = 3 }
 			variant_name = { find_and_replace = { "chassis" "equipment" } }
 		}
 	}

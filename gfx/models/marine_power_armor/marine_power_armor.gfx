@@ -1,0 +1,30 @@
+# Marine 3D model: T-51 power armor with minigun (model, textures and animations from Old World Blues).
+objectTypes = {
+	pdxmesh = {
+		name = "marine_pa_t51_mesh"
+		file = "gfx/models/marine_power_armor/fo4_t51.mesh"
+		animation = { id = "move"		type = "marine_pa_walk_anim" }
+		animation = { id = "attack"		type = "marine_pa_running_anim" }
+		animation = { id = "shoot"		type = "marine_pa_fire_anim" }
+		animation = { id = "retreat"	type = "marine_pa_retreat_anim" }
+		animation = { id = "idle1"		type = "marine_pa_idle1_anim" }
+		animation = { id = "idle2"		type = "marine_pa_idle2_anim" }
+		meshsettings = {
+			name = "jorodoxShape"
+			index = 0
+			shader = "PdxMeshAdvanced"
+		}
+	}
+	pdxmesh = {
+		name = "marine_pa_minigun_mesh"
+		file = "gfx/models/marine_power_armor/minigun.mesh"
+		scale = 1.0
+		meshsettings = {
+			name = "jorodoxShape"
+			texture_diffuse = "minigun_diffuse.dds"
+			texture_normal = "minigun_normal.dds"
+			texture_specular = "minigun_specular.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+}
