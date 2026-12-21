@@ -48,10 +48,13 @@ walker_terrain_warfare = {
                 hard_attack = 0.05
             }
             category_walker_artillery = { soft_attack = 0.15 }
-            category_walker_destroyer = {
-                hard_attack = 0.15
-                ap_attack = 0.10
-            }
+            category_walker_destroyer = { hard_attack = 0.15 }
+            # Restrict piercing to line destroyers.
+            walkers_light_destroyer = { ap_attack = 0.10 }
+            walkers_medium_destroyer = { ap_attack = 0.10 }
+            walkers_heavy_destroyer = { ap_attack = 0.10 }
+            walkers_modern_destroyer = { ap_attack = 0.10 }
+            walkers_super_heavy_destroyer = { ap_attack = 0.10 }
             category_walker_aa = { air_attack = 0.15 }
             category_walker_recon = { recon = 0.5 }
             category_walker_flame = { soft_attack = 0.05 }

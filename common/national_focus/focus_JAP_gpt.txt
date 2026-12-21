@@ -1398,7 +1398,8 @@ focus_tree = {
 							HUN = { army_experience = 100 }	
 							BUL = { army_experience = 100 }
 							IF = { limit = { country_exists = YUG } YUG = { army_experience = 100 } }
-							IF = { limit = { country_exists = SIA } SIA = { army_experience = 300 air_experience = 300 } }
+							IF = { limit = { country_exists = SIA } SIA = { army_experience = 300 air_experience = 1000 } }
+							IF = { limit = { country_exists = MIN } MIN = { air_experience = 1000 } }
 
 						}
 		}
@@ -1655,6 +1656,7 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = TZ_JAP_settle_the_china_war_tt
+			air_experience = 800
 			hidden_effect = {
 				if = {
 					limit = { country_exists = CHI }
@@ -2787,10 +2789,10 @@ focus_tree = {
 					}
 				}
 				prioritize = { 531 532 528 }
-				add_extra_state_shared_building_slots = 10
+				add_extra_state_shared_building_slots = 5
 				add_building_construction = {
 					type = industrial_complex
-					level = 10
+					level = 5
 					instant_build = yes
 				}
 			}
@@ -5212,7 +5214,7 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = { JAP_army_army_infantry_attack_factor = 0.10 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { JAP_army_army_infantry_attack_factor = 0.05 tooltip = army_infantry_attack_factor_tt }
 			add_to_variable = { JAP_army_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
 
 			IF = {
@@ -5294,7 +5296,7 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = { JAP_army_army_infantry_attack_factor = 0.1 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { JAP_army_army_infantry_attack_factor = 0.05 tooltip = army_infantry_attack_factor_tt }
 		}
 
 	}

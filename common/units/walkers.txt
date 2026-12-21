@@ -21,19 +21,22 @@ sub_units = {
 		training_time = 180
 		max_strength = 2.1
 		weight = 1.0
-		supply_consumption = 0.25
+		supply_consumption = 5
 		air_attack = -0.75
 
 		breakthrough = 0.20
 		suppression = 2.5
 
-		forest = { attack = 0.15 movement = 0.15 }
+		forest = { attack = -0.075 movement = -0.2 }
 		hills = { attack = 0.15 movement = 0.15 }
-		mountain = { attack = 0.10 movement = 0.10 }
-		jungle = { attack = 0.15 movement = 0.15 }
-		marsh = { attack = 0.15 movement = 0.15 }
-		river = { attack = -0.025 }
-		amphibious = { attack = -0.025 }
+		mountain = { attack = -0.4 movement = -0.85 defence = -0.85 }
+		jungle = { attack = -0.1 movement = -0.2 defence = -0.05 }
+		marsh = { attack = -0.1 movement = -0.1 }
+		river = { attack = -0.1 movement = -0.1 }
+		amphibious = { attack = -0.4 }
+		urban = { attack = -0.35 defence = -0.5 }
+		village = { attack = -0.15 defence = -0.2 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	walkers_light_recon = {
@@ -46,6 +49,7 @@ sub_units = {
 
 		type = { armor support }
 		group = support
+		regimental = no
 		same_support_type = recon
 		categories = {
 			category_front_line
@@ -53,12 +57,15 @@ sub_units = {
 			category_divisional_support_battalions
 			category_army
 			category_all_armor
+			category_tanks
 			category_recon
 			category_walker_all
 			category_walker_recon
 		}
 
 		combat_width = 0
+		ap_attack = -1
+		armor_value = -1
 		need = { walker_chassis = 24 }
 		essential = { walker_chassis }
 		manpower = 300
@@ -67,7 +74,7 @@ sub_units = {
 		training_time = 120
 		max_strength = 1.4
 		weight = 0.5
-		supply_consumption = 0.15
+		supply_consumption = 5
 		air_attack = -0.75
 
 		recon = 1.5
@@ -104,19 +111,23 @@ sub_units = {
 		training_time = 180
 		max_strength = 2.1
 		weight = 1.2
-		supply_consumption = 0.35
+		supply_consumption = 5
 		air_attack = -0.75
 
 		breakthrough = 0.35
 		suppression = 3.0
 
-		forest = { attack = 0.10 movement = 0.10 }
-		hills = { attack = 0.10 movement = 0.10 }
-		mountain = { attack = 0.10 movement = 0.10 }
-		jungle = { attack = 0.10 movement = 0.10 }
-		marsh = { attack = 0.10 movement = 0.10 }
-		river = { attack = -0.05 }
-		amphibious = { attack = -0.05 }
+		forest = { attack = -0.2 movement = -0.2 defence = -0.05 }
+		hills = { attack = -0.20 movement = -0.2 defence = -0.4 }
+		mountain = { attack = -0.85 movement = -0.85 defence = -0.85 }
+		jungle = { attack = -0.3 movement = -0.3 defence = -0.35 }
+		marsh = { attack = -0.1 movement = -0.2 defence = -0.35 }
+		river = { attack = -0.15 movement = -0.15 }
+		amphibious = { attack = -0.8 }
+		urban = { attack = -0.45 defence = -0.55 }
+		village = { attack = -0.15 defence = -0.2 }
+		desert = { attack = -0.15 movement = -0.15 defence = -0.15 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	walkers_heavy = {
@@ -140,21 +151,24 @@ sub_units = {
 		training_time = 200
 		max_strength = 2.8
 		weight = 1.5
-		supply_consumption = 0.50
+		supply_consumption = 5
 		air_attack = -0.75
 
 		breakthrough = 0.50
 		suppression = 4.0
 
-		forest = { attack = 0.08 movement = 0.08 }
-		hills = { attack = 0.08 movement = 0.08 }
-		mountain = { attack = 0.08 movement = 0.08 }
-		jungle = { attack = 0.08 movement = 0.08 }
-		marsh = { attack = 0.08 movement = 0.08 }
-		urban = { attack = 0.15 defence = 0.15 }
+		forest = { attack = -0.3 movement = -0.2 defence = -0.05 }
+		hills = { attack = -0.20 movement = -0.2 defence = -0.4 }
+		mountain = { attack = -0.85 movement = -0.85 defence = -0.85 }
+		jungle = { attack = -0.3 movement = -0.3 defence = -0.35 }
+		marsh = { attack = -0.1 movement = -0.2 defence = -0.35 }
+		urban = { attack = -0.45 defence = -0.55 }
 		fort = { attack = 0.15 }
-		river = { attack = -0.075 }
-		amphibious = { attack = -0.10 }
+		river = { attack = -0.15 movement = -0.15 }
+		amphibious = { attack = -0.8 }
+		village = { attack = -0.15 defence = -0.2 }
+		desert = { attack = -0.15 movement = -0.15 defence = -0.15 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	walkers_modern = {
@@ -178,21 +192,22 @@ sub_units = {
 		training_time = 200
 		max_strength = 2.8
 		weight = 1.3
-		supply_consumption = 0.45
+		supply_consumption = 1.8
 		air_attack = -0.75
 
 		breakthrough = 0.60
 		suppression = 3.5
 
-		forest = { attack = 0.10 movement = 0.10 }
-		hills = { attack = 0.10 movement = 0.10 }
-		mountain = { attack = 0.10 movement = 0.10 }
-		jungle = { attack = 0.10 movement = 0.10 }
-		marsh = { attack = 0.10 movement = 0.10 }
-		urban = { attack = 0.10 defence = 0.10 }
+		forest = { attack = -0.2 movement = -0.2 }
+		hills = { attack = -0.15 movement = -0.2 }
+		mountain = { attack = -0.3 movement = -0.7 defence = -0.15 }
+		jungle = { attack = -0.3 movement = -0.3 defence = -0.15 }
+		marsh = { attack = -0.1 movement = -0.1 }
+		urban = { attack = -0.4 defence = -0.1 }
 		fort = { attack = 0.10 }
-		river = { attack = -0.025 }
-		amphibious = { attack = -0.025 }
+		river = { attack = -0.2 movement = -0.2 }
+		amphibious = { attack = -0.7 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	walkers_super_heavy = {
@@ -216,21 +231,24 @@ sub_units = {
 		training_time = 240
 		max_strength = 3.5
 		weight = 2.0
-		supply_consumption = 0.80
+		supply_consumption = 5
 		air_attack = -0.75
 
 		breakthrough = 0.80
 		suppression = 5.0
 
-		forest = { attack = 0.05 movement = 0.05 }
-		hills = { attack = 0.05 movement = 0.05 }
-		mountain = { attack = 0.05 movement = 0.05 }
-		jungle = { attack = 0.05 movement = 0.05 }
-		marsh = { attack = 0.05 movement = 0.05 }
-		urban = { attack = 0.25 defence = 0.25 }
+		forest = { attack = -0.3 movement = -0.2 defence = -0.05 }
+		hills = { attack = -0.20 movement = -0.2 defence = -0.4 }
+		mountain = { attack = -0.85 movement = -0.85 defence = -0.85 }
+		jungle = { attack = -0.3 movement = -0.3 defence = -0.35 }
+		marsh = { attack = -0.1 movement = -0.2 defence = -0.35 }
+		urban = { attack = -0.45 defence = -0.55 }
 		fort = { attack = 0.30 }
-		river = { attack = -0.125 }
-		amphibious = { attack = -0.175 }
+		river = { attack = -0.15 movement = -0.15 }
+		amphibious = { attack = -0.8 }
+		village = { attack = -0.15 defence = -0.2 }
+		desert = { attack = -0.15 movement = -0.15 defence = -0.15 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	# =========================================================================
@@ -264,8 +282,18 @@ sub_units = {
 		training_time = 120
 		max_strength = 0.42
 		weight = 1.0
-		supply_consumption = 0.20
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.2 defence = -0.05 movement = -0.2 }
+		hills = { attack = -0.20 defence = -0.4 movement = -0.2 }
+		mountain = { attack = -0.85 defence = -0.85 movement = -0.85 }
+		jungle = { attack = -0.3 defence = -0.35 movement = -0.3 }
+		marsh = { attack = -0.1 defence = -0.35 movement = -0.2 }
+		urban = { attack = -0.30 defence = -0.55 }
+		river = { attack = -0.15 movement = -0.15 }
+		amphibious = { attack = -0.8 }
+		deep_desert = { attack = -0.1 defence = -0.15 movement = -0.1 }
 	}
 
 	walkers_light_destroyer = {
@@ -296,8 +324,18 @@ sub_units = {
 		training_time = 120
 		max_strength = 0.42
 		weight = 1.0
-		supply_consumption = 0.20
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.2 defence = -0.05 movement = -0.2 }
+		hills = { attack = -0.20 defence = -0.4 movement = -0.2 }
+		mountain = { attack = -0.85 defence = -0.85 movement = -0.85 }
+		jungle = { attack = -0.3 defence = -0.35 movement = -0.3 }
+		marsh = { attack = -0.1 defence = -0.35 movement = -0.2 }
+		urban = { attack = -0.30 defence = -0.55 }
+		river = { attack = -0.15 movement = -0.15 }
+		amphibious = { attack = -0.8 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	walkers_light_aa = {
@@ -327,8 +365,17 @@ sub_units = {
 		training_time = 120
 		max_strength = 0.42
 		weight = 1.0
-		supply_consumption = 0.20
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.15 movement = -0.2 }
+		mountain = { attack = -0.3 defence = -0.15 movement = -0.2 }
+		jungle = { attack = -0.2 defence = -0.075 movement = -0.2 }
+		marsh = { attack = -0.15 movement = -0.1 }
+		urban = { attack = -0.45 defence = -0.1 }
+		river = { attack = -0.3 movement = -0.2 }
+		amphibious = { attack = -0.6 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	# =========================================================================
@@ -362,8 +409,19 @@ sub_units = {
 		training_time = 140
 		max_strength = 0.56
 		weight = 1.2
-		supply_consumption = 0.25
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.2 defence = -0.05 movement = -0.2 }
+		hills = { attack = -0.20 defence = -0.4 movement = -0.2 }
+		mountain = { attack = -0.85 defence = -0.85 movement = -0.85 }
+		jungle = { attack = -0.3 defence = -0.35 movement = -0.3 }
+		marsh = { attack = -0.1 defence = -0.35 movement = -0.2 }
+		urban = { attack = -0.30 defence = -0.55 }
+		desert = { attack = -0.15 movement = -0.15 defence = -0.15 }
+		river = { attack = -0.15 movement = -0.15 }
+		amphibious = { attack = -0.8 }
+		deep_desert = { attack = -0.1 defence = -0.15 movement = -0.1 }
 	}
 
 	walkers_medium_destroyer = {
@@ -394,8 +452,19 @@ sub_units = {
 		training_time = 140
 		max_strength = 0.56
 		weight = 1.2
-		supply_consumption = 0.25
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.2 defence = -0.05 movement = -0.2 }
+		hills = { attack = -0.20 defence = -0.4 movement = -0.2 }
+		desert = { attack = -0.15 movement = -0.15 defence = -0.15 }
+		mountain = { attack = -0.85 defence = -0.85 movement = -0.85 }
+		jungle = { attack = -0.3 defence = -0.35 movement = -0.3 }
+		marsh = { attack = -0.1 defence = -0.35 movement = -0.2 }
+		urban = { attack = -0.30 defence = -0.55 }
+		river = { attack = -0.15 movement = -0.15 }
+		amphibious = { attack = -0.8 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	walkers_medium_aa = {
@@ -425,8 +494,18 @@ sub_units = {
 		training_time = 140
 		max_strength = 0.56
 		weight = 1.2
-		supply_consumption = 0.25
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.2 defence = -0.05 movement = -0.2 }
+		hills = { attack = -0.20 defence = -0.325 movement = -0.2 }
+		mountain = { attack = -0.75 defence = -0.85 movement = -0.8 }
+		jungle = { attack = -0.3 defence = -0.35 movement = -0.3 }
+		marsh = { attack = -0.1 defence = -0.15 movement = -0.15 }
+		urban = { attack = -0.3 defence = -0.35 }
+		river = { attack = -0.2 movement = -0.2 }
+		amphibious = { attack = -0.7 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	# =========================================================================
@@ -460,8 +539,19 @@ sub_units = {
 		training_time = 160
 		max_strength = 0.7
 		weight = 1.5
-		supply_consumption = 0.30
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.4 defence = -0.05 movement = -0.2 }
+		hills = { attack = -0.20 defence = -0.4 movement = -0.2 }
+		desert = { attack = -0.15 movement = -0.15 defence = -0.15 }
+		mountain = { attack = -0.85 defence = -0.85 movement = -0.85 }
+		jungle = { attack = -0.3 defence = -0.35 movement = -0.3 }
+		marsh = { attack = -0.1 defence = -0.35 movement = -0.2 }
+		urban = { attack = -0.30 defence = -0.55 }
+		river = { attack = -0.15 movement = -0.15 }
+		amphibious = { attack = -0.8 }
+		deep_desert = { attack = -0.1 defence = -0.15 movement = -0.1 }
 	}
 
 	walkers_heavy_destroyer = {
@@ -492,8 +582,19 @@ sub_units = {
 		training_time = 160
 		max_strength = 0.7
 		weight = 1.5
-		supply_consumption = 0.30
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.40 defence = -0.10 movement = -0.40 }
+		hills = { attack = -0.25 defence = -0.40 movement = -0.2 }
+		mountain = { attack = -0.8 defence = -0.85 movement = -0.9 }
+		jungle = { attack = -0.5 defence = -0.5 movement = -0.5 }
+		marsh = { attack = -0.4 defence = -0.35 movement = -0.2 }
+		urban = { attack = -0.3 defence = -0.4 }
+		river = { attack = -0.4 movement = -0.4 }
+		desert = { attack = -0.15 movement = -0.15 defence = -0.15 }
+		amphibious = { attack = -0.85 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	walkers_heavy_aa = {
@@ -523,8 +624,18 @@ sub_units = {
 		training_time = 160
 		max_strength = 0.7
 		weight = 1.5
-		supply_consumption = 0.30
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.40 defence = -0.10 movement = -0.40 }
+		hills = { attack = -0.25 defence = -0.40 movement = -0.2 }
+		mountain = { attack = -0.8 defence = -0.85 movement = -0.9 }
+		jungle = { attack = -0.5 defence = -0.5 movement = -0.5 }
+		marsh = { attack = -0.4 defence = -0.30 movement = -0.2 }
+		urban = { attack = -0.2 defence = -0.25 }
+		river = { attack = -0.4 movement = -0.4 }
+		amphibious = { attack = -0.85 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	# =========================================================================
@@ -558,8 +669,18 @@ sub_units = {
 		training_time = 160
 		max_strength = 0.7
 		weight = 1.5
-		supply_consumption = 0.30
+		supply_consumption = 1.2
 		air_attack = -0.75
+
+		forest = { attack = -0.2 movement = -0.2 }
+		hills = { attack = -0.15 movement = -0.15 }
+		mountain = { attack = -0.3 defence = -0.15 movement = -0.45 }
+		jungle = { attack = -0.3 defence = -0.15 movement = -0.3 }
+		marsh = { attack = -0.1 movement = -0.1 }
+		urban = { attack = -0.4 defence = -0.1 }
+		river = { attack = -0.2 movement = -0.2 }
+		amphibious = { attack = -0.7 }
+		deep_desert = { attack = -0.1 movement = -0.1 }
 	}
 
 	walkers_modern_destroyer = {
@@ -590,8 +711,18 @@ sub_units = {
 		training_time = 160
 		max_strength = 0.7
 		weight = 1.5
-		supply_consumption = 0.30
+		supply_consumption = 1.2
 		air_attack = -0.75
+
+		forest = { attack = -0.2 movement = -0.2 }
+		hills = { attack = -0.15 defence = -0.05 }
+		mountain = { attack = -0.3 defence = -0.15 movement = -0.45 }
+		jungle = { attack = -0.3 defence = -0.15 movement = -0.3 }
+		marsh = { attack = -0.1 movement = -0.1 }
+		urban = { attack = -0.3 defence = -0.3 }
+		river = { attack = -0.15 movement = -0.15 }
+		amphibious = { attack = -0.7 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	walkers_modern_aa = {
@@ -621,8 +752,18 @@ sub_units = {
 		training_time = 160
 		max_strength = 0.7
 		weight = 1.5
-		supply_consumption = 0.30
+		supply_consumption = 1.2
 		air_attack = -0.75
+
+		forest = { attack = -0.3 movement = -0.2 }
+		hills = { attack = -0.225 defence = -0.05 }
+		mountain = { attack = -0.45 defence = -0.225 movement = -0.45 }
+		jungle = { attack = -0.45 defence = -0.225 movement = -0.3 }
+		marsh = { attack = -0.15 movement = -0.1 }
+		urban = { attack = -0.45 defence = -0.1 }
+		river = { attack = -0.3 movement = -0.2 }
+		amphibious = { attack = -1.05 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	# =========================================================================
@@ -656,8 +797,18 @@ sub_units = {
 		training_time = 180
 		max_strength = 0.84
 		weight = 2.0
-		supply_consumption = 0.40
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.40 defence = -0.10 movement = -0.40 }
+		hills = { attack = -0.25 defence = -0.40 movement = -0.2 }
+		mountain = { attack = -0.8 defence = -0.85 movement = -0.9 }
+		jungle = { attack = -0.5 defence = -0.5 movement = -0.5 }
+		marsh = { attack = -0.4 defence = -0.30 movement = -0.2 }
+		urban = { attack = -0.2 defence = -0.25 }
+		river = { attack = -0.4 movement = -0.4 }
+		amphibious = { attack = -0.85 }
+		deep_desert = { attack = -0.15 defence = -0.175 movement = -0.15 }
 	}
 
 	walkers_super_heavy_destroyer = {
@@ -688,8 +839,17 @@ sub_units = {
 		training_time = 180
 		max_strength = 0.84
 		weight = 2.0
-		supply_consumption = 0.40
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.5 movement = -0.4 }
+		hills = { attack = -0.3 }
+		mountain = { attack = -0.4 }
+		jungle = { attack = -0.7 movement = -0.4 }
+		marsh = { attack = -0.5 movement = -0.2 }
+		urban = { attack = -0.6 defence = -0.2 }
+		river = { attack = -0.5 movement = -0.5 }
+		amphibious = { attack = -1.0 }
 	}
 
 	walkers_super_heavy_aa = {
@@ -719,8 +879,18 @@ sub_units = {
 		training_time = 180
 		max_strength = 0.84
 		weight = 2.0
-		supply_consumption = 0.40
+		supply_consumption = 5
 		air_attack = -0.75
+
+		forest = { attack = -0.40 defence = -0.10 movement = -0.40 }
+		hills = { attack = -0.25 defence = -0.40 movement = -0.2 }
+		mountain = { attack = -0.8 defence = -0.85 movement = -0.9 }
+		jungle = { attack = -0.5 defence = -0.5 movement = -0.5 }
+		marsh = { attack = -0.4 defence = -0.30 movement = -0.2 }
+		urban = { attack = -0.2 defence = -0.25 }
+		river = { attack = -0.4 movement = -0.4 }
+		amphibious = { attack = -0.85 }
+		deep_desert = { attack = -0.75 movement = -0.75 defence = -0.75 }
 	}
 
 	# =========================================================================
@@ -750,6 +920,7 @@ sub_units = {
 		}
 
 		combat_width = 0
+		ap_attack = -1
 		need = { walker_flame_chassis = 15 }
 		essential = { walker_flame_chassis }
 		manpower = 300
@@ -758,7 +929,7 @@ sub_units = {
 		training_time = 120
 		max_strength = 1.4
 		weight = 0.5
-		supply_consumption = 0.20
+		supply_consumption = 5
 		air_attack = -0.75
 
 		battalion_mult = {
@@ -770,7 +941,7 @@ sub_units = {
 		breakthrough = -0.5
 		hard_attack = -0.75
 		defense = -0.75
-		armor_value = -0.75
+		armor_value = -1
 
 		forest = { attack = 0.10 }
 		jungle = { attack = 0.15 }
@@ -804,6 +975,7 @@ sub_units = {
 		}
 
 		combat_width = 0
+		ap_attack = -1
 		need = { walker_medium_flame_chassis = 15 }
 		essential = { walker_medium_flame_chassis }
 		manpower = 300
@@ -812,7 +984,7 @@ sub_units = {
 		training_time = 140
 		max_strength = 1.4
 		weight = 0.6
-		supply_consumption = 0.25
+		supply_consumption = 5
 		air_attack = -0.75
 
 		battalion_mult = {
@@ -824,7 +996,7 @@ sub_units = {
 		breakthrough = -0.45
 		hard_attack = -0.7
 		defense = -0.7
-		armor_value = -0.7
+		armor_value = -1
 
 		forest = { attack = 0.10 }
 		jungle = { attack = 0.15 }
@@ -858,6 +1030,7 @@ sub_units = {
 		}
 
 		combat_width = 0
+		ap_attack = -1
 		need = { walker_heavy_flame_chassis = 15 }
 		essential = { walker_heavy_flame_chassis }
 		manpower = 300
@@ -866,7 +1039,7 @@ sub_units = {
 		training_time = 160
 		max_strength = 1.4
 		weight = 0.8
-		supply_consumption = 0.30
+		supply_consumption = 5
 		air_attack = -0.75
 
 		battalion_mult = {
@@ -878,7 +1051,7 @@ sub_units = {
 		breakthrough = -0.4
 		hard_attack = -0.625
 		defense = -0.625
-		armor_value = -0.625
+		armor_value = -1
 
 		forest = { attack = 0.10 }
 		jungle = { attack = 0.10 }
@@ -912,6 +1085,7 @@ sub_units = {
 		}
 
 		combat_width = 0
+		ap_attack = -1
 		need = { walker_modern_flame_chassis = 15 }
 		essential = { walker_modern_flame_chassis }
 		manpower = 300
@@ -920,7 +1094,7 @@ sub_units = {
 		training_time = 160
 		max_strength = 1.4
 		weight = 0.7
-		supply_consumption = 0.28
+		supply_consumption = 1.12
 		air_attack = -0.75
 
 		battalion_mult = {
@@ -932,7 +1106,7 @@ sub_units = {
 		breakthrough = -0.4
 		hard_attack = -0.625
 		defense = -0.625
-		armor_value = -0.625
+		armor_value = -1
 
 		forest = { attack = 0.10 }
 		jungle = { attack = 0.15 }
@@ -966,6 +1140,7 @@ sub_units = {
 		}
 
 		combat_width = 0
+		ap_attack = -1
 		need = { walker_super_heavy_flame_chassis = 15 }
 		essential = { walker_super_heavy_flame_chassis }
 		manpower = 350
@@ -974,7 +1149,7 @@ sub_units = {
 		training_time = 180
 		max_strength = 1.4
 		weight = 1.0
-		supply_consumption = 0.35
+		supply_consumption = 5
 		air_attack = -0.75
 
 		battalion_mult = {
@@ -986,7 +1161,7 @@ sub_units = {
 		breakthrough = -0.35
 		hard_attack = -0.55
 		defense = -0.55
-		armor_value = -0.55
+		armor_value = -1
 
 		forest = { attack = 0.05 }
 		jungle = { attack = 0.05 }
@@ -1017,6 +1192,8 @@ sub_units = {
 		}
 
 		combat_width = 0
+		ap_attack = -1
+		armor_value = -1
 		need = { walker_chassis_land_cruiser = 1 }
 		essential = { walker_chassis_land_cruiser }
 		manpower = 1000
@@ -1025,18 +1202,18 @@ sub_units = {
 		training_time = 250
 		max_strength = 10.5
 		weight = 2.0
-		supply_consumption = 0.60
+		supply_consumption = 2.4
 		air_attack = -0.75
 		suppression = 4.0
 
-		forest = { attack = 0.05 movement = 0.05 }
-		hills = { attack = 0.05 movement = 0.05 }
-		mountain = { attack = 0.05 movement = 0.05 }
-		jungle = { attack = 0.05 movement = 0.05 }
-		marsh = { attack = 0.15 defence = 0.10 movement = 0.15 }
-		urban = { attack = 0.15 defence = 0.10 }
+		forest = { attack = -0.3 movement = -0.2 defence = -0.3 }
+		hills = { attack = -0.2 movement = -0.25 defence = -0.2 }
+		mountain = { attack = -0.3 movement = -0.3 defence = -0.3 }
+		jungle = { attack = -0.4 movement = -0.35 defence = -0.4 }
+		marsh = { attack = -0.4 defence = -0.4 movement = -0.5 }
+		urban = { attack = -0.3 defence = -0.3 }
 		fort = { attack = 0.30 defence = 0.15 }
-		river = { attack = -0.075 defence = -0.075 movement = -0.10 }
-		amphibious = { attack = -0.20 }
+		river = { attack = -0.35 defence = -0.35 movement = -0.5 }
+		amphibious = { attack = -0.7 }
 	}
 }
