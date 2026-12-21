@@ -1,0 +1,39 @@
+add_namespace = gpt_ITA_balbo
+
+country_event = {
+	id = gpt_ITA_balbo.1
+	title = BBA_italy_purge_the_party.1.t
+	desc = BBA_italy_purge_the_party.1.desc
+	picture = GFX_report_event_generic_italian_fascists
+	is_triggered_only = yes
+
+	option = {
+		name = gpt_ITA_balbo.1.a
+		add_political_power = 75
+		add_popularity = { ideology = fascism popularity = 0.05 }
+	}
+	option = {
+		name = gpt_ITA_balbo.1.b
+		add_stability = 0.05
+		add_command_power = 25
+	}
+}
+
+country_event = {
+	id = gpt_ITA_balbo.2
+	title = BBA_italy_decide_the_fate_of_mussolini.1.t
+	desc = BBA_italy_decide_the_fate_of_mussolini.1.desc
+	picture = GFX_report_event_generic_mussolini
+	is_triggered_only = yes
+
+	option = {
+		name = gpt_ITA_balbo.2.a
+		add_stability = 0.05
+		add_political_power = 50
+	}
+	option = {
+		name = gpt_ITA_balbo.2.b
+		add_war_support = 0.05
+		add_command_power = 50
+	}
+}

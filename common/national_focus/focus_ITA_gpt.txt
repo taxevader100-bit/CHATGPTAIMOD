@@ -733,13 +733,13 @@ focus = {
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 
 		completion_reward = {
-			add_to_variable = { ITA_iri_production_speed_arms_factory_factor = 0.025 }
+			add_to_variable = { ITA_iri_production_speed_arms_factory_factor = 0.075 }
 			custom_effect_tooltip = ITA_steel_industry_in_terni_ricostruzione_industriale_tt
 			2 = {
-				add_extra_state_shared_building_slots = 8
+				add_extra_state_shared_building_slots = 9
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 3
 					instant_build = yes
 				}
 				add_resource = {
@@ -769,10 +769,10 @@ focus = {
 			custom_effect_tooltip = ITA_power_plants_in_terni_ricostruzione_industriale_tt
 
 			2 = {
-				add_extra_state_shared_building_slots = 8
+				add_extra_state_shared_building_slots = 9
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 3
 					instant_build = yes
 				}
 			}
@@ -870,10 +870,10 @@ focus = {
 					}
 				}
 				158 = { #PIEDMONT (Torino, Genoa)
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 4
 					add_building_construction = {
 						type = industrial_complex
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -889,10 +889,10 @@ focus = {
 						}
 					}
 					prioritize = { 736 852 } #LITORALE as main fallback
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 4
 					add_building_construction = {
 						type = industrial_complex
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -910,10 +910,10 @@ focus = {
 					}
 				}
 				159 = { #LOMBARDY (Milano, Brescia)
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 4
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -929,10 +929,10 @@ focus = {
 						}
 					}
 					prioritize = { 850 30 } #TRENTINO as main fallback
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 4
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -950,10 +950,10 @@ focus = {
 					}
 				}
 				161 = { #EMILIA ROMAGNA (Bologna)
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 4
 					add_building_construction = {
 						type = industrial_complex
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -969,10 +969,10 @@ focus = {
 						}
 					}
 					prioritize = { 30 850 } #ALTO ADIGE as main fallback
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 4
 					add_building_construction = {
 						type = industrial_complex
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -1056,15 +1056,15 @@ focus = {
 							instant_build = yes						
 						}
 					}
-					add_extra_state_shared_building_slots = 2
+					add_extra_state_shared_building_slots = 4
 					add_building_construction = {
 						type = industrial_complex
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 					add_building_construction = {
@@ -1096,15 +1096,15 @@ focus = {
 							instant_build = yes						
 						}
 					}
-					add_extra_state_shared_building_slots = 2
+					add_extra_state_shared_building_slots = 4
 					add_building_construction = {
 						type = industrial_complex
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -1226,22 +1226,14 @@ focus = {
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-						2 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
+			2 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
 			}
-			
 			161 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 			
 			add_tech_bonus = {
@@ -1290,10 +1282,10 @@ focus = {
 						include_locked = yes
 					}
 				}
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -1362,10 +1354,10 @@ focus = {
 					}
 				}
 				159 = { #LOMBARDY (Milano)
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = industrial_complex
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -1381,10 +1373,10 @@ focus = {
 						}
 					}
 					prioritize = { 161 850 } #EMILIA ROMAGNA as main fallback
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = industrial_complex
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -1495,10 +1487,10 @@ focus = {
 					}
 				}
 				159 = { #LOMBARDY
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -1514,10 +1506,10 @@ focus = {
 						}
 					}
 					prioritize = { 160 852 736 } #VENETO as main fallback
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -5701,7 +5693,7 @@ completion_reward = {
 		id = ITA_triumph_in_africa_bba
 		icon = GFX_focus_ger_assassinate_mussolini
 
-		x = 46
+		x = 64
 		y = 0
 		cost = 5
 
@@ -5773,6 +5765,514 @@ completion_reward = {
 	}
 
 
+	# The historical AI stays with Mussolini. The council route does not
+	# depend on vanilla Ethiopian missions or the removed BoP decisions.
+	focus = {
+		id = ITA_convene_the_grand_council
+		icon = GFX_focus_generic_military_dictatorship
+		prerequisite = { focus = ITA_triumph_in_africa_bba }
+		mutually_exclusive = { focus = ITA_culto_del_duce }
+		relative_position_id = ITA_triumph_in_africa_bba
+		x = -12
+		y = 1
+		cost = 3
+		ai_will_do = { factor = 0 }
+		available = {
+			has_government = fascism
+			has_country_leader = { character = ITA_benito_mussolini ruling_only = yes }
+			OR = { has_character = ITA_italo_balbo has_character = ITA_dino_grandi }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
+		completion_reward = {
+			add_political_power = 25
+			if = {
+				limit = { has_any_power_balance = no }
+				ITA_initiate_balance_of_power_effect = yes
+			}
+			ITA_bop_medium_decrease_effect = yes
+		}
+	}
+
+	focus = {
+		id = ITA_depose_mussolini
+		icon = GFX_focus_ITA_depose_mussolini
+		prerequisite = { focus = ITA_convene_the_grand_council }
+		relative_position_id = ITA_convene_the_grand_council
+		x = 0
+		y = 1
+		cost = 3
+		available = {
+			has_government = fascism
+			has_country_leader = { character = ITA_benito_mussolini ruling_only = yes }
+			OR = { has_character = ITA_italo_balbo has_character = ITA_dino_grandi }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
+		completion_reward = {
+			gpt_ITA_depose_mussolini = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = ITA_italo_balbo_focus
+		icon = GFX_focus_ITA_italo_balbo
+		prerequisite = { focus = ITA_depose_mussolini }
+		mutually_exclusive = { focus = ITA_dino_grandi_focus }
+		relative_position_id = ITA_depose_mussolini
+		x = -1
+		y = 1
+		cost = 3
+		available = {
+			has_government = fascism
+			has_country_leader = { character = ITA_grand_council ruling_only = yes }
+			has_character = ITA_italo_balbo
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			gpt_ITA_promote_balbo = yes
+			add_political_power = 50
+			add_war_support = 0.05
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = ITA_dino_grandi_focus
+		icon = GFX_focus_ITA_dino_grandi
+		prerequisite = { focus = ITA_depose_mussolini }
+		mutually_exclusive = { focus = ITA_italo_balbo_focus }
+		relative_position_id = ITA_depose_mussolini
+		x = 1
+		y = 1
+		cost = 3
+		available = {
+			has_government = fascism
+			has_country_leader = { character = ITA_grand_council ruling_only = yes }
+			has_character = ITA_dino_grandi
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			gpt_ITA_promote_grandi = yes
+			add_political_power = 75
+			add_war_support = 0.05
+			add_stability = 0.10
+		}
+	}
+
+	focus = {
+		id = ITA_reorganize_the_party
+		icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = ITA_dino_grandi_focus }
+		relative_position_id = ITA_dino_grandi_focus
+		x = 3
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
+		completion_reward = {
+			add_country_leader_trait = political_reformer_1
+			add_political_power = 100
+			ITA_bop_very_low_increase_effect = yes
+		}
+	}
+
+	focus = {
+		id = ITA_meritocracy
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = { focus = ITA_reorganize_the_party }
+		prerequisite = { focus = ITA_purge_the_party }
+		relative_position_id = ITA_reorganize_the_party
+		x = 0
+		y = 2
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			swap_ruler_traits = { remove = political_reformer_1 add = political_reformer_2_no_lar }
+			add_tech_bonus = { name = ITA_meritocracy bonus = 1 uses = 1 category = industry }
+			ITA_bop_very_low_increase_effect = yes
+		}
+	}
+
+	focus = {
+		id = ITA_economic_reforms
+		icon = GFX_focus_usa_reestablish_the_gold_standard
+		prerequisite = { focus = ITA_reorganize_the_party }
+		relative_position_id = ITA_reorganize_the_party
+		x = 2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_to_variable = { ITA_iri_consumer_goods_factor = -0.05 }
+			add_to_variable = { ITA_iri_production_speed_arms_factory_factor = 0.05 }
+			add_to_variable = { ITA_iri_production_speed_industrial_complex_factor = 0.05 }
+			custom_effect_tooltip = ITA_economic_reforms_ricostruzione_industriale_tt
+		}
+	}
+
+	focus = {
+		id = ITA_improve_the_industries
+		icon = GFX_focus_generic_industry_2
+		prerequisite = { focus = ITA_economic_reforms }
+		relative_position_id = ITA_economic_reforms
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_to_variable = { ITA_military_industry_dm_factory_max_efficiency_factor = 0.05 }
+			custom_effect_tooltip = ITA_stop_the_squandering_military_industry_tt
+			add_to_variable = { ITA_military_industry_dm_production_factory_start_efficiency_factor = 0.05 }
+			add_to_variable = { ITA_military_industry_dm_line_change_production_efficiency_factor = 0.05 }
+			add_to_variable = { ITA_military_industry_dm_production_factory_efficiency_gain_factor = 0.05 }
+			custom_effect_tooltip = ITA_improve_the_industries_military_industry_tt
+		}
+	}
+
+	focus = {
+		id = ITA_expanded_corporatism
+		icon = GFX_focus_ITA_generic_fascist_workers
+		prerequisite = { focus = ITA_meritocracy }
+		prerequisite = { focus = ITA_improve_the_industries }
+		relative_position_id = ITA_reorganize_the_party
+		x = 1
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_to_variable = { ITA_iri_production_speed_arms_factory_factor = 0.05 }
+			add_to_variable = { ITA_iri_production_speed_industrial_complex_factor = 0.05 }
+			custom_effect_tooltip = ITA_expanded_corporatism_ricostruzione_industriale_tt
+			every_owned_state = {
+				limit = { NOT = { is_core_of = ROOT } is_fully_controlled_by = ROOT }
+				add_dynamic_modifier = { modifier = ITA_expanded_corporatism_modifier }
+			}
+			every_owned_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					OR = { state = 2 state = 117 state = 161 state = 162 }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_stop_the_squandering
+		icon = GFX_focus_mex_privatisation
+		prerequisite = { focus = ITA_italo_balbo_focus }
+		relative_position_id = ITA_italo_balbo_focus
+		x = -2
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			army_experience = 25
+			air_experience = 25
+			ITA_bop_very_low_increase_effect = yes
+		}
+	}
+
+	focus = {
+		id = ITA_consolidate_power
+		icon = GFX_goal_demand_sudetenland
+		prerequisite = { focus = ITA_italo_balbo_focus focus = ITA_dino_grandi_focus }
+		relative_position_id = ITA_depose_mussolini
+		x = 0
+		y = 2
+		cost = 3
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_political_power = 50
+			ITA_bop_very_low_increase_effect = yes
+		}
+	}
+
+	focus = {
+		id = ITA_purge_the_party
+		icon = GFX_focus_generic_conspiracy
+		prerequisite = { focus = ITA_consolidate_power }
+		prerequisite = { focus = ITA_stop_the_squandering focus = ITA_reorganize_the_party }
+		relative_position_id = ITA_consolidate_power
+		x = 1
+		y = 1
+		cost = 3
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = gpt_ITA_balbo.1 }
+			ITA_bop_very_low_increase_effect = yes
+		}
+	}
+
+	focus = {
+		id = ITA_the_fate_of_mussolini
+		icon = GFX_focus_ger_assassinate_mussolini
+		prerequisite = { focus = ITA_purge_the_party }
+		relative_position_id = ITA_purge_the_party
+		x = 0
+		y = 1
+		cost = 3
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			country_event = { id = gpt_ITA_balbo.2 }
+			ITA_bop_very_low_increase_effect = yes
+		}
+	}
+
+	focus = {
+		id = ITA_divino_duce
+		icon = GFX_focus_generic_fascist_propaganda
+		prerequisite = { focus = ITA_the_fate_of_mussolini }
+		mutually_exclusive = { focus = ITA_a_greater_purpose }
+		relative_position_id = ITA_the_fate_of_mussolini
+		x = -1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.1
+			add_ideas = ITA_divino_duce_1
+			ITA_bop_medium_increase_effect = yes
+		}
+	}
+
+	focus = {
+		id = ITA_blackshirt_loyalty
+		icon = GFX_focus_generic_fascist_troops
+		prerequisite = { focus = ITA_divino_duce }
+		relative_position_id = ITA_divino_duce
+		x = 0
+		y = 1
+		cost = 5
+		completion_reward = {
+			swap_ideas = { remove_idea = ITA_divino_duce_1 add_idea = ITA_divino_duce_2 }
+		}
+	}
+
+	focus = {
+		id = ITA_a_greater_purpose
+		icon = GFX_goal_support_fascism
+		prerequisite = { focus = ITA_the_fate_of_mussolini }
+		mutually_exclusive = { focus = ITA_divino_duce }
+		relative_position_id = ITA_the_fate_of_mussolini
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_ideas = ITA_italian_hegemony_master_1
+			ITA_bop_medium_increase_effect = yes
+		}
+	}
+
+	# Replace vanilla puppet wars and subject requirements with expeditionary logistics.
+	focus = {
+		id = ITA_spreading_the_eagles_wings
+		icon = GFX_focus_generic_spread_fascism
+		prerequisite = { focus = ITA_a_greater_purpose }
+		relative_position_id = ITA_a_greater_purpose
+		x = 0
+		y = 1
+		cost = 3
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_to_variable = { ITA_re_supply_consumption_factor = -0.05 }
+			custom_effect_tooltip = gpt_ITA_eagle_supply_tt
+		}
+	}
+
+	focus = {
+		id = ITA_italian_hegemony
+		icon = GFX_focus_ITA_italian_hegemony
+		prerequisite = { focus = ITA_spreading_the_eagles_wings }
+		relative_position_id = ITA_spreading_the_eagles_wings
+		x = 0
+		y = 1
+		cost = 3
+		completion_reward = {
+			add_to_variable = { ITA_re_army_morale_factor = 0.05 }
+			custom_effect_tooltip = gpt_ITA_hegemony_recovery_tt
+			add_command_power = 50
+		}
+	}
+
+	focus = {
+		id = ITA_reorganize_regio_esercito
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus = ITA_stop_the_squandering }
+		mutually_exclusive = { focus = ITA_reinforce_regia_aeronautica }
+		relative_position_id = ITA_stop_the_squandering
+		x = -1
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_to_variable = { ITA_re_army_attack_factor = 0.10 }
+			custom_effect_tooltip = ITA_reorganize_regio_esercito_re_tt
+			ITA_bop_very_low_increase_effect = yes
+		}
+	}
+
+	focus = {
+		id = ITA_reinforce_regia_aeronautica
+		icon = GFX_focus_SOV_flying_clubs
+		prerequisite = { focus = ITA_stop_the_squandering }
+		mutually_exclusive = { focus = ITA_reorganize_regio_esercito }
+		relative_position_id = ITA_stop_the_squandering
+		x = 1
+		y = 1
+		cost = 10
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			air_experience = 50
+			add_to_variable = { ITA_ra_air_accidents_factor = -0.20 }
+			add_to_variable = { ITA_ra_air_agility_factor = 0.20 }
+			add_to_variable = { ITA_ra_air_attack = 0.20 }
+			add_to_variable = { ITA_ra_air_superiority_bonus_in_combat = 0.10 }
+			custom_effect_tooltip = ITA_reinforce_aeronautica_ra_tt
+			ITA_bop_very_low_increase_effect = yes
+		}
+	}
+
+	focus = {
+		id = ITA_compagnie_auto_avio_sahariane
+		icon = GFX_focus_generic_armored_air_support
+		prerequisite = { focus = ITA_reorganize_regio_esercito focus = ITA_reinforce_regia_aeronautica }
+		relative_position_id = ITA_stop_the_squandering
+		x = 0
+		y = 2
+		cost = 10
+		completion_reward = {
+			add_to_variable = { ITA_ra_ground_attack_factor = 0.10 }
+			add_to_variable = { ITA_ra_air_intercept_efficiency = 0.10 }
+			custom_effect_tooltip = ITA_compagnie_auto_avio_sahariane_ra_tt
+			add_to_variable = { ITA_re_org_loss_when_moving = -0.05 }
+			add_to_variable = { ITA_re_out_of_supply = -0.05 }
+			custom_effect_tooltip = ITA_compagnie_auto_avio_sahariane_re_tt
+		}
+	}
+
+	focus = {
+		id = ITA_combined_land_and_air_warfare
+		icon = GFX_focus_generic_tank_air_support
+		prerequisite = { focus = ITA_compagnie_auto_avio_sahariane }
+		relative_position_id = ITA_compagnie_auto_avio_sahariane
+		x = 0
+		y = 1
+		cost = 10
+		available = { has_country_leader = { character = ITA_italo_balbo ruling_only = yes } }
+		completion_reward = {
+			add_country_leader_trait = military_modernizer
+			add_to_variable = { ITA_ra_air_mission_efficiency = 0.10 }
+			add_to_variable = { ITA_ra_air_cas_present_factor = 0.10 }
+			custom_effect_tooltip = ITA_combined_land_and_air_warfare_ra_tt
+			add_to_variable = { ITA_re_army_army_org_factor = 0.05 }
+			add_to_variable = { ITA_re_armor_attack = 0.05 }
+			custom_effect_tooltip = ITA_combined_land_and_air_warfare_re_tt
+		}
+	}
+
+	# Libya uses filler cores here, not LBA cores.
+	focus = {
+		id = ITA_the_fourth_shore
+		icon = GFX_focus_generic_develop_libya
+		prerequisite = { focus = ITA_stop_the_squandering }
+		relative_position_id = ITA_stop_the_squandering
+		x = -4
+		y = 1
+		cost = 5
+		available = { owns_state = 448 controls_state = 448 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			448 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			every_owned_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					OR = { state = 448 state = 449 state = 450 state = 451 }
+				}
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_oil_in_tripoli
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = ITA_the_fourth_shore }
+		mutually_exclusive = { focus = ITA_steel_in_tripoli }
+		relative_position_id = ITA_the_fourth_shore
+		x = -1
+		y = 1
+		cost = 5
+		available = { owns_state = 448 controls_state = 448 has_tech = excavation3 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			448 = {
+				add_resource = { type = oil amount = 8 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+				add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = ITA_oil_in_tripoli bonus = 1 uses = 1 category = synth_resources }
+		}
+	}
+
+	focus = {
+		id = ITA_steel_in_tripoli
+		icon = GFX_focus_generic_steel
+		prerequisite = { focus = ITA_the_fourth_shore }
+		mutually_exclusive = { focus = ITA_oil_in_tripoli }
+		relative_position_id = ITA_the_fourth_shore
+		x = 1
+		y = 1
+		cost = 5
+		available = { owns_state = 448 controls_state = 448 has_tech = excavation3 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			448 = {
+				add_resource = { type = steel amount = 16 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = ITA_steel_in_tripoli bonus = 1 uses = 1 category = excavation_tech }
+		}
+	}
+
+	focus = {
+		id = ITA_novus_ordo
+		icon = GFX_focus_ITA_strengthen_ascari_corps
+		prerequisite = { focus = ITA_oil_in_tripoli focus = ITA_steel_in_tripoli }
+		relative_position_id = ITA_the_fourth_shore
+		x = 0
+		y = 2
+		cost = 5
+		available = { owns_state = 448 controls_state = 448 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					OR = { state = 448 state = 449 state = 450 state = 451 }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				add_dynamic_modifier = { modifier = ITA_novus_ordo_modifier }
+			}
+		}
+	}
+
 	focus = {
 		id = ITA_devaluate_the_lire
 		icon = GFX_focus_ITA_devaluate_the_lire
@@ -5796,6 +6296,7 @@ completion_reward = {
 		id = ITA_culto_del_duce
 		icon = GFX_focus_ITA_culto_del_duce
 		prerequisite = { focus = ITA_triumph_in_africa_bba }
+		mutually_exclusive = { focus = ITA_convene_the_grand_council }
 		x = 0
 		y = 1
 		relative_position_id = ITA_triumph_in_africa_bba
@@ -6004,7 +6505,7 @@ completion_reward = {
 	focus = {
 		id = ITA_towards_a_greater_italy
 		icon = GFX_focus_ITA_greater_italy
-		prerequisite = { focus = ITA_strengthen_the_regime }
+		prerequisite = { focus = ITA_strengthen_the_regime focus = ITA_consolidate_power }
 
 		x = 0
 		y = 1
@@ -6059,12 +6560,15 @@ completion_reward = {
 
 			add_country_leader_trait = capo_supremo
 
-			ITA_benito_mussolini = {
-				promote_leader = yes
-				add_unit_leader_trait = old_guard
-				add_unit_leader_trait = politically_connected
-				add_unit_leader_trait = media_personality
-				add_unit_leader_trait = harsh_leader
+			if = {
+				limit = { has_country_leader = { character = ITA_benito_mussolini ruling_only = yes } }
+				ITA_benito_mussolini = {
+					promote_leader = yes
+					add_unit_leader_trait = old_guard
+					add_unit_leader_trait = politically_connected
+					add_unit_leader_trait = media_personality
+					add_unit_leader_trait = harsh_leader
+				}
 			}
 		}
 	}

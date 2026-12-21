@@ -6806,7 +6806,7 @@ country_event = {
 	immediate = { sound_effect = tz_gdu_super_stalingrad }
 }
 
-# Christmas 1936-1945: every country gets one off-map civilian factory.
+# One shared factory roll per Christmas. Remember the result for queued cards.
 # Scheduled at game start on the eight majors (see gpt_mechanics_on_actions.txt). Only one of them
 # fires it: the first in the order GER, ENG, SOV, USA, FRA, ITA, JAP, CHI that still exists. Each
 # copy works that out on its own, so exactly one copy goes through even if they all run at once.
@@ -6852,8 +6852,18 @@ country_event = {
 		else = { set_temp_variable = { tz_gdu_super_card = 22 } }
 		if = {
 			limit = { NOT = { is_in_array = { global.tz_gdu_super_seen = tz_gdu_super_card } } }
-			every_country = {
-				add_offsite_building = { type = industrial_complex level = 1 }
+			random_list = {
+				1 = {
+					every_country = {
+						add_offsite_building = { type = industrial_complex level = 1 }
+					}
+				}
+				1 = {
+					add_to_array = { global.gpt_xmas_military_cards = tz_gdu_super_card }
+					every_country = {
+						add_offsite_building = { type = arms_factory level = 1 }
+					}
+				}
 			}
 			tz_gdu_super_announce = yes
 		}
