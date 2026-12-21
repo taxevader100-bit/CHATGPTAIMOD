@@ -1,0 +1,55 @@
+defined_text = {
+	name = GetGptCalcPoints
+	text = {
+		trigger = { check_variable = { gpt_calc_points > 150 } }
+		localization_key = gpt_calc_points_over
+	}
+	text = {
+		localization_key = gpt_calc_points_ok
+	}
+}
+
+defined_text = {
+	name = GetGptCalcPenalty
+	text = {
+		trigger = { check_variable = { gpt_calc_points > 150 } }
+		localization_key = gpt_calc_penalty_over
+	}
+	text = {
+		localization_key = gpt_calc_penalty_ok
+	}
+}
+
+defined_text = {
+	name = GetGptCalcScreens
+	text = {
+		trigger = { check_variable = { gpt_calc_screens < gpt_calc_screens_needed } }
+		localization_key = gpt_calc_screens_low
+	}
+	text = {
+		localization_key = gpt_calc_screens_ok
+	}
+}
+
+defined_text = {
+	name = GetGptCalcHeavies
+	text = {
+		trigger = { check_variable = { gpt_calc_heavies < gpt_calc_cv } }
+		localization_key = gpt_calc_heavies_low
+	}
+	text = {
+		localization_key = gpt_calc_heavies_ok
+	}
+}
+
+defined_text = {
+	name = GetGptCalcShips
+	text = {
+		trigger = { check_variable = { gpt_calc_ships > 60 } }
+		localization_key = gpt_calc_ships_large
+	}
+	text = {
+		localization_key = gpt_calc_ships_ok
+	}
+}
+

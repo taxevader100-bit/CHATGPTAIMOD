@@ -30,7 +30,7 @@ focus_tree = {
 		id = SPA_unify_the_nationalist_front
 				
 		icon = GFX_focus_spa_unify_the_nationalist_front
-		x = 12
+		x = 20
 		y = 0
 		cost = 30
 
@@ -70,7 +70,7 @@ focus_tree = {
 		x = -2
 		y = 1
 		relative_position_id = SPA_unify_the_nationalist_front
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -138,7 +138,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SPA_unify_the_nationalist_front
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -195,7 +195,7 @@ focus_tree = {
 		x = 3
 		y = 1
 		relative_position_id = SPA_unify_the_nationalist_front
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 
@@ -245,7 +245,7 @@ focus_tree = {
 		x = 3
 		y = 1
 		relative_position_id = SPA_consolidate_the_north
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -383,7 +383,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_consolidate_the_north
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -432,7 +432,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_adopt_the_26_points
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -570,7 +570,7 @@ focus_tree = {
 		x = -6
 		y = 1
 		relative_position_id = SPA_unify_the_nationalist_front
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -604,7 +604,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_the_national_and_popular_army_of_spain
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -631,7 +631,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_equipment_modernization
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -653,7 +653,7 @@ focus_tree = {
 		x = 3
 		y = 1
 		relative_position_id = SPA_equipment_modernization
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -682,7 +682,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = SPA_unify_the_nationalist_front 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		completion_reward = {
@@ -819,7 +819,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_fascist_economic_aid
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -1036,7 +1036,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_the_duty_to_work
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 
@@ -1097,7 +1097,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_autarky
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
@@ -1123,7 +1123,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SPA_spanish_austerity
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = yes
 
@@ -1141,7 +1141,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = SPA_expand_the_axis_gold_trade
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 		completion_reward = {
@@ -1625,6 +1625,589 @@ focus_tree = {
 				uses = 1
 				category = dd_tech
 			}
+		}
+	}
+
+	# Political fork: both sides are positive. Falangists arm the state, Carlists stabilise the countryside.
+
+	focus = {
+		id = SPR_side_with_the_falangists
+		icon = GFX_focus_POL_support_global_falangism
+		prerequisite = { focus = SPA_fuse_the_parties }
+		mutually_exclusive = { focus = SPR_side_with_the_carlists }
+		relative_position_id = SPA_fuse_the_parties
+		x = -5
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 2 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_war_support = 0.05
+			random_owned_controlled_state = {
+				prioritize = { 173 41 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_side_with_the_carlists
+		icon = GFX_focus_spa_no_compromise_on_carlist_ideals
+		prerequisite = { focus = SPA_fuse_the_parties }
+		mutually_exclusive = { focus = SPR_side_with_the_falangists }
+		relative_position_id = SPA_fuse_the_parties
+		x = -3
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.05
+			random_owned_controlled_state = {
+				prioritize = { 172 176 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				prioritize = { 172 176 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_establish_cortes_espanolas
+		icon = GFX_focus_ARG_invite_spanish_nationalists
+		prerequisite = { focus = SPR_side_with_the_falangists focus = SPR_side_with_the_carlists }
+		relative_position_id = SPR_side_with_the_falangists
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	# Industry: a civilian or military finish to the tree.
+
+	focus = {
+		id = SPR_create_the_instituto_nacional_de_industria
+		icon = GFX_focus_generic_industry_3
+		prerequisite = { focus = SPA_expand_the_war_industry }
+		relative_position_id = SPA_expand_the_war_industry
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 41 165 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = SPR_create_the_instituto_nacional_de_industria
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = SPA_the_stabilization_plan
+		icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = SPR_create_the_instituto_nacional_de_industria }
+		mutually_exclusive = { focus = SPR_sindicato_vertical }
+		relative_position_id = SPR_create_the_instituto_nacional_de_industria
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 41 165 174 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = SPA_the_stabilization_plan
+				bonus = 0.5
+				uses = 1
+				category = construction_tech
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_sindicato_vertical
+		icon = GFX_focus_generic_military_industry
+		prerequisite = { focus = SPR_create_the_instituto_nacional_de_industria }
+		mutually_exclusive = { focus = SPA_the_stabilization_plan }
+		relative_position_id = SPR_create_the_instituto_nacional_de_industria
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 2 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 41 171 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = SPR_sindicato_vertical
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_resurgent_spain
+		icon = GFX_focus_spa_strengthen_the_supreme_reality_of_spain
+		prerequisite = { focus = SPA_the_stabilization_plan focus = SPR_sindicato_vertical }
+		prerequisite = { focus = SPR_establish_cortes_espanolas }
+		relative_position_id = SPR_create_the_instituto_nacional_de_industria
+		x = 0
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 41 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				prioritize = { 41 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_ideas = SPR_resurgent_spain_idea
+		}
+	}
+
+	focus = {
+		id = SPR_tungsten_trade
+		icon = GFX_focus_generic_german_trade
+		prerequisite = { focus = SPA_expand_the_axis_gold_trade }
+		relative_position_id = SPA_expand_the_axis_gold_trade
+		x = 0
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			41 = {
+				add_resource = { type = steel amount = 16 }
+				add_resource = { type = tungsten amount = 12 }
+				add_resource = { type = chromium amount = 24 }
+			}
+		}
+	}
+
+	# Army of Africa.
+
+	focus = {
+		id = SPR_expand_the_spanish_foreign_legion
+		icon = GFX_focus_generic_befriend_nationalist_spain_focus
+		prerequisite = { focus = SPA_the_army_of_africa_model }
+		relative_position_id = SPA_the_army_of_africa_model
+		x = -4
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_manpower = 50000
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = SPR_expand_the_regulares
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = SPA_the_army_of_africa_model }
+		relative_position_id = SPA_the_army_of_africa_model
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = SPR_regulares
+		}
+	}
+
+
+	# Society: what the new Spain is built on.
+
+	focus = {
+		id = SPR_nacionalcatolicismo
+		icon = GFX_focus_spa_supremacy_of_the_communion
+		prerequisite = { focus = SPR_establish_cortes_espanolas }
+		mutually_exclusive = { focus = SPR_auxilio_social }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = -12
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = SPR_nacionalcatolicismo_idea
+			country_event = { id = gpt_SPR.2 days = 14 }
+		}
+	}
+
+	focus = {
+		id = SPR_auxilio_social
+		icon = GFX_focus_generic_support_the_left_right
+		prerequisite = { focus = SPR_establish_cortes_espanolas }
+		mutually_exclusive = { focus = SPR_nacionalcatolicismo }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = -10
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = SPR_auxilio_social_idea
+			country_event = { id = gpt_SPR.2 days = 14 }
+		}
+	}
+
+	# Lessons of the civil war.
+
+	focus = {
+		id = SPR_lessons_of_the_ebro
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = SPR_expand_the_spanish_foreign_legion focus = SPR_expand_the_regulares }
+		mutually_exclusive = { focus = SPR_lessons_of_brunete }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = -13
+		y = 3
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_ideas = SPR_lessons_of_the_ebro_idea
+		}
+	}
+
+	focus = {
+		id = SPR_lessons_of_brunete
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = SPR_expand_the_spanish_foreign_legion focus = SPR_expand_the_regulares }
+		mutually_exclusive = { focus = SPR_lessons_of_the_ebro }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = -11
+		y = 3
+		cost = 5
+		ai_will_do = { factor = 2 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_ideas = SPR_lessons_of_brunete_idea
+		}
+	}
+
+	# Hendaye: what Spain asks for.
+
+	focus = {
+		id = SPR_the_hendaye_meeting
+		icon = GFX_focus_generic_treaty
+		prerequisite = { focus = SPA_dictator_for_life }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = -15
+		y = 4
+		cost = 5
+		available = { date > 1940.6.1 }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 50
+			country_event = { id = gpt_SPR.1 }
+		}
+	}
+
+	focus = {
+		id = SPR_arms_from_berlin
+		icon = GFX_focus_generic_military_mission
+		prerequisite = { focus = SPR_the_hendaye_meeting }
+		mutually_exclusive = { focus = SPR_grain_from_the_plate focus = SPR_eyes_on_gibraltar }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = -17
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 2 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 41 792 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = SPR_arms_from_berlin
+				bonus = 0.5
+				uses = 2
+				category = armor
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_grain_from_the_plate
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = SPR_the_hendaye_meeting }
+		mutually_exclusive = { focus = SPR_arms_from_berlin focus = SPR_eyes_on_gibraltar }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = -15
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 169 173 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = SPR_eyes_on_gibraltar
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = SPR_the_hendaye_meeting }
+		mutually_exclusive = { focus = SPR_arms_from_berlin focus = SPR_grain_from_the_plate }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = -13
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_ideas = SPR_eyes_on_gibraltar_idea
+			add_tech_bonus = {
+				name = SPR_eyes_on_gibraltar
+				bonus = 0.5
+				uses = 1
+				category = mountaineers_tech
+				category = marine_tech
+			}
+		}
+	}
+
+	# Reconstruction: which region is rebuilt first.
+
+	focus = {
+		id = SPR_rebuild_biscay
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = SPA_the_duty_to_work }
+		mutually_exclusive = { focus = SPR_rebuild_catalonia focus = SPR_rebuild_andalusia }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = 5
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 2 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 792 172 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			792 = { add_resource = { type = steel amount = 12 } }
+		}
+	}
+
+	focus = {
+		id = SPR_rebuild_catalonia
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SPA_the_duty_to_work }
+		mutually_exclusive = { focus = SPR_rebuild_biscay focus = SPR_rebuild_andalusia }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = 7
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 165 794 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_rebuild_andalusia
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = SPA_the_duty_to_work }
+		mutually_exclusive = { focus = SPR_rebuild_biscay focus = SPR_rebuild_catalonia }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = 9
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 169 173 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				prioritize = { 173 169 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	# Army: tanks or infantry, then officers or supply.
+
+	focus = {
+		id = SPR_the_verdeja_program
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = SPA_artillery_modernization }
+		mutually_exclusive = { focus = SPR_a_nation_in_arms }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = 4
+		y = 4
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 41 792 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = SPR_the_verdeja_program
+				bonus = 0.5
+				uses = 2
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_a_nation_in_arms
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = SPA_artillery_modernization }
+		mutually_exclusive = { focus = SPR_the_verdeja_program }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = 6
+		y = 4
+		cost = 5
+		ai_will_do = { factor = 2 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			random_owned_controlled_state = {
+				prioritize = { 171 41 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_tech_bonus = {
+				name = SPR_a_nation_in_arms
+				bonus = 0.5
+				uses = 2
+				category = infantry_weapons
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_alfereces_provisionales
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = SPR_the_verdeja_program focus = SPR_a_nation_in_arms }
+		mutually_exclusive = { focus = SPR_the_quartermasters_reform }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = 4
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			add_ideas = SPR_alfereces_provisionales_idea
+		}
+	}
+
+	focus = {
+		id = SPR_the_quartermasters_reform
+		icon = GFX_focus_generic_stockpile_fuel
+		prerequisite = { focus = SPR_the_verdeja_program focus = SPR_a_nation_in_arms }
+		mutually_exclusive = { focus = SPR_alfereces_provisionales }
+		relative_position_id = SPA_unify_the_nationalist_front
+		x = 6
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 2 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = SPR_the_quartermasters_reform_idea
 		}
 	}
 }

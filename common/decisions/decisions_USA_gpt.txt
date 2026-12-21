@@ -180,103 +180,12 @@ USA_roosevelt_ll_to_target_armor  = {
 	
 	
 
-	USA_Start_The_Island_Hoping_Campaign = { 
-		
 
-		icon = GFX_decision_usa_congress
-
-		allowed = {
-			original_tag = USA
-		}
-
-		available = {
-			633 = { CONTROLLER = { is_in_faction_with_allies = yes } }
-			632 = { CONTROLLER = { is_in_faction_with_allies = yes } }
-			684 = { CONTROLLER = { is_in_faction_with_allies = yes } }
-		}
-
-		cost = 0
-		fire_only_once = yes
-		ai_will_do = {
-			factor = 200
-		}
-
-		visible = {
-			has_war_with = JAP
-		}
-
-		complete_effect = {
-			add_ideas = Lessons_From_The_Pacific_Campaign_1
-			set_global_flag = Start_The_Island_Hoping_Campaign
-		}
-	}
 	
 	
-	USA_Continue_The_Island_Hoping_Campaign = {
-		
 
-		icon = GFX_decision_usa_congress
-
-		allowed = {
-			original_tag = USA
-		}
-
-		available = {
-			647 = { CONTROLLER = { is_in_faction_with_allies = yes } }
-			646 = { CONTROLLER = { is_in_faction_with_allies = yes } }
-			648 = { CONTROLLER = { is_in_faction_with_allies = yes } }
-			has_global_flag = Start_The_Island_Hoping_Campaign
-
-		}
-
-		cost = 0
-		fire_only_once = yes
-		ai_will_do = {
-			factor = 200
-		}
-
-		visible = {
-			has_war_with = JAP
-		}
-
-		complete_effect = {
-			add_ideas = Lessons_From_The_Pacific_Campaign_2
-			remove_ideas = Lessons_From_The_Pacific_Campaign_1
-			set_global_flag = Continue_The_Island_Hoping_Campaign
-		}
-	}
 	
-	USA_Final_Preperations_For_Downfall = { 
-		
 
-		icon = GFX_decision_usa_congress
-
-		allowed = {
-			original_tag = USA
-		}
-
-		available = {
-			645	= { CONTROLLER = { is_in_faction_with_allies = yes } }
-			526 = { CONTROLLER = { is_in_faction_with_allies = yes } }
-			327	= { CONTROLLER = { is_in_faction_with_allies = yes } }
-			has_global_flag = Continue_The_Island_Hoping_Campaign
-		}
-
-		cost = 0
-		fire_only_once = yes
-		ai_will_do = {
-			factor = 200
-		}
-
-		visible = {
-			has_war_with = JAP
-		}
-
-		complete_effect = {
-			add_ideas = Lessons_From_The_Pacific_Campaign_3
-			remove_ideas = Lessons_From_The_Pacific_Campaign_2
-		}
-	}
 
 	USA_Pacific_Deployment = {
 		allowed = { original_tag = USA }
@@ -1189,4 +1098,103 @@ USA_congress_small_supporta = yes
 	}
 
 
+}
+
+gpt_island_hopping_campaign = {
+	USA_Start_The_Island_Hoping_Campaign = { 
+		
+
+		icon = GFX_decision_usa_congress
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			633 = { CONTROLLER = { is_in_faction_with_allies = yes } }
+			632 = { CONTROLLER = { is_in_faction_with_allies = yes } }
+			684 = { CONTROLLER = { is_in_faction_with_allies = yes } }
+		}
+
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 200
+		}
+
+		visible = {
+			has_war_with = JAP
+		}
+
+		complete_effect = {
+			add_ideas = Lessons_From_The_Pacific_Campaign_1
+			set_global_flag = Start_The_Island_Hoping_Campaign
+		}
+	}
+
+	USA_Continue_The_Island_Hoping_Campaign = {
+		
+
+		icon = GFX_decision_usa_congress
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			647 = { CONTROLLER = { is_in_faction_with_allies = yes } }
+			646 = { CONTROLLER = { is_in_faction_with_allies = yes } }
+			648 = { CONTROLLER = { is_in_faction_with_allies = yes } }
+			has_global_flag = Start_The_Island_Hoping_Campaign
+
+		}
+
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 200
+		}
+
+		visible = {
+			has_war_with = JAP
+		}
+
+		complete_effect = {
+			add_ideas = Lessons_From_The_Pacific_Campaign_2
+			remove_ideas = Lessons_From_The_Pacific_Campaign_1
+			set_global_flag = Continue_The_Island_Hoping_Campaign
+		}
+	}
+
+	USA_Final_Preperations_For_Downfall = { 
+		
+
+		icon = GFX_decision_usa_congress
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			645	= { CONTROLLER = { is_in_faction_with_allies = yes } }
+			526 = { CONTROLLER = { is_in_faction_with_allies = yes } }
+			327	= { CONTROLLER = { is_in_faction_with_allies = yes } }
+			has_global_flag = Continue_The_Island_Hoping_Campaign
+		}
+
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 200
+		}
+
+		visible = {
+			has_war_with = JAP
+		}
+
+		complete_effect = {
+			add_ideas = Lessons_From_The_Pacific_Campaign_3
+			remove_ideas = Lessons_From_The_Pacific_Campaign_2
+		}
+	}
 }
