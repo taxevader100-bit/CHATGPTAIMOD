@@ -1,0 +1,89 @@
+# Fleet calculator, modelled on the Horstorical and TFB naval calculators.
+scripted_gui = {
+	gpt_fleet_calculator_button_gui = {
+		context_type = player_context
+		window_name = "gpt_fleet_calculator_open_window"
+		parent_window_token = production_tab
+		visible = { is_ai = no }
+		ai_enabled = { always = no }
+
+		effects = {
+			gpt_fleet_calculator_open_click = {
+				if = {
+					limit = { has_country_flag = gpt_fleet_calculator_open }
+					clr_country_flag = gpt_fleet_calculator_open
+				}
+				else = {
+					set_country_flag = gpt_fleet_calculator_open
+					gpt_calc_update = yes
+				}
+			}
+		}
+	}
+
+	gpt_fleet_calculator_gui = {
+		context_type = player_context
+		window_name = "gpt_fleet_calculator_window"
+		dirty = gpt_calc_dirty
+		visible = { is_ai = no has_country_flag = gpt_fleet_calculator_open }
+		ai_enabled = { always = no }
+
+		triggers = {
+			gpt_calc_cv_minus_click_enabled = { check_variable = { gpt_calc_cv > 0 } }
+			gpt_calc_bb_minus_click_enabled = { check_variable = { gpt_calc_bb > 0 } }
+			gpt_calc_bc_minus_click_enabled = { check_variable = { gpt_calc_bc > 0 } }
+			gpt_calc_ca_minus_click_enabled = { check_variable = { gpt_calc_ca > 0 } }
+			gpt_calc_cl_minus_click_enabled = { check_variable = { gpt_calc_cl > 0 } }
+			gpt_calc_dd_minus_click_enabled = { check_variable = { gpt_calc_dd > 0 } }
+			gpt_calc_ss_minus_click_enabled = { check_variable = { gpt_calc_ss > 0 } }
+		}
+
+		effects = {
+			gpt_calc_close_click = { clr_country_flag = gpt_fleet_calculator_open }
+			gpt_calc_reset_click = { gpt_calc_reset = yes }
+			gpt_calc_load_click = { gpt_calc_load_largest_fleet = yes }
+			gpt_calc_cv_plus_click = { add_to_variable = { gpt_calc_cv = 1 } gpt_calc_update = yes }
+			gpt_calc_cv_minus_click = { subtract_from_variable = { gpt_calc_cv = 1 } gpt_calc_update = yes }
+			gpt_calc_cv_plus_control_click = { add_to_variable = { gpt_calc_cv = 5 } gpt_calc_update = yes }
+			gpt_calc_cv_minus_control_click = { subtract_from_variable = { gpt_calc_cv = 5 } gpt_calc_update = yes }
+			gpt_calc_cv_plus_shift_click = { add_to_variable = { gpt_calc_cv = 10 } gpt_calc_update = yes }
+			gpt_calc_cv_minus_shift_click = { subtract_from_variable = { gpt_calc_cv = 10 } gpt_calc_update = yes }
+			gpt_calc_bb_plus_click = { add_to_variable = { gpt_calc_bb = 1 } gpt_calc_update = yes }
+			gpt_calc_bb_minus_click = { subtract_from_variable = { gpt_calc_bb = 1 } gpt_calc_update = yes }
+			gpt_calc_bb_plus_control_click = { add_to_variable = { gpt_calc_bb = 5 } gpt_calc_update = yes }
+			gpt_calc_bb_minus_control_click = { subtract_from_variable = { gpt_calc_bb = 5 } gpt_calc_update = yes }
+			gpt_calc_bb_plus_shift_click = { add_to_variable = { gpt_calc_bb = 10 } gpt_calc_update = yes }
+			gpt_calc_bb_minus_shift_click = { subtract_from_variable = { gpt_calc_bb = 10 } gpt_calc_update = yes }
+			gpt_calc_bc_plus_click = { add_to_variable = { gpt_calc_bc = 1 } gpt_calc_update = yes }
+			gpt_calc_bc_minus_click = { subtract_from_variable = { gpt_calc_bc = 1 } gpt_calc_update = yes }
+			gpt_calc_bc_plus_control_click = { add_to_variable = { gpt_calc_bc = 5 } gpt_calc_update = yes }
+			gpt_calc_bc_minus_control_click = { subtract_from_variable = { gpt_calc_bc = 5 } gpt_calc_update = yes }
+			gpt_calc_bc_plus_shift_click = { add_to_variable = { gpt_calc_bc = 10 } gpt_calc_update = yes }
+			gpt_calc_bc_minus_shift_click = { subtract_from_variable = { gpt_calc_bc = 10 } gpt_calc_update = yes }
+			gpt_calc_ca_plus_click = { add_to_variable = { gpt_calc_ca = 1 } gpt_calc_update = yes }
+			gpt_calc_ca_minus_click = { subtract_from_variable = { gpt_calc_ca = 1 } gpt_calc_update = yes }
+			gpt_calc_ca_plus_control_click = { add_to_variable = { gpt_calc_ca = 5 } gpt_calc_update = yes }
+			gpt_calc_ca_minus_control_click = { subtract_from_variable = { gpt_calc_ca = 5 } gpt_calc_update = yes }
+			gpt_calc_ca_plus_shift_click = { add_to_variable = { gpt_calc_ca = 10 } gpt_calc_update = yes }
+			gpt_calc_ca_minus_shift_click = { subtract_from_variable = { gpt_calc_ca = 10 } gpt_calc_update = yes }
+			gpt_calc_cl_plus_click = { add_to_variable = { gpt_calc_cl = 1 } gpt_calc_update = yes }
+			gpt_calc_cl_minus_click = { subtract_from_variable = { gpt_calc_cl = 1 } gpt_calc_update = yes }
+			gpt_calc_cl_plus_control_click = { add_to_variable = { gpt_calc_cl = 5 } gpt_calc_update = yes }
+			gpt_calc_cl_minus_control_click = { subtract_from_variable = { gpt_calc_cl = 5 } gpt_calc_update = yes }
+			gpt_calc_cl_plus_shift_click = { add_to_variable = { gpt_calc_cl = 10 } gpt_calc_update = yes }
+			gpt_calc_cl_minus_shift_click = { subtract_from_variable = { gpt_calc_cl = 10 } gpt_calc_update = yes }
+			gpt_calc_dd_plus_click = { add_to_variable = { gpt_calc_dd = 1 } gpt_calc_update = yes }
+			gpt_calc_dd_minus_click = { subtract_from_variable = { gpt_calc_dd = 1 } gpt_calc_update = yes }
+			gpt_calc_dd_plus_control_click = { add_to_variable = { gpt_calc_dd = 5 } gpt_calc_update = yes }
+			gpt_calc_dd_minus_control_click = { subtract_from_variable = { gpt_calc_dd = 5 } gpt_calc_update = yes }
+			gpt_calc_dd_plus_shift_click = { add_to_variable = { gpt_calc_dd = 10 } gpt_calc_update = yes }
+			gpt_calc_dd_minus_shift_click = { subtract_from_variable = { gpt_calc_dd = 10 } gpt_calc_update = yes }
+			gpt_calc_ss_plus_click = { add_to_variable = { gpt_calc_ss = 1 } gpt_calc_update = yes }
+			gpt_calc_ss_minus_click = { subtract_from_variable = { gpt_calc_ss = 1 } gpt_calc_update = yes }
+			gpt_calc_ss_plus_control_click = { add_to_variable = { gpt_calc_ss = 5 } gpt_calc_update = yes }
+			gpt_calc_ss_minus_control_click = { subtract_from_variable = { gpt_calc_ss = 5 } gpt_calc_update = yes }
+			gpt_calc_ss_plus_shift_click = { add_to_variable = { gpt_calc_ss = 10 } gpt_calc_update = yes }
+			gpt_calc_ss_minus_shift_click = { subtract_from_variable = { gpt_calc_ss = 10 } gpt_calc_update = yes }
+		}
+	}
+}

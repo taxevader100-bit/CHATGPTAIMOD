@@ -501,11 +501,15 @@ ideas = {
 			}
 
 			allowed_civil_war = {
-				has_character = ITA_italo_balbo
+				has_country_leader = { character = ITA_italo_balbo ruling_only = yes }
+			}
+
+			cancel = {
+				NOT = { has_country_leader = { character = ITA_italo_balbo ruling_only = yes } }
 			}
 	
 			research_bonus = {
-				air_equipment = 0.05
+				air_equipment = 0.10
 			}
 		}
 		}
@@ -755,24 +759,6 @@ ideas = {
 			}
 		}
 		
-		ITA_dino_grandi = {
-			
-			
-			allowed = {
-				original_tag = "ITA"
-			}
-
-			picture = generic_political_advisor_europe_3
-						
-			traits = { smooth_talking_charmer }
-	
-			on_add = {				
-			}
-				
-			ai_will_do = {
-				factor = 1
-			}
-		}
 			
 		ITA_serafino_mazzolini = {
 			
@@ -1001,24 +987,7 @@ ideas = {
 		}	
 	}
 	air_chief = {
-		
-		
-		italo_balbo = {
-			
-			
-			allowed = {
-				original_tag = ITA
-			}
-			
-
-			
-			traits = { air_chief_all_weather_2 }
-			
-			ai_will_do = {
-				factor = 1
-			}
-		}
-		
+		# Balbo's air chief role is defined on ITA_italo_balbo.
 		# rino_corso_fougier = {
 			
 			
@@ -2325,6 +2294,35 @@ ideas = {
 			modifier = {
 				drift_defence_factor = -0.025
 				political_power_gain = -0.025
+			}
+		}
+
+		ITA_divino_duce_1 = {
+			picture = generic_fascism_rising
+			removal_cost = -1
+			allowed = { original_tag = ITA }
+			allowed_civil_war = { always = no }
+			modifier = {
+				conscription_factor = 0.10
+				command_power_gain_mult = 0.05
+				drift_defence_factor = 0.10
+				army_org_factor = 0.05
+			}
+		}
+
+		ITA_divino_duce_2 = {
+			picture = generic_fascism_rising
+			removal_cost = -1
+			allowed = { original_tag = ITA }
+			allowed_civil_war = { always = no }
+			modifier = {
+				conscription_factor = 0.10
+				command_power_gain_mult = 0.05
+				drift_defence_factor = 0.10
+				army_org_factor = 0.05
+				army_core_defence_factor = 0.05
+				army_core_attack_factor = 0.05
+				offensive_war_stability_factor = 0.10
 			}
 		}
 

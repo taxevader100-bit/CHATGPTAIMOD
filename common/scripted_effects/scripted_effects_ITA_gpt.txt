@@ -8,6 +8,59 @@ ITA_initiate_balance_of_power_effect = {
 	}
 }
 
+gpt_ITA_depose_mussolini = {
+	# Recruit only on this branch, so the starting fascist leadership is unchanged.
+	recruit_character = ITA_grand_council
+	promote_character = ITA_grand_council
+	retire_character = ITA_benito_mussolini
+	add_power_balance_value = {
+		id = ITA_power_balance
+		value = -0.10
+	}
+}
+
+gpt_ITA_promote_grandi = {
+	custom_effect_tooltip = ITA_remove_grandi_as_advisor_tt
+	ITA_dino_grandi = { remove_advisor_role = { slot = political_advisor } }
+	add_country_leader_role = {
+		character = ITA_dino_grandi
+		promote_leader = yes
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			traits = { silver_tongue_no_lar }
+		}
+	}
+	set_power_balance = {
+		id = ITA_power_balance
+		right_side = ITA_grandi_side
+	}
+	ITA_bop_medium_increase_effect = yes
+}
+
+gpt_ITA_promote_balbo = {
+	ITA_italo_balbo = {
+		remove_advisor_role = { slot = air_chief }
+		remove_unit_leader_role = yes
+	}
+	add_country_leader_role = {
+		character = ITA_italo_balbo
+		promote_leader = yes
+		country_leader = {
+			ideology = fascism_ideology
+			expire = "1965.1.1.1"
+			traits = { aviation_hero }
+		}
+	}
+	hidden_effect = { add_ideas = ITA_italo_balbo_traits }
+	# Switch sides after promotion: the low-control range checks its leader on entry.
+	set_power_balance = {
+		id = ITA_power_balance
+		right_side = ITA_balbo_side
+	}
+	ITA_bop_medium_increase_effect = yes
+}
+
 ITA_bop_medium_increase_effect = {
 	add_power_balance_value = {
 		id = ITA_power_balance

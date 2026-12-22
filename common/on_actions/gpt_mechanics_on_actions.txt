@@ -477,28 +477,6 @@ on_actions = {
         }
     }
 
-	# === From factionspy_on_actions.txt ===
-	on_monthly_GER = {
-		effect = {
-			JAP = {
-				share_intel_with_allies = yes
-			}
-			if = {
-				limit = { country_exists = MIN }
-				MIN = {
-					share_intel_with_allies = yes
-				}
-			}
-		}
-	}
-	on_monthly_ENG = {
-		effect = {
-			SOV = {
-				share_intel_with_allies = yes
-			}
-		}
-	}
-
 	# === From horsttool_on_actions.txt ===
 	on_startup = {
 		effect = {
@@ -585,61 +563,44 @@ on_actions = {
 		}
 	}
 
-	# === From island_mechanic.txt ===
-
-on_state_control_changed = {
+	# === Island hopping campaign ===
+	# Guam, Midway, Wake, Hawaii, Palau, Iwo Jima, Saipan and Okinawa carry JAP_controls or USA_controls.
+	# Any member of either side moves the ladder, not just Japan and the USA themselves.
+	on_startup = {
 		effect = {
-			if = {
-				limit = {
-					FROM = { tag = JAP }
-					ROOT = { 
-						OR = { 
-							is_in_faction_with = USA 
-							tag = USA
-						} 
-					}
-					FROM.FROM = {
-						has_state_flag = JAP_controls
-					}
-				}
-				FROM.FROM = {  
-				 	set_state_flag = USA_controls
-				 	clr_state_flag = JAP_controls
-				}
-			 	USA = { 
-			 		USA_island_hopping_level_up = yes
-			 	}
-		 		JAP = {
-		 			JAP_island_hopping_level_down = yes 
-		 		}
-			}
+			set_variable = { global.gpt_islands_allies = 4 }
+			set_variable = { global.gpt_islands_axis = 4 }
 		}
 	}
 	on_state_control_changed = {
 		effect = {
 			if = {
 				limit = {
-					FROM = { 
-					    OR = { 
-							is_in_faction_with = USA 
-							tag = USA
-						}
-					}
-					ROOT = { tag = JAP }
-					FROM.FROM = {
-						has_state_flag = USA_controls
-					}
+					FROM.FROM = { has_state_flag = JAP_controls }
+					ROOT = { OR = { tag = USA is_subject_of = USA is_in_faction_with = USA tag = ENG is_subject_of = ENG is_in_faction_with = ENG } }
 				}
-				FROM.FROM = { 
-				 	set_state_flag = JAP_controls 
-				 	clr_state_flag = USA_controls 
+				FROM.FROM = {
+					set_state_flag = USA_controls
+					clr_state_flag = JAP_controls
 				}
-		 		if = { limit = { original_tag = JAP } 
-		 			JAP_island_hopping_level_up = yes 
-		 		}
-		 		USA = {
-					USA_island_hopping_level_down = yes
-		 		} 
+				add_to_variable = { global.gpt_islands_allies = 1 }
+				subtract_from_variable = { global.gpt_islands_axis = 1 }
+				USA = { USA_island_hopping_level_up = yes }
+				JAP = { JAP_island_hopping_level_down = yes }
+			}
+			else_if = {
+				limit = {
+					FROM.FROM = { has_state_flag = USA_controls }
+					ROOT = { OR = { tag = JAP is_subject_of = JAP is_in_faction_with = JAP tag = GER is_in_faction_with = GER } }
+				}
+				FROM.FROM = {
+					set_state_flag = JAP_controls
+					clr_state_flag = USA_controls
+				}
+				add_to_variable = { global.gpt_islands_axis = 1 }
+				subtract_from_variable = { global.gpt_islands_allies = 1 }
+				JAP = { JAP_island_hopping_level_up = yes }
+				USA = { USA_island_hopping_level_down = yes }
 			}
 		}
 	}

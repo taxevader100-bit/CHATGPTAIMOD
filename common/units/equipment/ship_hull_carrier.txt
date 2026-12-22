@@ -117,15 +117,15 @@ equipments = {
 		armor_value = 0
 
 		
-		surface_detection = 20
+		surface_detection = 26
 		sub_detection = 5
 		surface_visibility = 30
-		naval_speed = 31
+		naval_speed = 26
 		reliability = 0.70
 		
 		naval_range = 3000
 		
-		max_strength = 500
+		max_strength = 375
 		
 
 		fuel_consumption = 87
@@ -133,7 +133,7 @@ equipments = {
 		# (Describes combat behaviour - hidden stat)
 		offensive_weapons = no
 		
-		build_cost_ic = 2450
+		build_cost_ic = 2400
 		resources = {
 			steel = 5
 			chromium = 1
@@ -150,8 +150,16 @@ equipments = {
 		archetype = ship_hull_carrier
 		priority = 1000
 		
+		module_count_limit = {
+			category = ship_deck_space
+			count < 7
+		}
+		module_count_limit = {
+			category = ship_secondaries
+			count < 3
+		}
 		module_slots = inherit
-		naval_speed = 31.13
+		naval_speed = 26
 
 		default_modules = {
 			fixed_ship_engine_slot = carrier_ship_engine_2
@@ -159,12 +167,20 @@ equipments = {
 	}
 
 	ship_hull_carrier_2 = {
-		naval_dominance_factor = 325 # 1.20 port: value from vanilla
+		naval_dominance_factor = 300 # 1.20 port: value from vanilla
 		year = 1940
 		visual_level = 1
 		archetype = ship_hull_carrier
 		priority = 1000
 		parent = ship_hull_carrier_1
+		module_count_limit = {
+			category = ship_deck_space
+			count < 9
+		}
+		module_count_limit = {
+			category = ship_secondaries
+			count < 3
+		}
 		module_slots = {
 			fixed_ship_deck_slot_1 = inherit
 			fixed_ship_deck_slot_2 = inherit
@@ -229,9 +245,9 @@ equipments = {
 			fixed_ship_engine_slot = carrier_ship_engine_3
 		}
 		naval_range = 4000
-		naval_speed = 31.25	
+		naval_speed = 26	
 		reliability = 0.75
-		max_strength = 650
+		max_strength = 487.5
 		
 
 
@@ -250,6 +266,14 @@ equipments = {
 		archetype = ship_hull_carrier
 		priority = 1000
 		parent = ship_hull_carrier_2
+		module_count_limit = {
+			category = ship_deck_space
+			count < 11
+		}
+		module_count_limit = {
+			category = ship_secondaries
+			count < 4
+		}
 		module_slots = {
 			fixed_ship_deck_slot_1 = inherit
 			fixed_ship_deck_slot_2 = inherit
@@ -327,13 +351,13 @@ equipments = {
 		}
 		
 		naval_range = 5000
-		naval_speed = 31.36	
+		naval_speed = 26	
 		reliability = 0.8
-		max_strength = 700
+		max_strength = 525
 		
 
 
-		build_cost_ic = 3250
+		build_cost_ic = 2800
 		resources = {
 			steel = 5
 			chromium = 2
@@ -389,11 +413,11 @@ equipments = {
 		}
 		naval_range = 4000
 		reliability = 0.65
-		max_strength = 650
-		naval_speed = 23
+		max_strength = 487.5
+		naval_speed = 24
 
 
-		build_cost_ic = 2700
+		build_cost_ic = 2400
 		resources = {
 			steel = 3
 			chromium = 1
@@ -430,13 +454,13 @@ equipments = {
 		}
 		naval_range = 4000
 		
-		max_strength = 250
+		max_strength = 187.5
 
-		surface_visibility = 15
+		surface_visibility = 30
 		
 		reliability = 0.65
-		naval_speed = 26
-		build_cost_ic = 2000
+		naval_speed = 28
+		build_cost_ic = 2100
 		resources = {
 			steel = 3
 		}
@@ -501,7 +525,7 @@ equipments = {
 		lg_attack = 0
 		
 		torpedo_attack = 0
-		carrier_size = 3
+		carrier_size = 4
 		
 		anti_air_attack = 0
 		
@@ -516,7 +540,7 @@ equipments = {
 		
 		naval_range = 3000
 		
-		max_strength = 250
+		max_strength = 375
 		
 
 		fuel_consumption = 87
@@ -589,7 +613,7 @@ equipments = {
 		lg_armor_piercing = 0
 		lg_attack = 0
 		torpedo_attack = 0
-		carrier_size = 8
+		carrier_size = 6
 		
 		anti_air_attack = 2
 		
@@ -604,7 +628,7 @@ equipments = {
 
 		naval_range = 4000
 		
-		max_strength = 325
+		max_strength = 487.5
 		
 
 
@@ -635,7 +659,7 @@ equipments = {
 		lg_armor_piercing = 0
 		lg_attack = 0
 		torpedo_attack = 0
-		carrier_size = 5
+		carrier_size = 8
 		
 		anti_air_attack = 8
 		
@@ -650,7 +674,7 @@ equipments = {
 
 		naval_range = 5000
 		
-		max_strength = 350
+		max_strength = 525
 		
 
 
@@ -681,7 +705,7 @@ equipments = {
 		lg_armor_piercing = 0
 		lg_attack = 0
 		torpedo_attack = 0
-		carrier_size = 13
+		carrier_size = 10
 		
 		anti_air_attack = 10
 		
@@ -696,7 +720,7 @@ equipments = {
 
 		naval_range = 6000
 		
-		max_strength = 400
+		max_strength = 600
 		
 
 
@@ -820,7 +844,7 @@ equipments = {
 
 		naval_range = 8000
 
-		max_strength = 475
+		max_strength = 712.5
 		fuel_consumption = 94
 
 
@@ -929,7 +953,7 @@ equipments = {
 
 		naval_range = 7000
 		reliability = 0.8
-		max_strength = 350
+		max_strength = 525
 
 		build_cost_ic = 4500
 		surface_visibility = 40

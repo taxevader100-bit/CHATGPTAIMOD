@@ -1,0 +1,167 @@
+# Fleet command limit, adapted from Their Finest Bruh (TFB).
+# Every admiral can command 150 points of ships without a penalty:
+# destroyers and submarines 1, cruisers 2, battleships and battlecruisers 6, carriers 8.
+# An admiral above 150 costs the country 1% per point above 145. Several overloaded admirals add up.
+# The limit and the fleet calculator share these two effects.
+
+# Turns the ship counts gpt_n_* into command points: gpt_fc_used.
+gpt_fleet_points_from_counts = {
+	set_temp_variable = { gpt_fc_used = gpt_n_dd }
+	add_to_temp_variable = { gpt_fc_used = gpt_n_ss }
+
+	set_temp_variable = { gpt_fc_part = gpt_n_cl }
+	add_to_temp_variable = { gpt_fc_part = gpt_n_ca }
+	multiply_temp_variable = { gpt_fc_part = 2 }
+	add_to_temp_variable = { gpt_fc_used = gpt_fc_part }
+
+	set_temp_variable = { gpt_fc_part = gpt_n_bb }
+	add_to_temp_variable = { gpt_fc_part = gpt_n_bc }
+	multiply_temp_variable = { gpt_fc_part = 6 }
+	add_to_temp_variable = { gpt_fc_used = gpt_fc_part }
+
+	set_temp_variable = { gpt_fc_part = gpt_n_cv }
+	multiply_temp_variable = { gpt_fc_part = 8 }
+	add_to_temp_variable = { gpt_fc_used = gpt_fc_part }
+}
+
+# Turns command points gpt_fc_used into that fleet's penalty: gpt_fc_fleet_penalty (0 or negative).
+gpt_fleet_penalty_from_points = {
+	set_temp_variable = { gpt_fc_fleet_penalty = 0 }
+	if = {
+		limit = { check_variable = { gpt_fc_used > 150 } }
+		set_temp_variable = { gpt_fc_fleet_penalty = gpt_fc_used }
+		subtract_from_temp_variable = { gpt_fc_fleet_penalty = 145 }
+		multiply_temp_variable = { gpt_fc_fleet_penalty = -0.01 }
+	}
+}
+
+# Navy leader scope: counts the admiral's ships into gpt_n_*.
+gpt_count_admiral_ships = {
+	set_temp_variable = { gpt_n_cv = num_ships_with_type@carrier }
+	set_temp_variable = { gpt_n_bb = num_ships_with_type@battleship }
+	set_temp_variable = { gpt_n_bc = num_ships_with_type@battle_cruiser }
+	set_temp_variable = { gpt_n_ca = num_ships_with_type@heavy_cruiser }
+	set_temp_variable = { gpt_n_cl = num_ships_with_type@light_cruiser }
+	set_temp_variable = { gpt_n_dd = num_ships_with_type@destroyer }
+	set_temp_variable = { gpt_n_ss = num_ships_with_type@submarine }
+}
+
+gpt_update_fleet_cap = {
+	set_temp_variable = { gpt_fc_highest = 0 }
+	set_temp_variable = { gpt_fc_penalty = 0 }
+	every_navy_leader = {
+		gpt_count_admiral_ships = yes
+		gpt_fleet_points_from_counts = yes
+		gpt_fleet_penalty_from_points = yes
+		if = {
+			limit = { check_variable = { gpt_fc_used > gpt_fc_highest } }
+			set_temp_variable = { gpt_fc_highest = gpt_fc_used }
+		}
+		add_to_temp_variable = { gpt_fc_penalty = gpt_fc_fleet_penalty }
+	}
+	clamp_temp_variable = { var = gpt_fc_penalty min = -0.95 max = 0 }
+	set_variable = { gpt_fleet_cap_highest = gpt_fc_highest }
+	set_variable = { gpt_fleet_cap_penalty = gpt_fc_penalty }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = gpt_fleet_cap } } }
+		add_dynamic_modifier = { modifier = gpt_fleet_cap }
+	}
+}
+
+# === Fleet calculator ===
+gpt_calc_update = {
+	clamp_variable = { var = gpt_calc_cv min = 0 max = 300 }
+	set_temp_variable = { gpt_n_cv = gpt_calc_cv }
+	clamp_variable = { var = gpt_calc_bb min = 0 max = 300 }
+	set_temp_variable = { gpt_n_bb = gpt_calc_bb }
+	clamp_variable = { var = gpt_calc_bc min = 0 max = 300 }
+	set_temp_variable = { gpt_n_bc = gpt_calc_bc }
+	clamp_variable = { var = gpt_calc_ca min = 0 max = 300 }
+	set_temp_variable = { gpt_n_ca = gpt_calc_ca }
+	clamp_variable = { var = gpt_calc_cl min = 0 max = 300 }
+	set_temp_variable = { gpt_n_cl = gpt_calc_cl }
+	clamp_variable = { var = gpt_calc_dd min = 0 max = 300 }
+	set_temp_variable = { gpt_n_dd = gpt_calc_dd }
+	clamp_variable = { var = gpt_calc_ss min = 0 max = 300 }
+	set_temp_variable = { gpt_n_ss = gpt_calc_ss }
+	gpt_fleet_points_from_counts = yes
+	gpt_fleet_penalty_from_points = yes
+	clamp_temp_variable = { var = gpt_fc_fleet_penalty min = -0.95 max = 0 }
+	multiply_temp_variable = { gpt_fc_fleet_penalty = 100 }
+	set_variable = { gpt_calc_cv_points = gpt_calc_cv }
+	multiply_variable = { gpt_calc_cv_points = 8 }
+	set_variable = { gpt_calc_bb_points = gpt_calc_bb }
+	multiply_variable = { gpt_calc_bb_points = 6 }
+	set_variable = { gpt_calc_bc_points = gpt_calc_bc }
+	multiply_variable = { gpt_calc_bc_points = 6 }
+	set_variable = { gpt_calc_ca_points = gpt_calc_ca }
+	multiply_variable = { gpt_calc_ca_points = 2 }
+	set_variable = { gpt_calc_cl_points = gpt_calc_cl }
+	multiply_variable = { gpt_calc_cl_points = 2 }
+	set_variable = { gpt_calc_dd_points = gpt_calc_dd }
+	set_variable = { gpt_calc_ss_points = gpt_calc_ss }
+	set_variable = { gpt_calc_points = gpt_fc_used }
+	set_variable = { gpt_calc_penalty = gpt_fc_fleet_penalty }
+
+	set_variable = { gpt_calc_heavies = gpt_calc_bb }
+	add_to_variable = { gpt_calc_heavies = gpt_calc_bc }
+	add_to_variable = { gpt_calc_heavies = gpt_calc_ca }
+	set_variable = { gpt_calc_screens = gpt_calc_cl }
+	add_to_variable = { gpt_calc_screens = gpt_calc_dd }
+	# Full screening: 3 screens for every capital ship and carrier, 1 capital ship for every carrier.
+	set_variable = { gpt_calc_screens_needed = gpt_calc_heavies }
+	add_to_variable = { gpt_calc_screens_needed = gpt_calc_cv }
+	multiply_variable = { gpt_calc_screens_needed = 3 }
+
+	set_variable = { gpt_calc_ships = gpt_calc_heavies }
+	add_to_variable = { gpt_calc_ships = gpt_calc_cv }
+	add_to_variable = { gpt_calc_ships = gpt_calc_screens }
+	add_to_variable = { gpt_calc_ships = gpt_calc_ss }
+	add_to_variable = { gpt_calc_dirty = 1 }
+}
+
+gpt_calc_reset = {
+	set_variable = { gpt_calc_cv = 0 }
+	set_variable = { gpt_calc_bb = 0 }
+	set_variable = { gpt_calc_bc = 0 }
+	set_variable = { gpt_calc_ca = 0 }
+	set_variable = { gpt_calc_cl = 0 }
+	set_variable = { gpt_calc_dd = 0 }
+	set_variable = { gpt_calc_ss = 0 }
+	gpt_calc_update = yes
+}
+
+# Loads the admiral who uses the most command points.
+gpt_calc_load_largest_fleet = {
+	set_temp_variable = { gpt_best = 0 }
+	set_temp_variable = { gpt_b_cv = 0 }
+	set_temp_variable = { gpt_b_bb = 0 }
+	set_temp_variable = { gpt_b_bc = 0 }
+	set_temp_variable = { gpt_b_ca = 0 }
+	set_temp_variable = { gpt_b_cl = 0 }
+	set_temp_variable = { gpt_b_dd = 0 }
+	set_temp_variable = { gpt_b_ss = 0 }
+	every_navy_leader = {
+		gpt_count_admiral_ships = yes
+		gpt_fleet_points_from_counts = yes
+		if = {
+			limit = { check_variable = { gpt_fc_used > gpt_best } }
+			set_temp_variable = { gpt_best = gpt_fc_used }
+			set_temp_variable = { gpt_b_cv = gpt_n_cv }
+			set_temp_variable = { gpt_b_bb = gpt_n_bb }
+			set_temp_variable = { gpt_b_bc = gpt_n_bc }
+			set_temp_variable = { gpt_b_ca = gpt_n_ca }
+			set_temp_variable = { gpt_b_cl = gpt_n_cl }
+			set_temp_variable = { gpt_b_dd = gpt_n_dd }
+			set_temp_variable = { gpt_b_ss = gpt_n_ss }
+		}
+	}
+	set_variable = { gpt_calc_cv = gpt_b_cv }
+	set_variable = { gpt_calc_bb = gpt_b_bb }
+	set_variable = { gpt_calc_bc = gpt_b_bc }
+	set_variable = { gpt_calc_ca = gpt_b_ca }
+	set_variable = { gpt_calc_cl = gpt_b_cl }
+	set_variable = { gpt_calc_dd = gpt_b_dd }
+	set_variable = { gpt_calc_ss = gpt_b_ss }
+	gpt_calc_update = yes
+}

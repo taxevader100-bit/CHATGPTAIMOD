@@ -1630,19 +1630,8 @@ focus_tree = {
 			OR = {
 				NOT = { country_exists = CHI }
 				CHI = { has_capitulated = yes }
-				AND = {
-					OR = {
-						date > 1940.1.1
-						CHI = { surrender_progress > 0.5 }
-					}
-					custom_trigger_tooltip = {
-						tooltip = JAP_china_timer_tt
-						has_country_flag = {
-							flag = JAP_china_timer
-							days > 540
-						}
-					}
-				}
+				date > 1940.1.1
+				CHI = { surrender_progress > 0.5 }
 			}
 		}
 

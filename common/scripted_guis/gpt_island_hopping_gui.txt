@@ -1,0 +1,19 @@
+# Pacific map adapted from Their Finest Bruh (TFB). An overlay shows an island that changed hands.
+scripted_gui = {
+	gpt_island_hopping_ui = {
+		context_type = decision_category
+		window_name = "gpt_island_hopping_window"
+		visible = { is_ai = no }
+		triggers = {
+			gpt_island_GUAM_visible = { 638 = { has_state_flag = JAP_controls } }
+			gpt_island_MIDWAY_visible = { 631 = { has_state_flag = JAP_controls } }
+			gpt_island_WAKE_ISLAND_visible = { 632 = { has_state_flag = JAP_controls } }
+			gpt_island_HAWAII_visible = { 629 = { has_state_flag = JAP_controls } }
+			gpt_island_PALAU_visible = { 647 = { has_state_flag = USA_controls } }
+			gpt_island_IWO_JIMA_visible = { 645 = { has_state_flag = USA_controls } }
+			gpt_island_SAIPAN_visible = { 646 = { has_state_flag = USA_controls } }
+			gpt_island_OKINAWA_visible = { 526 = { has_state_flag = USA_controls } }
+		}
+		ai_enabled = { always = no }
+	}
+}
