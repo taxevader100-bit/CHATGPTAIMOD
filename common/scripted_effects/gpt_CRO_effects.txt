@@ -733,3 +733,41 @@ CRO_berlin_sulks = {
 	}
 	CRO_zagreb_medium = yes
 }
+
+# Checked every week: however Croatia got its land, the valley goes to Italy and the factories come home.
+CRO_leave_the_valley = {
+	if = {
+		limit = {
+			owns_state = 109
+			owns_state = 921
+			country_exists = ITA
+			NOT = {
+				has_war_with = ITA
+			}
+		}
+		set_capital = {
+			state = 109
+		}
+		109 = {
+			add_core_of = CRO
+		}
+		if = {
+			limit = {
+				921 = {
+					controller = {
+						has_war_with = ITA
+					}
+				}
+			}
+			921 = {
+				set_state_owner_to = ITA
+			}
+		}
+		else = {
+			ITA = {
+				transfer_state = 921
+			}
+		}
+		CRO_island_goes_home = yes
+	}
+}
