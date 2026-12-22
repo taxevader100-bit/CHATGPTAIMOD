@@ -5,21 +5,34 @@ GRE_ensure_war_template = {
 	if = {
 		limit = {
 			NOT = {
-				has_template = "Trigonikó Pezikoú"
+				has_template = "Merarchía Pezikoú"
 			}
 		}
 		division_template = {
-			name = "Trigonikó Pezikoú"
+			name = "Merarchía Pezikoú"
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 0 y = 4 }
 				infantry = { x = 1 y = 0 }
 				infantry = { x = 1 y = 1 }
 				infantry = { x = 1 y = 2 }
+				infantry = { x = 1 y = 3 }
+				infantry = { x = 1 y = 4 }
 				infantry = { x = 2 y = 0 }
 				infantry = { x = 2 y = 1 }
 				infantry = { x = 2 y = 2 }
+				infantry = { x = 2 y = 3 }
+				artillery_brigade = { x = 2 y = 4 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -28,22 +41,31 @@ YUG_ensure_war_template = {
 	if = {
 		limit = {
 			NOT = {
-				has_template = "Pesadijska Divizija"
+				has_template = "Ratna Divizija"
 			}
 		}
 		division_template = {
-			name = "Pesadijska Divizija"
+			name = "Ratna Divizija"
 			division_names_group = YUG_INF_01
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 0 y = 4 }
 				infantry = { x = 1 y = 0 }
 				infantry = { x = 1 y = 1 }
 				infantry = { x = 1 y = 2 }
+				infantry = { x = 1 y = 3 }
+				infantry = { x = 1 y = 4 }
 				infantry = { x = 2 y = 0 }
 				infantry = { x = 2 y = 1 }
 				infantry = { x = 2 y = 2 }
+				infantry = { x = 2 y = 3 }
+				artillery_brigade = { x = 2 y = 4 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
@@ -87,25 +109,30 @@ ITA_start_greek_war = {
 				amount = 12000
 				producer = GRE
 			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 600
+				producer = GRE
+			}
 			GRE_ensure_war_template = yes
 		}
 		185 = {
 			create_unit = {
-				division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				division = "division_template = \"Merarchía Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
 				owner = GRE
 				count = 6
 			}
 		}
 		731 = {
 			create_unit = {
-				division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				division = "division_template = \"Merarchía Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
 				owner = GRE
 				count = 6
 			}
 		}
 		47 = {
 			create_unit = {
-				division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				division = "division_template = \"Merarchía Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
 				owner = GRE
 				count = 6
 			}
@@ -152,39 +179,44 @@ ITA_start_yugoslav_war = {
 				amount = 16000
 				producer = YUG
 			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 800
+				producer = YUG
+			}
 			YUG_ensure_war_template = yes
 		}
 		109 = {
 			create_unit = {
-				division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				division = "division_template = \"Ratna Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
 				owner = YUG
 				count = 6
 			}
 		}
 		103 = {
 			create_unit = {
-				division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				division = "division_template = \"Ratna Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
 				owner = YUG
 				count = 4
 			}
 		}
 		105 = {
 			create_unit = {
-				division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				division = "division_template = \"Ratna Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
 				owner = YUG
 				count = 4
 			}
 		}
 		107 = {
 			create_unit = {
-				division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				division = "division_template = \"Ratna Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
 				owner = YUG
 				count = 6
 			}
 		}
 		106 = {
 			create_unit = {
-				division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				division = "division_template = \"Ratna Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
 				owner = YUG
 				count = 4
 			}
@@ -364,28 +396,28 @@ ITA_partition_yugoslavia = {
 		109 = {
 			add_core_of = CRO
 		}
-		# Rhodes goes back to Italy. An enemy who holds it keeps control.
+		# Val Trompia goes back to Italy. An enemy who holds it keeps control.
 		if = {
 			limit = {
-				164 = {
+				921 = {
 					is_owned_by = CRO
 				}
 			}
 			if = {
 				limit = {
-					164 = {
+					921 = {
 						controller = {
 							has_war_with = ITA
 						}
 					}
 				}
-				164 = {
+				921 = {
 					set_state_owner_to = ITA
 				}
 			}
 			else = {
 				ITA = {
-					transfer_state = 164
+					transfer_state = 921
 				}
 			}
 		}

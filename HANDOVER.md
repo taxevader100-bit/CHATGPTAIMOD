@@ -95,11 +95,15 @@ Every large chapter opens with one decision. Japan has six:
 | Where does the war start? | Pearl Harbor, Luzon, the oil |
 | What comes after victory? | Midway, Australia, India, dig in |
 
-Italy has the same for army, navy, air, strategy, economy and empire. Croatia has it for the island economy, the exile army and the fork between Berlin and Zagreb, with letters from Berlin that ask for men and rifles.
+Italy has the same for army, navy, air, strategy, economy and empire. Croatia has it for the camp economy, the exile army and the fork between Berlin and Zagreb, with letters from Berlin that ask for men and rifles.
 
 The USA is the exception: the owner had the choices in its army, navy and air chapters **removed**, along with the artillery path. Everything there can be taken in one game, so the spirits end lower (about +10% in each speciality). Its choices are political, plus Germany or Japan first and Bataan. Timed attack bonuses for each historical campaign were tried and **removed at his request: too railroaded**. Do not add them again. The army spirits can be finished before the war (1938 to 1940).
 
 Canada is the tank nation of the Allies: medium tanks (The Ram) or heavy tanks (The Churchill), volunteers or conscription, London or Washington, France or Italy. The owner found its first military numbers too high, so keep its spirits at about +5% each.
+
+**Croatia starts inland**, in state 921, Val Trompia (one tile, `11568`, cut out of Lombardy). The owner did not want it on Rhodes. The valley returns to Italy when Yugoslavia falls, and the factories go home. Some ids still say `island` or `lindos`. Its old fleet now belongs to Italy at Rhodes.
+
+**A new state needs** its own file in `history/states`, lines in `map/buildings.txt` for every building type, and lines in `map/airports.txt` and `map/rocketsites.txt`. State numbers may not have gaps.
 
 **Minors get no navy, no air force and no special forces** in focuses, decisions, spirits or events. The starting fleets of Croatia and Canada were left alone.
 
