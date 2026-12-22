@@ -125,7 +125,7 @@ USA and Japan only. It shows who holds the islands. Germany and the Soviets do n
 
 ## 5. Germany
 
-**Today:** 74 focuses in `focus_GER_gpt.txt`, plus the shared Axis branch (`AXIS_cum`), which other nations use too. No balance of power. Two focus rewards still give stability.
+**Today:** 103 focuses in `focus_GER_gpt.txt`, plus the shared Axis branch (`AXIS_cum`), which other nations use too. No balance of power. Two focus rewards still give stability.
 
 **Watch out for:**
 - Barbarossa already gives timed spirits to Germany and its allies (`GER_barbarossa`, 160 days) and starts missions for Moscow, Kiev and Leningrad. Decide whether the War Room replaces or adds to them, or the attack bonuses stack.
@@ -139,7 +139,7 @@ USA and Japan only. It shows who holds the islands. Germany and the Soviets do n
 
 ## 6. The Soviet Union
 
-**Today:** 150 focuses in `focus_SOV_gpt.txt`, and a second tree in `focus_SOV_post_cap_gpt.txt`. No balance of power. Fourteen focus rewards still give stability.
+**Today:** 151 focuses in `focus_SOV_gpt.txt`, and a second tree in `focus_SOV_post_cap_gpt.txt`. No balance of power. Fourteen focus rewards still give stability.
 
 **Watch out for:**
 - It already has working systems: the paranoia system, propaganda campaigns, industry relocation and the Great Patriotic War decisions. Build on them. A second system doing the same job would confuse players.
@@ -174,6 +174,7 @@ USA and Japan only. It shows who holds the islands. Germany and the Soviets do n
 ## 9. Open questions for the owner
 
 - Should the USA's baseball game go, now that literal games are out?
+- The USA tree still has three stability rewards. Replace them too?
 - Are the lottery prices right for multiplayer?
 - Push `italy-rework` to GitHub after the test campaign loads?
 - May event pictures from other mods be used?
