@@ -2040,7 +2040,9 @@ country_event = {
 	}
 
 	option = { 	
-		name = usa.6.a	
+		name = usa.6.a
+		trigger = { NOT = { has_completed_focus = USA_landon_deal } }
+		ai_chance = { factor = 100 }
 		custom_effect_tooltip = usa_congress_elections_tt_roosevelt
 		add_ideas = new_deal
 		country_event = usa.30
@@ -2048,6 +2050,15 @@ country_event = {
 	
 	option = {
 		name = usa.6.b
+		trigger = { NOT = { has_completed_focus = USA_roosevelt_deal } }
+		ai_chance = {
+			factor = 25
+			modifier = {
+				is_historical_focus_on = yes
+				NOT = { has_completed_focus = USA_landon_deal }
+				factor = 0
+			}
+		}
 		set_country_flag = USA_1936_landon
 			set_party_name = { ideology = democratic long_name = USA_republican_party name = USA_republican_party }
 		set_variable = { election_factor = random }

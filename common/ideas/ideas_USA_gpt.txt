@@ -1,102 +1,209 @@
 ideas = {
 
 	country = {
-	
-	
+		### The American Saga: focus tree spirits
+		USA_social_security_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_social_security_idea
+			modifier = {
+				stability_factor = 0.10
+				consumer_goods_factor = 0.05
+			}
+		}
 		USA_deficit_spending_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_build_infrastructure
+			picture = saga_USA_deficit_spending_idea
 			modifier = {
-				production_speed_buildings_factor = 0.1
+				production_speed_buildings_factor = 0.10
 				consumer_goods_factor = 0.05
 			}
 		}
 		USA_balanced_budget_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_foreign_capital
+			picture = saga_USA_balanced_budget_idea
 			modifier = {
 				production_speed_buildings_factor = -0.05
 			}
 		}
-		USA_side_with_the_unions_idea = {
+		USA_solidarity_forever_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = eng_tackle_capitalism
+			picture = saga_USA_solidarity_forever_idea
 			modifier = {
 				consumer_goods_factor = -0.05
 				industrial_capacity_factory = -0.05
 			}
 		}
-		USA_side_with_big_business_idea = {
+		USA_business_of_america_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_economic_increase
+			picture = saga_USA_business_of_america_idea
 			modifier = {
 				industrial_capacity_factory = 0.05
 				stability_factor = -0.05
 			}
 		}
+		USA_hollywood_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_hollywood_idea
+			modifier = {
+				war_support_factor = 0.05
+				conscription_factor = 0.05
+			}
+		}
+		USA_uso_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_uso_idea
+			modifier = {
+				army_morale_factor = 0.05
+			}
+		}
 		USA_war_on_waste_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_central_management
+			picture = saga_USA_war_on_waste_idea
 			modifier = {
 				stability_factor = 0.05
-				political_power_factor = 0.1
+				political_power_factor = 0.10
 				production_speed_buildings_factor = -0.05
 			}
 		}
-		USA_small_businesses_idea = {
+		USA_mom_and_pop_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_goods_red_bonus
+			picture = saga_USA_mom_and_pop_idea
 			modifier = {
-				political_power_factor = -0.1
+				political_power_factor = -0.10
 			}
 		}
 		USA_limited_intervention_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_war_preparation
+			picture = saga_USA_limited_intervention_idea
 			modifier = {
-				production_cost_arms_factory_factor = -0.1
-				production_cost_dockyard_factor = -0.1
-				production_cost_industrial_complex_factor = 0.1
+				production_cost_arms_factory_factor = -0.10
+				production_cost_dockyard_factor = -0.10
+				production_cost_industrial_complex_factor = 0.10
+			}
+		}
+		USA_eagle_squadrons_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_eagle_squadrons_idea
+			modifier = {
+				air_ace_generation_chance_factor = 0.10
+				air_mission_xp_gain_factor = 0.10
 			}
 		}
 		USA_roosevelts_mandate_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = new_deal
+			picture = saga_USA_roosevelts_mandate_idea
 			modifier = {
-				war_support_factor = 0.1
+				war_support_factor = 0.10
 				industrial_capacity_factory = 0.05
 				stability_factor = -0.05
 			}
 		}
 		USA_republican_mandate_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = wilkies_new_deal
+			picture = saga_USA_republican_mandate_idea
 			modifier = {
 				consumer_goods_factor = -0.05
-				war_support_factor = -0.1
+				war_support_factor = -0.10
 			}
 		}
 		USA_hendersons_war_production_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_central_management
+			picture = saga_USA_hendersons_war_production_idea
 			modifier = {
-				industrial_capacity_factory = -0.1
+				industrial_capacity_factory = -0.10
+			}
+		}
+		USA_germany_first_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_germany_first_idea
+			modifier = {
+				industrial_capacity_factory = 0.10
+				supply_consumption_factor = -0.10
+				industrial_capacity_dockyard = -0.05
+			}
+		}
+		USA_japan_first_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_japan_first_idea
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+				naval_invasion_capacity = 5
+				industrial_capacity_factory = -0.05
+			}
+		}
+		USA_willow_run_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_willow_run_idea
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+			}
+			equipment_bonus = {
+				large_plane_airframe = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+		USA_rosie_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_rosie_idea
+			modifier = {
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				conscription = 0.01
+			}
+		}
+		USA_victory_gardens_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_victory_gardens_idea
+			modifier = {
+				consumer_goods_factor = -0.05
+				stability_factor = 0.05
 			}
 		}
 		USA_rationalize_procurement_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_production_bonus
+			picture = saga_USA_rationalize_procurement_idea
 			modifier = {
 				stability_factor = 0.05
 				production_factory_efficiency_gain_factor = 0.15
@@ -105,8 +212,9 @@ ideas = {
 		}
 		USA_mobilize_to_the_utmost_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_victors_of_ww1
+			picture = saga_USA_mobilize_to_the_utmost_idea
 			modifier = {
 				industrial_capacity_factory = 0.05
 				stability_factor = -0.05
@@ -114,146 +222,325 @@ ideas = {
 		}
 		USA_allied_mobilization_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_victors_of_ww1
+			picture = saga_USA_allied_mobilization_idea
 			modifier = {
 				industrial_capacity_factory = 0.05
 			}
 		}
-		USA_germany_first_idea = {
+		USA_double_v_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_infantry_bonus
+			picture = saga_USA_double_v_idea
 			modifier = {
-				industrial_capacity_factory = 0.1
-				supply_consumption_factor = -0.1
-				industrial_capacity_dockyard = -0.05
+				conscription = 0.01
+				production_factory_efficiency_gain_factor = 0.05
 			}
 		}
-		USA_japan_first_idea = {
+		USA_leapfrog_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_japanese_conflict
+			picture = saga_USA_leapfrog_idea
 			modifier = {
-				industrial_capacity_dockyard = 0.1
-				naval_invasion_capacity = 5
-				industrial_capacity_factory = -0.05
+				amphibious_invasion = 0.10
+				invasion_preparation = -0.10
+				special_forces_attack_factor = 0.05
 			}
 		}
-		USA_refit_at_pearl_harbor_idea = {
+		USA_midway_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_navy_bonus
+			picture = saga_USA_midway_idea
 			modifier = {
-				navy_capital_ship_attack_factor = 0.1
-				navy_capital_ship_defence_factor = 0.1
+				naval_strike_attack_factor = 0.10
+				naval_strike_targetting_factor = 0.10
+				spotting_chance = 0.10
 			}
 		}
-		USA_station_in_san_diego_idea = {
+		USA_uncommon_valor_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_sea_focused_navy
+			picture = saga_USA_uncommon_valor_idea
 			modifier = {
-				industrial_capacity_dockyard = 0.1
-			}
-		}
-		USA_30_second_response_time_idea = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = generic_artillery_regiments
-			modifier = {
-				army_artillery_attack_factor = 0.1
-				army_artillery_defence_factor = 0.1
-			}
-		}
-		USA_forge_the_thunderbolt_idea = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = generic_armor
-			modifier = {
-				army_armor_attack_factor = 0.1
-				army_armor_defence_factor = 0.1
-			}
-		}
-		USA_army_air_force_priority_idea = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = generic_air_bonus
-			modifier = {
-				air_attack_factor = 0.05
-				air_cas_efficiency = 0.1
-			}
-		}
-		USA_air_force_priority_idea = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = usa_us_air_force
-			modifier = {
-				air_strategic_bomber_bombing_factor = 0.1
-				air_strategic_bomber_defence_factor = 0.1
-			}
-		}
-		USA_battleship_primacy_idea = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = generic_navy_bonus
-			modifier = {
-				navy_capital_ship_attack_factor = 0.1
-			}
-		}
-		USA_carrier_primacy_idea = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = generic_sea_focused_navy
-			modifier = {
-				navy_carrier_air_attack_factor = 0.1
-				sortie_efficiency = 0.05
+				special_forces_attack_factor = 0.05
+				special_forces_defence_factor = 0.05
 			}
 		}
 		USA_italian_landings_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_infantry_bonus
+			picture = saga_USA_italian_landings_idea
 			modifier = {
-				amphibious_invasion = 0.1
-				invasion_preparation = -0.2
-			}
-		}
-		USA_dragoon_landings_idea = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = generic_infantry_bonus
-			modifier = {
-				amphibious_invasion = 0.1
-				naval_invasion_capacity = 10
+				amphibious_invasion = 0.10
+				invasion_preparation = -0.20
 			}
 		}
 		USA_mediterranean_veterans_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_infantry_bonus
+			picture = saga_USA_mediterranean_veterans_idea
 			modifier = {
-				max_planning = 0.1
+				max_planning = 0.10
+			}
+		}
+		USA_dragoon_landings_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_dragoon_landings_idea
+			modifier = {
+				amphibious_invasion = 0.10
+				naval_invasion_capacity = 10
 			}
 		}
 		USA_riviera_ports_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_infantry_bonus
+			picture = saga_USA_riviera_ports_idea
 			modifier = {
-				supply_consumption_factor = -0.1
+				supply_consumption_factor = -0.10
 			}
 		}
 		USA_operation_overlord_idea = {
 			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_victors_of_ww1
+			picture = saga_USA_operation_overlord_idea
 			modifier = {
 				amphibious_invasion = 0.15
 				invasion_preparation = -0.25
 				naval_invasion_capacity = 20
 			}
 		}
+		USA_red_ball_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_red_ball_idea
+			modifier = {
+				supply_consumption_factor = -0.10
+				army_speed_factor = 0.05
+			}
+		}
+		USA_nuts_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_nuts_idea
+			modifier = {
+				army_defence_factor = 0.05
+				winter_attrition_factor = -0.10
+			}
+		}
+		USA_remagen_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_remagen_idea
+			modifier = {
+				breakthrough_factor = 0.05
+				planning_speed = 0.10
+			}
+		}
+		USA_code_talkers_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_code_talkers_idea
+			modifier = {
+				crypto_strength = 1
+				planning_speed = 0.10
+			}
+		}
+		USA_go_for_broke_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_go_for_broke_idea
+			modifier = {
+				army_org_factor = 0.05
+				conscription = 0.01
+			}
+		}
+		USA_30_second_response_time_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_30_second_response_time_idea
+			modifier = {
+				army_artillery_attack_factor = 0.10
+				army_artillery_defence_factor = 0.10
+			}
+		}
+		USA_forge_the_thunderbolt_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_forge_the_thunderbolt_idea
+			modifier = {
+				army_armor_attack_factor = 0.10
+				army_armor_defence_factor = 0.10
+			}
+		}
+		USA_willie_and_joe_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_willie_and_joe_idea
+			modifier = {
+				army_morale_factor = 0.05
+				experience_loss_factor = -0.05
+			}
+		}
+		USA_blood_and_guts_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_blood_and_guts_idea
+			modifier = {
+				army_attack_factor = 0.05
+				breakthrough_factor = 0.05
+			}
+		}
+		USA_greatest_generation_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_greatest_generation_idea
+			modifier = {
+				army_org_factor = 0.05
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+			}
+		}
+		USA_flying_tigers_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_flying_tigers_idea
+			modifier = {
+				air_superiority_efficiency = 0.05
+				air_ace_generation_chance_factor = 0.10
+			}
+		}
+		USA_army_air_force_priority_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_army_air_force_priority_idea
+			modifier = {
+				air_attack_factor = 0.05
+				air_cas_efficiency = 0.10
+			}
+		}
+		USA_red_tails_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_red_tails_idea
+			modifier = {
+				air_escort_efficiency = 0.10
+				air_defence_factor = 0.05
+			}
+		}
+		USA_air_force_priority_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_air_force_priority_idea
+			modifier = {
+				air_strategic_bomber_bombing_factor = 0.10
+				air_strategic_bomber_defence_factor = 0.10
+			}
+		}
+		USA_battleship_primacy_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_battleship_primacy_idea
+			modifier = {
+				navy_capital_ship_attack_factor = 0.10
+			}
+		}
+		USA_carrier_primacy_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_carrier_primacy_idea
+			modifier = {
+				navy_carrier_air_attack_factor = 0.10
+				sortie_efficiency = 0.05
+			}
+		}
+		USA_seabees_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_seabees_idea
+			modifier = {
+				production_speed_air_base_factor = 0.25
+				production_speed_naval_base_factor = 0.25
+			}
+		}
+		USA_refit_at_pearl_harbor_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_refit_at_pearl_harbor_idea
+			modifier = {
+				navy_capital_ship_attack_factor = 0.10
+				navy_capital_ship_defence_factor = 0.10
+			}
+		}
+		USA_station_in_san_diego_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_station_in_san_diego_idea
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+			}
+		}
+		USA_old_breed_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_old_breed_idea
+			modifier = {
+				special_forces_cap = 0.05
+				extra_marine_supply_grace = 48
+			}
+		}
+		USA_oak_ridge_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_oak_ridge_idea
+			modifier = {
+				nuclear_production_factor = 0.10
+			}
+		}
+		USA_ghost_army_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = saga_USA_ghost_army_idea
+			modifier = {
+				max_planning_factor = 0.05
+				enemy_army_bonus_air_superiority_factor = -0.05
+			}
+		}
+
+	
+	
 	USA_navy_catchup = {
 			
 			allowed = {
@@ -268,7 +555,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_army_problems
+			picture = saga_USA_the_giant_wakes
 			
 			modifier = {
 				industrial_capacity_dockyard = 0.5
@@ -845,7 +1132,7 @@ ideas = {
 		}
 
 		USA_intervention_in_the_americas = {
-			picture = generic_war_preparation
+			picture = saga_USA_war_plans_division
 			
 			allowed = {
 				always = no
@@ -862,7 +1149,7 @@ ideas = {
 			}
 		}
 		USA_war_plan_gray_idea= {
-			picture = generic_war_preparation
+			picture = saga_USA_war_plan_gray
 			
 			allowed = {
 				always = no
@@ -879,7 +1166,7 @@ ideas = {
 			}
 		}
 		USA_intervention_in_europe = {
-			picture = generic_fortify_the_borders
+			picture = saga_USA_intervention_in_europe
 			
 			allowed = {
 				always = no
@@ -896,7 +1183,7 @@ ideas = {
 			}
 		}
 				USA_intervention_in_europe2 = {
-			picture = generic_fortify_the_borders
+			picture = saga_USA_intervention_in_asia
 			
 			allowed = {
 				always = no
@@ -913,7 +1200,7 @@ ideas = {
 			}
 		}
 		USA_airborne_divisions = {
-			picture = usa_airborne_divisions
+			picture = saga_USA_airborne_divisions
 			
 			allowed = {
 				always = no
@@ -949,7 +1236,7 @@ ideas = {
 			}
 		}
 		USA_war_department = {	
-			picture = usa_war_department
+			picture = saga_USA_war_department
 			allowed = {
 				always = no
 			}
@@ -965,7 +1252,7 @@ ideas = {
 			}
 		}
 		USA_department_of_defense = {	
-			picture = usa_department_of_defense
+			picture = saga_USA_department_of_defense
 			allowed = {
 				always = no
 			}
@@ -981,7 +1268,7 @@ ideas = {
 			}
 		}
 		USA_the_pentagon = {
-			picture = generic_army_war_college
+			picture = saga_USA_build_the_pentagon
 			allowed = {
 				always = no
 			}
@@ -997,7 +1284,7 @@ ideas = {
 			}
 		}
 		USA_maritime_commission = {
-			picture = generic_sea_focused_navy
+			picture = saga_USA_maritime_commission
 			allowed = {
 				always = no
 			}
@@ -1033,7 +1320,7 @@ ideas = {
 		}
 
 		USA_magic = {	
-			picture = usa_magic
+			picture = saga_USA_magic
 			allowed = {
 				always = no
 			}
@@ -1051,7 +1338,7 @@ ideas = {
 		}
 
 		USA_army_of_the_united_states = {
-			picture = HUN_secret_rearmament
+			picture = saga_USA_army_of_the_united_states
 			allowed = {
 				always = no
 			}
@@ -1067,7 +1354,7 @@ ideas = {
 			}
 		}
 		USA_army_of_the_united_states2 = {
-			picture = HUN_secret_rearmament
+			picture = saga_USA_womens_armed_service_integration_act
 			allowed = {
 				always = no
 			}
@@ -1103,7 +1390,7 @@ ideas = {
 			}
 		}
 		roosevelt_new_deal = {
-			picture = new_deal
+			picture = saga_USA_roosevelt_deal
 			
 			allowed = {
 				always = no
@@ -1125,7 +1412,7 @@ ideas = {
 			}
 		}
 		landon_new_deal = {
-			picture = wilkies_new_deal
+			picture = saga_USA_landon_deal
 			
 			allowed = {
 				always = no
@@ -1159,7 +1446,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = usa_desegregation_1
+			picture = saga_USA_improve_texas_gun_manufacturing
 			
 			equipment_bonus = {
 				infantry_equipment = {
@@ -1181,7 +1468,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_constitutional_guarantees
+			picture = saga_USA_office_production_management
 			
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.1
@@ -1204,7 +1491,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_production_bonus
+			picture = saga_USA_victory_programs
 			
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.15
@@ -1229,7 +1516,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_goods_red_bonus
+			picture = saga_USA_war_bonds_and_ration
 			
 			modifier = {
 				consumer_goods_factor = -0.1
@@ -1250,7 +1537,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_victors_of_ww1
+			picture = saga_USA_war_production_board
 			
 			modifier = {
 				production_speed_arms_factory_factor = 0.4
@@ -1272,7 +1559,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_central_management
+			picture = saga_USA_streets_to_factories
 			
 			modifier = {
 				production_speed_arms_factory_factor = 0.1
@@ -1294,7 +1581,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_central_management
+			picture = saga_USA_the_overnight_conversation
 			
 			modifier = {
 				production_speed_arms_factory_factor = 1
@@ -1316,16 +1603,13 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_foreign_capital
+			picture = saga_USA_cash_and_carry
 			
 			modifier = {
 				civilian_factory_use = 10
 			}
 		}
 		USA_economic_aid= {
-
-			name = USA_economic_aid
-
 			allowed = {
 				always = no
 			}
@@ -1338,7 +1622,7 @@ ideas = {
 				production_factory_max_efficiency_factor = 0.075
 			}
 
-			picture = generic_exploit_mines
+			picture = saga_USA_cash_and_carry
 
 			removal_cost = -1
 		}
@@ -1356,7 +1640,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_build_infrastructure
+			picture = saga_USA_neutrality_act
 			
 			modifier = {
 				production_speed_industrial_complex_factor = 0.4
@@ -1379,7 +1663,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = jap_militarism_shogun
+			picture = saga_focus_on_asia
 			
 			modifier = {
 				navy_max_range_factor = 0.3
@@ -1400,7 +1684,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_refining_concern_1
+			picture = saga_USA_abandon_philippines
 			
 			modifier = {
 				production_speed_synthetic_refinery_factor = 0.5
@@ -1422,7 +1706,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_army_problems
+			picture = saga_USA_pacific_war
 			
 			modifier = {
 				industrial_capacity_dockyard = 0.3
@@ -1445,7 +1729,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = hol_caved_to_the_british
+			picture = saga_focus_on_europe
 			
 			modifier = {
 				army_morale_factor = 0.1
@@ -1466,7 +1750,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_coastal_defense_ships
+			picture = saga_USA_Battle_of_the_Atlantic
 			
 			modifier = {
 				convoy_escort_efficiency = 0.5
@@ -1476,7 +1760,7 @@ ideas = {
 		}
 		USA_fordism = {
 		
-			picture = ford_motor_company
+			picture = saga_USA_open_new_ford_manufacturing_plant
 
 			
 
@@ -1522,7 +1806,7 @@ ideas = {
 				}
 			}
 
-			picture = SOV_atomic_bomb_project
+			picture = saga_USA_bright_minds_for_a_bright_futur
 			
 			removal_cost = -1
 			
@@ -1586,7 +1870,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_war_preparation
+			picture = saga_USA_increase_defence_budget
 			
 			modifier = {
 				industrial_capacity_factory = 0.2
@@ -1607,7 +1891,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_usa_conflict
+			picture = saga_USA_bank_of_the_little_fellow
 			
 			modifier = {
 				consumer_goods_expected_value = -0.05
@@ -1652,7 +1936,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_industrial_concern_1
+			picture = saga_USA_revive_core_industry
 			
 			modifier = {
 				consumer_goods_factor = -0.1
@@ -1673,7 +1957,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = SOV_fourth_five_year_plan
+			picture = saga_USA_let_business_do_business
 			
 			modifier = {
 			line_change_production_efficiency_factor = -0.10
@@ -1692,7 +1976,7 @@ ideas = {
 			
 				removal_cost = -1
 
-				picture = generic_japanese_conflict
+				picture = saga_USA_Battle_of_Guadalcanal
 			
 		
 				targeted_modifier = {
@@ -1717,7 +2001,7 @@ ideas = {
 			
 				removal_cost = -1
 
-				picture = generic_japanese_conflict
+				picture = saga_USA_retake_phillippines
 			
 		
 				targeted_modifier = {
@@ -1745,7 +2029,7 @@ ideas = {
 			
 				removal_cost = -1
 
-				picture = generic_victors_of_ww1
+				picture = saga_USA_operation_downfall
 			
 		
 				targeted_modifier = {
@@ -1777,7 +2061,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = bul_tobacco_exports
+			picture = saga_USA_amber_waves
 			
 			modifier = {
 				min_export = -0.2	
@@ -1796,7 +2080,7 @@ ideas = {
 			}
 
 			removal_cost = -1
-			picture = generic_the_london_naval_treaty
+			picture = saga_USA_vinsons_naval_act
 			modifier = {
 				production_speed_dockyard_factor = 0.20
 			}
@@ -1813,13 +2097,13 @@ ideas = {
 			}
 
 			removal_cost = -1
-			picture = generic_naval_manufacturer_3
+			picture = saga_USA_steel_and_saltwater
 			modifier = {
 				industrial_capacity_dockyard = 0.1
 			}
 		}
 		new_building_proceses = {
-            picture = generic_industrial_concern_2
+            picture = saga_USA_prefab_nation
             modifier = {
                 
                 production_cost_infrastructure_factor = -0.1
@@ -1839,7 +2123,7 @@ ideas = {
 			}
 
 			removal_cost = -1
-			picture = generic_army_war_college
+			picture = saga_USA_flint_sit_down
 			modifier = {
 				production_speed_buildings_factor = 0.1
 				stability_factor = 0.05
@@ -1847,7 +2131,7 @@ ideas = {
 		}
 		USA_battle_of_philipine_sea = {
 			
-			picture = generic_naval_manufacturer_3
+			picture = saga_USA_mariana_turkey_shooting
 			allowed = {
 				always = no
 			}
@@ -1880,7 +2164,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_navy_bonus
+			picture = saga_USA_bureau_of_ships
 
 			equipment_bonus = {
 			ship_hull_super_heavy_1= {
@@ -1914,7 +2198,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_production_bonus
+			picture = saga_USA_wartime_industry
 
 			modifier = {
 				production_speed_arms_factory_factor = 0.2
@@ -1936,7 +2220,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_navy_bonus
+			picture = saga_USA_unrestricted_submarine_warfare
 			
 			equipment_bonus = {
 
@@ -1960,7 +2244,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_air_bonus
+			picture = saga_USA_combined_bomber_offensive
 			
 			equipment_bonus = {
 				large_plane_airframe = {
@@ -1970,8 +2254,7 @@ ideas = {
 		}
 
 		office_of_strategic_services_lar = {
-			name = office_of_strategic_services
-			picture = office_of_strategic_services
+			picture = saga_USA_office_of_strategic_services
 			allowed = {
 				always = no
 			}
@@ -1989,7 +2272,7 @@ ideas = {
 
 		USA_black_chamber = {
 
-			picture = office_of_strategic_services
+			picture = saga_USA_black_chamber
 			allowed = {
 				always = no
 			}
@@ -2008,6 +2291,7 @@ ideas = {
 		}
 
 		liberty_ships_focus = {
+			picture = saga_USA_liberty_ships
 			
 			allowed = {
 				always = no
@@ -2031,6 +2315,7 @@ ideas = {
 		}
 
 		air_war_plans_division_focus = {
+			picture = saga_USA_air_war_plans_division
 			
 			allowed = {
 				always = no
@@ -2050,7 +2335,7 @@ ideas = {
 			}
 		}
 		air_war_plans_division_focus2 = {
-			picture = air_war_plans_division_focus
+			picture = saga_USA_escort_fighters
 			allowed = {
 				always = no
 			}
@@ -2070,6 +2355,7 @@ ideas = {
 		}
 		
 		air_support_focus = {
+			picture = saga_USA_air_support
 			
 			allowed = {
 				always = no
@@ -2091,7 +2377,7 @@ ideas = {
 			}
 		}
 		tank_destroyer_board_idea = {
-			picture = usa_tank_destroyer_board
+			picture = saga_USA_tank_destroyer_doctrine
 			allowed = {
 				original_tag = USA
 			}
@@ -2113,6 +2399,7 @@ ideas = {
 		}
 		
 		strategic_bombing_focus = {
+			picture = saga_USA_strategic_bombing
 			
 			allowed = {
 				always = no
@@ -2130,6 +2417,7 @@ ideas = {
 		}
 
 		escort_effort_focus = {
+			picture = saga_USA_escort_effort
 			
 			allowed = {
 				always = no
