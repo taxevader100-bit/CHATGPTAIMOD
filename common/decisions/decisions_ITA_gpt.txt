@@ -1244,8 +1244,8 @@ ITA_routes_category = {
 			always = no
 		}
 		available = {
-			has_equipment = {
-				infantry_equipment > 1999
+			hidden_trigger = {
+				always = no
 			}
 		}
 		cancel_trigger = {
@@ -1256,30 +1256,35 @@ ITA_routes_category = {
 				has_war_with = GER
 			}
 		}
-		selectable_mission = yes
-		days_mission_timeout = 120
+		days_mission_timeout = 30
 		is_good = no
 		fire_only_once = no
-		ai_will_do = {
-			factor = 100
-		}
-		complete_effect = {
-			send_equipment = {
-				equipment = infantry_equipment
-				amount = 2000
-				target = GER
-			}
-			add_timed_idea = {
-				idea = ITA_route_quota_paid
-				days = 120
-			}
-			activate_mission = ITA_route_quota_b
-		}
 		timeout_effect = {
-			add_political_power = -50
-			add_timed_idea = {
-				idea = ITA_route_quota_missed
-				days = 120
+			hidden_effect = {
+				remove_ideas = ITA_route_quota_paid
+				remove_ideas = ITA_route_quota_missed
+			}
+			if = {
+				limit = {
+					has_equipment = {
+						infantry_equipment > 1499
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = -1500
+				}
+				add_timed_idea = {
+					idea = ITA_route_quota_paid
+					days = 31
+				}
+			}
+			else = {
+				add_political_power = -15
+				add_timed_idea = {
+					idea = ITA_route_quota_missed
+					days = 31
+				}
 			}
 			activate_mission = ITA_route_quota_b
 		}
@@ -1293,8 +1298,8 @@ ITA_routes_category = {
 			always = no
 		}
 		available = {
-			has_equipment = {
-				infantry_equipment > 1999
+			hidden_trigger = {
+				always = no
 			}
 		}
 		cancel_trigger = {
@@ -1305,30 +1310,35 @@ ITA_routes_category = {
 				has_war_with = GER
 			}
 		}
-		selectable_mission = yes
-		days_mission_timeout = 120
+		days_mission_timeout = 30
 		is_good = no
 		fire_only_once = no
-		ai_will_do = {
-			factor = 100
-		}
-		complete_effect = {
-			send_equipment = {
-				equipment = infantry_equipment
-				amount = 2000
-				target = GER
-			}
-			add_timed_idea = {
-				idea = ITA_route_quota_paid
-				days = 120
-			}
-			activate_mission = ITA_route_quota_a
-		}
 		timeout_effect = {
-			add_political_power = -50
-			add_timed_idea = {
-				idea = ITA_route_quota_missed
-				days = 120
+			hidden_effect = {
+				remove_ideas = ITA_route_quota_paid
+				remove_ideas = ITA_route_quota_missed
+			}
+			if = {
+				limit = {
+					has_equipment = {
+						infantry_equipment > 1499
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = -1500
+				}
+				add_timed_idea = {
+					idea = ITA_route_quota_paid
+					days = 31
+				}
+			}
+			else = {
+				add_political_power = -15
+				add_timed_idea = {
+					idea = ITA_route_quota_missed
+					days = 31
+				}
 			}
 			activate_mission = ITA_route_quota_a
 		}
