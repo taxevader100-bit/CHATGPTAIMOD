@@ -389,6 +389,14 @@ focus = {
 		prerequisite = {  focus = USA_invest_in_midvest     }
 		relative_position_id=USA_invest_in_midvest
 		completion_reward = {
+			373 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = { type = industrial_complex level = 5 instant_build = yes }
+			}
+			371 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = { type = industrial_complex level = 5 instant_build = yes }
+			}
 			add_ideas = national_labour_realition_act
 			USA_congress_small_supporta = yes
 		}
@@ -425,6 +433,14 @@ focus = {
 		prerequisite = {   focus = USA_fair_labour_standards_act  }
 		relative_position_id=USA_fair_labour_standards_act 
 		completion_reward = {
+			366 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = { type = arms_factory level = 5 instant_build = yes }
+			}
+			261 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			}
 			add_ideas = defence_budget
 			USA_congress_small_supporta = yes
 		}
@@ -463,10 +479,11 @@ focus = {
 		cost = 5
 		
 		prerequisite = {  focus = USA_roosevelt_deal focus = USA_landon_deal  }
-		mutually_exclusive { focus = USA_neutrality_act }
+		mutually_exclusive = { focus = USA_neutrality_act }
 		available = {date > 1938.8.1 }	
 		relative_position_id=USA_reorganization_act
 		completion_reward = {
+			add_ideas = USA_limited_intervention_idea
 			add_ideas = low_economic_mobilisation
 			if= { limit={ has_completed_focus = USA_landon_deal	}
 						swap_ideas = { remove_idea = monroe_doctrine add_idea =  prepare_joining_the_allies }	
@@ -483,7 +500,7 @@ focus = {
 		y = 2
 		cost = 5
 		
-		mutually_exclusive { focus = USA_limited_intervention }
+		mutually_exclusive = { focus = USA_limited_intervention }
 		prerequisite = {  focus = USA_roosevelt_deal focus = USA_landon_deal  }
 		relative_position_id=USA_reorganization_act 
 		completion_reward = {
@@ -605,7 +622,7 @@ focus = {
 		y = 1
 		cost = 3
 		
-		prerequisite = {  focus = USA_limited_intervention }
+		prerequisite = { focus = USA_limited_intervention focus = USA_neutrality_act }
 		available = {date > 1941.1.1 }
 		relative_position_id=USA_limited_intervention
 		completion_reward = {
@@ -762,7 +779,7 @@ focus = {
 		y = 1
 		cost = 3
 		
-		prerequisite = {  focus = USA_limited_intervention }
+		prerequisite = { focus = USA_limited_intervention focus = USA_neutrality_act }
 		relative_position_id=USA_limited_intervention
 		completion_reward = {
 			add_ideas = focus_on_asia
@@ -1128,6 +1145,10 @@ focus = {
 		prerequisite = {  focus = USA_military_construction  focus = USA_public_project }
 		relative_position_id= USA_military_construction
 		completion_reward = {
+			if = {
+				limit = { has_idea = monroe_doctrine }
+				swap_ideas = { remove_idea = monroe_doctrine add_idea = prepare_joining_the_allies }
+			}
 			378 = {
 				add_extra_state_shared_building_slots = 8
 				add_building_construction = {
@@ -1271,12 +1292,16 @@ focus = {
 		x = -3
 		y = 1
 		cost = 5
-				prerequisite = {  focus = USA_office_production_management   }
+				prerequisite = {  focus = USA_office_production_management focus = USA_hendersons_war_production   }
 
 		prerequisite = {  focus = USA_wartime_industry  }
 		relative_position_id=USA_wartime_industry
 		completion_reward = {
-			swap_ideas = { remove_idea = executive_order_8802 add_idea = victory_programs }
+			if = {
+				limit = { has_idea = executive_order_8802 }
+				remove_ideas = executive_order_8802
+			}
+			add_ideas = victory_programs
 		}
 	}
 	
@@ -1731,7 +1756,7 @@ focus = {
 				add_extra_state_shared_building_slots = 5	 
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1740,7 +1765,7 @@ focus = {
 				add_extra_state_shared_building_slots = 5
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1749,7 +1774,7 @@ focus = {
 				add_extra_state_shared_building_slots = 5
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1763,7 +1788,7 @@ focus = {
 				}	
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1776,7 +1801,7 @@ focus = {
 				}
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1789,7 +1814,7 @@ focus = {
 				}
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1802,7 +1827,7 @@ focus = {
 				}
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1815,7 +1840,7 @@ focus = {
 				}
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1823,7 +1848,7 @@ focus = {
 				add_extra_state_shared_building_slots = 5
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1836,7 +1861,7 @@ focus = {
 				}
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1947,6 +1972,7 @@ focus = {
 		cost = 5
 		
 		prerequisite = {  focus = USA_the_giant_wakes }
+		mutually_exclusive = { focus = USA_hendersons_war_production }
 		relative_position_id=USA_the_giant_wakes
 		completion_reward = { 
 			add_ideas = executive_order_8802
@@ -3321,6 +3347,11 @@ focus = {
 		available_if_capitulated = no
 
 		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = USA_air_specialized } }
+				set_country_flag = USA_air_specialized
+				add_ideas = USA_army_air_force_priority_idea
+			}
 			air_experience=  50
 			add_equipment_to_stockpile = { type = small_plane_cas_airframe amount = 400 producer = USA }
 		}
@@ -3339,6 +3370,11 @@ focus = {
 		available_if_capitulated = no
 
 		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = USA_air_specialized } }
+				set_country_flag = USA_air_specialized
+				add_ideas = USA_air_force_priority_idea
+			}
 			air_experience=  50
 		add_equipment_to_stockpile = { type = large_plane_airframe amount = 100 producer = USA }		
 			}
@@ -3476,6 +3512,11 @@ focus = {
 		available_if_capitulated = yes
 
 		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = USA_navy_specialized } }
+				set_country_flag = USA_navy_specialized
+				add_ideas = USA_battleship_primacy_idea
+			}
 			add_tech_bonus = {
 				name = USA_battleship_primacy
 				bonus = 1.25
@@ -3520,6 +3561,11 @@ focus = {
 		available_if_capitulated = yes
 
 		completion_reward = {
+			if = {
+				limit = { NOT = { has_country_flag = USA_navy_specialized } }
+				set_country_flag = USA_navy_specialized
+				add_ideas = USA_carrier_primacy_idea
+			}
 			add_tech_bonus = {
 				name = USA_carrier_primacy
 				bonus = 1.0
@@ -3717,11 +3763,368 @@ focus = {
 		}
 	}
 
-	
-
-	
-
-	
-
-	
+	# USA rework: national choices carry a cost, military specializations do not
+	focus = {
+		id = USA_deficit_spending
+		icon = GFX_goal_generic_construct_infrastructure
+		x = -14
+		y = 9
+		cost = 5
+		prerequisite = { focus = USA_federal_housing_act }
+		mutually_exclusive = { focus = USA_balance_the_budget }
+		completion_reward = {
+			add_ideas = USA_deficit_spending_idea
+		}
+	}
+	focus = {
+		id = USA_balance_the_budget
+		icon = GFX_goal_generic_trade
+		x = -12
+		y = 9
+		cost = 5
+		prerequisite = { focus = USA_federal_housing_act }
+		mutually_exclusive = { focus = USA_deficit_spending }
+		completion_reward = {
+			add_ideas = USA_balanced_budget_idea
+			391 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+			386 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = USA_side_with_the_unions
+		icon = GFX_focus_usa_union_representation_act
+		x = -14
+		y = 10
+		cost = 5
+		prerequisite = { focus = USA_deficit_spending focus = USA_balance_the_budget }
+		mutually_exclusive = { focus = USA_side_with_big_business }
+		completion_reward = {
+			add_ideas = USA_side_with_the_unions_idea
+		}
+	}
+	focus = {
+		id = USA_side_with_big_business
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -12
+		y = 10
+		cost = 5
+		prerequisite = { focus = USA_deficit_spending focus = USA_balance_the_budget }
+		mutually_exclusive = { focus = USA_side_with_the_unions }
+		completion_reward = {
+			add_ideas = USA_side_with_big_business_idea
+		}
+	}
+	focus = {
+		id = USA_standard_oil
+		icon = GFX_goal_generic_oil_refinery
+		x = 8
+		y = 7
+		cost = 5
+		prerequisite = { focus = USA_extraction_of_rare_metals }
+		completion_reward = {
+			add_resource = {
+				type = oil
+				amount = 40
+				state = 378
+			}
+		}
+	}
+	focus = {
+		id = USA_war_on_waste
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 9
+		cost = 5
+		prerequisite = { focus = USA_cut_the_taxes }
+		mutually_exclusive = { focus = USA_invest_in_small_businesses }
+		completion_reward = {
+			add_ideas = USA_war_on_waste_idea
+		}
+	}
+	focus = {
+		id = USA_invest_in_small_businesses
+		icon = GFX_goal_generic_consumer_goods
+		x = 13
+		y = 9
+		cost = 5
+		prerequisite = { focus = USA_cut_the_taxes }
+		mutually_exclusive = { focus = USA_war_on_waste }
+		completion_reward = {
+			add_ideas = USA_small_businesses_idea
+			393 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+			261 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = USA_roosevelts_mandate
+		icon = GFX_focus_USA_uncle_sam
+		x = 3
+		y = 10
+		cost = 5
+		prerequisite = { focus = USA_arsenal_of_democracy }
+		mutually_exclusive = { focus = USA_republican_mandate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = USA_1940_roosevelt_tt
+				date > 1940.12.1
+				NOT = { has_country_flag = USA_1940_republican }
+			}
+		}
+		completion_reward = {
+			add_ideas = USA_roosevelts_mandate_idea
+			360 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = { type = arms_factory level = 5 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = USA_republican_mandate
+		icon = GFX_focus_usa_guarantee_the_american_dream
+		x = 5
+		y = 10
+		cost = 5
+		prerequisite = { focus = USA_arsenal_of_democracy }
+		mutually_exclusive = { focus = USA_roosevelts_mandate }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = USA_1940_republican_tt
+				date > 1940.12.1
+				NOT = { has_country_flag = USA_1940_roosevelt }
+			}
+		}
+		completion_reward = {
+			add_ideas = USA_republican_mandate_idea
+			393 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+			261 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = USA_hendersons_war_production
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -5
+		y = 12
+		cost = 5
+		prerequisite = { focus = USA_the_giant_wakes }
+		mutually_exclusive = { focus = USA_office_production_management }
+		completion_reward = {
+			add_timed_idea = { idea = USA_hendersons_war_production_idea days = 365 }
+			custom_effect_tooltip = USA_hendersons_war_production_tt
+			hidden_effect = {
+				replace_civ_with_arms_factories = yes
+				replace_civ_with_arms_factories = yes
+			}
+		}
+	}
+	focus = {
+		id = USA_rationalize_procurement
+		icon = GFX_goal_generic_production2
+		x = -1
+		y = 16
+		cost = 3
+		prerequisite = { focus = USA_war_production_board }
+		mutually_exclusive = { focus = USA_mobilize_to_the_utmost }
+		completion_reward = {
+			add_ideas = USA_rationalize_procurement_idea
+		}
+	}
+	focus = {
+		id = USA_mobilize_to_the_utmost
+		icon = GFX_goal_generic_major_war
+		x = 1
+		y = 16
+		cost = 3
+		prerequisite = { focus = USA_war_production_board }
+		mutually_exclusive = { focus = USA_rationalize_procurement }
+		completion_reward = {
+			add_ideas = USA_mobilize_to_the_utmost_idea
+			every_country = {
+				limit = { is_in_faction_with = USA NOT = { tag = USA } }
+				add_ideas = USA_allied_mobilization_idea
+			}
+		}
+	}
+	focus = {
+		id = USA_germany_first
+		icon = GFX_focus_usa_focus_on_europe
+		x = 5
+		y = 14
+		cost = 3
+		prerequisite = { focus = USA_wartime_industry }
+		mutually_exclusive = { focus = USA_japan_first }
+		available = {
+			has_war_with = GER
+		}
+		completion_reward = {
+			add_ideas = USA_germany_first_idea
+		}
+	}
+	focus = {
+		id = USA_japan_first
+		icon = GFX_focus_usa_focus_on_asia
+		x = 7
+		y = 14
+		cost = 3
+		prerequisite = { focus = USA_wartime_industry }
+		mutually_exclusive = { focus = USA_germany_first }
+		available = {
+			has_war_with = JAP
+		}
+		completion_reward = {
+			add_ideas = USA_japan_first_idea
+		}
+	}
+	focus = {
+		id = USA_refit_at_pearl_harbor
+		icon = GFX_goal_generic_navy_battleship
+		x = 18
+		y = 11
+		cost = 10
+		prerequisite = { focus = USA_war_plans_division }
+		mutually_exclusive = { focus = USA_station_in_san_diego }
+		available = {
+			date > 1940.1.1
+			ships_in_state_ports = {
+				type = capital_ship
+				size > 4
+				state = 629
+			}
+		}
+		completion_reward = {
+			add_ideas = USA_refit_at_pearl_harbor_idea
+		}
+	}
+	focus = {
+		id = USA_station_in_san_diego
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 20
+		y = 11
+		cost = 5
+		prerequisite = { focus = USA_war_plans_division }
+		mutually_exclusive = { focus = USA_refit_at_pearl_harbor }
+		available = {
+			date > 1940.1.1
+		}
+		completion_reward = {
+			add_ideas = USA_station_in_san_diego_idea
+		}
+	}
+	focus = {
+		id = USA_30_second_response_time
+		icon = GFX_goal_generic_army_artillery2
+		x = 21
+		y = 5
+		cost = 4
+		prerequisite = { focus = USA_tank_destroyer_doctrine focus = USA_armored_infantry }
+		completion_reward = {
+			add_tech_bonus = {
+				name = USA_30_second_response_time
+				uses = 2
+				bonus = 0.5
+				category = artillery
+			}
+			if = {
+				limit = { NOT = { has_country_flag = USA_army_specialized } }
+				set_country_flag = USA_army_specialized
+				add_ideas = USA_30_second_response_time_idea
+			}
+		}
+	}
+	focus = {
+		id = USA_forge_the_thunderbolt
+		icon = GFX_goal_generic_army_tanks
+		x = 23
+		y = 5
+		cost = 4
+		prerequisite = { focus = USA_tank_destroyer_doctrine focus = USA_armored_infantry }
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus = {
+				name = USA_forge_the_thunderbolt
+				uses = 2
+				bonus = 0.5
+				category = motorized_equipment
+			}
+			if = {
+				limit = { NOT = { has_country_flag = USA_army_specialized } }
+				set_country_flag = USA_army_specialized
+				add_ideas = USA_forge_the_thunderbolt_idea
+			}
+		}
+	}
+	focus = {
+		id = USA_invade_the_italian_mainland
+		icon = GFX_goal_generic_amphibious_assault
+		x = -8
+		y = 10
+		cost = 3
+		prerequisite = { focus = USA_Invasion_of_Sicily_and_Italy }
+		available = {
+			has_war_with = ITA
+		}
+		completion_reward = {
+			add_timed_idea = { idea = USA_italian_landings_idea days = 180 }
+			if = {
+				limit = { NOT = { has_country_flag = USA_europe_landing_chosen } }
+				set_country_flag = USA_europe_landing_chosen
+				add_ideas = USA_mediterranean_veterans_idea
+			}
+		}
+	}
+	focus = {
+		id = USA_operation_dragoon
+		icon = GFX_goal_generic_attack_allies
+		x = -6
+		y = 10
+		cost = 3
+		prerequisite = { focus = USA_Invasion_of_Sicily_and_Italy }
+		available = {
+			has_war_with = GER
+		}
+		completion_reward = {
+			add_timed_idea = { idea = USA_dragoon_landings_idea days = 180 }
+			if = {
+				limit = { NOT = { has_country_flag = USA_europe_landing_chosen } }
+				set_country_flag = USA_europe_landing_chosen
+				add_ideas = USA_riviera_ports_idea
+			}
+		}
+	}
+	focus = {
+		id = USA_operation_overlord
+		icon = GFX_focus_USA_shield_with_guns
+		x = -7
+		y = 11
+		cost = 3
+		prerequisite = { focus = USA_invade_the_italian_mainland focus = USA_operation_dragoon }
+		available = {
+			has_war_with = GER
+			date > 1943.1.1
+		}
+		completion_reward = {
+			add_timed_idea = { idea = USA_operation_overlord_idea days = 180 }
+			every_country = {
+				limit = { is_in_faction_with = USA NOT = { tag = USA } }
+				add_timed_idea = { idea = USA_operation_overlord_idea days = 180 }
+			}
+		}
+	}
 }
