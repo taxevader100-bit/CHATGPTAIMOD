@@ -10199,46 +10199,6 @@ war_measures = {
 
 }
 
-# === Merged from tz_japan_china_war_decisions.txt ===
-tz_JAP_china_war_category = {
-	tz_JAP_declare_war_on_china = {
-		icon = GFX_decision_generic_political_discourse
-		allowed = { original_tag = JAP }
-		visible = {
-			country_exists = CHI
-			NOT = { has_war_with = CHI }
-		}
-		available = {
-			has_capitulated = no
-			is_subject = no
-			NOT = { is_in_faction_with = CHI }
-		}
-		complete_effect = {
-			declare_war_on = { target = CHI type = annex_everything }
-			add_timed_idea = { idea = JAP_surprise_invasion_idea days = 245 }
-			add_war_support = 0.05
-			if = {
-				limit = {
-					has_war_with = CHI
-					country_exists = MIN
-					MIN = {
-						is_subject_of = ROOT
-						NOT = { has_war_with = CHI }
-					}
-				}
-				MIN = {
-					add_to_war = {
-						targeted_alliance = ROOT
-						enemy = CHI
-						hostility_reason = asked_to_join
-					}
-				}
-			}
-		}
-		ai_will_do = { factor = 0 }
-	}
-}
-
 # === Merged from TZAR_zaibatsu_decisions.txt ===
 ### Zaibatsu by TornadoWatch
 

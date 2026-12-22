@@ -21,6 +21,7 @@ To start a rework, the owner can say: *"Read HANDOVER.md and rework Germany the 
 - **No stability rewards.** Nations sit at 100% anyway, so the reward does nothing. Use factories, manpower, experience, convoys, research, equipment, political power or war support.
 - Mini games and screens give **slight buffs only**.
 - No permanent USA combat buffs aimed at Italy or Japan.
+- Japan's war with China starts only with the focus Marco Polo Bridge. There is no decision for it.
 - Keep the pacing of the war: do not move the dates of wars and big milestones without asking.
 - A rework should leave **more** to do than before. Older additions may be removed if they get in the way.
 
@@ -96,7 +97,7 @@ Every large chapter opens with one decision. Japan has six:
 
 Italy has the same for army, navy, air, strategy, economy and empire. Croatia has it for the island economy, the exile army and the fork between Berlin and Zagreb, with letters from Berlin that ask for men and rifles.
 
-The USA is the exception: the owner had the choices in its army, navy and air chapters **removed**, along with the artillery path. Everything there can be taken in one game, so the spirits end lower (about +10% in each speciality). Its choices are political, plus Germany or Japan first and Bataan. Sixteen focuses give the timed offensive `USA_ground_offensive` (+15% army attack, 180 days) on the ground where the Americans really fought.
+The USA is the exception: the owner had the choices in its army, navy and air chapters **removed**, along with the artillery path. Everything there can be taken in one game, so the spirits end lower (about +10% in each speciality). Its choices are political, plus Germany or Japan first and Bataan. Timed attack bonuses for each historical campaign were tried and **removed at his request: too railroaded**. Do not add them again. The army spirits can be finished before the war (1938 to 1940).
 
 Canada is the tank nation of the Allies: medium tanks (The Ram) or heavy tanks (The Churchill), volunteers or conscription, London or Washington, France or Italy. The owner found its first military numbers too high, so keep its spirits at about +5% each.
 
@@ -121,7 +122,7 @@ How it is built:
 5. The AI gets a simple automatic version.
 
 ### The War Room
-A map where the player buys offensives **region by region**. The owner's requests: regions must not be whole countries, and the map should cover the ground that is really fought over.
+A map where the player buys offensives **region by region**. Japan has 28 regions; 51 were too many. The owner's requests: regions must not be whole countries, and the map should cover the ground that is really fought over.
 
 | Rule | Value |
 |---|---|
@@ -161,6 +162,10 @@ Two lobby settings mean the same thing: the game rule "SR No Asia" and the start
 - A focus that waits for a war with Japan needs a way out with `gpt_no_asia`.
 - Never hand land to Japan without checking `country_exists = JAP`, or it comes back to life.
 - The "No asia" start also takes the USA, Mexico, Australia and New Zealand out of the game. The rule does not.
+
+### Paratroopers
+
+They need their own equipment, `paratrooper_equipment` ("Airborne Equipment", 100 per battalion, `common/units/equipment/gpt_paratrooper_equipment.txt`), which the technology Paratroopers I unlocks. Transport planes can be built by everyone from the start.
 
 ### Pacific map
 USA and Japan only. It shows who holds the islands. Germany and the Soviets do not need it. The island terrains have combat width 80.

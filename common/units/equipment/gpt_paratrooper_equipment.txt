@@ -1,0 +1,33 @@
+# Parachutes, jump smocks and drop containers. Paratroopers cannot be raised without it.
+equipments = {
+
+	paratrooper_equipment = {
+		year = 1936
+
+		is_archetype = yes
+		picture = archetype_paratrooper_equipment
+		is_buildable = no
+		type = infantry
+		group_by = archetype
+
+		interface_category = interface_category_land
+
+		reliability = 0.8
+
+		#Space taken in convoy
+		lend_lease_cost = 0.5
+
+		build_cost_ic = 2.5
+		resources = {
+			aluminium = 1
+			steel = 1
+		}
+	}
+
+	paratrooper_equipment_1 = {
+		year = 1936
+
+		archetype = paratrooper_equipment
+		priority = 20
+	}
+}
