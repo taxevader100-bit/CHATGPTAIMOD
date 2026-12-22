@@ -14,11 +14,269 @@ focus_tree = {
 	default = no
 	shared_focus = AXIS_cum
 	continuous_focus_position = { x = 100 y = 1000 }
+	shortcut = {
+		name = CZE_saga_republic_shortcut
+		target = CZE_saga_the_little_entente
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = CZE_saga_industry_shortcut
+		target = SLO_begin_industrialization
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = CZE_saga_slovakia_shortcut
+		target = SLO_nation_reborn
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = CZE_saga_army_shortcut
+		target = Army_research1
+		scroll_wheel_factor = 0.65
+	}
+### Czechoslovakia, until Germany takes Bohemia and Moravia
+	focus = {
+		id = CZE_saga_the_little_entente
+		icon = GFX_focus_ROM_reaffirm_the_little_entente
+		x = 1
+		y = 0
+		cost = 5
+		available = {
+			NOT = { has_global_flag = end_of_czechoslovakia }
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 4 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { country_exists = ROM }
+				ROM = { country_event = cze_saga.1 }
+			}
+			if = {
+				limit = { country_exists = YUG }
+				YUG = { country_event = cze_saga.1 }
+			}
+		}
+	}
+	focus = {
+		id = CZE_saga_skoda_on_credit
+		icon = GFX_focus_CZE_forgive_trading_debts
+		prerequisite = { focus = CZE_saga_the_little_entente }
+		mutually_exclusive = { focus = CZE_saga_feeding_the_crocodile }
+		relative_position_id = CZE_saga_the_little_entente
+		x = -1
+		y = 1
+		cost = 5
+		available = {
+			NOT = { has_global_flag = end_of_czechoslovakia }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			70 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_ideas = CZE_saga_western_credits_idea
+		}
+	}
+	focus = {
+		id = CZE_saga_feeding_the_crocodile
+		icon = GFX_focus_GER_fate_of_czechoslovakia
+		prerequisite = { focus = CZE_saga_the_little_entente }
+		mutually_exclusive = { focus = CZE_saga_skoda_on_credit }
+		relative_position_id = CZE_saga_the_little_entente
+		x = 1
+		y = 1
+		cost = 5
+		available = {
+			NOT = { has_global_flag = end_of_czechoslovakia }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			70 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_ideas = CZE_saga_the_crocodile_idea
+		}
+	}
+	focus = {
+		id = CZE_saga_the_paris_loan
+		icon = GFX_focus_PER_national_bank
+		prerequisite = { focus = CZE_saga_skoda_on_credit }
+		relative_position_id = CZE_saga_skoda_on_credit
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			NOT = { has_global_flag = end_of_czechoslovakia }
+			country_exists = FRA
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			custom_effect_tooltip = CZE_saga_the_paris_loan_tt
+			hidden_effect = { FRA = { country_event = cze_saga.2 } }
+		}
+	}
+	focus = {
+		id = CZE_saga_the_road_across_moravia
+		icon = GFX_focus_generic_road_investment
+		prerequisite = { focus = CZE_saga_feeding_the_crocodile }
+		relative_position_id = CZE_saga_feeding_the_crocodile
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			NOT = { has_global_flag = end_of_czechoslovakia }
+			country_exists = GER
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			custom_effect_tooltip = CZE_saga_the_road_across_moravia_tt
+			hidden_effect = { GER = { country_event = cze_saga.3 } }
+		}
+	}
+	focus = {
+		id = CZE_saga_the_works_at_pilsen
+		icon = GFX_focus_CZE_skoda_menace
+		prerequisite = { focus = CZE_saga_the_paris_loan focus = CZE_saga_the_road_across_moravia }
+		relative_position_id = CZE_saga_the_little_entente
+		x = 0
+		y = 3
+		cost = 5
+		available = {
+			NOT = { has_global_flag = end_of_czechoslovakia }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 4 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			71 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = CZE_saga_the_works_at_pilsen
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+		}
+	}
+	focus = {
+		id = CZE_saga_everything_east_of_the_morava
+		icon = GFX_focus_CZE_continue_industrial_relocation_schemes
+		prerequisite = { focus = CZE_saga_the_works_at_pilsen }
+		mutually_exclusive = { focus = CZE_saga_omnipol_answers }
+		relative_position_id = CZE_saga_the_works_at_pilsen
+		x = -1
+		y = 1
+		cost = 5
+		available = {
+			NOT = { has_global_flag = end_of_czechoslovakia }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_ideas = CZE_saga_machines_on_flatcars_idea
+			unlock_decision_tooltip = CZE_saga_load_the_machines
+		}
+	}
+	focus = {
+		id = CZE_saga_omnipol_answers
+		icon = GFX_focus_generic_arms_trade
+		prerequisite = { focus = CZE_saga_the_works_at_pilsen }
+		mutually_exclusive = { focus = CZE_saga_everything_east_of_the_morava }
+		relative_position_id = CZE_saga_the_works_at_pilsen
+		x = 1
+		y = 1
+		cost = 5
+		available = {
+			NOT = { has_global_flag = end_of_czechoslovakia }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 4 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_ideas = CZE_saga_the_customer_idea
+			unlock_decision_tooltip = CZE_saga_contract_bucharest
+			unlock_decision_tooltip = CZE_saga_contract_belgrade
+			unlock_decision_tooltip = CZE_saga_contract_tehran
+		}
+	}
+	focus = {
+		id = CZE_saga_about_us_without_us
+		icon = GFX_focus_CZE_flag_and_fortification
+		prerequisite = { focus = CZE_saga_everything_east_of_the_morava focus = CZE_saga_omnipol_answers }
+		relative_position_id = CZE_saga_the_works_at_pilsen
+		x = 0
+		y = 2
+		cost = 5
+		available = {
+			NOT = { has_global_flag = end_of_czechoslovakia }
+			GER = { has_completed_focus = GER_demand_sudetenland }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 4 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_war_support = 0.05
+			71 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			country_event = cze_saga.6
+		}
+	}
 ### industry before annex
 	focus = {
 		id = SLO_begin_industrialization
 		icon = GFX_goal_generic_construction
-		x = 5
+		x = 9
 		y = 0
 
 		cost = 10
@@ -159,7 +417,7 @@ focus_tree = {
 	focus = {
 		id = SLO_nation_reborn
 		icon = GFX_focus_ITA_generic_fascist_workers
-		x = 18
+		x = 22
 		y = 0
 		text = "Nation Reborn"
 		cost = 5
@@ -1507,7 +1765,7 @@ focus_tree = {
 	focus = {
 		id = Army_research1
 		icon = GFX_focus_generic_little_entente
-		x = 30
+		x = 34
 		y = 0
 
 		cost = 5

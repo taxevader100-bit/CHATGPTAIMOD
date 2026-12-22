@@ -1,0 +1,15 @@
+CZE_saga_works_category = {
+	icon = generic_political_actions
+	priority = 90
+	allowed = {
+		original_tag = CZE
+	}
+	visible = {
+		tag = CZE
+		NOT = { has_global_flag = end_of_czechoslovakia }
+		OR = {
+			has_completed_focus = CZE_saga_everything_east_of_the_morava
+			has_completed_focus = CZE_saga_omnipol_answers
+		}
+	}
+}

@@ -1,0 +1,147 @@
+add_namespace = cze_saga
+
+country_event = {
+	id = cze_saga.1
+	title = cze_saga.1.t
+	desc = cze_saga.1.d
+	picture = GFX_report_event_cze_little_entente
+	is_triggered_only = yes
+	option = {
+		name = cze_saga.1.a
+		ai_chance = { base = 80 }
+		add_political_power = -25
+		army_experience = 15
+		CZE = { army_experience = 15 }
+	}
+	option = {
+		name = cze_saga.1.b
+		ai_chance = { base = 20 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = cze_saga.2
+	title = cze_saga.2.t
+	desc = cze_saga.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cze_saga.2.a
+		ai_chance = { base = 80 }
+		add_political_power = -50
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2000 producer = CZE }
+		CZE = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = -2000 }
+			70 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			country_event = cze_saga.5
+		}
+	}
+	option = {
+		name = cze_saga.2.b
+		ai_chance = { base = 20 }
+		CZE = { 70 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = cze_saga.3
+	title = cze_saga.3.t
+	desc = cze_saga.3.d
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cze_saga.3.a
+		ai_chance = { base = 80 }
+		add_political_power = -50
+		75 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		74 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		CZE = {
+			70 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			country_event = cze_saga.5
+		}
+	}
+	option = {
+		name = cze_saga.3.b
+		ai_chance = { base = 20 }
+		CZE = { 70 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+	}
+}
+
+country_event = {
+	id = cze_saga.4
+	title = cze_saga.4.t
+	desc = cze_saga.4.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = cze_saga.4.a
+		ai_chance = { base = 100 }
+		army_experience = 10
+	}
+}
+
+country_event = {
+	id = cze_saga.5
+	title = cze_saga.5.t
+	desc = cze_saga.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cze_saga.5.a
+		ai_chance = { base = 100 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = cze_saga.6
+	title = cze_saga.6.t
+	desc = cze_saga.6.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cze_saga.6.a
+		ai_chance = { base = 50 }
+		71 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+	}
+	option = {
+		name = cze_saga.6.b
+		ai_chance = { base = 50 }
+		add_manpower = 40000
+	}
+}
+
+country_event = {
+	id = cze_saga.7
+	title = cze_saga.7.t
+	desc = cze_saga.7.d
+	picture = GFX_report_event_cze_divided_nation
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cze_saga.7.a
+		ai_chance = { base = 100 }
+		add_political_power = 50
+		if = {
+			limit = { has_completed_focus = CZE_saga_the_paris_loan }
+			70 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+		if = {
+			limit = { has_completed_focus = CZE_saga_the_road_across_moravia }
+			70 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+		if = {
+			limit = { has_completed_focus = CZE_saga_everything_east_of_the_morava }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 600 producer = CZE }
+		}
+		if = {
+			limit = { has_completed_focus = CZE_saga_omnipol_answers }
+			71 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+}

@@ -1,0 +1,169 @@
+CZE_saga_works_category = {
+	# Moves one arms factory from the Czech lands to Slovakia, slot included.
+	CZE_saga_load_the_machines = {
+		icon = GFX_decision_generic_train
+		allowed = { original_tag = CZE }
+		visible = { has_completed_focus = CZE_saga_everything_east_of_the_morava }
+		available = {
+			has_capitulated = no
+			custom_trigger_tooltip = {
+				tooltip = CZE_saga_moves_left_tt
+				NOT = { check_variable = { CZE_saga_moves > 3 } }
+			}
+			custom_trigger_tooltip = {
+				tooltip = CZE_saga_czech_works_tt
+				any_owned_state = {
+					OR = { state = 9 state = 69 state = 74 state = 75 }
+					arms_factory > 1
+				}
+			}
+		}
+		cost = 35
+		days_remove = 45
+		fire_only_once = no
+		modifier = { industrial_capacity_factory = -0.05 }
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { has_political_power > 100 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = CZE_saga_load_the_machines_tt
+			hidden_effect = { add_to_variable = { CZE_saga_moves = 1 } }
+		}
+		remove_effect = {
+			hidden_effect = { CZE_saga_move_a_factory = yes }
+		}
+	}
+	CZE_saga_contract_bucharest = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = CZE }
+		visible = {
+			has_completed_focus = CZE_saga_omnipol_answers
+			country_exists = ROM
+		}
+		available = {
+			has_capitulated = no
+			NOT = { has_war_with = ROM }
+			has_equipment = { infantry_equipment > 2499 }
+		}
+		cost = 25
+		days_remove = 45
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { has_political_power > 100 }
+			}
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = -2500 }
+			ROM = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2500 producer = CZE }
+				country_event = cze_saga.4
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { owns_state = 71 }
+				71 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	CZE_saga_contract_belgrade = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = CZE }
+		visible = {
+			has_completed_focus = CZE_saga_omnipol_answers
+			country_exists = YUG
+		}
+		available = {
+			has_capitulated = no
+			NOT = { has_war_with = YUG }
+			has_equipment = { infantry_equipment > 2499 }
+		}
+		cost = 25
+		days_remove = 45
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { has_political_power > 100 }
+			}
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = -2500 }
+			YUG = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2500 producer = CZE }
+				country_event = cze_saga.4
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { owns_state = 71 }
+				71 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	CZE_saga_contract_tehran = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = CZE }
+		visible = {
+			has_completed_focus = CZE_saga_omnipol_answers
+			country_exists = PER
+		}
+		available = {
+			has_capitulated = no
+			NOT = { has_war_with = PER }
+			has_equipment = { infantry_equipment > 2499 }
+		}
+		cost = 25
+		days_remove = 45
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { has_political_power > 100 }
+			}
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = -2500 }
+			PER = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2500 producer = CZE }
+				country_event = cze_saga.4
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = { owns_state = 71 }
+				71 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+}
