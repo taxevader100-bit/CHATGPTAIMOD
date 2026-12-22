@@ -31,7 +31,8 @@ Historical **multiplayer** mod for Hearts of Iron IV **1.20**. It should be fun,
 
 **Content**
 - Keep the historical sides. No new factions, side switches or wars on allies unless asked.
-- No spy or nuclear focuses for Japan. Ask before adding them elsewhere.
+- Spy agencies are switched off and every country shares about 90% intel (`00_ideologies.txt`). Do not give agency, operative or decryption bonuses.
+- No nuclear focuses for Japan. Ask before adding them elsewhere.
 - Do not glorify fascism, Stalinism or atrocities. Ordinary people and consequences carry the story.
 
 **Writing and pictures**
@@ -74,7 +75,7 @@ This mod is not vanilla. From `common/defines/gpt_defines.lua`:
 | Spain | 30 | 14 |
 | Australia | 20 | 22 |
 | Canada | 23 | 32 |
-| Croatia (about 19 and 23 while still in the valley) | 25 | 25 |
+| Croatia (about 19 and 23 while still in Istria) | 25 | 25 |
 | Soviet Union | 34 | 72 |
 | Germany | 58 | 46 |
 
@@ -98,7 +99,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 | USA (209 focuses) | Done. Army, navy and air have no forks, at the owner's request. Do not add timed attack bonuses again |
 | Italy (204), Japan (199) | Done. Forks for army, navy, air, economy and strategy |
 | Britain (55) | The original tree |
-| Croatia (127) | Done. Starts inland in state 921 (Val Trompia), which returns to Italy when Yugoslavia falls. The economic tree can be finished there. Buildings, slots, ore and people then move home (`CRO_island_goes_home`), so any focus that builds in 921 must add its slots to `CRO_island_slots`. No fleet. Some ids still say `island` or `lindos` |
+| Croatia (127) | Done. Starts in Istria (852, all factories) and Zara (163), which return to Italy when Yugoslavia falls (`CRO_give_back_the_coast`). The economic tree can be finished there. Buildings, slots, ore and people then move home (`CRO_island_goes_home`), so any focus that builds in 852 must add its slots to `CRO_island_slots`. No fleet and no naval focuses, although it now has a coast. Some ids still say `island` or `lindos` |
 | Canada (71) | Done. Medium or heavy tanks, volunteers or conscription, London or Washington |
 | Czechoslovakia / Slovakia (55) | Tag `CZE`. Renamed by the cosmetic tag `CZE_SLO` when `GER_end_of_czechoslovakia` completes. Prewar spirits end then |
 | Germany (103), Soviet Union (151) | **Next.** See section 8 |
@@ -158,6 +159,6 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 
 ## 9. Open questions for the owner
 
-- Should the USA lose its spy and nuclear focuses, as Japan did?
+- Should the USA lose its nuclear focuses, as Japan did?
 - Is No Asia too hard on the USA? Should the "No asia" start keep the USA in the game?
 - Has the crash on campaign start been confirmed as fixed?
