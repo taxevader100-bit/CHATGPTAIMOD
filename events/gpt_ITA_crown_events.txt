@@ -1,0 +1,32 @@
+add_namespace = ita_crown
+
+# The Grand Council votes. The Duce stays country leader in either case.
+country_event = {
+	id = ita_crown.1
+	title = ita_crown.1.t
+	desc = ita_crown.1.d
+	picture = GFX_report_event_ITA_grand_council
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ita_crown.1.a
+		ai_chance = { base = 70 }
+		add_timed_idea = { idea = ITA_crown_king_idea days = 180 }
+		ITA_crown_small = yes
+	}
+
+	option = {
+		name = ita_crown.1.b
+		ai_chance = { base = 30 }
+		add_timed_idea = { idea = ITA_crown_verona_idea days = 180 }
+		if = {
+			limit = { has_power_balance = { id = ITA_crown_balance } }
+			add_power_balance_value = {
+				id = ITA_crown_balance
+				value = 0.50
+				tooltip_side = ITA_crown_duce_side
+			}
+		}
+	}
+}

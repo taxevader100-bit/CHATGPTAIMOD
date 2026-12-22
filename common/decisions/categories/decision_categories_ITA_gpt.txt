@@ -1,4 +1,4 @@
-ITA_balance_of_power_category = {
+ITA_crown_category = {
 	icon = GFX_decision_category_power_struggle
 	allowed = { original_tag = ITA }
 	priority = 90
@@ -21,9 +21,12 @@ ITA_balcony = {
 	allowed = { original_tag = ITA }
 }
 
-ITA_parlor_games = {
-	icon = generic_propaganda
+ITA_crown_decima_category = {
+	icon = generic_naval
 	priority = 78
 	allowed = { original_tag = ITA }
-	visible = { is_ai = no }
+	visible = {
+		is_ai = no
+		has_completed_focus = ITA_decima_flottiglia_mas
+	}
 }

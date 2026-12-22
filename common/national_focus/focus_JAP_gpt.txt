@@ -1,4 +1,4 @@
-# Japan. The torii: Army pillar, Navy pillar, one lintel. The house stands between them.
+# Japan. Ten self-contained chapters, in the manner of the USA tree.
 focus_tree = {
 	id = japan_wtt_focus
 	country = {
@@ -8,34 +8,69 @@ focus_tree = {
 			tag = JAP
 		}
 	}
-	shortcut = {
-		name = JAP_military_doctrine_shortcut
-		target = JAP_the_imperial_defense_plan
-		scroll_wheel_factor = 0.65
-	}
-	shortcut = {
-		name = GER_economic_path_shortcut
-		target = JAP_ministry_of_commerce_and_industry
-		scroll_wheel_factor = 0.9
-	}
-	shortcut = {
-		name = GER_historical_path_shortcut
-		target = JAP_sea_purge_the_kodoha_faction
-		scroll_wheel_factor = 0.6
-	}
 	default = no
 	continuous_focus_position = {
 		x = 50
-		y = 1250
+		y = 1650
 	}
 	initial_show_position = {
 		focus = JAP_sea_purge_the_kodoha_faction
 	}
+	shortcut = {
+		name = JAP_saga_home_shortcut
+		target = JAP_ministry_of_commerce_and_industry
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = JAP_saga_colonies_shortcut
+		target = JAP_ministry_of_colonial_affairs
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = JAP_saga_politics_shortcut
+		target = JAP_sea_purge_the_kodoha_faction
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = JAP_saga_street_shortcut
+		target = JAP_saga_the_neon_of_ginza
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = JAP_saga_china_shortcut
+		target = JAP_revisit_the_thirteen_demands
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = JAP_saga_south_shortcut
+		target = JAP_nanshin_ron
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = JAP_saga_army_shortcut
+		target = JAP_the_imperial_defense_plan
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = JAP_saga_air_shortcut
+		target = JAP_establish_showa_aircraft_idnsutry
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = JAP_saga_navy_shortcut
+		target = JAP_expand_hiratsuka_navy_arsenal
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = JAP_saga_atom_shortcut
+		target = JAP_saga_doctor_nishina
+		scroll_wheel_factor = 0.65
+	}
 
 	focus = {
 		id = JAP_ministry_of_commerce_and_industry
-		icon = GFX_focus_JAP_ministry_of_commerce_and_industry
-		x = 6
+		icon = GFX_goal_saga_JAP_ministry_of_commerce_and_industry
+		x = 8
 		y = 0
 		cost = 5
 		ai_will_do = {
@@ -84,8 +119,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_continue_takahashi_korekiyos_policies
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 4
+		icon = GFX_goal_saga_JAP_continue_takahashi_korekiyos_policies
+		x = 6
 		y = 1
 		cost = 5
 		prerequisite = {
@@ -145,8 +180,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_increase_armament_spending
-		icon = GFX_focus_generic_military_industry
-		x = 8
+		icon = GFX_goal_saga_JAP_increase_armament_spending
+		x = 10
 		y = 1
 		cost = 5
 		prerequisite = {
@@ -187,8 +222,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_approach_mitsui
-		icon = GFX_focus_JAP_approach_mitsui
-		x = 2
+		icon = GFX_goal_saga_JAP_approach_mitsui
+		x = 5
 		y = 2
 		cost = 5
 		prerequisite = {
@@ -239,8 +274,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_approach_mitsubishi
-		icon = GFX_focus_JAP_approach_mitsubishi
-		x = 4
+		icon = GFX_goal_saga_JAP_approach_mitsubishi
+		x = 7
 		y = 2
 		cost = 5
 		prerequisite = {
@@ -311,8 +346,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_approach_sumitomo
-		icon = GFX_focus_JAP_approach_sumitomo
-		x = 6
+		icon = GFX_goal_saga_JAP_approach_sumitomo
+		x = 9
 		y = 2
 		cost = 5
 		prerequisite = {
@@ -370,8 +405,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_approach_yasuda
-		icon = GFX_focus_JAP_approach_yasuda
-		x = 8
+		icon = GFX_goal_saga_JAP_approach_yasuda
+		x = 11
 		y = 2
 		cost = 5
 		prerequisite = {
@@ -422,8 +457,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_fund_the_riken_institute
-		icon = GFX_focus_research
-		x = 5
+		icon = GFX_goal_saga_JAP_fund_the_riken_institute
+		x = 8
 		y = 3
 		cost = 5
 		prerequisite = {
@@ -511,8 +546,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_build_the_nishotaki_and_miyanaka_dams
-		icon = GFX_focus_generic_hydroelectric_energy
-		x = 3
+		icon = GFX_goal_saga_JAP_build_the_nishotaki_and_miyanaka_dams
+		x = 6
 		y = 4
 		cost = 5
 		prerequisite = {
@@ -535,7 +570,6 @@ focus_tree = {
 			FOCUS_FILTER_STABILITY
 		}
 		completion_reward = {
-			add_stability = 0.05
 			534 = {
 				if = {
 					limit = {
@@ -550,13 +584,21 @@ focus_tree = {
 					}
 				}
 			}
+			534 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 	}
 
 	focus = {
 		id = JAP_establish_synthetic_fuel_joint_venture
-		icon = GFX_goal_generic_oil_refinery
-		x = 5
+		icon = GFX_goal_saga_JAP_establish_synthetic_fuel_joint_venture
+		x = 8
 		y = 4
 		cost = 5
 		prerequisite = {
@@ -591,8 +633,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_establish_nippon_hassoden
-		icon = GFX_focus_generic_electrification
-		x = 7
+		icon = GFX_goal_saga_JAP_establish_nippon_hassoden
+		x = 10
 		y = 4
 		cost = 5
 		prerequisite = {
@@ -626,8 +668,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_new_industrial_city_development_policy
-		icon = GFX_focus_generic_modernize_industry
-		x = 4
+		icon = GFX_goal_saga_JAP_new_industrial_city_development_policy
+		x = 6
 		y = 5
 		cost = 5
 		prerequisite = {
@@ -705,8 +747,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_establish_housing_corporation
-		icon = GFX_focus_generic_low_cost_housing
-		x = 7
+		icon = GFX_goal_saga_JAP_establish_housing_corporation
+		x = 10
 		y = 5
 		cost = 5
 		prerequisite = {
@@ -776,8 +818,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_ship_management_committee
-		icon = GFX_focus_generic_merchant_fleet
-		x = 2
+		icon = GFX_goal_saga_JAP_ship_management_committee
+		x = 4
 		y = 6
 		cost = 5
 		prerequisite = {
@@ -812,8 +854,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_the_five_great_cities
-		icon = GFX_focus_JAP_the_five_great_cities
-		x = 4
+		icon = GFX_goal_saga_JAP_the_five_great_cities
+		x = 6
 		y = 6
 		cost = 5
 		prerequisite = {
@@ -931,8 +973,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_central_agricultural_association
-		icon = GFX_focus_JAP_central_agricultural_association
-		x = 6
+		icon = GFX_goal_saga_JAP_central_agricultural_association
+		x = 9
 		y = 6
 		cost = 5
 		prerequisite = {
@@ -993,20 +1035,20 @@ focus_tree = {
 					}
 				}
 			}
-			add_stability = 0.05
 			custom_effect_tooltip = generic_skip_one_line_tt
 			JAP_add_or_modify_early_industrialization = yes
 			add_to_variable = {
 				JAP_industry_industry_air_damage_factor = -0.05
 				tooltip = industry_air_damage_factor_tt
 			}
+			add_manpower = 30000
 		}
 	}
 
 	focus = {
 		id = JAP_danganressha
-		icon = GFX_focus_JAP_danganressha
-		x = 8
+		icon = GFX_goal_saga_JAP_danganressha
+		x = 11
 		y = 6
 		cost = 5
 		prerequisite = {
@@ -1044,8 +1086,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_build_the_hakko_ichiu_tower
-		icon = GFX_focus_JAP_hakko_ichiu
-		x = 3
+		icon = GFX_goal_saga_JAP_build_the_hakko_ichiu_tower
+		x = 4
 		y = 7
 		cost = 10
 		prerequisite = {
@@ -1082,8 +1124,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_resource_security
-		icon = GFX_focus_JAP_resource_security
-		x = 5
+		icon = GFX_goal_saga_JAP_resource_security
+		x = 7
 		y = 7
 		cost = 5
 		prerequisite = {
@@ -1178,8 +1220,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_build_the_national_diet
-		icon = GFX_focus_JAP_revoke_the_peace_preservation_law
-		x = 7
+		icon = GFX_goal_saga_JAP_build_the_national_diet
+		x = 10
 		y = 7
 		cost = 10
 		prerequisite = {
@@ -1222,13 +1264,10 @@ focus_tree = {
 
 	focus = {
 		id = JAP_ministry_of_colonial_affairs
-		icon = GFX_focus_JAP_ministry_of_colonial_affairs
-		x = 14
-		y = 1
+		icon = GFX_goal_saga_JAP_ministry_of_colonial_affairs
+		x = 8
+		y = 9
 		cost = 3
-		prerequisite = {
-			focus = JAP_ministry_of_commerce_and_industry
-		}
 		available = {
 			OR = {
 				has_subject = MIN
@@ -1242,6 +1281,7 @@ focus_tree = {
 					state_is_fully_controlled_by_ROOT_or_subject = yes
 				}
 			}
+			has_completed_focus = JAP_ministry_of_commerce_and_industry
 		}
 		ai_will_do = {
 			factor = 3
@@ -1326,9 +1366,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_manchuria_five_year_plan
-		icon = GFX_focus_jap_manchurian_project
-		x = 11
-		y = 2
+		icon = GFX_goal_saga_JAP_manchuria_five_year_plan
+		x = 3
+		y = 10
 		cost = 5
 		prerequisite = {
 			focus = JAP_ministry_of_colonial_affairs
@@ -1381,10 +1421,10 @@ focus_tree = {
 
 	focus = {
 		id = JAP_the_shuilikeng_power_plant
-		icon = GFX_focus_JAP_the_shuilikeng_power_plant
-		x = 13
-		y = 2
-		cost = 5
+		icon = GFX_goal_saga_JAP_the_shuilikeng_power_plant
+		x = 7
+		y = 10
+		cost = 2
 		prerequisite = {
 			focus = JAP_ministry_of_colonial_affairs
 		}
@@ -1419,38 +1459,15 @@ focus_tree = {
 					}
 				}
 			}
-			524 = {
-				add_extra_state_shared_building_slots = 2
-				if = {
-					limit = {
-						free_building_slots = {
-							building = industrial_complex
-							size > 0
-							include_locked = yes
-						}
-					}
-					add_building_construction = {
-						type = industrial_complex
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_early_industrialization = yes
-			add_to_variable = {
-				JAP_industry_consumer_goods_factor = -0.05
-				tooltip = consumer_goods_factor_tt
-			}
 		}
 	}
 
 	focus = {
 		id = JAP_develop_the_south_seas_mandate
-		icon = GFX_focus_JAP_develop_the_south_seas_mandate
-		x = 15
-		y = 2
-		cost = 7
+		icon = GFX_goal_saga_JAP_develop_the_south_seas_mandate
+		x = 10
+		y = 10
+		cost = 5
 		prerequisite = {
 			focus = JAP_ministry_of_colonial_affairs
 		}
@@ -1511,36 +1528,15 @@ focus_tree = {
 				type = convoy_1
 				amount = 25
 			}
-			every_state = {
-				limit = {
-					OR = {
-						state = 645
-						state = 648
-						state = 646
-						state = 684
-						state = 647
-						state = 633
-					}
-					state_is_fully_controlled_by_ROOT_or_subject = yes
-				}
-				random_select_amount = 4
-				add_extra_state_shared_building_slots = 1
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_early_industrialization = yes
-			add_to_variable = {
-				JAP_industry_consumer_goods_factor = -0.05
-				tooltip = consumer_goods_factor_tt
-			}
 		}
 	}
 
 	focus = {
 		id = JAP_build_up_korean_industries
-		icon = GFX_focus_JAP_build_up_korean_industries
-		x = 17
-		y = 2
-		cost = 7
+		icon = GFX_goal_saga_JAP_build_up_korean_industries
+		x = 13
+		y = 10
+		cost = 5
 		prerequisite = {
 			focus = JAP_ministry_of_colonial_affairs
 		}
@@ -1587,30 +1583,14 @@ focus_tree = {
 				}
 			}
 			add_political_power = 25
-			every_state = {
-				limit = {
-					OR = {
-						state = 525
-						state = 527
-					}
-					state_is_fully_controlled_by_ROOT_or_subject = yes
-				}
-				add_extra_state_shared_building_slots = 1
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_early_industrialization = yes
-			add_to_variable = {
-				JAP_industry_consumer_goods_factor = -0.05
-				tooltip = consumer_goods_factor_tt
-			}
 		}
 	}
 
 	focus = {
 		id = JAP_eastern_road_and_steel_expansion
-		icon = GFX_focus_generic_road_investment
-		x = 10
-		y = 3
+		icon = GFX_goal_saga_JAP_eastern_road_and_steel_expansion
+		x = 2
+		y = 11
 		cost = 5
 		prerequisite = {
 			focus = JAP_manchuria_five_year_plan
@@ -1753,9 +1733,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_establish_manchuria_airplane_manufacturing_company
-		icon = GFX_focus_JAP_manchuria_airplane_manufacturing_company
-		x = 12
-		y = 3
+		icon = GFX_goal_saga_JAP_establish_manchuria_airplane_manufacturing_company
+		x = 4
+		y = 11
 		cost = 5
 		prerequisite = {
 			focus = JAP_manchuria_five_year_plan
@@ -1792,10 +1772,275 @@ focus_tree = {
 	}
 
 	focus = {
-		id = JAP_sea_promote_japanese_settlement
-		icon = GFX_focus_JAP_promote_japanese_settlement
+		id = JAP_improve_agricultural_output
+		icon = GFX_goal_saga_JAP_improve_agricultural_output
+		x = 7
+		y = 11
+		cost = 3
+		prerequisite = {
+			focus = JAP_the_shuilikeng_power_plant
+		}
+		available = {
+			524 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = {
+			524 = {
+				add_extra_state_shared_building_slots = 2
+				if = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_early_industrialization = yes
+			add_to_variable = {
+				JAP_industry_consumer_goods_factor = -0.05
+				tooltip = consumer_goods_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_increase_crop_yields
+		icon = GFX_goal_saga_JAP_increase_crop_yields
 		x = 10
-		y = 4
+		y = 11
+		cost = 5
+		prerequisite = {
+			focus = JAP_develop_the_south_seas_mandate
+		}
+		available = {
+			count_triggers = {
+				amount = 4
+				645 = {
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+				648 = {
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+				646 = {
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+				684 = {
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+				647 = {
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+				633 = {
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 645
+						state = 648
+						state = 646
+						state = 684
+						state = 647
+						state = 633
+					}
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+				random_select_amount = 4
+				add_extra_state_shared_building_slots = 1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_early_industrialization = yes
+			add_to_variable = {
+				JAP_industry_consumer_goods_factor = -0.05
+				tooltip = consumer_goods_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_increase_agricultural_export
+		icon = GFX_goal_saga_JAP_increase_agricultural_export
+		x = 12
+		y = 11
+		cost = 5
+		prerequisite = {
+			focus = JAP_build_up_korean_industries
+		}
+		available = {
+			OR = {
+				525 = {
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+				527 = {
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 525
+						state = 527
+					}
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_early_industrialization = yes
+			add_to_variable = {
+				JAP_industry_consumer_goods_factor = -0.05
+				tooltip = consumer_goods_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_hydroelectric_dams_in_korea
+		icon = GFX_goal_saga_JAP_hydroelectric_dams_in_korea
+		x = 14
+		y = 11
+		cost = 2
+		prerequisite = {
+			focus = JAP_build_up_korean_industries
+		}
+		available = {
+			525 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = {
+			add_political_power = 20
+			525 = {
+				if = {
+					limit = {
+						NOT = {
+							has_dynamic_modifier = {
+								modifier = TZ_JAP_hydroelectric_development
+							}
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = TZ_JAP_hydroelectric_development
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_prepare_for_peninsular_warfare
+		icon = GFX_goal_saga_JAP_prepare_for_peninsular_warfare
+		x = 16
+		y = 11
+		cost = 5
+		prerequisite = {
+			focus = JAP_build_up_korean_industries
+		}
+		available = {
+			OR = {
+				525 = {
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+				527 = {
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 2
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_ARMY_XP
+		}
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = {
+						state = 525
+						state = 527
+					}
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+				}
+				if = {
+					limit = {
+						infrastructure < 5
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = train_equipment
+				amount = 15
+			}
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = JAP_sea_promote_japanese_settlement
+		icon = GFX_goal_saga_JAP_sea_promote_japanese_settlement
+		x = 2
+		y = 12
 		cost = 5
 		prerequisite = {
 			focus = JAP_eastern_road_and_steel_expansion
@@ -1854,9 +2099,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_construct_the_sui_ho_dam
-		icon = GFX_focus_IRQ_construct_the_kut_barrage
-		x = 12
-		y = 4
+		icon = GFX_goal_saga_JAP_construct_the_sui_ho_dam
+		x = 4
+		y = 12
 		cost = 2
 		prerequisite = {
 			focus = JAP_eastern_road_and_steel_expansion
@@ -1898,15 +2143,15 @@ focus_tree = {
 
 	focus = {
 		id = JAP_upgrade_the_oriental_development_company
-		icon = GFX_focus_JAP_upgrade_the_oriental_development_company
-		x = 14
-		y = 4
+		icon = GFX_goal_saga_JAP_upgrade_the_oriental_development_company
+		x = 8
+		y = 12
 		cost = 5
 		prerequisite = {
-			focus = JAP_the_shuilikeng_power_plant
+			focus = JAP_improve_agricultural_output
 		}
 		prerequisite = {
-			focus = JAP_develop_the_south_seas_mandate
+			focus = JAP_increase_crop_yields
 		}
 		ai_will_do = {
 			factor = 3
@@ -1942,110 +2187,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = JAP_hydroelectric_dams_in_korea
-		icon = GFX_focus_focus_generic_build_dam
-		x = 16
-		y = 3
-		cost = 2
-		prerequisite = {
-			focus = JAP_build_up_korean_industries
-		}
-		available = {
-			525 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_INDUSTRY
-		}
-		completion_reward = {
-			add_political_power = 20
-			525 = {
-				if = {
-					limit = {
-						NOT = {
-							has_dynamic_modifier = {
-								modifier = TZ_JAP_hydroelectric_development
-							}
-						}
-					}
-					add_dynamic_modifier = {
-						modifier = TZ_JAP_hydroelectric_development
-					}
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_prepare_for_peninsular_warfare
-		icon = GFX_focus_JAP_prepare_for_peninsular_war
-		x = 18
-		y = 3
-		cost = 5
-		prerequisite = {
-			focus = JAP_build_up_korean_industries
-		}
-		available = {
-			OR = {
-				525 = {
-					state_is_fully_controlled_by_ROOT_or_subject = yes
-				}
-				527 = {
-					state_is_fully_controlled_by_ROOT_or_subject = yes
-				}
-			}
-		}
-		ai_will_do = {
-			factor = 2
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_INDUSTRY
-			FOCUS_FILTER_ARMY_XP
-		}
-		completion_reward = {
-			every_state = {
-				limit = {
-					OR = {
-						state = 525
-						state = 527
-					}
-					state_is_fully_controlled_by_ROOT_or_subject = yes
-				}
-				if = {
-					limit = {
-						infrastructure < 5
-					}
-					add_building_construction = {
-						type = infrastructure
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
-			add_equipment_to_stockpile = {
-				type = train_equipment
-				amount = 15
-			}
-			army_experience = 15
-		}
-	}
-
-	focus = {
 		id = JAP_establish_the_japanese_korean_army
-		icon = GFX_focus_JAP_korean_volunteer_army
-		x = 18
-		y = 4
+		icon = GFX_goal_saga_JAP_establish_the_japanese_korean_army
+		x = 16
+		y = 12
 		cost = 5
 		prerequisite = {
 			focus = JAP_prepare_for_peninsular_warfare
@@ -2109,1200 +2254,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = JAP_the_imperial_defense_plan
-		icon = GFX_focus_JAP_the_imperial_defense_plan
-		x = 60
-		y = 0
-		cost = 3
-		available = {
-			is_subject = no
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		bypass = {
-			OR = {
-				is_subject = yes
-				always = no
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-		}
-		completion_reward = {
-			custom_effect_tooltip = JAP_first_strike_principle_tt
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = JAP_kantai_kessen_tt
-		}
-	}
-
-	focus = {
-		id = JAP_expand_kawagoe_army_arsenal
-		icon = GFX_focus_generic_reorient_production
-		x = 30
-		y = 1
-		cost = 5
-		prerequisite = {
-			focus = JAP_the_imperial_defense_plan
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_INDUSTRY
-		}
-		completion_reward = {
-			add_breakthrough_points = {
-				specialization = specialization_land
-				value = 1
-			}
-			army_experience = 40
-			282 = {
-				add_extra_state_shared_building_slots = 5
-				add_building_construction = {
-					type = arms_factory
-					level = 5
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_reform_the_army
-		icon = GFX_focus_JAP_reform_the_army
-		x = 28
-		y = 2
-		cost = 5
-		prerequisite = {
-			focus = JAP_expand_kawagoe_army_arsenal
-		}
-		mutually_exclusive = {
-			focus = JAP_rely_on_supremacy_of_the_will
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_ARMY_XP
-		}
-		completion_reward = {
-			531 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-			IF = {
-				limit = {
-					has_dlc = "Arms Against Tyranny"
-				}
-				mio:JAP_osaka_army_arsenal_organization = {
-					add_mio_funds_gain_factor = 0.05
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			army_experience = 15
-			add_mastery_bonus = {
-				bonus = 0.1
-				days = 240
-				track = armor
-				name = JAP_reform_the_army
-			}
-			add_mastery_bonus = {
-				bonus = 0.1
-				days = 240
-				track = infantry
-				name = JAP_reform_the_army
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_org_loss_when_moving = -0.1
-				tooltip = org_loss_when_moving_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_rely_on_supremacy_of_the_will
-		icon = GFX_focus_JAP_rely_on_infantry_charges
-		x = 32
-		y = 2
-		cost = 5
-		prerequisite = {
-			focus = JAP_expand_kawagoe_army_arsenal
-		}
-		mutually_exclusive = {
-			focus = JAP_reform_the_army
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_ARMY_XP
-		}
-		completion_reward = {
-			IF = {
-				limit = {
-					has_dlc = "Arms Against Tyranny"
-				}
-				mio:JAP_tokyo_arsenal_organization = {
-					add_mio_funds_gain_factor = 0.05
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			army_experience = 15
-			add_doctrine_cost_reduction = {
-				name = JAP_rely_on_supremacy_of_the_will
-				cost_reduction = 0.25
-				uses = 1
-				category = land_doctrine
-			}
-			add_mastery_bonus = {
-				bonus = 0.1
-				days = 240
-				track = infantry
-				name = JAP_rely_on_supremacy_of_the_will
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_army_morale_factor = 0.05
-				tooltip = army_morale_factor_tt
-			}
-			add_to_variable = {
-				JAP_army_army_org_factor = 0.05
-				tooltip = army_org_factor_tt
-			}
-			add_to_variable = {
-				JAP_army_experience_loss_factor = -0.05
-				tooltip = experience_loss_factor_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_rethink_armor_doctrine
-		icon = GFX_focus_generic_tank_assault
-		x = 26
-		y = 3
-		cost = 5
-		prerequisite = {
-			focus = JAP_reform_the_army
-		}
-		available = {
-			JAP_army_faction_is_at_least_influential = yes
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_ARMY_XP
-			FOCUS_FILTER_RESEARCH
-			FOCUS_FILTER_MILITARY_CHARACTER
-			FOCUS_FILTER_IMPERIAL_INFLUENCE
-		}
-		completion_reward = {
-			army_experience = 25
-			add_tech_bonus = {
-				name = JAP_rethink_armor_doctrine
-				ahead_reduction = 2
-				bonus = 0.5
-				technology = basic_medium_tank_chassis
-				technology = improved_heavy_tank_chassis
-				technology = advanced_light_tank_chassis
-			}
-			add_tech_bonus = {
-				name = JAP_rethink_armor_doctrine
-				bonus = 1.0
-				uses = 2
-				ahead_reduction = 0.25
-				technology = improved_medium_tank_chassis
-				technology = improved_heavy_tank_chassis
-				technology = advanced_light_tank_chassis
-			}
-			add_tech_bonus = {
-				name = JAP_rethink_armor_doctrine
-				bonus = 1.5
-				uses = 2
-				technology = shit_guns
-				technology = medium_guns2
-				technology = medium_guns3
-				technology = heavy_guns3
-				technology = heavy_guns2
-			}
-			if = {
-				limit = {
-					has_idea = JAP_japanese_armor_doctrine
-				}
-				swap_ideas = {
-					remove_idea = JAP_japanese_armor_doctrine
-					add_idea = JAP_japanese_armor_doctrine_2
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_army_armor_speed_factor = 0.05
-				tooltip = army_armor_speed_factor_tt
-			}
-			add_to_variable = {
-				JAP_op_income = 1
-				tooltip = JAP_op_income_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_enact_the_national_conscription_law
-		icon = GFX_focus_generic_limited_social_mobilization
-		x = 30
-		y = 3
-		cost = 5
-		prerequisite = {
-			focus = JAP_reform_the_army
-			focus = JAP_rely_on_supremacy_of_the_will
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_MANPOWER
-			FOCUS_FILTER_MILITARY_CHARACTER
-		}
-		completion_reward = {
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_conscription = 0.01
-				tooltip = conscription_tt
-			}
-			add_to_variable = {
-				JAP_army_training_time_factor = -0.1
-				tooltip = training_time_factor_tt
-			}
-			army_experience = 10
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = available_chief_of_army
-			show_ideas_tooltip = hajime_sugiyama
-		}
-	}
-
-	focus = {
-		id = JAP_adopt_new_assault_doctrine
-		icon = GFX_focus_generic_full_social_mobilization
-		x = 34
-		y = 3
-		cost = 5
-		prerequisite = {
-			focus = JAP_rely_on_supremacy_of_the_will
-			focus = JAP_reform_the_army
-		}
-		available = {
-			JAP_army_faction_is_at_least_influential = yes
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-			FOCUS_FILTER_ARMY_XP
-			FOCUS_FILTER_IMPERIAL_INFLUENCE
-		}
-		completion_reward = {
-			army_experience = 25
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_tech_bonus = {
-				name = JAP_adopt_new_assault_doctrine
-				bonus = 0.25
-				uses = 1
-				category = artillery
-			}
-			add_tech_bonus = {
-				name = JAP_adopt_new_assault_doctrine
-				bonus = 0.25
-				uses = 1
-				category = infantry_weapons
-			}
-			add_doctrine_cost_reduction = {
-				name = JAP_adopt_new_assault_doctrine
-				cost_reduction = 0.25
-				uses = 1
-				category = land_doctrine
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_army_defence_factor = 0.05
-				tooltip = army_defence_factor_tt
-			}
-			IF = {
-				limit = {
-					has_character = JAP_shunroku_hata
-					JAP_shunroku_hata = {
-						is_field_marshal = no
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				JAP_shunroku_hata = {
-					promote_leader = yes
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_small_army_faction_gain = yes
-			add_to_variable = {
-				JAP_op_income = 1
-				tooltip = JAP_op_income_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_prepare_the_northern_front
-		icon = GFX_goal_saga_JAP_prepare_the_northern_front
-		x = 37
-		y = 2
-		cost = 5
-		prerequisite = {
-			focus = JAP_expand_kawagoe_army_arsenal
-		}
-		available = {
-			714 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_IMPERIAL_INFLUENCE
-		}
-		completion_reward = {
-			714 = {
-				IF = {
-					limit = {
-						any_province_building_level = {
-							province = {
-								id = 7832
-							}
-							building = supply_node
-							level < 1
-						}
-					}
-					add_building_construction = {
-						type = supply_node
-						level = 1
-						province = 7832
-						instant_build = yes
-					}
-				}
-				IF = {
-					limit = {
-						air_base < 7
-					}
-					add_building_construction = {
-						type = air_base
-						level = 2
-						instant_build = yes
-					}
-				}
-				build_railway = {
-					path = {
-						4506
-						1588
-						12618
-						7832
-					}
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_small_army_faction_gain = yes
-		}
-	}
-
-	focus = {
-		id = JAP_foreign_tank_modernization_cooperation
-		icon = GFX_focus_generic_heavy_tank
-		x = 25
-		y = 4
-		cost = 5
-		prerequisite = {
-			focus = JAP_rethink_armor_doctrine
-		}
-		mutually_exclusive = {
-			focus = JAP_domestic_tank_modernization_program
-		}
-		available = {
-			JAP_army_faction_is_at_least_influential = yes
-			custom_trigger_tooltip = {
-				tooltip = JAP_foreign_tank_modernization_cooperation_tt
-				OR = {
-					GER = {
-						OR = {
-							is_in_faction_with = ROOT
-							has_guaranteed = ROOT
-						}
-					}
-					FRA = {
-						OR = {
-							is_in_faction_with = ROOT
-							has_guaranteed = ROOT
-						}
-					}
-					ENG = {
-						OR = {
-							is_in_faction_with = ROOT
-							has_guaranteed = ROOT
-						}
-					}
-					ITA = {
-						OR = {
-							is_in_faction_with = ROOT
-							has_guaranteed = ROOT
-						}
-					}
-					USA = {
-						OR = {
-							is_in_faction_with = ROOT
-							has_guaranteed = ROOT
-						}
-					}
-					SOV = {
-						OR = {
-							is_in_faction_with = ROOT
-							has_guaranteed = ROOT
-						}
-					}
-				}
-			}
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-		}
-		completion_reward = {
-			add_breakthrough_progress = {
-				specialization = specialization_land
-				value = 0.5
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			remove_ideas = {
-				JAP_japanese_armor_doctrine
-				JAP_japanese_armor_doctrine_2
-			}
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_army_armor_speed_factor = 0.05
-				tooltip = army_armor_speed_factor_tt
-			}
-			add_to_variable = {
-				JAP_op_income = 1
-				tooltip = JAP_op_income_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_domestic_tank_modernization_program
-		icon = GFX_focus_generic_tank_assembly
-		x = 27
-		y = 4
-		cost = 5
-		prerequisite = {
-			focus = JAP_rethink_armor_doctrine
-		}
-		mutually_exclusive = {
-			focus = JAP_foreign_tank_modernization_cooperation
-		}
-		available = {
-			JAP_army_faction_is_at_least_influential = yes
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-		}
-		completion_reward = {
-			IF = {
-				limit = {
-					has_dlc = "Arms Against Tyranny"
-				}
-				mio:JAP_osaka_army_arsenal_organization = {
-					add_mio_size = 1
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			add_breakthrough_progress = {
-				specialization = specialization_land
-				value = 0.25
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			remove_ideas = {
-				JAP_japanese_armor_doctrine
-				JAP_japanese_armor_doctrine_2
-			}
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_op_income = 2
-				tooltip = JAP_op_income_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_instill_the_spirit_of_bushido
-		icon = GFX_focus_generic_japanese_imperial_glory
-		x = 30
-		y = 4
-		cost = 5
-		prerequisite = {
-			focus = JAP_prepare_the_northern_front
-			focus = JAP_enact_the_national_conscription_law
-		}
-		available = {
-			OR = {
-				has_war_support > 0.79
-				surrender_progress > 0
-			}
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-		}
-		completion_reward = {
-			hidden_effect = {
-				unlock_tactic = tactic_grand_banzai_charge
-			}
-			custom_effect_tooltip = JAP_instill_the_spirit_of_bushido_tt
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_army_org_factor = 0.1
-				tooltip = army_org_factor_tt
-			}
-			add_to_variable = {
-				JAP_army_army_morale_factor = 0.05
-				tooltip = army_morale_factor_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_develop_lethal_infantry_equipment
-		icon = GFX_goal_generic_small_arms
-		x = 34
-		y = 4
-		cost = 7
-		prerequisite = {
-			focus = JAP_adopt_new_assault_doctrine
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-		}
-		completion_reward = {
-			282 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-			add_tech_bonus = {
-				name = JAP_small_arms_modernization
-				bonus = 1.0
-				uses = 2
-				category = infantry_weapons
-			}
-			529 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_imperial_army = yes
-			282 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-			add_tech_bonus = {
-				name = JAP_modern_artillery
-				bonus = 1.25
-				uses = 2
-				category = artillery
-			}
-			add_tech_bonus = {
-				name = JAP_modern_artillery
-				bonus = 1
-				uses = 1
-				technology = rocket_artillery
-			}
-			add_tech_bonus = {
-				name = TZ_JAP_rocket_artillery_upgrade
-				bonus = 1
-				uses = 1
-				technology = rocket_artillery2
-			}
-			add_tech_bonus = {
-				name = JAP_develop_sophisticated_artillery_equipment
-				bonus = 1
-				uses = 1
-				category = cat_anti_tank
-			}
-			528 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_op_income = 2
-				tooltip = JAP_op_income_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_saga_the_silver_wheels
-		icon = GFX_goal_saga_JAP_saga_the_silver_wheels
-		x = 37
-		y = 4
-		cost = 5
-		prerequisite = {
-			focus = JAP_adopt_new_assault_doctrine
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			set_technology = {
-				bicycle_infantry = 1
-				popup = no
-			}
-			add_ideas = JAP_saga_silver_wheels_idea
-			country_event = {
-				id = jap_saga.9
-				days = 2
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_the_ultimate_tank
-		icon = GFX_focus_JAP_the_ultimate_tank
-		x = 26
-		y = 5
-		cost = 5
-		prerequisite = {
-			focus = JAP_domestic_tank_modernization_program
-			focus = JAP_foreign_tank_modernization_cooperation
-		}
-		available = {
-			JAP_army_faction_is_at_least_influential = yes
-			IF = {
-				limit = {
-					has_dlc = "No Step Back"
-				}
-				has_tech = basic_heavy_tank_chassis
-			}
-			ELSE_IF = {
-				limit = {
-					has_tech = basic_heavy_tank
-				}
-			}
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-		}
-		completion_reward = {
-			add_breakthrough_progress = {
-				specialization = specialization_land
-				value = 0.25
-			}
-			add_tech_bonus = {
-				name = JAP_the_ultimate_tank
-				bonus = 1.00
-				uses = 1
-				ahead_reduction = 0.65
-				technology = advanced_medium_tank_chassis
-			}
-			add_tech_bonus = {
-				name = JAP_the_ultimate_tank
-				bonus = 1.00
-				uses = 1
-				ahead_reduction = 0.65
-				technology = advanced_heavy_tank_chassis
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_army_armor_speed_factor = 0.1
-				tooltip = army_armor_speed_factor_tt
-			}
-			IF = {
-				limit = {
-					has_dlc = "Gotterdammerung"
-				}
-				JAP_add_or_modify_advanced_weapon_projects = yes
-				add_to_variable = {
-					JAP_advanced_weapons_sp_tag_tank_speed_factor = 0.15
-					tooltip = sp_tag_tank_speed_factor_tt
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			add_to_variable = {
-				JAP_op_income = 4
-				tooltip = JAP_op_income_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_sea_mountaineers
-		icon = GFX_focus_generic_mountain_troops
-		x = 30
-		y = 5
-		cost = 7
-		prerequisite = {
-			focus = JAP_enact_the_national_conscription_law
-		}
-		available = {
-			JAP_army_faction_is_at_least_influential = yes
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-			FOCUS_FILTER_MILITARY_CHARACTER
-		}
-		completion_reward = {
-			add_tech_bonus = {
-				name = JAP_sea_mountaineers
-				bonus = 1.25
-				uses = 1
-				category = mountaineers_tech
-			}
-			IF = {
-				limit = {
-					has_dlc = "Arms Against Tyranny"
-				}
-				add_doctrine_cost_reduction = {
-					name = JAP_sea_mountaineers
-					cost_reduction = 0.25
-					uses = 2
-					category = special_forces_doctrine
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			random_army_leader = {
-				limit = {
-					NOT = {
-						has_trait = trait_mountaineer
-					}
-				}
-				add_trait = {
-					trait = trait_mountaineer
-				}
-			}
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_acclimatization_cold_climate_gain_factor = 0.1
-				tooltip = acclimatization_cold_climate_gain_factor_tt
-			}
-			IF = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-				}
-				add_doctrine_cost_reduction = {
-					name = JAP_jungle_adaptation
-					cost_reduction = 0.25
-					uses = 2
-					category = special_forces_doctrine
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			IF = {
-				limit = {
-					has_character = JAP_masakazu_kawabe
-					JAP_masakazu_kawabe = {
-						NOT = {
-							has_trait = jungle_rat
-						}
-					}
-				}
-				JAP_masakazu_kawabe = {
-					add_trait = {
-						trait = jungle_rat
-					}
-				}
-			}
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_acclimatization_hot_climate_gain_factor = 0.1
-				tooltip = acclimatization_hot_climate_gain_factor_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_expand_the_irago_proving_ground
-		icon = GFX_focus_JAP_expand_the_irago_proving_ground
-		x = 34
-		y = 5
-		cost = 7
-		prerequisite = {
-			focus = JAP_develop_lethal_infantry_equipment
-		}
-		available = {
-			JAP_army_faction_is_at_least_influential = yes
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-			FOCUS_FILTER_IMPERIAL_INFLUENCE
-		}
-		completion_reward = {
-			add_breakthrough_progress = {
-				specialization = specialization_land
-				value = 0.5
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_imperial_army = yes
-			custom_effect_tooltip = generic_skip_one_line_tt
-			IF = {
-				limit = {
-					has_dlc = "Gotterdammerung"
-				}
-				JAP_add_or_modify_advanced_weapon_projects = yes
-				add_to_variable = {
-					JAP_advanced_weapons_sp_tag_artillery_speed_factor = 0.1
-					tooltip = sp_tag_artillery_speed_factor_tt
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_small_army_faction_gain = yes
-			add_breakthrough_progress = {
-				specialization = specialization_land
-				value = 0.25
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_advanced_weapon_projects = yes
-			add_to_variable = {
-				JAP_advanced_weapons_production_speed_land_facility_factor = 0.1
-				tooltip = production_speed_land_facility_factor_tt
-			}
-			add_to_variable = {
-				JAP_advanced_weapons_sp_tag_tank_speed_factor = 0.05
-				tooltip = sp_tag_tank_speed_factor_tt
-			}
-			add_to_variable = {
-				JAP_advanced_weapons_sp_tag_artillery_speed_factor = 0.05
-				tooltip = sp_tag_artillery_speed_factor_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			IF = {
-				limit = {
-					NOT = {
-						JAP_army_faction_is_at_least_influential = yes
-					}
-				}
-				custom_effect_tooltip = JAP_army_weapons_administration_headquarters_tt
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			ELSE_IF = {
-				limit = {
-					JAP_army_faction_is_at_least_influential = yes
-				}
-				IF = {
-					limit = {
-						534 = {
-							is_fully_controlled_by = ROOT
-							can_construct_building = land_facility
-						}
-					}
-					534 = {
-						add_building_construction = {
-							type = land_facility
-							level = 1
-							instant_build = yes
-							province = 10015
-						}
-					}
-					custom_effect_tooltip = generic_skip_one_line_tt
-				}
-				ELSE = {
-					random_core_state = {
-						limit = {
-							can_construct_building = land_facility
-							is_owned_and_controlled_by = ROOT
-						}
-						construct_building_in_random_province = {
-							land_facility = 1
-						}
-					}
-					custom_effect_tooltip = generic_skip_one_line_tt
-				}
-			}
-			JAP_small_army_faction_gain = yes
-			add_to_variable = {
-				JAP_op_income = 2
-				tooltip = JAP_op_income_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_pivot_towards_defensive_measures
-		icon = GFX_goal_generic_defence
-		x = 29
-		y = 6
-		cost = 5
-		prerequisite = {
-			focus = JAP_sea_mountaineers
-			focus = JAP_expand_the_irago_proving_ground
-		}
-		mutually_exclusive = {
-			focus = JAP_strenghten_the_supply_lines
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_dig_in_speed_factor = 0.1
-				tooltip = dig_in_speed_factor_tt
-			}
-			add_to_variable = {
-				JAP_army_max_dig_in = 2
-				tooltip = max_dig_in_tt
-			}
-			add_to_variable = {
-				JAP_army_supply_consumption_factor = -0.1
-				tooltip = supply_consumption_factor_tt
-			}
-			add_to_variable = {
-				JAP_army_army_defence_factor = 0.1
-				tooltip = army_defence_factor_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_strenghten_the_supply_lines
-		icon = GFX_focus_generic_supply_line
-		x = 31
-		y = 6
-		cost = 5
-		prerequisite = {
-			focus = JAP_sea_mountaineers
-			focus = JAP_expand_the_irago_proving_ground
-		}
-		mutually_exclusive = {
-			focus = JAP_pivot_towards_defensive_measures
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_supply_consumption_factor = -0.12
-				tooltip = supply_consumption_factor_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_ni_go_nuclear_project
-		icon = GFX_focus_JAP_ni_go_nuclear_project
-		x = 30
-		y = 7
-		cost = 5
-		prerequisite = {
-			focus = JAP_strenghten_the_supply_lines
-			focus = JAP_pivot_towards_defensive_measures
-		}
-		available = {
-			JAP_army_faction_is_at_least_influential = yes
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_RESEARCH
-		}
-		completion_reward = {
-			IF = {
-				limit = {
-					NOT = {
-						has_completed_focus = JAP_f_go_nuclear_project
-					}
-				}
-				add_tech_bonus = {
-					name = JAP_ni_go_nuclear_project
-					bonus = 0.25
-					uses = 1
-					category = nuclear
-				}
-				add_breakthrough_progress = {
-					specialization = specialization_nuclear
-					value = 0.15
-				}
-			}
-			ELSE = {
-				add_tech_bonus = {
-					name = JAP_ni_go_nuclear_project
-					bonus = 1
-					uses = 1
-					category = nuclear
-				}
-				add_breakthrough_progress = {
-					specialization = specialization_nuclear
-					value = 0.5
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_advanced_weapon_projects = yes
-			add_to_variable = {
-				JAP_advanced_weapons_sp_nuclear_bomb_speed_factor = 0.05
-				tooltip = sp_nuclear_bomb_speed_factor_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_combined_arms
-		icon = GFX_focus_generic_tank_air_support
-		x = 34
-		y = 8
-		cost = 5
-		prerequisite = {
-			focus = JAP_strenghten_the_supply_lines
-			focus = JAP_pivot_towards_defensive_measures
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_air_superiority_bonus_in_combat = 0.1
-				tooltip = air_superiority_bonus_in_combat_tt
-			}
-			add_to_variable = {
-				JAP_army_coordination_bonus = 0.05
-				tooltip = coordination_bonus_tt
-			}
-			IF = {
-				limit = {
-					has_dlc = "Arms Against Tyranny"
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				mio:JAP_nissan_organization = {
-					add_mio_size = 2
-					add_mio_funds_gain_factor = 0.05
-				}
-			}
-		}
-	}
-
-	focus = {
 		id = JAP_sea_purge_the_kodoha_faction
-		icon = GFX_focus_JAP_purge_the_kodoha_faction
-		x = 52
-		y = 2
+		icon = GFX_goal_saga_JAP_sea_purge_the_kodoha_faction
+		x = 27
+		y = 0
 		cost = 5
 		available = {
 			OR = {
@@ -3327,7 +2282,6 @@ focus_tree = {
 			FOCUS_FILTER_MILITARY_CHARACTER
 		}
 		completion_reward = {
-			add_stability = 0.15
 			add_political_power = 150
 			army_experience = 300
 			custom_effect_tooltip = TZ_JAP_unlock_last_stand_tt
@@ -3344,20 +2298,1409 @@ focus_tree = {
 				id = jap_saga.1
 				days = 1
 			}
+			add_command_power = 40
+		}
+	}
+
+	focus = {
+		id = JAP_imperial_headquarters_liasion_conference
+		icon = GFX_goal_saga_JAP_imperial_headquarters_liasion_conference
+		x = 23
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = JAP_sea_purge_the_kodoha_faction
+		}
+		available = {
+			OR = {
+				has_government = neutrality
+				has_government = fascism
+			}
+			JAP_naval_faction_is_not_subdued = yes
+			JAP_army_faction_is_not_subdued = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_MILITARY_CHARACTER
+			FOCUS_FILTER_ARMY_XP
+			FOCUS_FILTER_NAVY_XP
+			FOCUS_FILTER_IMPERIAL_INFLUENCE
+		}
+		completion_reward = {
+			add_ideas = JAP_liaison_conference
+			every_army_leader = {
+				add_planning = 1
+			}
+			JAP_service_middle = yes
+		}
+	}
+
+	focus = {
+		id = JAP_promulgate_the_military_ministers_system
+		icon = GFX_goal_saga_JAP_promulgate_the_military_ministers_system
+		x = 28
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = JAP_sea_purge_the_kodoha_faction
+		}
+		available = {
+			has_government = neutrality
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		bypass = {
+			has_government = fascism
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_STABILITY
+			FOCUS_FILTER_POLITICAL_CHARACTER
+			FOCUS_FILTER_IMPERIAL_INFLUENCE
+		}
+		completion_reward = {
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.05
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_country_leader_role = {
+				character = JAP_koki_hirota
+				promote_leader = yes
+				country_leader = {
+					ideology = japan_militarism_ideology
+					expire = "1952.1.1.1"
+					traits = {
+						JAP_anti_communist_pm
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_small_government_faction_loss = yes
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = JAP_promulgate_the_military_ministers_system_tt
+			activate_mission = JAP_conflict_between_faction_reaching_boiling_point_mission
+			army_experience = 25
+			JAP_service_army_medium = yes
+		}
+	}
+
+	focus = {
+		id = JAP_reprimand_hamada_kunimatsu
+		icon = GFX_goal_saga_JAP_reprimand_hamada_kunimatsu
+		x = 27
+		y = 2
+		cost = 2
+		prerequisite = {
+			focus = JAP_promulgate_the_military_ministers_system
+		}
+		mutually_exclusive = {
+			focus = JAP_the_harakiri_debate
+		}
+		available = {
+			has_country_flag = JAP_harakiri_debate_has_taken_place_flag
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_POLITICAL_CHARACTER
+			FOCUS_FILTER_IMPERIAL_INFLUENCE
+		}
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = JAP_the_harakiri_debate
+		icon = GFX_goal_saga_JAP_the_harakiri_debate
+		x = 29
+		y = 2
+		cost = 2
+		prerequisite = {
+			focus = JAP_promulgate_the_military_ministers_system
+		}
+		mutually_exclusive = {
+			focus = JAP_reprimand_hamada_kunimatsu
+		}
+		available = {
+			has_country_flag = JAP_harakiri_debate_has_taken_place_flag
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_WAR_SUPPORT
+			FOCUS_FILTER_POLITICAL_CHARACTER
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			country_event = {
+				id = jap_saga.2
+				days = 1
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_konoes_first_cabinet
+		icon = GFX_goal_saga_JAP_konoes_first_cabinet
+		x = 28
+		y = 3
+		cost = 5
+		prerequisite = {
+			focus = JAP_the_harakiri_debate
+			focus = JAP_reprimand_hamada_kunimatsu
+		}
+		available = {
+			OR = {
+				has_government = neutrality
+				has_government = fascism
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_POLITICAL_CHARACTER
+			FOCUS_FILTER_STABILITY
+		}
+		completion_reward = {
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_country_leader_role = {
+				character = JAP_fumimaro_konoe
+				promote_leader = yes
+				country_leader = {
+					ideology = japan_militarism_ideology
+					expire = "1952.1.1.1"
+					traits = {
+						JAP_noble_prime_minister
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_showa_statism = yes
+			add_to_variable = {
+				JAP_showa_statism_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = JAP_sea_national_spiritual_mobliization_movement
+		icon = GFX_goal_saga_JAP_sea_national_spiritual_mobliization_movement
+		x = 25
+		y = 4
+		cost = 5
+		prerequisite = {
+			focus = JAP_imperial_headquarters_liasion_conference
+			focus = JAP_konoes_first_cabinet
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_MANPOWER
+			FOCUS_FILTER_STABILITY
+		}
+		completion_reward = {
+			add_ideas = spiritual_mobilization_idea
+		}
+	}
+
+	focus = {
+		id = JAP_form_the_central_economic_council
+		icon = GFX_goal_saga_JAP_form_the_central_economic_council
+		x = 22
+		y = 5
+		cost = 5
+		prerequisite = {
+			focus = JAP_sea_national_spiritual_mobliization_movement
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = {
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_ideas = JAP_central_economic_council_idea
+		}
+	}
+
+	focus = {
+		id = JAP_sea_state_general_mobilization_law
+		icon = GFX_goal_saga_JAP_sea_state_general_mobilization_law
+		x = 25
+		y = 5
+		cost = 5
+		prerequisite = {
+			focus = JAP_sea_national_spiritual_mobliization_movement
+		}
+		available = {
+			has_war = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					has_war_support < 0.5
+				}
+				add_war_support = 0.1
+			}
+			else_if = {
+				limit = {
+					has_idea = war_economy
+				}
+				add_political_power = 150
+			}
+			else = {
+				add_ideas = war_economy
+			}
+			if = {
+				limit = {
+					country_exists = MIN
+				}
+				MIN = {
+					add_ideas = war_economy
+				}
+			}
+			if = {
+				limit = {
+					SIA = {
+						exists = yes
+						is_in_faction_with = ROOT
+					}
+				}
+				SIA = {
+					add_ideas = war_economy
+				}
+			}
+			country_event = {
+				id = jap_saga.18
+				days = 1
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_form_cabinet_intelligence_bureau
+		icon = GFX_goal_saga_JAP_form_cabinet_intelligence_bureau
+		x = 29
+		y = 5
+		cost = 5
+		prerequisite = {
+			focus = JAP_sea_national_spiritual_mobliization_movement
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = {
+			add_ideas = JAP_tokko_idea_lar
+		}
+	}
+
+	focus = {
+		id = JAP_sea_guide_the_zaibatsus
+		icon = GFX_goal_saga_JAP_sea_guide_the_zaibatsus
+		x = 21
+		y = 6
+		cost = 5
+		prerequisite = {
+			focus = JAP_form_the_central_economic_council
+		}
+		available = {
+			JAP_zaibatsu_faction_is_at_most_meddling = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = {
+			532 = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = {
+					type = industrial_complex
+					level = 6
+					instant_build = yes
+				}
+				set_state_flag = JAP_zaibatsus_factories
+			}
+			swap_ideas = {
+				remove_idea = JAP_zaibatsus
+				add_idea = JAP_guide_the_zaibatsus
+			}
+			every_state = {
+				limit = {
+					is_core_of = JAP
+				}
+				add_state_modifier = {
+					modifier = {
+						local_building_slots_factor = 0.4
+					}
+				}
+				set_building_level = {
+					type = infrastructure
+					level = 5
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_sea_tripartite_pact
+		icon = GFX_goal_saga_JAP_sea_tripartite_pact
+		x = 23
+		y = 6
+		cost = 5
+		prerequisite = {
+			focus = JAP_sea_state_general_mobilization_law
+		}
+		available = {
+			is_subject = no
+			any_country_with_original_tag = {
+				exists = yes
+				original_tag_to_check = GER
+				has_government = fascism
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			any_country_with_original_tag = {
+				exists = yes
+				original_tag_to_check = ITA
+				has_government = fascism
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		bypass = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = JAP_sign_tripartite_pact_bypass_tt
+					OR = {
+						NOT = {
+							any_country_with_original_tag = {
+								exists = yes
+								original_tag_to_check = GER
+								has_government = fascism
+							}
+						}
+						any_country_with_original_tag = {
+							exists = yes
+							original_tag_to_check = GER
+							has_government = fascism
+							has_war_with = ROOT
+						}
+						NOT = {
+							any_country_with_original_tag = {
+								exists = yes
+								original_tag_to_check = ITA
+								has_government = fascism
+							}
+						}
+						any_country_with_original_tag = {
+							exists = yes
+							original_tag_to_check = ITA
+							has_government = fascism
+							has_war_with = ROOT
+						}
+					}
+				}
+				AND = {
+					GER = {
+						has_government = fascism
+						has_war_with = ITA
+					}
+					ITA = {
+						has_government = fascism
+						has_war_with = GER
+					}
+				}
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_POLITICAL_CHARACTER
+		}
+		completion_reward = {
+			random_country = {
+				limit = {
+					original_tag = GER
+					has_government = fascism
+				}
+				country_event = {
+					id = wtt_japan.109
+					days = 1
+				}
+			}
+			custom_effect_tooltip = if_they_accept_tt
+			effect_tooltip = {
+				give_guarantee = ITA
+				give_guarantee = GER
+				diplomatic_relation = {
+					country = ITA
+					relation = non_aggression_pact
+					active = yes
+				}
+				diplomatic_relation = {
+					country = GER
+					relation = non_aggression_pact
+					active = yes
+				}
+				GER = {
+					give_guarantee = ITA
+					give_guarantee = ROOT
+					diplomatic_relation = {
+						country = ITA
+						relation = non_aggression_pact
+						active = yes
+					}
+				}
+				ITA = {
+					give_guarantee = ROOT
+					give_guarantee = GER
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_early_industrialization = yes
+			add_to_variable = {
+				JAP_industry_lack_of_resource_penalty_factor = -0.05
+				tooltip = production_lack_of_resource_penalty_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_imperial_rule_assistance_association
+		icon = GFX_goal_saga_JAP_imperial_rule_assistance_association
+		x = 26
+		y = 6
+		cost = 5
+		prerequisite = {
+			focus = JAP_sea_state_general_mobilization_law
+		}
+		available = {
+			is_subject = no
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_POLITICAL_CHARACTER
+			FOCUS_FILTER_STABILITY
+		}
+		completion_reward = {
+			IF = {
+				limit = {
+					has_country_leader = {
+						ruling_only = yes
+						character = JAP_fumimaro_konoe
+					}
+				}
+				add_country_leader_role = {
+					character = JAP_fumimaro_konoe
+					promote_leader = yes
+					country_leader = {
+						ideology = emperor_fascism
+						expire = "1952.1.1.1"
+						traits = {
+							JAP_noble_prime_minister
+						}
+					}
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			ELSE_IF = {
+				limit = {
+					has_country_leader = {
+						ruling_only = yes
+						character = JAP_kazushige_ugaki
+					}
+				}
+				add_country_leader_role = {
+					character = JAP_kazushige_ugaki
+					promote_leader = yes
+					country_leader = {
+						ideology = emperor_fascism
+						expire = "1952.1.1.1"
+						traits = {
+							JAP_diplomatic_prime_minister
+						}
+					}
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+				long_name = JAP_taisei_party_long
+				name = JAP_taisei_party
+			}
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.2
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_showa_statism = yes
+			add_to_variable = {
+				JAP_showa_statism_fascism_drift = 0.05
+				tooltip = fascism_drift_tt
+			}
+			add_command_power = 30
+			IF = {
+				limit = {
+					has_subject = MIN
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				MIN = {
+					set_politics = {
+						ruling_party = fascism
+						elections_allowed = no
+					}
+					add_popularity = {
+						ideology = fascism
+						popularity = 0.3
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_to_variable = {
+				JAP_showa_statism_industrial_capacity_factory = 0.05
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				JAP_showa_statism_conscription_factor = 0.05
+				tooltip = conscription_factor_tt
+			}
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_planning_speed = 0.05
+				tooltip = planning_speed_factor_tt
+			}
+			add_to_variable = {
+				JAP_army_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			hidden_effect = {
+				IF = {
+					limit = {
+						always = no
+						JAP_civilian_government_faction_is_at_least_influential = yes
+					}
+					country_event = {
+						id = SEA_japan_popup_events.50
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_found_the_great_japan_press_association
+		icon = GFX_goal_saga_JAP_found_the_great_japan_press_association
+		x = 29
+		y = 6
+		cost = 3
+		prerequisite = {
+			focus = JAP_form_cabinet_intelligence_bureau
+		}
+		available = {
+			has_government = fascism
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_timed_idea = {
+				idea = JAP_press_association_idea
+				days = 180
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_crackdown_on_foreign_agents
+		icon = GFX_goal_saga_JAP_crackdown_on_foreign_agents
+		x = 31
+		y = 6
+		cost = 3
+		prerequisite = {
+			focus = JAP_form_cabinet_intelligence_bureau
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_STABILITY
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_tech_bonus = {
+				name = JAP_crackdown_on_foreign_agents
+				bonus = 0.5
+				uses = 1
+				category = encryption_tech
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_formalize_the_tonarigumi
+		icon = GFX_goal_saga_JAP_formalize_the_tonarigumi
+		x = 21
+		y = 7
+		cost = 3
+		prerequisite = {
+			focus = JAP_imperial_rule_assistance_association
+		}
+		available = {
+			has_government = fascism
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			unlock_decision_tooltip = JAP_distribute_rations_decision
+			add_manpower = 30000
+		}
+	}
+
+	focus = {
+		id = JAP_issue_the_senjinkun_military_code
+		icon = GFX_goal_saga_JAP_issue_the_senjinkun_military_code
+		x = 23
+		y = 7
+		cost = 5
+		prerequisite = {
+			focus = JAP_imperial_rule_assistance_association
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_command_power = 25
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = cost_reduced_last_stand_2
+		}
+	}
+
+	focus = {
+		id = JAP_tojos_premiership
+		icon = GFX_goal_saga_JAP_tojos_premiership
+		x = 25
+		y = 7
+		cost = 3
+		prerequisite = {
+			focus = JAP_imperial_rule_assistance_association
+		}
+		mutually_exclusive = {
+			focus = JAP_yamamotos_premiership
+			focus = JAP_the_crysanthemum_throne
+		}
+		available = {
+			has_government = fascism
+			has_character = JAP_hideki_tojo
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_POLITICAL_CHARACTER
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_country_leader_role = {
+				character = JAP_hideki_tojo
+				promote_leader = yes
+				country_leader = {
+					ideology = emperor_fascism
+					expire = "1952.1.1.1"
+					traits = {
+						JAP_IJA_prime_minister_trait
+					}
+				}
+			}
+			hidden_effect = {
+				set_cosmetic_tag = JAP_army_dominant
+			}
+			JAP_service_army_medium = yes
+		}
+	}
+
+	focus = {
+		id = JAP_yamamotos_premiership
+		icon = GFX_goal_saga_JAP_yamamotos_premiership
+		x = 27
+		y = 7
+		cost = 3
+		prerequisite = {
+			focus = JAP_imperial_rule_assistance_association
+		}
+		mutually_exclusive = {
+			focus = JAP_tojos_premiership
+			focus = JAP_the_crysanthemum_throne
+		}
+		available = {
+			has_government = fascism
+			NOT = {
+				has_country_flag = JAP_yamamoto_shot_down_flag
+			}
+			has_character = JAP_isoroku_yamamoto
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+				has_character = JAP_hideki_tojo
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_POLITICAL_CHARACTER
+			FOCUS_FILTER_WAR_SUPPORT
+			FOCUS_FILTER_IMPERIAL_INFLUENCE
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_country_leader_role = {
+				character = JAP_isoroku_yamamoto
+				promote_leader = yes
+				country_leader = {
+					ideology = emperor_fascism
+					expire = "1952.1.1.1"
+					traits = {
+						JAP_IJN_prime_minister_trait
+					}
+				}
+			}
+			hidden_effect = {
+				set_cosmetic_tag = JAP_navy_dominant
+			}
+			JAP_big_naval_faction_gain = yes
+		}
+	}
+
+	focus = {
+		id = JAP_the_crysanthemum_throne
+		icon = GFX_goal_saga_JAP_the_crysanthemum_throne
+		x = 29
+		y = 7
+		cost = 3
+		prerequisite = {
+			focus = JAP_imperial_rule_assistance_association
+		}
+		mutually_exclusive = {
+			focus = JAP_tojos_premiership
+			focus = JAP_yamamotos_premiership
+		}
+		available = {
+			has_government = fascism
+			OR = {
+				has_country_leader = {
+					character = JAP_emperor_hirohito
+					ruling_only = yes
+				}
+				has_country_leader = {
+					character = JAP_emperor_yasuhito
+					ruling_only = yes
+				}
+				AND = {
+					has_character = JAP_emperor_hirohito
+					NOR = {
+						has_country_flag = JAP_hirohito_has_been_killed_flag
+						has_country_flag = JAP_emperor_hirohito_has_abdicated_flag
+						has_country_flag = JAP_emperor_hirohito_under_house_arrest_flag
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+				has_character = JAP_hideki_tojo
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_POLITICAL_CHARACTER
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = {
+					OR = {
+						has_country_leader = {
+							character = JAP_emperor_hirohito
+							ruling_only = yes
+						}
+						has_country_leader = {
+							character = JAP_emperor_yasuhito
+							ruling_only = yes
+						}
+					}
+				}
+				add_country_leader_trait = JAP_imperial_industrial_patronage
+			}
+			else = {
+				add_country_leader_role = {
+					character = JAP_emperor_hirohito
+					promote_leader = yes
+					country_leader = {
+						ideology = emperor_fascism
+						expire = "1952.1.1.1"
+						traits = {
+							emperor_showa_2
+							JAP_imperial_industrial_patronage
+						}
+					}
+				}
+				hidden_effect = {
+					set_cosmetic_tag = JAP_emperor_dominant
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_sea_greater_east_asian_co_properity_sphere
+		icon = GFX_goal_saga_JAP_sea_greater_east_asian_co_properity_sphere
+		x = 31
+		y = 7
+		cost = 10
+		prerequisite = {
+			focus = JAP_imperial_rule_assistance_association
+		}
+		available = {
+			is_subject = no
+			OR = {
+				is_faction_leader = yes
+				is_in_faction = no
+			}
+			NOT = {
+				has_country_flag = JAP_CHI_pact_is_active_flag
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_MANPOWER
+		}
+		completion_reward = {
+			hidden_effect = {
+				set_rule = {
+					can_create_factions = yes
+				}
+			}
+			IF = {
+				limit = {
+					is_in_faction = no
+				}
+				create_faction_from_template = faction_template_geacps_faction
+			}
+			ELSE_IF = {
+				limit = {
+					is_faction_leader = yes
+				}
+				IF = {
+					limit = {
+						has_dlc = "No Compromise, No Surrender"
+					}
+					set_faction_manifest = faction_manifest_strategic_resource_control
+					add_faction_goal_slot = {
+						category = medium_term
+						value = 1
+					}
+					add_faction_goal_slot = {
+						category = long_term
+						value = 1
+					}
+					set_faction_rule = joining_rule_asia_pacific_ocenania_only
+					set_faction_rule = faction_peace_rule_puppeting_focus
+				}
+				set_faction_name = JAP_greater_east_asian_co_prosperity_sphere
+			}
+			ELSE_IF = {
+				limit = {
+					has_dlc = "No Compromise, No Surrender"
+				}
+				add_faction_initiative = 1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			country_event = {
+				id = SEA_japan_foreign_policy.40
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = JAP_sea_greater_east_asian_co_properity_sphere_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = JAP_sea_greater_east_asian_co_properity_sphere_2_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			unlock_decision_tooltip = {
+				decision = JAP_empower_the_yi_dynasty_decision
+				show_effect_tooltip = no
+			}
+			hidden_effect = {
+				news_event = {
+					id = SEA_japan_news_events.02
+					days = 4
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_the_metal_collection_order
+		icon = GFX_goal_saga_JAP_the_metal_collection_order
+		x = 27
+		y = 8
+		cost = 3
+		prerequisite = {
+			focus = JAP_tojos_premiership
+			focus = JAP_yamamotos_premiership
+			focus = JAP_the_crysanthemum_throne
+		}
+		available = {
+			has_war = yes
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			282 = {
+				if = {
+					limit = {
+						is_owned_and_controlled_by = ROOT
+					}
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+				}
+			}
+			unlock_decision_tooltip = JAP_develop_sufu_materials_decision
+			country_event = {
+				id = jap_saga.15
+				days = 1
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_saga_the_neon_of_ginza
+		icon = GFX_goal_saga_JAP_saga_the_neon_of_ginza
+		x = 27
+		y = 10
+		cost = 5
+		available = {
+			has_completed_focus = JAP_sea_purge_the_kodoha_faction
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_political_power = 25
+			country_event = {
+				id = jap_saga.3
+				days = 2
+			}
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = JAP_saga_the_games_of_1940
+		icon = GFX_goal_saga_JAP_saga_the_games_of_1940
+		x = 23
+		y = 11
+		cost = 3
+		prerequisite = {
+			focus = JAP_saga_the_neon_of_ginza
+		}
+		available = {
+			date > 1936.7.31
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_political_power = 75
+			country_event = {
+				id = jap_saga.4
+				days = 2
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_saga_exercise_by_radio
+		icon = GFX_goal_saga_JAP_saga_exercise_by_radio
+		x = 25
+		y = 11
+		cost = 3
+		prerequisite = {
+			focus = JAP_saga_the_neon_of_ginza
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_manpower = 20000
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = JAP_saga_the_divine_wind_to_london
+		icon = GFX_goal_saga_JAP_saga_the_divine_wind_to_london
+		x = 29
+		y = 11
+		cost = 3
+		prerequisite = {
+			focus = JAP_saga_the_neon_of_ginza
+		}
+		available = {
+			date > 1937.4.1
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			air_experience = 50
+			country_event = {
+				id = jap_saga.5
+				days = 2
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_saga_the_boy_from_kyoto
+		icon = GFX_goal_saga_JAP_saga_the_boy_from_kyoto
+		x = 32
+		y = 11
+		cost = 3
+		prerequisite = {
+			focus = JAP_saga_the_neon_of_ginza
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_political_power = 25
+			country_event = {
+				id = jap_saga.20
+				days = 2
+			}
+			add_manpower = 10000
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = JAP_saga_a_thousand_stitches
+		icon = GFX_goal_saga_JAP_saga_a_thousand_stitches
+		x = 24
+		y = 12
+		cost = 5
+		prerequisite = {
+			focus = JAP_saga_the_games_of_1940
+			focus = JAP_saga_exercise_by_radio
+		}
+		available = {
+			has_war = yes
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_ideas = JAP_saga_thousand_stitches_idea
+			country_event = {
+				id = jap_saga.6
+				days = 2
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_saga_the_banker_of_kaunas
+		icon = GFX_goal_saga_JAP_saga_the_banker_of_kaunas
+		x = 29
+		y = 12
+		cost = 3
+		prerequisite = {
+			focus = JAP_saga_the_divine_wind_to_london
+		}
+		available = {
+			date > 1940.7.1
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_political_power = -25
+			country_event = {
+				id = jap_saga.7
+				days = 1
+			}
+			add_tech_bonus = {
+				name = JAP_saga_the_banker_of_kaunas
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_saga_yoshi_not_strike
+		icon = GFX_goal_saga_JAP_saga_yoshi_not_strike
+		x = 32
+		y = 12
+		cost = 3
+		prerequisite = {
+			focus = JAP_saga_the_boy_from_kyoto
+		}
+		available = {
+			date > 1940.9.1
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = -0.05
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = JAP_saga_the_childrens_trains
+		icon = GFX_goal_saga_JAP_saga_the_childrens_trains
+		x = 24
+		y = 13
+		cost = 3
+		prerequisite = {
+			focus = JAP_saga_a_thousand_stitches
+		}
+		available = {
+			has_war_with = USA
+			date > 1944.1.1
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			country_event = {
+				id = jap_saga.21
+				days = 2
+			}
+			add_manpower = 20000
+		}
+	}
+
+	focus = {
+		id = JAP_saga_the_last_boat_to_tsuruga
+		icon = GFX_goal_saga_JAP_saga_the_last_boat_to_tsuruga
+		x = 29
+		y = 13
+		cost = 3
+		prerequisite = {
+			focus = JAP_saga_the_banker_of_kaunas
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			country_event = {
+				id = jap_saga.22
+				days = 2
+			}
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 15
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_saga_china_nights
+		icon = GFX_goal_saga_JAP_saga_china_nights
+		x = 27
+		y = 12
+		cost = 3
+		prerequisite = {
+			focus = JAP_saga_exercise_by_radio
+			focus = JAP_saga_the_divine_wind_to_london
+		}
+		available = {
+			has_war = yes
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_political_power = 25
+			country_event = {
+				id = jap_saga.23
+				days = 2
+			}
 		}
 	}
 
 	focus = {
 		id = JAP_revisit_the_thirteen_demands
-		icon = GFX_focus_generic_treaty
-		x = 42
-		y = 3
+		icon = GFX_goal_saga_JAP_revisit_the_thirteen_demands
+		x = 44
+		y = 0
 		cost = 3
-		prerequisite = {
-			focus = JAP_sea_purge_the_kodoha_faction
-		}
 		available = {
 			JAP_army_faction_is_not_subdued = yes
+			has_completed_focus = JAP_sea_purge_the_kodoha_faction
 		}
 		ai_will_do = {
 			factor = 1
@@ -3383,9 +3726,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_reinforce_the_beijing_garrison
-		icon = GFX_focus_JAP_reinforce_the_east_hebei_garrisons
-		x = 42
-		y = 4
+		icon = GFX_goal_saga_JAP_reinforce_the_beijing_garrison
+		x = 44
+		y = 1
 		cost = 5
 		prerequisite = {
 			focus = JAP_revisit_the_thirteen_demands
@@ -3543,9 +3886,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_strategic_offensives
-		icon = GFX_goal_generic_position_armies
-		x = 40
-		y = 5
+		icon = GFX_goal_saga_JAP_strategic_offensives
+		x = 42
+		y = 2
 		cost = 5
 		prerequisite = {
 			focus = JAP_reinforce_the_beijing_garrison
@@ -3618,18 +3961,15 @@ focus_tree = {
 					days = 1
 				}
 			}
-			country_event = {
-				id = jap_saga.13
-				days = 1
-			}
+			JAP_service_army_small = yes
 		}
 	}
 
 	focus = {
 		id = JAP_sea_national_defense_state
-		icon = GFX_goal_generic_military_sphere
-		x = 44
-		y = 5
+		icon = GFX_goal_saga_JAP_sea_national_defense_state
+		x = 46
+		y = 2
 		cost = 5
 		prerequisite = {
 			focus = JAP_reinforce_the_beijing_garrison
@@ -3684,9 +4024,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_mongol_autonomous_state
-		icon = GFX_focus_generic_attack_mongolia
-		x = 38
-		y = 6
+		icon = GFX_goal_saga_JAP_mongol_autonomous_state
+		x = 40
+		y = 3
 		cost = 3
 		prerequisite = {
 			focus = JAP_strategic_offensives
@@ -3735,9 +4075,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_reorganized_national_government
-		icon = GFX_focus_JAP_reorganized_national_government
-		x = 40
-		y = 6
+		icon = GFX_goal_saga_JAP_reorganized_national_government
+		x = 42
+		y = 3
 		cost = 5
 		prerequisite = {
 			focus = JAP_strategic_offensives
@@ -3794,9 +4134,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_develop_the_chinese_resources
-		icon = GFX_goal_generic_construct_civilian
-		x = 42
-		y = 6
+		icon = GFX_goal_saga_JAP_develop_the_chinese_resources
+		x = 44
+		y = 3
 		cost = 5
 		prerequisite = {
 			focus = JAP_strategic_offensives
@@ -3859,1058 +4199,16 @@ focus_tree = {
 	}
 
 	focus = {
-		id = JAP_imperial_headquarters_liasion_conference
-		icon = GFX_goal_generic_intelligence_exchange
-		x = 48
-		y = 3
-		cost = 5
-		prerequisite = {
-			focus = JAP_sea_purge_the_kodoha_faction
-		}
-		available = {
-			OR = {
-				has_government = neutrality
-				has_government = fascism
-			}
-			JAP_naval_faction_is_not_subdued = yes
-			JAP_army_faction_is_not_subdued = yes
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_MILITARY_CHARACTER
-			FOCUS_FILTER_ARMY_XP
-			FOCUS_FILTER_NAVY_XP
-			FOCUS_FILTER_IMPERIAL_INFLUENCE
-		}
-		completion_reward = {
-			add_ideas = JAP_liaison_conference
-			every_army_leader = {
-				add_planning = 1
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_promulgate_the_military_ministers_system
-		icon = GFX_focus_AUS_lawmaking_leniency
-		x = 52
-		y = 3
-		cost = 5
-		prerequisite = {
-			focus = JAP_sea_purge_the_kodoha_faction
-		}
-		available = {
-			has_government = neutrality
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		bypass = {
-			has_government = fascism
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_POLITICAL
-			FOCUS_FILTER_STABILITY
-			FOCUS_FILTER_POLITICAL_CHARACTER
-			FOCUS_FILTER_IMPERIAL_INFLUENCE
-		}
-		completion_reward = {
-			add_stability = 0.05
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_popularity = {
-				ideology = neutrality
-				popularity = 0.05
-			}
-			add_popularity = {
-				ideology = fascism
-				popularity = 0.05
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_country_leader_role = {
-				character = JAP_koki_hirota
-				promote_leader = yes
-				country_leader = {
-					ideology = japan_militarism_ideology
-					expire = "1952.1.1.1"
-					traits = {
-						JAP_anti_communist_pm
-					}
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_small_government_faction_loss = yes
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = JAP_promulgate_the_military_ministers_system_tt
-			activate_mission = JAP_conflict_between_faction_reaching_boiling_point_mission
-		}
-	}
-
-	focus = {
-		id = JAP_reprimand_hamada_kunimatsu
-		icon = GFX_focus_JAP_reprimand_hamada_kunimatsu
-		x = 51
-		y = 4
-		cost = 2
-		prerequisite = {
-			focus = JAP_promulgate_the_military_ministers_system
-		}
-		mutually_exclusive = {
-			focus = JAP_the_harakiri_debate
-		}
-		available = {
-			has_country_flag = JAP_harakiri_debate_has_taken_place_flag
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_POLITICAL_CHARACTER
-			FOCUS_FILTER_IMPERIAL_INFLUENCE
-		}
-		completion_reward = {
-			add_political_power = 25
-		}
-	}
-
-	focus = {
-		id = JAP_the_harakiri_debate
-		icon = GFX_focus_JAP_the_harakiri_debate
-		x = 53
-		y = 4
-		cost = 2
-		prerequisite = {
-			focus = JAP_promulgate_the_military_ministers_system
-		}
-		mutually_exclusive = {
-			focus = JAP_reprimand_hamada_kunimatsu
-		}
-		available = {
-			has_country_flag = JAP_harakiri_debate_has_taken_place_flag
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_POLITICAL
-			FOCUS_FILTER_WAR_SUPPORT
-			FOCUS_FILTER_POLITICAL_CHARACTER
-		}
-		completion_reward = {
-			add_war_support = 0.05
-			country_event = {
-				id = jap_saga.2
-				days = 1
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_konoes_first_cabinet
-		icon = GFX_focus_JAP_konoes_first_cabinet
-		x = 53
-		y = 5
-		cost = 5
-		prerequisite = {
-			focus = JAP_the_harakiri_debate
-			focus = JAP_reprimand_hamada_kunimatsu
-		}
-		available = {
-			OR = {
-				has_government = neutrality
-				has_government = fascism
-			}
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_POLITICAL_CHARACTER
-			FOCUS_FILTER_STABILITY
-		}
-		completion_reward = {
-			add_stability = 0.05
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_country_leader_role = {
-				character = JAP_fumimaro_konoe
-				promote_leader = yes
-				country_leader = {
-					ideology = japan_militarism_ideology
-					expire = "1952.1.1.1"
-					traits = {
-						JAP_noble_prime_minister
-					}
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_showa_statism = yes
-			add_to_variable = {
-				JAP_showa_statism_political_power_factor = 0.05
-				tooltip = political_power_factor_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_sea_national_spiritual_mobliization_movement
-		icon = GFX_focus_JAP_national_spiritual_mobilization_movement
-		x = 50
-		y = 6
-		cost = 5
-		prerequisite = {
-			focus = JAP_imperial_headquarters_liasion_conference
-			focus = JAP_konoes_first_cabinet
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_MANPOWER
-			FOCUS_FILTER_STABILITY
-		}
-		completion_reward = {
-			add_ideas = spiritual_mobilization_idea
-		}
-	}
-
-	focus = {
-		id = JAP_form_the_central_economic_council
-		icon = GFX_focus_generic_economic_recovery
-		x = 47
-		y = 7
-		cost = 5
-		prerequisite = {
-			focus = JAP_sea_national_spiritual_mobliization_movement
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_INDUSTRY
-		}
-		completion_reward = {
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = JAP_central_economic_council_idea
-		}
-	}
-
-	focus = {
-		id = JAP_sea_state_general_mobilization_law
-		icon = GFX_focus_ITA_generic_fascist_workers
-		x = 50
-		y = 7
-		cost = 5
-		prerequisite = {
-			focus = JAP_sea_national_spiritual_mobliization_movement
-		}
-		available = {
-			has_war = yes
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_INDUSTRY
-		}
-		completion_reward = {
-			if = {
-				limit = {
-					has_war_support < 0.5
-				}
-				add_war_support = 0.1
-			}
-			else_if = {
-				limit = {
-					has_idea = war_economy
-				}
-				add_political_power = 150
-			}
-			else = {
-				add_ideas = war_economy
-			}
-			if = {
-				limit = {
-					country_exists = MIN
-				}
-				MIN = {
-					add_ideas = war_economy
-				}
-			}
-			if = {
-				limit = {
-					SIA = {
-						exists = yes
-						is_in_faction_with = ROOT
-					}
-				}
-				SIA = {
-					add_ideas = war_economy
-				}
-			}
-			country_event = {
-				id = jap_saga.18
-				days = 1
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_form_cabinet_intelligence_bureau
-		icon = GFX_focus_generic_secret_service_agency
-		x = 53
-		y = 7
-		cost = 7
-		prerequisite = {
-			focus = JAP_sea_national_spiritual_mobliization_movement
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-		}
-		completion_reward = {
-			add_ideas = JAP_tokko_idea_lar
-			add_stability = 0.05
-			add_political_power = 50
-		}
-	}
-
-	focus = {
-		id = JAP_sea_guide_the_zaibatsus
-		icon = GFX_focus_jap_zaibatsu
+		id = JAP_saga_barley_and_soldiers
+		icon = GFX_goal_saga_JAP_saga_barley_and_soldiers
 		x = 46
-		y = 8
-		cost = 5
-		prerequisite = {
-			focus = JAP_form_the_central_economic_council
-		}
-		available = {
-			JAP_zaibatsu_faction_is_at_most_meddling = yes
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_INDUSTRY
-		}
-		completion_reward = {
-			532 = {
-				add_extra_state_shared_building_slots = 6
-				add_building_construction = {
-					type = industrial_complex
-					level = 6
-					instant_build = yes
-				}
-				set_state_flag = JAP_zaibatsus_factories
-			}
-			swap_ideas = {
-				remove_idea = JAP_zaibatsus
-				add_idea = JAP_guide_the_zaibatsus
-			}
-			every_state = {
-				limit = {
-					is_core_of = JAP
-				}
-				add_state_modifier = {
-					modifier = {
-						local_building_slots_factor = 0.4
-					}
-				}
-				set_building_level = {
-					type = infrastructure
-					level = 5
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_sea_tripartite_pact
-		icon = GFX_focus_JAP_sea_tripartite_pact
-		x = 48
-		y = 8
-		cost = 5
-		prerequisite = {
-			focus = JAP_sea_state_general_mobilization_law
-		}
-		available = {
-			is_subject = no
-			any_country_with_original_tag = {
-				exists = yes
-				original_tag_to_check = GER
-				has_government = fascism
-				NOT = {
-					has_war_with = ROOT
-				}
-			}
-			any_country_with_original_tag = {
-				exists = yes
-				original_tag_to_check = ITA
-				has_government = fascism
-				NOT = {
-					has_war_with = ROOT
-				}
-			}
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		bypass = {
-			OR = {
-				custom_trigger_tooltip = {
-					tooltip = JAP_sign_tripartite_pact_bypass_tt
-					OR = {
-						NOT = {
-							any_country_with_original_tag = {
-								exists = yes
-								original_tag_to_check = GER
-								has_government = fascism
-							}
-						}
-						any_country_with_original_tag = {
-							exists = yes
-							original_tag_to_check = GER
-							has_government = fascism
-							has_war_with = ROOT
-						}
-						NOT = {
-							any_country_with_original_tag = {
-								exists = yes
-								original_tag_to_check = ITA
-								has_government = fascism
-							}
-						}
-						any_country_with_original_tag = {
-							exists = yes
-							original_tag_to_check = ITA
-							has_government = fascism
-							has_war_with = ROOT
-						}
-					}
-				}
-				AND = {
-					GER = {
-						has_government = fascism
-						has_war_with = ITA
-					}
-					ITA = {
-						has_government = fascism
-						has_war_with = GER
-					}
-				}
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_POLITICAL_CHARACTER
-		}
-		completion_reward = {
-			random_country = {
-				limit = {
-					original_tag = GER
-					has_government = fascism
-				}
-				country_event = {
-					id = wtt_japan.109
-					days = 1
-				}
-			}
-			custom_effect_tooltip = if_they_accept_tt
-			effect_tooltip = {
-				give_guarantee = ITA
-				give_guarantee = GER
-				diplomatic_relation = {
-					country = ITA
-					relation = non_aggression_pact
-					active = yes
-				}
-				diplomatic_relation = {
-					country = GER
-					relation = non_aggression_pact
-					active = yes
-				}
-				GER = {
-					give_guarantee = ITA
-					give_guarantee = ROOT
-					diplomatic_relation = {
-						country = ITA
-						relation = non_aggression_pact
-						active = yes
-					}
-				}
-				ITA = {
-					give_guarantee = ROOT
-					give_guarantee = GER
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_early_industrialization = yes
-			add_to_variable = {
-				JAP_industry_lack_of_resource_penalty_factor = -0.05
-				tooltip = production_lack_of_resource_penalty_factor_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_imperial_rule_assistance_association
-		icon = GFX_focus_JAP_imperial_rule_assistance_association
-		x = 50
-		y = 8
-		cost = 5
-		prerequisite = {
-			focus = JAP_sea_state_general_mobilization_law
-		}
-		available = {
-			is_subject = no
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_POLITICAL
-			FOCUS_FILTER_POLITICAL_CHARACTER
-			FOCUS_FILTER_STABILITY
-		}
-		completion_reward = {
-			IF = {
-				limit = {
-					has_country_leader = {
-						ruling_only = yes
-						character = JAP_fumimaro_konoe
-					}
-				}
-				add_country_leader_role = {
-					character = JAP_fumimaro_konoe
-					promote_leader = yes
-					country_leader = {
-						ideology = emperor_fascism
-						expire = "1952.1.1.1"
-						traits = {
-							JAP_noble_prime_minister
-						}
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			ELSE_IF = {
-				limit = {
-					has_country_leader = {
-						ruling_only = yes
-						character = JAP_kazushige_ugaki
-					}
-				}
-				add_country_leader_role = {
-					character = JAP_kazushige_ugaki
-					promote_leader = yes
-					country_leader = {
-						ideology = emperor_fascism
-						expire = "1952.1.1.1"
-						traits = {
-							JAP_diplomatic_prime_minister
-						}
-					}
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-			}
-			set_politics = {
-				ruling_party = fascism
-				elections_allowed = no
-				long_name = JAP_taisei_party_long
-				name = JAP_taisei_party
-			}
-			add_popularity = {
-				ideology = fascism
-				popularity = 0.2
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_showa_statism = yes
-			add_to_variable = {
-				JAP_showa_statism_fascism_drift = 0.05
-				tooltip = fascism_drift_tt
-			}
-			add_to_variable = {
-				JAP_showa_statism_stability_factor = 0.05
-				tooltip = stability_factor_tt
-			}
-			IF = {
-				limit = {
-					has_subject = MIN
-				}
-				custom_effect_tooltip = generic_skip_one_line_tt
-				MIN = {
-					set_politics = {
-						ruling_party = fascism
-						elections_allowed = no
-					}
-					add_popularity = {
-						ideology = fascism
-						popularity = 0.3
-					}
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_to_variable = {
-				JAP_showa_statism_industrial_capacity_factory = 0.05
-				tooltip = industrial_capacity_factory_tt
-			}
-			add_to_variable = {
-				JAP_showa_statism_conscription_factor = 0.05
-				tooltip = conscription_factor_tt
-			}
-			JAP_add_or_modify_imperial_army = yes
-			add_to_variable = {
-				JAP_army_planning_speed = 0.05
-				tooltip = planning_speed_factor_tt
-			}
-			add_to_variable = {
-				JAP_army_army_defence_factor = 0.05
-				tooltip = army_defence_factor_tt
-			}
-			hidden_effect = {
-				IF = {
-					limit = {
-						always = no
-						JAP_civilian_government_faction_is_at_least_influential = yes
-					}
-					country_event = {
-						id = SEA_japan_popup_events.50
-					}
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_found_the_great_japan_press_association
-		icon = GFX_focus_generic_printing_press
-		x = 53
-		y = 8
-		cost = 3
-		prerequisite = {
-			focus = JAP_form_cabinet_intelligence_bureau
-		}
-		available = {
-			has_government = fascism
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			add_timed_idea = {
-				idea = JAP_press_association_idea
-				days = 180
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_formalize_the_tonarigumi
-		icon = GFX_focus_generic_whispers
-		x = 45
-		y = 9
-		cost = 5
-		prerequisite = {
-			focus = JAP_imperial_rule_assistance_association
-		}
-		available = {
-			has_government = fascism
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			add_stability = 0.05
-			unlock_decision_tooltip = JAP_distribute_rations_decision
-			add_war_support = 0.05
-			add_command_power = 25
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = cost_reduced_last_stand_2
-		}
-	}
-
-	focus = {
-		id = JAP_tojos_premiership
-		icon = GFX_focus_JAP_tojos_premiership
-		x = 47
-		y = 9
-		cost = 3
-		prerequisite = {
-			focus = JAP_imperial_rule_assistance_association
-		}
-		mutually_exclusive = {
-			focus = JAP_yamamotos_premiership
-			focus = JAP_the_crysanthemum_throne
-		}
-		available = {
-			has_government = fascism
-			has_character = JAP_hideki_tojo
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_POLITICAL_CHARACTER
-			FOCUS_FILTER_WAR_SUPPORT
-		}
-		completion_reward = {
-			add_war_support = 0.05
-			add_country_leader_role = {
-				character = JAP_hideki_tojo
-				promote_leader = yes
-				country_leader = {
-					ideology = emperor_fascism
-					expire = "1952.1.1.1"
-					traits = {
-						JAP_IJA_prime_minister_trait
-					}
-				}
-			}
-			hidden_effect = {
-				set_cosmetic_tag = JAP_army_dominant
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_yamamotos_premiership
-		icon = GFX_focus_JAP_yamamotos_premiership
-		x = 49
-		y = 9
-		cost = 3
-		prerequisite = {
-			focus = JAP_imperial_rule_assistance_association
-		}
-		mutually_exclusive = {
-			focus = JAP_tojos_premiership
-			focus = JAP_the_crysanthemum_throne
-		}
-		available = {
-			has_government = fascism
-			NOT = {
-				has_country_flag = JAP_yamamoto_shot_down_flag
-			}
-			has_character = JAP_isoroku_yamamoto
-		}
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0
-				is_historical_focus_on = yes
-				has_character = JAP_hideki_tojo
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_POLITICAL_CHARACTER
-			FOCUS_FILTER_WAR_SUPPORT
-			FOCUS_FILTER_IMPERIAL_INFLUENCE
-		}
-		completion_reward = {
-			add_war_support = 0.05
-			add_country_leader_role = {
-				character = JAP_isoroku_yamamoto
-				promote_leader = yes
-				country_leader = {
-					ideology = emperor_fascism
-					expire = "1952.1.1.1"
-					traits = {
-						JAP_IJN_prime_minister_trait
-					}
-				}
-			}
-			hidden_effect = {
-				set_cosmetic_tag = JAP_navy_dominant
-			}
-			JAP_big_naval_faction_gain = yes
-		}
-	}
-
-	focus = {
-		id = JAP_the_crysanthemum_throne
-		icon = GFX_focus_JAP_the_crysanthemum_throne
-		x = 51
-		y = 9
-		cost = 3
-		prerequisite = {
-			focus = JAP_imperial_rule_assistance_association
-		}
-		mutually_exclusive = {
-			focus = JAP_tojos_premiership
-			focus = JAP_yamamotos_premiership
-		}
-		available = {
-			has_government = fascism
-			OR = {
-				has_country_leader = {
-					character = JAP_emperor_hirohito
-					ruling_only = yes
-				}
-				has_country_leader = {
-					character = JAP_emperor_yasuhito
-					ruling_only = yes
-				}
-				AND = {
-					has_character = JAP_emperor_hirohito
-					NOR = {
-						has_country_flag = JAP_hirohito_has_been_killed_flag
-						has_country_flag = JAP_emperor_hirohito_has_abdicated_flag
-						has_country_flag = JAP_emperor_hirohito_under_house_arrest_flag
-					}
-				}
-			}
-		}
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0
-				is_historical_focus_on = yes
-				has_character = JAP_hideki_tojo
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_POLITICAL_CHARACTER
-			FOCUS_FILTER_INDUSTRY
-		}
-		completion_reward = {
-			add_political_power = 50
-			if = {
-				limit = {
-					OR = {
-						has_country_leader = {
-							character = JAP_emperor_hirohito
-							ruling_only = yes
-						}
-						has_country_leader = {
-							character = JAP_emperor_yasuhito
-							ruling_only = yes
-						}
-					}
-				}
-				add_country_leader_trait = JAP_imperial_industrial_patronage
-			}
-			else = {
-				add_country_leader_role = {
-					character = JAP_emperor_hirohito
-					promote_leader = yes
-					country_leader = {
-						ideology = emperor_fascism
-						expire = "1952.1.1.1"
-						traits = {
-							emperor_showa_2
-							JAP_imperial_industrial_patronage
-						}
-					}
-				}
-				hidden_effect = {
-					set_cosmetic_tag = JAP_emperor_dominant
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_sea_greater_east_asian_co_properity_sphere
-		icon = GFX_focus_JAP_greater_east_asian_co_properity_sphere
-		x = 53
-		y = 9
-		cost = 10
-		prerequisite = {
-			focus = JAP_imperial_rule_assistance_association
-		}
-		available = {
-			is_subject = no
-			OR = {
-				is_faction_leader = yes
-				is_in_faction = no
-			}
-			NOT = {
-				has_country_flag = JAP_CHI_pact_is_active_flag
-			}
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_POLITICAL
-			FOCUS_FILTER_MANPOWER
-		}
-		completion_reward = {
-			hidden_effect = {
-				set_rule = {
-					can_create_factions = yes
-				}
-			}
-			IF = {
-				limit = {
-					is_in_faction = no
-				}
-				create_faction_from_template = faction_template_geacps_faction
-			}
-			ELSE_IF = {
-				limit = {
-					is_faction_leader = yes
-				}
-				IF = {
-					limit = {
-						has_dlc = "No Compromise, No Surrender"
-					}
-					set_faction_manifest = faction_manifest_strategic_resource_control
-					add_faction_goal_slot = {
-						category = medium_term
-						value = 1
-					}
-					add_faction_goal_slot = {
-						category = long_term
-						value = 1
-					}
-					set_faction_rule = joining_rule_asia_pacific_ocenania_only
-					set_faction_rule = faction_peace_rule_puppeting_focus
-				}
-				set_faction_name = JAP_greater_east_asian_co_prosperity_sphere
-			}
-			ELSE_IF = {
-				limit = {
-					has_dlc = "No Compromise, No Surrender"
-				}
-				add_faction_initiative = 1
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			country_event = {
-				id = SEA_japan_foreign_policy.40
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = JAP_sea_greater_east_asian_co_properity_sphere_tt
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = JAP_sea_greater_east_asian_co_properity_sphere_2_tt
-			custom_effect_tooltip = generic_skip_one_line_tt
-			unlock_decision_tooltip = {
-				decision = JAP_empower_the_yi_dynasty_decision
-				show_effect_tooltip = no
-			}
-			hidden_effect = {
-				news_event = {
-					id = SEA_japan_news_events.02
-					days = 4
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_the_metal_collection_order
-		icon = GFX_focus_CONGO_copper_cartridges
-		x = 49
-		y = 10
-		cost = 3
-		prerequisite = {
-			focus = JAP_tojos_premiership
-			focus = JAP_yamamotos_premiership
-			focus = JAP_the_crysanthemum_throne
-		}
-		available = {
-			has_war = yes
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			282 = {
-				if = {
-					limit = {
-						is_owned_and_controlled_by = ROOT
-					}
-					add_resource = {
-						type = steel
-						amount = 6
-					}
-				}
-			}
-			unlock_decision_tooltip = JAP_develop_sufu_materials_decision
-			country_event = {
-				id = jap_saga.15
-				days = 1
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_saga_the_neon_of_ginza
-		icon = GFX_goal_saga_JAP_saga_the_neon_of_ginza
-		x = 58
 		y = 3
-		cost = 5
+		cost = 3
 		prerequisite = {
-			focus = JAP_sea_purge_the_kodoha_faction
+			focus = JAP_sea_national_defense_state
+		}
+		available = {
+			date > 1938.5.1
 		}
 		ai_will_do = {
 			factor = 3
@@ -4919,26 +4217,23 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			add_stability = 0.05
-			add_political_power = 25
-			country_event = {
-				id = jap_saga.3
-				days = 2
-			}
+			add_war_support = 0.05
+			army_experience = 25
+			JAP_service_army_small = yes
 		}
 	}
 
 	focus = {
-		id = JAP_saga_the_games_of_1940
-		icon = GFX_goal_saga_JAP_saga_the_games_of_1940
-		x = 56
-		y = 4
+		id = JAP_saga_what_came_back
+		icon = GFX_goal_saga_JAP_saga_what_came_back
+		x = 48
+		y = 3
 		cost = 3
 		prerequisite = {
-			focus = JAP_saga_the_neon_of_ginza
+			focus = JAP_sea_national_defense_state
 		}
 		available = {
-			date > 1936.7.31
+			date > 1937.12.13
 		}
 		ai_will_do = {
 			factor = 3
@@ -4947,129 +4242,53 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
+			army_experience = 25
+			add_war_support = -0.05
 			add_political_power = 75
 			country_event = {
-				id = jap_saga.4
-				days = 2
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_saga_exercise_by_radio
-		icon = GFX_goal_saga_JAP_saga_exercise_by_radio
-		x = 58
-		y = 4
-		cost = 3
-		prerequisite = {
-			focus = JAP_saga_the_neon_of_ginza
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			add_manpower = 20000
-			add_war_support = 0.05
-		}
-	}
-
-	focus = {
-		id = JAP_saga_the_divine_wind_to_london
-		icon = GFX_goal_saga_JAP_saga_the_divine_wind_to_london
-		x = 60
-		y = 4
-		cost = 3
-		prerequisite = {
-			focus = JAP_saga_the_neon_of_ginza
-		}
-		available = {
-			date > 1937.4.1
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			air_experience = 50
-			country_event = {
-				id = jap_saga.5
-				days = 2
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_saga_a_thousand_stitches
-		icon = GFX_goal_saga_JAP_saga_a_thousand_stitches
-		x = 57
-		y = 5
-		cost = 5
-		prerequisite = {
-			focus = JAP_saga_the_games_of_1940
-			focus = JAP_saga_exercise_by_radio
-		}
-		available = {
-			has_war = yes
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			add_ideas = JAP_saga_thousand_stitches_idea
-			country_event = {
-				id = jap_saga.6
-				days = 2
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_saga_the_banker_of_kaunas
-		icon = GFX_goal_saga_JAP_saga_the_banker_of_kaunas
-		x = 60
-		y = 5
-		cost = 3
-		prerequisite = {
-			focus = JAP_saga_the_divine_wind_to_london
-		}
-		available = {
-			date > 1940.7.1
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			add_stability = 0.05
-			add_political_power = -25
-			country_event = {
-				id = jap_saga.7
+				id = jap_saga.13
 				days = 1
 			}
+		}
+	}
+
+	focus = {
+		id = JAP_saga_the_bottomless_swamp
+		icon = GFX_goal_saga_JAP_saga_the_bottomless_swamp
+		x = 47
+		y = 4
+		cost = 3
+		prerequisite = {
+			focus = JAP_saga_barley_and_soldiers
+			focus = JAP_saga_what_came_back
+		}
+		available = {
+			date > 1938.10.27
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_to_variable = {
+				JAP_op_points = 20
+				tooltip = JAP_op_points_tt
+			}
+			army_experience = 25
 		}
 	}
 
 	focus = {
 		id = JAP_nanshin_ron
-		icon = GFX_focus_JAP_nanshin_ron
-		x = 68
-		y = 3
+		icon = GFX_goal_saga_JAP_nanshin_ron
+		x = 65
+		y = 0
 		cost = 5
-		prerequisite = {
-			focus = JAP_sea_purge_the_kodoha_faction
-		}
 		available = {
 			JAP_naval_faction_is_not_subdued = yes
+			has_completed_focus = JAP_sea_purge_the_kodoha_faction
 		}
 		ai_will_do = {
 			factor = 1
@@ -5104,9 +4323,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_demand_tonkinese_bases
-		icon = GFX_focus_generic_attack_indochina
-		x = 62
-		y = 4
+		icon = GFX_goal_saga_JAP_demand_tonkinese_bases
+		x = 55
+		y = 1
 		cost = 3
 		prerequisite = {
 			focus = JAP_nanshin_ron
@@ -5176,8 +4395,8 @@ focus_tree = {
 	focus = {
 		id = JAP_sea_pressure_siam
 		icon = GFX_goal_saga_JAP_sea_pressure_siam
-		x = 64
-		y = 4
+		x = 57
+		y = 1
 		cost = 5
 		prerequisite = {
 			focus = JAP_nanshin_ron
@@ -5226,9 +4445,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_occupy_siam
-		icon = GFX_goal_generic_construct_mil_factory
-		x = 66
-		y = 4
+		icon = GFX_goal_saga_JAP_occupy_siam
+		x = 59
+		y = 1
 		cost = 5
 		prerequisite = {
 			focus = JAP_nanshin_ron
@@ -5276,10 +4495,67 @@ focus_tree = {
 	}
 
 	focus = {
+		id = JAP_soviet_japanese_neutrality_pact
+		icon = GFX_goal_saga_JAP_soviet_japanese_neutrality_pact
+		x = 61
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = JAP_nanshin_ron
+		}
+		available = {
+			NOT = {
+				date < 1941.3.20
+			}
+			country_exists = SOV
+			NOT = {
+				has_war_with = SOV
+			}
+		}
+		dynamic = yes
+		ai_will_do = {
+			factor = 1
+		}
+		bypass = {
+			has_non_aggression_pact_with = SOV
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					SOV = {
+						is_ai = yes
+					}
+				}
+				diplomatic_relation = {
+					country = SOV
+					relation = non_aggression_pact
+					active = yes
+				}
+				set_country_flag = JAP_soviet_japanese_neutrality_pact_flag
+			}
+			else = {
+				SOV = {
+					country_event = {
+						id = wtt_japan.11
+						days = 1
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
 		id = JAP_strike_the_southern_road
-		icon = GFX_focus_jap_strike_south
-		x = 68
-		y = 4
+		icon = GFX_goal_saga_JAP_strike_the_southern_road
+		x = 65
+		y = 1
 		cost = 0.2
 		prerequisite = {
 			focus = JAP_nanshin_ron
@@ -5532,14 +4808,15 @@ focus_tree = {
 				id = jap_saga.11
 				days = 1
 			}
+			JAP_service_navy_medium = yes
 		}
 	}
 
 	focus = {
 		id = JAP_sea_exploit_southern_resource_area
-		icon = GFX_focus_GER_south_east_asian_natural_wealth
-		x = 70
-		y = 4
+		icon = GFX_goal_saga_JAP_sea_exploit_southern_resource_area
+		x = 69
+		y = 1
 		cost = 5
 		prerequisite = {
 			focus = JAP_nanshin_ron
@@ -5629,9 +4906,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_unsinkable_aircraft_carriers
-		icon = GFX_focus_generic_air_bases
-		x = 72
-		y = 4
+		icon = GFX_goal_saga_JAP_unsinkable_aircraft_carriers
+		x = 75
+		y = 1
 		cost = 5
 		prerequisite = {
 			focus = JAP_nanshin_ron
@@ -5730,316 +5007,246 @@ focus_tree = {
 	}
 
 	focus = {
-		id = JAP_soviet_japanese_neutrality_pact
-		icon = GFX_focus_chi_mission_to_the_soviet_union
-		x = 74
-		y = 4
-		cost = 5
-		prerequisite = {
-			focus = JAP_nanshin_ron
-		}
-		available = {
-			NOT = {
-				date < 1941.3.20
-			}
-			country_exists = SOV
-			NOT = {
-				has_war_with = SOV
-			}
-		}
-		dynamic = yes
-		ai_will_do = {
-			factor = 1
-		}
-		bypass = {
-			has_non_aggression_pact_with = SOV
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_INDUSTRY
-		}
-		completion_reward = {
-			if = {
-				limit = {
-					SOV = {
-						is_ai = yes
-					}
-				}
-				diplomatic_relation = {
-					country = SOV
-					relation = non_aggression_pact
-					active = yes
-				}
-				set_country_flag = JAP_soviet_japanese_neutrality_pact_flag
-			}
-			else = {
-				SOV = {
-					country_event = {
-						id = wtt_japan.11
-						days = 1
-					}
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = TZ_JAP_capture_the_delhi_depots
-		icon = GFX_focus_RAJ_the_other_solution
-		x = 63
-		y = 5
-		cost = 1.5
+		id = JAP_saga_the_road_to_bataan
+		icon = GFX_goal_saga_JAP_saga_the_road_to_bataan
+		x = 59
+		y = 2
+		cost = 2
 		prerequisite = {
 			focus = JAP_strike_the_southern_road
 		}
 		available = {
-			OR = {
-				has_war_with = RAJ
-				has_war_with = ENG
-				has_war_with = USA
-			}
-			439 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
+			has_war_with = USA
 		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
 		ai_will_do = {
-			factor = 10
+			factor = 3
 		}
 		search_filters = {
-			FOCUS_FILTER_ARMY_XP
+			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			army_experience = 60
-			add_equipment_to_stockpile = {
-				type = motorized_equipment
-				amount = 350
-			}
-			every_country = {
-				limit = {
-					TZ_JAP_is_opposing_allied_country = yes
+			custom_effect_tooltip = saga_the_road_to_bataan_tt
+			hidden_effect = {
+				327 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
 				}
-				add_ideas = ALLIES_RAJ_capitulated_idea
+				623 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
+				}
+				624 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
+				}
 			}
+			army_experience = 15
 		}
 	}
 
 	focus = {
-		id = TZ_JAP_sever_the_manila_line
-		icon = GFX_goal_saga_JAP_AP_sever_the_manila_line
+		id = JAP_saga_seventy_days_to_singapore
+		icon = GFX_goal_saga_JAP_saga_seventy_days_to_singapore
+		x = 62
+		y = 2
+		cost = 2
+		prerequisite = {
+			focus = JAP_strike_the_southern_road
+		}
+		available = {
+			has_war_with = ENG
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			custom_effect_tooltip = saga_seventy_days_to_singapore_tt
+			hidden_effect = {
+				724 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
+				}
+				336 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
+				}
+			}
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = JAP_saga_hong_kong_by_christmas
+		icon = GFX_goal_saga_JAP_saga_hong_kong_by_christmas
 		x = 65
-		y = 5
-		cost = 1
-		prerequisite = {
-			focus = JAP_strike_the_southern_road
-		}
-		available = {
-			has_war_with = USA
-			327 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-			623 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-			624 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-			625 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-			627 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-			628 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		ai_will_do = {
-			factor = 10
-		}
-		search_filters = {
-			FOCUS_FILTER_NAVY_XP
-		}
-		completion_reward = {
-			add_equipment_to_stockpile = {
-				type = convoy
-				amount = 45
-			}
-			navy_experience = 35
-			USA = {
-				add_ideas = The_loss_of_the_Philippines
-			}
-		}
-	}
-
-	focus = {
-		id = TZ_JAP_take_the_papuan_anchorages
-		icon = GFX_focus_ETH_an_empire_in_the_shade_of_the_sun
-		x = 67
-		y = 5
-		cost = 1.5
+		y = 2
+		cost = 2
 		prerequisite = {
 			focus = JAP_strike_the_southern_road
 		}
 		available = {
 			OR = {
-				has_war_with = AST
-				has_war_with = NZL
-				has_war_with = USA
 				has_war_with = ENG
+				has_war_with = USA
 			}
-			TZ_JAP_holds_papuan_anchorages = yes
 		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
 		ai_will_do = {
-			factor = 10
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			523 = {
-				add_resource = {
-					type = steel
-					amount = 12
-				}
-			}
-			669 = {
-				add_resource = {
-					type = steel
-					amount = 12
-				}
-			}
-			add_timed_idea = {
-				idea = JAP_papua
-				days = 180
-			}
-			every_country = {
-				limit = {
-					OR = {
-						original_tag = AST
-						original_tag = NZL
+			custom_effect_tooltip = saga_hong_kong_by_christmas_tt
+			hidden_effect = {
+				326 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
 					}
-					has_idea = AST_papua
 				}
-				remove_ideas = AST_papua
+				638 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
+				}
+				632 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
+				}
 			}
-			if = {
-				limit = {
-					has_war_with = USA
-				}
-				USA = {
-					add_ideas = The_loss_of_Papua
-				}
-			}
+			army_experience = 15
 		}
 	}
 
 	focus = {
-		id = TZ_JAP_cut_the_australian_lifeline
-		icon = GFX_goal_saga_JAP_AP_cut_the_australian_lifeline
-		x = 69
-		y = 5
-		cost = 1.5
+		id = JAP_saga_the_parachutes_over_palembang
+		icon = GFX_goal_saga_JAP_saga_the_parachutes_over_palembang
+		x = 68
+		y = 2
+		cost = 2
 		prerequisite = {
 			focus = JAP_strike_the_southern_road
 		}
 		available = {
 			OR = {
-				has_war_with = AST
+				has_war_with = HOL
 				has_war_with = ENG
 				has_war_with = USA
 			}
-			285 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
 		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
 		ai_will_do = {
-			factor = 10
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			285 = {
-				add_resource = {
-					type = steel
-					amount = 30
+			custom_effect_tooltip = saga_the_parachutes_over_palembang_tt
+			hidden_effect = {
+				672 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
+				}
+				335 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
+				}
+				334 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
+				}
+				333 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
 				}
 			}
-			add_timed_idea = {
-				idea = JAP_ast
-				days = 240
-			}
-			every_country = {
-				limit = {
-					TZ_JAP_is_opposing_allied_country = yes
-				}
-				add_ideas = ALLIES_AST_capitulated_idea
-			}
+			army_experience = 15
 		}
 	}
 
 	focus = {
-		id = TZ_JAP_break_the_pacific_chain
-		icon = GFX_focus_ARG_anti_american_propaganda
+		id = JAP_saga_the_road_to_mandalay
+		icon = GFX_goal_saga_JAP_saga_the_road_to_mandalay
 		x = 71
-		y = 5
-		cost = 1
+		y = 2
+		cost = 2
 		prerequisite = {
 			focus = JAP_strike_the_southern_road
 		}
 		available = {
-			has_war_with = USA
-			629 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-			630 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-			631 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-			632 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
-			638 = {
-				state_is_fully_controlled_by_ROOT_or_subject = yes
-			}
+			has_war_with = ENG
 		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
 		ai_will_do = {
-			factor = 10
+			factor = 3
 		}
 		search_filters = {
-			FOCUS_FILTER_NAVY_XP
+			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			navy_experience = 100
-			USA = {
-				add_ideas = The_loss_of_the_Pacific
+			custom_effect_tooltip = saga_the_road_to_mandalay_tt
+			hidden_effect = {
+				288 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
+				}
+				640 = {
+					add_dynamic_modifier = {
+						modifier = gpt_southern_operation
+						scope = JAP
+						days = 90
+					}
+				}
 			}
+			army_experience = 15
 		}
 	}
 
 	focus = {
 		id = JAP_attack_SOV
-		icon = GFX_focus_attack_soviet
+		icon = GFX_goal_saga_JAP_attack_SOV
 		x = 73
-		y = 5
+		y = 2
 		cost = 5
-		prerequisite = {
-			focus = JAP_strike_the_southern_road
-		}
 		prerequisite = {
 			focus = JAP_sea_exploit_southern_resource_area
 		}
@@ -6107,6 +5314,7 @@ focus_tree = {
 					}
 				}
 			}
+			has_completed_focus = JAP_strike_the_southern_road
 		}
 		bypass = {
 			has_war_with = SOV
@@ -6142,14 +5350,25 @@ focus_tree = {
 				JAP_op_points = 20
 				tooltip = JAP_op_points_tt
 			}
+			JAP_service_army_medium = yes
+			custom_effect_tooltip = JAP_strike_north_tt
+			hidden_effect = {
+				408 = {
+					add_dynamic_modifier = {
+						modifier = gpt_opening_strike
+						scope = JAP
+						days = 120
+					}
+				}
+			}
 		}
 	}
 
 	focus = {
 		id = JAP_isolate_oceania
-		icon = GFX_focus_JAP_isolate_oceania
+		icon = GFX_goal_saga_JAP_isolate_oceania
 		x = 76
-		y = 5
+		y = 2
 		cost = 10
 		prerequisite = {
 			focus = JAP_unsinkable_aircraft_carriers
@@ -6190,14 +5409,260 @@ focus_tree = {
 					scope = JAP
 				}
 			}
+			JAP_service_navy_small = yes
+		}
+	}
+
+	focus = {
+		id = TZ_JAP_sever_the_manila_line
+		icon = GFX_goal_saga_TZ_JAP_sever_the_manila_line
+		x = 59
+		y = 3
+		cost = 1
+		prerequisite = {
+			focus = JAP_saga_the_road_to_bataan
+		}
+		available = {
+			has_war_with = USA
+			327 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+			623 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+			624 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+			625 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+			627 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+			628 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = {
+			FOCUS_FILTER_NAVY_XP
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 45
+			}
+			navy_experience = 35
+			USA = {
+				add_ideas = The_loss_of_the_Philippines
+			}
+		}
+	}
+
+	focus = {
+		id = TZ_JAP_take_the_papuan_anchorages
+		icon = GFX_goal_saga_TZ_JAP_take_the_papuan_anchorages
+		x = 62
+		y = 3
+		cost = 1.5
+		prerequisite = {
+			focus = JAP_saga_seventy_days_to_singapore
+		}
+		available = {
+			OR = {
+				has_war_with = AST
+				has_war_with = NZL
+				has_war_with = USA
+				has_war_with = ENG
+			}
+			TZ_JAP_holds_papuan_anchorages = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			523 = {
+				add_resource = {
+					type = steel
+					amount = 12
+				}
+			}
+			669 = {
+				add_resource = {
+					type = steel
+					amount = 12
+				}
+			}
+			add_timed_idea = {
+				idea = JAP_papua
+				days = 180
+			}
+			every_country = {
+				limit = {
+					OR = {
+						original_tag = AST
+						original_tag = NZL
+					}
+					has_idea = AST_papua
+				}
+				remove_ideas = AST_papua
+			}
+			if = {
+				limit = {
+					has_war_with = USA
+				}
+				USA = {
+					add_ideas = The_loss_of_Papua
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TZ_JAP_break_the_pacific_chain
+		icon = GFX_goal_saga_TZ_JAP_break_the_pacific_chain
+		x = 65
+		y = 3
+		cost = 1
+		prerequisite = {
+			focus = JAP_saga_hong_kong_by_christmas
+		}
+		available = {
+			has_war_with = USA
+			629 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+			630 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+			631 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+			632 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+			638 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = {
+			FOCUS_FILTER_NAVY_XP
+		}
+		completion_reward = {
+			navy_experience = 100
+			USA = {
+				add_ideas = The_loss_of_the_Pacific
+			}
+		}
+	}
+
+	focus = {
+		id = TZ_JAP_cut_the_australian_lifeline
+		icon = GFX_goal_saga_TZ_JAP_cut_the_australian_lifeline
+		x = 68
+		y = 3
+		cost = 1.5
+		prerequisite = {
+			focus = JAP_saga_the_parachutes_over_palembang
+		}
+		available = {
+			OR = {
+				has_war_with = AST
+				has_war_with = ENG
+				has_war_with = USA
+			}
+			285 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			285 = {
+				add_resource = {
+					type = steel
+					amount = 30
+				}
+			}
+			add_timed_idea = {
+				idea = JAP_ast
+				days = 240
+			}
+			every_country = {
+				limit = {
+					TZ_JAP_is_opposing_allied_country = yes
+				}
+				add_ideas = ALLIES_AST_capitulated_idea
+			}
+		}
+	}
+
+	focus = {
+		id = TZ_JAP_capture_the_delhi_depots
+		icon = GFX_goal_saga_TZ_JAP_capture_the_delhi_depots
+		x = 71
+		y = 3
+		cost = 1.5
+		prerequisite = {
+			focus = JAP_saga_the_road_to_mandalay
+		}
+		available = {
+			OR = {
+				has_war_with = RAJ
+				has_war_with = ENG
+				has_war_with = USA
+			}
+			439 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		completion_reward = {
+			army_experience = 60
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 350
+			}
+			every_country = {
+				limit = {
+					TZ_JAP_is_opposing_allied_country = yes
+				}
+				add_ideas = ALLIES_RAJ_capitulated_idea
+			}
 		}
 	}
 
 	focus = {
 		id = JAP_battle_for_australia
-		icon = GFX_focus_generic_air_carrier
+		icon = GFX_goal_saga_JAP_battle_for_australia
 		x = 75
-		y = 6
+		y = 3
 		cost = 5
 		prerequisite = {
 			focus = JAP_isolate_oceania
@@ -6256,10 +5721,10 @@ focus_tree = {
 		id = JAP_saga_the_tunnels_of_iwo
 		icon = GFX_goal_saga_JAP_saga_the_tunnels_of_iwo
 		x = 77
-		y = 6
+		y = 3
 		cost = 5
 		prerequisite = {
-			focus = JAP_unsinkable_aircraft_carriers
+			focus = JAP_isolate_oceania
 		}
 		available = {
 			has_war_with = USA
@@ -6297,11 +5762,12 @@ focus_tree = {
 	focus = {
 		id = JAP_saga_the_voice_of_the_crane
 		icon = GFX_goal_saga_JAP_saga_the_voice_of_the_crane
-		x = 71
-		y = 7
+		x = 77
+		y = 4
 		cost = 3
 		prerequisite = {
-			focus = JAP_strike_the_southern_road
+			focus = JAP_saga_the_tunnels_of_iwo
+			focus = JAP_battle_for_australia
 		}
 		available = {
 			surrender_progress > 0.3
@@ -6324,13 +5790,10 @@ focus_tree = {
 
 	focus = {
 		id = JAP_establish_showa_aircraft_idnsutry
-		icon = GFX_focus_generic_aircraft_production
-		x = 84
-		y = 1
+		icon = GFX_goal_saga_JAP_establish_showa_aircraft_idnsutry
+		x = 44
+		y = 7
 		cost = 5
-		prerequisite = {
-			focus = JAP_the_imperial_defense_plan
-		}
 		ai_will_do = {
 			factor = 3
 		}
@@ -6404,9 +5867,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_develop_new_fighters
-		icon = GFX_focus_jap_zero
-		x = 82
-		y = 2
+		icon = GFX_goal_saga_JAP_develop_new_fighters
+		x = 42
+		y = 8
 		cost = 10
 		prerequisite = {
 			focus = JAP_establish_showa_aircraft_idnsutry
@@ -6473,9 +5936,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_modern_bombers
-		icon = GFX_goal_generic_air_bomber
-		x = 86
-		y = 2
+		icon = GFX_goal_saga_JAP_modern_bombers
+		x = 46
+		y = 8
 		cost = 5
 		prerequisite = {
 			focus = JAP_establish_showa_aircraft_idnsutry
@@ -6523,9 +5986,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_7075_aluminium_alloy
-		icon = GFX_focus_generic_air_research_boost
-		x = 80
-		y = 3
+		icon = GFX_goal_saga_JAP_7075_aluminium_alloy
+		x = 40
+		y = 9
 		cost = 5
 		prerequisite = {
 			focus = JAP_develop_new_fighters
@@ -6583,9 +6046,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_escort_efficiency
-		icon = GFX_goal_generic_air_fighter2
-		x = 83
-		y = 3
+		icon = GFX_goal_saga_JAP_escort_efficiency
+		x = 43
+		y = 9
 		cost = 5
 		prerequisite = {
 			focus = JAP_develop_new_fighters
@@ -6621,9 +6084,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_improve_the_type_91_aerial_torpedo
-		icon = GFX_goal_generic_air_naval_bomber
-		x = 86
-		y = 3
+		icon = GFX_goal_saga_JAP_improve_the_type_91_aerial_torpedo
+		x = 47
+		y = 9
 		cost = 5
 		prerequisite = {
 			focus = JAP_modern_bombers
@@ -6668,9 +6131,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_sea_sturdy_aircraft
-		icon = GFX_goal_generic_air_fighter
-		x = 82
-		y = 4
+		icon = GFX_goal_saga_JAP_sea_sturdy_aircraft
+		x = 41
+		y = 10
 		cost = 5
 		prerequisite = {
 			focus = JAP_escort_efficiency
@@ -6711,9 +6174,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_sea_long_operational_range
-		icon = GFX_focus_generic_long_range_aircraft
-		x = 84
-		y = 4
+		icon = GFX_goal_saga_JAP_sea_long_operational_range
+		x = 44
+		y = 10
 		cost = 5
 		prerequisite = {
 			focus = JAP_develop_new_fighters
@@ -6777,9 +6240,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_adopt_new_air_doctrine
-		icon = GFX_goal_generic_air_doctrine
-		x = 83
-		y = 5
+		icon = GFX_goal_saga_JAP_adopt_new_air_doctrine
+		x = 43
+		y = 11
 		cost = 5
 		prerequisite = {
 			focus = JAP_sea_long_operational_range
@@ -6821,9 +6284,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_project_z_bomber_project
-		icon = GFX_focus_JAP_z_bomber_project
-		x = 86
-		y = 5
+		icon = GFX_goal_saga_JAP_project_z_bomber_project
+		x = 46
+		y = 11
 		cost = 5
 		prerequisite = {
 			focus = JAP_sea_long_operational_range
@@ -6903,10 +6366,39 @@ focus_tree = {
 	}
 
 	focus = {
+		id = JAP_saga_the_tigers_of_the_sky
+		icon = GFX_goal_saga_JAP_saga_the_tigers_of_the_sky
+		x = 48
+		y = 10
+		cost = 3
+		prerequisite = {
+			focus = JAP_improve_the_type_91_aerial_torpedo
+		}
+		available = {
+			has_war = yes
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			air_experience = 50
+			add_ace = {
+				name = "Hiroyoshi"
+				surname = "Nishizawa"
+				callsign = "Devil of Rabaul"
+				type = fighter_genius
+			}
+		}
+	}
+
+	focus = {
 		id = JAP_sea_unify_the_air_forces
-		icon = GFX_focus_JAP_unify_the_air_forces
-		x = 81
-		y = 6
+		icon = GFX_goal_saga_JAP_sea_unify_the_air_forces
+		x = 41
+		y = 12
 		cost = 5
 		prerequisite = {
 			focus = JAP_adopt_new_air_doctrine
@@ -6999,9 +6491,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_the_divine_wind
-		icon = GFX_focus_JAP_the_divine_wind
-		x = 84
-		y = 6
+		icon = GFX_goal_saga_JAP_the_divine_wind
+		x = 44
+		y = 12
 		cost = 5
 		prerequisite = {
 			focus = JAP_adopt_new_air_doctrine
@@ -7036,9 +6528,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_improved_radio_communications
-		icon = GFX_focus_generic_radio_communication
-		x = 80
-		y = 7
+		icon = GFX_goal_saga_JAP_improved_radio_communications
+		x = 39
+		y = 13
 		cost = 5
 		prerequisite = {
 			focus = JAP_sea_unify_the_air_forces
@@ -7073,9 +6565,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_sea_jet_prototypes
-		icon = GFX_focus_JAP_jet_prototypes
-		x = 82
-		y = 7
+		icon = GFX_goal_saga_JAP_sea_jet_prototypes
+		x = 42
+		y = 13
 		cost = 5
 		prerequisite = {
 			focus = JAP_sea_unify_the_air_forces
@@ -7103,9 +6595,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_rockets_development
-		icon = GFX_focus_rocketry
-		x = 84
-		y = 7
+		icon = GFX_goal_saga_JAP_rockets_development
+		x = 45
+		y = 13
 		cost = 5
 		prerequisite = {
 			focus = JAP_sea_unify_the_air_forces
@@ -7159,15 +6651,15 @@ focus_tree = {
 
 	focus = {
 		id = JAP_radio_guided_missiles
-		icon = GFX_focus_JAP_radio_guided_missiles
-		x = 87
-		y = 8
+		icon = GFX_goal_saga_JAP_radio_guided_missiles
+		x = 45
+		y = 14
 		cost = 5
 		prerequisite = {
-			focus = JAP_naval_armaments_program
-		}
-		prerequisite = {
 			focus = JAP_rockets_development
+		}
+		available = {
+			has_completed_focus = JAP_naval_armaments_program
 		}
 		ai_will_do = {
 			factor = 3
@@ -7193,14 +6685,1284 @@ focus_tree = {
 	}
 
 	focus = {
-		id = JAP_expand_hiratsuka_navy_arsenal
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 98
-		y = 1
+		id = JAP_the_imperial_defense_plan
+		icon = GFX_goal_saga_JAP_the_imperial_defense_plan
+		x = 65
+		y = 6
+		cost = 3
+		available = {
+			is_subject = no
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		bypass = {
+			OR = {
+				is_subject = yes
+				always = no
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = {
+			custom_effect_tooltip = JAP_first_strike_principle_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = JAP_kantai_kessen_tt
+		}
+	}
+
+	focus = {
+		id = JAP_expand_kawagoe_army_arsenal
+		icon = GFX_goal_saga_JAP_expand_kawagoe_army_arsenal
+		x = 65
+		y = 7
 		cost = 5
 		prerequisite = {
 			focus = JAP_the_imperial_defense_plan
 		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = {
+			add_breakthrough_points = {
+				specialization = specialization_land
+				value = 1
+			}
+			army_experience = 40
+			282 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_reform_the_army
+		icon = GFX_goal_saga_JAP_reform_the_army
+		x = 62
+		y = 8
+		cost = 5
+		prerequisite = {
+			focus = JAP_expand_kawagoe_army_arsenal
+		}
+		mutually_exclusive = {
+			focus = JAP_rely_on_supremacy_of_the_will
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		completion_reward = {
+			531 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				mio:JAP_osaka_army_arsenal_organization = {
+					add_mio_funds_gain_factor = 0.05
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			army_experience = 15
+			add_mastery_bonus = {
+				bonus = 0.1
+				days = 240
+				track = armor
+				name = JAP_reform_the_army
+			}
+			add_mastery_bonus = {
+				bonus = 0.1
+				days = 240
+				track = infantry
+				name = JAP_reform_the_army
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_org_loss_when_moving = -0.1
+				tooltip = org_loss_when_moving_tt
+			}
+			JAP_service_army_small = yes
+		}
+	}
+
+	focus = {
+		id = JAP_rely_on_supremacy_of_the_will
+		icon = GFX_goal_saga_JAP_rely_on_supremacy_of_the_will
+		x = 68
+		y = 8
+		cost = 5
+		prerequisite = {
+			focus = JAP_expand_kawagoe_army_arsenal
+		}
+		mutually_exclusive = {
+			focus = JAP_reform_the_army
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_ARMY_XP
+		}
+		completion_reward = {
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				mio:JAP_tokyo_arsenal_organization = {
+					add_mio_funds_gain_factor = 0.05
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			army_experience = 15
+			add_doctrine_cost_reduction = {
+				name = JAP_rely_on_supremacy_of_the_will
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			add_mastery_bonus = {
+				bonus = 0.1
+				days = 240
+				track = infantry
+				name = JAP_rely_on_supremacy_of_the_will
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_army_morale_factor = 0.05
+				tooltip = army_morale_factor_tt
+			}
+			add_to_variable = {
+				JAP_army_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				JAP_army_experience_loss_factor = -0.05
+				tooltip = experience_loss_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_rethink_armor_doctrine
+		icon = GFX_goal_saga_JAP_rethink_armor_doctrine
+		x = 59
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = JAP_reform_the_army
+		}
+		available = {
+			JAP_army_faction_is_at_least_influential = yes
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_MILITARY_CHARACTER
+			FOCUS_FILTER_IMPERIAL_INFLUENCE
+		}
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = {
+				name = JAP_rethink_armor_doctrine
+				ahead_reduction = 2
+				bonus = 0.5
+				technology = basic_medium_tank_chassis
+				technology = improved_heavy_tank_chassis
+				technology = advanced_light_tank_chassis
+			}
+			add_tech_bonus = {
+				name = JAP_rethink_armor_doctrine
+				bonus = 1.0
+				uses = 2
+				ahead_reduction = 0.25
+				technology = improved_medium_tank_chassis
+				technology = improved_heavy_tank_chassis
+				technology = advanced_light_tank_chassis
+			}
+			add_tech_bonus = {
+				name = JAP_rethink_armor_doctrine
+				bonus = 1.5
+				uses = 2
+				technology = shit_guns
+				technology = medium_guns2
+				technology = medium_guns3
+				technology = heavy_guns3
+				technology = heavy_guns2
+			}
+			if = {
+				limit = {
+					has_idea = JAP_japanese_armor_doctrine
+				}
+				swap_ideas = {
+					remove_idea = JAP_japanese_armor_doctrine
+					add_idea = JAP_japanese_armor_doctrine_2
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_army_armor_speed_factor = 0.05
+				tooltip = army_armor_speed_factor_tt
+			}
+			add_to_variable = {
+				JAP_op_income = 1
+				tooltip = JAP_op_income_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_prepare_the_northern_front
+		icon = GFX_goal_saga_JAP_prepare_the_northern_front
+		x = 62
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = JAP_reform_the_army
+			focus = JAP_rely_on_supremacy_of_the_will
+		}
+		available = {
+			714 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_IMPERIAL_INFLUENCE
+		}
+		completion_reward = {
+			714 = {
+				IF = {
+					limit = {
+						any_province_building_level = {
+							province = {
+								id = 7832
+							}
+							building = supply_node
+							level < 1
+						}
+					}
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 7832
+						instant_build = yes
+					}
+				}
+				IF = {
+					limit = {
+						air_base < 7
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+				}
+				build_railway = {
+					path = {
+						4506
+						1588
+						12618
+						7832
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_small_army_faction_gain = yes
+		}
+	}
+
+	focus = {
+		id = JAP_enact_the_national_conscription_law
+		icon = GFX_goal_saga_JAP_enact_the_national_conscription_law
+		x = 66
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = JAP_reform_the_army
+			focus = JAP_rely_on_supremacy_of_the_will
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_MANPOWER
+			FOCUS_FILTER_MILITARY_CHARACTER
+		}
+		completion_reward = {
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_conscription = 0.01
+				tooltip = conscription_tt
+			}
+			add_to_variable = {
+				JAP_army_training_time_factor = -0.1
+				tooltip = training_time_factor_tt
+			}
+			army_experience = 10
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = available_chief_of_army
+			show_ideas_tooltip = hajime_sugiyama
+		}
+	}
+
+	focus = {
+		id = JAP_adopt_new_assault_doctrine
+		icon = GFX_goal_saga_JAP_adopt_new_assault_doctrine
+		x = 70
+		y = 9
+		cost = 5
+		prerequisite = {
+			focus = JAP_rely_on_supremacy_of_the_will
+			focus = JAP_reform_the_army
+		}
+		available = {
+			JAP_army_faction_is_at_least_influential = yes
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_ARMY_XP
+			FOCUS_FILTER_IMPERIAL_INFLUENCE
+		}
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_tech_bonus = {
+				name = JAP_adopt_new_assault_doctrine
+				bonus = 0.25
+				uses = 1
+				category = artillery
+			}
+			add_tech_bonus = {
+				name = JAP_adopt_new_assault_doctrine
+				bonus = 0.25
+				uses = 1
+				category = infantry_weapons
+			}
+			add_doctrine_cost_reduction = {
+				name = JAP_adopt_new_assault_doctrine
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			IF = {
+				limit = {
+					has_character = JAP_shunroku_hata
+					JAP_shunroku_hata = {
+						is_field_marshal = no
+					}
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				JAP_shunroku_hata = {
+					promote_leader = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_small_army_faction_gain = yes
+			add_to_variable = {
+				JAP_op_income = 1
+				tooltip = JAP_op_income_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_foreign_tank_modernization_cooperation
+		icon = GFX_goal_saga_JAP_foreign_tank_modernization_cooperation
+		x = 56
+		y = 10
+		cost = 5
+		prerequisite = {
+			focus = JAP_rethink_armor_doctrine
+		}
+		mutually_exclusive = {
+			focus = JAP_domestic_tank_modernization_program
+		}
+		available = {
+			JAP_army_faction_is_at_least_influential = yes
+			custom_trigger_tooltip = {
+				tooltip = JAP_foreign_tank_modernization_cooperation_tt
+				OR = {
+					GER = {
+						OR = {
+							is_in_faction_with = ROOT
+							has_guaranteed = ROOT
+						}
+					}
+					FRA = {
+						OR = {
+							is_in_faction_with = ROOT
+							has_guaranteed = ROOT
+						}
+					}
+					ENG = {
+						OR = {
+							is_in_faction_with = ROOT
+							has_guaranteed = ROOT
+						}
+					}
+					ITA = {
+						OR = {
+							is_in_faction_with = ROOT
+							has_guaranteed = ROOT
+						}
+					}
+					USA = {
+						OR = {
+							is_in_faction_with = ROOT
+							has_guaranteed = ROOT
+						}
+					}
+					SOV = {
+						OR = {
+							is_in_faction_with = ROOT
+							has_guaranteed = ROOT
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+		}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.5
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			remove_ideas = {
+				JAP_japanese_armor_doctrine
+				JAP_japanese_armor_doctrine_2
+			}
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_army_armor_speed_factor = 0.05
+				tooltip = army_armor_speed_factor_tt
+			}
+			add_to_variable = {
+				JAP_op_income = 1
+				tooltip = JAP_op_income_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_domestic_tank_modernization_program
+		icon = GFX_goal_saga_JAP_domestic_tank_modernization_program
+		x = 58
+		y = 10
+		cost = 5
+		prerequisite = {
+			focus = JAP_rethink_armor_doctrine
+		}
+		mutually_exclusive = {
+			focus = JAP_foreign_tank_modernization_cooperation
+		}
+		available = {
+			JAP_army_faction_is_at_least_influential = yes
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+		}
+		completion_reward = {
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				mio:JAP_osaka_army_arsenal_organization = {
+					add_mio_size = 1
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.25
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			remove_ideas = {
+				JAP_japanese_armor_doctrine
+				JAP_japanese_armor_doctrine_2
+			}
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_op_income = 2
+				tooltip = JAP_op_income_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_instill_the_spirit_of_bushido
+		icon = GFX_goal_saga_JAP_instill_the_spirit_of_bushido
+		x = 61
+		y = 10
+		cost = 5
+		prerequisite = {
+			focus = JAP_prepare_the_northern_front
+			focus = JAP_enact_the_national_conscription_law
+		}
+		available = {
+			OR = {
+				has_war_support > 0.79
+				surrender_progress > 0
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = {
+			hidden_effect = {
+				unlock_tactic = tactic_grand_banzai_charge
+			}
+			custom_effect_tooltip = JAP_instill_the_spirit_of_bushido_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_army_org_factor = 0.1
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				JAP_army_army_morale_factor = 0.05
+				tooltip = army_morale_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_sea_mountaineers
+		icon = GFX_goal_saga_JAP_sea_mountaineers
+		x = 64
+		y = 10
+		cost = 5
+		prerequisite = {
+			focus = JAP_enact_the_national_conscription_law
+		}
+		available = {
+			JAP_army_faction_is_at_least_influential = yes
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_MILITARY_CHARACTER
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JAP_sea_mountaineers
+				bonus = 1.25
+				uses = 1
+				category = mountaineers_tech
+			}
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				add_doctrine_cost_reduction = {
+					name = JAP_sea_mountaineers
+					cost_reduction = 0.25
+					uses = 2
+					category = special_forces_doctrine
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			random_army_leader = {
+				limit = {
+					NOT = {
+						has_trait = trait_mountaineer
+					}
+				}
+				add_trait = {
+					trait = trait_mountaineer
+				}
+			}
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_acclimatization_cold_climate_gain_factor = 0.1
+				tooltip = acclimatization_cold_climate_gain_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_jungle_adaptation
+		icon = GFX_goal_saga_JAP_jungle_adaptation
+		x = 66
+		y = 10
+		cost = 5
+		prerequisite = {
+			focus = JAP_enact_the_national_conscription_law
+		}
+		available = {
+			JAP_army_faction_is_at_least_influential = yes
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_MILITARY_CHARACTER
+		}
+		completion_reward = {
+			IF = {
+				limit = {
+					has_dlc = "No Compromise, No Surrender"
+				}
+				add_doctrine_cost_reduction = {
+					name = JAP_jungle_adaptation
+					cost_reduction = 0.25
+					uses = 2
+					category = special_forces_doctrine
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			IF = {
+				limit = {
+					has_character = JAP_masakazu_kawabe
+					JAP_masakazu_kawabe = {
+						NOT = {
+							has_trait = jungle_rat
+						}
+					}
+				}
+				JAP_masakazu_kawabe = {
+					add_trait = {
+						trait = jungle_rat
+					}
+				}
+			}
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_acclimatization_hot_climate_gain_factor = 0.1
+				tooltip = acclimatization_hot_climate_gain_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_develop_lethal_infantry_equipment
+		icon = GFX_goal_saga_JAP_develop_lethal_infantry_equipment
+		x = 69
+		y = 10
+		cost = 5
+		prerequisite = {
+			focus = JAP_adopt_new_assault_doctrine
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+		}
+		completion_reward = {
+			282 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = JAP_small_arms_modernization
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+			}
+			529 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_op_income = 1
+				tooltip = JAP_op_income_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_develop_sophisticated_artillery_equipment
+		icon = GFX_goal_saga_JAP_develop_sophisticated_artillery_equipment
+		x = 71
+		y = 10
+		cost = 5
+		prerequisite = {
+			focus = JAP_adopt_new_assault_doctrine
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+		}
+		completion_reward = {
+			282 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = JAP_modern_artillery
+				bonus = 1.25
+				uses = 2
+				category = artillery
+			}
+			add_tech_bonus = {
+				name = JAP_modern_artillery
+				bonus = 1
+				uses = 1
+				technology = rocket_artillery
+			}
+			add_tech_bonus = {
+				name = TZ_JAP_rocket_artillery_upgrade
+				bonus = 1
+				uses = 1
+				technology = rocket_artillery2
+			}
+			add_tech_bonus = {
+				name = JAP_develop_sophisticated_artillery_equipment
+				bonus = 1
+				uses = 1
+				category = cat_anti_tank
+			}
+			528 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_op_income = 1
+				tooltip = JAP_op_income_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_saga_the_silver_wheels
+		icon = GFX_goal_saga_JAP_saga_the_silver_wheels
+		x = 73
+		y = 10
+		cost = 5
+		prerequisite = {
+			focus = JAP_adopt_new_assault_doctrine
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			set_technology = {
+				bicycle_infantry = 1
+				popup = no
+			}
+			add_ideas = JAP_saga_silver_wheels_idea
+			country_event = {
+				id = jap_saga.9
+				days = 2
+			}
+			JAP_service_army_small = yes
+		}
+	}
+
+	focus = {
+		id = JAP_the_ultimate_tank
+		icon = GFX_goal_saga_JAP_the_ultimate_tank
+		x = 57
+		y = 11
+		cost = 5
+		prerequisite = {
+			focus = JAP_domestic_tank_modernization_program
+			focus = JAP_foreign_tank_modernization_cooperation
+		}
+		available = {
+			JAP_army_faction_is_at_least_influential = yes
+			IF = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				has_tech = basic_heavy_tank_chassis
+			}
+			ELSE_IF = {
+				limit = {
+					has_tech = basic_heavy_tank
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+		}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.25
+			}
+			add_tech_bonus = {
+				name = JAP_the_ultimate_tank
+				bonus = 1.00
+				uses = 1
+				ahead_reduction = 0.65
+				technology = advanced_medium_tank_chassis
+			}
+			add_tech_bonus = {
+				name = JAP_the_ultimate_tank
+				bonus = 1.00
+				uses = 1
+				ahead_reduction = 0.65
+				technology = advanced_heavy_tank_chassis
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_army_armor_speed_factor = 0.1
+				tooltip = army_armor_speed_factor_tt
+			}
+			IF = {
+				limit = {
+					has_dlc = "Gotterdammerung"
+				}
+				JAP_add_or_modify_advanced_weapon_projects = yes
+				add_to_variable = {
+					JAP_advanced_weapons_sp_tag_tank_speed_factor = 0.15
+					tooltip = sp_tag_tank_speed_factor_tt
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			add_to_variable = {
+				JAP_op_income = 4
+				tooltip = JAP_op_income_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_army_weapons_administration_headquarters
+		icon = GFX_goal_saga_JAP_army_weapons_administration_headquarters
+		x = 61
+		y = 11
+		cost = 5
+		prerequisite = {
+			focus = JAP_instill_the_spirit_of_bushido
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_IMPERIAL_INFLUENCE
+			FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.25
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_advanced_weapon_projects = yes
+			add_to_variable = {
+				JAP_advanced_weapons_production_speed_land_facility_factor = 0.1
+				tooltip = production_speed_land_facility_factor_tt
+			}
+			add_to_variable = {
+				JAP_advanced_weapons_sp_tag_tank_speed_factor = 0.05
+				tooltip = sp_tag_tank_speed_factor_tt
+			}
+			add_to_variable = {
+				JAP_advanced_weapons_sp_tag_artillery_speed_factor = 0.05
+				tooltip = sp_tag_artillery_speed_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			IF = {
+				limit = {
+					NOT = {
+						JAP_army_faction_is_at_least_influential = yes
+					}
+				}
+				custom_effect_tooltip = JAP_army_weapons_administration_headquarters_tt
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			ELSE_IF = {
+				limit = {
+					JAP_army_faction_is_at_least_influential = yes
+				}
+				IF = {
+					limit = {
+						534 = {
+							is_fully_controlled_by = ROOT
+							can_construct_building = land_facility
+						}
+					}
+					534 = {
+						add_building_construction = {
+							type = land_facility
+							level = 1
+							instant_build = yes
+							province = 10015
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				ELSE = {
+					random_core_state = {
+						limit = {
+							can_construct_building = land_facility
+							is_owned_and_controlled_by = ROOT
+						}
+						construct_building_in_random_province = {
+							land_facility = 1
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+			}
+			JAP_small_army_faction_gain = yes
+		}
+	}
+
+	focus = {
+		id = JAP_pivot_towards_defensive_measures
+		icon = GFX_goal_saga_JAP_pivot_towards_defensive_measures
+		x = 64
+		y = 11
+		cost = 5
+		prerequisite = {
+			focus = JAP_army_weapons_administration_headquarters
+			focus = JAP_jungle_adaptation
+			focus = JAP_sea_mountaineers
+		}
+		mutually_exclusive = {
+			focus = JAP_strenghten_the_supply_lines
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_dig_in_speed_factor = 0.1
+				tooltip = dig_in_speed_factor_tt
+			}
+			add_to_variable = {
+				JAP_army_max_dig_in = 2
+				tooltip = max_dig_in_tt
+			}
+			add_to_variable = {
+				JAP_army_supply_consumption_factor = -0.1
+				tooltip = supply_consumption_factor_tt
+			}
+			add_to_variable = {
+				JAP_army_army_defence_factor = 0.1
+				tooltip = army_defence_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_strenghten_the_supply_lines
+		icon = GFX_goal_saga_JAP_strenghten_the_supply_lines
+		x = 66
+		y = 11
+		cost = 5
+		prerequisite = {
+			focus = JAP_sea_mountaineers
+			focus = JAP_jungle_adaptation
+		}
+		mutually_exclusive = {
+			focus = JAP_pivot_towards_defensive_measures
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_supply_consumption_factor = -0.12
+				tooltip = supply_consumption_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_expand_the_irago_proving_ground
+		icon = GFX_goal_saga_JAP_expand_the_irago_proving_ground
+		x = 70
+		y = 11
+		cost = 5
+		prerequisite = {
+			focus = JAP_develop_sophisticated_artillery_equipment
+		}
+		prerequisite = {
+			focus = JAP_develop_lethal_infantry_equipment
+		}
+		available = {
+			JAP_army_faction_is_at_least_influential = yes
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_IMPERIAL_INFLUENCE
+		}
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.5
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_imperial_army = yes
+			custom_effect_tooltip = generic_skip_one_line_tt
+			IF = {
+				limit = {
+					has_dlc = "Gotterdammerung"
+				}
+				JAP_add_or_modify_advanced_weapon_projects = yes
+				add_to_variable = {
+					JAP_advanced_weapons_sp_tag_artillery_speed_factor = 0.1
+					tooltip = sp_tag_artillery_speed_factor_tt
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_small_army_faction_gain = yes
+			add_to_variable = {
+				JAP_op_income = 2
+				tooltip = JAP_op_income_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_divert_naval_guns_to_the_army
+		icon = GFX_goal_saga_JAP_divert_naval_guns_to_the_army
+		x = 61
+		y = 12
+		cost = 5
+		prerequisite = {
+			focus = JAP_army_weapons_administration_headquarters
+		}
+		available = {
+			JAP_army_faction_is_at_least_influential = yes
+		}
+		allow_branch = {
+			has_dlc = "No Step Back"
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = {
+			IF = {
+				limit = {
+					NOT = {
+						has_tech = railway_gun
+					}
+				}
+				set_technology = {
+					railway_gun = 1
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			JAP_mobilize_railway_guns = yes
+			custom_effect_tooltip = generic_skip_one_line_tt
+			IF = {
+				limit = {
+					has_dlc = "Gotterdammerung"
+				}
+				JAP_add_or_modify_advanced_weapon_projects = yes
+				add_to_variable = {
+					JAP_advanced_weapons_sp_tag_tank_speed_factor = 0.05
+					tooltip = sp_tag_tank_speed_factor_tt
+				}
+				add_to_variable = {
+					JAP_advanced_weapons_sp_tag_artillery_speed_factor = 0.05
+					tooltip = sp_tag_artillery_speed_factor_tt
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			JAP_service_army_small = yes
+		}
+	}
+
+	focus = {
+		id = JAP_combined_arms
+		icon = GFX_goal_saga_JAP_combined_arms
+		x = 65
+		y = 12
+		cost = 5
+		prerequisite = {
+			focus = JAP_strenghten_the_supply_lines
+			focus = JAP_pivot_towards_defensive_measures
+		}
+		available = {
+			has_completed_focus = JAP_improved_radio_communications
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			JAP_add_or_modify_imperial_army = yes
+			add_to_variable = {
+				JAP_army_air_superiority_bonus_in_combat = 0.1
+				tooltip = air_superiority_bonus_in_combat_tt
+			}
+			add_to_variable = {
+				JAP_army_coordination_bonus = 0.05
+				tooltip = coordination_bonus_tt
+			}
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				mio:JAP_nissan_organization = {
+					add_mio_size = 2
+					add_mio_funds_gain_factor = 0.05
+				}
+			}
+			JAP_service_middle = yes
+		}
+	}
+
+	focus = {
+		id = JAP_expand_hiratsuka_navy_arsenal
+		icon = GFX_goal_saga_JAP_expand_hiratsuka_navy_arsenal
+		x = 90
+		y = 0
+		cost = 5
 		ai_will_do = {
 			factor = 3
 		}
@@ -7291,9 +8053,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_expand_navy_technical_department
-		icon = GFX_focus_JAP_expand_navy_technical_department
-		x = 96
-		y = 2
+		icon = GFX_goal_saga_JAP_expand_navy_technical_department
+		x = 88
+		y = 1
 		cost = 5
 		prerequisite = {
 			focus = JAP_expand_hiratsuka_navy_arsenal
@@ -7367,9 +8129,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_prepare_the_southern_front
-		icon = GFX_focus_generic_naval_invasion
-		x = 100
-		y = 2
+		icon = GFX_goal_saga_JAP_prepare_the_southern_front
+		x = 92
+		y = 1
 		cost = 5
 		prerequisite = {
 			focus = JAP_expand_hiratsuka_navy_arsenal
@@ -7470,9 +8232,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_focus_on_aircraft_carriers
-		icon = GFX_focus_JAP_strengthen_the_kido_butai
-		x = 94
-		y = 3
+		icon = GFX_goal_saga_JAP_focus_on_aircraft_carriers
+		x = 87
+		y = 2
 		cost = 5
 		prerequisite = {
 			focus = JAP_expand_navy_technical_department
@@ -7535,9 +8297,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_balanced_naval_approach
-		icon = GFX_focus_JAP_balanced_naval_approach
-		x = 97
-		y = 3
+		icon = GFX_goal_saga_JAP_balanced_naval_approach
+		x = 90
+		y = 2
 		cost = 5
 		prerequisite = {
 			focus = JAP_expand_navy_technical_department
@@ -7616,9 +8378,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_sea_battleship_initiative
-		icon = GFX_focus_ETH_an_ethiopian_navy_in_exile
-		x = 100
-		y = 3
+		icon = GFX_goal_saga_JAP_sea_battleship_initiative
+		x = 93
+		y = 2
 		cost = 5
 		prerequisite = {
 			focus = JAP_expand_navy_technical_department
@@ -7680,10 +8442,32 @@ focus_tree = {
 	}
 
 	focus = {
+		id = JAP_saga_long_lance
+		icon = GFX_goal_saga_JAP_saga_long_lance
+		x = 96
+		y = 2
+		cost = 3
+		prerequisite = {
+			focus = JAP_prepare_the_southern_front
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			navy_experience = 25
+			add_ideas = JAP_saga_long_lance_idea
+			JAP_service_navy_small = yes
+		}
+	}
+
+	focus = {
 		id = JAP_yokosuka_naval_air_technical_arsenal
-		icon = GFX_goal_generic_navy_carrier
-		x = 92
-		y = 4
+		icon = GFX_goal_saga_JAP_yokosuka_naval_air_technical_arsenal
+		x = 85
+		y = 3
 		cost = 5
 		prerequisite = {
 			focus = JAP_focus_on_aircraft_carriers
@@ -7734,8 +8518,8 @@ focus_tree = {
 
 	focus = {
 		id = JAP_akizuki_class_destroyers
-		icon = GFX_focus_generic_destroyer
-		x = 97
+		icon = GFX_goal_saga_JAP_akizuki_class_destroyers
+		x = 90
 		y = 4
 		cost = 5
 		prerequisite = {
@@ -7829,9 +8613,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_sea_bigger_better_yamato
-		icon = GFX_focus_generic_navy_battleship2
-		x = 101
-		y = 4
+		icon = GFX_goal_saga_JAP_sea_bigger_better_yamato
+		x = 94
+		y = 3
 		cost = 5
 		prerequisite = {
 			focus = JAP_sea_battleship_initiative
@@ -7902,23 +8686,53 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+			JAP_service_navy_small = yes
+		}
+	}
+
+	focus = {
+		id = JAP_saga_the_tokyo_express
+		icon = GFX_goal_saga_JAP_saga_the_tokyo_express
+		x = 97
+		y = 3
+		cost = 3
+		prerequisite = {
+			focus = JAP_saga_long_lance
+		}
+		available = {
+			has_war_with = USA
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			navy_experience = 50
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 15
+			}
+			country_event = {
+				id = jap_saga.25
+				days = 2
+			}
 		}
 	}
 
 	focus = {
 		id = JAP_establish_the_mine_warfare_force
-		icon = GFX_focus_JAP_mine_warfare_force
-		x = 89
-		y = 5
+		icon = GFX_goal_saga_JAP_establish_the_mine_warfare_force
+		x = 84
+		y = 4
 		cost = 5
 		prerequisite = {
 			focus = JAP_yokosuka_naval_air_technical_arsenal
 		}
-		prerequisite = {
-			focus = JAP_improve_the_type_91_aerial_torpedo
-		}
 		available = {
 			has_tech = magnetic_detonator
+			has_completed_focus = JAP_improve_the_type_91_aerial_torpedo
 		}
 		ai_will_do = {
 			factor = 3
@@ -7945,9 +8759,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_form_the_kido_butai
-		icon = GFX_focus_SMB_blue_water_fleet
-		x = 94
-		y = 5
+		icon = GFX_goal_saga_JAP_form_the_kido_butai
+		x = 87
+		y = 4
 		cost = 5
 		prerequisite = {
 			focus = JAP_focus_on_aircraft_carriers
@@ -7980,14 +8794,15 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+			JAP_service_navy_small = yes
 		}
 	}
 
 	focus = {
 		id = JAP_sea_heavier_naval_guns
-		icon = GFX_focus_generic_battleship_guns
-		x = 99
-		y = 5
+		icon = GFX_goal_saga_JAP_sea_heavier_naval_guns
+		x = 92
+		y = 4
 		cost = 5
 		prerequisite = {
 			focus = JAP_balanced_naval_approach
@@ -8031,8 +8846,8 @@ focus_tree = {
 	focus = {
 		id = JAP_saga_the_band_on_the_yamato
 		icon = GFX_goal_saga_JAP_saga_the_band_on_the_yamato
-		x = 102
-		y = 5
+		x = 95
+		y = 4
 		cost = 3
 		prerequisite = {
 			focus = JAP_sea_battleship_initiative
@@ -8048,19 +8863,20 @@ focus_tree = {
 		}
 		completion_reward = {
 			navy_experience = 50
-			add_stability = 0.05
 			country_event = {
 				id = jap_saga.10
 				days = 2
 			}
+			add_command_power = 20
+			JAP_service_navy_small = yes
 		}
 	}
 
 	focus = {
 		id = JAP_naval_armaments_program
-		icon = GFX_focus_JAP_naval_armaments_program
-		x = 91
-		y = 6
+		icon = GFX_goal_saga_JAP_naval_armaments_program
+		x = 86
+		y = 5
 		cost = 5
 		prerequisite = {
 			focus = JAP_form_the_kido_butai
@@ -8345,14 +9161,15 @@ focus_tree = {
 					industrial_manufacturer = mio:JAP_kure_naval_arsenal_organization
 				}
 			}
+			JAP_service_navy_medium = yes
 		}
 	}
 
 	focus = {
 		id = JAP_assure_superior_naval_quality
-		icon = GFX_focus_JAP_assure_superior_naval_quality
-		x = 93
-		y = 6
+		icon = GFX_goal_saga_JAP_assure_superior_naval_quality
+		x = 88
+		y = 5
 		cost = 5
 		prerequisite = {
 			focus = JAP_form_the_kido_butai
@@ -8396,9 +9213,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_seek_strength_in_numbers
-		icon = GFX_focus_generic_large_navy
-		x = 95
-		y = 6
+		icon = GFX_goal_saga_JAP_seek_strength_in_numbers
+		x = 90
+		y = 5
 		cost = 5
 		prerequisite = {
 			focus = JAP_form_the_kido_butai
@@ -8435,10 +9252,10 @@ focus_tree = {
 
 	focus = {
 		id = JAP_nationalize_suzuka_naval_arsenal
-		icon = GFX_focus_POL_develop_polish_shipbuilding
-		x = 99
-		y = 6
-		cost = 7
+		icon = GFX_goal_saga_JAP_nationalize_suzuka_naval_arsenal
+		x = 93
+		y = 5
+		cost = 5
 		prerequisite = {
 			focus = JAP_form_the_kido_butai
 			focus = JAP_sea_heavier_naval_guns
@@ -8501,27 +9318,14 @@ focus_tree = {
 					}
 				}
 			}
-			JAP_add_or_modify_imperial_navy = yes
-			add_to_variable = {
-				JAP_navy_repair_speed_factor = 0.1
-				tooltip = repair_speed_factor_tt
-			}
-			add_to_variable = {
-				JAP_navy_refit_speed = 0.1
-				tooltip = refit_speed_tt
-			}
-			add_to_variable = {
-				JAP_navy_naval_ship_recovery_chance = 0.1
-				tooltip = naval_ship_recovery_chance_tt
-			}
 		}
 	}
 
 	focus = {
 		id = JAP_secure_the_sea_lanes
-		icon = GFX_goal_generic_navy_anti_submarine
-		x = 92
-		y = 7
+		icon = GFX_goal_saga_JAP_secure_the_sea_lanes
+		x = 87
+		y = 6
 		cost = 5
 		prerequisite = {
 			focus = JAP_naval_armaments_program
@@ -8550,9 +9354,9 @@ focus_tree = {
 
 	focus = {
 		id = JAP_fix_flawed_naval_designs
-		icon = GFX_focus_generic_navy_research_bonus
-		x = 95
-		y = 7
+		icon = GFX_goal_saga_JAP_fix_flawed_naval_designs
+		x = 90
+		y = 6
 		cost = 5
 		prerequisite = {
 			focus = JAP_naval_armaments_program
@@ -8576,18 +9380,148 @@ focus_tree = {
 	}
 
 	focus = {
-		id = JAP_f_go_nuclear_project
-		icon = GFX_focus_JAP_f_go_nuclear_project
-		x = 94
-		y = 8
+		id = JAP_nationalize_fujinagata_shipyards
+		icon = GFX_goal_saga_JAP_nationalize_fujinagata_shipyards
+		x = 93
+		y = 6
 		cost = 5
 		prerequisite = {
-			focus = JAP_naval_armaments_program
-			focus = JAP_assure_superior_naval_quality
-			focus = JAP_fix_flawed_naval_designs
+			focus = JAP_nationalize_suzuka_naval_arsenal
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = {
+			JAP_add_or_modify_imperial_navy = yes
+			add_to_variable = {
+				JAP_navy_repair_speed_factor = 0.1
+				tooltip = repair_speed_factor_tt
+			}
+			add_to_variable = {
+				JAP_navy_refit_speed = 0.1
+				tooltip = refit_speed_tt
+			}
+			add_to_variable = {
+				JAP_navy_naval_ship_recovery_chance = 0.1
+				tooltip = naval_ship_recovery_chance_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_saga_doctor_nishina
+		icon = GFX_goal_saga_JAP_saga_doctor_nishina
+		x = 89
+		y = 9
+		cost = 3
+		available = {
+			date > 1940.6.1
+			has_completed_focus = JAP_fund_the_riken_institute
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JAP_saga_doctor_nishina
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = JAP_ni_go_nuclear_project
+		icon = GFX_goal_saga_JAP_ni_go_nuclear_project
+		x = 87
+		y = 10
+		cost = 5
+		prerequisite = {
+			focus = JAP_saga_doctor_nishina
+		}
+		available = {
+			JAP_army_faction_is_at_least_influential = yes
+			OR = {
+				has_completed_focus = JAP_strenghten_the_supply_lines
+				has_completed_focus = JAP_pivot_towards_defensive_measures
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_RESEARCH
+		}
+		completion_reward = {
+			IF = {
+				limit = {
+					NOT = {
+						has_completed_focus = JAP_f_go_nuclear_project
+					}
+				}
+				add_tech_bonus = {
+					name = JAP_ni_go_nuclear_project
+					bonus = 0.25
+					uses = 1
+					category = nuclear
+				}
+				add_breakthrough_progress = {
+					specialization = specialization_nuclear
+					value = 0.15
+				}
+			}
+			ELSE = {
+				add_tech_bonus = {
+					name = JAP_ni_go_nuclear_project
+					bonus = 1
+					uses = 1
+					category = nuclear
+				}
+				add_breakthrough_progress = {
+					specialization = specialization_nuclear
+					value = 0.5
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP_add_or_modify_advanced_weapon_projects = yes
+			add_to_variable = {
+				JAP_advanced_weapons_sp_nuclear_bomb_speed_factor = 0.05
+				tooltip = sp_nuclear_bomb_speed_factor_tt
+			}
+		}
+	}
+
+	focus = {
+		id = JAP_f_go_nuclear_project
+		icon = GFX_goal_saga_JAP_f_go_nuclear_project
+		x = 91
+		y = 10
+		cost = 5
+		prerequisite = {
+			focus = JAP_saga_doctor_nishina
 		}
 		available = {
 			JAP_naval_faction_is_at_least_influential = yes
+			OR = {
+				has_completed_focus = JAP_naval_armaments_program
+				has_completed_focus = JAP_assure_superior_naval_quality
+				has_completed_focus = JAP_fix_flawed_naval_designs
+			}
 		}
 		ai_will_do = {
 			factor = 3
@@ -8643,15 +9577,15 @@ focus_tree = {
 
 	focus = {
 		id = JAP_combined_nuclear_research_efforts
-		icon = GFX_focus_wonderweapons
-		x = 60
+		icon = GFX_goal_saga_JAP_combined_nuclear_research_efforts
+		x = 89
 		y = 11
 		cost = 5
 		prerequisite = {
-			focus = JAP_f_go_nuclear_project
+			focus = JAP_ni_go_nuclear_project
 		}
 		prerequisite = {
-			focus = JAP_ni_go_nuclear_project
+			focus = JAP_f_go_nuclear_project
 		}
 		available = {
 			JAP_naval_faction_is_same_as_army = yes
@@ -8676,13 +9610,17 @@ focus_tree = {
 				JAP_advanced_weapons_production_speed_nuclear_reactor_factor = 0.15
 				tooltip = production_speed_nuclear_reactor_factor_tt
 			}
+			country_event = {
+				id = jap_saga.24
+				days = 1
+			}
 		}
 	}
 
 	focus = {
 		id = JAP_end_the_interservice_rivalry
-		icon = GFX_focus_JAP_end_the_interservice_rivalry
-		x = 60
+		icon = GFX_goal_saga_JAP_end_the_interservice_rivalry
+		x = 89
 		y = 12
 		cost = 5
 		prerequisite = {
@@ -8712,20 +9650,19 @@ focus_tree = {
 				id = jap_saga.16
 				days = 1
 			}
+			JAP_service_middle = yes
 		}
 	}
 
 	focus = {
-		id = JAP_saga_the_road_to_bataan
-		icon = GFX_goal_saga_JAP_saga_the_road_to_bataan
-		x = 62
-		y = 6
-		cost = 2
-		prerequisite = {
-			focus = JAP_strike_the_southern_road
-		}
+		id = JAP_saga_ramsay
+		icon = GFX_goal_saga_JAP_saga_ramsay
+		x = 97
+		y = 9
+		cost = 3
 		available = {
-			has_war_with = USA
+			date > 1936.9.1
+			has_completed_focus = JAP_form_cabinet_intelligence_bureau
 		}
 		ai_will_do = {
 			factor = 3
@@ -8734,45 +9671,28 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			custom_effect_tooltip = saga_the_road_to_bataan_tt
-			hidden_effect = {
-				327 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
-				623 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
-				624 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
+			add_political_power = 25
+			country_event = {
+				id = jap_saga.26
+				days = 2
 			}
-			army_experience = 15
+			add_tech_bonus = {
+				name = JAP_saga_ramsay
+				bonus = 0.5
+				uses = 1
+				category = encryption_tech
+			}
 		}
 	}
 
 	focus = {
-		id = JAP_saga_seventy_days_to_singapore
-		icon = GFX_goal_saga_JAP_saga_seventy_days_to_singapore
-		x = 64
-		y = 6
-		cost = 2
+		id = JAP_saga_the_nakano_school
+		icon = GFX_goal_saga_JAP_saga_the_nakano_school
+		x = 95
+		y = 10
+		cost = 3
 		prerequisite = {
-			focus = JAP_strike_the_southern_road
-		}
-		available = {
-			has_war_with = ENG
+			focus = JAP_saga_ramsay
 		}
 		ai_will_do = {
 			factor = 3
@@ -8781,42 +9701,18 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			custom_effect_tooltip = saga_seventy_days_to_singapore_tt
-			hidden_effect = {
-				724 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
-				336 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
-			}
-			army_experience = 15
+			add_ideas = JAP_saga_nakano_idea
 		}
 	}
 
 	focus = {
-		id = JAP_saga_the_parachutes_over_palembang
-		icon = GFX_goal_saga_JAP_saga_the_parachutes_over_palembang
-		x = 66
-		y = 6
-		cost = 2
+		id = JAP_saga_eastern_jewel
+		icon = GFX_goal_saga_JAP_saga_eastern_jewel
+		x = 98
+		y = 10
+		cost = 3
 		prerequisite = {
-			focus = JAP_strike_the_southern_road
-		}
-		available = {
-			OR = {
-				has_war_with = HOL
-				has_war_with = ENG
-				has_war_with = USA
-			}
+			focus = JAP_saga_ramsay
 		}
 		ai_will_do = {
 			factor = 3
@@ -8825,127 +9721,16 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			custom_effect_tooltip = saga_the_parachutes_over_palembang_tt
-			hidden_effect = {
-				672 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
+			if = {
+				limit = {
+					country_exists = MIN
 				}
-				335 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
-				334 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
-				333 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
+				MIN = {
+					add_manpower = 20000
+					army_experience = 25
 				}
 			}
-			army_experience = 15
-		}
-	}
-
-	focus = {
-		id = JAP_saga_the_road_to_mandalay
-		icon = GFX_goal_saga_JAP_saga_the_road_to_mandalay
-		x = 68
-		y = 6
-		cost = 2
-		prerequisite = {
-			focus = JAP_strike_the_southern_road
-		}
-		available = {
-			has_war_with = ENG
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			custom_effect_tooltip = saga_the_road_to_mandalay_tt
-			hidden_effect = {
-				288 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
-				640 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
-			}
-			army_experience = 15
-		}
-	}
-
-	focus = {
-		id = JAP_saga_hong_kong_by_christmas
-		icon = GFX_goal_saga_JAP_saga_hong_kong_by_christmas
-		x = 70
-		y = 6
-		cost = 2
-		prerequisite = {
-			focus = JAP_strike_the_southern_road
-		}
-		available = {
-			OR = {
-				has_war_with = ENG
-				has_war_with = USA
-			}
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			custom_effect_tooltip = saga_hong_kong_by_christmas_tt
-			hidden_effect = {
-				326 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
-				638 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
-				632 = {
-					add_dynamic_modifier = {
-						modifier = gpt_southern_operation
-						scope = JAP
-						days = 90
-					}
-				}
-			}
+			add_political_power = 25
 			army_experience = 15
 		}
 	}

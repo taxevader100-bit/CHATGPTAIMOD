@@ -1,0 +1,138 @@
+# The Duce and the King: moves of the balance, its start, and the weekly check.
+ITA_crown_start_balance = {
+	if = {
+		limit = { NOT = { has_power_balance = { id = ITA_crown_balance } } }
+		set_power_balance = {
+			id = ITA_crown_balance
+			left_side = ITA_crown_king_side
+			right_side = ITA_crown_duce_side
+			set_default = yes
+		}
+	}
+}
+ITA_duce_small = {
+	if = {
+		limit = { has_power_balance = { id = ITA_crown_balance } }
+		add_power_balance_value = {
+			id = ITA_crown_balance
+			value = 0.05
+			tooltip_side = ITA_crown_duce_side
+		}
+	}
+}
+ITA_duce_medium = {
+	if = {
+		limit = { has_power_balance = { id = ITA_crown_balance } }
+		add_power_balance_value = {
+			id = ITA_crown_balance
+			value = 0.10
+			tooltip_side = ITA_crown_duce_side
+		}
+	}
+}
+ITA_crown_small = {
+	if = {
+		limit = { has_power_balance = { id = ITA_crown_balance } }
+		add_power_balance_value = {
+			id = ITA_crown_balance
+			value = -0.05
+			tooltip_side = ITA_crown_king_side
+		}
+	}
+}
+ITA_crown_medium = {
+	if = {
+		limit = { has_power_balance = { id = ITA_crown_balance } }
+		add_power_balance_value = {
+			id = ITA_crown_balance
+			value = -0.10
+			tooltip_side = ITA_crown_king_side
+		}
+	}
+}
+# Fires every week for Italy. Each place counts once.
+ITA_crown_weekly = {
+	ITA_crown_start_balance = yes
+	if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_won_alexandria }
+			447 = { controller = { OR = { tag = ITA is_in_faction_with = ITA } } }
+		}
+		set_country_flag = ITA_crown_won_alexandria
+		ITA_duce_small = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_won_athens }
+			47 = { controller = { OR = { tag = ITA is_in_faction_with = ITA } } }
+		}
+		set_country_flag = ITA_crown_won_athens
+		ITA_duce_small = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_lost_benghazi }
+			450 = { controller = { has_war_with = ITA } }
+		}
+		set_country_flag = ITA_crown_lost_benghazi
+		ITA_crown_small = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_lost_tripoli }
+			448 = { controller = { has_war_with = ITA } }
+		}
+		set_country_flag = ITA_crown_lost_tripoli
+		ITA_crown_medium = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_lost_sicily }
+			115 = { controller = { has_war_with = ITA } }
+		}
+		set_country_flag = ITA_crown_lost_sicily
+		ITA_crown_medium = yes
+		ITA_crown_medium = yes
+	}
+	if = {
+		limit = {
+			date > 1943.7.20
+			has_war = yes
+			has_capitulated = no
+			NOT = { has_country_flag = ITA_crown_grand_council_met }
+			is_power_balance_in_range = { id = ITA_crown_balance range = ITA_crown_king_far_range }
+		}
+		set_country_flag = ITA_crown_grand_council_met
+		country_event = ita_crown.1
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { has_country_flag = ITA_crown_audience_done }
+		}
+		ITA_crown_ai_audience = yes
+	}
+}
+# The computer's audience: same rhythm, no window. It leans back from its own extreme until the war goes wrong.
+ITA_crown_ai_audience = {
+	set_country_flag = { flag = ITA_crown_audience_done value = 1 days = 120 }
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = ITA_crown_lost_tripoli
+				has_country_flag = ITA_crown_lost_sicily
+			}
+		}
+		add_command_power = 15
+		ITA_crown_medium = yes
+	}
+	else_if = {
+		limit = { power_balance_value = { id = ITA_crown_balance value > 0.29 } }
+		army_experience = 10
+		ITA_crown_small = yes
+	}
+	else = {
+		add_political_power = 25
+		ITA_duce_small = yes
+	}
+}

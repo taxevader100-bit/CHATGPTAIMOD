@@ -605,7 +605,7 @@ ITA_balcony = {
 		fire_only_once = no
 		ai_will_do = { factor = 10 }
 		modifier = {
-			stability_factor = 0.05
+			production_factory_efficiency_gain_factor = 0.05
 		}
 	}
 	ITA_balcony_opera_for_the_troops = {
@@ -641,38 +641,50 @@ ITA_balcony = {
 	}
 }
 
-ITA_parlor_games = {
-	ITA_mg_play_miglia = {
-		icon = generic_civil_support
+ITA_crown_category = {
+	ITA_crown_go = {
+		icon = generic_political_discourse
 		allowed = { original_tag = ITA }
 		visible = {
 			is_ai = no
+			has_power_balance = { id = ITA_crown_balance }
 		}
-		available = { NOT = { check_variable = { ITA_mg_open > 0 } } }
+		available = {
+			NOT = { has_country_flag = ITA_crown_audience_done }
+			NOT = { check_variable = { ITA_crown_open > 0 } }
+		}
 		cost = 0
 		fire_only_once = no
-		days_re_enable = 180
+		days_re_enable = 0
 		ai_will_do = { factor = 0 }
 		complete_effect = {
-			custom_effect_tooltip = ITA_mg_start_tt
-			hidden_effect = { ITA_mg_miglia_start = yes }
+			custom_effect_tooltip = ITA_crown_open_tt
+			hidden_effect = { ITA_crown_audience_start = yes }
 		}
 	}
-	ITA_mg_play_raid = {
+}
+
+ITA_crown_decima_category = {
+	ITA_crown_raid_go = {
 		icon = generic_operation
 		allowed = { original_tag = ITA }
 		visible = {
 			is_ai = no
 			has_completed_focus = ITA_decima_flottiglia_mas
 		}
-		available = { NOT = { check_variable = { ITA_mg_open > 0 } } }
+		available = {
+			has_war_with = ENG
+			447 = { controller = { has_war_with = ITA } }
+			NOT = { has_country_flag = ITA_crown_raid_done }
+			NOT = { check_variable = { ITA_crown_open > 0 } }
+		}
 		cost = 0
 		fire_only_once = no
-		days_re_enable = 180
+		days_re_enable = 0
 		ai_will_do = { factor = 0 }
 		complete_effect = {
-			custom_effect_tooltip = ITA_mg_start_tt
-			hidden_effect = { ITA_mg_raid_start = yes }
+			custom_effect_tooltip = ITA_crown_raid_open_tt
+			hidden_effect = { ITA_crown_raid_start = yes }
 		}
 	}
 }

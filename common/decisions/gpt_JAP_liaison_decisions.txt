@@ -1,0 +1,22 @@
+JAP_service_balance_category = {
+	JAP_mg_play_liaison = {
+		icon = generic_political_discourse
+		allowed = { original_tag = JAP }
+		visible = { tag = JAP is_ai = no }
+		available = {
+			NOT = { check_variable = { JAP_mg_open > 0 } }
+			custom_trigger_tooltip = {
+				tooltip = JAP_mg_liaison_wait_tt
+				NOT = { has_country_flag = JAP_lc_sat }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = JAP_mg_liaison_open_tt
+			hidden_effect = { JAP_mg_liaison_open = yes }
+		}
+	}
+}

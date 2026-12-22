@@ -975,6 +975,7 @@ JAP_small_army_faction_gain = {
 		}
 		add_to_variable = { JAP_army_faction_influence_level = JAP_small_influence_point }
 	}
+	JAP_service_army_small = yes
 }
 
 JAP_big_army_faction_gain = {
@@ -1022,6 +1023,7 @@ JAP_big_army_faction_gain = {
 		}
 		add_to_variable = { JAP_army_faction_influence_level = JAP_big_influence_point }
 	}
+	JAP_service_army_medium = yes
 }
 
 JAP_small_army_faction_loss = {
@@ -1081,6 +1083,7 @@ JAP_small_army_faction_loss = {
 		}
 		subtract_from_variable = { JAP_army_faction_influence_level = JAP_small_influence_point }
 	}
+	JAP_service_navy_small = yes
 }
 
 JAP_big_army_faction_loss = {
@@ -1145,6 +1148,7 @@ JAP_big_army_faction_loss = {
 		custom_effect_tooltip = JAP_small_army_faction_loss_tt
 		subtract_from_variable = { JAP_army_faction_influence_level = JAP_small_influence_point }
 	}
+	JAP_service_navy_medium = yes
 }
 
 JAP_small_naval_faction_gain = {
@@ -1201,6 +1205,7 @@ JAP_small_naval_faction_gain = {
 		}
 		add_to_variable = { JAP_naval_faction_influence_level = JAP_small_influence_point }
 	}
+	JAP_service_navy_small = yes
 }
 
 JAP_big_naval_faction_gain = {
@@ -1248,6 +1253,7 @@ JAP_big_naval_faction_gain = {
 		}
 		add_to_variable = { JAP_naval_faction_influence_level = JAP_big_influence_point }
 	}
+	JAP_service_navy_medium = yes
 }
 
 JAP_small_naval_faction_loss = {
@@ -1309,6 +1315,7 @@ JAP_small_naval_faction_loss = {
 		}
 		subtract_from_variable = { JAP_naval_faction_influence_level = JAP_small_influence_point }
 	}
+	JAP_service_army_small = yes
 }
 
 JAP_big_naval_faction_loss = {
@@ -1376,6 +1383,7 @@ JAP_big_naval_faction_loss = {
 		custom_effect_tooltip = JAP_small_naval_faction_loss_tt
 		subtract_from_variable = { JAP_naval_faction_influence_level = JAP_small_influence_point }
 	}
+	JAP_service_army_medium = yes
 }
 
 JAP_small_zaibatsu_faction_gain = {
@@ -1962,6 +1970,7 @@ JAP_small_naval_gain_and_small_army_loss = {
 			subtract_from_variable = { JAP_army_faction_influence_level = JAP_small_influence_point }
 			
 			JAP_naval_faction_goes_up_and_army_goes_down = yes
+			JAP_service_navy_small = yes
 			#log = "Navy Goes up, Army goes Down"
 		}
 	}

@@ -1,687 +1,401 @@
-# ITA mini games. Every button calls one of these.
-ITA_mg_miglia_start = {
-	set_variable = {
-		ITA_mm_car = 6
-	}
-	set_variable = {
-		ITA_mm_done = 0
-	}
-	set_variable = {
-		ITA_mm_gap = -16
-	}
-	set_variable = {
-		ITA_mm_lights = 0
-	}
-	set_variable = {
-		ITA_mm_over = 0
-	}
-	set_variable = {
-		ITA_mm_msg = 0
-	}
-	set_variable = {
-		ITA_mg_open = 1
-	}
-	add_to_variable = {
-		ITA_mg_tick = 1
-	}
-}
-ITA_mg_miglia_push = {
-	random_list = {
-		40 = {
-			add_to_variable = {
-				ITA_mm_gap = 6
-			}
-			add_to_variable = {
-				ITA_mm_car = -1
-			}
-			set_variable = {
-				ITA_mm_msg = 1
-			}
-		}
-		28 = {
-			add_to_variable = {
-				ITA_mm_gap = 8
-			}
-			add_to_variable = {
-				ITA_mm_car = -2
-			}
-			set_variable = {
-				ITA_mm_msg = 2
-			}
-		}
-		32 = {
-			add_to_variable = {
-				ITA_mm_gap = 2
-			}
-			add_to_variable = {
-				ITA_mm_car = -3
-			}
-			set_variable = {
-				ITA_mm_msg = 3
-			}
-		}
-	}
-	add_to_variable = {
-		ITA_mm_done = 1
-	}
+# The Audience and the operation against Alexandria. Every button of the two windows calls one of these.
+ITA_crown_audience_start = {
 	if = {
 		limit = {
-			check_variable = {
-				ITA_mm_car < 1
-			}
+			NOT = { has_country_flag = ITA_crown_matter_visitors_done }
+			date > 1943.1.1 has_war_with = ENG
 		}
-		set_variable = {
-			ITA_mm_car = 0
-		}
-		set_variable = {
-			ITA_mm_over = 3
-		}
-		ITA_mg_lose = yes
+		set_variable = { ITA_crown_matter = 10 }
 	}
 	else_if = {
 		limit = {
-			check_variable = {
-				ITA_mm_done > 5
-			}
+			NOT = { has_country_flag = ITA_crown_matter_badnews_done }
+			OR = { has_country_flag = ITA_crown_lost_benghazi has_country_flag = ITA_crown_lost_tripoli has_country_flag = ITA_crown_lost_sicily }
 		}
+		set_variable = { ITA_crown_matter = 9 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_matter_greece_done }
+			has_war_with = GRE
+		}
+		set_variable = { ITA_crown_matter = 7 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_matter_command_done }
+			has_war_with = ENG
+		}
+		set_variable = { ITA_crown_matter = 6 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_matter_stamp_done }
+			date > 1941.1.1 has_war_with = ENG is_in_faction_with = GER
+		}
+		set_variable = { ITA_crown_matter = 8 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_matter_notready_done }
+			GER = { has_war_with = ENG } NOT = { has_war_with = ENG }
+		}
+		set_variable = { ITA_crown_matter = 5 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_matter_albania_done }
+			controls_state = 44
+		}
+		set_variable = { ITA_crown_matter = 4 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_matter_marshal_done }
+			date > 1938.3.30
+		}
+		set_variable = { ITA_crown_matter = 3 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_matter_goose_done }
+			date > 1938.1.31
+		}
+		set_variable = { ITA_crown_matter = 2 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = ITA_crown_matter_oath_done }
+			always = yes
+		}
+		set_variable = { ITA_crown_matter = 1 }
+	}
+	else_if = {
+		limit = { check_variable = { ITA_crown_turn = 0 } }
+		set_variable = { ITA_crown_matter = 11 }
+	}
+	else_if = {
+		limit = { check_variable = { ITA_crown_turn = 1 } }
+		set_variable = { ITA_crown_matter = 12 }
+	}
+	else = {
+		set_variable = { ITA_crown_matter = 13 }
+	}
+	set_variable = { ITA_crown_answer = 0 }
+	set_variable = { ITA_crown_open = 1 }
+}
+ITA_crown_answer_1 = {
+	if = {
+		limit = { check_variable = { ITA_crown_open = 1 } check_variable = { ITA_crown_answer = 0 } NOT = { has_country_flag = ITA_crown_audience_done } }
 		if = {
-			limit = {
-				check_variable = {
-					ITA_mm_gap > 0
-				}
-			}
-			set_variable = {
-				ITA_mm_over = 1
-			}
-			ITA_mg_miglia_win = yes
+			limit = { check_variable = { ITA_crown_matter = 1 } }
+			add_timed_idea = { idea = ITA_crown_oath_idea days = 120 }
+			ITA_crown_medium = yes
 		}
-		else = {
-			set_variable = {
-				ITA_mm_over = 2
-			}
-			ITA_mg_lose = yes
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 2 } }
+			add_timed_idea = { idea = ITA_crown_step_idea days = 120 }
+			ITA_duce_medium = yes
 		}
-	}
-	add_to_variable = {
-		ITA_mg_tick = 1
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 3 } }
+			add_command_power = 15
+			ITA_duce_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 4 } }
+			add_timed_idea = { idea = ITA_crown_cara_idea days = 120 }
+			ITA_crown_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 5 } }
+			add_timed_idea = { idea = ITA_crown_boots_idea days = 120 }
+			ITA_crown_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 6 } }
+			add_timed_idea = { idea = ITA_crown_command_idea days = 120 }
+			ITA_duce_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 7 } }
+			add_timed_idea = { idea = ITA_crown_boots_idea days = 120 }
+			ITA_crown_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 8 } }
+			add_timed_idea = { idea = ITA_crown_stamp_idea days = 120 }
+			ITA_duce_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 9 } }
+			add_timed_idea = { idea = ITA_crown_names_idea days = 120 }
+			ITA_duce_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 10 } }
+			add_political_power = 25
+			ITA_duce_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 11 } }
+			add_timed_idea = { idea = ITA_crown_names_idea days = 120 }
+			ITA_crown_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 12 } }
+			add_timed_idea = { idea = ITA_crown_nurses_idea days = 120 }
+			ITA_crown_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 13 } }
+			add_timed_idea = { idea = ITA_crown_corpus_idea days = 120 }
+			ITA_crown_medium = yes
+		}
+		set_variable = { ITA_crown_answer = 1 }
+		ITA_crown_audience_end = yes
 	}
 }
-ITA_mg_miglia_steady = {
-	random_list = {
-		50 = {
-			add_to_variable = {
-				ITA_mm_gap = 2
-			}
-			set_variable = {
-				ITA_mm_msg = 4
-			}
-		}
-		30 = {
-			add_to_variable = {
-				ITA_mm_gap = 3
-			}
-			add_to_variable = {
-				ITA_mm_car = -1
-			}
-			set_variable = {
-				ITA_mm_msg = 5
-			}
-		}
-		20 = {
-			add_to_variable = {
-				ITA_mm_gap = -1
-			}
-			set_variable = {
-				ITA_mm_msg = 6
-			}
-		}
-	}
-	add_to_variable = {
-		ITA_mm_done = 1
-	}
+ITA_crown_answer_2 = {
 	if = {
-		limit = {
-			check_variable = {
-				ITA_mm_car < 1
-			}
-		}
-		set_variable = {
-			ITA_mm_car = 0
-		}
-		set_variable = {
-			ITA_mm_over = 3
-		}
-		ITA_mg_lose = yes
-	}
-	else_if = {
-		limit = {
-			check_variable = {
-				ITA_mm_done > 5
-			}
-		}
+		limit = { check_variable = { ITA_crown_open = 1 } check_variable = { ITA_crown_answer = 0 } NOT = { has_country_flag = ITA_crown_audience_done } }
 		if = {
-			limit = {
-				check_variable = {
-					ITA_mm_gap > 0
-				}
-			}
-			set_variable = {
-				ITA_mm_over = 1
-			}
-			ITA_mg_miglia_win = yes
+			limit = { check_variable = { ITA_crown_matter = 1 } }
+			add_timed_idea = { idea = ITA_crown_militia_idea days = 120 }
+			ITA_duce_medium = yes
 		}
-		else = {
-			set_variable = {
-				ITA_mm_over = 2
-			}
-			ITA_mg_lose = yes
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 2 } }
+			army_experience = 10
+			ITA_crown_small = yes
 		}
-	}
-	add_to_variable = {
-		ITA_mg_tick = 1
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 3 } }
+			add_timed_idea = { idea = ITA_crown_staff_idea days = 120 }
+			ITA_crown_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 4 } }
+			add_political_power = 25
+			ITA_duce_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 5 } }
+			add_timed_idea = { idea = ITA_crown_guns_idea days = 120 }
+			ITA_duce_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 6 } }
+			add_timed_idea = { idea = ITA_crown_staff_idea days = 120 }
+			ITA_crown_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 7 } }
+			add_command_power = 15
+			ITA_duce_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 8 } }
+			add_political_power = 25
+			ITA_crown_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 9 } }
+			add_timed_idea = { idea = ITA_crown_staff_idea days = 120 }
+			ITA_crown_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 10 } }
+			add_timed_idea = { idea = ITA_crown_oath_idea days = 120 }
+			ITA_crown_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 11 } }
+			add_political_power = 25
+			ITA_duce_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 12 } }
+			add_political_power = 25
+			ITA_duce_medium = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 13 } }
+			add_command_power = 15
+			ITA_duce_medium = yes
+		}
+		set_variable = { ITA_crown_answer = 2 }
+		ITA_crown_audience_end = yes
 	}
 }
-ITA_mg_miglia_pit = {
-	add_to_variable = {
-		ITA_mm_gap = -2
-	}
-	add_to_variable = {
-		ITA_mm_car = 3
-	}
+ITA_crown_answer_3 = {
 	if = {
-		limit = {
-			check_variable = {
-				ITA_mm_car > 6
-			}
-		}
-		set_variable = {
-			ITA_mm_car = 6
-		}
-	}
-	set_variable = {
-		ITA_mm_msg = 7
-	}
-	add_to_variable = {
-		ITA_mm_done = 1
-	}
-	if = {
-		limit = {
-			check_variable = {
-				ITA_mm_car < 1
-			}
-		}
-		set_variable = {
-			ITA_mm_car = 0
-		}
-		set_variable = {
-			ITA_mm_over = 3
-		}
-		ITA_mg_lose = yes
-	}
-	else_if = {
-		limit = {
-			check_variable = {
-				ITA_mm_done > 5
-			}
-		}
+		limit = { check_variable = { ITA_crown_open = 1 } check_variable = { ITA_crown_answer = 0 } NOT = { has_country_flag = ITA_crown_audience_done } }
 		if = {
-			limit = {
-				check_variable = {
-					ITA_mm_gap > 0
-				}
-			}
-			set_variable = {
-				ITA_mm_over = 1
-			}
-			ITA_mg_miglia_win = yes
+			limit = { check_variable = { ITA_crown_matter = 1 } }
+			add_political_power = 25
+			ITA_crown_small = yes
 		}
-		else = {
-			set_variable = {
-				ITA_mm_over = 2
-			}
-			ITA_mg_lose = yes
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 2 } }
+			add_timed_idea = { idea = ITA_crown_boots_idea days = 120 }
+			ITA_crown_medium = yes
 		}
-	}
-	add_to_variable = {
-		ITA_mg_tick = 1
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 3 } }
+			add_political_power = 25
+			ITA_duce_small = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 4 } }
+			add_manpower = 5000
+			ITA_crown_small = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 5 } }
+			army_experience = 10
+			ITA_crown_small = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 6 } }
+			add_timed_idea = { idea = ITA_crown_navy_idea days = 120 }
+			ITA_crown_small = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 7 } }
+			army_experience = 10
+			ITA_crown_small = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 9 } }
+			add_timed_idea = { idea = ITA_crown_cara_idea days = 120 }
+			ITA_crown_small = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 10 } }
+			add_command_power = 15
+			ITA_crown_small = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 11 } }
+			army_experience = 10
+			ITA_crown_small = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 12 } }
+			navy_experience = 10
+			ITA_crown_small = yes
+		}
+		else_if = {
+			limit = { check_variable = { ITA_crown_matter = 13 } }
+			add_political_power = 25
+			ITA_crown_small = yes
+		}
+		set_variable = { ITA_crown_answer = 3 }
+		ITA_crown_audience_end = yes
 	}
 }
-ITA_mg_miglia_dark = {
-	set_variable = {
-		ITA_mm_lights = 1
-	}
-	random_list = {
-		60 = {
-			add_to_variable = {
-				ITA_mm_gap = 11
-			}
-			set_variable = {
-				ITA_mm_msg = 8
-			}
-		}
-		40 = {
-			add_to_variable = {
-				ITA_mm_gap = 1
-			}
-			add_to_variable = {
-				ITA_mm_car = -3
-			}
-			set_variable = {
-				ITA_mm_msg = 9
-			}
-		}
-	}
-	add_to_variable = {
-		ITA_mm_done = 1
-	}
+# Marks the matter as settled and starts the 120 days.
+ITA_crown_audience_end = {
+	set_country_flag = { flag = ITA_crown_audience_done value = 1 days = 120 }
 	if = {
-		limit = {
-			check_variable = {
-				ITA_mm_car < 1
-			}
-		}
-		set_variable = {
-			ITA_mm_car = 0
-		}
-		set_variable = {
-			ITA_mm_over = 3
-		}
-		ITA_mg_lose = yes
+		limit = { check_variable = { ITA_crown_matter = 1 } }
+		set_country_flag = ITA_crown_matter_oath_done
 	}
 	else_if = {
-		limit = {
-			check_variable = {
-				ITA_mm_done > 5
-			}
-		}
-		if = {
-			limit = {
-				check_variable = {
-					ITA_mm_gap > 0
-				}
-			}
-			set_variable = {
-				ITA_mm_over = 1
-			}
-			ITA_mg_miglia_win = yes
-		}
-		else = {
-			set_variable = {
-				ITA_mm_over = 2
-			}
-			ITA_mg_lose = yes
-		}
-	}
-	add_to_variable = {
-		ITA_mg_tick = 1
-	}
-}
-ITA_mg_raid_new_water = {
-	set_variable = {
-		ITA_rd_heard = 0
-	}
-	random_list = {
-		1 = {
-			set_variable = {
-				ITA_rd_patrol = 1
-			}
-			set_variable = {
-				ITA_rd_net = 2
-			}
-		}
-		1 = {
-			set_variable = {
-				ITA_rd_patrol = 1
-			}
-			set_variable = {
-				ITA_rd_net = 3
-			}
-		}
-		1 = {
-			set_variable = {
-				ITA_rd_patrol = 2
-			}
-			set_variable = {
-				ITA_rd_net = 1
-			}
-		}
-		1 = {
-			set_variable = {
-				ITA_rd_patrol = 2
-			}
-			set_variable = {
-				ITA_rd_net = 3
-			}
-		}
-		1 = {
-			set_variable = {
-				ITA_rd_patrol = 3
-			}
-			set_variable = {
-				ITA_rd_net = 1
-			}
-		}
-		1 = {
-			set_variable = {
-				ITA_rd_patrol = 3
-			}
-			set_variable = {
-				ITA_rd_net = 2
-			}
-		}
-	}
-}
-ITA_mg_raid_start = {
-	set_variable = {
-		ITA_rd_air = 13
-	}
-	set_variable = {
-		ITA_rd_alarm = 0
-	}
-	set_variable = {
-		ITA_rd_step = 0
-	}
-	set_variable = {
-		ITA_rd_over = 0
-	}
-	set_variable = {
-		ITA_rd_msg = 0
-	}
-	ITA_mg_raid_new_water = yes
-	set_variable = {
-		ITA_mg_open = 2
-	}
-	add_to_variable = {
-		ITA_mg_tick = 1
-	}
-}
-ITA_mg_raid_left = {
-	add_to_variable = {
-		ITA_rd_step = 1
-	}
-	add_to_variable = {
-		ITA_rd_air = -1
-	}
-	if = {
-		limit = {
-			check_variable = {
-				ITA_rd_patrol = 1
-			}
-		}
-		add_to_variable = {
-			ITA_rd_alarm = 1
-		}
-		set_variable = {
-			ITA_rd_msg = 1
-		}
+		limit = { check_variable = { ITA_crown_matter = 2 } }
+		set_country_flag = ITA_crown_matter_goose_done
 	}
 	else_if = {
-		limit = {
-			check_variable = {
-				ITA_rd_net = 1
-			}
-		}
-		add_to_variable = {
-			ITA_rd_air = -1
-		}
-		set_variable = {
-			ITA_rd_msg = 2
-		}
+		limit = { check_variable = { ITA_crown_matter = 3 } }
+		set_country_flag = ITA_crown_matter_marshal_done
+	}
+	else_if = {
+		limit = { check_variable = { ITA_crown_matter = 4 } }
+		set_country_flag = ITA_crown_matter_albania_done
+	}
+	else_if = {
+		limit = { check_variable = { ITA_crown_matter = 5 } }
+		set_country_flag = ITA_crown_matter_notready_done
+	}
+	else_if = {
+		limit = { check_variable = { ITA_crown_matter = 6 } }
+		set_country_flag = ITA_crown_matter_command_done
+	}
+	else_if = {
+		limit = { check_variable = { ITA_crown_matter = 7 } }
+		set_country_flag = ITA_crown_matter_greece_done
+	}
+	else_if = {
+		limit = { check_variable = { ITA_crown_matter = 8 } }
+		set_country_flag = ITA_crown_matter_stamp_done
+	}
+	else_if = {
+		limit = { check_variable = { ITA_crown_matter = 9 } }
+		set_country_flag = ITA_crown_matter_badnews_done
+	}
+	else_if = {
+		limit = { check_variable = { ITA_crown_matter = 10 } }
+		set_country_flag = ITA_crown_matter_visitors_done
+	}
+	else_if = {
+		limit = { check_variable = { ITA_crown_turn > 1 } }
+		set_variable = { ITA_crown_turn = 0 }
 	}
 	else = {
-		set_variable = {
-			ITA_rd_msg = 3
-		}
+		add_to_variable = { ITA_crown_turn = 1 }
 	}
+}
+ITA_crown_close = {
+	set_variable = { ITA_crown_open = 0 }
+}
+ITA_crown_raid_start = {
+	set_variable = { ITA_crown_raid_result = 0 }
+	set_variable = { ITA_crown_open = 2 }
+}
+ITA_crown_raid_plan_1 = {
 	if = {
-		limit = {
-			check_variable = {
-				ITA_rd_alarm > 1
-			}
+		limit = { check_variable = { ITA_crown_open = 2 } check_variable = { ITA_crown_raid_result = 0 } NOT = { has_country_flag = ITA_crown_raid_done } has_political_power > 14.9 }
+		add_political_power = -15
+		random_list = {
+			40 = { ITA_crown_raid_win = yes }
+			60 = { ITA_crown_raid_lose = yes }
 		}
-		set_variable = {
-			ITA_rd_over = 2
-		}
-		ITA_mg_lose = yes
-	}
-	else_if = {
-		limit = {
-			check_variable = {
-				ITA_rd_air < 1
-			}
-		}
-		set_variable = {
-			ITA_rd_air = 0
-		}
-		set_variable = {
-			ITA_rd_over = 3
-		}
-		ITA_mg_lose = yes
-	}
-	else_if = {
-		limit = {
-			check_variable = {
-				ITA_rd_step > 5
-			}
-		}
-		set_variable = {
-			ITA_rd_over = 1
-		}
-		ITA_mg_raid_win = yes
-	}
-	else = {
-		ITA_mg_raid_new_water = yes
-	}
-	add_to_variable = {
-		ITA_mg_tick = 1
+		set_country_flag = { flag = ITA_crown_raid_done value = 1 days = 180 }
 	}
 }
-ITA_mg_raid_mid = {
-	add_to_variable = {
-		ITA_rd_step = 1
-	}
-	add_to_variable = {
-		ITA_rd_air = -1
-	}
+ITA_crown_raid_plan_2 = {
 	if = {
-		limit = {
-			check_variable = {
-				ITA_rd_patrol = 2
-			}
+		limit = { check_variable = { ITA_crown_open = 2 } check_variable = { ITA_crown_raid_result = 0 } NOT = { has_country_flag = ITA_crown_raid_done } has_political_power > 14.9 command_power > 9.9 }
+		add_political_power = -15
+		add_command_power = -10
+		random_list = {
+			55 = { ITA_crown_raid_win = yes }
+			45 = { ITA_crown_raid_lose = yes }
 		}
-		add_to_variable = {
-			ITA_rd_alarm = 1
-		}
-		set_variable = {
-			ITA_rd_msg = 1
-		}
+		set_country_flag = { flag = ITA_crown_raid_done value = 1 days = 180 }
 	}
-	else_if = {
-		limit = {
-			check_variable = {
-				ITA_rd_net = 2
-			}
-		}
-		add_to_variable = {
-			ITA_rd_air = -1
-		}
-		set_variable = {
-			ITA_rd_msg = 2
-		}
-	}
-	else = {
-		set_variable = {
-			ITA_rd_msg = 3
-		}
-	}
+}
+ITA_crown_raid_plan_3 = {
 	if = {
-		limit = {
-			check_variable = {
-				ITA_rd_alarm > 1
-			}
+		limit = { check_variable = { ITA_crown_open = 2 } check_variable = { ITA_crown_raid_result = 0 } NOT = { has_country_flag = ITA_crown_raid_done } has_political_power > 14.9 command_power > 9.9 has_navy_experience > 9.9 }
+		add_political_power = -15
+		add_command_power = -10
+		navy_experience = -10
+		random_list = {
+			70 = { ITA_crown_raid_win = yes }
+			30 = { ITA_crown_raid_lose = yes }
 		}
-		set_variable = {
-			ITA_rd_over = 2
-		}
-		ITA_mg_lose = yes
-	}
-	else_if = {
-		limit = {
-			check_variable = {
-				ITA_rd_air < 1
-			}
-		}
-		set_variable = {
-			ITA_rd_air = 0
-		}
-		set_variable = {
-			ITA_rd_over = 3
-		}
-		ITA_mg_lose = yes
-	}
-	else_if = {
-		limit = {
-			check_variable = {
-				ITA_rd_step > 5
-			}
-		}
-		set_variable = {
-			ITA_rd_over = 1
-		}
-		ITA_mg_raid_win = yes
-	}
-	else = {
-		ITA_mg_raid_new_water = yes
-	}
-	add_to_variable = {
-		ITA_mg_tick = 1
+		set_country_flag = { flag = ITA_crown_raid_done value = 1 days = 180 }
 	}
 }
-ITA_mg_raid_right = {
-	add_to_variable = {
-		ITA_rd_step = 1
-	}
-	add_to_variable = {
-		ITA_rd_air = -1
-	}
-	if = {
-		limit = {
-			check_variable = {
-				ITA_rd_patrol = 3
-			}
-		}
-		add_to_variable = {
-			ITA_rd_alarm = 1
-		}
-		set_variable = {
-			ITA_rd_msg = 1
-		}
-	}
-	else_if = {
-		limit = {
-			check_variable = {
-				ITA_rd_net = 3
-			}
-		}
-		add_to_variable = {
-			ITA_rd_air = -1
-		}
-		set_variable = {
-			ITA_rd_msg = 2
-		}
-	}
-	else = {
-		set_variable = {
-			ITA_rd_msg = 3
-		}
-	}
-	if = {
-		limit = {
-			check_variable = {
-				ITA_rd_alarm > 1
-			}
-		}
-		set_variable = {
-			ITA_rd_over = 2
-		}
-		ITA_mg_lose = yes
-	}
-	else_if = {
-		limit = {
-			check_variable = {
-				ITA_rd_air < 1
-			}
-		}
-		set_variable = {
-			ITA_rd_air = 0
-		}
-		set_variable = {
-			ITA_rd_over = 3
-		}
-		ITA_mg_lose = yes
-	}
-	else_if = {
-		limit = {
-			check_variable = {
-				ITA_rd_step > 5
-			}
-		}
-		set_variable = {
-			ITA_rd_over = 1
-		}
-		ITA_mg_raid_win = yes
-	}
-	else = {
-		ITA_mg_raid_new_water = yes
-	}
-	add_to_variable = {
-		ITA_mg_tick = 1
-	}
-}
-ITA_mg_raid_listen = {
-	add_to_variable = {
-		ITA_rd_air = -1
-	}
-	set_variable = {
-		ITA_rd_heard = 1
-	}
-	if = {
-		limit = {
-			check_variable = {
-				ITA_rd_air < 1
-			}
-		}
-		set_variable = {
-			ITA_rd_air = 0
-		}
-		set_variable = {
-			ITA_rd_over = 3
-		}
-		ITA_mg_lose = yes
-	}
-	add_to_variable = {
-		ITA_mg_tick = 1
-	}
-}
-ITA_mg_close = {
-	set_variable = {
-		ITA_mg_open = 0
-	}
-	add_to_variable = {
-		ITA_mg_tick = 1
-	}
-}
-ITA_mg_lose = {
-	add_political_power = 10
-}
-ITA_mg_miglia_win = {
-	add_political_power = 25
-	add_timed_idea = {
-		idea = ITA_mg_miglia_idea
-		days = 90
-	}
-}
-ITA_mg_raid_win = {
+ITA_crown_raid_win = {
+	set_variable = { ITA_crown_raid_result = 1 }
 	add_political_power = 25
 	navy_experience = 25
+	ITA_crown_small = yes
+}
+ITA_crown_raid_lose = {
+	set_variable = { ITA_crown_raid_result = 2 }
+	navy_experience = 5
 }

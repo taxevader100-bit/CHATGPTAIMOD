@@ -22,90 +22,6 @@ country_event = {
 }
 
 country_event = {
-	id = ita_saga.2
-	title = ita_saga.2.t
-	desc = ita_saga.2.d
-	picture = GFX_report_event_ITA_grand_council
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = {
-		name = ita_saga.2.a
-		ai_chance = { base = 60 }
-		add_political_power = 50
-	}
-
-	option = {
-		name = ita_saga.2.b
-		ai_chance = { base = 40 }
-		add_war_support = 0.05
-	}
-}
-
-country_event = {
-	id = ita_saga.3
-	title = ita_saga.3.t
-	desc = ita_saga.3.d
-	picture = GFX_report_event_generic_mussolini
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = {
-		name = ita_saga.3.a
-		ai_chance = { base = 60 }
-		add_stability = 0.05
-	}
-
-	option = {
-		name = ita_saga.3.b
-		ai_chance = { base = 40 }
-		add_political_power = 50
-	}
-}
-
-country_event = {
-	id = ita_saga.4
-	title = ita_saga.4.t
-	desc = ita_saga.4.d
-	picture = GFX_report_event_generic_italian_fascists
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = {
-		name = ita_saga.4.a
-		ai_chance = { base = 60 }
-		add_stability = 0.05
-	}
-
-	option = {
-		name = ita_saga.4.b
-		ai_chance = { base = 40 }
-		add_war_support = 0.05
-	}
-}
-
-country_event = {
-	id = ita_saga.5
-	title = ita_saga.5.t
-	desc = ita_saga.5.d
-	picture = GFX_report_event_ITA_democratic_parlament
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = {
-		name = ita_saga.5.a
-		ai_chance = { base = 60 }
-		add_political_power = 75
-	}
-
-	option = {
-		name = ita_saga.5.b
-		ai_chance = { base = 40 }
-		add_stability = 0.05
-	}
-}
-
-country_event = {
 	id = ita_saga.6
 	title = ita_saga.6.t
 	desc = ita_saga.6.d
@@ -116,7 +32,7 @@ country_event = {
 	option = {
 		name = ita_saga.6.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_manpower = 10000
 	}
 
 	option = {
@@ -158,7 +74,18 @@ country_event = {
 	option = {
 		name = ita_saga.8.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		2 = {
+			if = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
 	}
 
 	option = {
@@ -179,7 +106,7 @@ country_event = {
 	option = {
 		name = ita_saga.9.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_political_power = 35
 	}
 
 	option = {
@@ -206,7 +133,7 @@ country_event = {
 	option = {
 		name = ita_saga.10.b
 		ai_chance = { base = 40 }
-		add_stability = 0.05
+		army_experience = 25
 	}
 }
 
@@ -227,7 +154,7 @@ country_event = {
 	option = {
 		name = ita_saga.11.b
 		ai_chance = { base = 40 }
-		add_stability = 0.05
+		add_manpower = 10000
 	}
 }
 
@@ -242,7 +169,7 @@ country_event = {
 	option = {
 		name = ita_saga.12.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_war_support = 0.05
 	}
 
 	option = {
@@ -263,7 +190,7 @@ country_event = {
 	option = {
 		name = ita_saga.13.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_political_power = 35
 	}
 
 	option = {
@@ -284,7 +211,12 @@ country_event = {
 	option = {
 		name = ita_saga.14.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_tech_bonus = {
+			name = ita_saga.14
+			bonus = 0.5
+			uses = 1
+			category = motorized_equipment
+		}
 	}
 
 	option = {
@@ -311,7 +243,7 @@ country_event = {
 	option = {
 		name = ita_saga.15.b
 		ai_chance = { base = 40 }
-		add_stability = 0.05
+		army_experience = 15
 	}
 }
 
@@ -389,7 +321,18 @@ country_event = {
 	option = {
 		name = ita_saga.19.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		156 = {
+			if = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
 	}
 
 	option = {
@@ -410,7 +353,7 @@ country_event = {
 	option = {
 		name = ita_saga.20.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_command_power = 15
 	}
 
 	option = {
@@ -431,7 +374,7 @@ country_event = {
 	option = {
 		name = ita_saga.21.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_manpower = 10000
 	}
 
 	option = {
@@ -474,7 +417,12 @@ country_event = {
 		name = ita_saga.23.a
 		ai_chance = { base = 60 }
 		add_political_power = -50
-		add_stability = 0.05
+		add_tech_bonus = {
+			name = ita_saga.23
+			bonus = 0.5
+			uses = 1
+			category = electronics
+		}
 		add_tech_bonus = {
 			name = ita_saga.23
 			bonus = 0.5
@@ -528,7 +476,7 @@ country_event = {
 	option = {
 		name = ita_saga.25.b
 		ai_chance = { base = 40 }
-		add_stability = 0.05
+		army_experience = 25
 	}
 }
 
@@ -543,7 +491,7 @@ country_event = {
 	option = {
 		name = ita_saga.26.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_war_support = 0.05
 	}
 
 	option = {
@@ -585,7 +533,12 @@ country_event = {
 	option = {
 		name = ita_saga.28.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_doctrine_cost_reduction = {
+			name = ita_saga.28
+			cost_reduction = 0.25
+			uses = 1
+			category = naval_doctrine
+		}
 		navy_experience = 25
 	}
 
@@ -628,7 +581,7 @@ country_event = {
 	option = {
 		name = ita_saga.30.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_war_support = 0.05
 	}
 
 	option = {
@@ -676,7 +629,7 @@ country_event = {
 	option = {
 		name = ita_saga.32.b
 		ai_chance = { base = 40 }
-		add_stability = 0.05
+		army_experience = 25
 	}
 }
 
@@ -691,7 +644,10 @@ country_event = {
 	option = {
 		name = ita_saga.33.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_equipment_to_stockpile = {
+			type = convoy
+			amount = 30
+		}
 	}
 
 	option = {
@@ -718,7 +674,7 @@ country_event = {
 	option = {
 		name = ita_saga.34.b
 		ai_chance = { base = 40 }
-		add_stability = 0.05
+		army_experience = 25
 	}
 }
 
@@ -733,7 +689,7 @@ country_event = {
 	option = {
 		name = ita_saga.35.a
 		ai_chance = { base = 60 }
-		add_stability = 0.05
+		add_manpower = 10000
 	}
 
 	option = {
@@ -754,7 +710,18 @@ country_event = {
 	option = {
 		name = ita_saga.36.a
 		ai_chance = { base = 50 }
-		add_stability = 0.05
+		161 = {
+			if = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
 	}
 
 	option = {
@@ -775,7 +742,7 @@ country_event = {
 	option = {
 		name = ita_saga.37.a
 		ai_chance = { base = 50 }
-		add_stability = 0.05
+		add_war_support = 0.05
 	}
 
 	option = {
@@ -824,5 +791,215 @@ country_event = {
 		name = ita_saga.39.b
 		ai_chance = { base = 50 }
 		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = ita_saga.40
+	title = ita_saga.40.t
+	desc = ita_saga.40.d
+	picture = GFX_report_event_generic_italian_fascists
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ita_saga.40.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+	}
+
+	option = {
+		name = ita_saga.40.b
+		ai_chance = { base = 40 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = ita_saga.41
+	title = ita_saga.41.t
+	desc = ita_saga.41.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ita_saga.41.a
+		ai_chance = { base = 60 }
+		add_political_power = 35
+	}
+
+	option = {
+		name = ita_saga.41.b
+		ai_chance = { base = 40 }
+		add_command_power = 15
+	}
+}
+
+country_event = {
+	id = ita_saga.42
+	title = ita_saga.42.t
+	desc = ita_saga.42.d
+	picture = GFX_report_event_ITA_gramsci
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ita_saga.42.a
+		ai_chance = { base = 60 }
+		add_command_power = 15
+	}
+
+	option = {
+		name = ita_saga.42.b
+		ai_chance = { base = 40 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = ita_saga.43
+	title = ita_saga.43.t
+	desc = ita_saga.43.d
+	picture = GFX_report_event_generic_dancing
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ita_saga.43.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.05
+	}
+
+	option = {
+		name = ita_saga.43.b
+		ai_chance = { base = 40 }
+		add_political_power = 35
+	}
+}
+
+country_event = {
+	id = ita_saga.44
+	title = ita_saga.44.t
+	desc = ita_saga.44.d
+	picture = GFX_report_event_generic_italian_celebration
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ita_saga.44.a
+		ai_chance = { base = 60 }
+		army_experience = 25
+	}
+
+	option = {
+		name = ita_saga.44.b
+		ai_chance = { base = 40 }
+		add_manpower = 10000
+	}
+}
+
+country_event = {
+	id = ita_saga.45
+	title = ita_saga.45.t
+	desc = ita_saga.45.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ita_saga.45.a
+		ai_chance = { base = 60 }
+		add_political_power = 50
+	}
+
+	option = {
+		name = ita_saga.45.b
+		ai_chance = { base = 40 }
+		army_experience = 25
+	}
+}
+
+country_event = {
+	id = ita_saga.46
+	title = ita_saga.46.t
+	desc = ita_saga.46.d
+	picture = GFX_report_event_ENG_middle_eastern_conflict
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ita_saga.46.a
+		ai_chance = { base = 60 }
+		add_political_power = 50
+	}
+
+	option = {
+		name = ita_saga.46.b
+		ai_chance = { base = 40 }
+		add_manpower = 5000
+	}
+}
+
+country_event = {
+	id = ita_saga.47
+	title = ita_saga.47.t
+	desc = ita_saga.47.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ita_saga.47.a
+		ai_chance = { base = 60 }
+		navy_experience = 15
+	}
+
+	option = {
+		name = ita_saga.47.b
+		ai_chance = { base = 40 }
+		army_experience = 25
+	}
+}
+
+country_event = {
+	id = ita_saga.48
+	title = ita_saga.48.t
+	desc = ita_saga.48.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ita_saga.48.a
+		ai_chance = { base = 60 }
+		add_command_power = 15
+	}
+
+	option = {
+		name = ita_saga.48.b
+		ai_chance = { base = 40 }
+		add_political_power = 35
+	}
+}
+
+country_event = {
+	id = ita_saga.49
+	title = ita_saga.49.t
+	desc = ita_saga.49.d
+	picture = GFX_report_event_generic_panzer_attack
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = ita_saga.49.a
+		ai_chance = { base = 60 }
+		army_experience = 25
+	}
+
+	option = {
+		name = ita_saga.49.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.05
 	}
 }

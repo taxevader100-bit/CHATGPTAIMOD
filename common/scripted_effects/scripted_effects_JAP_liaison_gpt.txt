@@ -1,0 +1,517 @@
+# The Army and the Navy: the balance itself.
+JAP_service_setup = {
+	if = {
+		limit = {
+			tag = JAP
+			NOT = { has_power_balance = { id = JAP_service_balance } }
+		}
+		set_power_balance = {
+			id = JAP_service_balance
+			set_default = yes
+		}
+	}
+}
+JAP_service_army_small = {
+	if = {
+		limit = { has_power_balance = { id = JAP_service_balance } }
+		add_power_balance_value = {
+			id = JAP_service_balance
+			value = -0.03
+		}
+	}
+}
+JAP_service_army_medium = {
+	if = {
+		limit = { has_power_balance = { id = JAP_service_balance } }
+		add_power_balance_value = {
+			id = JAP_service_balance
+			value = -0.08
+		}
+	}
+}
+JAP_service_navy_small = {
+	if = {
+		limit = { has_power_balance = { id = JAP_service_balance } }
+		add_power_balance_value = {
+			id = JAP_service_balance
+			value = 0.03
+		}
+	}
+}
+JAP_service_navy_medium = {
+	if = {
+		limit = { has_power_balance = { id = JAP_service_balance } }
+		add_power_balance_value = {
+			id = JAP_service_balance
+			value = 0.08
+		}
+	}
+}
+# Draws the balance back towards the middle, from either side.
+JAP_service_middle = {
+	if = {
+		limit = { power_balance_value = { id = JAP_service_balance value < -0.1 } }
+		add_power_balance_value = {
+			id = JAP_service_balance
+			value = 0.10
+		}
+	}
+	else_if = {
+		limit = { power_balance_value = { id = JAP_service_balance value > 0.1 } }
+		add_power_balance_value = {
+			id = JAP_service_balance
+			value = -0.10
+		}
+	}
+}
+# The Liaison Conference.
+# JAP_lc_steel, JAP_lc_oil, JAP_lc_men: lots for the Army, 0 to 4. The Navy has the rest.
+# JAP_lc_sit: 1 no war with China or America, 2 war with China, 3 war with America. JAP_lc_turn: which pair of demands.
+# JAP_lc_ares/alots and nres/nlots: the demands (1 steel, 2 oil, 3 men).
+JAP_mg_liaison_open = {
+	JAP_lc_prepare = yes
+	set_variable = { JAP_mg_open = 1 }
+}
+JAP_lc_prepare = {
+	set_variable = { JAP_lc_steel = 2 }
+	set_variable = { JAP_lc_oil = 2 }
+	set_variable = { JAP_lc_men = 2 }
+	set_variable = { JAP_lc_signed = 0 }
+	if = {
+		limit = { has_war_with = USA }
+		set_variable = { JAP_lc_sit = 3 }
+	}
+	else_if = {
+		limit = { has_war_with = CHI }
+		set_variable = { JAP_lc_sit = 2 }
+	}
+	else = {
+		set_variable = { JAP_lc_sit = 1 }
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_sit = 1 } check_variable = { JAP_lc_turn < 1 } }
+		set_variable = { JAP_lc_ares = 1 }
+		set_variable = { JAP_lc_alots = 3 }
+		set_variable = { JAP_lc_nres = 2 }
+		set_variable = { JAP_lc_nlots = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { JAP_lc_sit = 1 } check_variable = { JAP_lc_turn > 0 } }
+		set_variable = { JAP_lc_ares = 3 }
+		set_variable = { JAP_lc_alots = 3 }
+		set_variable = { JAP_lc_nres = 1 }
+		set_variable = { JAP_lc_nlots = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { JAP_lc_sit = 2 } check_variable = { JAP_lc_turn < 1 } }
+		set_variable = { JAP_lc_ares = 3 }
+		set_variable = { JAP_lc_alots = 3 }
+		set_variable = { JAP_lc_nres = 3 }
+		set_variable = { JAP_lc_nlots = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { JAP_lc_sit = 2 } check_variable = { JAP_lc_turn > 0 } }
+		set_variable = { JAP_lc_ares = 2 }
+		set_variable = { JAP_lc_alots = 3 }
+		set_variable = { JAP_lc_nres = 1 }
+		set_variable = { JAP_lc_nlots = 2 }
+	}
+	else_if = {
+		limit = { check_variable = { JAP_lc_sit = 3 } check_variable = { JAP_lc_turn < 1 } }
+		set_variable = { JAP_lc_ares = 2 }
+		set_variable = { JAP_lc_alots = 2 }
+		set_variable = { JAP_lc_nres = 2 }
+		set_variable = { JAP_lc_nlots = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { JAP_lc_sit = 3 } check_variable = { JAP_lc_turn > 0 } }
+		set_variable = { JAP_lc_ares = 3 }
+		set_variable = { JAP_lc_alots = 3 }
+		set_variable = { JAP_lc_nres = 1 }
+		set_variable = { JAP_lc_nlots = 3 }
+	}
+	JAP_lc_count = yes
+}
+# Adds up the table: totals, how far the balance will move, and which demands are met.
+JAP_lc_count = {
+	set_variable = { JAP_lc_army = 0 }
+	add_to_variable = { JAP_lc_army = JAP_lc_steel }
+	add_to_variable = { JAP_lc_army = JAP_lc_oil }
+	add_to_variable = { JAP_lc_army = JAP_lc_men }
+	set_variable = { JAP_lc_navy = 12 }
+	subtract_from_variable = { JAP_lc_navy = JAP_lc_army }
+	set_variable = { JAP_lc_move = JAP_lc_army }
+	add_to_variable = { JAP_lc_move = -6 }
+	if = {
+		limit = { check_variable = { JAP_lc_move < 0 } }
+		multiply_variable = { JAP_lc_move = -1 }
+	}
+	multiply_variable = { JAP_lc_move = 3 }
+	set_variable = { JAP_lc_amet = 0 }
+	set_variable = { JAP_lc_nmet = 0 }
+	if = {
+		limit = { check_variable = { JAP_lc_ares = 1 } NOT = { check_variable = { JAP_lc_steel < JAP_lc_alots } } }
+		set_variable = { JAP_lc_amet = 1 }
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_nres = 1 } }
+		set_variable = { JAP_lc_left = 4 }
+		subtract_from_variable = { JAP_lc_left = JAP_lc_steel }
+		if = {
+			limit = { NOT = { check_variable = { JAP_lc_left < JAP_lc_nlots } } }
+			set_variable = { JAP_lc_nmet = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_ares = 2 } NOT = { check_variable = { JAP_lc_oil < JAP_lc_alots } } }
+		set_variable = { JAP_lc_amet = 1 }
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_nres = 2 } }
+		set_variable = { JAP_lc_left = 4 }
+		subtract_from_variable = { JAP_lc_left = JAP_lc_oil }
+		if = {
+			limit = { NOT = { check_variable = { JAP_lc_left < JAP_lc_nlots } } }
+			set_variable = { JAP_lc_nmet = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_ares = 3 } NOT = { check_variable = { JAP_lc_men < JAP_lc_alots } } }
+		set_variable = { JAP_lc_amet = 1 }
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_nres = 3 } }
+		set_variable = { JAP_lc_left = 4 }
+		subtract_from_variable = { JAP_lc_left = JAP_lc_men }
+		if = {
+			limit = { NOT = { check_variable = { JAP_lc_left < JAP_lc_nlots } } }
+			set_variable = { JAP_lc_nmet = 1 }
+		}
+	}
+}
+JAP_mg_liaison_steel_army = {
+	if = {
+		limit = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_steel < 4 } }
+		add_to_variable = { JAP_lc_steel = 1 }
+		JAP_lc_count = yes
+	}
+}
+JAP_mg_liaison_steel_navy = {
+	if = {
+		limit = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_steel > 0 } }
+		add_to_variable = { JAP_lc_steel = -1 }
+		JAP_lc_count = yes
+	}
+}
+JAP_mg_liaison_oil_army = {
+	if = {
+		limit = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_oil < 4 } }
+		add_to_variable = { JAP_lc_oil = 1 }
+		JAP_lc_count = yes
+	}
+}
+JAP_mg_liaison_oil_navy = {
+	if = {
+		limit = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_oil > 0 } }
+		add_to_variable = { JAP_lc_oil = -1 }
+		JAP_lc_count = yes
+	}
+}
+JAP_mg_liaison_men_army = {
+	if = {
+		limit = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_men < 4 } }
+		add_to_variable = { JAP_lc_men = 1 }
+		JAP_lc_count = yes
+	}
+}
+JAP_mg_liaison_men_navy = {
+	if = {
+		limit = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_men > 0 } }
+		add_to_variable = { JAP_lc_men = -1 }
+		JAP_lc_count = yes
+	}
+}
+# Signing: two spirits for 120 days, the answers of the two services, and the pull on the balance.
+JAP_mg_liaison_sign = {
+	if = {
+		limit = {
+			check_variable = { JAP_lc_signed = 0 }
+			NOT = { has_country_flag = JAP_lc_sat }
+		}
+		set_variable = { JAP_lc_signed = 1 }
+		set_country_flag = { flag = JAP_lc_sat value = 1 days = 120 }
+		if = {
+			limit = { check_variable = { JAP_lc_steel = 0 } }
+			set_variable = { JAP_lc_m_factory = -0.05 }
+			set_variable = { JAP_lc_m_dockyard = 0.10 }
+		}
+		else_if = {
+			limit = { check_variable = { JAP_lc_steel = 1 } }
+			set_variable = { JAP_lc_m_factory = 0 }
+			set_variable = { JAP_lc_m_dockyard = 0.08 }
+		}
+		else_if = {
+			limit = { check_variable = { JAP_lc_steel = 2 } }
+			set_variable = { JAP_lc_m_factory = 0.05 }
+			set_variable = { JAP_lc_m_dockyard = 0.05 }
+		}
+		else_if = {
+			limit = { check_variable = { JAP_lc_steel = 3 } }
+			set_variable = { JAP_lc_m_factory = 0.08 }
+			set_variable = { JAP_lc_m_dockyard = 0 }
+		}
+		else = {
+			set_variable = { JAP_lc_m_factory = 0.10 }
+			set_variable = { JAP_lc_m_dockyard = -0.05 }
+		}
+		if = {
+			limit = { check_variable = { JAP_lc_oil = 0 } }
+			set_variable = { JAP_lc_m_afuel = 0.05 }
+			set_variable = { JAP_lc_m_nfuel = -0.10 }
+		}
+		else_if = {
+			limit = { check_variable = { JAP_lc_oil = 1 } }
+			set_variable = { JAP_lc_m_afuel = 0 }
+			set_variable = { JAP_lc_m_nfuel = -0.08 }
+		}
+		else_if = {
+			limit = { check_variable = { JAP_lc_oil = 2 } }
+			set_variable = { JAP_lc_m_afuel = -0.05 }
+			set_variable = { JAP_lc_m_nfuel = -0.05 }
+		}
+		else_if = {
+			limit = { check_variable = { JAP_lc_oil = 3 } }
+			set_variable = { JAP_lc_m_afuel = -0.08 }
+			set_variable = { JAP_lc_m_nfuel = 0 }
+		}
+		else = {
+			set_variable = { JAP_lc_m_afuel = -0.10 }
+			set_variable = { JAP_lc_m_nfuel = 0.05 }
+		}
+		if = {
+			limit = { check_variable = { JAP_lc_men = 0 } }
+			set_variable = { JAP_lc_m_recovery = -0.05 }
+			set_variable = { JAP_lc_m_marine = 0.10 }
+		}
+		else_if = {
+			limit = { check_variable = { JAP_lc_men = 1 } }
+			set_variable = { JAP_lc_m_recovery = 0 }
+			set_variable = { JAP_lc_m_marine = 0.08 }
+		}
+		else_if = {
+			limit = { check_variable = { JAP_lc_men = 2 } }
+			set_variable = { JAP_lc_m_recovery = 0.05 }
+			set_variable = { JAP_lc_m_marine = 0.05 }
+		}
+		else_if = {
+			limit = { check_variable = { JAP_lc_men = 3 } }
+			set_variable = { JAP_lc_m_recovery = 0.08 }
+			set_variable = { JAP_lc_m_marine = 0 }
+		}
+		else = {
+			set_variable = { JAP_lc_m_recovery = 0.10 }
+			set_variable = { JAP_lc_m_marine = -0.05 }
+		}
+		add_dynamic_modifier = {
+			modifier = JAP_lc_army_share
+			days = 120
+		}
+		add_dynamic_modifier = {
+			modifier = JAP_lc_navy_share
+			days = 120
+		}
+		force_update_dynamic_modifier = yes
+		if = {
+			limit = { check_variable = { JAP_lc_amet = 1 } }
+			army_experience = 10
+		}
+		else = {
+			add_political_power = -15
+		}
+		if = {
+			limit = { check_variable = { JAP_lc_nmet = 1 } }
+			navy_experience = 10
+		}
+		else = {
+			add_political_power = -15
+		}
+		if = {
+			limit = { has_power_balance = { id = JAP_service_balance } }
+			# An even table draws the balance back to the middle.
+			if = {
+				limit = { check_variable = { JAP_lc_army = 6 } }
+				if = {
+					limit = { power_balance_value = { id = JAP_service_balance value < -0.06 } }
+					add_power_balance_value = {
+						id = JAP_service_balance
+						value = 0.06
+					}
+				}
+				else_if = {
+					limit = { power_balance_value = { id = JAP_service_balance value > 0.06 } }
+					add_power_balance_value = {
+						id = JAP_service_balance
+						value = -0.06
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 0 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = 0.18
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 1 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = 0.15
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 2 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = 0.12
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 3 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = 0.09
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 4 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = 0.06
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 5 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = 0.03
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 7 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = -0.03
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 8 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = -0.06
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 9 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = -0.09
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 10 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = -0.12
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 11 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = -0.15
+				}
+			}
+			else_if = {
+				limit = { check_variable = { JAP_lc_army = 12 } }
+				add_power_balance_value = {
+					id = JAP_service_balance
+					value = -0.18
+				}
+			}
+		}
+		# The other pair of demands next time, and the next page of the minutes.
+		if = {
+			limit = { check_variable = { JAP_lc_turn > 0 } }
+			set_variable = { JAP_lc_turn = 0 }
+		}
+		else = {
+			set_variable = { JAP_lc_turn = 1 }
+		}
+		add_to_variable = { JAP_lc_page = 1 }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { JAP_lc_page > 7 }
+					AND = { check_variable = { JAP_lc_page = 5 } date < 1939.6.1 }
+					AND = { check_variable = { JAP_lc_page = 6 } date < 1942.6.1 }
+					AND = { check_variable = { JAP_lc_page = 7 } date < 1943.6.1 }
+				}
+			}
+			set_variable = { JAP_lc_page = 0 }
+		}
+	}
+}
+# The AI sits through the same conference. It listens to the service that has to fight, unless that one already runs the house.
+JAP_lc_ai_sits = {
+	JAP_lc_prepare = yes
+	set_variable = { JAP_lc_ayes = 0 }
+	set_variable = { JAP_lc_nyes = 0 }
+	if = {
+		limit = { NOT = { power_balance_value = { id = JAP_service_balance value < -0.4 } } }
+		set_variable = { JAP_lc_ayes = 1 }
+	}
+	if = {
+		limit = { NOT = { power_balance_value = { id = JAP_service_balance value > 0.4 } } }
+		set_variable = { JAP_lc_nyes = 1 }
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_ares = JAP_lc_nres } check_variable = { JAP_lc_ayes = 1 } check_variable = { JAP_lc_nyes = 1 } }
+		if = {
+			limit = { check_variable = { JAP_lc_sit = 3 } }
+			set_variable = { JAP_lc_ayes = 0 }
+		}
+		else = {
+			set_variable = { JAP_lc_nyes = 0 }
+		}
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_ayes = 1 } check_variable = { JAP_lc_ares = 1 } }
+		set_variable = { JAP_lc_steel = JAP_lc_alots }
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_nyes = 1 } check_variable = { JAP_lc_nres = 1 } }
+		set_variable = { JAP_lc_steel = 4 }
+		subtract_from_variable = { JAP_lc_steel = JAP_lc_nlots }
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_ayes = 1 } check_variable = { JAP_lc_ares = 2 } }
+		set_variable = { JAP_lc_oil = JAP_lc_alots }
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_nyes = 1 } check_variable = { JAP_lc_nres = 2 } }
+		set_variable = { JAP_lc_oil = 4 }
+		subtract_from_variable = { JAP_lc_oil = JAP_lc_nlots }
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_ayes = 1 } check_variable = { JAP_lc_ares = 3 } }
+		set_variable = { JAP_lc_men = JAP_lc_alots }
+	}
+	if = {
+		limit = { check_variable = { JAP_lc_nyes = 1 } check_variable = { JAP_lc_nres = 3 } }
+		set_variable = { JAP_lc_men = 4 }
+		subtract_from_variable = { JAP_lc_men = JAP_lc_nlots }
+	}
+	JAP_lc_count = yes
+	JAP_mg_liaison_sign = yes
+}

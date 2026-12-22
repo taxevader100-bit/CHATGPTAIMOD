@@ -1,0 +1,74 @@
+gpt_lottery = {
+	gpt_lottery_civ_50 = {
+		icon = generic_consumer_goods
+		cost = 50
+		available = { any_owned_state = { is_core_of = ROOT is_fully_controlled_by = ROOT NOT = { industrial_complex > 14 } } }
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { has_political_power > 400 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = gpt_lottery_civ_50_tt
+			hidden_effect = { gpt_lottery_civ_50_draw = yes }
+		}
+	}
+	gpt_lottery_mil_50 = {
+		icon = generic_factory
+		cost = 50
+		available = { any_owned_state = { is_core_of = ROOT is_fully_controlled_by = ROOT NOT = { arms_factory > 14 } } }
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { has_political_power > 400 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = gpt_lottery_mil_50_tt
+			hidden_effect = { gpt_lottery_mil_50_draw = yes }
+		}
+	}
+	gpt_lottery_civ_100 = {
+		icon = generic_consumer_goods
+		cost = 100
+		available = { any_owned_state = { is_core_of = ROOT is_fully_controlled_by = ROOT NOT = { industrial_complex > 14 } } }
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { has_political_power > 400 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = gpt_lottery_civ_100_tt
+			hidden_effect = { gpt_lottery_civ_100_draw = yes }
+		}
+	}
+	gpt_lottery_mil_100 = {
+		icon = generic_factory
+		cost = 100
+		available = { any_owned_state = { is_core_of = ROOT is_fully_controlled_by = ROOT NOT = { arms_factory > 14 } } }
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { has_political_power > 400 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = gpt_lottery_mil_100_tt
+			hidden_effect = { gpt_lottery_mil_100_draw = yes }
+		}
+	}
+}

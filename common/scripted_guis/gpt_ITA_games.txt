@@ -1,69 +1,59 @@
 scripted_gui = {
-	ITA_mg_miglia_gui = {
+	ITA_crown_audience_gui = {
 		context_type = player_context
-		window_name = "ITA_mg_miglia_window"
-		dirty = ITA_mg_tick
-		visible = { is_ai = no tag = ITA check_variable = { ITA_mg_open = 1 } }
+		window_name = "ITA_crown_audience_window"
+		visible = { is_ai = no tag = ITA check_variable = { ITA_crown_open = 1 } }
 		ai_enabled = { always = no }
 		triggers = {
-			c0_on_visible = { check_variable = { ITA_mm_car > 0 } }
-			c1_on_visible = { check_variable = { ITA_mm_car > 1 } }
-			c2_on_visible = { check_variable = { ITA_mm_car > 2 } }
-			c3_on_visible = { check_variable = { ITA_mm_car > 3 } }
-			c4_on_visible = { check_variable = { ITA_mm_car > 4 } }
-			c5_on_visible = { check_variable = { ITA_mm_car > 5 } }
-			l0_on_visible = { check_variable = { ITA_mm_done > 0 } }
-			l1_on_visible = { check_variable = { ITA_mm_done > 1 } }
-			l2_on_visible = { check_variable = { ITA_mm_done > 2 } }
-			l3_on_visible = { check_variable = { ITA_mm_done > 3 } }
-			l4_on_visible = { check_variable = { ITA_mm_done > 4 } }
-			l5_on_visible = { check_variable = { ITA_mm_done > 5 } }
-			push_click_enabled = { check_variable = { ITA_mm_over = 0 } }
-			steady_click_enabled = { check_variable = { ITA_mm_over = 0 } }
-			pit_click_enabled = { check_variable = { ITA_mm_over = 0 } }
-			dark_click_enabled = { check_variable = { ITA_mm_over = 0 } check_variable = { ITA_mm_lights = 0 } check_variable = { ITA_mm_done > 2 } }
+			zone1_visible = { is_power_balance_in_range = { id = ITA_crown_balance range = ITA_crown_king_far_range } }
+			zone2_visible = { is_power_balance_in_range = { id = ITA_crown_balance range = ITA_crown_king_mid_range } }
+			zone3_visible = { is_power_balance_in_range = { id = ITA_crown_balance range = ITA_crown_king_low_range } }
+			zone4_visible = { is_power_balance_in_range = { id = ITA_crown_balance range = ITA_crown_middle_range } }
+			zone5_visible = { is_power_balance_in_range = { id = ITA_crown_balance range = ITA_crown_duce_low_range } }
+			zone6_visible = { is_power_balance_in_range = { id = ITA_crown_balance range = ITA_crown_duce_mid_range } }
+			zone7_visible = { is_power_balance_in_range = { id = ITA_crown_balance range = ITA_crown_duce_far_range } }
+			answer1_visible = { check_variable = { ITA_crown_answer = 0 } }
+			effect1_visible = { check_variable = { ITA_crown_answer = 0 } }
+			answer1_click_enabled = { check_variable = { ITA_crown_answer = 0 } }
+			answer2_visible = { check_variable = { ITA_crown_answer = 0 } }
+			effect2_visible = { check_variable = { ITA_crown_answer = 0 } }
+			answer2_click_enabled = { check_variable = { ITA_crown_answer = 0 } }
+			answer3_visible = { check_variable = { ITA_crown_answer = 0 } NOT = { check_variable = { ITA_crown_matter = 8 } } }
+			effect3_visible = { check_variable = { ITA_crown_answer = 0 } NOT = { check_variable = { ITA_crown_matter = 8 } } }
+			answer3_click_enabled = { check_variable = { ITA_crown_answer = 0 } NOT = { check_variable = { ITA_crown_matter = 8 } } }
+			result_visible = { check_variable = { ITA_crown_answer > 0 } }
+			after_visible = { check_variable = { ITA_crown_answer > 0 } }
 		}
 		effects = {
-			push_click = { ITA_mg_miglia_push = yes }
-			steady_click = { ITA_mg_miglia_steady = yes }
-			pit_click = { ITA_mg_miglia_pit = yes }
-			dark_click = { ITA_mg_miglia_dark = yes }
-			leave_click = { ITA_mg_close = yes }
+			answer1_click = { ITA_crown_answer_1 = yes }
+			answer2_click = { ITA_crown_answer_2 = yes }
+			answer3_click = { ITA_crown_answer_3 = yes }
+			leave_click = { ITA_crown_close = yes }
 		}
 	}
-	ITA_mg_raid_gui = {
+	ITA_crown_raid_gui = {
 		context_type = player_context
-		window_name = "ITA_mg_raid_window"
-		dirty = ITA_mg_tick
-		visible = { is_ai = no tag = ITA check_variable = { ITA_mg_open = 2 } }
+		window_name = "ITA_crown_raid_window"
+		visible = { is_ai = no tag = ITA check_variable = { ITA_crown_open = 2 } }
 		ai_enabled = { always = no }
 		triggers = {
-			a0_on_visible = { check_variable = { ITA_rd_alarm > 0 } }
-			a1_on_visible = { check_variable = { ITA_rd_alarm > 1 } }
-			left_click_enabled = { check_variable = { ITA_rd_over = 0 } }
-			mid_click_enabled = { check_variable = { ITA_rd_over = 0 } }
-			right_click_enabled = { check_variable = { ITA_rd_over = 0 } }
-			listen_click_enabled = { check_variable = { ITA_rd_over = 0 } check_variable = { ITA_rd_heard = 0 } }
-			x0_on_visible = { check_variable = { ITA_rd_air > 0 } }
-			x1_on_visible = { check_variable = { ITA_rd_air > 1 } }
-			x2_on_visible = { check_variable = { ITA_rd_air > 2 } }
-			x3_on_visible = { check_variable = { ITA_rd_air > 3 } }
-			x4_on_visible = { check_variable = { ITA_rd_air > 4 } }
-			x5_on_visible = { check_variable = { ITA_rd_air > 5 } }
-			x6_on_visible = { check_variable = { ITA_rd_air > 6 } }
-			x7_on_visible = { check_variable = { ITA_rd_air > 7 } }
-			x8_on_visible = { check_variable = { ITA_rd_air > 8 } }
-			x9_on_visible = { check_variable = { ITA_rd_air > 9 } }
-			x10_on_visible = { check_variable = { ITA_rd_air > 10 } }
-			x11_on_visible = { check_variable = { ITA_rd_air > 11 } }
-			x12_on_visible = { check_variable = { ITA_rd_air > 12 } }
+			plan1_visible = { check_variable = { ITA_crown_raid_result = 0 } }
+			odds1_visible = { check_variable = { ITA_crown_raid_result = 0 } }
+			plan1_click_enabled = { check_variable = { ITA_crown_raid_result = 0 } has_political_power > 14.9 }
+			plan2_visible = { check_variable = { ITA_crown_raid_result = 0 } }
+			odds2_visible = { check_variable = { ITA_crown_raid_result = 0 } }
+			plan2_click_enabled = { check_variable = { ITA_crown_raid_result = 0 } has_political_power > 14.9 command_power > 9.9 }
+			plan3_visible = { check_variable = { ITA_crown_raid_result = 0 } }
+			odds3_visible = { check_variable = { ITA_crown_raid_result = 0 } }
+			plan3_click_enabled = { check_variable = { ITA_crown_raid_result = 0 } has_political_power > 14.9 command_power > 9.9 has_navy_experience > 9.9 }
+			result_visible = { check_variable = { ITA_crown_raid_result > 0 } }
+			after_visible = { check_variable = { ITA_crown_raid_result > 0 } }
 		}
 		effects = {
-			left_click = { ITA_mg_raid_left = yes }
-			mid_click = { ITA_mg_raid_mid = yes }
-			right_click = { ITA_mg_raid_right = yes }
-			listen_click = { ITA_mg_raid_listen = yes }
-			leave_click = { ITA_mg_close = yes }
+			plan1_click = { ITA_crown_raid_plan_1 = yes }
+			plan2_click = { ITA_crown_raid_plan_2 = yes }
+			plan3_click = { ITA_crown_raid_plan_3 = yes }
+			leave_click = { ITA_crown_close = yes }
 		}
 	}
 }

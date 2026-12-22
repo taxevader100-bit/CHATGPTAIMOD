@@ -1,0 +1,58 @@
+scripted_gui = {
+	JAP_mg_liaison_gui = {
+		context_type = player_context
+		window_name = "JAP_mg_liaison_window"
+		visible = { is_ai = no tag = JAP check_variable = { JAP_mg_open = 1 } }
+		ai_enabled = { always = no }
+		triggers = {
+			b0_on_visible = { is_power_balance_in_range = { id = JAP_service_balance range = JAP_service_army_range_3 } }
+			b1_on_visible = { is_power_balance_in_range = { id = JAP_service_balance range = JAP_service_army_range_2 } }
+			b2_on_visible = { is_power_balance_in_range = { id = JAP_service_balance range = JAP_service_army_range_1 } }
+			b3_on_visible = { is_power_balance_in_range = { id = JAP_service_balance range = JAP_service_balanced_range } }
+			b4_on_visible = { is_power_balance_in_range = { id = JAP_service_balance range = JAP_service_navy_range_1 } }
+			b5_on_visible = { is_power_balance_in_range = { id = JAP_service_balance range = JAP_service_navy_range_2 } }
+			b6_on_visible = { is_power_balance_in_range = { id = JAP_service_balance range = JAP_service_navy_range_3 } }
+			steel_a0_visible = { check_variable = { JAP_lc_steel > 0 } }
+			steel_n0_visible = { check_variable = { JAP_lc_steel < 4 } }
+			steel_a1_visible = { check_variable = { JAP_lc_steel > 1 } }
+			steel_n1_visible = { check_variable = { JAP_lc_steel < 3 } }
+			steel_a2_visible = { check_variable = { JAP_lc_steel > 2 } }
+			steel_n2_visible = { check_variable = { JAP_lc_steel < 2 } }
+			steel_a3_visible = { check_variable = { JAP_lc_steel > 3 } }
+			steel_n3_visible = { check_variable = { JAP_lc_steel < 1 } }
+			steel_army_click_enabled = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_steel < 4 } }
+			steel_navy_click_enabled = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_steel > 0 } }
+			oil_a0_visible = { check_variable = { JAP_lc_oil > 0 } }
+			oil_n0_visible = { check_variable = { JAP_lc_oil < 4 } }
+			oil_a1_visible = { check_variable = { JAP_lc_oil > 1 } }
+			oil_n1_visible = { check_variable = { JAP_lc_oil < 3 } }
+			oil_a2_visible = { check_variable = { JAP_lc_oil > 2 } }
+			oil_n2_visible = { check_variable = { JAP_lc_oil < 2 } }
+			oil_a3_visible = { check_variable = { JAP_lc_oil > 3 } }
+			oil_n3_visible = { check_variable = { JAP_lc_oil < 1 } }
+			oil_army_click_enabled = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_oil < 4 } }
+			oil_navy_click_enabled = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_oil > 0 } }
+			men_a0_visible = { check_variable = { JAP_lc_men > 0 } }
+			men_n0_visible = { check_variable = { JAP_lc_men < 4 } }
+			men_a1_visible = { check_variable = { JAP_lc_men > 1 } }
+			men_n1_visible = { check_variable = { JAP_lc_men < 3 } }
+			men_a2_visible = { check_variable = { JAP_lc_men > 2 } }
+			men_n2_visible = { check_variable = { JAP_lc_men < 2 } }
+			men_a3_visible = { check_variable = { JAP_lc_men > 3 } }
+			men_n3_visible = { check_variable = { JAP_lc_men < 1 } }
+			men_army_click_enabled = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_men < 4 } }
+			men_navy_click_enabled = { check_variable = { JAP_lc_signed = 0 } check_variable = { JAP_lc_men > 0 } }
+			sign_click_enabled = { check_variable = { JAP_lc_signed = 0 } NOT = { has_country_flag = JAP_lc_sat } }
+		}
+		effects = {
+			steel_army_click = { JAP_mg_liaison_steel_army = yes }
+			steel_navy_click = { JAP_mg_liaison_steel_navy = yes }
+			oil_army_click = { JAP_mg_liaison_oil_army = yes }
+			oil_navy_click = { JAP_mg_liaison_oil_navy = yes }
+			men_army_click = { JAP_mg_liaison_men_army = yes }
+			men_navy_click = { JAP_mg_liaison_men_navy = yes }
+			sign_click = { JAP_mg_liaison_sign = yes }
+			leave_click = { JAP_mg_close = yes }
+		}
+	}
+}
