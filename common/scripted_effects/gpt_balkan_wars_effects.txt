@@ -396,31 +396,7 @@ ITA_partition_yugoslavia = {
 		109 = {
 			add_core_of = CRO
 		}
-		# Val Trompia goes back to Italy. An enemy who holds it keeps control.
-		if = {
-			limit = {
-				921 = {
-					is_owned_by = CRO
-				}
-			}
-			if = {
-				limit = {
-					921 = {
-						controller = {
-							has_war_with = ITA
-						}
-					}
-				}
-				921 = {
-					set_state_owner_to = ITA
-				}
-			}
-			else = {
-				ITA = {
-					transfer_state = 921
-				}
-			}
-		}
+		CRO_give_back_the_coast = yes
 		if = {
 			limit = {
 				country_exists = GER

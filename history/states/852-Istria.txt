@@ -2,25 +2,33 @@
 state = {
 	id = 852
 	name = "STATE_852" # Dalmatia #TODO_Manu: VP name (Fiume) should nge to Rijeka under YUG control. Maybe state name too (State name nged from niola to Istria after merging with Pola (Istria))
-	manpower = 125850 # Fiume had 75000 before merging rest of Istria # Dalmatia had 1431700 before Fiume split
+	manpower = 1505850 # 1380000 of them are Croatia's exiles, who go home with the government. # Fiume had 75000 before merging rest of Istria # Dalmatia had 1431700 before Fiume split
 
 	state_category = town 
 
+	resources = {
+		steel = 8
+	}
+
 
 	history = {
-		owner = ITA
+		owner = CRO
+		# Croatia's workshops: 39 slots that leave again when it goes home. Focuses add the rest, with their own slots.
+		add_extra_state_shared_building_slots = 39
 		victory_points = { #Fiume (Rijeka)
 			11564 1 
 		}
 		buildings = {
 			infrastructure = 3
-			dockyard = 1
-			industrial_complex = 4
+			industrial_complex = 5
+			arms_factory = 4
 			11564 = {
 				naval_base = 2
 			}
 		}
 		add_core_of = ITA
+		# Until Croatia goes home: without a core the workshops would count as occupied.
+		add_core_of = CRO
 		add_core_of = YUG
 		add_core_of = SWE
 		

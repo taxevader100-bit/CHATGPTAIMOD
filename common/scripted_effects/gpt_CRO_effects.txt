@@ -1,4 +1,4 @@
-# Croatia: division templates, the balance, the crates from the valley and the letters from Berlin.
+# Croatia: division templates, the balance, the crates from Istria and the letters from Berlin.
 # create_unit needs a template by name, so each is restored if it was renamed or deleted.
 CRO_ensure_exile_template = {
 	if = {
@@ -430,7 +430,7 @@ CRO_house_middle = {
 	}
 }
 
-# Yugoslavia has fallen and the valley returns to Italy: machines, slots and steel leave it and are set up in Croatia.
+# Yugoslavia has fallen and Istria returns to Italy: machines, slots and steel leave it and are set up in Croatia.
 # Not if an enemy holds it. CRO_island_slots counts every slot Croatia added there.
 # A dockyard a player built there is set up at home as a civilian factory.
 CRO_island_goes_home = {
@@ -449,7 +449,7 @@ CRO_island_goes_home = {
 	set_variable = {
 		CRO_crates_slots = 0
 	}
-	921 = {
+	852 = {
 		if = {
 			limit = {
 				is_core_of = CRO
@@ -477,7 +477,7 @@ CRO_island_goes_home = {
 			add_to_variable = {
 				CRO.CRO_crates_civ = building_level@dockyard
 			}
-			# Slots nobody used in the valley go home as empty ones.
+			# Slots nobody used in Istria go home as empty ones.
 			set_variable = {
 				CRO.CRO_crates_slots = CRO.CRO_island_slots
 			}
@@ -757,50 +757,67 @@ CRO_berlin_sulks = {
 	CRO_zagreb_medium = yes
 }
 
-# Checked every week: however Croatia got its land, the valley goes to Italy and the factories come home.
+# Checked every week: however Croatia got its land, Istria and Zara go to Italy and the factories come home.
 CRO_leave_the_valley = {
 	if = {
 		limit = {
 			owns_state = 109
-			owns_state = 921
+			OR = {
+				owns_state = 852
+				owns_state = 163
+			}
 			country_exists = ITA
-			NOT = {
-				has_war_with = ITA
-			}
+			NOT = { has_war_with = ITA }
 		}
-		set_capital = {
-			state = 109
-		}
-		109 = {
-			add_core_of = CRO
-		}
-		if = {
-			limit = {
-				921 = {
-					controller = {
-						has_war_with = ITA
-					}
-				}
-			}
-			921 = {
-				set_state_owner_to = ITA
-			}
-		}
-		else = {
-			ITA = {
-				transfer_state = 921
-			}
-		}
+		set_capital = { state = 109 }
+		109 = { add_core_of = CRO }
+		CRO_give_back_the_coast = yes
 		CRO_island_goes_home = yes
 	}
 }
-
+# Istria and Zara go back to Italy. An enemy who holds one of them keeps control.
+CRO_give_back_the_coast = {
+	if = {
+		limit = {
+			852 = { is_owned_by = CRO }
+			country_exists = ITA
+		}
+		if = {
+			limit = {
+				852 = { controller = { has_war_with = ITA } }
+			}
+			852 = { set_state_owner_to = ITA }
+		}
+		else = {
+			ITA = { transfer_state = 852 }
+		}
+	}
+	if = {
+		limit = {
+			163 = { is_owned_by = CRO }
+			country_exists = ITA
+		}
+		if = {
+			limit = {
+				163 = { controller = { has_war_with = ITA } }
+			}
+			163 = { set_state_owner_to = ITA }
+		}
+		else = {
+			ITA = { transfer_state = 163 }
+		}
+		163 = {
+			remove_core_of = CRO
+			set_compliance = 70
+		}
+	}
+}
 # Ore found while in exile: the mines are in Croatia, so the metal follows the government home.
 CRO_ore_goes_home = {
 	if = {
 		limit = { has_country_flag = CRO_ore_aluminium_103_14 }
 		clr_country_flag = CRO_ore_aluminium_103_14
-		add_resource = { type = aluminium amount = -14 state = 921 }
+		add_resource = { type = aluminium amount = -14 state = 852 }
 		if = {
 			limit = { owns_state = 103 }
 			add_resource = { type = aluminium amount = 14 state = 103 }
@@ -812,7 +829,7 @@ CRO_ore_goes_home = {
 	if = {
 		limit = { has_country_flag = CRO_ore_oil_104_7 }
 		clr_country_flag = CRO_ore_oil_104_7
-		add_resource = { type = oil amount = -7 state = 921 }
+		add_resource = { type = oil amount = -7 state = 852 }
 		if = {
 			limit = { owns_state = 104 }
 			add_resource = { type = oil amount = 7 state = 104 }
@@ -824,13 +841,13 @@ CRO_ore_goes_home = {
 	if = {
 		limit = { has_country_flag = CRO_ore_steel_109_15 }
 		clr_country_flag = CRO_ore_steel_109_15
-		add_resource = { type = steel amount = -15 state = 921 }
+		add_resource = { type = steel amount = -15 state = 852 }
 		add_resource = { type = steel amount = 15 state = 109 }
 	}
 	if = {
 		limit = { has_country_flag = CRO_ore_steel_104_24 }
 		clr_country_flag = CRO_ore_steel_104_24
-		add_resource = { type = steel amount = -24 state = 921 }
+		add_resource = { type = steel amount = -24 state = 852 }
 		if = {
 			limit = { owns_state = 104 }
 			add_resource = { type = steel amount = 24 state = 104 }
@@ -842,7 +859,7 @@ CRO_ore_goes_home = {
 	if = {
 		limit = { has_country_flag = CRO_ore_tungsten_104_6 }
 		clr_country_flag = CRO_ore_tungsten_104_6
-		add_resource = { type = tungsten amount = -6 state = 921 }
+		add_resource = { type = tungsten amount = -6 state = 852 }
 		if = {
 			limit = { owns_state = 104 }
 			add_resource = { type = tungsten amount = 6 state = 104 }
@@ -854,16 +871,16 @@ CRO_ore_goes_home = {
 	if = {
 		limit = { has_country_flag = CRO_ore_tungsten_109_16 }
 		clr_country_flag = CRO_ore_tungsten_109_16
-		add_resource = { type = tungsten amount = -16 state = 921 }
+		add_resource = { type = tungsten amount = -16 state = 852 }
 		add_resource = { type = tungsten amount = 16 state = 109 }
 	}
 }
-# The exiles and their families leave with the government. Italy gets the valley back as it was.
+# The exiles and their families leave with the government. Italy gets Istria back as it was.
 CRO_people_go_home = {
 	if = {
 		limit = { NOT = { has_country_flag = CRO_people_home } }
 		set_country_flag = CRO_people_home
-		921 = { add_manpower = -1380000 }
+		852 = { add_manpower = -1380000 }
 		109 = { add_manpower = 1380000 }
 	}
 }
