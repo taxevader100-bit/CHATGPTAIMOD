@@ -26,7 +26,7 @@ To start a rework, the owner can say: *"Read HANDOVER.md and rework Germany the 
 
 ### Content
 - Keep the historical sides. No leaving, switching or creating factions and no wars on historical allies, unless the owner asks.
-- No spies, agencies or operatives. No changes to equipment statistics.
+- No spies, agencies or operatives, and no nuclear focuses. No changes to equipment statistics.
 - Do not glorify fascism, Stalinism or atrocities. Irony, consequences and ordinary people carry the story.
 
 ### Writing
@@ -66,7 +66,7 @@ The owner called the USA tree "really good" and wanted Italy and Japan "in the s
 | USA (the model) | 185 | see file | `common/national_focus/focus_USA_gpt.txt` |
 | Italy | 204 | 9 | `common/national_focus/focus_ITA_gpt.txt` |
 | Croatia | 131 | see file | `common/national_focus/focus_CRO_gpt.txt` |
-| Japan | 206 | 12 | `common/national_focus/focus_JAP_gpt.txt` |
+| Japan | 199 | 10 | `common/national_focus/focus_JAP_gpt.txt` |
 
 When rebuilding, keep the **old focus ids** wherever decisions, events or AI plans use them, and give them new names, texts, positions and icons. Compare the reward totals before and after (factories, slots, research, manpower).
 

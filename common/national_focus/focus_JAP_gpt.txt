@@ -66,11 +66,6 @@ focus_tree = {
 		target = JAP_saga_the_neon_of_ginza
 		scroll_wheel_factor = 0.65
 	}
-	shortcut = {
-		name = JAP_saga_atom_shortcut
-		target = JAP_saga_doctor_nishina
-		scroll_wheel_factor = 0.65
-	}
 	focus = {
 		id = JAP_ministry_of_commerce_and_industry
 		icon = GFX_goal_saga_JAP_ministry_of_commerce_and_industry
@@ -562,46 +557,18 @@ focus_tree = {
 				custom_effect_tooltip = JAP_fund_the_riken_institute_tt
 				custom_effect_tooltip = generic_skip_one_line_tt
 			}
-			ELSE_IF = {
-				limit = {
-					JAP_zaibatsu_faction_is_at_least_influential = yes
-				}
-				IF = {
-					limit = {
-						282 = {
-							is_fully_controlled_by = ROOT
-							can_construct_building = nuclear_facility
-						}
-					}
-					282 = {
-						add_building_construction = {
-							type = nuclear_facility
-							level = 1
-							instant_build = yes
-							province = 1097
-						}
-					}
-					custom_effect_tooltip = generic_skip_one_line_tt
-				}
-				ELSE = {
-					random_core_state = {
-						limit = {
-							can_construct_building = nuclear_facility
-							is_owned_and_controlled_by = ROOT
-						}
-						construct_building_in_random_province = {
-							nuclear_facility = 1
-						}
-					}
-					custom_effect_tooltip = generic_skip_one_line_tt
-				}
-			}
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = JAP_masatoshi_okochi
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = {
 				localization_key = available_scientist_one_line_tt
 				CHARACTER = JAP_yoshio_nishina
+			}
+			add_tech_bonus = {
+				name = JAP_fund_the_riken_institute
+				bonus = 0.75
+				uses = 2
+				category = electronics
 			}
 		}
 	}
@@ -2566,12 +2533,6 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = JAP_tokko_idea_lar
 			add_political_power = 50
-			add_tech_bonus = {
-				name = JAP_crackdown_on_foreign_agents
-				bonus = 0.5
-				uses = 1
-				category = encryption_tech
-			}
 		}
 	}
 
@@ -9738,216 +9699,13 @@ focus_tree = {
 	}
 
 	focus = {
-		id = JAP_saga_doctor_nishina
-		icon = GFX_goal_saga_JAP_saga_doctor_nishina
-		x = 83
-		y = 12
-		cost = 3
-		available = {
-			date > 1940.6.1
-			has_completed_focus = JAP_fund_the_riken_institute
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			add_tech_bonus = {
-				name = JAP_saga_doctor_nishina
-				bonus = 0.5
-				uses = 1
-				category = electronics
-			}
-			add_political_power = 25
-		}
-	}
-
-	focus = {
-		id = JAP_ni_go_nuclear_project
-		icon = GFX_goal_saga_JAP_ni_go_nuclear_project
-		x = 82
-		y = 13
-		cost = 5
-		prerequisite = {
-			focus = JAP_saga_doctor_nishina
-		}
-		available = {
-			JAP_army_faction_is_at_least_influential = yes
-			OR = {
-				has_completed_focus = JAP_strenghten_the_supply_lines
-				has_completed_focus = JAP_pivot_towards_defensive_measures
-			}
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_RESEARCH
-		}
-		completion_reward = {
-			IF = {
-				limit = {
-					NOT = {
-						has_completed_focus = JAP_f_go_nuclear_project
-					}
-				}
-				add_tech_bonus = {
-					name = JAP_ni_go_nuclear_project
-					bonus = 0.25
-					uses = 1
-					category = nuclear
-				}
-				add_breakthrough_progress = {
-					specialization = specialization_nuclear
-					value = 0.15
-				}
-			}
-			ELSE = {
-				add_tech_bonus = {
-					name = JAP_ni_go_nuclear_project
-					bonus = 1
-					uses = 1
-					category = nuclear
-				}
-				add_breakthrough_progress = {
-					specialization = specialization_nuclear
-					value = 0.5
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_advanced_weapon_projects = yes
-			add_to_variable = {
-				JAP_advanced_weapons_sp_nuclear_bomb_speed_factor = 0.05
-				tooltip = sp_nuclear_bomb_speed_factor_tt
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_f_go_nuclear_project
-		icon = GFX_goal_saga_JAP_f_go_nuclear_project
-		x = 84
-		y = 13
-		cost = 5
-		prerequisite = {
-			focus = JAP_saga_doctor_nishina
-		}
-		available = {
-			JAP_naval_faction_is_at_least_influential = yes
-			OR = {
-				has_completed_focus = JAP_naval_armaments_program
-				has_completed_focus = JAP_assure_superior_naval_quality
-				has_completed_focus = JAP_fix_flawed_naval_designs
-			}
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_HISTORICAL
-			FOCUS_FILTER_RESEARCH
-			FOCUS_FILTER_IMPERIAL_INFLUENCE
-		}
-		completion_reward = {
-			IF = {
-				limit = {
-					NOT = {
-						has_completed_focus = JAP_ni_go_nuclear_project
-					}
-				}
-				add_tech_bonus = {
-					name = JAP_f_go_nuclear_project
-					bonus = 0.25
-					uses = 1
-					category = nuclear
-				}
-				add_breakthrough_progress = {
-					specialization = specialization_nuclear
-					value = 0.15
-				}
-			}
-			ELSE = {
-				add_tech_bonus = {
-					name = JAP_f_go_nuclear_project
-					bonus = 1
-					uses = 1
-					category = nuclear
-				}
-				add_breakthrough_progress = {
-					specialization = specialization_nuclear
-					value = 0.5
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_advanced_weapon_projects = yes
-			add_to_variable = {
-				JAP_advanced_weapons_sp_nuclear_engines_speed_factor = 0.25
-				tooltip = sp_nuclear_engines_speed_factor_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_small_naval_faction_gain = yes
-		}
-	}
-
-	focus = {
-		id = JAP_combined_nuclear_research_efforts
-		icon = GFX_goal_saga_JAP_combined_nuclear_research_efforts
-		x = 83
-		y = 14
-		cost = 5
-		prerequisite = {
-			focus = JAP_ni_go_nuclear_project
-		}
-		prerequisite = {
-			focus = JAP_f_go_nuclear_project
-		}
-		available = {
-			JAP_naval_faction_is_same_as_army = yes
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-		}
-		completion_reward = {
-			add_breakthrough_progress = {
-				specialization = specialization_nuclear
-				value = 1
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			JAP_add_or_modify_advanced_weapon_projects = yes
-			add_to_variable = {
-				JAP_advanced_weapons_production_speed_nuclear_reactor_factor = 0.15
-				tooltip = production_speed_nuclear_reactor_factor_tt
-			}
-			country_event = {
-				id = jap_saga.24
-				days = 1
-			}
-		}
-	}
-
-	focus = {
 		id = JAP_end_the_interservice_rivalry
 		icon = GFX_goal_saga_JAP_end_the_interservice_rivalry
-		x = 83
-		y = 15
+		x = 40
+		y = 9
 		cost = 5
 		prerequisite = {
-			focus = JAP_combined_nuclear_research_efforts
+			focus = JAP_combined_arms
 		}
 		available = {
 			JAP_naval_faction_is_same_as_army = yes
@@ -9974,87 +9732,6 @@ focus_tree = {
 				days = 1
 			}
 			JAP_service_middle = yes
-		}
-	}
-
-	focus = {
-		id = JAP_saga_ramsay
-		icon = GFX_goal_saga_JAP_saga_ramsay
-		x = 88
-		y = 12
-		cost = 3
-		available = {
-			date > 1936.9.1
-			has_completed_focus = JAP_form_cabinet_intelligence_bureau
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			add_political_power = 25
-			country_event = {
-				id = jap_saga.26
-				days = 2
-			}
-			add_tech_bonus = {
-				name = JAP_saga_ramsay
-				bonus = 0.5
-				uses = 1
-				category = encryption_tech
-			}
-		}
-	}
-
-	focus = {
-		id = JAP_saga_the_nakano_school
-		icon = GFX_goal_saga_JAP_saga_the_nakano_school
-		x = 87
-		y = 13
-		cost = 3
-		prerequisite = {
-			focus = JAP_saga_ramsay
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			add_ideas = JAP_saga_nakano_idea
-		}
-	}
-
-	focus = {
-		id = JAP_saga_eastern_jewel
-		icon = GFX_goal_saga_JAP_saga_eastern_jewel
-		x = 89
-		y = 13
-		cost = 3
-		prerequisite = {
-			focus = JAP_saga_ramsay
-		}
-		ai_will_do = {
-			factor = 3
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			if = {
-				limit = {
-					country_exists = MIN
-				}
-				MIN = {
-					add_manpower = 20000
-					army_experience = 25
-				}
-			}
-			add_political_power = 25
-			army_experience = 15
 		}
 	}
 
