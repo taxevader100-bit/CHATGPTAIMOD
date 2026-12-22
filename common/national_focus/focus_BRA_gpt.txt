@@ -346,20 +346,7 @@ focus_tree = {
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
 		completion_reward = {
-			IF = {
-				limit = {
-					has_dlc = "La Resistance"
-				}
-				#create_intelligence_agency = yes
-				create_intelligence_agency = { 
-					name = "Departamento de Ordem"
-					icon = GFX_intelligence_agency_logo_BRA_neutrality
-				}
-				upgrade_intelligence_agency = upgrade_passive_defense 
-			}
-			ELSE = {
-				add_ideas = BRA_departamento_de_political_e_social_no_lar
-			}
+			add_ideas = BRA_departamento_de_political_e_social_no_lar
 		}
 	}
 
