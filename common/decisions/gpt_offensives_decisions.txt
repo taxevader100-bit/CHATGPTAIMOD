@@ -1,0 +1,16 @@
+gpt_war_room = {
+	JAP_op_open_decision = {
+		icon = generic_operation
+		allowed = { original_tag = JAP }
+		visible = { is_ai = no tag = JAP }
+		available = { NOT = { check_variable = { JAP_op_window = 1 } } }
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = gpt_war_room_tt
+			hidden_effect = { JAP_op_open = yes }
+		}
+	}
+}

@@ -4,14 +4,7 @@ add_ideas = no_training
 army_experience = 10
 navy_experience = 10
 air_experience = 2
-oob = "CRO_1936"
-if = {
-	limit = { has_dlc = "Man the Guns" }
-		# (vanilla navy restore) set_naval_oob = "YUG_1936_naval_mtg"
-	else = {
-		# (vanilla navy restore) set_naval_oob = "YUG_1936_naval_legacy"
-	}
-}
+oob = "CRO_1936"	# also holds the fleet at Rhodes, the Yugoslav naval files are based at Split
 
 set_research_slots = 3
 add_timed_idea = { idea = GER_mefo_bills_1 days = 1330 }
@@ -211,7 +204,6 @@ if = {
 ### Vanilla navy restore: starting fleets and ship designs from the base game ###
 if = {
 	limit = { has_dlc = "Man the Guns" }
-	set_naval_oob = "YUG_1936_naval_mtg"
 	create_equipment_variant = {
 		name = "Dubrovnik Class"				
 		type = ship_hull_light_2
@@ -249,7 +241,6 @@ if = {
 }
 if = {
 	limit = { NOT = { has_dlc = "Man the Guns" } }
-	set_naval_oob = "YUG_1936_naval_legacy"
 	create_equipment_variant = {
 		name = "Dubrovnik Class"
 		type = destroyer_1

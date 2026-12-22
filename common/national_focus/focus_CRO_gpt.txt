@@ -22,7 +22,7 @@ focus_tree = {
 		y = 5
 		cost = 0.2
 		ai_will_do = {
-			factor = 0
+			factor = 10000
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -1837,6 +1837,7 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 25
 			add_manpower = 6000
+			CRO_ensure_ustasha_template = yes
 			164 = {
 				create_unit = {
 					division = "division_template = \"Ustaska Bojna\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
@@ -1906,6 +1907,7 @@ focus_tree = {
 					enemy = YUG
 				}
 			}
+			CRO_ensure_ustasha_template = yes
 			163 = {
 				create_unit = {
 					division = "division_template = \"Ustaska Bojna\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
@@ -1963,6 +1965,9 @@ focus_tree = {
 		}
 		available = {
 			owns_state = 109
+			NOT = {
+				has_country_flag = CRO_serbia_refused
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_POLITICAL
@@ -2270,6 +2275,7 @@ focus_tree = {
 			factor = 40
 		}
 		completion_reward = {
+			CRO_ensure_domobran_template = yes
 			109 = {
 				create_unit = {
 					division = "division_template = \"Domobranska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"

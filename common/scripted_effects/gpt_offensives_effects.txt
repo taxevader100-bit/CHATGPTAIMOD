@@ -1,0 +1,4114 @@
+# Offensive planner. One table of sectors per nation: see SECTORS below to add another country.
+# SECTORS: 1 North China Plain; 2 Shandong; 3 Shanxi and Suiyuan; 4 Lower Yangtze; 5 Central Plains; 6 Wuhan and the Lakes; 7 South China Coast; 8 Sichuan and Guizhou; 9 Yunnan and Xikang; 10 The Northwest; 11 Indochina; 12 Siam and Malaya; 13 Burma; 14 Eastern India; 15 The Philippines; 16 The Indies; 17 New Guinea; 18 Vladivostok; 19 Mongolia
+JAP_op_open = {
+	set_variable = {
+		JAP_op_window = 1
+	}
+}
+JAP_op_close = {
+	set_variable = {
+		JAP_op_window = 0
+	}
+}
+JAP_op_pick_1 = {
+	set_variable = {
+		JAP_op_target = 1
+	}
+}
+JAP_op_pick_2 = {
+	set_variable = {
+		JAP_op_target = 2
+	}
+}
+JAP_op_pick_3 = {
+	set_variable = {
+		JAP_op_target = 3
+	}
+}
+JAP_op_pick_4 = {
+	set_variable = {
+		JAP_op_target = 4
+	}
+}
+JAP_op_pick_5 = {
+	set_variable = {
+		JAP_op_target = 5
+	}
+}
+JAP_op_pick_6 = {
+	set_variable = {
+		JAP_op_target = 6
+	}
+}
+JAP_op_pick_7 = {
+	set_variable = {
+		JAP_op_target = 7
+	}
+}
+JAP_op_pick_8 = {
+	set_variable = {
+		JAP_op_target = 8
+	}
+}
+JAP_op_pick_9 = {
+	set_variable = {
+		JAP_op_target = 9
+	}
+}
+JAP_op_pick_10 = {
+	set_variable = {
+		JAP_op_target = 10
+	}
+}
+JAP_op_pick_11 = {
+	set_variable = {
+		JAP_op_target = 11
+	}
+}
+JAP_op_pick_12 = {
+	set_variable = {
+		JAP_op_target = 12
+	}
+}
+JAP_op_pick_13 = {
+	set_variable = {
+		JAP_op_target = 13
+	}
+}
+JAP_op_pick_14 = {
+	set_variable = {
+		JAP_op_target = 14
+	}
+}
+JAP_op_pick_15 = {
+	set_variable = {
+		JAP_op_target = 15
+	}
+}
+JAP_op_pick_16 = {
+	set_variable = {
+		JAP_op_target = 16
+	}
+}
+JAP_op_pick_17 = {
+	set_variable = {
+		JAP_op_target = 17
+	}
+}
+JAP_op_pick_18 = {
+	set_variable = {
+		JAP_op_target = 18
+	}
+}
+JAP_op_pick_19 = {
+	set_variable = {
+		JAP_op_target = 19
+	}
+}
+JAP_op_order_1 = {
+	add_to_variable = {
+		JAP_op_points = -20
+	}
+	add_to_variable = {
+		JAP_op_active = 1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 1
+			}
+		}
+		set_variable = {
+			JAP_op_state_1 = 1
+		}
+		set_variable = {
+			JAP_op_size_1 = 1
+		}
+		country_event = {
+			id = gpt_offensive.1
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 2
+			}
+		}
+		set_variable = {
+			JAP_op_state_2 = 1
+		}
+		set_variable = {
+			JAP_op_size_2 = 1
+		}
+		country_event = {
+			id = gpt_offensive.2
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 3
+			}
+		}
+		set_variable = {
+			JAP_op_state_3 = 1
+		}
+		set_variable = {
+			JAP_op_size_3 = 1
+		}
+		country_event = {
+			id = gpt_offensive.3
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 4
+			}
+		}
+		set_variable = {
+			JAP_op_state_4 = 1
+		}
+		set_variable = {
+			JAP_op_size_4 = 1
+		}
+		country_event = {
+			id = gpt_offensive.4
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 5
+			}
+		}
+		set_variable = {
+			JAP_op_state_5 = 1
+		}
+		set_variable = {
+			JAP_op_size_5 = 1
+		}
+		country_event = {
+			id = gpt_offensive.5
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 6
+			}
+		}
+		set_variable = {
+			JAP_op_state_6 = 1
+		}
+		set_variable = {
+			JAP_op_size_6 = 1
+		}
+		country_event = {
+			id = gpt_offensive.6
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 7
+			}
+		}
+		set_variable = {
+			JAP_op_state_7 = 1
+		}
+		set_variable = {
+			JAP_op_size_7 = 1
+		}
+		country_event = {
+			id = gpt_offensive.7
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 8
+			}
+		}
+		set_variable = {
+			JAP_op_state_8 = 1
+		}
+		set_variable = {
+			JAP_op_size_8 = 1
+		}
+		country_event = {
+			id = gpt_offensive.8
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 9
+			}
+		}
+		set_variable = {
+			JAP_op_state_9 = 1
+		}
+		set_variable = {
+			JAP_op_size_9 = 1
+		}
+		country_event = {
+			id = gpt_offensive.9
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 10
+			}
+		}
+		set_variable = {
+			JAP_op_state_10 = 1
+		}
+		set_variable = {
+			JAP_op_size_10 = 1
+		}
+		country_event = {
+			id = gpt_offensive.10
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 11
+			}
+		}
+		set_variable = {
+			JAP_op_state_11 = 1
+		}
+		set_variable = {
+			JAP_op_size_11 = 1
+		}
+		country_event = {
+			id = gpt_offensive.11
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 12
+			}
+		}
+		set_variable = {
+			JAP_op_state_12 = 1
+		}
+		set_variable = {
+			JAP_op_size_12 = 1
+		}
+		country_event = {
+			id = gpt_offensive.12
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 13
+			}
+		}
+		set_variable = {
+			JAP_op_state_13 = 1
+		}
+		set_variable = {
+			JAP_op_size_13 = 1
+		}
+		country_event = {
+			id = gpt_offensive.13
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 14
+			}
+		}
+		set_variable = {
+			JAP_op_state_14 = 1
+		}
+		set_variable = {
+			JAP_op_size_14 = 1
+		}
+		country_event = {
+			id = gpt_offensive.14
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 15
+			}
+		}
+		set_variable = {
+			JAP_op_state_15 = 1
+		}
+		set_variable = {
+			JAP_op_size_15 = 1
+		}
+		country_event = {
+			id = gpt_offensive.15
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 16
+			}
+		}
+		set_variable = {
+			JAP_op_state_16 = 1
+		}
+		set_variable = {
+			JAP_op_size_16 = 1
+		}
+		country_event = {
+			id = gpt_offensive.16
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 17
+			}
+		}
+		set_variable = {
+			JAP_op_state_17 = 1
+		}
+		set_variable = {
+			JAP_op_size_17 = 1
+		}
+		country_event = {
+			id = gpt_offensive.17
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 18
+			}
+		}
+		set_variable = {
+			JAP_op_state_18 = 1
+		}
+		set_variable = {
+			JAP_op_size_18 = 1
+		}
+		country_event = {
+			id = gpt_offensive.18
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 19
+			}
+		}
+		set_variable = {
+			JAP_op_state_19 = 1
+		}
+		set_variable = {
+			JAP_op_size_19 = 1
+		}
+		country_event = {
+			id = gpt_offensive.19
+			days = 20
+		}
+	}
+}
+JAP_op_order_2 = {
+	add_to_variable = {
+		JAP_op_points = -40
+	}
+	add_to_variable = {
+		JAP_op_active = 1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 1
+			}
+		}
+		set_variable = {
+			JAP_op_state_1 = 1
+		}
+		set_variable = {
+			JAP_op_size_1 = 2
+		}
+		country_event = {
+			id = gpt_offensive.1
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 2
+			}
+		}
+		set_variable = {
+			JAP_op_state_2 = 1
+		}
+		set_variable = {
+			JAP_op_size_2 = 2
+		}
+		country_event = {
+			id = gpt_offensive.2
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 3
+			}
+		}
+		set_variable = {
+			JAP_op_state_3 = 1
+		}
+		set_variable = {
+			JAP_op_size_3 = 2
+		}
+		country_event = {
+			id = gpt_offensive.3
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 4
+			}
+		}
+		set_variable = {
+			JAP_op_state_4 = 1
+		}
+		set_variable = {
+			JAP_op_size_4 = 2
+		}
+		country_event = {
+			id = gpt_offensive.4
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 5
+			}
+		}
+		set_variable = {
+			JAP_op_state_5 = 1
+		}
+		set_variable = {
+			JAP_op_size_5 = 2
+		}
+		country_event = {
+			id = gpt_offensive.5
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 6
+			}
+		}
+		set_variable = {
+			JAP_op_state_6 = 1
+		}
+		set_variable = {
+			JAP_op_size_6 = 2
+		}
+		country_event = {
+			id = gpt_offensive.6
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 7
+			}
+		}
+		set_variable = {
+			JAP_op_state_7 = 1
+		}
+		set_variable = {
+			JAP_op_size_7 = 2
+		}
+		country_event = {
+			id = gpt_offensive.7
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 8
+			}
+		}
+		set_variable = {
+			JAP_op_state_8 = 1
+		}
+		set_variable = {
+			JAP_op_size_8 = 2
+		}
+		country_event = {
+			id = gpt_offensive.8
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 9
+			}
+		}
+		set_variable = {
+			JAP_op_state_9 = 1
+		}
+		set_variable = {
+			JAP_op_size_9 = 2
+		}
+		country_event = {
+			id = gpt_offensive.9
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 10
+			}
+		}
+		set_variable = {
+			JAP_op_state_10 = 1
+		}
+		set_variable = {
+			JAP_op_size_10 = 2
+		}
+		country_event = {
+			id = gpt_offensive.10
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 11
+			}
+		}
+		set_variable = {
+			JAP_op_state_11 = 1
+		}
+		set_variable = {
+			JAP_op_size_11 = 2
+		}
+		country_event = {
+			id = gpt_offensive.11
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 12
+			}
+		}
+		set_variable = {
+			JAP_op_state_12 = 1
+		}
+		set_variable = {
+			JAP_op_size_12 = 2
+		}
+		country_event = {
+			id = gpt_offensive.12
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 13
+			}
+		}
+		set_variable = {
+			JAP_op_state_13 = 1
+		}
+		set_variable = {
+			JAP_op_size_13 = 2
+		}
+		country_event = {
+			id = gpt_offensive.13
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 14
+			}
+		}
+		set_variable = {
+			JAP_op_state_14 = 1
+		}
+		set_variable = {
+			JAP_op_size_14 = 2
+		}
+		country_event = {
+			id = gpt_offensive.14
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 15
+			}
+		}
+		set_variable = {
+			JAP_op_state_15 = 1
+		}
+		set_variable = {
+			JAP_op_size_15 = 2
+		}
+		country_event = {
+			id = gpt_offensive.15
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 16
+			}
+		}
+		set_variable = {
+			JAP_op_state_16 = 1
+		}
+		set_variable = {
+			JAP_op_size_16 = 2
+		}
+		country_event = {
+			id = gpt_offensive.16
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 17
+			}
+		}
+		set_variable = {
+			JAP_op_state_17 = 1
+		}
+		set_variable = {
+			JAP_op_size_17 = 2
+		}
+		country_event = {
+			id = gpt_offensive.17
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 18
+			}
+		}
+		set_variable = {
+			JAP_op_state_18 = 1
+		}
+		set_variable = {
+			JAP_op_size_18 = 2
+		}
+		country_event = {
+			id = gpt_offensive.18
+			days = 20
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_op_target = 19
+			}
+		}
+		set_variable = {
+			JAP_op_state_19 = 1
+		}
+		set_variable = {
+			JAP_op_size_19 = 2
+		}
+		country_event = {
+			id = gpt_offensive.19
+			days = 20
+		}
+	}
+}
+JAP_op_begin_1 = {
+	set_variable = {
+		JAP_op_state_1 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_1 = 2
+			}
+		}
+		608 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		609 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		614 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		611 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		608 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		609 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		614 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		611 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_1 = 2
+				}
+			}
+			608 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			609 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			614 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			611 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			608 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			609 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			614 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			611 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_1 = {
+	set_variable = {
+		JAP_op_state_1 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_2 = {
+	set_variable = {
+		JAP_op_state_2 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_2 = 2
+			}
+		}
+		597 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		743 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		597 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		743 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_2 = 2
+				}
+			}
+			597 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			743 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			597 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			743 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_2 = {
+	set_variable = {
+		JAP_op_state_2 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_3 = {
+	set_variable = {
+		JAP_op_state_3 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_3 = 2
+			}
+		}
+		615 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		621 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		746 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		615 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		621 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		746 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_3 = 2
+				}
+			}
+			615 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			621 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			746 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			615 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			621 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			746 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_3 = {
+	set_variable = {
+		JAP_op_state_3 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_4 = {
+	set_variable = {
+		JAP_op_state_4 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_4 = 2
+			}
+		}
+		613 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		598 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		606 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		596 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		749 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		613 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		598 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		606 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		596 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		749 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_4 = 2
+				}
+			}
+			613 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			598 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			606 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			596 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			749 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			613 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			598 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			606 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			596 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			749 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_4 = {
+	set_variable = {
+		JAP_op_state_4 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_5 = {
+	set_variable = {
+		JAP_op_state_5 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_5 = 2
+			}
+		}
+		607 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		622 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		744 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		607 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		622 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		744 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_5 = 2
+				}
+			}
+			607 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			622 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			744 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			607 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			622 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			744 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_5 = {
+	set_variable = {
+		JAP_op_state_5 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_6 = {
+	set_variable = {
+		JAP_op_state_6 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_6 = 2
+			}
+		}
+		620 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		600 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		602 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		620 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		600 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		602 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_6 = 2
+				}
+			}
+			620 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			600 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			602 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			620 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			600 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			602 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_6 = {
+	set_variable = {
+		JAP_op_state_6 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_7 = {
+	set_variable = {
+		JAP_op_state_7 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_7 = 2
+			}
+		}
+		595 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		593 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		592 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		599 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		594 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		728 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		326 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		729 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		591 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		595 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		593 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		592 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		599 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		594 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		728 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		326 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		729 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		591 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_7 = 2
+				}
+			}
+			595 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			593 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			592 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			599 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			594 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			728 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			326 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			729 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			591 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			595 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			593 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			592 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			599 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			594 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			728 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			326 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			729 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			591 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_7 = {
+	set_variable = {
+		JAP_op_state_7 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_8 = {
+	set_variable = {
+		JAP_op_state_8 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_8 = 2
+			}
+		}
+		605 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		603 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		748 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		750 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		751 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		752 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		605 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		603 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		748 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		750 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		751 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		752 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_8 = 2
+				}
+			}
+			605 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			603 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			748 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			750 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			751 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			752 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			605 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			603 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			748 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			750 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			751 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			752 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_8 = {
+	set_variable = {
+		JAP_op_state_8 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_9 = {
+	set_variable = {
+		JAP_op_state_9 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_9 = 2
+			}
+		}
+		325 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		747 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		601 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		325 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		747 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		601 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_9 = 2
+				}
+			}
+			325 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			747 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			601 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			325 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			747 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			601 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_9 = {
+	set_variable = {
+		JAP_op_state_9 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_10 = {
+	set_variable = {
+		JAP_op_state_10 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_10 = 2
+			}
+		}
+		616 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		283 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		753 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		604 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		756 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		616 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		283 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		753 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		604 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		756 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_10 = 2
+				}
+			}
+			616 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			283 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			753 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			604 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			756 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			616 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			283 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			753 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			604 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			756 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_10 = {
+	set_variable = {
+		JAP_op_state_10 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_11 = {
+	set_variable = {
+		JAP_op_state_11 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_11 = 2
+			}
+		}
+		671 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		670 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		286 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		741 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		671 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		670 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		286 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		741 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_11 = 2
+				}
+			}
+			671 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			670 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			286 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			741 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			671 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			670 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			286 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			741 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_11 = {
+	set_variable = {
+		JAP_op_state_11 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_12 = {
+	set_variable = {
+		JAP_op_state_12 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_12 = 2
+			}
+		}
+		289 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		868 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		869 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		724 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		336 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		289 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		868 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		869 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		724 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		336 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_12 = 2
+				}
+			}
+			289 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			868 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			869 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			724 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			336 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			289 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			868 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			869 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			724 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			336 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_12 = {
+	set_variable = {
+		JAP_op_state_12 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_13 = {
+	set_variable = {
+		JAP_op_state_13 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_13 = 2
+			}
+		}
+		288 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		640 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		288 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		640 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_13 = 2
+				}
+			}
+			288 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			640 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			288 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			640 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_13 = {
+	set_variable = {
+		JAP_op_state_13 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_14 = {
+	set_variable = {
+		JAP_op_state_14 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_14 = 2
+			}
+		}
+		432 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		430 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		431 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		435 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		434 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		426 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		432 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		430 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		431 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		435 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		434 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		426 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_14 = 2
+				}
+			}
+			432 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			430 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			431 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			435 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			434 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			426 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			432 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			430 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			431 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			435 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			434 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			426 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_14 = {
+	set_variable = {
+		JAP_op_state_14 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_15 = {
+	set_variable = {
+		JAP_op_state_15 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_15 = 2
+			}
+		}
+		623 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		327 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		624 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		625 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		628 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		626 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		627 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		623 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		327 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		624 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		625 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		628 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		626 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		627 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_15 = 2
+				}
+			}
+			623 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			327 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			624 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			625 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			628 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			626 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			627 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			623 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			327 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			624 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			625 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			628 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			626 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			627 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_15 = {
+	set_variable = {
+		JAP_op_state_15 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_16 = {
+	set_variable = {
+		JAP_op_state_16 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_16 = 2
+			}
+		}
+		672 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		333 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		334 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		335 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		673 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		668 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		672 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		333 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		334 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		335 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		673 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		668 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_16 = 2
+				}
+			}
+			672 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			333 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			334 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			335 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			673 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			668 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			672 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			333 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			334 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			335 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			673 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			668 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_16 = {
+	set_variable = {
+		JAP_op_state_16 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_17 = {
+	set_variable = {
+		JAP_op_state_17 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_17 = 2
+			}
+		}
+		669 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		523 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		669 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		523 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_17 = 2
+				}
+			}
+			669 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			523 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			669 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			523 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_17 = {
+	set_variable = {
+		JAP_op_state_17 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_18 = {
+	set_variable = {
+		JAP_op_state_18 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_18 = 2
+			}
+		}
+		408 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		408 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_18 = 2
+				}
+			}
+			408 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			408 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_18 = {
+	set_variable = {
+		JAP_op_state_18 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_begin_19 = {
+	set_variable = {
+		JAP_op_state_19 = 2
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_op_size_19 = 2
+			}
+		}
+		330 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		817 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+		819 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_major
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	else = {
+		330 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		817 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+		819 = {
+			add_dynamic_modifier = {
+				modifier = gpt_offensive_limited
+				scope = JAP
+				days = 90
+			}
+		}
+	}
+	if = {
+		limit = {
+			MIN = {
+				exists = yes
+				is_subject_of = JAP
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_size_19 = 2
+				}
+			}
+			330 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			817 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+			819 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_major
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+		else = {
+			330 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			817 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+			819 = {
+				add_dynamic_modifier = {
+					modifier = gpt_offensive_limited
+					scope = MIN
+					days = 90
+				}
+			}
+		}
+	}
+}
+JAP_op_end_19 = {
+	set_variable = {
+		JAP_op_state_19 = 0
+	}
+	add_to_variable = {
+		JAP_op_active = -1
+	}
+}
+JAP_op_monthly = {
+	add_to_variable = {
+		JAP_op_points = 8
+	}
+	add_to_variable = {
+		JAP_op_points = JAP_op_income
+	}
+	clamp_variable = {
+		var = JAP_op_points
+		min = 0
+		max = 100
+	}
+	if = {
+		limit = {
+			has_war = yes
+			NOT = {
+				has_idea = JAP_op_fronts_idea
+			}
+		}
+		add_ideas = JAP_op_fronts_idea
+	}
+	else_if = {
+		limit = {
+			NOT = {
+				has_war = yes
+			}
+			has_idea = JAP_op_fronts_idea
+		}
+		remove_ideas = JAP_op_fronts_idea
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			has_war = yes
+			check_variable = {
+				JAP_op_active < 2
+			}
+			check_variable = {
+				JAP_op_points > 19
+			}
+		}
+		set_variable = {
+			JAP_op_target = 0
+		}
+		random_list = {
+			1 = {
+			}
+			60 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_1 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_1 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 1
+				}
+			}
+			30 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_2 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_2 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 2
+				}
+			}
+			20 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_3 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_3 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 3
+				}
+			}
+			50 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_4 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_4 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 4
+				}
+			}
+			30 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_5 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_5 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 5
+				}
+			}
+			40 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_6 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_6 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 6
+				}
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_7 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_7 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 7
+				}
+			}
+			15 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_8 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_8 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 8
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_9 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_9 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 9
+				}
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_10 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_10 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 10
+				}
+			}
+			15 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_11 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_11 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 11
+				}
+			}
+			40 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_12 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_12 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 12
+				}
+			}
+			30 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_13 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_13 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 13
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_14 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_14 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 14
+				}
+			}
+			50 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_15 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_15 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 15
+				}
+			}
+			40 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_16 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_16 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 16
+				}
+			}
+			15 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_17 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_17 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 17
+				}
+			}
+			10 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_18 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_18 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 18
+				}
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					NOT = {
+						JAP_op_can_19 = yes
+					}
+				}
+				modifier = {
+					factor = 0
+					check_variable = {
+						JAP_op_state_19 > 0
+					}
+				}
+				set_variable = {
+					JAP_op_target = 19
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_op_target > 0
+				}
+				check_variable = {
+					JAP_op_points > 39
+				}
+			}
+			JAP_op_order_2 = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					JAP_op_target > 0
+				}
+			}
+			JAP_op_order_1 = yes
+		}
+	}
+}

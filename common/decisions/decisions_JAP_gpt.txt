@@ -3962,7 +3962,7 @@ JAP_kwantung_army_decisions = {
 			is_subject = no 
 			NOT = { has_war_with = CHI }
 			NOT = {
-				has_completed_focus = JAP_subdue_the_kwantung_army
+				always = no
 			}
 			613 = {
 				OWNER = {
@@ -4069,7 +4069,7 @@ JAP_kwantung_army_decisions = {
 				has_subject = RNG
 				has_subject = CHI
 				AND = {
-					has_completed_focus = JAP_subdue_the_kwantung_army
+					always = no
 					owns_state = 613 # Shanghai
 				}
 			}
@@ -9522,7 +9522,7 @@ economy_decisions = {
 		
 		visible = {
 			OR = {
-				has_completed_focus = JAP_give_it_your_all_for_the_emperor
+				always = no
 				always = no
 			}
 		}
@@ -9534,7 +9534,7 @@ economy_decisions = {
 
 		target_array = ROOT.core_states
 	    
-		target_root_trigger = { has_completed_focus = JAP_give_it_your_all_for_the_emperor }
+		target_root_trigger = { always = no }
 	    target_trigger = {
 	        FROM = {
 	        	JAP_is_home_islands_state = yes

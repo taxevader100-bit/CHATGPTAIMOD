@@ -428,8 +428,8 @@ TZ_can_use_generic_faction_diplomacy = {
 
 TZ_JAP_has_advanced_last_stand = {
 	OR = {
-		has_completed_focus = JAP_indoctrination_in_the_military_academy
-		has_completed_focus = JAP_issue_the_senjinkun_military_code
+		always = no
+		always = no
 	}
 }
 
@@ -453,7 +453,7 @@ TZ_JAP_southern_offensive_ready = {
 	has_capitulated = no
 	OR = {
 		AND = {
-			has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors
+			always = no
 			NOT = { date < 1941.6.1 }
 		}
 		AND = {

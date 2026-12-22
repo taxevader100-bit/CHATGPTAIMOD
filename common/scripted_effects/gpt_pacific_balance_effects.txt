@@ -4,90 +4,60 @@ USA_mg_pacific_pick1 = {
 		USA_pb_target = 1
 	}
 	USA_mg_pacific_count = yes
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 USA_mg_pacific_pick2 = {
 	set_variable = {
 		USA_pb_target = 2
 	}
 	USA_mg_pacific_count = yes
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 USA_mg_pacific_pick3 = {
 	set_variable = {
 		USA_pb_target = 3
 	}
 	USA_mg_pacific_count = yes
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 USA_mg_pacific_pick4 = {
 	set_variable = {
 		USA_pb_target = 4
 	}
 	USA_mg_pacific_count = yes
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 USA_mg_pacific_pick5 = {
 	set_variable = {
 		USA_pb_target = 5
 	}
 	USA_mg_pacific_count = yes
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 USA_mg_pacific_pick6 = {
 	set_variable = {
 		USA_pb_target = 6
 	}
 	USA_mg_pacific_count = yes
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 USA_mg_pacific_pick7 = {
 	set_variable = {
 		USA_pb_target = 7
 	}
 	USA_mg_pacific_count = yes
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 USA_mg_pacific_pick8 = {
 	set_variable = {
 		USA_pb_target = 8
 	}
 	USA_mg_pacific_count = yes
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 USA_mg_pacific_pick9 = {
 	set_variable = {
 		USA_pb_target = 9
 	}
 	USA_mg_pacific_count = yes
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 USA_mg_pacific_pick10 = {
 	set_variable = {
 		USA_pb_target = 10
 	}
 	USA_mg_pacific_count = yes
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 USA_mg_pacific_count = {
 	set_variable = {
@@ -97,7 +67,7 @@ USA_mg_pacific_count = {
 		limit = {
 			631 = {
 				NOT = {
-					is_controlled_by = JAP
+					controller = { is_ally_with = JAP }
 				}
 			}
 		}
@@ -109,7 +79,7 @@ USA_mg_pacific_count = {
 		limit = {
 			632 = {
 				NOT = {
-					is_controlled_by = JAP
+					controller = { is_ally_with = JAP }
 				}
 			}
 		}
@@ -121,7 +91,7 @@ USA_mg_pacific_count = {
 		limit = {
 			638 = {
 				NOT = {
-					is_controlled_by = JAP
+					controller = { is_ally_with = JAP }
 				}
 			}
 		}
@@ -133,7 +103,7 @@ USA_mg_pacific_count = {
 		limit = {
 			629 = {
 				NOT = {
-					is_controlled_by = JAP
+					controller = { is_ally_with = JAP }
 				}
 			}
 		}
@@ -145,7 +115,7 @@ USA_mg_pacific_count = {
 		limit = {
 			647 = {
 				NOT = {
-					is_controlled_by = JAP
+					controller = { is_ally_with = JAP }
 				}
 			}
 		}
@@ -157,7 +127,7 @@ USA_mg_pacific_count = {
 		limit = {
 			646 = {
 				NOT = {
-					is_controlled_by = JAP
+					controller = { is_ally_with = JAP }
 				}
 			}
 		}
@@ -169,7 +139,7 @@ USA_mg_pacific_count = {
 		limit = {
 			645 = {
 				NOT = {
-					is_controlled_by = JAP
+					controller = { is_ally_with = JAP }
 				}
 			}
 		}
@@ -181,7 +151,7 @@ USA_mg_pacific_count = {
 		limit = {
 			526 = {
 				NOT = {
-					is_controlled_by = JAP
+					controller = { is_ally_with = JAP }
 				}
 			}
 		}
@@ -193,7 +163,7 @@ USA_mg_pacific_count = {
 		limit = {
 			327 = {
 				NOT = {
-					is_controlled_by = JAP
+					controller = { is_ally_with = JAP }
 				}
 			}
 		}
@@ -205,7 +175,7 @@ USA_mg_pacific_count = {
 		limit = {
 			523 = {
 				NOT = {
-					is_controlled_by = JAP
+					controller = { is_ally_with = JAP }
 				}
 			}
 		}
@@ -218,9 +188,6 @@ USA_mg_pacific_start = {
 	USA_mg_pacific_count = yes
 	set_variable = {
 		USA_mg_open = 3
-	}
-	add_to_variable = {
-		USA_mg_tick = 1
 	}
 }
 USA_mg_pacific_staff = {
@@ -236,7 +203,7 @@ USA_mg_pacific_staff = {
 		USA_pb_phase = 1
 	}
 	random_list = {
-		60 = {
+		56 = {
 			set_variable = {
 				global.USA_pb_seen = USA_pb_target
 			}
@@ -295,9 +262,6 @@ USA_mg_pacific_staff = {
 	country_event = {
 		id = gpt_pacific.1
 		days = 45
-	}
-	add_to_variable = {
-		USA_mg_tick = 1
 	}
 }
 USA_mg_pacific_line = {
@@ -312,7 +276,7 @@ USA_mg_pacific_line = {
 		USA_pb_phase = 1
 	}
 	random_list = {
-		60 = {
+		56 = {
 			set_variable = {
 				global.USA_pb_seen = USA_pb_target
 			}
@@ -371,9 +335,6 @@ USA_mg_pacific_line = {
 	country_event = {
 		id = gpt_pacific.1
 		days = 45
-	}
-	add_to_variable = {
-		USA_mg_tick = 1
 	}
 }
 USA_mg_pacific_launch = {
@@ -1037,9 +998,6 @@ USA_mg_pacific_launch = {
 	set_variable = {
 		USA_pb_phase = 2
 	}
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 USA_mg_pacific_end = {
 	set_variable = {
@@ -1048,99 +1006,66 @@ USA_mg_pacific_end = {
 	set_variable = {
 		global.USA_pb_seen = 0
 	}
-	add_to_variable = {
-		USA_mg_tick = 1
-	}
 }
 JAP_mg_pacific_pick1 = {
 	set_variable = {
 		JAP_pb_target = 1
 	}
 	JAP_mg_pacific_count = yes
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_pacific_pick2 = {
 	set_variable = {
 		JAP_pb_target = 2
 	}
 	JAP_mg_pacific_count = yes
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_pacific_pick3 = {
 	set_variable = {
 		JAP_pb_target = 3
 	}
 	JAP_mg_pacific_count = yes
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_pacific_pick4 = {
 	set_variable = {
 		JAP_pb_target = 4
 	}
 	JAP_mg_pacific_count = yes
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_pacific_pick5 = {
 	set_variable = {
 		JAP_pb_target = 5
 	}
 	JAP_mg_pacific_count = yes
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_pacific_pick6 = {
 	set_variable = {
 		JAP_pb_target = 6
 	}
 	JAP_mg_pacific_count = yes
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_pacific_pick7 = {
 	set_variable = {
 		JAP_pb_target = 7
 	}
 	JAP_mg_pacific_count = yes
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_pacific_pick8 = {
 	set_variable = {
 		JAP_pb_target = 8
 	}
 	JAP_mg_pacific_count = yes
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_pacific_pick9 = {
 	set_variable = {
 		JAP_pb_target = 9
 	}
 	JAP_mg_pacific_count = yes
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_pacific_pick10 = {
 	set_variable = {
 		JAP_pb_target = 10
 	}
 	JAP_mg_pacific_count = yes
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_pacific_count = {
 	set_variable = {
@@ -1149,7 +1074,7 @@ JAP_mg_pacific_count = {
 	if = {
 		limit = {
 			631 = {
-				is_controlled_by = JAP
+				controller = { is_ally_with = JAP }
 			}
 		}
 		add_to_variable = {
@@ -1159,7 +1084,7 @@ JAP_mg_pacific_count = {
 	if = {
 		limit = {
 			632 = {
-				is_controlled_by = JAP
+				controller = { is_ally_with = JAP }
 			}
 		}
 		add_to_variable = {
@@ -1169,7 +1094,7 @@ JAP_mg_pacific_count = {
 	if = {
 		limit = {
 			638 = {
-				is_controlled_by = JAP
+				controller = { is_ally_with = JAP }
 			}
 		}
 		add_to_variable = {
@@ -1179,7 +1104,7 @@ JAP_mg_pacific_count = {
 	if = {
 		limit = {
 			629 = {
-				is_controlled_by = JAP
+				controller = { is_ally_with = JAP }
 			}
 		}
 		add_to_variable = {
@@ -1189,7 +1114,7 @@ JAP_mg_pacific_count = {
 	if = {
 		limit = {
 			647 = {
-				is_controlled_by = JAP
+				controller = { is_ally_with = JAP }
 			}
 		}
 		add_to_variable = {
@@ -1199,7 +1124,7 @@ JAP_mg_pacific_count = {
 	if = {
 		limit = {
 			646 = {
-				is_controlled_by = JAP
+				controller = { is_ally_with = JAP }
 			}
 		}
 		add_to_variable = {
@@ -1209,7 +1134,7 @@ JAP_mg_pacific_count = {
 	if = {
 		limit = {
 			645 = {
-				is_controlled_by = JAP
+				controller = { is_ally_with = JAP }
 			}
 		}
 		add_to_variable = {
@@ -1219,7 +1144,7 @@ JAP_mg_pacific_count = {
 	if = {
 		limit = {
 			526 = {
-				is_controlled_by = JAP
+				controller = { is_ally_with = JAP }
 			}
 		}
 		add_to_variable = {
@@ -1229,7 +1154,7 @@ JAP_mg_pacific_count = {
 	if = {
 		limit = {
 			327 = {
-				is_controlled_by = JAP
+				controller = { is_ally_with = JAP }
 			}
 		}
 		add_to_variable = {
@@ -1239,7 +1164,7 @@ JAP_mg_pacific_count = {
 	if = {
 		limit = {
 			523 = {
-				is_controlled_by = JAP
+				controller = { is_ally_with = JAP }
 			}
 		}
 		add_to_variable = {
@@ -1251,9 +1176,6 @@ JAP_mg_pacific_start = {
 	JAP_mg_pacific_count = yes
 	set_variable = {
 		JAP_mg_open = 3
-	}
-	add_to_variable = {
-		JAP_mg_tick = 1
 	}
 }
 JAP_mg_pacific_staff = {
@@ -1269,7 +1191,7 @@ JAP_mg_pacific_staff = {
 		JAP_pb_phase = 1
 	}
 	random_list = {
-		60 = {
+		56 = {
 			set_variable = {
 				global.JAP_pb_seen = JAP_pb_target
 			}
@@ -1328,9 +1250,6 @@ JAP_mg_pacific_staff = {
 	country_event = {
 		id = gpt_pacific.2
 		days = 45
-	}
-	add_to_variable = {
-		JAP_mg_tick = 1
 	}
 }
 JAP_mg_pacific_line = {
@@ -1345,7 +1264,7 @@ JAP_mg_pacific_line = {
 		JAP_pb_phase = 1
 	}
 	random_list = {
-		60 = {
+		56 = {
 			set_variable = {
 				global.JAP_pb_seen = JAP_pb_target
 			}
@@ -1404,9 +1323,6 @@ JAP_mg_pacific_line = {
 	country_event = {
 		id = gpt_pacific.2
 		days = 45
-	}
-	add_to_variable = {
-		JAP_mg_tick = 1
 	}
 }
 JAP_mg_pacific_launch = {
@@ -2070,9 +1986,6 @@ JAP_mg_pacific_launch = {
 	set_variable = {
 		JAP_pb_phase = 2
 	}
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_pacific_end = {
 	set_variable = {
@@ -2081,15 +1994,9 @@ JAP_mg_pacific_end = {
 	set_variable = {
 		global.JAP_pb_seen = 0
 	}
-	add_to_variable = {
-		JAP_mg_tick = 1
-	}
 }
 JAP_mg_close = {
 	set_variable = {
 		JAP_mg_open = 0
-	}
-	add_to_variable = {
-		JAP_mg_tick = 1
 	}
 }

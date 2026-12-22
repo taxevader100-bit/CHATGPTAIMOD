@@ -1,106 +1,267 @@
 # Italy's wars on Greece and Yugoslavia, and what happens when they fall.
+
+# Scope: country. Restores a template that was renamed or deleted since 1936, create_unit needs it by name.
+GRE_ensure_war_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Trigonikó Pezikoú"
+			}
+		}
+		division_template = {
+			name = "Trigonikó Pezikoú"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+			}
+		}
+	}
+}
+YUG_ensure_war_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Pesadijska Divizija"
+			}
+		}
+		division_template = {
+			name = "Pesadijska Divizija"
+			division_names_group = YUG_INF_01
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+			}
+		}
+	}
+}
+CRO_ensure_domobran_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Domobranska Divizija"
+			}
+		}
+		division_template = {
+			name = "Domobranska Divizija"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+			}
+		}
+	}
+}
+CRO_ensure_ustasha_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Ustaska Bojna"
+			}
+		}
+		division_template = {
+			name = "Ustaska Bojna"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+			}
+		}
+	}
+}
+
 ITA_start_greek_war = {
-	ITA = {
-		declare_war_on = {
-			target = GRE
-			type = annex_everything
+	if = {
+		limit = {
+			country_exists = GRE
+			GRE = {
+				has_capitulated = no
+			}
 		}
-		add_threat = 3
+		if = {
+			limit = {
+				ITA = {
+					NOT = {
+						has_war_with = GRE
+					}
+				}
+			}
+			ITA = {
+				declare_war_on = {
+					target = GRE
+					type = annex_everything
+				}
+			}
+		}
+		ITA = {
+			add_threat = 3
+		}
+		GRE = {
+			add_manpower = 50000
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 6000
+				producer = GRE
+			}
+			GRE_ensure_war_template = yes
+		}
+		185 = {
+			create_unit = {
+				division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = GRE
+				count = 3
+			}
+		}
+		731 = {
+			create_unit = {
+				division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = GRE
+				count = 3
+			}
+		}
+		47 = {
+			create_unit = {
+				division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = GRE
+				count = 3
+			}
+		}
 	}
-	GRE = {
-		add_manpower = 50000
-		add_equipment_to_stockpile = {
-			type = infantry_equipment_1
-			amount = 6000
-			producer = GRE
+	# Greece already fell in a wider war: on_capitulation will not fire again.
+	else_if = {
+		limit = {
+			country_exists = GRE
 		}
-	}
-	185 = {
-		create_unit = {
-			division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
-			owner = GRE
-			count = 3
-		}
-	}
-	731 = {
-		create_unit = {
-			division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
-			owner = GRE
-			count = 3
-		}
-	}
-	47 = {
-		create_unit = {
-			division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
-			owner = GRE
-			count = 3
-		}
+		ITA_partition_greece = yes
 	}
 }
 ITA_start_yugoslav_war = {
-	ITA = {
-		declare_war_on = {
-			target = YUG
-			type = annex_everything
-		}
-		add_threat = 4
-	}
-	YUG = {
-		add_manpower = 60000
-		add_equipment_to_stockpile = {
-			type = infantry_equipment_1
-			amount = 8000
-			producer = YUG
-		}
-	}
-	109 = {
-		create_unit = {
-			division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
-			owner = YUG
-			count = 3
-		}
-	}
-	103 = {
-		create_unit = {
-			division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
-			owner = YUG
-			count = 2
-		}
-	}
-	105 = {
-		create_unit = {
-			division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
-			owner = YUG
-			count = 2
-		}
-	}
-	107 = {
-		create_unit = {
-			division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
-			owner = YUG
-			count = 3
-		}
-	}
-	106 = {
-		create_unit = {
-			division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
-			owner = YUG
-			count = 2
-		}
-	}
 	if = {
 		limit = {
-			CRO = {
-				exists = yes
+			country_exists = YUG
+			YUG = {
+				has_capitulated = no
 			}
 		}
-		CRO = {
-			country_event = {
-				id = cro_saga.6
+		if = {
+			limit = {
+				ITA = {
+					NOT = {
+						has_war_with = YUG
+					}
+				}
 			}
+			ITA = {
+				declare_war_on = {
+					target = YUG
+					type = annex_everything
+				}
+			}
+		}
+		ITA = {
+			add_threat = 4
+		}
+		YUG = {
+			add_manpower = 60000
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 8000
+				producer = YUG
+			}
+			YUG_ensure_war_template = yes
+		}
+		109 = {
+			create_unit = {
+				division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = YUG
+				count = 3
+			}
+		}
+		103 = {
+			create_unit = {
+				division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = YUG
+				count = 2
+			}
+		}
+		105 = {
+			create_unit = {
+				division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = YUG
+				count = 2
+			}
+		}
+		107 = {
+			create_unit = {
+				division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = YUG
+				count = 3
+			}
+		}
+		106 = {
+			create_unit = {
+				division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = YUG
+				count = 2
+			}
+		}
+		if = {
+			limit = {
+				country_exists = CRO
+			}
+			CRO = {
+				country_event = {
+					id = cro_saga.6
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			country_exists = YUG
+		}
+		ITA_partition_yugoslavia = yes
+	}
+	# Yugoslavia is already gone: keep ITA_towards_a_greater_italy reachable.
+	else = {
+		ITA = {
+			set_country_flag = ITA_yugoslavia_fallen
 		}
 	}
 }
+
+# Italy annexes the loser whole, which removes its units and its exile government, and then hands out the shares.
 ITA_partition_greece = {
 	every_country = {
 		limit = {
@@ -108,28 +269,27 @@ ITA_partition_greece = {
 		}
 		white_peace = GRE
 	}
+	ITA = {
+		annex_country = {
+			target = GRE
+			transfer_troops = no
+		}
+	}
 	every_country = {
 		limit = {
 			owns_state = 48
+			NOT = {
+				has_war_with = ITA
+			}
 		}
 		transfer_state = 184
 	}
-	ENG = {
-		transfer_state = 182
-	}
-	ITA = {
-		transfer_state = 731
-		transfer_state = 185
-		transfer_state = 47
-		transfer_state = 186
-		transfer_state = 187
-	}
-	every_state = {
+	if = {
 		limit = {
-			is_owned_by = GRE
+			country_exists = ENG
 		}
-		ITA = {
-			transfer_state = PREV
+		ENG = {
+			transfer_state = 182
 		}
 	}
 	186 = {
@@ -163,6 +323,73 @@ ITA_partition_yugoslavia = {
 		}
 		white_peace = YUG
 	}
+	ITA = {
+		annex_country = {
+			target = YUG
+			transfer_troops = no
+		}
+	}
+	if = {
+		limit = {
+			country_exists = GER
+		}
+		GER = {
+			transfer_state = 102
+		}
+	}
+	every_country = {
+		limit = {
+			owns_state = 48
+			NOT = {
+				has_war_with = ITA
+			}
+		}
+		transfer_state = 106
+		transfer_state = 803
+	}
+	every_country = {
+		limit = {
+			owns_state = 82
+			NOT = {
+				has_war_with = ITA
+			}
+		}
+		transfer_state = 764
+	}
+	every_country = {
+		limit = {
+			owns_state = 43
+			NOT = {
+				has_war_with = ITA
+			}
+		}
+		transfer_state = 45
+	}
+	if = {
+		limit = {
+			ROM = {
+				owns_state = 77
+				NOT = {
+					has_completed_focus = ROM_codreanu_ascendant
+				}
+			}
+		}
+		every_country = {
+			limit = {
+				owns_state = 211
+				NOT = {
+					has_war_with = ITA
+				}
+			}
+			transfer_state = 77
+		}
+	}
+	107 = {
+		set_compliance = 30
+	}
+	108 = {
+		set_compliance = 30
+	}
 	if = {
 		limit = {
 			country_exists = CRO
@@ -184,89 +411,44 @@ ITA_partition_yugoslavia = {
 		109 = {
 			add_core_of = CRO
 		}
-	}
-	else = {
-		ITA = {
-			transfer_state = 109
-			transfer_state = 104
-			transfer_state = 103
-		}
-	}
-	GER = {
-		transfer_state = 102
-	}
-	every_country = {
-		limit = {
-			owns_state = 48
-		}
-		transfer_state = 106
-		transfer_state = 803
-	}
-	every_country = {
-		limit = {
-			owns_state = 82
-		}
-		transfer_state = 764
-	}
-	every_country = {
-		limit = {
-			controls_state = 43
-		}
-		transfer_state = 45
-	}
-	if = {
-		limit = {
-			ROM = {
-				NOT = {
-					has_completed_focus = ROM_codreanu_ascendant
+		# Rhodes goes back to Italy. An enemy who holds it keeps control.
+		if = {
+			limit = {
+				164 = {
+					is_owned_by = CRO
+				}
+			}
+			if = {
+				limit = {
+					164 = {
+						controller = {
+							has_war_with = ITA
+						}
+					}
+				}
+				164 = {
+					set_state_owner_to = ITA
+				}
+			}
+			else = {
+				ITA = {
+					transfer_state = 164
 				}
 			}
 		}
-		every_country = {
+		if = {
 			limit = {
-				owns_state = 211
+				country_exists = GER
 			}
-			transfer_state = 77
+			GER = {
+				puppet = {
+					target = CRO
+					end_wars = no
+				}
+			}
 		}
-	}
-	ITA = {
-		transfer_state = 345
-		transfer_state = 901
-		transfer_state = 902
-		transfer_state = 903
-		transfer_state = 804
-		transfer_state = 853
-		transfer_state = 802
-		transfer_state = 105
-		transfer_state = 107
-		transfer_state = 108
-		transfer_state = 914
-		transfer_state = 915
-		transfer_state = 916
-	}
-	every_state = {
-		limit = {
-			is_owned_by = YUG
-		}
-		ITA = {
-			transfer_state = PREV
-		}
-	}
-	107 = {
-		set_compliance = 30
-	}
-	108 = {
-		set_compliance = 30
-	}
-	if = {
-		limit = {
-			country_exists = CRO
-		}
-		ITA = {
-			transfer_state = 164
-		}
-		GER = {
-			puppet = CRO
+		CRO = {
+			CRO_ensure_domobran_template = yes
 		}
 		109 = {
 			create_unit = {

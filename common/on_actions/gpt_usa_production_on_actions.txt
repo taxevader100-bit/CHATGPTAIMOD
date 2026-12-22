@@ -4,4 +4,21 @@ on_actions = {
 			USA_update_war_production = yes
 		}
 	}
+	# Keep the island count current while the Pacific map is open.
+	on_daily_USA = {
+		effect = {
+			if = {
+				limit = { check_variable = { USA_mg_open = 3 } }
+				USA_mg_pacific_count = yes
+			}
+		}
+	}
+	on_daily_JAP = {
+		effect = {
+			if = {
+				limit = { check_variable = { JAP_mg_open = 3 } }
+				JAP_mg_pacific_count = yes
+			}
+		}
+	}
 }

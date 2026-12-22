@@ -12,29 +12,44 @@ USA_update_war_production = {
 		}
 		remove_ideas = USA_peacetime_production
 		add_ideas = USA_war_production_1
-		set_country_flag = USA_war_production_stage
+		set_country_flag = USA_war_production_stage_1
 	}
 	else_if = {
 		limit = {
 			has_idea = USA_war_production_1
 			has_country_flag = {
-				flag = USA_war_production_stage
+				flag = USA_war_production_stage_1
 				days > 180
 			}
 		}
 		remove_ideas = USA_war_production_1
 		add_ideas = USA_war_production_2
-		set_country_flag = USA_war_production_stage
+		set_country_flag = USA_war_production_stage_2
 	}
 	else_if = {
 		limit = {
 			has_idea = USA_war_production_2
 			has_country_flag = {
-				flag = USA_war_production_stage
+				flag = USA_war_production_stage_2
 				days > 180
 			}
 		}
 		remove_ideas = USA_war_production_2
 		add_ideas = USA_war_production_3
+	}
+	# A civil war side can hold the idea without its flag. Start the count again.
+	else_if = {
+		limit = {
+			has_idea = USA_war_production_1
+			NOT = { has_country_flag = USA_war_production_stage_1 }
+		}
+		set_country_flag = USA_war_production_stage_1
+	}
+	else_if = {
+		limit = {
+			has_idea = USA_war_production_2
+			NOT = { has_country_flag = USA_war_production_stage_2 }
+		}
+		set_country_flag = USA_war_production_stage_2
 	}
 }

@@ -46,7 +46,7 @@ country_event = {
 	id = cro_saga.3
 	title = cro_saga.3.t
 	desc = cro_saga.3.d
-	picture = GFX_report_event_generic_soldiers_marching
+	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -67,7 +67,7 @@ country_event = {
 	id = cro_saga.4
 	title = cro_saga.4.t
 	desc = cro_saga.4.d
-	picture = GFX_report_event_generic_soldiers_marching
+	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -103,7 +103,7 @@ country_event = {
 	id = cro_saga.6
 	title = cro_saga.6.t
 	desc = cro_saga.6.d
-	picture = GFX_report_event_generic_soldiers_marching
+	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -133,6 +133,9 @@ country_event = {
 			CRO = {
 				transfer_state = 107
 			}
+			107 = {
+				set_compliance = 25
+			}
 		}
 		if = {
 			limit = {
@@ -140,6 +143,9 @@ country_event = {
 			}
 			CRO = {
 				transfer_state = 108
+			}
+			108 = {
+				set_compliance = 25
 			}
 		}
 		if = {
@@ -149,6 +155,9 @@ country_event = {
 			CRO = {
 				transfer_state = 914
 			}
+			914 = {
+				set_compliance = 25
+			}
 		}
 		if = {
 			limit = {
@@ -156,6 +165,9 @@ country_event = {
 			}
 			CRO = {
 				transfer_state = 915
+			}
+			915 = {
+				set_compliance = 25
 			}
 		}
 		if = {
@@ -165,23 +177,11 @@ country_event = {
 			CRO = {
 				transfer_state = 916
 			}
-		}
-		CRO = {
-			107 = {
-				set_compliance = 25
-			}
-			108 = {
-				set_compliance = 25
-			}
-			914 = {
-				set_compliance = 25
-			}
-			915 = {
-				set_compliance = 25
-			}
 			916 = {
 				set_compliance = 25
 			}
+		}
+		CRO = {
 			country_event = {
 				id = cro_saga.11
 				days = 1
@@ -213,6 +213,7 @@ country_event = {
 			}
 			remove_ideas = CRO_saga_the_belgrade_mandate
 			clr_country_flag = CRO_chose_serbia
+			set_country_flag = CRO_serbia_refused
 			add_stability = 0.10
 			add_political_power = 75
 			country_event = {
@@ -227,7 +228,7 @@ country_event = {
 	id = cro_saga.11
 	title = cro_saga.11.t
 	desc = cro_saga.11.d
-	picture = GFX_report_event_generic_soldiers_marching
+	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -262,14 +263,13 @@ country_event = {
 	id = cro_saga.13
 	title = cro_saga.13.t
 	desc = cro_saga.13.d
-	picture = GFX_report_event_generic_soldiers_marching
+	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 		name = cro_saga.13.a
 		ai_chance = { base = 60 }
-		add_stability = -0.05
 		army_experience = 25
 	}
 
@@ -391,7 +391,7 @@ country_event = {
 	id = cro_saga.21
 	title = cro_saga.21.t
 	desc = cro_saga.21.d
-	picture = GFX_report_event_generic_soldiers_marching
+	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -421,7 +421,7 @@ country_event = {
 	id = cro_saga.23
 	title = cro_saga.23.t
 	desc = cro_saga.23.d
-	picture = GFX_report_event_generic_soldiers_marching
+	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
 
