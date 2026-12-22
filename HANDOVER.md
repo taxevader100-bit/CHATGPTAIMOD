@@ -128,6 +128,8 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 - There is no attack modifier for medium or heavy tanks alone. Use `army_armor_*` and `build_cost_ic`.
 - Write `command_power > 20`, not `has_command_power`. Do not use `dirty` in scripted windows.
 - Japanese and American screens share `<TAG>_mg_open`, so one opens at a time. Italy uses `ITA_crown_open`. The War Room uses `JAP_op_window` and **can** overlap the others.
+- `on_startup` has no scope: triggers must sit inside a country, for example `GER = { ... }`. In history files a free-standing `else` is ignored, so write two `if` blocks.
+- Ship designs must follow this mod's own module rules (`dp_ship_secondaries`, no `ship_secondaries_3`). Copied vanilla designs are rejected and the ships start broken.
 - Every screen needs a decision that opens it and a button that closes it, for humans only (`is_ai = no`).
 
 ## 7. Checks before saying it is done
@@ -138,6 +140,8 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 4. Finished-tree totals fit section 3. Look for one focus that gives far more than its neighbours.
 5. No stability rewards without a reason, nothing under 5%, no repeated icons.
 6. Costs, limits, AI behaviour and closing buttons work in every decision and screen.
+
+7. After the owner has run the game, read `Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log`, and `crashes/` if it crashed. The game finds errors that searching the files does not.
 
 ## 8. Next: Germany and the Soviet Union
 
