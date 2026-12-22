@@ -103,7 +103,9 @@ Canada is the tank nation of the Allies: medium tanks (The Ram) or heavy tanks (
 
 **Croatia starts inland**, in state 921, Val Trompia (one tile, `11568`, cut out of Lombardy). The owner did not want it on Rhodes. The valley returns to Italy when Yugoslavia falls, and the factories go home. Some ids still say `island` or `lindos`. It has no fleet: the owner had it deleted.
 
-**A new state needs** its own file in `history/states`, lines in `map/buildings.txt` for every building type, and lines in `map/airports.txt` and `map/rocketsites.txt`. State numbers may not have gaps.
+**A new state needs** its own file in `history/states`, lines in `map/buildings.txt` for every building type, and lines in `map/airports.txt` and `map/rocketsites.txt`. State numbers may not have gaps. Splitting a tile also needs `provinces.bmp`, `definition.csv`, `unitstacks.txt` and the strategic region. Brazil's border was restored that way (tiles 13287 to 13291, states 922 and 923).
+
+`common/countries/colors.txt` replaces the base game's file. A nation with the wrong colour is probably missing from it.
 
 **Minors get no navy, no air force and no special forces** in focuses, decisions, spirits or events. Canada's starting fleet was left alone.
 
