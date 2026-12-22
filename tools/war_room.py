@@ -302,7 +302,7 @@ def main():
     sg = "".join(inner(p["sg"]) + btn(f"{t}_op_button_gui", "gpt_war_room_button", f"is_ai = no tag = {t} date > {p['cfg']['button_date']} NOT = {{ check_variable = {{ {t}_op_window = 1 }} }}", f"{t}_op_open = yes") for t, p in P.items())
     # The Pacific map button lives in the same window file.
     for t in ("USA", "JAP"):
-        sg += btn(f"{t}_pb_button_gui", "gpt_pacific_map_button", f"is_ai = no tag = {t} date > 1940.6.1 NOT = {{ check_variable = {{ {t}_mg_open > 0 }} }}", f"{t}_mg_pacific_start = yes")
+        sg += btn(f"{t}_pb_button_gui", "gpt_pacific_map_button", f"is_ai = no tag = {t} date > 1940.6.1 NOT = {{ check_variable = {{ {t}_mg_open > 0 }} }} NOT = {{ gpt_no_asia = yes }}", f"{t}_mg_pacific_start = yes")
     write(O + "common/scripted_guis/gpt_offensives.txt", "scripted_gui = {\n" + sg + "}\n")
     hdr = "# Written by tools/war_room.py. Change the tables there, not this file.\n"
     write(O + "common/scripted_triggers/gpt_offensives_triggers.txt", hdr + "\n".join("\n".join(p["tr"]) for p in P.values()) + "\n")

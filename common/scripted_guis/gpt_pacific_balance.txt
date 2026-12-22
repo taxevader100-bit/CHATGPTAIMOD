@@ -2,7 +2,7 @@ scripted_gui = {
 	USA_mg_pacific_gui = {
 		context_type = player_context
 		window_name = "USA_mg_pacific_window"
-		visible = { is_ai = no tag = USA check_variable = { USA_mg_open = 3 } }
+		visible = { is_ai = no tag = USA check_variable = { USA_mg_open = 3 } NOT = { gpt_no_asia = yes } }
 		ai_enabled = { always = no }
 		triggers = {
 			b0_on_visible = { check_variable = { USA_pb_held > 0 } }

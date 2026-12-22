@@ -2,7 +2,7 @@ gpt_pacific_balance = {
 	USA_mg_play_pacific = {
 		icon = generic_operation
 		allowed = { original_tag = USA }
-		visible = { tag = USA is_ai = no }
+		visible = { tag = USA is_ai = no NOT = { gpt_no_asia = yes } }
 		available = { date > 1940.6.1 NOT = { check_variable = { USA_mg_open > 0 } } }
 		cost = 0
 		fire_only_once = no

@@ -1,0 +1,918 @@
+# Main Street and the White House: the balance itself.
+USA_home_setup = {
+	if = {
+		limit = {
+			tag = USA
+			NOT = {
+				has_power_balance = { id = USA_home_balance }
+			}
+		}
+		set_power_balance = {
+			id = USA_home_balance
+			set_default = yes
+		}
+	}
+}
+USA_home_main_small = {
+	if = {
+		limit = {
+			has_power_balance = { id = USA_home_balance }
+		}
+		add_power_balance_value = {
+			id = USA_home_balance
+			value = -0.03
+		}
+	}
+}
+USA_home_main_medium = {
+	if = {
+		limit = {
+			has_power_balance = { id = USA_home_balance }
+		}
+		add_power_balance_value = {
+			id = USA_home_balance
+			value = -0.06
+		}
+	}
+}
+USA_home_main_large = {
+	if = {
+		limit = {
+			has_power_balance = { id = USA_home_balance }
+		}
+		add_power_balance_value = {
+			id = USA_home_balance
+			value = -0.12
+		}
+	}
+}
+USA_home_house_small = {
+	if = {
+		limit = {
+			has_power_balance = { id = USA_home_balance }
+		}
+		add_power_balance_value = {
+			id = USA_home_balance
+			value = 0.03
+		}
+	}
+}
+USA_home_house_medium = {
+	if = {
+		limit = {
+			has_power_balance = { id = USA_home_balance }
+		}
+		add_power_balance_value = {
+			id = USA_home_balance
+			value = 0.06
+		}
+	}
+}
+USA_home_house_large = {
+	if = {
+		limit = {
+			has_power_balance = { id = USA_home_balance }
+		}
+		add_power_balance_value = {
+			id = USA_home_balance
+			value = 0.12
+		}
+	}
+}
+# Draws the balance back towards the middle, from either side.
+USA_home_middle = {
+	if = {
+		limit = {
+			power_balance_value = {
+				id = USA_home_balance
+				value < -0.1
+			}
+		}
+		add_power_balance_value = {
+			id = USA_home_balance
+			value = 0.10
+		}
+	}
+	else_if = {
+		limit = {
+			power_balance_value = {
+				id = USA_home_balance
+				value > 0.1
+			}
+		}
+		add_power_balance_value = {
+			id = USA_home_balance
+			value = -0.10
+		}
+	}
+}
+# Closes whichever American screen is open. The Pacific map uses it too.
+USA_mg_close = {
+	set_variable = { USA_mg_open = 0 }
+}
+# The steel allotment. USA_al_army, navy, abroad, main: carloads out of eight, four at most for each. USA_al_left: not given out yet.
+# USA_al_sit: 1 peace, 2 our friends are at war, 3 we are at war. USA_al_turn: which pair of letters is on the desk.
+# USA_al_pres/plots and qres/qlots: what the two letters ask for (1 army, 2 navy, 3 abroad, 4 main).
+USA_mg_allot_open = {
+	USA_al_prepare = yes
+	set_variable = { USA_mg_open = 1 }
+}
+USA_al_prepare = {
+	if = {
+		limit = {
+			check_variable = { USA_al_next = 1 }
+		}
+		set_variable = { USA_al_next = 0 }
+		add_to_variable = { USA_al_turn = 1 }
+		if = {
+			limit = {
+				check_variable = { USA_al_turn > 2 }
+			}
+			set_variable = { USA_al_turn = 0 }
+		}
+	}
+	set_variable = { USA_al_army = 2 }
+	set_variable = { USA_al_navy = 2 }
+	set_variable = { USA_al_abroad = 2 }
+	set_variable = { USA_al_main = 2 }
+	set_variable = { USA_al_signed = 0 }
+	if = {
+		limit = {
+			OR = {
+				has_war_with = GER
+				has_war_with = JAP
+				has_war_with = ITA
+			}
+		}
+		set_variable = { USA_al_sit = 3 }
+	}
+	else_if = {
+		limit = {
+			ENG = { has_war_with = GER }
+		}
+		set_variable = { USA_al_sit = 2 }
+	}
+	else = {
+		set_variable = { USA_al_sit = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { USA_al_sit = 1 }
+			check_variable = { USA_al_turn < 1 }
+		}
+		set_variable = { USA_al_pres = 2 }
+		set_variable = { USA_al_plots = 3 }
+		set_variable = { USA_al_qres = 4 }
+		set_variable = { USA_al_qlots = 3 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { USA_al_sit = 1 }
+			check_variable = { USA_al_turn = 1 }
+		}
+		set_variable = { USA_al_pres = 1 }
+		set_variable = { USA_al_plots = 3 }
+		set_variable = { USA_al_qres = 4 }
+		set_variable = { USA_al_qlots = 4 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { USA_al_sit = 1 }
+			check_variable = { USA_al_turn = 2 }
+		}
+		set_variable = { USA_al_pres = 3 }
+		set_variable = { USA_al_plots = 3 }
+		set_variable = { USA_al_qres = 2 }
+		set_variable = { USA_al_qlots = 3 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { USA_al_sit = 2 }
+			check_variable = { USA_al_turn < 1 }
+		}
+		set_variable = { USA_al_pres = 3 }
+		set_variable = { USA_al_plots = 3 }
+		set_variable = { USA_al_qres = 4 }
+		set_variable = { USA_al_qlots = 3 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { USA_al_sit = 2 }
+			check_variable = { USA_al_turn = 1 }
+		}
+		set_variable = { USA_al_pres = 1 }
+		set_variable = { USA_al_plots = 4 }
+		set_variable = { USA_al_qres = 3 }
+		set_variable = { USA_al_qlots = 2 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { USA_al_sit = 2 }
+			check_variable = { USA_al_turn = 2 }
+		}
+		set_variable = { USA_al_pres = 2 }
+		set_variable = { USA_al_plots = 3 }
+		set_variable = { USA_al_qres = 4 }
+		set_variable = { USA_al_qlots = 2 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { USA_al_sit = 3 }
+			check_variable = { USA_al_turn < 1 }
+		}
+		set_variable = { USA_al_pres = 2 }
+		set_variable = { USA_al_plots = 4 }
+		set_variable = { USA_al_qres = 1 }
+		set_variable = { USA_al_qlots = 3 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { USA_al_sit = 3 }
+			check_variable = { USA_al_turn = 1 }
+		}
+		set_variable = { USA_al_pres = 3 }
+		set_variable = { USA_al_plots = 3 }
+		set_variable = { USA_al_qres = 4 }
+		set_variable = { USA_al_qlots = 2 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { USA_al_sit = 3 }
+			check_variable = { USA_al_turn = 2 }
+		}
+		set_variable = { USA_al_pres = 1 }
+		set_variable = { USA_al_plots = 3 }
+		set_variable = { USA_al_qres = 4 }
+		set_variable = { USA_al_qlots = 3 }
+	}
+	USA_al_count = yes
+}
+USA_al_count = {
+	set_variable = { USA_al_left = 8 }
+	subtract_from_variable = { USA_al_left = USA_al_army }
+	subtract_from_variable = { USA_al_left = USA_al_navy }
+	subtract_from_variable = { USA_al_left = USA_al_abroad }
+	subtract_from_variable = { USA_al_left = USA_al_main }
+	set_variable = { USA_al_pmet = 0 }
+	set_variable = { USA_al_qmet = 0 }
+	if = {
+		limit = {
+			check_variable = { USA_al_pres = 1 }
+			NOT = {
+				check_variable = { USA_al_army < USA_al_plots }
+			}
+		}
+		set_variable = { USA_al_pmet = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { USA_al_qres = 1 }
+			NOT = {
+				check_variable = { USA_al_army < USA_al_qlots }
+			}
+		}
+		set_variable = { USA_al_qmet = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { USA_al_pres = 2 }
+			NOT = {
+				check_variable = { USA_al_navy < USA_al_plots }
+			}
+		}
+		set_variable = { USA_al_pmet = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { USA_al_qres = 2 }
+			NOT = {
+				check_variable = { USA_al_navy < USA_al_qlots }
+			}
+		}
+		set_variable = { USA_al_qmet = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { USA_al_pres = 3 }
+			NOT = {
+				check_variable = { USA_al_abroad < USA_al_plots }
+			}
+		}
+		set_variable = { USA_al_pmet = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { USA_al_qres = 3 }
+			NOT = {
+				check_variable = { USA_al_abroad < USA_al_qlots }
+			}
+		}
+		set_variable = { USA_al_qmet = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { USA_al_pres = 4 }
+			NOT = {
+				check_variable = { USA_al_main < USA_al_plots }
+			}
+		}
+		set_variable = { USA_al_pmet = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { USA_al_qres = 4 }
+			NOT = {
+				check_variable = { USA_al_main < USA_al_qlots }
+			}
+		}
+		set_variable = { USA_al_qmet = 1 }
+	}
+}
+USA_mg_allot_army_more = {
+	if = {
+		limit = {
+			check_variable = { USA_al_signed = 0 }
+			check_variable = { USA_al_army < 4 }
+			check_variable = { USA_al_left > 0 }
+		}
+		add_to_variable = { USA_al_army = 1 }
+		USA_al_count = yes
+	}
+}
+USA_mg_allot_army_less = {
+	if = {
+		limit = {
+			check_variable = { USA_al_signed = 0 }
+			check_variable = { USA_al_army > 0 }
+		}
+		add_to_variable = { USA_al_army = -1 }
+		USA_al_count = yes
+	}
+}
+USA_mg_allot_navy_more = {
+	if = {
+		limit = {
+			check_variable = { USA_al_signed = 0 }
+			check_variable = { USA_al_navy < 4 }
+			check_variable = { USA_al_left > 0 }
+		}
+		add_to_variable = { USA_al_navy = 1 }
+		USA_al_count = yes
+	}
+}
+USA_mg_allot_navy_less = {
+	if = {
+		limit = {
+			check_variable = { USA_al_signed = 0 }
+			check_variable = { USA_al_navy > 0 }
+		}
+		add_to_variable = { USA_al_navy = -1 }
+		USA_al_count = yes
+	}
+}
+USA_mg_allot_abroad_more = {
+	if = {
+		limit = {
+			check_variable = { USA_al_signed = 0 }
+			check_variable = { USA_al_abroad < 4 }
+			check_variable = { USA_al_left > 0 }
+		}
+		add_to_variable = { USA_al_abroad = 1 }
+		USA_al_count = yes
+	}
+}
+USA_mg_allot_abroad_less = {
+	if = {
+		limit = {
+			check_variable = { USA_al_signed = 0 }
+			check_variable = { USA_al_abroad > 0 }
+		}
+		add_to_variable = { USA_al_abroad = -1 }
+		USA_al_count = yes
+	}
+}
+USA_mg_allot_main_more = {
+	if = {
+		limit = {
+			check_variable = { USA_al_signed = 0 }
+			check_variable = { USA_al_main < 4 }
+			check_variable = { USA_al_left > 0 }
+		}
+		add_to_variable = { USA_al_main = 1 }
+		USA_al_count = yes
+	}
+}
+USA_mg_allot_main_less = {
+	if = {
+		limit = {
+			check_variable = { USA_al_signed = 0 }
+			check_variable = { USA_al_main > 0 }
+		}
+		add_to_variable = { USA_al_main = -1 }
+		USA_al_count = yes
+	}
+}
+# Signing: one spirit for 120 days, the equipment that sails, the answers to the letters, and the pull on the balance.
+USA_mg_allot_sign = {
+	if = {
+		limit = {
+			check_variable = { USA_al_signed = 0 }
+			check_variable = { USA_al_left = 0 }
+			NOT = { has_country_flag = USA_al_sat }
+		}
+		set_variable = { USA_al_signed = 1 }
+		set_country_flag = {
+			flag = USA_al_sat
+			value = 1
+			days = 120
+		}
+		if = {
+			limit = {
+				check_variable = { USA_al_army = 0 }
+			}
+			set_variable = { USA_al_m_factory = -0.10 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_army = 1 }
+			}
+			set_variable = { USA_al_m_factory = -0.05 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_army = 2 }
+			}
+			set_variable = { USA_al_m_factory = 0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_army = 3 }
+			}
+			set_variable = { USA_al_m_factory = 0.05 }
+		}
+		else = {
+			set_variable = { USA_al_m_factory = 0.10 }
+		}
+		if = {
+			limit = {
+				check_variable = { USA_al_navy = 0 }
+			}
+			set_variable = { USA_al_m_dockyard = -0.10 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_navy = 1 }
+			}
+			set_variable = { USA_al_m_dockyard = -0.05 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_navy = 2 }
+			}
+			set_variable = { USA_al_m_dockyard = 0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_navy = 3 }
+			}
+			set_variable = { USA_al_m_dockyard = 0.05 }
+		}
+		else = {
+			set_variable = { USA_al_m_dockyard = 0.10 }
+		}
+		if = {
+			limit = {
+				check_variable = { USA_al_abroad = 0 }
+			}
+			set_variable = { USA_al_m_trade = -0.10 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_abroad = 1 }
+			}
+			set_variable = { USA_al_m_trade = -0.05 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_abroad = 2 }
+			}
+			set_variable = { USA_al_m_trade = 0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_abroad = 3 }
+			}
+			set_variable = { USA_al_m_trade = 0.05 }
+		}
+		else = {
+			set_variable = { USA_al_m_trade = 0.10 }
+		}
+		if = {
+			limit = {
+				check_variable = { USA_al_main = 0 }
+			}
+			set_variable = { USA_al_m_build = -0.10 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_main = 1 }
+			}
+			set_variable = { USA_al_m_build = -0.05 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_main = 2 }
+			}
+			set_variable = { USA_al_m_build = 0 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_main = 3 }
+			}
+			set_variable = { USA_al_m_build = 0.05 }
+		}
+		else = {
+			set_variable = { USA_al_m_build = 0.10 }
+		}
+		add_dynamic_modifier = {
+			modifier = USA_al_share
+			days = 120
+		}
+		force_update_dynamic_modifier = yes
+		if = {
+			limit = {
+				check_variable = { USA_al_abroad = 1 }
+			}
+			if = {
+				limit = {
+					ENG = { has_war_with = GER }
+					NOT = {
+						ENG = { has_war_with = USA }
+					}
+				}
+				ENG = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment_1
+						amount = 500
+						producer = USA
+					}
+					add_equipment_to_stockpile = {
+						type = motorized_equipment_1
+						amount = 50
+						producer = USA
+					}
+				}
+			}
+			if = {
+				limit = {
+					SOV = { has_war_with = GER }
+					NOT = {
+						SOV = { has_war_with = USA }
+					}
+				}
+				SOV = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment_1
+						amount = 500
+						producer = USA
+					}
+					add_equipment_to_stockpile = {
+						type = motorized_equipment_1
+						amount = 50
+						producer = USA
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_abroad = 2 }
+			}
+			if = {
+				limit = {
+					ENG = { has_war_with = GER }
+					NOT = {
+						ENG = { has_war_with = USA }
+					}
+				}
+				ENG = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment_1
+						amount = 1000
+						producer = USA
+					}
+					add_equipment_to_stockpile = {
+						type = motorized_equipment_1
+						amount = 100
+						producer = USA
+					}
+				}
+			}
+			if = {
+				limit = {
+					SOV = { has_war_with = GER }
+					NOT = {
+						SOV = { has_war_with = USA }
+					}
+				}
+				SOV = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment_1
+						amount = 1000
+						producer = USA
+					}
+					add_equipment_to_stockpile = {
+						type = motorized_equipment_1
+						amount = 100
+						producer = USA
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_abroad = 3 }
+			}
+			if = {
+				limit = {
+					ENG = { has_war_with = GER }
+					NOT = {
+						ENG = { has_war_with = USA }
+					}
+				}
+				ENG = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment_1
+						amount = 1500
+						producer = USA
+					}
+					add_equipment_to_stockpile = {
+						type = motorized_equipment_1
+						amount = 150
+						producer = USA
+					}
+				}
+			}
+			if = {
+				limit = {
+					SOV = { has_war_with = GER }
+					NOT = {
+						SOV = { has_war_with = USA }
+					}
+				}
+				SOV = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment_1
+						amount = 1500
+						producer = USA
+					}
+					add_equipment_to_stockpile = {
+						type = motorized_equipment_1
+						amount = 150
+						producer = USA
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { USA_al_abroad = 4 }
+			}
+			if = {
+				limit = {
+					ENG = { has_war_with = GER }
+					NOT = {
+						ENG = { has_war_with = USA }
+					}
+				}
+				ENG = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment_1
+						amount = 2000
+						producer = USA
+					}
+					add_equipment_to_stockpile = {
+						type = motorized_equipment_1
+						amount = 200
+						producer = USA
+					}
+				}
+			}
+			if = {
+				limit = {
+					SOV = { has_war_with = GER }
+					NOT = {
+						SOV = { has_war_with = USA }
+					}
+				}
+				SOV = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment_1
+						amount = 2000
+						producer = USA
+					}
+					add_equipment_to_stockpile = {
+						type = motorized_equipment_1
+						amount = 200
+						producer = USA
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { USA_al_pmet = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { USA_al_pres = 1 }
+				}
+				army_experience = 10
+			}
+			else_if = {
+				limit = {
+					check_variable = { USA_al_pres = 2 }
+				}
+				navy_experience = 10
+			}
+			else = { add_political_power = 15 }
+		}
+		else_if = {
+			limit = { is_ai = no }
+			add_political_power = -15
+		}
+		if = {
+			limit = {
+				check_variable = { USA_al_qmet = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { USA_al_qres = 1 }
+				}
+				army_experience = 10
+			}
+			else_if = {
+				limit = {
+					check_variable = { USA_al_qres = 2 }
+				}
+				navy_experience = 10
+			}
+			else = { add_political_power = 15 }
+		}
+		else_if = {
+			limit = { is_ai = no }
+			add_political_power = -15
+		}
+		if = {
+			limit = {
+				has_power_balance = { id = USA_home_balance }
+			}
+			if = {
+				limit = {
+					check_variable = { USA_al_main = 2 }
+				}
+				if = {
+					limit = {
+						power_balance_value = {
+							id = USA_home_balance
+							value < -0.04
+						}
+					}
+					add_power_balance_value = {
+						id = USA_home_balance
+						value = 0.04
+					}
+				}
+				else_if = {
+					limit = {
+						power_balance_value = {
+							id = USA_home_balance
+							value > 0.04
+						}
+					}
+					add_power_balance_value = {
+						id = USA_home_balance
+						value = -0.04
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { USA_al_main = 0 }
+				}
+				add_power_balance_value = {
+					id = USA_home_balance
+					value = 0.08
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { USA_al_main = 1 }
+				}
+				add_power_balance_value = {
+					id = USA_home_balance
+					value = 0.04
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { USA_al_main = 3 }
+				}
+				add_power_balance_value = {
+					id = USA_home_balance
+					value = -0.04
+				}
+			}
+			else = {
+				add_power_balance_value = {
+					id = USA_home_balance
+					value = -0.08
+				}
+			}
+		}
+		set_variable = { USA_al_next = 1 }
+		add_to_variable = { USA_al_page = 1 }
+		if = {
+			limit = {
+				check_variable = { USA_al_page > 7 }
+			}
+			set_variable = { USA_al_page = 0 }
+		}
+	}
+}
+# The AI signs a plain list: houses in peace, guns and ships in war, and the other way round when one side already runs the country.
+USA_al_ai_signs = {
+	USA_al_prepare = yes
+	if = {
+		limit = {
+			power_balance_value = {
+				id = USA_home_balance
+				value > 0.4
+			}
+		}
+		set_variable = { USA_al_army = 1 }
+		set_variable = { USA_al_navy = 2 }
+		set_variable = { USA_al_abroad = 2 }
+		set_variable = { USA_al_main = 3 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { USA_al_sit = 3 }
+		}
+		set_variable = { USA_al_army = 3 }
+		set_variable = { USA_al_navy = 2 }
+		set_variable = { USA_al_abroad = 2 }
+		set_variable = { USA_al_main = 1 }
+	}
+	else_if = {
+		limit = {
+			power_balance_value = {
+				id = USA_home_balance
+				value < -0.4
+			}
+		}
+		set_variable = { USA_al_army = 2 }
+		set_variable = { USA_al_navy = 3 }
+		set_variable = { USA_al_abroad = 2 }
+		set_variable = { USA_al_main = 1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { USA_al_sit = 2 }
+		}
+		set_variable = { USA_al_army = 2 }
+		set_variable = { USA_al_navy = 2 }
+		set_variable = { USA_al_abroad = 2 }
+		set_variable = { USA_al_main = 2 }
+	}
+	else = {
+		set_variable = { USA_al_army = 1 }
+		set_variable = { USA_al_navy = 2 }
+		set_variable = { USA_al_abroad = 2 }
+		set_variable = { USA_al_main = 3 }
+	}
+	USA_al_count = yes
+	USA_mg_allot_sign = yes
+}
+# Without a Japanese attack, Germany declares war on its own account, as it did on 11 December 1941.
+USA_enter_war_with_germany = {
+	if = {
+		limit = {
+			ENG = { has_war_with = GER }
+			NOT = {
+				ENG = { has_war_with = USA }
+			}
+		}
+		add_to_war = {
+			targeted_alliance = ENG
+			enemy = GER
+			hostility_reason = asked_to_join
+		}
+	}
+	else = {
+		declare_war_on = {
+			target = GER
+			type = annex_everything
+		}
+	}
+}

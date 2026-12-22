@@ -66,13 +66,25 @@ JAP_service_middle = {
 }
 # The Liaison Conference.
 # JAP_lc_steel, JAP_lc_oil, JAP_lc_men: lots for the Army, 0 to 4. The Navy has the rest.
-# JAP_lc_sit: 1 no war with China or America, 2 war with China, 3 war with America. JAP_lc_turn: which pair of demands.
+# JAP_lc_sit: 1 no war with China or America, 2 war with China, 3 war with America. JAP_lc_turn: which pair of demands. JAP_lc_next: the pair on the table has been dealt with.
 # JAP_lc_ares/alots and nres/nlots: the demands (1 steel, 2 oil, 3 men).
 JAP_mg_liaison_open = {
 	JAP_lc_prepare = yes
 	set_variable = { JAP_mg_open = 1 }
 }
 JAP_lc_prepare = {
+	# A signed conference moves on to the other pair of demands when the table is laid again.
+	if = {
+		limit = { check_variable = { JAP_lc_next = 1 } }
+		set_variable = { JAP_lc_next = 0 }
+		if = {
+			limit = { check_variable = { JAP_lc_turn > 0 } }
+			set_variable = { JAP_lc_turn = 0 }
+		}
+		else = {
+			set_variable = { JAP_lc_turn = 1 }
+		}
+	}
 	set_variable = { JAP_lc_steel = 2 }
 	set_variable = { JAP_lc_oil = 2 }
 	set_variable = { JAP_lc_men = 2 }
@@ -441,13 +453,7 @@ JAP_mg_liaison_sign = {
 			}
 		}
 		# The other pair of demands next time, and the next page of the minutes.
-		if = {
-			limit = { check_variable = { JAP_lc_turn > 0 } }
-			set_variable = { JAP_lc_turn = 0 }
-		}
-		else = {
-			set_variable = { JAP_lc_turn = 1 }
-		}
+		set_variable = { JAP_lc_next = 1 }
 		add_to_variable = { JAP_lc_page = 1 }
 		if = {
 			limit = {

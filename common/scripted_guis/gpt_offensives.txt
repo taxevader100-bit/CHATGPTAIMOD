@@ -332,7 +332,7 @@ scripted_gui = {
 	USA_pb_button_gui = {
 		context_type = player_context
 		window_name = "gpt_pacific_map_button"
-		visible = { is_ai = no tag = USA date > 1940.6.1 NOT = { check_variable = { USA_mg_open > 0 } } }
+		visible = { is_ai = no tag = USA date > 1940.6.1 NOT = { check_variable = { USA_mg_open > 0 } } NOT = { gpt_no_asia = yes } }
 		ai_enabled = { always = no }
 		effects = {
 			open_click = { USA_mg_pacific_start = yes }
@@ -341,7 +341,7 @@ scripted_gui = {
 	JAP_pb_button_gui = {
 		context_type = player_context
 		window_name = "gpt_pacific_map_button"
-		visible = { is_ai = no tag = JAP date > 1940.6.1 NOT = { check_variable = { JAP_mg_open > 0 } } }
+		visible = { is_ai = no tag = JAP date > 1940.6.1 NOT = { check_variable = { JAP_mg_open > 0 } } NOT = { gpt_no_asia = yes } }
 		ai_enabled = { always = no }
 		effects = {
 			open_click = { JAP_mg_pacific_start = yes }

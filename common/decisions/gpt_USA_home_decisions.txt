@@ -1,0 +1,122 @@
+USA_home_balance_category = {
+	USA_mg_play_allot = {
+		icon = generic_factory
+		allowed = { original_tag = USA }
+		visible = {
+			tag = USA
+			is_ai = no
+		}
+		available = {
+			NOT = {
+				check_variable = { USA_mg_open > 0 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = USA_mg_allot_wait_tt
+				NOT = { has_country_flag = USA_al_sat }
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = USA_mg_allot_open_tt
+			hidden_effect = { USA_mg_allot_open = yes }
+		}
+	}
+	USA_home_recess = {
+		icon = generic_civil_support
+		allowed = { original_tag = USA }
+		cost = 25
+		days_remove = 90
+		days_re_enable = 180
+		fire_only_once = no
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 6
+				power_balance_value = {
+					id = USA_home_balance
+					value > 0.4
+				}
+			}
+		}
+		modifier = { production_speed_industrial_complex_factor = 0.10 }
+		complete_effect = {
+			USA_congress_small_supporta = yes
+			USA_home_main_medium = yes
+		}
+	}
+	USA_home_executive_order = {
+		icon = generic_speech
+		allowed = { original_tag = USA }
+		cost = 50
+		days_remove = 90
+		days_re_enable = 180
+		fire_only_once = no
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 6
+				power_balance_value = {
+					id = USA_home_balance
+					value < -0.4
+				}
+				date > 1939.9.1
+			}
+		}
+		modifier = { production_speed_arms_factory_factor = 0.10 }
+		complete_effect = {
+			USA_congress_small_oppositiona = yes
+			USA_home_house_medium = yes
+		}
+	}
+	USA_home_truman = {
+		icon = generic_political_discourse
+		allowed = { original_tag = USA }
+		visible = { date > 1941.3.1 }
+		available = {
+			OR = {
+				power_balance_value = {
+					id = USA_home_balance
+					value < -0.1
+				}
+				power_balance_value = {
+					id = USA_home_balance
+					value > 0.1
+				}
+			}
+		}
+		cost = 35
+		days_remove = 90
+		days_re_enable = 180
+		fire_only_once = no
+		ai_will_do = { factor = 2 }
+		modifier = { production_factory_efficiency_gain_factor = 0.05 }
+		complete_effect = { USA_home_middle = yes }
+	}
+	# Only in a game without Asia: nobody bombs Pearl Harbor, so Berlin has to do it by letter.
+	USA_answer_berlin = {
+		icon = generic_prepare_civil_war
+		allowed = { original_tag = USA }
+		visible = {
+			gpt_no_asia = yes
+			country_exists = GER
+			NOT = { has_war_with = GER }
+		}
+		available = {
+			date > 1941.12.10
+			is_subject = no
+			GER = { has_war = yes }
+			NOT = { is_in_faction_with = GER }
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 1000 }
+		complete_effect = {
+			add_war_support = 0.15
+			USA_home_house_large = yes
+			USA_enter_war_with_germany = yes
+		}
+	}
+}

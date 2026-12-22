@@ -64,7 +64,7 @@ The owner called the USA tree "really good" and wanted Italy and Japan "in the s
 
 | Nation | Focuses | Chapters | File |
 |---|---|---|---|
-| USA (the model) | 185 | see file | `common/national_focus/focus_USA_gpt.txt` |
+| USA (the model) | 213 | see file | `common/national_focus/focus_USA_gpt.txt` |
 | Italy | 204 | 9 | `common/national_focus/focus_ITA_gpt.txt` |
 | Croatia | 127 | see file | `common/national_focus/focus_CRO_gpt.txt` |
 | Canada | 71 | see file | `common/national_focus/focus_CAN_gpt.txt` |
@@ -96,6 +96,8 @@ Every large chapter opens with one decision. Japan has six:
 
 Italy has the same for army, navy, air, strategy, economy and empire. Croatia has it for the island economy, the exile army and the fork between Berlin and Zagreb, with letters from Berlin that ask for men and rifles.
 
+The USA has six: Army, Navy, air, Lend-Lease or America first, Germany or Japan first, MacArthur or Nimitz.
+
 Canada is the tank nation of the Allies: medium tanks (The Ram) or heavy tanks (The Churchill), volunteers or conscription, London or Washington, France or Italy.
 
 **Minors get no navy, no air force and no special forces** in focuses, decisions, spirits or events. The starting fleets of Croatia and Canada were left alone.
@@ -103,12 +105,12 @@ Canada is the tank nation of the Allies: medium tanks (The Ram) or heavy tanks (
 ### Balance of power
 A tug of war inside the nation. Each side gives buffs and costs the other side something. The middle is mild.
 
-| | Japan | Italy |
-|---|---|---|
-| Sides | Army against Navy | The Duce against the King |
-| Definition | `common/bop/gpt_JAP_bop.txt` | `common/bop/bop_ITA_gpt.txt` |
-| Effects | `scripted_effects_JAP_liaison_gpt.txt` | `gpt_ITA_crown_effects.txt` |
-| Screen | The Liaison Conference, every 120 days: divide steel, oil and men | The Audience: real matters brought to the King, with two or three answers |
+| | Japan | Italy | USA |
+|---|---|---|---|
+| Sides | Army against Navy | The Duce against the King | Main Street against the White House |
+| Definition | `common/bop/gpt_JAP_bop.txt` | `common/bop/bop_ITA_gpt.txt` | `common/bop/gpt_USA_bop.txt` |
+| Effects | `scripted_effects_JAP_liaison_gpt.txt` | `gpt_ITA_crown_effects.txt` | `scripted_effects_USA_home_gpt.txt` |
+| Screen | The Liaison Conference, every 120 days: divide steel, oil and men | The Audience: real matters brought to the King, with two or three answers | Divide the Steel, every 120 days: tanks, ships, crates for friends or Main Street |
 
 How it is built:
 
@@ -216,8 +218,9 @@ USA and Japan only. It shows who holds the islands. Germany and the Soviets do n
 
 ## 9. Open questions for the owner
 
-- Should the USA's baseball game go, now that literal games are out?
-- The USA tree still has three stability rewards. Replace them too?
+- Should the USA lose its spy and nuclear focuses, as Japan did?
+- Is the No Asia balancing too hard on the USA? It loses 2 civilian factories and 2 dockyards in each home state.
+- Should the "No asia" start keep the USA in the game?
 - Push `italy-rework` to GitHub after the test campaign loads?
 - May event pictures from other mods be used?
 - Has the crash on campaign start been confirmed as fixed?
