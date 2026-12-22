@@ -101,11 +101,11 @@ The USA is the exception: the owner had the choices in its army, navy and air ch
 
 Canada is the tank nation of the Allies: medium tanks (The Ram) or heavy tanks (The Churchill), volunteers or conscription, London or Washington, France or Italy. The owner found its first military numbers too high, so keep its spirits at about +5% each.
 
-**Croatia starts inland**, in state 921, Val Trompia (one tile, `11568`, cut out of Lombardy). The owner did not want it on Rhodes. The valley returns to Italy when Yugoslavia falls, and the factories go home. Some ids still say `island` or `lindos`. Its old fleet now belongs to Italy at Rhodes.
+**Croatia starts inland**, in state 921, Val Trompia (one tile, `11568`, cut out of Lombardy). The owner did not want it on Rhodes. The valley returns to Italy when Yugoslavia falls, and the factories go home. Some ids still say `island` or `lindos`. It has no fleet: the owner had it deleted.
 
 **A new state needs** its own file in `history/states`, lines in `map/buildings.txt` for every building type, and lines in `map/airports.txt` and `map/rocketsites.txt`. State numbers may not have gaps.
 
-**Minors get no navy, no air force and no special forces** in focuses, decisions, spirits or events. The starting fleets of Croatia and Canada were left alone.
+**Minors get no navy, no air force and no special forces** in focuses, decisions, spirits or events. Canada's starting fleet was left alone.
 
 ### Balance of power
 A tug of war inside the nation. Each side gives buffs and costs the other side something. The middle is mild.
