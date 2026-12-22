@@ -74,7 +74,7 @@ This mod is not vanilla. From `common/defines/gpt_defines.lua`:
 | Czechoslovakia / Slovakia | 11 | 12 (27 at most) |
 | Spain | 30 | 14 |
 | Australia | 20 | 22 |
-| Canada | 23 | 32 |
+| Canada (14 on the London route) | 16 | 21 |
 | Croatia (about 19 and 23 while still in Istria) | 25 | 25 |
 | Soviet Union | 34 | 72 |
 | Germany | 58 | 46 |
