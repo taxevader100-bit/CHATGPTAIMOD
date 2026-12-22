@@ -7174,11 +7174,12 @@ focus_tree = {
 					}
 				}
 			}
-			282 = {
-				create_unit = {
-					division = "division_template = \"Sensha Shidan\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-					owner = JAP
-					count = 3
+			532 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
 				}
 			}
 		}
@@ -7305,11 +7306,12 @@ focus_tree = {
 					}
 				}
 			}
-			282 = {
-				create_unit = {
-					division = "division_template = \"Sensha Shidan\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-					owner = JAP
-					count = 3
+			532 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
 				}
 			}
 		}
@@ -7946,11 +7948,12 @@ focus_tree = {
 					}
 				}
 			}
-			282 = {
-				create_unit = {
-					division = "division_template = \"Netsutai Shidan\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-					owner = JAP
-					count = 3
+			524 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
 				}
 			}
 		}
@@ -8134,11 +8137,12 @@ focus_tree = {
 					}
 				}
 			}
-			282 = {
-				create_unit = {
-					division = "division_template = \"Juho Shidan\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-					owner = JAP
-					count = 3
+			528 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
 				}
 			}
 		}
@@ -9920,11 +9924,12 @@ focus_tree = {
 					}
 				}
 			}
-			282 = {
-				create_unit = {
-					division = "division_template = \"Konoe Shidan\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-					owner = JAP
-					count = 3
+			529 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
 				}
 			}
 		}
@@ -11022,79 +11027,10 @@ focus_tree = {
 				}
 			}
 			add_manpower = 45000
-			division_template = {
-				name = "Hawaii Rikusentai"
-				regiments = {
-					marine = {
-						x = 0
-						y = 0
-					}
-					marine = {
-						x = 0
-						y = 1
-					}
-					marine = {
-						x = 0
-						y = 2
-					}
-					marine = {
-						x = 0
-						y = 3
-					}
-					marine = {
-						x = 0
-						y = 4
-					}
-					marine = {
-						x = 1
-						y = 0
-					}
-					marine = {
-						x = 1
-						y = 1
-					}
-					marine = {
-						x = 1
-						y = 2
-					}
-					marine = {
-						x = 1
-						y = 3
-					}
-					marine = {
-						x = 1
-						y = 4
-					}
-					artillery_brigade = {
-						x = 2
-						y = 0
-					}
-					artillery_brigade = {
-						x = 2
-						y = 1
-					}
-				}
-				support = {
-					engineer = {
-						x = 0
-						y = 0
-					}
-					artillery = {
-						x = 0
-						y = 1
-					}
-					anti_air = {
-						x = 0
-						y = 2
-					}
-				}
-			}
-			282 = {
-				create_unit = {
-					division = "division_template = \"Hawaii Rikusentai\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-					owner = JAP
-					count = 2
-				}
+			navy_experience = 50
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 40
 			}
 		}
 	}
@@ -11328,82 +11264,11 @@ focus_tree = {
 				}
 			}
 			add_manpower = 45000
-			division_template = {
-				name = "Chalo Dilli Shidan"
-				regiments = {
-					infantry = {
-						x = 0
-						y = 0
-					}
-					infantry = {
-						x = 0
-						y = 1
-					}
-					infantry = {
-						x = 0
-						y = 2
-					}
-					infantry = {
-						x = 0
-						y = 3
-					}
-					infantry = {
-						x = 0
-						y = 4
-					}
-					infantry = {
-						x = 1
-						y = 0
-					}
-					infantry = {
-						x = 1
-						y = 1
-					}
-					infantry = {
-						x = 1
-						y = 2
-					}
-					infantry = {
-						x = 1
-						y = 3
-					}
-					mountaineers = {
-						x = 2
-						y = 0
-					}
-					mountaineers = {
-						x = 2
-						y = 1
-					}
-				}
-				support = {
-					engineer = {
-						x = 0
-						y = 0
-					}
-					artillery = {
-						x = 0
-						y = 1
-					}
-					recon = {
-						x = 0
-						y = 2
-					}
-				}
-			}
-			random_owned_controlled_state = {
-				prioritize = {
-					640
-					288
-				}
-				limit = {
-					is_fully_controlled_by = ROOT
-				}
-				create_unit = {
-					division = "division_template = \"Chalo Dilli Shidan\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-					owner = JAP
-					count = 2
-				}
+			army_experience = 50
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = ROOT
 			}
 		}
 	}

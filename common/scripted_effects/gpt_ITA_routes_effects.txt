@@ -85,170 +85,6 @@ ITA_route_spawn_line = {
 		}
 	}
 }
-ITA_route_spawn_motor = {
-	hidden_effect = {
-		if = {
-			limit = {
-				NOT = {
-					has_template = "Divisione Motorizzata Trieste"
-				}
-			}
-			division_template = {
-				name = "Divisione Motorizzata Trieste"
-				division_names_group = ITA_INF_01
-				regiments = {
-					motorized = {
-						x = 0
-						y = 0
-					}
-					motorized = {
-						x = 0
-						y = 1
-					}
-					motorized = {
-						x = 0
-						y = 2
-					}
-					motorized = {
-						x = 1
-						y = 0
-					}
-					motorized = {
-						x = 1
-						y = 1
-					}
-					motorized = {
-						x = 1
-						y = 2
-					}
-					motorized = {
-						x = 2
-						y = 0
-					}
-					motorized = {
-						x = 2
-						y = 1
-					}
-					motorized = {
-						x = 2
-						y = 2
-					}
-					mot_artillery_brigade = {
-						x = 3
-						y = 0
-					}
-					mot_artillery_brigade = {
-						x = 3
-						y = 1
-					}
-				}
-				support = {
-					engineer = {
-						x = 0
-						y = 0
-					}
-					recon = {
-						x = 0
-						y = 1
-					}
-					artillery = {
-						x = 0
-						y = 2
-					}
-					anti_air = {
-						x = 0
-						y = 3
-					}
-				}
-			}
-		}
-	}
-	add_manpower = 11000
-	capital_scope = {
-		create_unit = {
-			division = "division_template = \"Divisione Motorizzata Trieste\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-			owner = ROOT
-		}
-	}
-}
-ITA_route_spawn_armor = {
-	hidden_effect = {
-		if = {
-			limit = {
-				NOT = {
-					has_template = "Divisione Corazzata Ariete"
-				}
-			}
-			division_template = {
-				name = "Divisione Corazzata Ariete"
-				division_names_group = ITA_INF_01
-				regiments = {
-					medium_armor = {
-						x = 0
-						y = 0
-					}
-					medium_armor = {
-						x = 0
-						y = 1
-					}
-					medium_armor = {
-						x = 0
-						y = 2
-					}
-					medium_armor = {
-						x = 1
-						y = 0
-					}
-					medium_armor = {
-						x = 1
-						y = 1
-					}
-					motorized = {
-						x = 2
-						y = 0
-					}
-					motorized = {
-						x = 2
-						y = 1
-					}
-					motorized = {
-						x = 2
-						y = 2
-					}
-					motorized = {
-						x = 2
-						y = 3
-					}
-				}
-				support = {
-					engineer = {
-						x = 0
-						y = 0
-					}
-					recon = {
-						x = 0
-						y = 1
-					}
-					artillery = {
-						x = 0
-						y = 2
-					}
-					anti_air = {
-						x = 0
-						y = 3
-					}
-				}
-			}
-		}
-	}
-	add_manpower = 9000
-	capital_scope = {
-		create_unit = {
-			division = "division_template = \"Divisione Corazzata Ariete\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-			owner = ROOT
-		}
-	}
-}
 ITA_route_spawn_alpini = {
 	hidden_effect = {
 		if = {
@@ -331,166 +167,6 @@ ITA_route_spawn_alpini = {
 	capital_scope = {
 		create_unit = {
 			division = "division_template = \"Divisione Alpina Julia\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-			owner = ROOT
-		}
-	}
-}
-ITA_route_spawn_folgore = {
-	hidden_effect = {
-		if = {
-			limit = {
-				NOT = {
-					has_template = "Divisione Paracadutisti Folgore"
-				}
-			}
-			division_template = {
-				name = "Divisione Paracadutisti Folgore"
-				division_names_group = ITA_INF_01
-				regiments = {
-					paratrooper = {
-						x = 0
-						y = 0
-					}
-					paratrooper = {
-						x = 0
-						y = 1
-					}
-					paratrooper = {
-						x = 0
-						y = 2
-					}
-					paratrooper = {
-						x = 1
-						y = 0
-					}
-					paratrooper = {
-						x = 1
-						y = 1
-					}
-					paratrooper = {
-						x = 1
-						y = 2
-					}
-					paratrooper = {
-						x = 2
-						y = 0
-					}
-					paratrooper = {
-						x = 2
-						y = 1
-					}
-					paratrooper = {
-						x = 2
-						y = 2
-					}
-				}
-				support = {
-					engineer = {
-						x = 0
-						y = 0
-					}
-					recon = {
-						x = 0
-						y = 1
-					}
-					artillery = {
-						x = 0
-						y = 2
-					}
-					anti_tank = {
-						x = 0
-						y = 3
-					}
-				}
-			}
-		}
-	}
-	add_manpower = 10000
-	capital_scope = {
-		create_unit = {
-			division = "division_template = \"Divisione Paracadutisti Folgore\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-			owner = ROOT
-		}
-	}
-}
-ITA_route_spawn_marines = {
-	hidden_effect = {
-		if = {
-			limit = {
-				NOT = {
-					has_template = "Divisione San Marco"
-				}
-			}
-			division_template = {
-				name = "Divisione San Marco"
-				division_names_group = ITA_INF_01
-				regiments = {
-					marine = {
-						x = 0
-						y = 0
-					}
-					marine = {
-						x = 0
-						y = 1
-					}
-					marine = {
-						x = 0
-						y = 2
-					}
-					marine = {
-						x = 1
-						y = 0
-					}
-					marine = {
-						x = 1
-						y = 1
-					}
-					marine = {
-						x = 1
-						y = 2
-					}
-					marine = {
-						x = 2
-						y = 0
-					}
-					marine = {
-						x = 2
-						y = 1
-					}
-					marine = {
-						x = 2
-						y = 2
-					}
-					artillery_brigade = {
-						x = 3
-						y = 0
-					}
-				}
-				support = {
-					engineer = {
-						x = 0
-						y = 0
-					}
-					recon = {
-						x = 0
-						y = 1
-					}
-					artillery = {
-						x = 0
-						y = 2
-					}
-					anti_air = {
-						x = 0
-						y = 3
-					}
-				}
-			}
-		}
-	}
-	add_manpower = 11000
-	capital_scope = {
-		create_unit = {
-			division = "division_template = \"Divisione San Marco\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
 			owner = ROOT
 		}
 	}
@@ -591,119 +267,6 @@ ITA_route_spawn_libyans = {
 		capital_scope = {
 			create_unit = {
 				division = "division_template = \"Divisione Libica\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-				owner = ROOT
-			}
-		}
-	}
-}
-ITA_route_spawn_balkan = {
-	hidden_effect = {
-		if = {
-			limit = {
-				NOT = {
-					has_template = "Divisione Alpina Julia"
-				}
-			}
-			division_template = {
-				name = "Divisione Alpina Julia"
-				division_names_group = ITA_MNT_01
-				regiments = {
-					mountaineers = {
-						x = 0
-						y = 0
-					}
-					mountaineers = {
-						x = 0
-						y = 1
-					}
-					mountaineers = {
-						x = 0
-						y = 2
-					}
-					mountaineers = {
-						x = 1
-						y = 0
-					}
-					mountaineers = {
-						x = 1
-						y = 1
-					}
-					mountaineers = {
-						x = 1
-						y = 2
-					}
-					mountaineers = {
-						x = 2
-						y = 0
-					}
-					mountaineers = {
-						x = 2
-						y = 1
-					}
-					mountaineers = {
-						x = 2
-						y = 2
-					}
-					artillery_brigade = {
-						x = 3
-						y = 0
-					}
-					artillery_brigade = {
-						x = 3
-						y = 1
-					}
-				}
-				support = {
-					engineer = {
-						x = 0
-						y = 0
-					}
-					recon = {
-						x = 0
-						y = 1
-					}
-					artillery = {
-						x = 0
-						y = 2
-					}
-					anti_air = {
-						x = 0
-						y = 3
-					}
-				}
-			}
-		}
-	}
-	add_manpower = 24000
-	if = {
-		limit = {
-			44 = {
-				is_fully_controlled_by = ROOT
-			}
-		}
-		44 = {
-			create_unit = {
-				division = "division_template = \"Divisione Alpina Julia\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-				owner = ROOT
-			}
-		}
-		44 = {
-			create_unit = {
-				division = "division_template = \"Divisione Alpina Julia\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-				owner = ROOT
-			}
-		}
-	}
-	else = {
-		capital_scope = {
-			create_unit = {
-				division = "division_template = \"Divisione Alpina Julia\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-				owner = ROOT
-			}
-		}
-		capital_scope = {
-			create_unit = {
-				division = "division_template = \"Divisione Alpina Julia\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
 				owner = ROOT
 			}
 		}
@@ -1094,4 +657,552 @@ ITA_route_op_balkans = {
 			}
 		}
 	}
+}
+# The design only: the player trains the divisions.
+ITA_route_design_line = {
+	custom_effect_tooltip = ITA_route_design_line_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Divisione di Linea"
+				}
+			}
+			division_template = {
+				name = "Divisione di Linea"
+				division_names_group = ITA_INF_01
+				regiments = {
+					infantry = {
+						x = 0
+						y = 0
+					}
+					infantry = {
+						x = 0
+						y = 1
+					}
+					infantry = {
+						x = 0
+						y = 2
+					}
+					infantry = {
+						x = 1
+						y = 0
+					}
+					infantry = {
+						x = 1
+						y = 1
+					}
+					infantry = {
+						x = 1
+						y = 2
+					}
+					infantry = {
+						x = 2
+						y = 0
+					}
+					infantry = {
+						x = 2
+						y = 1
+					}
+					infantry = {
+						x = 2
+						y = 2
+					}
+					artillery_brigade = {
+						x = 3
+						y = 0
+					}
+					artillery_brigade = {
+						x = 3
+						y = 1
+					}
+				}
+				support = {
+					engineer = {
+						x = 0
+						y = 0
+					}
+					recon = {
+						x = 0
+						y = 1
+					}
+					artillery = {
+						x = 0
+						y = 2
+					}
+					anti_air = {
+						x = 0
+						y = 3
+					}
+				}
+			}
+		}
+	}
+	add_manpower = 20000
+}
+ITA_route_design_motor = {
+	custom_effect_tooltip = ITA_route_design_motor_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Divisione Motorizzata Trieste"
+				}
+			}
+			division_template = {
+				name = "Divisione Motorizzata Trieste"
+				division_names_group = ITA_INF_01
+				regiments = {
+					motorized = {
+						x = 0
+						y = 0
+					}
+					motorized = {
+						x = 0
+						y = 1
+					}
+					motorized = {
+						x = 0
+						y = 2
+					}
+					motorized = {
+						x = 1
+						y = 0
+					}
+					motorized = {
+						x = 1
+						y = 1
+					}
+					motorized = {
+						x = 1
+						y = 2
+					}
+					motorized = {
+						x = 2
+						y = 0
+					}
+					motorized = {
+						x = 2
+						y = 1
+					}
+					motorized = {
+						x = 2
+						y = 2
+					}
+					mot_artillery_brigade = {
+						x = 3
+						y = 0
+					}
+					mot_artillery_brigade = {
+						x = 3
+						y = 1
+					}
+				}
+				support = {
+					engineer = {
+						x = 0
+						y = 0
+					}
+					recon = {
+						x = 0
+						y = 1
+					}
+					artillery = {
+						x = 0
+						y = 2
+					}
+					anti_air = {
+						x = 0
+						y = 3
+					}
+				}
+			}
+		}
+	}
+	add_manpower = 20000
+}
+ITA_route_design_armor = {
+	custom_effect_tooltip = ITA_route_design_armor_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Divisione Corazzata Ariete"
+				}
+			}
+			division_template = {
+				name = "Divisione Corazzata Ariete"
+				division_names_group = ITA_INF_01
+				regiments = {
+					medium_armor = {
+						x = 0
+						y = 0
+					}
+					medium_armor = {
+						x = 0
+						y = 1
+					}
+					medium_armor = {
+						x = 0
+						y = 2
+					}
+					medium_armor = {
+						x = 1
+						y = 0
+					}
+					medium_armor = {
+						x = 1
+						y = 1
+					}
+					motorized = {
+						x = 2
+						y = 0
+					}
+					motorized = {
+						x = 2
+						y = 1
+					}
+					motorized = {
+						x = 2
+						y = 2
+					}
+					motorized = {
+						x = 2
+						y = 3
+					}
+				}
+				support = {
+					engineer = {
+						x = 0
+						y = 0
+					}
+					recon = {
+						x = 0
+						y = 1
+					}
+					artillery = {
+						x = 0
+						y = 2
+					}
+					anti_air = {
+						x = 0
+						y = 3
+					}
+				}
+			}
+		}
+	}
+	add_manpower = 20000
+}
+ITA_route_design_alpini = {
+	custom_effect_tooltip = ITA_route_design_alpini_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Divisione Alpina Julia"
+				}
+			}
+			division_template = {
+				name = "Divisione Alpina Julia"
+				division_names_group = ITA_MNT_01
+				regiments = {
+					mountaineers = {
+						x = 0
+						y = 0
+					}
+					mountaineers = {
+						x = 0
+						y = 1
+					}
+					mountaineers = {
+						x = 0
+						y = 2
+					}
+					mountaineers = {
+						x = 1
+						y = 0
+					}
+					mountaineers = {
+						x = 1
+						y = 1
+					}
+					mountaineers = {
+						x = 1
+						y = 2
+					}
+					mountaineers = {
+						x = 2
+						y = 0
+					}
+					mountaineers = {
+						x = 2
+						y = 1
+					}
+					mountaineers = {
+						x = 2
+						y = 2
+					}
+					artillery_brigade = {
+						x = 3
+						y = 0
+					}
+					artillery_brigade = {
+						x = 3
+						y = 1
+					}
+				}
+				support = {
+					engineer = {
+						x = 0
+						y = 0
+					}
+					recon = {
+						x = 0
+						y = 1
+					}
+					artillery = {
+						x = 0
+						y = 2
+					}
+					anti_air = {
+						x = 0
+						y = 3
+					}
+				}
+			}
+		}
+	}
+	add_manpower = 20000
+}
+ITA_route_design_folgore = {
+	custom_effect_tooltip = ITA_route_design_folgore_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Divisione Paracadutisti Folgore"
+				}
+			}
+			division_template = {
+				name = "Divisione Paracadutisti Folgore"
+				division_names_group = ITA_INF_01
+				regiments = {
+					paratrooper = {
+						x = 0
+						y = 0
+					}
+					paratrooper = {
+						x = 0
+						y = 1
+					}
+					paratrooper = {
+						x = 0
+						y = 2
+					}
+					paratrooper = {
+						x = 1
+						y = 0
+					}
+					paratrooper = {
+						x = 1
+						y = 1
+					}
+					paratrooper = {
+						x = 1
+						y = 2
+					}
+					paratrooper = {
+						x = 2
+						y = 0
+					}
+					paratrooper = {
+						x = 2
+						y = 1
+					}
+					paratrooper = {
+						x = 2
+						y = 2
+					}
+				}
+				support = {
+					engineer = {
+						x = 0
+						y = 0
+					}
+					recon = {
+						x = 0
+						y = 1
+					}
+					artillery = {
+						x = 0
+						y = 2
+					}
+					anti_tank = {
+						x = 0
+						y = 3
+					}
+				}
+			}
+		}
+	}
+	add_manpower = 20000
+}
+ITA_route_design_marines = {
+	custom_effect_tooltip = ITA_route_design_marines_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Divisione San Marco"
+				}
+			}
+			division_template = {
+				name = "Divisione San Marco"
+				division_names_group = ITA_INF_01
+				regiments = {
+					marine = {
+						x = 0
+						y = 0
+					}
+					marine = {
+						x = 0
+						y = 1
+					}
+					marine = {
+						x = 0
+						y = 2
+					}
+					marine = {
+						x = 1
+						y = 0
+					}
+					marine = {
+						x = 1
+						y = 1
+					}
+					marine = {
+						x = 1
+						y = 2
+					}
+					marine = {
+						x = 2
+						y = 0
+					}
+					marine = {
+						x = 2
+						y = 1
+					}
+					marine = {
+						x = 2
+						y = 2
+					}
+					artillery_brigade = {
+						x = 3
+						y = 0
+					}
+				}
+				support = {
+					engineer = {
+						x = 0
+						y = 0
+					}
+					recon = {
+						x = 0
+						y = 1
+					}
+					artillery = {
+						x = 0
+						y = 2
+					}
+					anti_air = {
+						x = 0
+						y = 3
+					}
+				}
+			}
+		}
+	}
+	add_manpower = 20000
+}
+ITA_route_design_libyans = {
+	custom_effect_tooltip = ITA_route_design_libyans_tt
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Divisione Libica"
+				}
+			}
+			division_template = {
+				name = "Divisione Libica"
+				division_names_group = ITA_COL_01
+				regiments = {
+					desertinfantry = {
+						x = 0
+						y = 0
+					}
+					desertinfantry = {
+						x = 0
+						y = 1
+					}
+					desertinfantry = {
+						x = 0
+						y = 2
+					}
+					infantry = {
+						x = 1
+						y = 0
+					}
+					infantry = {
+						x = 1
+						y = 1
+					}
+					infantry = {
+						x = 1
+						y = 2
+					}
+					infantry = {
+						x = 2
+						y = 0
+					}
+					infantry = {
+						x = 2
+						y = 1
+					}
+					infantry = {
+						x = 2
+						y = 2
+					}
+					artillery_brigade = {
+						x = 3
+						y = 0
+					}
+					artillery_brigade = {
+						x = 3
+						y = 1
+					}
+				}
+				support = {
+					engineer = {
+						x = 0
+						y = 0
+					}
+					recon = {
+						x = 0
+						y = 1
+					}
+					artillery = {
+						x = 0
+						y = 2
+					}
+					anti_air = {
+						x = 0
+						y = 3
+					}
+				}
+			}
+		}
+	}
+	add_manpower = 20000
 }

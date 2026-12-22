@@ -47,7 +47,8 @@ In the owner's words: *"you are just making the focuses look prettier without ac
 - Do not reshuffle the old tree and rename it. Start from the big questions the nation faced.
 - Compare military strength with HORST (`3516496049`), TFB (`2559317737`) and Hearts of Oak (`2566601386`) in the workshop folder. A finished army path should end near +10 to 15% army attack for everyone, plus about +15% in its speciality.
 - One spirit per path, raised in three stages, instead of many small ones.
-- New divisions must be full and useful, with at least 0.5 experience.
+- **Focuses do not hand out divisions.** The owner found that they do little. Unlock the division design and give arms factories, manpower or equipment instead.
+- **Show the real change to a spirit**, never a sentence that describes it: first the line `Modify <spirit> by`, then `add_to_variable` with its `tooltip`. Written descriptions drift from the real numbers.
 
 ## 3. The focus tree style
 
