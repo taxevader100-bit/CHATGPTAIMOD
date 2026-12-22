@@ -73,7 +73,7 @@ This mod is not vanilla. From `common/defines/gpt_defines.lua`:
 | Bulgaria | 12 | 7 |
 | Czechoslovakia / Slovakia | 11 | 12 (27 at most) |
 | Spain | 30 | 14 |
-| Australia | 20 | 22 |
+| Australia (most focuses take half the usual time) | 20 | 22 |
 | Canada (14 on the London route) | 16 | 21 |
 | Croatia (about 19 and 23 while still in Istria) | 25 | 25 |
 | Soviet Union | 34 | 72 |
@@ -83,12 +83,13 @@ Outside references for army strength are HORST (`3516496049`), TFB (`2559317737`
 
 ## 4. Working setup
 
+- GitHub: https://github.com/taxevader100-bit/CHATGPTAIMOD. The paths below are on the owner's PC. Anyone else clones the repository and uses their own mod folder.
 - Repository: `AppData/Local/Temp/CHATGPTAIMOD`. It is in a Temp folder, so **push often** or move it.
 - Branches: `italy-rework` is the working branch and `main` follows it. Push only when the owner asks.
 - Local mod: `Documents/Paradox Interactive/Hearts of Iron IV/mod/chatgptaiclubmod`. Copy only changed files, after checking that the owner has not edited them there.
 - The owner tests in the game. Map or history changes need a new campaign, and every player needs the same version.
-- Other people push branches too. Merge those in a separate git worktree.
-- **UK rework** (by skrubway): merged on 22 December and then **reverted at the owner's request**. The repaired version is kept on the local branch `uk-rework`. Do not merge it again unless he asks.
+- Other people push too, sometimes straight to `main`. Fetch before every push and merge their work. Never force push. Merge large branches in a separate git worktree.
+- **UK rework** (by skrubway): merged on 22 December and then **reverted at the owner's request**. The repaired version is on GitHub in the branch `CHUDWAY-UK-BIO-MODDING`. Do not merge it again unless he asks.
 
 ## 5. Where things are
 
@@ -100,9 +101,11 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 | Italy (204), Japan (199) | Done. Forks for army, navy, air, economy and strategy |
 | Britain (55) | The original tree |
 | Croatia (127) | Done. Starts in Istria (852, all factories) and Zara (163), which return to Italy when Yugoslavia falls (`CRO_give_back_the_coast`). The economic tree can be finished there. Buildings, slots, ore and people then move home (`CRO_island_goes_home`), so any focus that builds in 852 must add its slots to `CRO_island_slots`. No fleet and no naval focuses, although it now has a coast. Some ids still say `island` or `lindos` |
-| Canada (71) | Done. Medium or heavy tanks, volunteers or conscription, London or Washington |
+| Canada (71) | Done. Medium or heavy tanks, volunteers or conscription, London or Washington. Factories were cut by a third on 22 December at the owner's request |
+| Australia (147) | By deviouslittleman. Called the Australasian Confederation. Owns New Zealand's land, so **`NZL` does not exist at the start**: do not give it land, units or wars. Each conscription focus unlocks the next law |
+| Mexico (279) | By deviouslittleman, from Kaiserreich. New files end in `_MEX_tree_gpt`. No civil war. Balance not reviewed yet |
 | Czechoslovakia / Slovakia (55) | Tag `CZE`. Renamed by the cosmetic tag `CZE_SLO` when `GER_end_of_czechoslovakia` completes. Prewar spirits end then |
-| Germany (103), Soviet Union (151) | **Next.** See section 8 |
+| Germany (103), Soviet Union (151) | **Next.** See section 8. |
 
 **Systems**
 
@@ -129,6 +132,10 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 - There is no attack modifier for medium or heavy tanks alone. Use `army_armor_*` and `build_cost_ic`.
 - Write `command_power > 20`, not `has_command_power`. Do not use `dirty` in scripted windows.
 - Japanese and American screens share `<TAG>_mg_open`, so one opens at a time. Italy uses `ITA_crown_open`. The War Room uses `JAP_op_window` and **can** overlap the others.
+- Scripts keep three decimals. For something like 0.75% a month, count in percent and divide by 100.
+- Names used as script tokens need a line in `common/synchronized_dynamic_tokens/gpt_tokens.txt`, or multiplayer can desync. `error.log` names the missing ones.
+- `effect_tooltip` only shows an effect. Something else must really give it.
+- A small state should not hold most of a country's victory points: losing 80% of them means surrender.
 - `on_startup` has no scope: triggers must sit inside a country, for example `GER = { ... }`. In history files a free-standing `else` is ignored, so write two `if` blocks.
 - Ship designs must follow this mod's own module rules (`dp_ship_secondaries`, no `ship_secondaries_3`). Copied vanilla designs are rejected and the ships start broken.
 - Every screen needs a decision that opens it and a button that closes it, for humans only (`is_ai = no`).
@@ -148,6 +155,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 
 **Germany**
 - Shares the Axis branch (`AXIS_cum`) with other nations. Check them after any change.
+- Two economic routes: the Four Year Plan or Schacht. On the Schacht route, `GER_france_taken` gives a spirit whose production efficiency cap grows 0.75% a month without a limit (`on_actions_GER_gpt.txt`).
 - Barbarossa already gives timed spirits (`GER_barbarossa`, 160 days) and city missions. A War Room must replace or fit these, not stack on them.
 - Ideas, not approved: the General Staff against Hitler's headquarters, a daily situation conference, the East region by region.
 
@@ -161,4 +169,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 
 - Should the USA lose its nuclear focuses, as Japan did?
 - Is No Asia too hard on the USA? Should the "No asia" start keep the USA in the game?
-- Has the crash on campaign start been confirmed as fixed?
+- Has the crash on campaign start been confirmed as fixed? On 22 December the game loaded to day 1 without mod errors, but the owner's PC was short of memory and disk space, which may also cause crashes.
+- Should the Schacht route's monthly growth have a limit?
+- Does Mexico fit the balance targets in section 3?
+- About 45 events are called but do not exist, mostly news pop-ups. They are harmless. Restore or remove them?
