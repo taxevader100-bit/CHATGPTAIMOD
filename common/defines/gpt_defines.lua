@@ -208,6 +208,8 @@ NDefines.NSupply.AVAILABLE_MANPOWER_STATE_SUPPLY = 0.5						--Factor for state s
 -- === Merged from sr_defines.lua ===
 -- If you're reading this, don't say anything about this, this is a secret between us (๑>؂•̀๑) (decreased from 4.5 vanilla value to 4.0).
 NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 4.3
+NDefines.NOperatives.AGENCY_CREATION_DAYS = 9999
+NDefines.NOperatives.AGENCY_CREATION_FACTORIES = 9999
 NDefines.NDiplomacy.EMBARGO_COST = 9999
 NDefines.NIndustrialOrganisation.DESIGN_TEAM_CHANGE_XP_COST = 0
 ------ Recently Added -----
@@ -774,35 +776,46 @@ NDefines.NTechnology.LICENSE_PRODUCTION_TECH_BONUS = 0.10	-- WAS 0.2 | LICENSES 
 -- AI research/deploy performance defines are owned by zz_performance_defines.lua
 ---------------------------------------------------------------  
 ---------------------------------------------------------------
--- Intelligence agencies use vanilla creation and upgrade costs.
--- Three operatives can steal blueprints while the fourth maintains the network.
+------HORST RESISTANCE, COMPLIANCE, AND SPY AGENCY CHANGES-------
+---------------------------------------------------------------
+NDefines.NCountry.MAX_PROPAGANDA_STABILITY_IMPACT = 0 --  	Max total penalty from operative performing the propaganda mission in a country 
+NDefines.NCountry.MAX_PROPAGANDA_WAR_SUPPORT_IMPACT = 0		-- Max total penalty from operative performing the propaganda mission in a country
+--NDefines.NCountry.PROPAGANDA_STABILITY_DAILY_DECAY = 0.002		-- Amount of stability recovered daily from propaganda effort
+NDefines.NCountry.INTEL_FROM_ALLIANCE_FACTOR = 0.6
+NDefines.NOperatives.OPERATIVE_BASE_BOOST_IDEOLOGY = 0				-- Base amount of daily ideology drift provoked by an operative
+-- NDefines.NOperatives.PROPAGANDA_COUNTRY_STACKING_FACTOR = 0.2
+-- NDefines.NOperatives.PROPAGANDA_OPERATIVE_STACKING_FACTOR = 0.2
+-- NDefines.NOperatives.AGENCY_CREATION_DAYS = 0						-- Number of days needed to create an intelligence agency
+-- NDefines.NOperatives.AGENCY_CREATION_FACTORIES = 0
+NDefines.NOperatives.AGENCY_UPGRADE_DAYS = 100						-- Number of days needed to upgrade an intelligence agency
+NDefines.NOperatives.BASE_COUNTER_INTELLIGENCE_RATING = 0.5						-- Number of days needed to upgrade an intelligence agency
+NDefines.NOperatives.BECOME_SPYMASTER_PP_COST = 0					-- Number of political power used to become Spy Master
+NDefines.NOperatives.BECOME_SPYMASTER_MIN_UPGRADES = 0			-- Number of agency upgrades you need before becoming Spy Master						-- Number of days needed to upgrade an intelligence agency
 NDefines.NOperatives.AGENCY_UPGRADE_PER_OPERATIVE_SLOT = 1
-NDefines.NOperatives.MAX_OPERATIVE_SLOT_FROM_AGENCY_UPGRADES = 3
 NDefines.NOperatives.BUILD_INTEL_NETWORK_DAILY_XP_GAIN = 3
 NDefines.NOperatives.QUIET_INTEL_NETWORK_DAILY_XP_GAIN = 1
 NDefines.NOperatives.COUNTER_INTELLIGENCE_DAILY_XP_GAIN = 1.5
 NDefines.NOperatives.ROOT_OUT_RESISTANCE_DAILY_XP_GAIN = 1.5
 NDefines.NOperatives.AGENCY_OPERATIVE_RECRUITMENT_TIME = 5
 NDefines.NOperatives.OPERATION_COMPLETION_XP = 100
+NDefines.NOperatives.OPERATIVE_BASE_BOOST_IDEOLOGY = 0
+NDefines.NOperatives.OPERATIVE_BASE_PROPAGANDA_POWER = 0
 NDefines.NOperatives.ON_CAPTURE_COUNTERINTELLIGENCE_OPERATIVE_XP_GAIN = 300
 NDefines.NOperatives.INTEL_NETWORK_MIN_VP_TO_TARGET = 1
 NDefines.NOperatives.INTEL_NETWORK_MIN_STRENGTH_TO_TARGET = 1
-NDefines.NOperatives.OPERATIVE_SLOTS_FROM_FACTION_MEMBERS_FOR_SPY_MASTER = { 0, 0, 0, 0, 0, 0 }
-
--- The mission buttons are engine-defined. Only intelligence and security missions have effects.
-NDefines.NOperatives.OPERATIVE_BASE_BOOST_IDEOLOGY = 0
-NDefines.NOperatives.OPERATIVE_BASE_PROPAGANDA_POWER = 0
-NDefines.NOperatives.OPERATIVE_BASE_CONTROL_TRADE_DRIFT = 0
-NDefines.NOperatives.OPERATIVE_BASE_DIPLOMATIC_PRESSURE_AI_ACCEPTANCE_SCORE_DRIFT = 0
-NDefines.NOperatives.OPERATIVE_BASE_DIPLOMATIC_PRESSURE_TENSION_REQUIREMENTS_DRIFT = 0
-NDefines.NOperatives.BOOST_IDEOLOGY_DAILY_XP_GAIN = 0
-NDefines.NOperatives.PROPAGANDA_DAILY_XP_GAIN = 0
-NDefines.NOperatives.CONTROL_TRADE_DAILY_XP_GAIN = 0
-NDefines.NOperatives.DIPLOMATIC_PRESSURE_DAILY_XP_GAIN = 0
-
--- Intelligence reveals enemy forces without modifying division combat stats.
-NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.0
-NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_FACTOR_ATTACK = 0.0
+NDefines.NOperatives.OPERATIVE_BASE_CONTROL_TRADE_DRIFT = 1				-- The base daily drift in trade influence caused by an operative
+NDefines.NOperatives.CONTROL_TRADE_MAX_INFLUENCE = 200.0					-- The maximum amount of trade influence that can be gained through the control trade mission
+--DISABLED FROM HFU NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_FACTOR_ATTACK = 0.5 -- multiplier for attack value of intel combat bonus
+NDefines.NIntel.DYNAMIC_INTEL_SOURCE_EVENT_MAXIMUMS = { 200, 200, 200, 200 } --Intel from events was 40
+NDefines.NIntel.DYNAMIC_INTEL_SOURCE_EVENT_ABSOLUTE_MAXIMUMS = { 200, 200, 200, 200 } --Intel from events was 50
+NDefines.NOperatives.OPERATIVE_SLOTS_FROM_FACTION_MEMBERS_FOR_SPY_MASTER = {   --Not from HFU, Thrasy added this 
+        0,     0, -- 0 operative for [0, 10)
+        0,      0, -- 0.25 operative for [10, 50)
+        0,     0, -- 0.5 operative for >= 50
+	}
+NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.0 -- Removing meme modifiers
+---------------------------------------------------------------
+----------END OF HORST SPY/AGENCY/INTELLIGENCE CHANGES-----------
 ---------------------------------------------------------------
 ---------------------------------------------------------------
 -- Duplicate NAI diplomacy/silo/lend-lease overrides live in zz_performance_defines.lua
@@ -1019,7 +1032,8 @@ NDefines.NAI.BASE_DISTANCE_TO_CARE = 0                -- Countries that are too 
 --NDefines.NAI.IRRATIONALITY_LAMBDA = -1
 NDefines.NAI.DIPLO_PREFER_OTHER_FACTION = 0
 
--- Disable AI international arms market scanning for performance
+-- Disable AI spy agencies and AI international arms market scanning for performance
+NDefines.NOperatives.AGENCY_AI_BASE_NUM_FACTORIES = 9999.0
 NDefines.NAI.EQUIPMENT_MARKET_UPDATE_FREQUENCY_DAYS = 9999
 NDefines.NAI.EQUIPMENT_MARKET_MAX_CIVS_FOR_PURCHASES_RATIO = 0.0
 NDefines.NAI.EQUIPMENT_MARKET_BASE_MARKET_RATIO = 0.0
