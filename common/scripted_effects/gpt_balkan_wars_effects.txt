@@ -1,0 +1,301 @@
+# Italy's wars on Greece and Yugoslavia, and what happens when they fall.
+ITA_start_greek_war = {
+	ITA = {
+		declare_war_on = {
+			target = GRE
+			type = annex_everything
+		}
+		add_threat = 3
+	}
+	GRE = {
+		add_manpower = 50000
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_1
+			amount = 6000
+			producer = GRE
+		}
+	}
+	185 = {
+		create_unit = {
+			division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+			owner = GRE
+			count = 3
+		}
+	}
+	731 = {
+		create_unit = {
+			division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+			owner = GRE
+			count = 3
+		}
+	}
+	47 = {
+		create_unit = {
+			division = "division_template = \"Trigonikó Pezikoú\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+			owner = GRE
+			count = 3
+		}
+	}
+}
+ITA_start_yugoslav_war = {
+	ITA = {
+		declare_war_on = {
+			target = YUG
+			type = annex_everything
+		}
+		add_threat = 4
+	}
+	YUG = {
+		add_manpower = 60000
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_1
+			amount = 8000
+			producer = YUG
+		}
+	}
+	109 = {
+		create_unit = {
+			division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+			owner = YUG
+			count = 3
+		}
+	}
+	103 = {
+		create_unit = {
+			division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+			owner = YUG
+			count = 2
+		}
+	}
+	105 = {
+		create_unit = {
+			division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+			owner = YUG
+			count = 2
+		}
+	}
+	107 = {
+		create_unit = {
+			division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+			owner = YUG
+			count = 3
+		}
+	}
+	106 = {
+		create_unit = {
+			division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+			owner = YUG
+			count = 2
+		}
+	}
+	if = {
+		limit = {
+			CRO = {
+				exists = yes
+			}
+		}
+		CRO = {
+			country_event = {
+				id = cro_saga.6
+			}
+		}
+	}
+}
+ITA_partition_greece = {
+	every_country = {
+		limit = {
+			has_war_with = GRE
+		}
+		white_peace = GRE
+	}
+	every_country = {
+		limit = {
+			owns_state = 48
+		}
+		transfer_state = 184
+	}
+	ENG = {
+		transfer_state = 182
+	}
+	ITA = {
+		transfer_state = 731
+		transfer_state = 185
+		transfer_state = 47
+		transfer_state = 186
+		transfer_state = 187
+	}
+	every_state = {
+		limit = {
+			is_owned_by = GRE
+		}
+		ITA = {
+			transfer_state = PREV
+		}
+	}
+	186 = {
+		set_compliance = 30
+	}
+	47 = {
+		set_compliance = 30
+	}
+	185 = {
+		set_compliance = 30
+	}
+	731 = {
+		set_compliance = 30
+	}
+	187 = {
+		set_compliance = 30
+	}
+	ITA = {
+		set_country_flag = ITA_greece_fallen
+		army_experience = 50
+		country_event = {
+			id = cro_saga.31
+			days = 1
+		}
+	}
+}
+ITA_partition_yugoslavia = {
+	every_country = {
+		limit = {
+			has_war_with = YUG
+		}
+		white_peace = YUG
+	}
+	if = {
+		limit = {
+			country_exists = CRO
+		}
+		CRO = {
+			transfer_state = 109
+			transfer_state = 104
+			transfer_state = 103
+			set_capital = {
+				state = 109
+			}
+		}
+		103 = {
+			add_core_of = CRO
+		}
+		104 = {
+			add_core_of = CRO
+		}
+		109 = {
+			add_core_of = CRO
+		}
+	}
+	else = {
+		ITA = {
+			transfer_state = 109
+			transfer_state = 104
+			transfer_state = 103
+		}
+	}
+	GER = {
+		transfer_state = 102
+	}
+	every_country = {
+		limit = {
+			owns_state = 48
+		}
+		transfer_state = 106
+		transfer_state = 803
+	}
+	every_country = {
+		limit = {
+			owns_state = 82
+		}
+		transfer_state = 764
+	}
+	every_country = {
+		limit = {
+			controls_state = 43
+		}
+		transfer_state = 45
+	}
+	if = {
+		limit = {
+			ROM = {
+				NOT = {
+					has_completed_focus = ROM_codreanu_ascendant
+				}
+			}
+		}
+		every_country = {
+			limit = {
+				owns_state = 211
+			}
+			transfer_state = 77
+		}
+	}
+	ITA = {
+		transfer_state = 345
+		transfer_state = 901
+		transfer_state = 902
+		transfer_state = 903
+		transfer_state = 804
+		transfer_state = 853
+		transfer_state = 802
+		transfer_state = 105
+		transfer_state = 107
+		transfer_state = 108
+		transfer_state = 914
+		transfer_state = 915
+		transfer_state = 916
+	}
+	every_state = {
+		limit = {
+			is_owned_by = YUG
+		}
+		ITA = {
+			transfer_state = PREV
+		}
+	}
+	107 = {
+		set_compliance = 30
+	}
+	108 = {
+		set_compliance = 30
+	}
+	if = {
+		limit = {
+			country_exists = CRO
+		}
+		ITA = {
+			transfer_state = 164
+		}
+		GER = {
+			puppet = CRO
+		}
+		109 = {
+			create_unit = {
+				division = "division_template = \"Domobranska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				owner = CRO
+				count = 6
+			}
+		}
+		CRO = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 5000
+				producer = CRO
+			}
+			country_event = {
+				id = cro_saga.4
+			}
+		}
+	}
+	ALB = {
+		add_state_claim = 802
+		add_state_claim = 105
+	}
+	ITA = {
+		set_country_flag = ITA_yugoslavia_fallen
+		army_experience = 50
+		country_event = {
+			id = cro_saga.30
+			days = 1
+		}
+	}
+}

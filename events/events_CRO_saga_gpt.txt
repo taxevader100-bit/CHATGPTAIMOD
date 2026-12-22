@@ -1,0 +1,481 @@
+add_namespace = cro_saga
+
+country_event = {
+	id = cro_saga.1
+	title = cro_saga.1.t
+	desc = cro_saga.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.1.a
+		ai_chance = { base = 50 }
+		add_stability = 0.05
+	}
+
+	option = {
+		name = cro_saga.1.b
+		ai_chance = { base = 50 }
+		army_experience = 10
+	}
+}
+
+country_event = {
+	id = cro_saga.2
+	title = cro_saga.2.t
+	desc = cro_saga.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.2.a
+		ai_chance = { base = 50 }
+		add_war_support = 0.05
+	}
+
+	option = {
+		name = cro_saga.2.b
+		ai_chance = { base = 50 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = cro_saga.3
+	title = cro_saga.3.t
+	desc = cro_saga.3.d
+	picture = GFX_report_event_generic_soldiers_marching
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.3.a
+		ai_chance = { base = 50 }
+		army_experience = 20
+	}
+
+	option = {
+		name = cro_saga.3.b
+		ai_chance = { base = 50 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = cro_saga.4
+	title = cro_saga.4.t
+	desc = cro_saga.4.d
+	picture = GFX_report_event_generic_soldiers_marching
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.4.a
+		ai_chance = { base = 50 }
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	id = cro_saga.5
+	title = cro_saga.5.t
+	desc = cro_saga.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.5.a
+		ai_chance = { base = 50 }
+		add_stability = 0.05
+	}
+
+	option = {
+		name = cro_saga.5.b
+		ai_chance = { base = 50 }
+		add_political_power = 75
+	}
+}
+
+country_event = {
+	id = cro_saga.6
+	title = cro_saga.6.t
+	desc = cro_saga.6.d
+	picture = GFX_report_event_generic_soldiers_marching
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.6.a
+		ai_chance = { base = 50 }
+		army_experience = 15
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = cro_saga.10
+	title = cro_saga.10.t
+	desc = cro_saga.10.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.10.a
+		ai_chance = { base = 95 }
+		if = {
+			limit = {
+				owns_state = 107
+			}
+			CRO = {
+				transfer_state = 107
+			}
+		}
+		if = {
+			limit = {
+				owns_state = 108
+			}
+			CRO = {
+				transfer_state = 108
+			}
+		}
+		if = {
+			limit = {
+				owns_state = 914
+			}
+			CRO = {
+				transfer_state = 914
+			}
+		}
+		if = {
+			limit = {
+				owns_state = 915
+			}
+			CRO = {
+				transfer_state = 915
+			}
+		}
+		if = {
+			limit = {
+				owns_state = 916
+			}
+			CRO = {
+				transfer_state = 916
+			}
+		}
+		CRO = {
+			107 = {
+				set_compliance = 25
+			}
+			108 = {
+				set_compliance = 25
+			}
+			914 = {
+				set_compliance = 25
+			}
+			915 = {
+				set_compliance = 25
+			}
+			916 = {
+				set_compliance = 25
+			}
+			country_event = {
+				id = cro_saga.11
+				days = 1
+			}
+		}
+		add_political_power = 100
+		if = {
+			limit = {
+				tag = ITA
+			}
+			159 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	option = {
+		name = cro_saga.10.b
+		ai_chance = { base = 5 }
+		CRO = {
+			uncomplete_national_focus = {
+				focus = CRO_saga_the_belgrade_mandate
+				uncomplete_children = no
+			}
+			remove_ideas = CRO_saga_the_belgrade_mandate
+			clr_country_flag = CRO_chose_serbia
+			add_stability = 0.10
+			add_political_power = 75
+			country_event = {
+				id = cro_saga.12
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = {
+	id = cro_saga.11
+	title = cro_saga.11.t
+	desc = cro_saga.11.d
+	picture = GFX_report_event_generic_soldiers_marching
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.11.a
+		ai_chance = { base = 50 }
+		army_experience = 25
+	}
+
+	option = {
+		name = cro_saga.11.b
+		ai_chance = { base = 50 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = cro_saga.12
+	title = cro_saga.12.t
+	desc = cro_saga.12.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.12.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = cro_saga.13
+	title = cro_saga.13.t
+	desc = cro_saga.13.d
+	picture = GFX_report_event_generic_soldiers_marching
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.13.a
+		ai_chance = { base = 60 }
+		add_stability = -0.05
+		army_experience = 25
+	}
+
+	option = {
+		name = cro_saga.13.b
+		ai_chance = { base = 40 }
+		add_political_power = -50
+	}
+}
+
+country_event = {
+	id = cro_saga.14
+	title = cro_saga.14.t
+	desc = cro_saga.14.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.14.a
+		ai_chance = { base = 50 }
+		add_stability = 0.05
+	}
+
+	option = {
+		name = cro_saga.14.b
+		ai_chance = { base = 50 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = cro_saga.20
+	title = cro_saga.20.t
+	desc = cro_saga.20.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.20.a
+		ai_chance = { base = 90 }
+		if = {
+			limit = {
+				owns_state = 345
+			}
+			CRO = {
+				transfer_state = 345
+			}
+		}
+		if = {
+			limit = {
+				owns_state = 804
+			}
+			CRO = {
+				transfer_state = 804
+			}
+		}
+		if = {
+			limit = {
+				owns_state = 902
+			}
+			CRO = {
+				transfer_state = 902
+			}
+		}
+		if = {
+			limit = {
+				owns_state = 901
+			}
+			CRO = {
+				transfer_state = 901
+			}
+		}
+		CRO = {
+			country_event = {
+				id = cro_saga.21
+				days = 1
+			}
+		}
+		add_political_power = 100
+		if = {
+			limit = {
+				tag = ITA
+			}
+			159 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	option = {
+		name = cro_saga.20.b
+		ai_chance = { base = 10 }
+		CRO = {
+			109 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			add_political_power = 75
+			country_event = {
+				id = cro_saga.22
+				days = 1
+			}
+		}
+	}
+}
+
+country_event = {
+	id = cro_saga.21
+	title = cro_saga.21.t
+	desc = cro_saga.21.d
+	picture = GFX_report_event_generic_soldiers_marching
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.21.a
+		ai_chance = { base = 50 }
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = cro_saga.22
+	title = cro_saga.22.t
+	desc = cro_saga.22.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.22.a
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = cro_saga.23
+	title = cro_saga.23.t
+	desc = cro_saga.23.d
+	picture = GFX_report_event_generic_soldiers_marching
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.23.a
+		ai_chance = { base = 50 }
+		add_war_support = 0.05
+	}
+
+	option = {
+		name = cro_saga.23.b
+		ai_chance = { base = 50 }
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = cro_saga.30
+	title = cro_saga.30.t
+	desc = cro_saga.30.d
+	picture = GFX_report_event_generic_italian_celebration
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.30.a
+		ai_chance = { base = 50 }
+		add_war_support = 0.05
+	}
+
+	option = {
+		name = cro_saga.30.b
+		ai_chance = { base = 50 }
+		army_experience = 25
+	}
+}
+
+country_event = {
+	id = cro_saga.31
+	title = cro_saga.31.t
+	desc = cro_saga.31.d
+	picture = GFX_report_event_generic_italian_celebration
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = cro_saga.31.a
+		ai_chance = { base = 50 }
+		add_war_support = 0.05
+	}
+
+	option = {
+		name = cro_saga.31.b
+		ai_chance = { base = 50 }
+		add_stability = 0.05
+	}
+}

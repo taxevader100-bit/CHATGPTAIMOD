@@ -1,0 +1,40 @@
+# Weak output in peace. It climbs in steps once America fights a major power.
+USA_update_war_production = {
+	if = {
+		limit = {
+			has_idea = USA_peacetime_production
+			OR = {
+				has_war_with = GER
+				has_war_with = JAP
+				has_war_with = ITA
+				has_war_with = SOV
+			}
+		}
+		remove_ideas = USA_peacetime_production
+		add_ideas = USA_war_production_1
+		set_country_flag = USA_war_production_stage
+	}
+	else_if = {
+		limit = {
+			has_idea = USA_war_production_1
+			has_country_flag = {
+				flag = USA_war_production_stage
+				days > 180
+			}
+		}
+		remove_ideas = USA_war_production_1
+		add_ideas = USA_war_production_2
+		set_country_flag = USA_war_production_stage
+	}
+	else_if = {
+		limit = {
+			has_idea = USA_war_production_2
+			has_country_flag = {
+				flag = USA_war_production_stage
+				days > 180
+			}
+		}
+		remove_ideas = USA_war_production_2
+		add_ideas = USA_war_production_3
+	}
+}

@@ -1,0 +1,31 @@
+on_actions = {
+	# ROOT has capitulated.
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						original_tag = GRE
+						has_war_with = ITA
+					}
+					ITA = {
+						has_country_flag = ITA_greek_war
+					}
+				}
+				ITA_partition_greece = yes
+			}
+			if = {
+				limit = {
+					ROOT = {
+						original_tag = YUG
+						has_war_with = ITA
+					}
+					ITA = {
+						has_country_flag = ITA_yugoslav_war
+					}
+				}
+				ITA_partition_yugoslavia = yes
+			}
+		}
+	}
+}

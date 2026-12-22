@@ -1,0 +1,30 @@
+gpt_pacific_balance = {
+	USA_mg_play_pacific = {
+		icon = generic_operation
+		allowed = { original_tag = USA }
+		visible = { is_ai = no }
+		available = { date > 1940.6.1 NOT = { check_variable = { USA_mg_open > 0 } } }
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = gpt_pb_open_tt
+			hidden_effect = { USA_mg_pacific_start = yes }
+		}
+	}
+	JAP_mg_play_pacific = {
+		icon = generic_operation
+		allowed = { original_tag = JAP }
+		visible = { is_ai = no }
+		available = { date > 1940.6.1 NOT = { check_variable = { JAP_mg_open > 0 } } }
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = gpt_pb_open_tt
+			hidden_effect = { JAP_mg_pacific_start = yes }
+		}
+	}
+}

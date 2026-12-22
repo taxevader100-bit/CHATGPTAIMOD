@@ -667,9 +667,9 @@ focus_tree = {
 				ROM = { army_experience = 150 }		
 				HUN = { army_experience = 150 }	
 				BUL = { army_experience = 150 }
-				IF = { limit = { country_exists = YUG } YUG = { army_experience = 100 } }
-				IF = { limit = { country_exists = YUG country_exists = SIA } SIA = { air_experience = 1000 } }
-				IF = { limit = { country_exists = YUG } MIN = { army_experience = 1000 air_experience  = 1000 } }
+				IF = { limit = { country_exists = CRO } CRO = { army_experience = 100 } }
+				IF = { limit = { country_exists = CRO country_exists = SIA } SIA = { air_experience = 1000 } }
+				IF = { limit = { country_exists = CRO } MIN = { army_experience = 1000 air_experience  = 1000 } }
 			}
 			if = {
 				limit = {
@@ -1117,7 +1117,7 @@ focus_tree = {
 						#FIN = { add_timed_idea = { idea = GER_fall_gelb days = 60 } }
 						ITA = { add_timed_idea = { idea = GER_fall_gelb days = 120 } }
 						if = { limit = {country_exists = SPR } SPR = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
-						if = { limit = { country_exists = YUG } YUG = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
+						if = { limit = { country_exists = CRO } CRO = { add_timed_idea = { idea = GER_fall_gelb days = 120 } } }
 						}
 					}
 				}
@@ -1695,7 +1695,7 @@ focus_tree = {
 			ROM = { add_timed_idea = { idea = GER_align_hungary days = 730 } }
 			HUN = { add_timed_idea = { idea = GER_align_hungary days = 730 } }
 			BUL = { add_timed_idea = { idea = GER_align_hungary days = 730 } }	
-			if = { limit = { country_exists = YUG } YUG = { add_timed_idea = { idea = GER_align_hungary days = 730 } } }
+			if = { limit = { country_exists = CRO } CRO = { add_timed_idea = { idea = GER_align_hungary days = 730 } } }
 		}
 	}
 
@@ -1730,8 +1730,8 @@ focus_tree = {
 			# 		remove_relation_modifier = { target = HUN modifier = stahlpakt }
 			# 		remove_relation_modifier = { target = SPR modifier = stahlpakt }
 			# 		remove_relation_modifier = { target = BUL modifier = stahlpakt }
-			# 		if = { limit = { country_exists = YUG } 
-			# 			remove_relation_modifier = { target = YUG modifier = stahlpakt }
+			# 		if = { limit = { country_exists = CRO } 
+			# 			remove_relation_modifier = { target = CRO modifier = stahlpakt }
 			# 		}
 			# 	}
 			# }
@@ -4510,7 +4510,7 @@ focus_tree = {
 						if = { limit = {country_exists = ROM } ROM = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
 						if = { limit = {country_exists = HUN } HUN = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
 						if = { limit = {country_exists = BUL } BUL = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
-						if = { limit = {country_exists = YUG } YUG = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
+						if = { limit = {country_exists = CRO } CRO = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
 						if = { limit = {country_exists = CZE } CZE = { add_timed_idea = { idea = GER_barbarossa_minor days = 160 } } }
 					}	
 				}
@@ -4616,7 +4616,7 @@ focus_tree = {
 								#FIN = { add_timed_idea = { idea = GER_ardennenoffensive days = 45 } }
 								ITA = { add_timed_idea = { idea = GER_ardennenoffensive days = 45 } }
 								if = { limit = {country_exists = SPR } SPR = { add_timed_idea = { idea = GER_ardennenoffensive days = 45 } } }
-								if = { limit = { country_exists = YUG } YUG = { add_timed_idea = { idea = GER_ardennenoffensive days = 45 } } }
+								if = { limit = { country_exists = CRO } CRO = { add_timed_idea = { idea = GER_ardennenoffensive days = 45 } } }
 							}
 						}
 					}
@@ -4934,7 +4934,7 @@ focus_tree = {
 				}
 				completion_reward = {
 					every_country = {
-						limit = { OR = { the_axis = yes original_tag = CZE original_tag = YUG original_tag = HUN } }
+						limit = { OR = { the_axis = yes original_tag = CZE original_tag = CRO original_tag = HUN } }
 						add_ideas = GER_armaments_miracle
 					}
 					# add_ideas = GER_armaments_miracle
@@ -5572,7 +5572,7 @@ focus_tree = {
 							#FIN = {add_timed_idea = { idea = GER_fall_blau days = 60 }}
 							ITA = {add_timed_idea = { idea = GER_fall_blau days = 60 }}
 							if = {limit = {country_exists = SPR } SPR = {add_timed_idea = { idea = GER_fall_blau days = 60 }}}
-							if = {limit = {country_exists = YUG } YUG = {add_timed_idea = { idea = GER_fall_blau days = 60 }}}
+							if = {limit = {country_exists = CRO } CRO = {add_timed_idea = { idea = GER_fall_blau days = 60 }}}
 						}
 
 						custom_effect_tooltip = "   "
@@ -5580,7 +5580,7 @@ focus_tree = {
 						custom_effect_tooltip = "   "
 						every_country = {
 							limit = { OR = { original_tag = HUN original_tag = ROM original_tag = SPR
-											 original_tag = BUL original_tag = YUG original_tag = ITA 
+											 original_tag = BUL original_tag = CRO original_tag = ITA 
 											 original_tag = CZE } }
 							add_ideas = general_staff
 						}
@@ -5622,7 +5622,7 @@ focus_tree = {
 							#FIN = {add_timed_idea = { idea = GER_fall_blau days = 55 }}
 							ITA = {add_timed_idea = { idea = GER_operation_citadel days = 55 }}
 							if = {limit = {country_exists = SPR } SPR = {add_timed_idea = { idea = GER_operation_citadel days = 55 }}}
-							if = {limit = {country_exists = YUG } YUG = {add_timed_idea = { idea = GER_operation_citadel days = 55 }}}
+							if = {limit = {country_exists = CRO } CRO = {add_timed_idea = { idea = GER_operation_citadel days = 55 }}}
 						}
 						hidden_effect = {
 							news_event = { hours = 6 id = news.811 }
@@ -5662,7 +5662,7 @@ focus_tree = {
 							#FIN = {add_timed_idea = { idea = GER_operation_solstice days = 50 }}
 							ITA = {add_timed_idea = { idea = GER_operation_solstice days = 50 }}
 							if = {limit = {country_exists = SPR } SPR = {add_timed_idea = { idea = GER_operation_solstice days = 50 }}}
-							if = {limit = {country_exists = YUG } YUG = {add_timed_idea = { idea = GER_operation_solstice days = 50 }}}
+							if = {limit = {country_exists = CRO } CRO = {add_timed_idea = { idea = GER_operation_solstice days = 50 }}}
 						}
 						hidden_effect = {
 							news_event = { hours = 6 id = news.812 }

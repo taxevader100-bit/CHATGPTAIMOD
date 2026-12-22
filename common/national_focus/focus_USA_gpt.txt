@@ -3225,7 +3225,7 @@ focus_tree = {
 		cost = 3
 		prerequisite = { focus = USA_Naval_Advance_Bases }
 		available = {
-			date > 1941.8.1
+			date > 1942.6.1
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
@@ -3245,6 +3245,7 @@ focus_tree = {
 		cost = 3
 		prerequisite = { focus = USA_Naval_Advance_Bases }
 		available = {
+			date > 1942.9.1
 			has_war_with = JAP
 			count_triggers = {
 				amount = 4
@@ -3490,7 +3491,7 @@ focus_tree = {
 		prerequisite = { focus = USA_pacific_war }
 		available = {
 			OR = {
-				date > 1942.1.1
+				date > 1942.7.1
 				NOT = {
 					523 = {
 						is_fully_controlled_by = AST
@@ -3622,7 +3623,7 @@ focus_tree = {
 		prerequisite = { focus = USA_pacific_war }
 		available = {
 			has_war_with = JAP
-			date > 1941.6.1
+			date > 1942.3.1
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
@@ -3649,7 +3650,7 @@ focus_tree = {
 		prerequisite = { focus = USA_battle_for_papua }
 		available = {
 			controls_state = 647
-			date > 1942.1.1
+			date > 1943.3.1
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
@@ -3674,7 +3675,7 @@ focus_tree = {
 			NOT = {
 				has_idea = war_plan_yellowx
 			}
-			date > 1942.1.1
+			date > 1943.6.1
 		}
 		bypass = {
 			controls_state = 327
@@ -3736,7 +3737,7 @@ focus_tree = {
 		prerequisite = { focus = USA_miracle_at_midway }
 		available = {
 			has_war_with = JAP
-			date > 1942.6.1
+			date > 1943.6.1
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
@@ -3807,7 +3808,7 @@ focus_tree = {
 			NOT = {
 				has_idea = USA_invasion_of_philipines
 			}
-			date > 1942.6.1
+			date > 1944.1.1
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
@@ -4691,6 +4692,9 @@ focus_tree = {
 		y = 5
 		cost = 4
 		prerequisite = { focus = USA_tank_destroyer_doctrine focus = USA_armored_infantry }
+		available = {
+			date > 1942.6.1
+		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 30
@@ -4722,6 +4726,9 @@ focus_tree = {
 		y = 5
 		cost = 4
 		prerequisite = { focus = USA_tank_destroyer_doctrine focus = USA_armored_infantry }
+		available = {
+			date > 1942.6.1
+		}
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 30
@@ -4773,6 +4780,7 @@ focus_tree = {
 		prerequisite = { focus = USA_30_second_response_time focus = USA_forge_the_thunderbolt }
 		available = {
 			has_war = yes
+			date > 1943.1.1
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
@@ -4799,6 +4807,7 @@ focus_tree = {
 		prerequisite = { focus = USA_blood_and_guts }
 		available = {
 			has_war = yes
+			date > 1944.1.1
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {

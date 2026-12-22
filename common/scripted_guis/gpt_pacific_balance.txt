@@ -1,0 +1,154 @@
+scripted_gui = {
+	USA_mg_pacific_gui = {
+		context_type = player_context
+		window_name = "USA_mg_pacific_window"
+		dirty = USA_mg_tick
+		visible = { is_ai = no tag = USA check_variable = { USA_mg_open = 3 } }
+		ai_enabled = { always = no }
+		triggers = {
+			b0_on_visible = { check_variable = { USA_pb_held > 0 } }
+			b1_on_visible = { check_variable = { USA_pb_held > 1 } }
+			b2_on_visible = { check_variable = { USA_pb_held > 2 } }
+			b3_on_visible = { check_variable = { USA_pb_held > 3 } }
+			b4_on_visible = { check_variable = { USA_pb_held > 4 } }
+			b5_on_visible = { check_variable = { USA_pb_held > 5 } }
+			b6_on_visible = { check_variable = { USA_pb_held > 6 } }
+			b7_on_visible = { check_variable = { USA_pb_held > 7 } }
+			b8_on_visible = { check_variable = { USA_pb_held > 8 } }
+			b9_on_visible = { check_variable = { USA_pb_held > 9 } }
+			ring1_visible = { check_variable = { USA_pb_target = 1 } }
+			us1_visible = { 631 = { NOT = { is_controlled_by = JAP } } }
+			jp1_visible = { 631 = { is_controlled_by = JAP } }
+			isl1_click_enabled = { check_variable = { USA_pb_phase = 0 } }
+			ring2_visible = { check_variable = { USA_pb_target = 2 } }
+			us2_visible = { 632 = { NOT = { is_controlled_by = JAP } } }
+			jp2_visible = { 632 = { is_controlled_by = JAP } }
+			isl2_click_enabled = { check_variable = { USA_pb_phase = 0 } }
+			ring3_visible = { check_variable = { USA_pb_target = 3 } }
+			us3_visible = { 638 = { NOT = { is_controlled_by = JAP } } }
+			jp3_visible = { 638 = { is_controlled_by = JAP } }
+			isl3_click_enabled = { check_variable = { USA_pb_phase = 0 } }
+			ring4_visible = { check_variable = { USA_pb_target = 4 } }
+			us4_visible = { 629 = { NOT = { is_controlled_by = JAP } } }
+			jp4_visible = { 629 = { is_controlled_by = JAP } }
+			isl4_click_enabled = { check_variable = { USA_pb_phase = 0 } }
+			ring5_visible = { check_variable = { USA_pb_target = 5 } }
+			us5_visible = { 647 = { NOT = { is_controlled_by = JAP } } }
+			jp5_visible = { 647 = { is_controlled_by = JAP } }
+			isl5_click_enabled = { check_variable = { USA_pb_phase = 0 } }
+			ring6_visible = { check_variable = { USA_pb_target = 6 } }
+			us6_visible = { 646 = { NOT = { is_controlled_by = JAP } } }
+			jp6_visible = { 646 = { is_controlled_by = JAP } }
+			isl6_click_enabled = { check_variable = { USA_pb_phase = 0 } }
+			ring7_visible = { check_variable = { USA_pb_target = 7 } }
+			us7_visible = { 645 = { NOT = { is_controlled_by = JAP } } }
+			jp7_visible = { 645 = { is_controlled_by = JAP } }
+			isl7_click_enabled = { check_variable = { USA_pb_phase = 0 } }
+			ring8_visible = { check_variable = { USA_pb_target = 8 } }
+			us8_visible = { 526 = { NOT = { is_controlled_by = JAP } } }
+			jp8_visible = { 526 = { is_controlled_by = JAP } }
+			isl8_click_enabled = { check_variable = { USA_pb_phase = 0 } }
+			ring9_visible = { check_variable = { USA_pb_target = 9 } }
+			us9_visible = { 327 = { NOT = { is_controlled_by = JAP } } }
+			jp9_visible = { 327 = { is_controlled_by = JAP } }
+			isl9_click_enabled = { check_variable = { USA_pb_phase = 0 } }
+			ring10_visible = { check_variable = { USA_pb_target = 10 } }
+			us10_visible = { 523 = { NOT = { is_controlled_by = JAP } } }
+			jp10_visible = { 523 = { is_controlled_by = JAP } }
+			isl10_click_enabled = { check_variable = { USA_pb_phase = 0 } }
+			staff_click_enabled = { check_variable = { USA_pb_phase = 0 } OR = { AND = { check_variable = { USA_pb_target = 1 } 631 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 2 } 632 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 3 } 638 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 4 } 629 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 5 } 647 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 6 } 646 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 7 } 645 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 8 } 526 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 9 } 327 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 10 } 523 = { is_controlled_by = JAP } } } has_command_power > 39 }
+			line_click_enabled = { check_variable = { USA_pb_phase = 0 } OR = { AND = { check_variable = { USA_pb_target = 1 } 631 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 2 } 632 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 3 } 638 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 4 } 629 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 5 } 647 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 6 } 646 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 7 } 645 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 8 } 526 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 9 } 327 = { is_controlled_by = JAP } } AND = { check_variable = { USA_pb_target = 10 } 523 = { is_controlled_by = JAP } } } }
+		}
+		effects = {
+			isl1_click = { USA_mg_pacific_pick1 = yes }
+			isl2_click = { USA_mg_pacific_pick2 = yes }
+			isl3_click = { USA_mg_pacific_pick3 = yes }
+			isl4_click = { USA_mg_pacific_pick4 = yes }
+			isl5_click = { USA_mg_pacific_pick5 = yes }
+			isl6_click = { USA_mg_pacific_pick6 = yes }
+			isl7_click = { USA_mg_pacific_pick7 = yes }
+			isl8_click = { USA_mg_pacific_pick8 = yes }
+			isl9_click = { USA_mg_pacific_pick9 = yes }
+			isl10_click = { USA_mg_pacific_pick10 = yes }
+			staff_click = { USA_mg_pacific_staff = yes }
+			line_click = { USA_mg_pacific_line = yes }
+			leave_click = { USA_mg_close = yes }
+		}
+	}
+	JAP_mg_pacific_gui = {
+		context_type = player_context
+		window_name = "JAP_mg_pacific_window"
+		dirty = JAP_mg_tick
+		visible = { is_ai = no tag = JAP check_variable = { JAP_mg_open = 3 } }
+		ai_enabled = { always = no }
+		triggers = {
+			b0_on_visible = { check_variable = { JAP_pb_held > 0 } }
+			b1_on_visible = { check_variable = { JAP_pb_held > 1 } }
+			b2_on_visible = { check_variable = { JAP_pb_held > 2 } }
+			b3_on_visible = { check_variable = { JAP_pb_held > 3 } }
+			b4_on_visible = { check_variable = { JAP_pb_held > 4 } }
+			b5_on_visible = { check_variable = { JAP_pb_held > 5 } }
+			b6_on_visible = { check_variable = { JAP_pb_held > 6 } }
+			b7_on_visible = { check_variable = { JAP_pb_held > 7 } }
+			b8_on_visible = { check_variable = { JAP_pb_held > 8 } }
+			b9_on_visible = { check_variable = { JAP_pb_held > 9 } }
+			ring1_visible = { check_variable = { JAP_pb_target = 1 } }
+			us1_visible = { 631 = { NOT = { is_controlled_by = JAP } } }
+			jp1_visible = { 631 = { is_controlled_by = JAP } }
+			isl1_click_enabled = { check_variable = { JAP_pb_phase = 0 } }
+			ring2_visible = { check_variable = { JAP_pb_target = 2 } }
+			us2_visible = { 632 = { NOT = { is_controlled_by = JAP } } }
+			jp2_visible = { 632 = { is_controlled_by = JAP } }
+			isl2_click_enabled = { check_variable = { JAP_pb_phase = 0 } }
+			ring3_visible = { check_variable = { JAP_pb_target = 3 } }
+			us3_visible = { 638 = { NOT = { is_controlled_by = JAP } } }
+			jp3_visible = { 638 = { is_controlled_by = JAP } }
+			isl3_click_enabled = { check_variable = { JAP_pb_phase = 0 } }
+			ring4_visible = { check_variable = { JAP_pb_target = 4 } }
+			us4_visible = { 629 = { NOT = { is_controlled_by = JAP } } }
+			jp4_visible = { 629 = { is_controlled_by = JAP } }
+			isl4_click_enabled = { check_variable = { JAP_pb_phase = 0 } }
+			ring5_visible = { check_variable = { JAP_pb_target = 5 } }
+			us5_visible = { 647 = { NOT = { is_controlled_by = JAP } } }
+			jp5_visible = { 647 = { is_controlled_by = JAP } }
+			isl5_click_enabled = { check_variable = { JAP_pb_phase = 0 } }
+			ring6_visible = { check_variable = { JAP_pb_target = 6 } }
+			us6_visible = { 646 = { NOT = { is_controlled_by = JAP } } }
+			jp6_visible = { 646 = { is_controlled_by = JAP } }
+			isl6_click_enabled = { check_variable = { JAP_pb_phase = 0 } }
+			ring7_visible = { check_variable = { JAP_pb_target = 7 } }
+			us7_visible = { 645 = { NOT = { is_controlled_by = JAP } } }
+			jp7_visible = { 645 = { is_controlled_by = JAP } }
+			isl7_click_enabled = { check_variable = { JAP_pb_phase = 0 } }
+			ring8_visible = { check_variable = { JAP_pb_target = 8 } }
+			us8_visible = { 526 = { NOT = { is_controlled_by = JAP } } }
+			jp8_visible = { 526 = { is_controlled_by = JAP } }
+			isl8_click_enabled = { check_variable = { JAP_pb_phase = 0 } }
+			ring9_visible = { check_variable = { JAP_pb_target = 9 } }
+			us9_visible = { 327 = { NOT = { is_controlled_by = JAP } } }
+			jp9_visible = { 327 = { is_controlled_by = JAP } }
+			isl9_click_enabled = { check_variable = { JAP_pb_phase = 0 } }
+			ring10_visible = { check_variable = { JAP_pb_target = 10 } }
+			us10_visible = { 523 = { NOT = { is_controlled_by = JAP } } }
+			jp10_visible = { 523 = { is_controlled_by = JAP } }
+			isl10_click_enabled = { check_variable = { JAP_pb_phase = 0 } }
+			staff_click_enabled = { check_variable = { JAP_pb_phase = 0 } OR = { AND = { check_variable = { JAP_pb_target = 1 } 631 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 2 } 632 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 3 } 638 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 4 } 629 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 5 } 647 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 6 } 646 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 7 } 645 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 8 } 526 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 9 } 327 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 10 } 523 = { NOT = { is_controlled_by = JAP } } } } has_command_power > 39 }
+			line_click_enabled = { check_variable = { JAP_pb_phase = 0 } OR = { AND = { check_variable = { JAP_pb_target = 1 } 631 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 2 } 632 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 3 } 638 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 4 } 629 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 5 } 647 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 6 } 646 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 7 } 645 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 8 } 526 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 9 } 327 = { NOT = { is_controlled_by = JAP } } } AND = { check_variable = { JAP_pb_target = 10 } 523 = { NOT = { is_controlled_by = JAP } } } } }
+		}
+		effects = {
+			isl1_click = { JAP_mg_pacific_pick1 = yes }
+			isl2_click = { JAP_mg_pacific_pick2 = yes }
+			isl3_click = { JAP_mg_pacific_pick3 = yes }
+			isl4_click = { JAP_mg_pacific_pick4 = yes }
+			isl5_click = { JAP_mg_pacific_pick5 = yes }
+			isl6_click = { JAP_mg_pacific_pick6 = yes }
+			isl7_click = { JAP_mg_pacific_pick7 = yes }
+			isl8_click = { JAP_mg_pacific_pick8 = yes }
+			isl9_click = { JAP_mg_pacific_pick9 = yes }
+			isl10_click = { JAP_mg_pacific_pick10 = yes }
+			staff_click = { JAP_mg_pacific_staff = yes }
+			line_click = { JAP_mg_pacific_line = yes }
+			leave_click = { JAP_mg_close = yes }
+		}
+	}
+}

@@ -1,4 +1,140 @@
-capital = 109
+# Exiles on Rhodes. Croatia itself is won when Yugoslavia falls.
+capital = 164
+add_ideas = no_training
+army_experience = 10
+navy_experience = 10
+air_experience = 2
+oob = "CRO_1936"
+if = {
+	limit = { has_dlc = "Man the Guns" }
+		# (vanilla navy restore) set_naval_oob = "YUG_1936_naval_mtg"
+	else = {
+		# (vanilla navy restore) set_naval_oob = "YUG_1936_naval_legacy"
+	}
+}
+
+set_research_slots = 3
+add_timed_idea = { idea = GER_mefo_bills_1 days = 1330 }
+add_ideas = COOM_volunteers_minors
+
+add_to_tech_sharing_group = axis_research 
+
+diplomatic_relation = {   country = AUS relation = military_access  active = yes  }
+diplomatic_relation = {   country = ITA relation = military_access  active = yes  }
+
+add_timed_idea = { idea = france_production_regrowth days = 30 }
+
+
+add_relation_modifier = {
+    target = ITA
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = ROM
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = SPR
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = HUN
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+    target = GER
+    modifier = stahlpakt
+}
+add_relation_modifier = {
+	target = BUL
+	modifier = stahlpakt
+}
+
+
+set_technology = {
+	
+	basic_train = 1
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	gw_artillery = 1
+	interwar_antiair = 1
+	motorised_infantry = 1
+	interwar_antitank = 1
+	gwtank_chassis = 1
+	basic_light_tank_chassis = 1
+	tech_mountaineers = 1
+	tech_support = 1
+	tech_recon = 1	
+	tech_engineers = 1
+	iw_small_airframe = 1
+		basic_medium_airframe = 1
+					aa_lmg = 1
+}
+
+add_equipment_to_stockpile = {
+	type = artillery_equipment_1
+	amount = 600
+	producer = CRO
+}  
+add_equipment_to_stockpile = {
+	type = support_equipment
+	amount = 600
+	producer = CRO
+} 
+
+add_equipment_to_stockpile = {
+	type = infantry_equipment_1
+	amount = 5600
+	producer = CRO
+} 
+
+add_equipment_to_stockpile = {
+	type = motorized_equipment_1
+	amount = 600
+	producer = CRO
+} 
+add_equipment_to_stockpile = {
+	type = anti_air_equipment_1
+	amount = 300
+	producer = CRO
+}
+
+add_equipment_to_stockpile = {
+	type = train_equipment_1
+	amount = 50
+	producer = CRO
+}
+
+if = {
+	limit = {
+		not = { has_dlc = "Man the Guns" }
+	}
+	set_technology = {
+		early_destroyer = 1
+		early_light_cruiser = 1
+		transport = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "Man the Guns"
+	}
+	set_technology = {
+		#early_ship_hull_submarine = 1
+		early_ship_hull_light = 1
+		early_ship_hull_cruiser = 1
+		basic_battery = 1
+		basic_torpedo = 1
+		mtg_transport = 1
+		basic_light_battery = 1
+		#basic_medium_battery = 1
+		basic_heavy_battery = 1
+		basic_torpedo = 1
+	}
+}
+
+set_convoys = 50
+
 set_politics = {
 	ruling_party = fascism
 	last_election = "1936.1.1"
@@ -7,4 +143,131 @@ set_politics = {
 }
 set_popularities = {
 	fascism = 100
+}
+
+set_stability = 0.6
+set_war_support = 0.6
+add_manpower = 12000
+
+
+
+recruit_character = CRO_ante_pavelic
+recruit_character = CRO_vladimir_laxa
+recruit_character = CRO_fedor_dragojlov
+recruit_character = CRO_nikola_steinfl
+recruit_character = CRO_ferenc_feketehalmyczeydner
+recruit_character = CRO_ante_vokic
+recruit_character = CRO_peter_williams
+recruit_character = CRO_john_wilson
+recruit_character = CRO_peter_walker
+recruit_character = CRO_vladimir_pavlec
+recruit_character = CRO_ivan_subasic
+recruit_character = CRO_alojzije_stepinac
+recruit_character = CRO_gaspar_njegovan
+recruit_character = CRO_vladimir_kren
+recruit_character = CRO_djuro_jakcin
+recruit_character = CRO_sismundo_pejacevic
+
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	# Destroyers #
+	create_equipment_variant = {
+		name = "Dubrovnik Class"				
+		type = ship_hull_light_2
+		name_group = YUG_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+	# Cruisers #
+	create_equipment_variant = {
+		name = "Dalmacija Class"				
+		type = ship_hull_cruiser_coastal_defense_ship
+		name_group = YUG_CL_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_1
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			mid_1_custom_slot = empty
+			mid_2_custom_slot = empty
+			rear_1_custom_slot = empty
+		}
+	}
+}
+
+### Vanilla navy restore: starting fleets and ship designs from the base game ###
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_naval_oob = "YUG_1936_naval_mtg"
+	create_equipment_variant = {
+		name = "Dubrovnik Class"				
+		type = ship_hull_light_2
+		name_group = YUG_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			fixed_ship_engine_slot = light_ship_engine_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Dalmacija Class"				
+		type = ship_hull_cruiser_coastal_defense_ship
+		name_group = YUG_CL_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			mid_1_custom_slot = empty
+			mid_2_custom_slot = empty
+			rear_1_custom_slot = empty
+		}
+	}
+}
+if = {
+	limit = { NOT = { has_dlc = "Man the Guns" } }
+	set_naval_oob = "YUG_1936_naval_legacy"
+	create_equipment_variant = {
+		name = "Dubrovnik Class"
+		type = destroyer_1
+		upgrades = {
+			ship_torpedo_upgrade = 1
+			destroyer_engine_upgrade = 1
+			ship_ASW_upgrade = 1
+			ship_anti_air_upgrade = 1
+		}
+	}
+	create_equipment_variant = {
+		name = "Dalmacija Class"
+		type = heavy_cruiser_1
+		upgrades = {
+			ship_reliability_upgrade = 1
+			ship_engine_upgrade = 1
+			ship_armor_upgrade = 1
+			ship_gun_upgrade = 1
+		}
+	}
 }

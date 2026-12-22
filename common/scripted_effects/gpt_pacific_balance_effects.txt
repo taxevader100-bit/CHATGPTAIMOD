@@ -1,0 +1,2095 @@
+# Pacific balance of power screen for the USA and Japan.
+USA_mg_pacific_pick1 = {
+	set_variable = {
+		USA_pb_target = 1
+	}
+	USA_mg_pacific_count = yes
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_pick2 = {
+	set_variable = {
+		USA_pb_target = 2
+	}
+	USA_mg_pacific_count = yes
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_pick3 = {
+	set_variable = {
+		USA_pb_target = 3
+	}
+	USA_mg_pacific_count = yes
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_pick4 = {
+	set_variable = {
+		USA_pb_target = 4
+	}
+	USA_mg_pacific_count = yes
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_pick5 = {
+	set_variable = {
+		USA_pb_target = 5
+	}
+	USA_mg_pacific_count = yes
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_pick6 = {
+	set_variable = {
+		USA_pb_target = 6
+	}
+	USA_mg_pacific_count = yes
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_pick7 = {
+	set_variable = {
+		USA_pb_target = 7
+	}
+	USA_mg_pacific_count = yes
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_pick8 = {
+	set_variable = {
+		USA_pb_target = 8
+	}
+	USA_mg_pacific_count = yes
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_pick9 = {
+	set_variable = {
+		USA_pb_target = 9
+	}
+	USA_mg_pacific_count = yes
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_pick10 = {
+	set_variable = {
+		USA_pb_target = 10
+	}
+	USA_mg_pacific_count = yes
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_count = {
+	set_variable = {
+		USA_pb_held = 0
+	}
+	if = {
+		limit = {
+			631 = {
+				NOT = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+		add_to_variable = {
+			USA_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			632 = {
+				NOT = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+		add_to_variable = {
+			USA_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			638 = {
+				NOT = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+		add_to_variable = {
+			USA_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			629 = {
+				NOT = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+		add_to_variable = {
+			USA_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			647 = {
+				NOT = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+		add_to_variable = {
+			USA_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			646 = {
+				NOT = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+		add_to_variable = {
+			USA_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			645 = {
+				NOT = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+		add_to_variable = {
+			USA_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			526 = {
+				NOT = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+		add_to_variable = {
+			USA_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			327 = {
+				NOT = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+		add_to_variable = {
+			USA_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			523 = {
+				NOT = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+		add_to_variable = {
+			USA_pb_held = 1
+		}
+	}
+}
+USA_mg_pacific_start = {
+	USA_mg_pacific_count = yes
+	set_variable = {
+		USA_mg_open = 3
+	}
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_staff = {
+	set_variable = {
+		USA_pb_extra = 0
+	}
+	add_command_power = -40
+	add_timed_idea = {
+		idea = gpt_pb_staff_idea
+		days = 45
+	}
+	set_variable = {
+		USA_pb_phase = 1
+	}
+	random_list = {
+		60 = {
+			set_variable = {
+				global.USA_pb_seen = USA_pb_target
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 1
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 2
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 3
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 4
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 5
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 6
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 7
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 8
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 9
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 10
+			}
+		}
+	}
+	country_event = {
+		id = gpt_pacific.1
+		days = 45
+	}
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_line = {
+	set_variable = {
+		USA_pb_extra = 1
+	}
+	add_timed_idea = {
+		idea = gpt_pb_line_idea
+		days = 45
+	}
+	set_variable = {
+		USA_pb_phase = 1
+	}
+	random_list = {
+		60 = {
+			set_variable = {
+				global.USA_pb_seen = USA_pb_target
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 1
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 2
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 3
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 4
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 5
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 6
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 7
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 8
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 9
+			}
+		}
+		4 = {
+			set_variable = {
+				global.USA_pb_seen = 10
+			}
+		}
+	}
+	country_event = {
+		id = gpt_pacific.1
+		days = 45
+	}
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_launch = {
+	USA_mg_pacific_count = yes
+	set_variable = {
+		USA_pb_tier = 1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_pb_held > 6
+			}
+		}
+		add_to_variable = {
+			USA_pb_tier = 2
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_pb_held > 3
+			}
+		}
+		add_to_variable = {
+			USA_pb_tier = 1
+		}
+	}
+	add_to_variable = {
+		USA_pb_tier = USA_pb_extra
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_pb_target = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 1
+				}
+			}
+			631 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 2
+				}
+			}
+			631 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 3
+				}
+			}
+			631 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 4
+				}
+			}
+			631 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = USA
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_pb_target = 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 1
+				}
+			}
+			632 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 2
+				}
+			}
+			632 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 3
+				}
+			}
+			632 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 4
+				}
+			}
+			632 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = USA
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_pb_target = 3
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 1
+				}
+			}
+			638 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 2
+				}
+			}
+			638 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 3
+				}
+			}
+			638 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 4
+				}
+			}
+			638 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = USA
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_pb_target = 4
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 1
+				}
+			}
+			629 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 2
+				}
+			}
+			629 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 3
+				}
+			}
+			629 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 4
+				}
+			}
+			629 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = USA
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_pb_target = 5
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 1
+				}
+			}
+			647 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 2
+				}
+			}
+			647 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 3
+				}
+			}
+			647 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 4
+				}
+			}
+			647 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = USA
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_pb_target = 6
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 1
+				}
+			}
+			646 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 2
+				}
+			}
+			646 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 3
+				}
+			}
+			646 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 4
+				}
+			}
+			646 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = USA
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_pb_target = 7
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 1
+				}
+			}
+			645 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 2
+				}
+			}
+			645 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 3
+				}
+			}
+			645 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 4
+				}
+			}
+			645 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = USA
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_pb_target = 8
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 1
+				}
+			}
+			526 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 2
+				}
+			}
+			526 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 3
+				}
+			}
+			526 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 4
+				}
+			}
+			526 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = USA
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_pb_target = 9
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 1
+				}
+			}
+			327 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 2
+				}
+			}
+			327 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 3
+				}
+			}
+			327 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 4
+				}
+			}
+			327 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = USA
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_pb_target = 10
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 1
+				}
+			}
+			523 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 2
+				}
+			}
+			523 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 3
+				}
+			}
+			523 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = USA
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_pb_tier = 4
+				}
+			}
+			523 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = USA
+					days = 60
+				}
+			}
+		}
+	}
+	set_variable = {
+		USA_pb_phase = 2
+	}
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+USA_mg_pacific_end = {
+	set_variable = {
+		USA_pb_phase = 0
+	}
+	set_variable = {
+		global.USA_pb_seen = 0
+	}
+	add_to_variable = {
+		USA_mg_tick = 1
+	}
+}
+JAP_mg_pacific_pick1 = {
+	set_variable = {
+		JAP_pb_target = 1
+	}
+	JAP_mg_pacific_count = yes
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_pick2 = {
+	set_variable = {
+		JAP_pb_target = 2
+	}
+	JAP_mg_pacific_count = yes
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_pick3 = {
+	set_variable = {
+		JAP_pb_target = 3
+	}
+	JAP_mg_pacific_count = yes
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_pick4 = {
+	set_variable = {
+		JAP_pb_target = 4
+	}
+	JAP_mg_pacific_count = yes
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_pick5 = {
+	set_variable = {
+		JAP_pb_target = 5
+	}
+	JAP_mg_pacific_count = yes
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_pick6 = {
+	set_variable = {
+		JAP_pb_target = 6
+	}
+	JAP_mg_pacific_count = yes
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_pick7 = {
+	set_variable = {
+		JAP_pb_target = 7
+	}
+	JAP_mg_pacific_count = yes
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_pick8 = {
+	set_variable = {
+		JAP_pb_target = 8
+	}
+	JAP_mg_pacific_count = yes
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_pick9 = {
+	set_variable = {
+		JAP_pb_target = 9
+	}
+	JAP_mg_pacific_count = yes
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_pick10 = {
+	set_variable = {
+		JAP_pb_target = 10
+	}
+	JAP_mg_pacific_count = yes
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_count = {
+	set_variable = {
+		JAP_pb_held = 0
+	}
+	if = {
+		limit = {
+			631 = {
+				is_controlled_by = JAP
+			}
+		}
+		add_to_variable = {
+			JAP_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			632 = {
+				is_controlled_by = JAP
+			}
+		}
+		add_to_variable = {
+			JAP_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			638 = {
+				is_controlled_by = JAP
+			}
+		}
+		add_to_variable = {
+			JAP_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			629 = {
+				is_controlled_by = JAP
+			}
+		}
+		add_to_variable = {
+			JAP_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			647 = {
+				is_controlled_by = JAP
+			}
+		}
+		add_to_variable = {
+			JAP_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			646 = {
+				is_controlled_by = JAP
+			}
+		}
+		add_to_variable = {
+			JAP_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			645 = {
+				is_controlled_by = JAP
+			}
+		}
+		add_to_variable = {
+			JAP_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			526 = {
+				is_controlled_by = JAP
+			}
+		}
+		add_to_variable = {
+			JAP_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			327 = {
+				is_controlled_by = JAP
+			}
+		}
+		add_to_variable = {
+			JAP_pb_held = 1
+		}
+	}
+	if = {
+		limit = {
+			523 = {
+				is_controlled_by = JAP
+			}
+		}
+		add_to_variable = {
+			JAP_pb_held = 1
+		}
+	}
+}
+JAP_mg_pacific_start = {
+	JAP_mg_pacific_count = yes
+	set_variable = {
+		JAP_mg_open = 3
+	}
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_staff = {
+	set_variable = {
+		JAP_pb_extra = 0
+	}
+	add_command_power = -40
+	add_timed_idea = {
+		idea = gpt_pb_staff_idea
+		days = 45
+	}
+	set_variable = {
+		JAP_pb_phase = 1
+	}
+	random_list = {
+		60 = {
+			set_variable = {
+				global.JAP_pb_seen = JAP_pb_target
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 1
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 2
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 3
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 4
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 5
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 6
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 7
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 8
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 9
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 10
+			}
+		}
+	}
+	country_event = {
+		id = gpt_pacific.2
+		days = 45
+	}
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_line = {
+	set_variable = {
+		JAP_pb_extra = 1
+	}
+	add_timed_idea = {
+		idea = gpt_pb_line_idea
+		days = 45
+	}
+	set_variable = {
+		JAP_pb_phase = 1
+	}
+	random_list = {
+		60 = {
+			set_variable = {
+				global.JAP_pb_seen = JAP_pb_target
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 1
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 2
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 3
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 4
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 5
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 6
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 7
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 8
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 9
+			}
+		}
+		4 = {
+			set_variable = {
+				global.JAP_pb_seen = 10
+			}
+		}
+	}
+	country_event = {
+		id = gpt_pacific.2
+		days = 45
+	}
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_launch = {
+	JAP_mg_pacific_count = yes
+	set_variable = {
+		JAP_pb_tier = 1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_pb_held > 6
+			}
+		}
+		add_to_variable = {
+			JAP_pb_tier = 2
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_pb_held > 3
+			}
+		}
+		add_to_variable = {
+			JAP_pb_tier = 1
+		}
+	}
+	add_to_variable = {
+		JAP_pb_tier = JAP_pb_extra
+	}
+	if = {
+		limit = {
+			check_variable = {
+				JAP_pb_target = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 1
+				}
+			}
+			631 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 2
+				}
+			}
+			631 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 3
+				}
+			}
+			631 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 4
+				}
+			}
+			631 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_pb_target = 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 1
+				}
+			}
+			632 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 2
+				}
+			}
+			632 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 3
+				}
+			}
+			632 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 4
+				}
+			}
+			632 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_pb_target = 3
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 1
+				}
+			}
+			638 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 2
+				}
+			}
+			638 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 3
+				}
+			}
+			638 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 4
+				}
+			}
+			638 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_pb_target = 4
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 1
+				}
+			}
+			629 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 2
+				}
+			}
+			629 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 3
+				}
+			}
+			629 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 4
+				}
+			}
+			629 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_pb_target = 5
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 1
+				}
+			}
+			647 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 2
+				}
+			}
+			647 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 3
+				}
+			}
+			647 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 4
+				}
+			}
+			647 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_pb_target = 6
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 1
+				}
+			}
+			646 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 2
+				}
+			}
+			646 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 3
+				}
+			}
+			646 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 4
+				}
+			}
+			646 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_pb_target = 7
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 1
+				}
+			}
+			645 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 2
+				}
+			}
+			645 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 3
+				}
+			}
+			645 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 4
+				}
+			}
+			645 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_pb_target = 8
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 1
+				}
+			}
+			526 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 2
+				}
+			}
+			526 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 3
+				}
+			}
+			526 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 4
+				}
+			}
+			526 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_pb_target = 9
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 1
+				}
+			}
+			327 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 2
+				}
+			}
+			327 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 3
+				}
+			}
+			327 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 4
+				}
+			}
+			327 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				JAP_pb_target = 10
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 1
+				}
+			}
+			523 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_1
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 2
+				}
+			}
+			523 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_2
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 3
+				}
+			}
+			523 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_3
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					JAP_pb_tier = 4
+				}
+			}
+			523 = {
+				add_dynamic_modifier = {
+					modifier = gpt_pb_assault_4
+					scope = JAP
+					days = 60
+				}
+			}
+		}
+	}
+	set_variable = {
+		JAP_pb_phase = 2
+	}
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_pacific_end = {
+	set_variable = {
+		JAP_pb_phase = 0
+	}
+	set_variable = {
+		global.JAP_pb_seen = 0
+	}
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
+JAP_mg_close = {
+	set_variable = {
+		JAP_mg_open = 0
+	}
+	add_to_variable = {
+		JAP_mg_tick = 1
+	}
+}
