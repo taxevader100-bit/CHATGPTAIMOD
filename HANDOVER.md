@@ -1,0 +1,180 @@
+# Handover: how to rework a nation in this mod
+
+Read this first. It records what the owner asked for in the USA, Italy, Croatia and Japan reworks, how each system was built, and how to do the same for **Germany** and the **Soviet Union**, which are next.
+
+To start a rework, the owner can say: *"Read HANDOVER.md and rework Germany the same way."*
+
+## 1. The mod
+
+- Historical **multiplayer** mod for Hearts of Iron IV **1.20**. It should be fun and balanced, and still feel like WW2.
+- Work happens on branch `italy-rework`. Nothing is pushed to GitHub unless the owner asks.
+- Local mod: `Documents/Paradox Interactive/Hearts of Iron IV/mod/chatgptaiclubmod`. Copy only the changed files there, and first check that the owner has not edited them locally.
+- The owner tests in the game. The assistant does not launch it, and says plainly what has not been tested.
+- Every player needs the same version, and map or history changes need a new campaign.
+
+## 2. The owner's rules
+
+### Balance
+- **National choices have a downside. Military choices never do.**
+- Every percentage buff or penalty is **at least 5%**. No 1 to 3% filler.
+- Prefer **real factories, each with its own building slot**, over percentage buffs.
+- **No stability rewards.** Nations sit at 100% anyway, so the reward does nothing. Use factories, manpower, experience, convoys, research, equipment, political power or war support.
+- Mini games and screens give **slight buffs only**.
+- No permanent USA combat buffs aimed at Italy or Japan.
+- Keep the pacing of the war: do not move the dates of wars and big milestones without asking.
+- A rework should leave **more** to do than before. Older additions may be removed if they get in the way.
+
+### Content
+- Keep the historical sides. No leaving, switching or creating factions and no wars on historical allies, unless the owner asks.
+- No spies, agencies or operatives. No changes to equipment statistics.
+- Do not glorify fascism, Stalinism or atrocities. Irony, consequences and ordinary people carry the story.
+
+### Writing
+- "Larpy": it should feel like living in the period. Dry, human, a little funny, with **true details**.
+- Plain English. No em dashes in game text.
+- Mechanics must **make sense for that nation**. The owner rejected literal games (a card game, a car race) and asked for real institutions and rivalries instead.
+
+### Pictures
+- Focus icons may come from the owner's installed workshop mods.
+- Event pictures from those mods are **not** cleared. Use the existing `GFX_report_event_*` pictures.
+- Every focus and every new spirit gets its **own** icon. No repeats.
+
+## 3. The focus tree style
+
+The owner called the USA tree "really good" and wanted Italy and Japan "in the same fashion". What makes it work:
+
+- **8 to 11 separate chapters**, each its own block with its own starting focus. No single tangled web.
+- **Short lines.** No crossings, no lines running through other focuses, no overlaps, no long jumps.
+- **Forks that rejoin**, so a choice changes the route and does not cut off half the tree.
+- **Names are real phrases**: things people said, titles, nicknames, places. Not "Industrial Effort II".
+- **Descriptions of 30 to 55 words**, each telling one true story.
+- A **shortcut** at the top of the tree for each chapter.
+- About 25 to 45 **events**, tied to the focuses, with short human scenes.
+
+| Nation | Focuses | Chapters | File |
+|---|---|---|---|
+| USA (the model) | 185 | see file | `common/national_focus/focus_USA_gpt.txt` |
+| Italy | 174 | 9 | `common/national_focus/focus_ITA_gpt.txt` |
+| Japan | 172 | 11 | `common/national_focus/focus_JAP_gpt.txt` |
+
+When rebuilding, keep the **old focus ids** wherever decisions, events or AI plans use them, and give them new names, texts, positions and icons. Compare the reward totals before and after (factories, slots, research, manpower).
+
+Where things live, with Japan as the example:
+
+- Icons: `gfx/interface/goals/jap_saga/<focus id>.dds`, registered in `interface/gpt_jap_saga.gfx` as `GFX_goal_saga_<focus id>` plus a `_shine` version
+- Spirit icons: `gfx/interface/ideas/war_saga/`, registered in `interface/gpt_war_saga.gfx`
+- Texts: `localisation/english/replace/jap_saga_l_english.yml`
+- Spirits: `common/ideas/ideas_JAP_saga_gpt.txt`
+
+## 4. The systems
+
+### Balance of power
+A tug of war inside the nation. Each side gives buffs and costs the other side something. The middle is mild.
+
+| | Japan | Italy |
+|---|---|---|
+| Sides | Army against Navy | The Duce against the King |
+| Definition | `common/bop/gpt_JAP_bop.txt` | `common/bop/bop_ITA_gpt.txt` |
+| Effects | `scripted_effects_JAP_liaison_gpt.txt` | `gpt_ITA_crown_effects.txt` |
+| Screen | The Liaison Conference, every 120 days: divide steel, oil and men | The Audience: real matters brought to the King, with two or three answers |
+
+How it is built:
+
+1. The balance has seven ranges from -1 to 1. Ranges must touch without gaps.
+2. A setup effect creates it in `on_startup`, and a weekly check creates it for older saves.
+3. Small and medium push effects (`JAP_service_army_small`, `JAP_service_navy_medium` and so on). Focuses, events and decisions call these and never the raw values.
+4. An effect that pulls back to the middle (`JAP_service_middle`).
+5. The AI gets a simple automatic version.
+
+### The War Room
+A map where the player buys offensives **region by region**. The owner's requests: regions must not be whole countries, and the map should cover the ground that is really fought over.
+
+| Rule | Value |
+|---|---|
+| Points per month | 8 base, **15 at most in total**, army focuses included |
+| Bank | 100 |
+| Limited offensive | 10 points, +15% army attack |
+| Major offensive | 20 points, +25% army attack, +10% speed |
+| Timing | 10 days of preparation, then 60 days |
+| Running at once | 3 |
+| Where nothing is planned | -10% army attack while at war |
+
+A region opens when a neighbour is held. Some regions also open by sea or after a certain focus.
+
+**All of it is written by `tools/war_room.py`.** Never edit the `gpt_offensives` files by hand, because the next run overwrites them. To add a nation:
+
+1. Add a table of regions like `JAP_SECTORS`: number, name, states, flags, neighbours over water. Regions that touch are linked automatically.
+2. Add an entry to `NATIONS` with its own `ev` (200, 400 and so on) and its own `art` prefix (`"ger_"`, `"sov_"`), plus `crop`, the part of the map to show.
+3. Run `python tools/war_room.py --out some/test/folder` and look at the map picture. Then run it without `--out`.
+4. By hand: set `GER_op_points = 20` and `GER_op_income = 0` in the history file, define the idea `GER_op_fronts_idea` with an icon, and give `add_to_variable = { GER_op_income = 1 }` to **no more than seven** reachable army focuses.
+
+Tested with Japan (the output is identical to the files in the mod) and with a throwaway German map of 18 regions beside it. The German one was only checked as files, and it is not in the mod.
+
+### State Lottery
+**Germany and the Soviets already have this.** Every nation can stake 50 or 100 political power on civilian or military factories, every 60 days for each ticket.
+
+| Stake | Nothing | Prizes | Average |
+|---|---|---|---|
+| 50 | 45% | 1 (35%), 2 (15%), 4 (5%) | 0.85 |
+| 100 | 40% | 2 (30%), 3 (20%), 6 (10%) | 1.8 |
+
+Files: `gpt_lottery_decisions.txt`, `gpt_lottery_effects.txt`, `gpt_lottery_events.txt`.
+
+### Pacific map
+USA and Japan only. It shows who holds the islands. Germany and the Soviets do not need it. The island terrains have combat width 80.
+
+## 5. Germany
+
+**Today:** 74 focuses in `focus_GER_gpt.txt`, plus the shared Axis branch (`AXIS_cum`), which other nations use too. No balance of power. Two focus rewards still give stability.
+
+**Watch out for:**
+- Barbarossa already gives timed spirits to Germany and its allies (`GER_barbarossa`, 160 days) and starts missions for Moscow, Kiev and Leningrad. Decide whether the War Room replaces or adds to them, or the attack bonuses stack.
+- `ger_inner_circle_inlay_window.txt` is empty **on purpose**. It switches off the vanilla Inner Circle. Do not delete it.
+- Croatia, Italy and other Axis members depend on the shared branch and on German focuses. Check them after any change.
+
+**Suggestions, not yet approved by the owner:**
+- *Balance:* the General Staff against the Führer's headquarters. The Army side gives planning and organisation. The other side gives political power, war support and factory output, and costs officers and planning.
+- *Screen:* the daily situation conference, with real arguments such as Kiev or Moscow in August 1941.
+- *War Room:* the East, region by region: Minsk, Smolensk, Kiev, Kharkov, Rostov, Stalingrad and so on. France and the Balkans could come first.
+
+## 6. The Soviet Union
+
+**Today:** 150 focuses in `focus_SOV_gpt.txt`, and a second tree in `focus_SOV_post_cap_gpt.txt`. No balance of power. Fourteen focus rewards still give stability.
+
+**Watch out for:**
+- It already has working systems: the paranoia system, propaganda campaigns, industry relocation and the Great Patriotic War decisions. Build on them. A second system doing the same job would confuse players.
+- Some focuses **take** stability, and the purges use it. Check whether the Soviets really sit at 100% before removing every stability reward. This may be the one nation where it matters.
+
+**Suggestions, not yet approved by the owner:**
+- *Balance:* the Party against the Red Army. Unit commissars lost their equal command in 1940, got it back in July 1941 and lost it again in October 1942. The Party side gives political power, war support and recruitment. The Army side gives planning, organisation and cheaper doctrine.
+- *Screen:* a Stavka session: divide tanks, guns and trains between fronts.
+- *War Room:* the same eastern regions as Germany, taken back from the other side. Defensive operations would suit 1941 and would be new work.
+
+## 7. Technical lessons
+
+- The mod **replaces** many vanilla folders (see `replace_path` in the `.mod` file), including focuses, events, history, ideas, decisions, characters, scripted effects and triggers. Anything borrowed from vanilla needs every idea, effect and event it refers to.
+- An empty file that shares a vanilla file's name switches the vanilla file off. Sometimes that is deliberate.
+- **Crash on starting a campaign:** it came from ports placed one map row off. In `map/buildings.txt` and `map/unitstacks.txt`, picture row = 2047 minus the z value.
+- Script files are UTF-8 without BOM. Localisation `.yml` files need the BOM.
+- In triggers write `command_power > 20`. `has_command_power` does not work.
+- Do not use `dirty` in scripted windows.
+- Screens share one variable per nation (`JAP_mg_open`, `USA_mg_open`), so only one is open at a time.
+- Give every screen a decision that opens it and a button that closes it. Windows are for human players only (`is_ai = no`).
+
+## 8. Checks before saying it is done
+
+1. Braces balance in every changed file.
+2. Every focus, idea, event, effect, picture and text that is used also exists.
+3. Every focus can be reached, whichever choices are taken.
+4. Draw the tree and look at it: no overlaps, crossings or long lines.
+5. Simulate the screens: costs, limits, the AI, and that the window always closes.
+6. No stability rewards, no buffs under 5%, no repeated icons.
+7. Say what was checked, and that the game itself was not run.
+
+## 9. Open questions for the owner
+
+- Should the USA's baseball game go, now that literal games are out?
+- Are the lottery prices right for multiplayer?
+- Push `italy-rework` to GitHub after the test campaign loads?
+- May event pictures from other mods be used?
+- Has the crash on campaign start been confirmed as fixed?
