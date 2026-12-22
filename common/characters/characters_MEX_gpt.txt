@@ -75,8 +75,29 @@ characters={
 	MEX_francisco_mugica = {
 		name=MEX_francisco_mugica
 		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_1"
+			}
 			civilian={
 				large="GFX_tz_santa_mex_mex_francisco_mugica" #Can become country leader (Non-aligned -> Moderatism) (Democratic -> Socialism) (Communism -> Marxism)
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_francisco_mugica
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_asignar_a_mugica
+				NOT = { has_country_leader = { character = MEX_francisco_mugica ruling_only = yes } }
+			}
+			traits = {
+				popular_figurehead
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 	}
@@ -133,8 +154,29 @@ characters={
 	MEX_juan_andreu = {
 		name=MEX_juan_andreu
 		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_3"
+			}
 			civilian={
 				large="GFX_tz_santa_south_america_south_america_generic_land_1" #Can become country leader (Fascism -> Fascism)
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_juan_andreu
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_llamar_a_almazan
+				NOT = { has_country_leader = { character = MEX_juan_andreu ruling_only = yes } }
+			}
+			traits = {
+				fortification_engineer
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 	}
@@ -198,7 +240,10 @@ characters={
 					limit = {
 						has_dlc = "Man the Guns"
 					}
-					has_completed_focus = MEX_focus_heroic_military_college
+					OR = {
+						has_completed_focus = MEX_focus_heroic_military_college
+						has_completed_focus = MEX_bombardear_a_nuestros_enemigos
+					}
 				}
 			}
 			traits = {
@@ -480,7 +525,10 @@ characters={
 				has_dlc = "Man the Guns"
 			}
 			available = {
-				has_completed_focus = MEX_focus_support_general_cedillo
+				OR = {
+						has_completed_focus = MEX_focus_support_general_cedillo
+						has_completed_focus = MEX_pacto_con_los_caudillos_regionales
+					}
 				NOT = {
 					has_government = communism
 				}
@@ -548,7 +596,34 @@ characters={
 				#small="GFX_idea_SOV_lev_trotsky"
 			}
 			army={
-				small="GFX_idea_MEX_leon_trotsky"
+				small="GFX_idea_SOV_leon_trotsky"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_leon_trotsky_advisor
+			cost = 150
+			allowed = {
+				original_tag = MEX
+			}
+			visible = {
+				has_completed_focus = MEX_mexican_socialism
+			}
+			available = {
+				has_completed_focus = MEX_mexican_socialism
+				has_government = communism
+				NOT = { has_idea = MEX_leon_trotsky }
+				NOT = { has_country_leader = { character = MEX_leon_trotsky ruling_only = yes } }
+				NOT = { has_global_flag = flag_trotsky_dead }
+				NOT = { has_global_flag = flag_trotsky_has_returned_to_ussr_from_mexico }
+				NOT = { SOV = { has_idea = SOV_lev_trotsky } }
+				NOT = { SOV = { has_country_leader = { character = SOV_lev_trotsky } } }
+			}
+			traits = {
+				mex_prophet_of_permanent_revolution
+			}
+			ai_will_do = {
+				factor = 5
 			}
 		}
 		advisor={
@@ -562,6 +637,7 @@ characters={
 				original_tag = MEX
 			}
 			available = {
+				NOT = { has_idea = MEX_leon_trotsky_advisor }
 				OR = {
 					has_government = communism
 					has_government = neutrality
@@ -794,7 +870,7 @@ characters={
 					limit = {
 						has_dlc = "Man the Guns"
 					}
-					always = no 
+					has_completed_focus = MEX_empoderar_a_los_sindicatos 
 				}
 				if = {
 					limit = {
@@ -829,7 +905,10 @@ characters={
 					limit = {
 						has_dlc = "Man the Guns"
 					}
-					always = no 
+					OR = {
+						has_completed_focus = MEX_colaborar_con_la_quinta_columna
+						has_completed_focus = MEX_focus_the_gold_shirts
+					} 
 				}
 				if = {
 					limit = {
@@ -982,7 +1061,10 @@ characters={
 					limit = {
 						has_dlc = "Man the Guns"
 					}
-					has_completed_focus = MEX_focus_agricultural_credit_bank 
+					OR = {
+						has_completed_focus = MEX_focus_national_bank
+						has_completed_focus = MEX_focus_agricultural_credit_bank
+					} 
 				}
 			}
 			traits = {
@@ -1011,7 +1093,10 @@ characters={
 					limit = {
 						has_dlc = "Man the Guns"
 					}
-					has_completed_focus = MEX_focus_triumph_over_the_cristeros 
+					OR = {
+						has_completed_focus = MEX_focus_triumph_over_the_cristeros
+						has_completed_focus = MEX_pacto_con_los_caudillos_regionales
+					} 
 				}
 			}
 			traits = {
@@ -1021,4 +1106,337 @@ characters={
 	}
 	
 	# Illusive Gentleman auto-generated
+	# Expanded tree characters (ported)
+	MEX_consejo_de_regencia = {
+        name = MEX_consejo_de_regencia
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MEX_consejo_de_regencia
+			}
+		}
+		country_leader={
+			ideology=despotism
+			traits={ monarquia_sin_monarca }
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+	MEX_felix_diaz_prieto = {
+		name=MEX_felix_diaz_prieto
+		portraits={
+			army={
+				large=GFX_Portrait_South_America_Generic_2
+			}
+		}
+	}
+	MEX_joaquin_amaro_dominguez = {
+		name=MEX_joaquin_amaro_dominguez
+		portraits={
+			civilian = {
+				small = "GFX_idea_mex_joaquin_amaro"
+			}
+			army={
+				large = "GFX_portrait_MEX_joaquin_amaro_dominguez"
+				small = "GFX_idea_mex_joaquin_amaro"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = theorist
+			idea_token = MEX_joaquin_amaro_dominguez
+			ledger = army
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				if = {
+					limit = {
+						has_dlc = "Man the Guns"
+					}
+					has_completed_focus = MEX_rebasar_a_nuestros_enemigos
+				}
+			}
+			traits = {
+				mobile_warfare_expert
+			}
+		}
+		corps_commander={
+			traits={ politically_connected career_officer armor_officer brilliant_strategist }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=3
+			logistics_skill=3
+		}
+	}
+	MEX_maria_de_iturbide = { 
+		name = MEX_maria_de_iturbide
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_MEX_maria_de_iturbide_mod"
+			}
+		}
+	}
+	MEX_nicolas_rodriguez_carrasco = {
+		name=MEX_nicolas_rodriguez_carrasco
+		portraits={
+			civilian = {
+				large = "GFX_portrait_MEX_nicolas_rodriguez"
+			}
+			army={
+				large="GFX_portrait_MEX_nicolas_rodriguez"
+			}
+		}
+	}
+	# Advisors promised by the expanded tree
+	MEX_ruben_jaramillo = {
+		name=MEX_ruben_jaramillo
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_2"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_ruben_jaramillo
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_intensificar_la_reforma_agraria
+			}
+			traits = {
+				communist_revolutionary
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	MEX_juan_de_dios_batiz = {
+		name=MEX_juan_de_dios_batiz
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_1"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_juan_de_dios_batiz
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_fundar_el_instituto_politecnico_nacional
+			}
+			traits = {
+				armaments_organizer
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	MEX_graciano_sanchez = {
+		name=MEX_graciano_sanchez
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_3"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_graciano_sanchez
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_found_the_department_of_indigineous_affairs
+			}
+			traits = {
+				compassionate_gentleman
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	MEX_manuel_gomez_morin = {
+		name=MEX_manuel_gomez_morin
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_2"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_manuel_gomez_morin
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_focus_state_education
+			}
+			traits = {
+				democratic_reformer
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	MEX_frida_kahlo = {
+		name=MEX_frida_kahlo
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_female_south_america"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_frida_kahlo
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_promover_el_muralismo
+			}
+			traits = {
+				popular_figurehead
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	MEX_diego_rivera = {
+		name=MEX_diego_rivera
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_3"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_diego_rivera
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_promover_el_muralismo
+			}
+			traits = {
+				communist_revolutionary
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	MEX_david_alfaro_siqueiros = {
+		name=MEX_david_alfaro_siqueiros
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_1"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_david_alfaro_siqueiros
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_promover_el_muralismo
+			}
+			traits = {
+				prince_of_terror
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	MEX_eduardo_suarez_aranzolo = {
+		name=MEX_eduardo_suarez_aranzolo
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_1"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_eduardo_suarez_aranzolo
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_empoderar_a_los_sindicatos
+			}
+			traits = {
+				financial_expert
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	MEX_narciso_bassols = {
+		name=MEX_narciso_bassols
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_2"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_narciso_bassols
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_protestar_contra_la_agresion_italiana
+			}
+			traits = {
+				smooth_talking_charmer
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	MEX_concha_michel = {
+		name=MEX_concha_michel
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_female_south_america"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = MEX_concha_michel
+			cost = 100
+			allowed = {
+				original_tag = MEX
+			}
+			available = {
+				has_completed_focus = MEX_focus_spanish_civil_war_refugees
+			}
+			traits = {
+				social_reformer
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
 }

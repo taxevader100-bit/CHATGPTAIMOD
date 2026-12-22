@@ -47,3 +47,23 @@ MEX_category_hispanic_solidarity = {
 }
 
 
+
+MEX_resources_cat = {
+	icon = generic_prospect_for_resources
+	priority = 85
+	allowed = { original_tag = MEX }
+	visible = { OR = { has_completed_focus = MEX_aumentar_la_prospeccion_de_recursos has_completed_focus = MEX_desarrollar_la_industria_del_caucho has_completed_focus = MEX_focus_expand_the_carbonifera_sabinas_company } }
+}
+
+MEX_desarrollo_cat = {
+	icon = generic_industry
+	priority = 85
+	allowed = { original_tag = MEX }
+	visible = { has_completed_focus = MEX_programa_de_industrializacion }
+}
+
+MEX_reformas_cat = {
+	icon = generic_political_actions
+	priority = 90
+	allowed = { original_tag = MEX }
+}

@@ -93,7 +93,7 @@ focus_tree = {
 		x = 28
 		y = 0
 	
-		cost = 5
+		cost = 2.5
 
 		allow_branch = {
 			if = {
@@ -197,7 +197,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 4
+		cost = 2
 
 		available = {
 			# was: Japan and China opinion > 14, no war and no existing non-aggression pact (removed)
@@ -209,8 +209,16 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
-			add_political_power = 45
-			add_stability = 0.03
+			add_political_power = 100
+			add_stability = 0.05
+			add_war_support = 0.05
+			navy_experience = 25
+			add_tech_bonus = {
+				name = AST_the_pacific_pact
+				bonus = 1
+				uses = 2
+				category = naval_equipment
+			}
 			IF = { # Pacific cooperation with the Philippines
 				limit = { country_exists = PHI }
 				PHI = {
@@ -237,7 +245,7 @@ focus_tree = {
 		x = -3
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -301,7 +309,7 @@ focus_tree = {
 		x = 3
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -342,7 +350,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 4
+		cost = 2
 
 		available = {
 			# was: non-aggression pact with Japan or China (removed; the pact-based factory rewards below still need one)
@@ -354,8 +362,17 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
-			add_political_power = 50
-			add_stability = 0.02
+			add_political_power = 100
+			add_stability = 0.05
+			AST_add_or_modify_forging_australias_future = yes
+			add_to_variable = { AST_forging_australias_future_spirit_production_speed_buildings_factor = 0.10 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { AST_forging_australias_future_spirit_local_resources_factor = 0.10 tooltip = local_resources_factor_tt }
+			add_tech_bonus = {
+				name = AST_advance_pacific_initiatives
+				bonus = 1
+				uses = 2
+				category = industry
+			}
 			IF = { # Pacific cooperation with the Philippines
 				limit = { country_exists = PHI }
 				PHI = {
@@ -424,7 +441,7 @@ focus_tree = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			threat > 0.10
@@ -463,7 +480,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_war = yes
@@ -492,7 +509,7 @@ focus_tree = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_stability > 0.70
@@ -530,7 +547,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -605,7 +622,7 @@ focus_tree = {
 		x = -9
 		y = 2
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -682,7 +699,7 @@ focus_tree = {
 		x = -2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -724,7 +741,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -759,7 +776,7 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			OR = {
@@ -842,7 +859,7 @@ focus_tree = {
 		x = 0
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -925,7 +942,7 @@ focus_tree = {
 		x = -2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 	        is_in_faction_with = ENG
@@ -1034,7 +1051,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			is_subject_of = ENG
@@ -1073,7 +1090,7 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			is_subject_of = ENG
@@ -1117,7 +1134,7 @@ focus_tree = {
 		x = 0
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -1225,7 +1242,7 @@ focus_tree = {
 		x = 9
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -1299,7 +1316,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		allow_branch = {
 			has_completed_focus = AST_the_ultimate_overseas_duty
@@ -1349,7 +1366,7 @@ focus_tree = {
 		x = 1
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_war = yes
@@ -1438,7 +1455,7 @@ focus_tree = {
 		x = -1
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			OR = {
@@ -1495,7 +1512,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			ENG = {
@@ -1548,7 +1565,7 @@ focus_tree = {
 		x = -2
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 			has_dynamic_modifier = {
@@ -1661,7 +1678,7 @@ focus_tree = {
 		x = -0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_dynamic_modifier = {
@@ -1712,7 +1729,7 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 
@@ -1776,7 +1793,7 @@ focus_tree = {
 		x = 3
 		y = 2
 	
-		cost = 1
+		cost = 2
 
 		available = {
 			OR = {
@@ -1918,7 +1935,7 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 1
+		cost = 2
 
 		available = {
 		}
@@ -1967,7 +1984,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_war = yes
@@ -2020,7 +2037,7 @@ focus_tree = {
 		x = 9
 		y = 2
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -2086,7 +2103,7 @@ focus_tree = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -2161,7 +2178,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -2200,7 +2217,7 @@ focus_tree = {
 		x = 43
 		y = 3
 	
-		cost = 5
+		cost = 2.5
 
 
 		available = {
@@ -2242,7 +2259,7 @@ focus_tree = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 
@@ -2328,7 +2345,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 
@@ -2389,7 +2406,7 @@ focus_tree = {
 		x = 0
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -2448,7 +2465,7 @@ focus_tree = {
 		x = -2
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -2592,7 +2609,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -2632,7 +2649,7 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			OR = {
@@ -2690,7 +2707,7 @@ focus_tree = {
 		x = -4
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -2779,7 +2796,7 @@ focus_tree = {
 		x = 0
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -2853,7 +2870,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			is_in_faction_with = ENG
@@ -2932,7 +2949,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 			is_in_faction = yes
@@ -2989,7 +3006,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_war = yes
@@ -3030,7 +3047,7 @@ focus_tree = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			threat > 0.8
@@ -3075,7 +3092,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			threat > 0.8
@@ -3228,7 +3245,7 @@ focus_tree = {
 		x = 8
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		allow_branch = {
 		}
@@ -3411,7 +3428,7 @@ focus_tree = {
 		x = -2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			# was: own Nauru (725), which Australia cannot get in this mod
@@ -3454,7 +3471,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 			AST_jack_lang = { is_hired_as_advisor = yes }
@@ -3510,7 +3527,7 @@ focus_tree = {
 		x = 8
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3567,7 +3584,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 			AST_jack_lang = { is_hired_as_advisor = yes }
@@ -3636,7 +3653,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3681,7 +3698,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3718,7 +3735,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3760,7 +3777,7 @@ focus_tree = {
 		x = 0
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3805,7 +3822,7 @@ focus_tree = {
 		x = 5
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -3864,7 +3881,7 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3915,7 +3932,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3963,7 +3980,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4005,7 +4022,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4066,7 +4083,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4095,7 +4112,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4129,7 +4146,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4169,7 +4186,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -4233,7 +4250,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -4270,7 +4287,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4312,7 +4329,7 @@ focus = {
 		x = 50
 		y = 0
 	
-		cost = 5
+		cost = 2.5
 
 
 
@@ -4349,7 +4366,7 @@ focus = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4381,7 +4398,7 @@ focus = {
 		x = -2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			date > 1938.1.1
@@ -4410,7 +4427,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			OR = {
@@ -4444,7 +4461,7 @@ focus = {
 		x = 0
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4476,7 +4493,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4507,7 +4524,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			872 = {
@@ -4645,7 +4662,7 @@ focus = {
 		x = 3
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4690,7 +4707,7 @@ focus = {
 		x = 62
 		y = 0
 	
-		cost = 5
+		cost = 2.5
 
 
 
@@ -4729,7 +4746,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4760,7 +4777,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4794,7 +4811,7 @@ focus = {
 		x = -4
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4849,7 +4866,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4901,7 +4918,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4943,7 +4960,7 @@ focus = {
 		x = 3
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -4980,7 +4997,7 @@ focus = {
 		x = 5
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5010,7 +5027,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5045,7 +5062,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5105,7 +5122,7 @@ focus = {
 		x = 1
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5148,7 +5165,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5176,7 +5193,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5205,7 +5222,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5241,7 +5258,7 @@ focus = {
 		x = 0
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5290,7 +5307,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5335,7 +5352,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5372,7 +5389,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5409,7 +5426,7 @@ focus = {
 		x = 3
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5446,7 +5463,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5475,7 +5492,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -5533,7 +5550,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -5576,7 +5593,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5628,7 +5645,7 @@ focus = {
 		x = 3
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5669,7 +5686,7 @@ focus = {
 		x = 75
 		y = 0
 	
-		cost = 5
+		cost = 2.5
 
 
 
@@ -5706,7 +5723,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5738,7 +5755,7 @@ focus = {
 		x = -3
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5767,7 +5784,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5805,7 +5822,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5833,7 +5850,7 @@ focus = {
 		x = 3
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 
 		bypass = {
@@ -5887,7 +5904,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5921,7 +5938,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5949,7 +5966,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5977,7 +5994,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 
 		bypass = {
@@ -6022,7 +6039,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6053,7 +6070,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6087,7 +6104,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 
 		bypass = {
@@ -6129,7 +6146,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6176,7 +6193,7 @@ focus = {
 		x = 83
 		y = 0
 
-		cost = 5
+		cost = 2.5
 
 
 
@@ -6242,7 +6259,7 @@ focus = {
 		x = -2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6272,7 +6289,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6316,7 +6333,7 @@ focus = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6346,7 +6363,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -6410,7 +6427,7 @@ focus = {
 		x = 3
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -6481,7 +6498,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -6523,7 +6540,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6558,7 +6575,7 @@ focus = {
 		x = 3
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -6596,7 +6613,7 @@ focus = {
 		x = 2
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -6728,7 +6745,7 @@ focus = {
 		x = -4
 		y = 4 # was 3; mutually exclusive line no longer runs through Australian Regular Army
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6750,7 +6767,7 @@ focus = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6773,7 +6790,7 @@ focus = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6797,7 +6814,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6821,7 +6838,7 @@ focus = {
 		x = 0
 		y = 3
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 
@@ -6847,7 +6864,7 @@ focus = {
 		x = 4
 		y = 4 # was 3; mutually exclusive line no longer runs through Australian Regular Army
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6880,7 +6897,7 @@ focus = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6902,7 +6919,7 @@ focus = {
 		x = 1
 		y = 1
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 
@@ -6929,7 +6946,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6953,7 +6970,7 @@ focus = {
 		x = 0
 		y = 3
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 
@@ -6977,7 +6994,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7004,7 +7021,7 @@ focus = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7026,7 +7043,7 @@ focus = {
 		x = -2
 		y = 1
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 
@@ -7050,7 +7067,7 @@ focus = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7072,7 +7089,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7099,7 +7116,7 @@ focus = {
 		x = 4
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7122,7 +7139,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7146,7 +7163,7 @@ focus = {
 		x = 6 # end of the row, clear of Walls and Whispers and the election panel
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7169,7 +7186,7 @@ focus = {
 		x = 3
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7190,7 +7207,7 @@ focus = {
 		x = 1 # was 0; line no longer crosses Australian War Cabinet
 		y = 2
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7213,7 +7230,7 @@ focus = {
 		x = 4
 		y = 1
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 
@@ -7245,7 +7262,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7267,7 +7284,7 @@ focus = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7290,7 +7307,7 @@ focus = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7313,7 +7330,7 @@ focus = {
 		x = 1
 		y = 1
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 
