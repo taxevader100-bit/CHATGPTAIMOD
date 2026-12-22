@@ -64,13 +64,30 @@ This mod is not vanilla. From `common/defines/gpt_defines.lua`:
 
 **Factories gained from focuses** (typical playthrough, measured from the files)
 
-When rebuilding, keep the **old focus ids** wherever decisions, events or AI plans use them, and give them new names, texts, positions and icons. Compare the reward totals before and after (factories, slots, research, manpower).
+| Nation | Civilian | Military |
+|---|---|---|
+| Finland | 4 | 3 |
+| Hungary | 8 | 6 |
+| Romania | 12 | 12 |
+| Bulgaria | 12 | 7 |
+| Czechoslovakia / Slovakia | 11 | 12 (27 at most) |
+| Spain | 30 | 14 |
+| Australia | 20 | 22 |
+| Canada | 23 | 32 |
+| Croatia (about 19 and 23 while still in the valley) | 25 | 25 |
+| Soviet Union | 34 | 72 |
+| Germany | 58 | 46 |
 
 Outside references for army strength are HORST (`3516496049`), TFB (`2559317737`) and Hearts of Oak (`2566601386`) in the workshop folder.
 
 ## 4. Working setup
 
-## 4. The systems
+- Repository: `AppData/Local/Temp/CHATGPTAIMOD`. It is in a Temp folder, so **push often** or move it.
+- Branches: `italy-rework` is the working branch and `main` follows it. Push only when the owner asks.
+- Local mod: `Documents/Paradox Interactive/Hearts of Iron IV/mod/chatgptaiclubmod`. Copy only changed files, after checking that the owner has not edited them there.
+- The owner tests in the game. Map or history changes need a new campaign, and every player needs the same version.
+- Other people push branches too. Merge those in a separate git worktree.
+- **UK rework** (by skrubway): merged, not yet tested in the game. Open balance points: budget strain adds up to +350% consumer goods if every focus is taken, and one focus pulls Italy into the war.
 
 ## 5. Where things are
 
@@ -78,12 +95,13 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 
 | Nation | State |
 |---|---|
-| How will the Army win? | Night infantry, tanks, big guns, jungle troops |
-| What is the Navy for? | Carriers, battleships, the night fleet, submarines |
-| What is the air force for? | Long range, home defence, torpedo bombers |
-| Who owns the economy? | Mitsui, Mitsubishi, Sumitomo, Yasuda |
-| Where does the war start? | Pearl Harbor, Luzon, the oil |
-| What comes after victory? | Midway, Australia, India, dig in |
+| USA (209 focuses) | Done. Army, navy and air have no forks, at the owner's request. Do not add timed attack bonuses again |
+| Italy (204), Japan (199) | Done. Forks for army, navy, air, economy and strategy |
+| Britain (82) | Rework by skrubway. Budget strain (`ENG_budgetary_strain`) is the price of most focuses |
+| Croatia (127) | Done. Starts inland in state 921 (Val Trompia), which returns to Italy when Yugoslavia falls. The economic tree can be finished there. Buildings, slots, ore and people then move home (`CRO_island_goes_home`), so any focus that builds in 921 must add its slots to `CRO_island_slots`. No fleet. Some ids still say `island` or `lindos` |
+| Canada (71) | Done. Medium or heavy tanks, volunteers or conscription, London or Washington |
+| Czechoslovakia / Slovakia (55) | Tag `CZE`. Renamed by the cosmetic tag `CZE_SLO` when `GER_end_of_czechoslovakia` completes. Prewar spirits end then |
+| Germany (103), Soviet Union (151) | **Next.** See section 8 |
 
 **Systems**
 

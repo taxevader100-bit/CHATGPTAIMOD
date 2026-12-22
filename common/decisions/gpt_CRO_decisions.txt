@@ -331,7 +331,10 @@ CRO_house_category = {
 		}
 		available = {
 			has_capitulated = no
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		cost = 75
 		fire_only_once = no
@@ -346,13 +349,28 @@ CRO_house_category = {
 			}
 		}
 		complete_effect = {
-			109 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 2 } }
 			}
 		}
 	}
@@ -409,7 +427,10 @@ CRO_house_category = {
 		}
 		available = {
 			has_capitulated = no
-			owns_state = 104
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 			has_manpower > 5000
 		}
 		cost = 50
@@ -426,12 +447,37 @@ CRO_house_category = {
 		}
 		complete_effect = {
 			add_manpower = -5000
-			104 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
+			if = {
+				limit = { owns_state = 104 }
+				104 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 1 } }
+			}
+			else = {
+				109 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
 				}
 			}
 		}

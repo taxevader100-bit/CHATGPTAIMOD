@@ -463,10 +463,10 @@ focus_tree = {
 					owns_state = 108
 				}
 				108 = {
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = industrial_complex
-						level = 3
+						level = 2
 						instant_build = yes
 					}
 					add_building_construction = {
@@ -478,10 +478,10 @@ focus_tree = {
 			}
 			else = {
 				109 = {
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = industrial_complex
-						level = 3
+						level = 2
 						instant_build = yes
 					}
 					add_building_construction = {
@@ -657,20 +657,20 @@ focus_tree = {
 					owns_state = 107
 				}
 				107 = {
-					add_extra_state_shared_building_slots = 5
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = arms_factory
-						level = 5
+						level = 2
 						instant_build = yes
 					}
 				}
 			}
 			else = {
 				109 = {
-					add_extra_state_shared_building_slots = 5
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = arms_factory
-						level = 5
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -1001,10 +1001,10 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			109 = {
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -1034,7 +1034,7 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			109 = {
-				add_extra_state_shared_building_slots = 4
+				add_extra_state_shared_building_slots = 3
 				add_building_construction = {
 					type = industrial_complex
 					level = 1
@@ -1042,7 +1042,7 @@ focus_tree = {
 				}
 				add_building_construction = {
 					type = arms_factory
-					level = 3
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -1334,10 +1334,10 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			109 = {
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 3
+					level = 2
 					instant_build = yes
 				}
 				add_building_construction = {
@@ -1425,10 +1425,10 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			109 = {
-				add_extra_state_shared_building_slots = 4
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 4
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -2395,7 +2395,10 @@ focus_tree = {
 			focus = CRO_saga_guns_in_the_front_row
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2418,13 +2421,28 @@ focus_tree = {
 				remove_idea = CRO_saga_rifles_and_guns_1_idea
 				add_idea = CRO_saga_rifles_and_guns_2_idea
 			}
-			capital_scope = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 3 } }
 			}
 		}
 	}
@@ -2549,7 +2567,10 @@ focus_tree = {
 			focus = CRO_saga_the_harvest_class
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2567,13 +2588,28 @@ focus_tree = {
 				remove_idea = CRO_saga_every_village_1_idea
 				add_idea = CRO_saga_every_village_2_idea
 			}
-			capital_scope = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 3 } }
 			}
 		}
 	}
@@ -2704,7 +2740,10 @@ focus_tree = {
 			focus = CRO_saga_petrol_in_wine_jars
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2727,13 +2766,28 @@ focus_tree = {
 				remove_idea = CRO_saga_the_fast_columns_1_idea
 				add_idea = CRO_saga_the_fast_columns_2_idea
 			}
-			capital_scope = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 3 } }
 			}
 		}
 	}
@@ -2749,7 +2803,10 @@ focus_tree = {
 			focus = CRO_saga_zagreb_by_supper
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -3000,8 +3057,8 @@ focus_tree = {
 	focus = {
 		id = CRO_emergency_powers_to_pavlec
 		icon = GFX_goal_saga_CRO_emergency_powers_to_pavlec
-		x = 41
-		y = 0
+		x = 8
+		y = 3
 		cost = 0.2
 		available = {
 			owns_state = 109
@@ -3026,15 +3083,15 @@ focus_tree = {
 				add_core_of = CRO
 			}
 			103 = {
-				add_extra_state_shared_building_slots = 22
+				add_extra_state_shared_building_slots = 12
 				add_building_construction = {
 					type = industrial_complex
-					level = 8
+					level = 3
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = arms_factory
-					level = 8
+					level = 3
 					instant_build = yes
 				}
 			}
@@ -3061,11 +3118,11 @@ focus_tree = {
 		x = 41
 		y = 1
 		cost = 5
-		prerequisite = {
-			focus = CRO_emergency_powers_to_pavlec
-		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_POLITICAL
@@ -3079,13 +3136,28 @@ focus_tree = {
 		completion_reward = {
 			add_country_leader_trait = emergency_powers
 			add_political_power = 150
-			109 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 1 } }
 			}
 		}
 	}
@@ -3103,7 +3175,10 @@ focus_tree = {
 			focus = CRO_prosecute_the_losers
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3116,13 +3191,28 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			add_ideas = CRO_saga_the_seven_year_ledger_idea
-			109 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 4 } }
 			}
 			unlock_decision_tooltip = CRO_revise_the_plan
 		}
@@ -3137,7 +3227,10 @@ focus_tree = {
 			focus = CRO_long_term_economic_planning
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_RESEARCH
@@ -3156,12 +3249,37 @@ focus_tree = {
 				category = industry
 				category = electronics
 			}
-			104 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
+			if = {
+				limit = { owns_state = 104 }
+				104 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 2 } }
+			}
+			else = {
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -3176,7 +3294,10 @@ focus_tree = {
 			focus = CRO_the_national_bureau_of_statistics
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3192,12 +3313,37 @@ focus_tree = {
 				remove_idea = CRO_saga_the_seven_year_ledger_idea
 				add_idea = CRO_saga_the_dam_on_paper_idea
 			}
-			103 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
+			if = {
+				limit = { owns_state = 103 }
+				103 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 4 } }
+			}
+			else = {
+				109 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -3216,7 +3362,10 @@ focus_tree = {
 			focus = CRO_prosecute_the_losers
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3229,13 +3378,28 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			add_ideas = CRO_saga_the_guild_banners_idea
-			109 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 2 } }
 			}
 			unlock_decision_tooltip = CRO_ring_the_workshops
 		}
@@ -3250,7 +3414,10 @@ focus_tree = {
 			focus = CRO_venerate_the_craftsman
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3262,18 +3429,38 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			109 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 4 } }
 			}
 			add_political_power = 50
 		}
@@ -3288,7 +3475,10 @@ focus_tree = {
 			focus = CRO_aid_small_businesses
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3330,7 +3520,10 @@ focus_tree = {
 			focus = CRO_venerate_the_craftsman
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3342,13 +3535,28 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			109 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = arms_factory
-					level = 4
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 2 } }
 			}
 			add_ideas = CRO_saga_the_shovel_year_idea
 			unlock_decision_tooltip = CRO_another_year_of_shovels
@@ -3364,7 +3572,10 @@ focus_tree = {
 			focus = CRO_prosecute_the_losers
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3376,30 +3587,85 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			109 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
 				}
 			}
-			104 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
 				}
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
+				hidden_effect = { add_to_variable = { CRO_island_slots = 1 } }
+			}
+			if = {
+				limit = { owns_state = 104 }
+				104 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 1 } }
+			}
+			else = {
+				109 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -3414,7 +3680,10 @@ focus_tree = {
 			focus = CRO_mandatory_work_service
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3454,7 +3723,10 @@ focus_tree = {
 			focus = CRO_destroy_decadence
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_MANPOWER
@@ -3480,8 +3752,10 @@ focus_tree = {
 			focus = CRO_a_nation_reborn
 		}
 		available = {
-			owns_state = 109
-			owns_state = 104
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3493,15 +3767,26 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_resource = {
-				type = steel
-				amount = 15
-				state = 109
+			if = {
+				limit = { owns_state = 109 }
+				add_resource = { type = steel amount = 15 state = 109 }
 			}
-			add_resource = {
-				type = tungsten
-				amount = 6
-				state = 104
+			else_if = {
+				limit = { owns_state = 921 }
+				add_resource = { type = steel amount = 15 state = 921 }
+				hidden_effect = { set_country_flag = CRO_ore_steel_109_15 }
+			}
+			if = {
+				limit = { owns_state = 104 }
+				add_resource = { type = tungsten amount = 6 state = 104 }
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				add_resource = { type = tungsten amount = 6 state = 921 }
+				hidden_effect = { set_country_flag = CRO_ore_tungsten_104_6 }
+			}
+			else = {
+				add_resource = { type = tungsten amount = 6 state = 109 }
 			}
 		}
 	}
@@ -3518,7 +3803,10 @@ focus_tree = {
 			focus = CRO_integralism
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3572,9 +3860,10 @@ focus_tree = {
 			focus = CRO_saga_sell_the_red_earth
 		}
 		available = {
-			owns_state = 109
-			owns_state = 103
-			owns_state = 104
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3586,22 +3875,61 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_resource = {
-				type = aluminium
-				amount = 14
-				state = 103
+			if = {
+				limit = { owns_state = 103 }
+				add_resource = { type = aluminium amount = 14 state = 103 }
 			}
-			add_resource = {
-				type = oil
-				amount = 7
-				state = 104
+			else_if = {
+				limit = { owns_state = 921 }
+				add_resource = { type = aluminium amount = 14 state = 921 }
+				hidden_effect = { set_country_flag = CRO_ore_aluminium_103_14 }
 			}
-			103 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
+			else = {
+				add_resource = { type = aluminium amount = 14 state = 109 }
+			}
+			if = {
+				limit = { owns_state = 104 }
+				add_resource = { type = oil amount = 7 state = 104 }
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				add_resource = { type = oil amount = 7 state = 921 }
+				hidden_effect = { set_country_flag = CRO_ore_oil_104_7 }
+			}
+			else = {
+				add_resource = { type = oil amount = 7 state = 109 }
+			}
+			if = {
+				limit = { owns_state = 103 }
+				103 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 2 } }
+			}
+			else = {
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -3616,7 +3944,10 @@ focus_tree = {
 			focus = CRO_saga_sell_the_red_earth
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3648,13 +3979,28 @@ focus_tree = {
 				amount = 200
 				producer = CRO
 			}
-			109 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 2 } }
 			}
 		}
 	}
@@ -3668,8 +4014,10 @@ focus_tree = {
 			focus = CRO_integralism
 		}
 		available = {
-			owns_state = 109
-			owns_state = 103
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3681,17 +4029,52 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			103 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+			if = {
+				limit = { owns_state = 103 }
+				103 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 3 } }
+			}
+			else = {
+				109 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 			add_equipment_to_stockpile = {
@@ -3778,7 +4161,10 @@ focus_tree = {
 			focus = YUG_industrialization_program
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3790,13 +4176,28 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			109 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 1 } }
 			}
 			add_tech_bonus = {
 				name = CRO_survey_of_the_hills
@@ -3816,7 +4217,10 @@ focus_tree = {
 			focus = YUG_industrialization_program
 		}
 		available = {
-			owns_state = 103
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3828,17 +4232,52 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			103 = {
-				add_extra_state_shared_building_slots = 6
-				add_building_construction = {
-					type = industrial_complex
-					level = 4
-					instant_build = yes
+			if = {
+				limit = { owns_state = 103 }
+				103 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 4 } }
+			}
+			else = {
+				109 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -3853,7 +4292,10 @@ focus_tree = {
 			focus = YUG_expand_the_mining_industry
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3865,10 +4307,14 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_resource = {
-				type = tungsten
-				amount = 16
-				state = 109
+			if = {
+				limit = { owns_state = 109 }
+				add_resource = { type = tungsten amount = 16 state = 109 }
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				add_resource = { type = tungsten amount = 16 state = 921 }
+				hidden_effect = { set_country_flag = CRO_ore_tungsten_109_16 }
 			}
 		}
 	}
@@ -3885,7 +4331,10 @@ focus_tree = {
 			focus = CRO_expand_artillery_arsenals
 		}
 		available = {
-			owns_state = 103
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3897,12 +4346,37 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			103 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = industrial_complex
-					level = 4
-					instant_build = yes
+			if = {
+				limit = { owns_state = 103 }
+				103 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 2 } }
+			}
+			else = {
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -3920,7 +4394,10 @@ focus_tree = {
 			focus = YUG_develop_civilian_industry
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3932,13 +4409,28 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			109 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = arms_factory
-					level = 4
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 2 } }
 			}
 		}
 	}
@@ -3952,7 +4444,10 @@ focus_tree = {
 			focus = YUG_develop_civilian_industry
 		}
 		available = {
-			owns_state = 103
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -3964,17 +4459,52 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			103 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+			if = {
+				limit = { owns_state = 103 }
+				103 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
 				}
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 1 } }
+			}
+			else = {
+				109 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
 				}
 			}
 			add_tech_bonus = {
@@ -3995,7 +4525,10 @@ focus_tree = {
 			focus = CRO_expand_artillery_arsenals
 		}
 		available = {
-			owns_state = 104
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -4007,10 +4540,17 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			add_resource = {
-				type = steel
-				amount = 24
-				state = 104
+			if = {
+				limit = { owns_state = 104 }
+				add_resource = { type = steel amount = 24 state = 104 }
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				add_resource = { type = steel amount = 24 state = 921 }
+				hidden_effect = { set_country_flag = CRO_ore_steel_104_24 }
+			}
+			else = {
+				add_resource = { type = steel amount = 24 state = 109 }
 			}
 			add_tech_bonus = {
 				name = CRO_bosnian_steel
@@ -4031,7 +4571,10 @@ focus_tree = {
 			focus = CRO_bosnian_steel
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_RESEARCH
@@ -4084,7 +4627,10 @@ focus_tree = {
 			focus = YUG_expand_the_university_of_zagreb
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -4096,6 +4642,10 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
+			if = {
+				limit = { owns_state = 921 }
+				hidden_effect = { add_to_variable = { CRO_island_slots = 1 } }
+			}
 			every_owned_state = {
 				limit = {
 					is_core_of = CRO
@@ -4130,7 +4680,10 @@ focus_tree = {
 			focus = CRO_croatian_rail_network
 		}
 		available = {
-			owns_state = 104
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -4142,12 +4695,37 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			104 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
+			if = {
+				limit = { owns_state = 104 }
+				104 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 2 } }
+			}
+			else = {
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -4162,7 +4740,10 @@ focus_tree = {
 			focus = CRO_croatian_rail_network
 		}
 		available = {
-			owns_state = 104
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_RESEARCH
@@ -4187,7 +4768,10 @@ focus_tree = {
 			focus = CRO_croatian_rail_network
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -4199,18 +4783,38 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			109 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 3 } }
 			}
 		}
 	}
@@ -4227,7 +4831,10 @@ focus_tree = {
 			focus = YUG_develop_slovenian_industry
 		}
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -4252,7 +4859,10 @@ focus_tree = {
 			focus = YUG_central_management
 		}
 		available = {
-			owns_state = 104
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -4264,12 +4874,37 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			104 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
+			if = {
+				limit = { owns_state = 104 }
+				104 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 2 } }
+			}
+			else = {
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
@@ -4692,7 +5327,10 @@ focus_tree = {
 		y = 0
 		cost = 5
 		available = {
-			owns_state = 109
+			OR = {
+				owns_state = 921
+				owns_state = 109
+			}
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -4704,13 +5342,28 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			109 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
+			if = {
+				limit = { owns_state = 109 }
+				109 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
+			}
+			else_if = {
+				limit = { owns_state = 921 }
+				921 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+				hidden_effect = { add_to_variable = { CRO_island_slots = 2 } }
 			}
 			army_experience = 25
 		}
@@ -4867,10 +5520,10 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			109 = {
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 3
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -4954,10 +5607,10 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			109 = {
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 3
+					level = 2
 					instant_build = yes
 				}
 			}

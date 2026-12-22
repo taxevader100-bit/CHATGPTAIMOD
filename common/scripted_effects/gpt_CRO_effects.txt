@@ -446,6 +446,9 @@ CRO_island_goes_home = {
 	set_variable = {
 		CRO_crates_mil = 0
 	}
+	set_variable = {
+		CRO_crates_slots = 0
+	}
 	921 = {
 		if = {
 			limit = {
@@ -473,6 +476,20 @@ CRO_island_goes_home = {
 			}
 			add_to_variable = {
 				CRO.CRO_crates_civ = building_level@dockyard
+			}
+			# Slots nobody used in the valley go home as empty ones.
+			set_variable = {
+				CRO.CRO_crates_slots = CRO.CRO_island_slots
+			}
+			subtract_from_variable = {
+				CRO.CRO_crates_slots = CRO.CRO_crates_civ
+			}
+			subtract_from_variable = {
+				CRO.CRO_crates_slots = CRO.CRO_crates_mil
+			}
+			clamp_variable = {
+				var = CRO.CRO_crates_slots
+				min = 0
 			}
 			if = {
 				limit = {
@@ -523,6 +540,10 @@ CRO_island_goes_home = {
 		}
 	}
 	109 = {
+		for_loop_effect = {
+			end = var:CRO.CRO_crates_slots
+			add_extra_state_shared_building_slots = 1
+		}
 		for_loop_effect = {
 			end = var:CRO.CRO_crates_mil
 			add_extra_state_shared_building_slots = 1
@@ -630,6 +651,8 @@ CRO_island_goes_home = {
 			}
 		}
 	}
+	CRO_ore_goes_home = yes
+	CRO_people_go_home = yes
 }
 
 # Weekly: the letters from Berlin (German road every 150 days, middle way every 210) and trouble in the hills.
@@ -769,5 +792,78 @@ CRO_leave_the_valley = {
 			}
 		}
 		CRO_island_goes_home = yes
+	}
+}
+
+# Ore found while in exile: the mines are in Croatia, so the metal follows the government home.
+CRO_ore_goes_home = {
+	if = {
+		limit = { has_country_flag = CRO_ore_aluminium_103_14 }
+		clr_country_flag = CRO_ore_aluminium_103_14
+		add_resource = { type = aluminium amount = -14 state = 921 }
+		if = {
+			limit = { owns_state = 103 }
+			add_resource = { type = aluminium amount = 14 state = 103 }
+		}
+		else = {
+			add_resource = { type = aluminium amount = 14 state = 109 }
+		}
+	}
+	if = {
+		limit = { has_country_flag = CRO_ore_oil_104_7 }
+		clr_country_flag = CRO_ore_oil_104_7
+		add_resource = { type = oil amount = -7 state = 921 }
+		if = {
+			limit = { owns_state = 104 }
+			add_resource = { type = oil amount = 7 state = 104 }
+		}
+		else = {
+			add_resource = { type = oil amount = 7 state = 109 }
+		}
+	}
+	if = {
+		limit = { has_country_flag = CRO_ore_steel_109_15 }
+		clr_country_flag = CRO_ore_steel_109_15
+		add_resource = { type = steel amount = -15 state = 921 }
+		add_resource = { type = steel amount = 15 state = 109 }
+	}
+	if = {
+		limit = { has_country_flag = CRO_ore_steel_104_24 }
+		clr_country_flag = CRO_ore_steel_104_24
+		add_resource = { type = steel amount = -24 state = 921 }
+		if = {
+			limit = { owns_state = 104 }
+			add_resource = { type = steel amount = 24 state = 104 }
+		}
+		else = {
+			add_resource = { type = steel amount = 24 state = 109 }
+		}
+	}
+	if = {
+		limit = { has_country_flag = CRO_ore_tungsten_104_6 }
+		clr_country_flag = CRO_ore_tungsten_104_6
+		add_resource = { type = tungsten amount = -6 state = 921 }
+		if = {
+			limit = { owns_state = 104 }
+			add_resource = { type = tungsten amount = 6 state = 104 }
+		}
+		else = {
+			add_resource = { type = tungsten amount = 6 state = 109 }
+		}
+	}
+	if = {
+		limit = { has_country_flag = CRO_ore_tungsten_109_16 }
+		clr_country_flag = CRO_ore_tungsten_109_16
+		add_resource = { type = tungsten amount = -16 state = 921 }
+		add_resource = { type = tungsten amount = 16 state = 109 }
+	}
+}
+# The exiles and their families leave with the government. Italy gets the valley back as it was.
+CRO_people_go_home = {
+	if = {
+		limit = { NOT = { has_country_flag = CRO_people_home } }
+		set_country_flag = CRO_people_home
+		921 = { add_manpower = -1380000 }
+		109 = { add_manpower = 1380000 }
 	}
 }
