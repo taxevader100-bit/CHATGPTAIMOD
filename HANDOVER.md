@@ -87,7 +87,7 @@ Outside references for army strength are HORST (`3516496049`), TFB (`2559317737`
 - Local mod: `Documents/Paradox Interactive/Hearts of Iron IV/mod/chatgptaiclubmod`. Copy only changed files, after checking that the owner has not edited them there.
 - The owner tests in the game. Map or history changes need a new campaign, and every player needs the same version.
 - Other people push branches too. Merge those in a separate git worktree.
-- **UK rework** (by skrubway): merged, not yet tested in the game. Open balance points: budget strain adds up to +350% consumer goods if every focus is taken, and one focus pulls Italy into the war.
+- **UK rework** (by skrubway): merged on 22 December and then **reverted at the owner's request**. The repaired version is kept on the local branch `uk-rework`. Do not merge it again unless he asks.
 
 ## 5. Where things are
 
@@ -97,7 +97,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 |---|---|
 | USA (209 focuses) | Done. Army, navy and air have no forks, at the owner's request. Do not add timed attack bonuses again |
 | Italy (204), Japan (199) | Done. Forks for army, navy, air, economy and strategy |
-| Britain (82) | Rework by skrubway. Budget strain (`ENG_budgetary_strain`) is the price of most focuses |
+| Britain (55) | The original tree |
 | Croatia (127) | Done. Starts inland in state 921 (Val Trompia), which returns to Italy when Yugoslavia falls. The economic tree can be finished there. Buildings, slots, ore and people then move home (`CRO_island_goes_home`), so any focus that builds in 921 must add its slots to `CRO_island_slots`. No fleet. Some ids still say `island` or `lindos` |
 | Canada (71) | Done. Medium or heavy tanks, volunteers or conscription, London or Washington |
 | Czechoslovakia / Slovakia (55) | Tag `CZE`. Renamed by the cosmetic tag `CZE_SLO` when `GER_end_of_czechoslovakia` completes. Prewar spirits end then |
