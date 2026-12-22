@@ -1,0 +1,68 @@
+scripted_gui = {
+	USA_mg_purple_gui = {
+		context_type = player_context
+		window_name = "USA_mg_purple_window"
+		dirty = USA_mg_tick
+		visible = { is_ai = no tag = USA check_variable = { USA_mg_open = 1 } }
+		ai_enabled = { always = no }
+		triggers = {
+			up1_click_enabled = { check_variable = { USA_pc_over = 0 } }
+			dn1_click_enabled = { check_variable = { USA_pc_over = 0 } }
+			up2_click_enabled = { check_variable = { USA_pc_over = 0 } }
+			dn2_click_enabled = { check_variable = { USA_pc_over = 0 } }
+			up3_click_enabled = { check_variable = { USA_pc_over = 0 } }
+			dn3_click_enabled = { check_variable = { USA_pc_over = 0 } }
+			up4_click_enabled = { check_variable = { USA_pc_over = 0 } }
+			dn4_click_enabled = { check_variable = { USA_pc_over = 0 } }
+			test_click_enabled = { check_variable = { USA_pc_over = 0 } }
+			row1_visible = { check_variable = { USA_pc_try > 0 } }
+			row2_visible = { check_variable = { USA_pc_try > 1 } }
+			row3_visible = { check_variable = { USA_pc_try > 2 } }
+			row4_visible = { check_variable = { USA_pc_try > 3 } }
+			row5_visible = { check_variable = { USA_pc_try > 4 } }
+			row6_visible = { check_variable = { USA_pc_try > 5 } }
+		}
+		effects = {
+			up1_click = { USA_mg_purple_up1 = yes }
+			dn1_click = { USA_mg_purple_dn1 = yes }
+			up2_click = { USA_mg_purple_up2 = yes }
+			dn2_click = { USA_mg_purple_dn2 = yes }
+			up3_click = { USA_mg_purple_up3 = yes }
+			dn3_click = { USA_mg_purple_dn3 = yes }
+			up4_click = { USA_mg_purple_up4 = yes }
+			dn4_click = { USA_mg_purple_dn4 = yes }
+			test_click = { USA_mg_purple_try = yes }
+			leave_click = { USA_mg_close = yes }
+		}
+	}
+	USA_mg_ninth_gui = {
+		context_type = player_context
+		window_name = "USA_mg_ninth_window"
+		dirty = USA_mg_tick
+		visible = { is_ai = no tag = USA check_variable = { USA_mg_open = 2 } }
+		ai_enabled = { always = no }
+		triggers = {
+			b0_on_visible = { check_variable = { USA_bb_balls > 0 } }
+			b1_on_visible = { check_variable = { USA_bb_balls > 1 } }
+			b2_on_visible = { check_variable = { USA_bb_balls > 2 } }
+			s0_on_visible = { check_variable = { USA_bb_strikes > 0 } }
+			s1_on_visible = { check_variable = { USA_bb_strikes > 1 } }
+			o0_on_visible = { check_variable = { USA_bb_outs > 0 } }
+			o1_on_visible = { check_variable = { USA_bb_outs > 1 } }
+			base1_on_visible = { check_variable = { USA_bb_r1 = 1 } }
+			base2_on_visible = { check_variable = { USA_bb_r2 = 1 } }
+			base3_on_visible = { check_variable = { USA_bb_r3 = 1 } }
+			fast_click_enabled = { check_variable = { USA_bb_over = 0 } }
+			curve_click_enabled = { check_variable = { USA_bb_over = 0 } }
+			change_click_enabled = { check_variable = { USA_bb_over = 0 } }
+			take_click_enabled = { check_variable = { USA_bb_over = 0 } }
+		}
+		effects = {
+			fast_click = { USA_mg_ninth_fast = yes }
+			curve_click = { USA_mg_ninth_curve = yes }
+			change_click = { USA_mg_ninth_change = yes }
+			take_click = { USA_mg_ninth_take = yes }
+			leave_click = { USA_mg_close = yes }
+		}
+	}
+}

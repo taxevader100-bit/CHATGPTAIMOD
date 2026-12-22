@@ -1291,3 +1291,42 @@ USA_radio_room = {
 		}
 	}
 }
+
+USA_parlor_games = {
+	USA_mg_play_purple = {
+		icon = generic_research
+		allowed = { original_tag = USA }
+		visible = {
+			is_ai = no
+			OR = {
+				has_completed_focus = USA_office_of_strategic_services
+				has_completed_focus = USA_magic
+			}
+		}
+		available = { NOT = { check_variable = { USA_mg_open > 0 } } }
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 180
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = USA_mg_start_tt
+			hidden_effect = { USA_mg_purple_start = yes }
+		}
+	}
+	USA_mg_play_ninth = {
+		icon = generic_civil_support
+		allowed = { original_tag = USA }
+		visible = {
+			is_ai = no
+		}
+		available = { NOT = { check_variable = { USA_mg_open > 0 } } }
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 180
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = USA_mg_start_tt
+			hidden_effect = { USA_mg_ninth_start = yes }
+		}
+	}
+}

@@ -554,3 +554,11 @@ USA_island_hopping_level_down = {
 		}
 	}
 }
+
+# Adds the combined military spirit the first time a focus improves it.
+USA_armed_forces_ensure = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = USA_armed_forces_dm } } }
+		add_dynamic_modifier = { modifier = USA_armed_forces_dm }
+	}
+}
