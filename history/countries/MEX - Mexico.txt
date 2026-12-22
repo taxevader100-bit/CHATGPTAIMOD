@@ -116,6 +116,21 @@ recruit_character = MEX_francisco_mugica
 recruit_character = MEX_jesus_degollado_guizar
 recruit_character = MEX_valentin_campa
 recruit_character = MEX_luis_maria_martinez
+recruit_character = MEX_consejo_de_regencia
+recruit_character = MEX_felix_diaz_prieto
+recruit_character = MEX_joaquin_amaro_dominguez
+recruit_character = MEX_maria_de_iturbide
+recruit_character = MEX_nicolas_rodriguez_carrasco
+recruit_character = MEX_ruben_jaramillo
+recruit_character = MEX_juan_de_dios_batiz
+recruit_character = MEX_graciano_sanchez
+recruit_character = MEX_manuel_gomez_morin
+recruit_character = MEX_frida_kahlo
+recruit_character = MEX_diego_rivera
+recruit_character = MEX_david_alfaro_siqueiros
+recruit_character = MEX_eduardo_suarez_aranzolo
+recruit_character = MEX_narciso_bassols
+recruit_character = MEX_concha_michel
 
 set_country_flag = monroe_doctrine
 
@@ -131,11 +146,22 @@ if = {
 		MEX_callistas
 		MEX_church_power_2
 		MEX_oil_concessions
-		MEX_politicised_army
-		MEX_cedillo_tension_2
 		COOM_volunteers_minors
 	}
 }
+
+# Expanded tree: six-year plan and politicised army run on dynamic modifiers
+add_dynamic_modifier = { modifier = MEX_plan_modifier }
+add_to_variable = { MEX_production_speed_buildings_factor = -0.10 }
+add_to_variable = { MEX_industrial_capacity_factory = -0.20 }
+add_to_variable = { MEX_consumer_goods_factor = 0.20 }
+add_to_variable = { MEX_local_resources = -0.10 }
+add_to_variable = { MEX_conscription_factor = -0.25 }
+add_dynamic_modifier = { modifier = MEX_politicised_army_mod }
+add_to_variable = { MEX_military_leader_cost_factor = 1.0 }
+add_to_variable = { MEX_planning_speed = -0.2 }
+add_to_variable = { MEX_max_command_power_mult = -0.50 }
+add_timed_idea = { idea = MEX_plan_sexenal_de_desarrollo_idea days = 1460 }
 
 1939.1.1 = {
 	add_political_power = 1198
@@ -197,11 +223,7 @@ if = {
 			has_dlc = "Man the Guns"
 		}
 
-		remove_ideas = {
-			MEX_cedillo_tension_2 # Already rebelled by this point
-		}
 		
-		complete_national_focus = MEX_focus_plan_of_agua_prieta
 		# 70
 		complete_national_focus = MEX_focus_exile_calles # Increase Church Power (3)
 		# 140
@@ -211,7 +233,6 @@ if = {
 		# 280
 		complete_national_focus = MEX_focus_peripheral_infrastructure
 		# 350
-		complete_national_focus = MEX_focus_rural_schools # 3rd research slot, decrease Church Power (3)
 		# 420
 		complete_national_focus = MEX_focus_national_bank
 		# 490
@@ -225,7 +246,6 @@ if = {
 		# 770
 		complete_national_focus = MEX_focus_oil_field_expansion
 		# 840
-		complete_national_focus = MEX_focus_rural_infrastructure
 		# 910
 		unlock_national_focus = MEX_focus_nationalize_the_oil_fields
 		# 980

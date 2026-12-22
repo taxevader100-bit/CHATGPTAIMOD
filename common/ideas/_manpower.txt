@@ -63,6 +63,8 @@ ideas = {
 			level = 5
 
 			available = {
+				# Australia: each conscription focus unlocks the next law level
+				if = { limit = { original_tag = AST } AST_conscription_level_limited_conscription = yes }
 				#has_manpower_for_recruit_change_to =  { value = 0.025 group = mobilization_laws }
 				has_war_support > 0.1
 				NOT = { has_idea = undisturbed_isolation }
@@ -111,6 +113,8 @@ ideas = {
 		extensive_conscription = {
 			
 			available = {
+				# Australia: each conscription focus unlocks the next law level
+				if = { limit = { original_tag = AST } AST_conscription_level_extensive_conscription = yes }
 				#has_manpower_for_recruit_change_to = { value = 0.05 group = mobilization_laws }
 				OR = {
 					has_government = fascism
@@ -199,10 +203,7 @@ ideas = {
 						original_tag = AST
 					}
 					OR = {
-						AND = {
-							has_completed_focus = AST_defence_citizen_military_forces_act
-							has_completed_focus = AST_its_fight_work_or_perish
-						}
+						AST_conscription_level_service_by_requirement = yes
 						AND = {
 							has_focus_tree = britishfareast_focus
 							has_completed_focus = BFE_anzac_army
@@ -273,10 +274,7 @@ ideas = {
 						original_tag = AST
 					}
 					OR = {
-						AND = {
-							has_completed_focus = AST_defence_citizen_military_forces_act
-							has_completed_focus = AST_its_fight_work_or_perish
-						}
+						AST_conscription_level_all_adults_serve = yes
 						AND = {
 							has_focus_tree = britishfareast_focus
 							has_completed_focus = BFE_anzac_army
@@ -350,10 +348,7 @@ ideas = {
 						original_tag = AST
 					}
 					OR = {
-						AND = {
-							has_completed_focus = AST_defence_citizen_military_forces_act
-							has_completed_focus = AST_its_fight_work_or_perish
-						}
+						AST_conscription_level_scraping_the_barrel = yes
 						AND = {
 							has_focus_tree = britishfareast_focus
 							has_completed_focus = BFE_anzac_army
