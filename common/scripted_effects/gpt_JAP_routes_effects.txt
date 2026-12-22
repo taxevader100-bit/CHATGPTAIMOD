@@ -1,0 +1,157 @@
+# Called by Climb Mount Niitaka: the opening blow that was chosen before the war.
+JAP_open_with_the_plan = {
+	if = {
+		limit = {
+			has_country_flag = JAP_plan_pearl
+		}
+		add_timed_idea = {
+			idea = JAP_open_pearl_idea
+			days = 180
+		}
+		if = {
+			limit = {
+				country_exists = USA
+			}
+			USA = {
+				add_timed_idea = {
+					idea = JAP_pearl_shock_idea
+					days = 120
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = JAP_plan_luzon
+		}
+		add_timed_idea = {
+			idea = JAP_open_luzon_idea
+			days = 180
+		}
+		hidden_effect = {
+			623 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			327 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			624 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			625 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			626 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			627 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			628 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_country_flag = JAP_plan_oil
+		}
+		add_timed_idea = {
+			idea = JAP_open_oil_idea
+			days = 180
+		}
+		hidden_effect = {
+			724 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			336 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			333 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			334 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			920 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			672 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			917 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			335 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+			918 = {
+				add_dynamic_modifier = {
+					modifier = gpt_southern_operation
+					scope = JAP
+					days = 150
+				}
+			}
+		}
+	}
+}

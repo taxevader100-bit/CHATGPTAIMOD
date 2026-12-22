@@ -39,6 +39,16 @@ To start a rework, the owner can say: *"Read HANDOVER.md and rework Germany the 
 - Event pictures from those mods are **not** cleared. Use the existing `GFX_report_event_*` pictures.
 - Every focus and every new spirit gets its **own** icon. No repeats.
 
+### Choices (the owner's strongest rule)
+In the owner's words: *"you are just making the focuses look prettier without actually adding any difference to gameplay."*
+- A choice only counts if the player **does something different afterwards**: another army or fleet, another place to fight, another economy, decisions that only that path has, or a price to manage.
+- "+5% this or +5% that" is not a choice.
+- Each big choice has 2 to 4 answers with 3 or 4 focuses of their own, and then the paths meet again.
+- Do not reshuffle the old tree and rename it. Start from the big questions the nation faced.
+- Compare military strength with HORST (`3516496049`), TFB (`2559317737`) and Hearts of Oak (`2566601386`) in the workshop folder. A finished army path should end near +10 to 15% army attack for everyone, plus about +15% in its speciality.
+- One spirit per path, raised in three stages, instead of many small ones.
+- New divisions must be full and useful, with at least 0.5 experience.
+
 ## 3. The focus tree style
 
 The owner called the USA tree "really good" and wanted Italy and Japan "in the same fashion". What makes it work:
@@ -54,8 +64,9 @@ The owner called the USA tree "really good" and wanted Italy and Japan "in the s
 | Nation | Focuses | Chapters | File |
 |---|---|---|---|
 | USA (the model) | 185 | see file | `common/national_focus/focus_USA_gpt.txt` |
-| Italy | 174 | 9 | `common/national_focus/focus_ITA_gpt.txt` |
-| Japan | 172 | 11 | `common/national_focus/focus_JAP_gpt.txt` |
+| Italy | 204 | 9 | `common/national_focus/focus_ITA_gpt.txt` |
+| Croatia | 131 | see file | `common/national_focus/focus_CRO_gpt.txt` |
+| Japan | 206 | 12 | `common/national_focus/focus_JAP_gpt.txt` |
 
 When rebuilding, keep the **old focus ids** wherever decisions, events or AI plans use them, and give them new names, texts, positions and icons. Compare the reward totals before and after (factories, slots, research, manpower).
 
@@ -64,9 +75,24 @@ Where things live, with Japan as the example:
 - Icons: `gfx/interface/goals/jap_saga/<focus id>.dds`, registered in `interface/gpt_jap_saga.gfx` as `GFX_goal_saga_<focus id>` plus a `_shine` version
 - Spirit icons: `gfx/interface/ideas/war_saga/`, registered in `interface/gpt_war_saga.gfx`
 - Texts: `localisation/english/replace/jap_saga_l_english.yml`
-- Spirits: `common/ideas/ideas_JAP_saga_gpt.txt`
+- Spirits: `common/ideas/ideas_JAP_saga_gpt.txt` and, for the paths, `common/ideas/ideas_JAP_routes_gpt.txt`
+- Orders that belong to one path: `common/decisions/gpt_JAP_route_decisions.txt`
 
 ## 4. The systems
+
+### Paths (the best example is Japan)
+Every large chapter opens with one decision. Japan has six:
+
+| Question | Answers |
+|---|---|
+| How will the Army win? | Night infantry, tanks, big guns, jungle troops |
+| What is the Navy for? | Carriers, battleships, the night fleet, submarines |
+| What is the air force for? | Long range, home defence, torpedo bombers |
+| Who owns the economy? | Mitsui, Mitsubishi, Sumitomo, Yasuda |
+| Where does the war start? | Pearl Harbor, Luzon, the oil |
+| What comes after victory? | Midway, Australia, India, dig in |
+
+Italy has the same for army, navy, air, strategy, economy and empire. Croatia has it for the island economy, the exile army and the fork between Berlin and Zagreb, with letters from Berlin that ask for men and rifles.
 
 ### Balance of power
 A tug of war inside the nation. Each side gives buffs and costs the other side something. The middle is mild.
@@ -106,7 +132,7 @@ A region opens when a neighbour is held. Some regions also open by sea or after 
 1. Add a table of regions like `JAP_SECTORS`: number, name, states, flags, neighbours over water. Regions that touch are linked automatically.
 2. Add an entry to `NATIONS` with its own `ev` (200, 400 and so on) and its own `art` prefix (`"ger_"`, `"sov_"`), plus `crop`, the part of the map to show.
 3. Run `python tools/war_room.py --out some/test/folder` and look at the map picture. Then run it without `--out`.
-4. By hand: set `GER_op_points = 20` and `GER_op_income = 0` in the history file, define the idea `GER_op_fronts_idea` with an icon, and give `add_to_variable = { GER_op_income = 1 }` to **no more than seven** reachable army focuses.
+4. By hand: set `GER_op_points = 20` and `GER_op_income = 0` in the history file, define the idea `GER_op_fronts_idea` with an icon, and give `add_to_variable = { GER_op_income = 1 }` to **no more than seven** army focuses, all on parts of the tree that every path reaches.
 
 Tested with Japan (the output is identical to the files in the mod) and with a throwaway German map of 18 regions beside it. The German one was only checked as files, and it is not in the mod.
 
@@ -115,8 +141,8 @@ Tested with Japan (the output is identical to the files in the mod) and with a t
 
 | Stake | Nothing | Prizes | Average |
 |---|---|---|---|
-| 50 | 45% | 1 (35%), 2 (15%), 4 (5%) | 0.85 |
-| 100 | 40% | 2 (30%), 3 (20%), 6 (10%) | 1.8 |
+| 50 | 60% | 1 (30%), 2 (10%) | 0.5 |
+| 100 | 50% | 1 (25%), 2 (18%), 3 (7%) | 0.82 |
 
 Files: `gpt_lottery_decisions.txt`, `gpt_lottery_effects.txt`, `gpt_lottery_events.txt`.
 
@@ -133,6 +159,7 @@ USA and Japan only. It shows who holds the islands. Germany and the Soviets do n
 - Croatia, Italy and other Axis members depend on the shared branch and on German focuses. Check them after any change.
 
 **Suggestions, not yet approved by the owner:**
+- *Paths:* what kind of army (armour, infantry, air support), which front comes first, what the factories build.
 - *Balance:* the General Staff against the Führer's headquarters. The Army side gives planning and organisation. The other side gives political power, war support and factory output, and costs officers and planning.
 - *Screen:* the daily situation conference, with real arguments such as Kiev or Moscow in August 1941.
 - *War Room:* the East, region by region: Minsk, Smolensk, Kiev, Kharkov, Rostov, Stalingrad and so on. France and the Balkans could come first.
@@ -146,6 +173,7 @@ USA and Japan only. It shows who holds the islands. Germany and the Soviets do n
 - Some focuses **take** stability, and the purges use it. Check whether the Soviets really sit at 100% before removing every stability reward. This may be the one nation where it matters.
 
 **Suggestions, not yet approved by the owner:**
+- *Paths:* deep battle or defence in depth, where the factories go, how much Lend-Lease to rely on.
 - *Balance:* the Party against the Red Army. Unit commissars lost their equal command in 1940, got it back in July 1941 and lost it again in October 1942. The Party side gives political power, war support and recruitment. The Army side gives planning, organisation and cheaper doctrine.
 - *Screen:* a Stavka session: divide tanks, guns and trains between fronts.
 - *War Room:* the same eastern regions as Germany, taken back from the other side. Defensive operations would suit 1941 and would be new work.
@@ -175,7 +203,6 @@ USA and Japan only. It shows who holds the islands. Germany and the Soviets do n
 
 - Should the USA's baseball game go, now that literal games are out?
 - The USA tree still has three stability rewards. Replace them too?
-- Are the lottery prices right for multiplayer?
 - Push `italy-rework` to GitHub after the test campaign loads?
 - May event pictures from other mods be used?
 - Has the crash on campaign start been confirmed as fixed?

@@ -1,0 +1,304 @@
+# Orders that belong to one path only.
+JAP_route_orders = {
+	JAP_order_night_march = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = {
+			has_completed_focus = JAP_rely_on_supremacy_of_the_will
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = JAP_order_night_march_idea
+				days = 45
+			}
+		}
+	}
+	JAP_order_tank_school = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = {
+			has_completed_focus = JAP_reform_the_army
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = JAP_order_tank_school_idea
+				days = 45
+			}
+		}
+	}
+	JAP_order_fire_plan = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = {
+			has_completed_focus = JAP_way_guns
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = JAP_order_fire_plan_idea
+				days = 45
+			}
+		}
+	}
+	JAP_order_through_the_swamp = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = {
+			has_completed_focus = JAP_way_jungle
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = JAP_order_through_the_swamp_idea
+				days = 45
+			}
+		}
+	}
+	JAP_order_sortie_at_dawn = {
+		icon = generic_naval
+		cost = 25
+		visible = {
+			has_completed_focus = JAP_focus_on_aircraft_carriers
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = JAP_order_sortie_at_dawn_idea
+				days = 60
+			}
+		}
+	}
+	JAP_order_z_flag = {
+		icon = generic_naval
+		cost = 25
+		visible = {
+			has_completed_focus = JAP_sea_battleship_initiative
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = JAP_order_z_flag_idea
+				days = 45
+			}
+		}
+	}
+	JAP_order_rat_transportation = {
+		icon = generic_naval
+		cost = 25
+		visible = {
+			has_completed_focus = JAP_balanced_naval_approach
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = JAP_order_rat_transportation_idea
+				days = 60
+			}
+		}
+	}
+	JAP_order_tonnage_war = {
+		icon = generic_naval
+		cost = 25
+		visible = {
+			has_completed_focus = JAP_way_silent
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = JAP_order_tonnage_war_idea
+				days = 60
+			}
+		}
+	}
+	JAP_word_mitsui = {
+		icon = generic_factory
+		cost = 75
+		visible = {
+			has_completed_focus = JAP_approach_mitsui
+		}
+		available = {
+			any_core_state = {
+				is_fully_controlled_by = ROOT
+				industrial_complex < 15
+			}
+		}
+		days_re_enable = 180
+		fire_only_once = no
+		ai_will_do = {
+			factor = 4
+		}
+		complete_effect = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					industrial_complex < 15
+					NOT = {
+						has_state_category = small_island
+						has_state_category = tiny_island
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	JAP_word_mitsubishi = {
+		icon = generic_naval
+		cost = 75
+		visible = {
+			has_completed_focus = JAP_approach_mitsubishi
+		}
+		available = {
+			any_core_state = {
+				is_fully_controlled_by = ROOT
+				dockyard < 15
+			}
+		}
+		days_re_enable = 180
+		fire_only_once = no
+		ai_will_do = {
+			factor = 4
+		}
+		complete_effect = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					dockyard < 15
+					is_coastal = yes
+					NOT = {
+						has_state_category = small_island
+						has_state_category = tiny_island
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	JAP_word_sumitomo = {
+		icon = generic_factory
+		cost = 75
+		visible = {
+			has_completed_focus = JAP_approach_sumitomo
+		}
+		available = {
+			any_core_state = {
+				is_fully_controlled_by = ROOT
+				arms_factory < 15
+			}
+		}
+		days_re_enable = 180
+		fire_only_once = no
+		ai_will_do = {
+			factor = 4
+		}
+		complete_effect = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					arms_factory < 15
+					NOT = {
+						has_state_category = small_island
+						has_state_category = tiny_island
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	JAP_word_yasuda = {
+		icon = generic_consumer_goods
+		cost = 0
+		visible = {
+			has_completed_focus = JAP_approach_yasuda
+		}
+		available = {
+			NOT = {
+				has_idea = JAP_yasuda_loan_idea
+			}
+		}
+		days_re_enable = 240
+		fire_only_once = no
+		ai_will_do = {
+			factor = 3
+		}
+		complete_effect = {
+			add_political_power = 120
+			add_timed_idea = {
+				idea = JAP_yasuda_loan_idea
+				days = 180
+			}
+		}
+	}
+}

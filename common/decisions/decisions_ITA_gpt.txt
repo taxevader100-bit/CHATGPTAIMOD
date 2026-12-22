@@ -688,3 +688,649 @@ ITA_crown_decima_category = {
 		}
 	}
 }
+
+ITA_routes_category = {
+	ITA_route_call_up = {
+		icon = generic_army_support
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_eight_million_bayonets
+		}
+		available = {
+			has_manpower > 25000
+			NOT = {
+				check_variable = {
+					ITA_route_call_ups > 3
+				}
+			}
+		}
+		cost = 50
+		days_remove = 60
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			add_to_variable = {
+				ITA_route_call_ups = 1
+			}
+		}
+		remove_effect = {
+			ITA_route_spawn_line = yes
+			ITA_route_spawn_line = yes
+		}
+	}
+	ITA_route_spearhead = {
+		icon = generic_tank
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_the_ram
+		}
+		available = {
+			has_war = yes
+			has_fuel > 5000
+		}
+		cost = 25
+		days_remove = 45
+		days_re_enable = 75
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		modifier = {
+			army_armor_attack_factor = 0.10
+			motorized_attack_factor = 0.10
+			army_speed_factor = 0.10
+		}
+		complete_effect = {
+			add_fuel = -5000
+		}
+	}
+	ITA_route_new_alpini = {
+		icon = generic_military
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_folgore
+		}
+		available = {
+			NOT = {
+				check_variable = {
+					ITA_route_alpini > 3
+				}
+			}
+		}
+		cost = 50
+		days_remove = 90
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			add_to_variable = {
+				ITA_route_alpini = 1
+			}
+		}
+		remove_effect = {
+			ITA_route_spawn_alpini = yes
+		}
+	}
+	ITA_route_steam = {
+		icon = generic_naval
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_rn_roma
+		}
+		available = {
+			has_war = yes
+			has_fuel > 8000
+		}
+		cost = 50
+		days_remove = 45
+		days_re_enable = 90
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		modifier = {
+			navy_capital_ship_attack_factor = 0.10
+			naval_coordination = 0.10
+			naval_speed_factor = 0.05
+		}
+		complete_effect = {
+			add_fuel = -8000
+		}
+	}
+	ITA_route_patrol = {
+		icon = generic_naval
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_betasom
+		}
+		available = {
+			has_war_with = ENG
+		}
+		cost = 50
+		days_remove = 60
+		days_re_enable = 75
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		modifier = {
+			convoy_raiding_efficiency_factor = 0.10
+			navy_submarine_attack_factor = 0.10
+			navy_max_range_factor = 0.10
+		}
+	}
+	ITA_route_grand_harbour = {
+		icon = generic_operation
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_memento_audere_semper
+		}
+		available = {
+			has_war = yes
+			116 = {
+				controller = {
+					has_war_with = ITA
+				}
+			}
+		}
+		cost = 50
+		days_remove = 10
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		remove_effect = {
+			116 = {
+				damage_building = {
+					type = naval_base
+					damage = 4
+				}
+				damage_building = {
+					type = air_base
+					damage = 2
+				}
+			}
+			navy_experience = 10
+		}
+	}
+	ITA_route_olterra = {
+		icon = generic_operation
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_memento_audere_semper
+		}
+		available = {
+			has_war = yes
+			118 = {
+				controller = {
+					has_war_with = ITA
+				}
+			}
+		}
+		cost = 50
+		days_remove = 10
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		remove_effect = {
+			118 = {
+				damage_building = {
+					type = naval_base
+					damage = 5
+				}
+			}
+			navy_experience = 10
+		}
+	}
+	ITA_route_night_bombers = {
+		icon = generic_air
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_the_piaggio_108
+		}
+		available = {
+			has_war = yes
+		}
+		cost = 50
+		days_remove = 60
+		days_re_enable = 75
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		modifier = {
+			air_strategic_bomber_bombing_factor = 0.15
+			air_night_penalty = -0.10
+		}
+	}
+	ITA_route_scramble = {
+		icon = generic_air
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_an_engine_from_stuttgart
+		}
+		available = {
+			has_war = yes
+		}
+		cost = 50
+		days_remove = 60
+		days_re_enable = 75
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		modifier = {
+			air_intercept_efficiency = 0.10
+			air_superiority_efficiency = 0.10
+			air_mission_efficiency = 0.05
+		}
+	}
+	ITA_route_torpedo_hour = {
+		icon = generic_air
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_buscaglia_wing
+		}
+		available = {
+			has_war = yes
+		}
+		cost = 50
+		days_remove = 45
+		days_re_enable = 75
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		modifier = {
+			naval_strike_attack_factor = 0.10
+			naval_strike_targetting_factor = 0.10
+			naval_strike_agility_factor = 0.05
+		}
+	}
+	ITA_route_desert = {
+		icon = generic_operation
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_giarabub
+		}
+		available = {
+			has_war_with = ENG
+		}
+		cost = 50
+		days_remove = 60
+		days_re_enable = 75
+		fire_only_once = no
+		ai_will_do = {
+			factor = 40
+		}
+		modifier = {
+			supply_consumption_factor = -0.05
+		}
+		complete_effect = {
+			ITA_route_op_desert = yes
+		}
+	}
+	ITA_route_islands = {
+		icon = generic_naval
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_malta_delenda_est
+		}
+		available = {
+			has_war_with = ENG
+		}
+		cost = 50
+		days_remove = 60
+		days_re_enable = 75
+		fire_only_once = no
+		ai_will_do = {
+			factor = 40
+		}
+		modifier = {
+			amphibious_invasion = 0.10
+			invasion_preparation = -0.10
+			naval_strike_attack_factor = 0.05
+		}
+		complete_effect = {
+			ITA_route_op_islands = yes
+		}
+	}
+	ITA_route_balkans = {
+		icon = generic_operation
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_hill_731
+		}
+		available = {
+			has_war = yes
+		}
+		cost = 50
+		days_remove = 60
+		days_re_enable = 75
+		fire_only_once = no
+		ai_will_do = {
+			factor = 40
+		}
+		modifier = {
+			supply_consumption_factor = -0.05
+		}
+		complete_effect = {
+			ITA_route_op_balkans = yes
+		}
+	}
+	ITA_route_new_mine = {
+		icon = generic_construction
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_the_mine_at_cogne
+		}
+		available = {
+			NOT = {
+				check_variable = {
+					ITA_route_mines > 2
+				}
+			}
+		}
+		cost = 75
+		days_remove = 90
+		days_re_enable = 30
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			add_to_variable = {
+				ITA_route_mines = 1
+			}
+		}
+		remove_effect = {
+			add_resource = {
+				type = steel
+				amount = 8
+				state = 114
+			}
+			add_resource = {
+				type = coal
+				amount = 8
+				state = 114
+			}
+		}
+	}
+	ITA_route_thirteenth_month = {
+		icon = generic_civil_support
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_two_hundred_grams
+		}
+		cost = 50
+		days_remove = 90
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		modifier = {
+			production_speed_buildings_factor = 0.10
+			consumer_goods_factor = -0.05
+		}
+	}
+	ITA_route_new_settlers = {
+		icon = generic_form_nation
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_villaggio_crispi
+		}
+		available = {
+			450 = {
+				is_fully_controlled_by = ROOT
+			}
+			NOT = {
+				check_variable = {
+					ITA_route_settlers > 2
+				}
+			}
+		}
+		cost = 75
+		days_remove = 60
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			add_to_variable = {
+				ITA_route_settlers = 1
+			}
+		}
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					OR = {
+						state = 448
+						state = 450
+						state = 451
+						state = 661
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_manpower = 5000
+		}
+	}
+	ITA_route_new_libyans = {
+		icon = generic_cavalry
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_radio_bari
+		}
+		available = {
+			448 = {
+				is_fully_controlled_by = ROOT
+			}
+			NOT = {
+				check_variable = {
+					ITA_route_libyans > 2
+				}
+			}
+		}
+		cost = 50
+		days_remove = 90
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			add_to_variable = {
+				ITA_route_libyans = 1
+			}
+		}
+		remove_effect = {
+			ITA_route_spawn_libyans = yes
+		}
+	}
+	ITA_route_saturday = {
+		icon = generic_nationalism
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_abolish_the_handshake
+		}
+		cost = 25
+		days_remove = 30
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 10
+		}
+		remove_effect = {
+			army_experience = 10
+			add_manpower = 5000
+		}
+	}
+	ITA_route_evening_shift = {
+		icon = generic_factory
+		allowed = {
+			original_tag = ITA
+		}
+		visible = {
+			has_completed_focus = ITA_saga_the_after_work_club
+		}
+		cost = 25
+		days_remove = 60
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 10
+		}
+		modifier = {
+			production_factory_efficiency_gain_factor = 0.10
+		}
+	}
+	ITA_route_quota_a = {
+		icon = generic_train
+		allowed = {
+			original_tag = ITA
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 1999
+			}
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = {
+					country_exists = GER
+				}
+				has_war_with = GER
+			}
+		}
+		selectable_mission = yes
+		days_mission_timeout = 120
+		is_good = no
+		fire_only_once = no
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 2000
+				target = GER
+			}
+			add_timed_idea = {
+				idea = ITA_route_quota_paid
+				days = 120
+			}
+			activate_mission = ITA_route_quota_b
+		}
+		timeout_effect = {
+			add_political_power = -50
+			add_timed_idea = {
+				idea = ITA_route_quota_missed
+				days = 120
+			}
+			activate_mission = ITA_route_quota_b
+		}
+	}
+	ITA_route_quota_b = {
+		icon = generic_train
+		allowed = {
+			original_tag = ITA
+		}
+		activation = {
+			always = no
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 1999
+			}
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = {
+					country_exists = GER
+				}
+				has_war_with = GER
+			}
+		}
+		selectable_mission = yes
+		days_mission_timeout = 120
+		is_good = no
+		fire_only_once = no
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 2000
+				target = GER
+			}
+			add_timed_idea = {
+				idea = ITA_route_quota_paid
+				days = 120
+			}
+			activate_mission = ITA_route_quota_a
+		}
+		timeout_effect = {
+			add_political_power = -50
+			add_timed_idea = {
+				idea = ITA_route_quota_missed
+				days = 120
+			}
+			activate_mission = ITA_route_quota_a
+		}
+	}
+}

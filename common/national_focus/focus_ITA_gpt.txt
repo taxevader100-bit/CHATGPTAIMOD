@@ -76,15 +76,15 @@ focus_tree = {
 		x = 5
 		y = 0
 		cost = 5
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-			FOCUS_FILTER_WAR_SUPPORT
-		}
 		bypass = {
 			OR = {
 				has_country_flag = ITA_defeat_in_ethiopia_flag
 				ITA_has_peaced_out_eth_on_startup = yes
 			}
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_WAR_SUPPORT
 		}
 		ai_will_do = {
 			factor = 200
@@ -176,6 +176,9 @@ focus_tree = {
 		prerequisite = {
 			focus = ITA_saga_the_light_in_the_window
 		}
+		available = {
+			has_completed_focus = ITA_towards_a_greater_italy
+		}
 		search_filters = {
 			FOCUS_FILTER_BALANCE_OF_POWER
 			FOCUS_FILTER_WAR_SUPPORT
@@ -184,9 +187,6 @@ focus_tree = {
 		}
 		ai_will_do = {
 			factor = 15
-		}
-		available = {
-			has_completed_focus = ITA_towards_a_greater_italy
 		}
 		completion_reward = {
 			ITA_duce_medium = yes
@@ -277,6 +277,7 @@ focus_tree = {
 			country_event = {
 				id = ita_saga.40
 			}
+			custom_effect_tooltip = ITA_route_saturday_tt
 		}
 	}
 
@@ -304,6 +305,7 @@ focus_tree = {
 				days = 365
 			}
 			add_war_support = -0.05
+			custom_effect_tooltip = ITA_route_evening_tt
 		}
 	}
 
@@ -474,6 +476,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
 		}
+		ai_will_do = {
+			factor = 15
+		}
 		completion_reward = {
 			army_experience = 25
 			add_to_variable = {
@@ -491,6 +496,12 @@ focus_tree = {
 		cost = 3
 		prerequisite = {
 			focus = ITA_spreading_the_eagles_wings
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_to_variable = {
@@ -903,9 +914,6 @@ focus_tree = {
 		prerequisite = {
 			focus = ITA_saga_cinecitta
 		}
-		mutually_exclusive = {
-			focus = ITA_saga_white_telephones
-		}
 		search_filters = {
 			FOCUS_FILTER_WAR_SUPPORT
 		}
@@ -929,9 +937,6 @@ focus_tree = {
 		cost = 3
 		prerequisite = {
 			focus = ITA_saga_cinecitta
-		}
-		mutually_exclusive = {
-			focus = ITA_saga_scipio_africanus
 		}
 		search_filters = {
 			FOCUS_FILTER_POLITICAL
@@ -1206,6 +1211,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
 		}
+		ai_will_do = {
+			factor = 15
+		}
 		completion_reward = {
 			add_to_variable = {
 				ITA_iri_production_speed_arms_factory_factor = 0.075
@@ -1240,6 +1248,9 @@ focus_tree = {
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_to_variable = {
@@ -1729,6 +1740,9 @@ focus_tree = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_RESEARCH
 		}
+		ai_will_do = {
+			factor = 15
+		}
 		completion_reward = {
 			add_tech_bonus = {
 				name = ITA_railway_innovations
@@ -1802,6 +1816,9 @@ focus_tree = {
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			if = {
@@ -1896,81 +1913,6 @@ focus_tree = {
 				uses = 2
 				category = industry
 				category = electronics
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_saga_autarchia
-		icon = GFX_goal_saga_ITA_saga_autarchia
-		x = 32
-		y = 5
-		cost = 4
-		prerequisite = {
-			focus = ITA_new_industrialization_program
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_ideas = ITA_saga_autarchia_idea
-			country_event = {
-				id = ita_saga.22
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_saga_topolino
-		icon = GFX_goal_saga_ITA_saga_topolino
-		x = 34
-		y = 5
-		cost = 3
-		prerequisite = {
-			focus = ITA_new_industrialization_program
-		}
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-		}
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_tech_bonus = {
-				name = ITA_saga_topolino
-				bonus = 0.5
-				uses = 1
-				category = motorized_equipment
-			}
-			country_event = {
-				id = ita_saga.45
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_saga_carbonia
-		icon = GFX_goal_saga_ITA_saga_carbonia
-		x = 32
-		y = 6
-		cost = 3
-		prerequisite = {
-			focus = ITA_saga_autarchia
-		}
-		search_filters = {
-			FOCUS_FILTER_INDUSTRY
-		}
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_resource = {
-				type = coal
-				amount = 8
-				state = 114
 			}
 		}
 	}
@@ -2111,6 +2053,9 @@ focus_tree = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_RESEARCH
 		}
+		ai_will_do = {
+			factor = 15
+		}
 		completion_reward = {
 			if = {
 				limit = {
@@ -2179,6 +2124,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			159 = {
@@ -2315,13 +2263,28 @@ focus_tree = {
 				ITA_military_industry_dm_line_change_production_efficiency_factor = 0.2
 			}
 			add_to_variable = {
-				ITA_military_industry_dm_production_factory_start_efficiency_factor = -0.04
+				ITA_iri_consumer_goods_factor = 0.05
 			}
-			custom_effect_tooltip = ITA_increase_production_military_industry_tt
-			add_to_variable = {
-				ITA_iri_consumer_goods_factor = 0.01
+			custom_effect_tooltip = ITA_route_mirafiori_tt
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				prioritize = {
+					158
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
 			}
-			custom_effect_tooltip = ITA_ricostruzione_industriale_cg_penalty_tt
 			country_event = {
 				id = ita_saga.21
 			}
@@ -2351,19 +2314,18 @@ focus_tree = {
 				ITA_military_industry_dm_industrial_capacity_factory = 0.05
 			}
 			add_to_variable = {
-				ITA_military_industry_dm_production_factory_start_efficiency_factor = 0.1
+				ITA_military_industry_dm_production_factory_start_efficiency_factor = 0.15
 			}
 			add_to_variable = {
-				ITA_military_industry_dm_production_factory_efficiency_gain_factor = 0.1
+				ITA_military_industry_dm_production_factory_efficiency_gain_factor = 0.15
 			}
 			add_to_variable = {
 				ITA_military_industry_dm_line_change_production_efficiency_factor = -0.2
 			}
-			custom_effect_tooltip = ITA_keep_specialization_military_industry_tt
 			add_to_variable = {
-				ITA_iri_consumer_goods_factor = 0.01
+				ITA_military_industry_dm_equipment_upgrade_xp_cost = -0.15
 			}
-			custom_effect_tooltip = ITA_ricostruzione_industriale_cg_penalty_tt
+			custom_effect_tooltip = ITA_route_craft_tt
 		}
 	}
 
@@ -2397,6 +2359,413 @@ focus_tree = {
 				category = jet_technology
 				category = rocketry
 			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_autarchia
+		icon = GFX_goal_saga_ITA_saga_autarchia
+		x = 30
+		y = 5
+		cost = 4
+		prerequisite = {
+			focus = ITA_new_industrialization_program
+		}
+		mutually_exclusive = {
+			focus = ITA_saga_doctor_clodius
+			focus = ITA_saga_topolino
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = {
+			factor = 60
+		}
+		completion_reward = {
+			custom_effect_tooltip = ITA_route_autarky_tt
+			add_ideas = ITA_route_autarky_1
+			country_event = {
+				id = ita_saga.22
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_carbonia
+		icon = GFX_goal_saga_ITA_saga_carbonia
+		x = 30
+		y = 6
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_autarchia
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			add_resource = {
+				type = coal
+				amount = 8
+				state = 114
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_autarky_1
+				add_idea = ITA_route_autarky_2
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_mine_at_cogne
+		icon = GFX_goal_saga_ITA_saga_the_mine_at_cogne
+		x = 30
+		y = 7
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_carbonia
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_resource = {
+				type = steel
+				amount = 16
+				state = 158
+			}
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				prioritize = {
+					158
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_autarky_2
+				add_idea = ITA_route_autarky_3
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_doctor_clodius
+		icon = GFX_goal_saga_ITA_saga_doctor_clodius
+		x = 33
+		y = 5
+		cost = 4
+		prerequisite = {
+			focus = ITA_new_industrialization_program
+		}
+		mutually_exclusive = {
+			focus = ITA_saga_autarchia
+			focus = ITA_saga_topolino
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = ITA_route_orders_tt
+			add_ideas = ITA_route_orders_1
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				prioritize = {
+					159
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = ITA_saga_doctor_clodius
+				bonus = 0.5
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_coal_over_the_brenner
+		icon = GFX_goal_saga_ITA_saga_coal_over_the_brenner
+		x = 33
+		y = 6
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_doctor_clodius
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_resource = {
+				type = coal
+				amount = 20
+				state = 159
+			}
+			add_resource = {
+				type = steel
+				amount = 12
+				state = 161
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_orders_1
+				add_idea = ITA_route_orders_2
+			}
+			activate_mission = ITA_route_quota_a
+			country_event = {
+				id = ita_saga.51
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_workers_for_the_reich
+		icon = GFX_goal_saga_ITA_saga_workers_for_the_reich
+		x = 33
+		y = 7
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_coal_over_the_brenner
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_manpower = -60000
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				prioritize = {
+					161
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 400
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_orders_2
+				add_idea = ITA_route_orders_3
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_topolino
+		icon = GFX_goal_saga_ITA_saga_topolino
+		x = 36
+		y = 5
+		cost = 3
+		prerequisite = {
+			focus = ITA_new_industrialization_program
+		}
+		mutually_exclusive = {
+			focus = ITA_saga_autarchia
+			focus = ITA_saga_doctor_clodius
+		}
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = ITA_route_home_tt
+			add_ideas = ITA_route_home_1
+			add_tech_bonus = {
+				name = ITA_saga_topolino
+				bonus = 0.5
+				uses = 1
+				category = motorized_equipment
+			}
+			country_event = {
+				id = ita_saga.45
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_moka_pot
+		icon = GFX_goal_saga_ITA_saga_the_moka_pot
+		x = 36
+		y = 6
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_topolino
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_home_1
+				add_idea = ITA_route_home_2
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_two_hundred_grams
+		icon = GFX_goal_saga_ITA_saga_two_hundred_grams
+		x = 36
+		y = 7
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_the_moka_pot
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_political_power = 75
+			swap_ideas = {
+				remove_idea = ITA_route_home_2
+				add_idea = ITA_route_home_3
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_ready_by_october
+		icon = GFX_goal_saga_ITA_saga_ready_by_october
+		x = 33
+		y = 8
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_the_mine_at_cogne
+			focus = ITA_saga_workers_for_the_reich
+			focus = ITA_saga_two_hundred_grams
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_to_variable = {
+				ITA_military_industry_dm_factory_max_efficiency_factor = 0.05
+			}
+			custom_effect_tooltip = ITA_route_ready_tt
 		}
 	}
 
@@ -2563,36 +2932,9 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_saga_protector_of_islam
-		icon = GFX_goal_saga_ITA_saga_protector_of_islam
-		x = 17
-		y = 9
-		cost = 3
-		prerequisite = {
-			focus = ITA_the_fourth_shore
-		}
-		mutually_exclusive = {
-			focus = ITA_saga_arch_of_the_philaeni
-		}
-		search_filters = {
-			FOCUS_FILTER_POLITICAL
-		}
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_ideas = ITA_saga_protector_of_islam_idea
-			add_political_power = -50
-			country_event = {
-				id = ita_saga.46
-			}
-		}
-	}
-
-	focus = {
 		id = ITA_saga_arch_of_the_philaeni
 		icon = GFX_goal_saga_ITA_saga_arch_of_the_philaeni
-		x = 19
+		x = 17
 		y = 9
 		cost = 3
 		prerequisite = {
@@ -2605,10 +2947,11 @@ focus_tree = {
 			FOCUS_FILTER_WAR_SUPPORT
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 60
 		}
 		completion_reward = {
-			add_war_support = 0.05
+			custom_effect_tooltip = ITA_route_settlers_tt
+			add_political_power = -50
 			450 = {
 				if = {
 					limit = {
@@ -2621,7 +2964,186 @@ focus_tree = {
 					}
 				}
 			}
+			add_ideas = ITA_route_settlers_1
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_nineteenth_region
+		icon = GFX_goal_saga_ITA_saga_the_nineteenth_region
+		x = 17
+		y = 10
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_arch_of_the_philaeni
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			448 = {
+				if = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			450 = {
+				if = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_manpower = 20000
+			swap_ideas = {
+				remove_idea = ITA_route_settlers_1
+				add_idea = ITA_route_settlers_2
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_villaggio_crispi
+		icon = GFX_goal_saga_ITA_saga_villaggio_crispi
+		x = 17
+		y = 11
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_the_nineteenth_region
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			451 = {
+				if = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			448 = {
+				if = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_settlers_2
+				add_idea = ITA_route_settlers_3
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_protector_of_islam
+		icon = GFX_goal_saga_ITA_saga_protector_of_islam
+		x = 19
+		y = 9
+		cost = 3
+		prerequisite = {
+			focus = ITA_the_fourth_shore
+		}
+		mutually_exclusive = {
+			focus = ITA_saga_arch_of_the_philaeni
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = ITA_route_allies_tt
 			add_political_power = -50
+			add_ideas = ITA_route_allies_1
+			country_event = {
+				id = ita_saga.46
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_savari_and_spahis
+		icon = GFX_goal_saga_ITA_saga_savari_and_spahis
+		x = 19
+		y = 10
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_protector_of_islam
+		}
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			ITA_route_spawn_libyans = yes
+			ITA_route_spawn_libyans = yes
+			swap_ideas = {
+				remove_idea = ITA_route_allies_1
+				add_idea = ITA_route_allies_2
+			}
+			country_event = {
+				id = ita_saga.53
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_radio_bari
+		icon = GFX_goal_saga_ITA_saga_radio_bari
+		x = 19
+		y = 11
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_savari_and_spahis
+		}
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			ITA_route_spawn_libyans = yes
+			swap_ideas = {
+				remove_idea = ITA_route_allies_2
+				add_idea = ITA_route_allies_3
+			}
 		}
 	}
 
@@ -2629,11 +3151,11 @@ focus_tree = {
 		id = ITA_fortress_libya
 		icon = GFX_goal_saga_ITA_fortress_libya
 		x = 18
-		y = 10
+		y = 12
 		cost = 4
 		prerequisite = {
-			focus = ITA_saga_protector_of_islam
-			focus = ITA_saga_arch_of_the_philaeni
+			focus = ITA_saga_villaggio_crispi
+			focus = ITA_saga_radio_bari
 		}
 		available = {
 			has_idea = ITA_libya_stands
@@ -2816,12 +3338,12 @@ focus_tree = {
 				controls_state = 662
 			}
 		}
-		available_if_capitulated = yes
 		bypass = {
 			662 = {
 				has_state_flag = sirte_oil_developed
 			}
 		}
+		available_if_capitulated = yes
 		search_filters = {
 			FOCUS_FILTER_POLITICAL
 		}
@@ -3033,9 +3555,12 @@ focus_tree = {
 			}
 			date > 1942.2.1
 		}
-		continue_if_invalid = no
-		cancel_if_invalid = no
 		available_if_capitulated = yes
+		cancel_if_invalid = no
+		continue_if_invalid = no
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
 		ai_will_do = {
 			factor = 1
 		}
@@ -3082,9 +3607,12 @@ focus_tree = {
 			}
 			date > 1942.1.1
 		}
-		continue_if_invalid = no
-		cancel_if_invalid = no
 		available_if_capitulated = yes
+		cancel_if_invalid = no
+		continue_if_invalid = no
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
 		ai_will_do = {
 			factor = 1
 		}
@@ -3159,9 +3687,12 @@ focus_tree = {
 			}
 			date > 1942.3.1
 		}
-		continue_if_invalid = no
-		cancel_if_invalid = no
 		available_if_capitulated = yes
+		cancel_if_invalid = no
+		continue_if_invalid = no
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
 		ai_will_do = {
 			factor = 1
 		}
@@ -3207,9 +3738,12 @@ focus_tree = {
 			}
 			date > 1942.5.1
 		}
-		continue_if_invalid = no
-		cancel_if_invalid = no
 		available_if_capitulated = yes
+		cancel_if_invalid = no
+		continue_if_invalid = no
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
 		ai_will_do = {
 			factor = 1
 		}
@@ -3256,9 +3790,12 @@ focus_tree = {
 				}
 			}
 		}
-		continue_if_invalid = no
-		cancel_if_invalid = no
 		available_if_capitulated = yes
+		cancel_if_invalid = no
+		continue_if_invalid = no
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
 		ai_will_do = {
 			factor = 1
 		}
@@ -3333,9 +3870,12 @@ focus_tree = {
 			}
 			date > 1942.6.1
 		}
-		continue_if_invalid = no
-		cancel_if_invalid = no
 		available_if_capitulated = yes
+		cancel_if_invalid = no
+		continue_if_invalid = no
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
 		ai_will_do = {
 			factor = 1
 		}
@@ -3361,11 +3901,14 @@ focus_tree = {
 		x = 54
 		y = 0
 		cost = 5
-		ai_will_do = {
-			factor = 60
-		}
 		available = {
 			has_completed_focus = ITA_triumph_in_africa_bba
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 60
 		}
 		completion_reward = {
 			add_state_claim = 102
@@ -3471,6 +4014,9 @@ focus_tree = {
 			FOCUS_FILTER_BALANCE_OF_POWER
 			FOCUS_FILTER_POLITICAL
 		}
+		ai_will_do = {
+			factor = 15
+		}
 		completion_reward = {
 			ITA_crown_small = yes
 			every_owned_state = {
@@ -3545,6 +4091,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_MANPOWER
 		}
+		ai_will_do = {
+			factor = 15
+		}
 		completion_reward = {
 			if = {
 				limit = {
@@ -3601,6 +4150,9 @@ focus_tree = {
 			GER = {
 				has_completed_focus = GER_anschluss
 			}
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
 		}
 		ai_will_do = {
 			factor = 60
@@ -3679,6 +4231,9 @@ focus_tree = {
 		available = {
 			has_country_flag = ITA_yugoslavia_fallen
 		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
 		ai_will_do = {
 			factor = 15
 		}
@@ -3727,13 +4282,14 @@ focus_tree = {
 				prioritize = {
 					736
 				}
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
+			add_manpower = 15000
 			add_political_power = -50
 		}
 	}
@@ -3780,6 +4336,9 @@ focus_tree = {
 				is_controlled_by = GER
 			}
 		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
 		ai_will_do = {
 			factor = 15
 		}
@@ -3806,6 +4365,9 @@ focus_tree = {
 		prerequisite = {
 			focus = ITA_bend_the_bars
 		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
 		ai_will_do = {
 			factor = 15
 		}
@@ -3825,6 +4387,9 @@ focus_tree = {
 		cost = 4
 		prerequisite = {
 			focus = ITA_bend_the_bars
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
 		}
 		ai_will_do = {
 			factor = 15
@@ -4019,7 +4584,7 @@ focus_tree = {
 		id = ITA_saga_the_hour_of_destiny
 		icon = GFX_goal_saga_ITA_saga_the_hour_of_destiny
 		x = 37
-		y = 9
+		y = 10
 		cost = 2
 		available = {
 			has_completed_focus = ITA_pact_of_steel
@@ -4047,7 +4612,7 @@ focus_tree = {
 		id = ITA_mare_nostrum_bba
 		icon = GFX_goal_saga_ITA_mare_nostrum_bba
 		x = 31
-		y = 10
+		y = 11
 		cost = 1
 		prerequisite = {
 			focus = ITA_saga_the_hour_of_destiny
@@ -4109,10 +4674,13 @@ focus_tree = {
 		id = ITA_new_roman_citizens
 		icon = GFX_goal_saga_ITA_new_roman_citizens
 		x = 30
-		y = 11
+		y = 12
 		cost = 5
 		prerequisite = {
 			focus = ITA_mare_nostrum_bba
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
 		}
 		ai_will_do = {
 			factor = 15
@@ -4133,13 +4701,16 @@ focus_tree = {
 		id = ITA_the_italian_legions
 		icon = GFX_goal_saga_ITA_the_italian_legions
 		x = 32
-		y = 11
+		y = 12
 		cost = 4
 		prerequisite = {
 			focus = ITA_mare_nostrum_bba
 		}
 		search_filters = {
 			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			custom_effect_tooltip = ITA_the_italian_legions_re_tt
@@ -4156,119 +4727,13 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_all_roads_lead_to_rome
-		icon = GFX_goal_saga_ITA_all_roads_lead_to_rome
-		x = 32
-		y = 12
-		cost = 3
-		prerequisite = {
-			focus = ITA_the_italian_legions
-		}
-		available = {
-			has_full_control_of_state = 2
-		}
-		search_filters = {
-			FOCUS_FILTER_INDUSTRY
-		}
-		completion_reward = {
-			custom_effect_tooltip = ITA_all_roads_lead_to_rome_iri_tt
-			add_to_variable = {
-				ITA_iri_production_speed_infrastructure_factor = 0.1
-			}
-			custom_effect_tooltip = ITA_all_roads_lead_to_rome_re_tt
-			add_to_variable = {
-				ITA_re_supply_node_range = 0.1
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_modern_musculus
-		icon = GFX_goal_saga_ITA_modern_musculus
+		id = ITA_caligulas_pride
+		icon = GFX_goal_saga_ITA_caligulas_pride
 		x = 30
 		y = 13
 		cost = 5
 		prerequisite = {
-			focus = ITA_all_roads_lead_to_rome
-		}
-		available = {
-			if = {
-				limit = {
-					has_dlc = "No Step Back"
-				}
-				has_tech = super_heavy_tank_chassis
-			}
-		}
-		search_filters = {
-			FOCUS_FILTER_INDUSTRY
-		}
-		ai_will_do = {
-			factor = 15
-		}
-		completion_reward = {
-			random_core_state = {
-				limit = {
-					is_fully_controlled_by = ROOT
-					free_building_slots = {
-						building = arms_factory
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_prepare_defense
-		icon = GFX_goal_saga_ITA_prepare_defense
-		x = 32
-		y = 13
-		cost = 2
-		prerequisite = {
-			focus = ITA_all_roads_lead_to_rome
-		}
-		available = {
-			has_full_control_of_state = 2
-		}
-		search_filters = {
-			FOCUS_FILTER_INDUSTRY
-		}
-		ai_will_do = {
-			factor = 15
-		}
-		completion_reward = {
-			857 = {
-				add_building_construction = {
-					type = bunker
-					level = 8
-					province = 10947
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker
-					level = 6
-					province = 7143
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_caligulas_pride
-		icon = GFX_goal_saga_ITA_caligulas_pride
-		x = 34
-		y = 13
-		cost = 5
-		prerequisite = {
-			focus = ITA_all_roads_lead_to_rome
+			focus = ITA_new_roman_citizens
 		}
 		available = {
 			if = {
@@ -4401,13 +4866,126 @@ focus_tree = {
 	}
 
 	focus = {
+		id = ITA_all_roads_lead_to_rome
+		icon = GFX_goal_saga_ITA_all_roads_lead_to_rome
+		x = 32
+		y = 13
+		cost = 3
+		prerequisite = {
+			focus = ITA_the_italian_legions
+		}
+		available = {
+			has_full_control_of_state = 2
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			custom_effect_tooltip = ITA_all_roads_lead_to_rome_iri_tt
+			add_to_variable = {
+				ITA_iri_production_speed_infrastructure_factor = 0.1
+			}
+			custom_effect_tooltip = ITA_all_roads_lead_to_rome_re_tt
+			add_to_variable = {
+				ITA_re_supply_node_range = 0.1
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_modern_musculus
+		icon = GFX_goal_saga_ITA_modern_musculus
+		x = 31
+		y = 14
+		cost = 5
+		prerequisite = {
+			focus = ITA_all_roads_lead_to_rome
+		}
+		available = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				has_tech = super_heavy_tank_chassis
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_prepare_defense
+		icon = GFX_goal_saga_ITA_prepare_defense
+		x = 33
+		y = 14
+		cost = 2
+		prerequisite = {
+			focus = ITA_all_roads_lead_to_rome
+		}
+		available = {
+			has_full_control_of_state = 2
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			857 = {
+				add_building_construction = {
+					type = bunker
+					level = 8
+					province = 10947
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 6
+					province = 7143
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
 		id = ITA_saga_giarabub
 		icon = GFX_goal_saga_ITA_saga_giarabub
 		x = 35
-		y = 10
+		y = 11
 		cost = 3
 		prerequisite = {
 			focus = ITA_saga_the_hour_of_destiny
+		}
+		mutually_exclusive = {
+			focus = ITA_saga_malta_delenda_est
+			focus = ITA_saga_hill_731
 		}
 		available = {
 			has_war_with = ENG
@@ -4416,10 +4994,11 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		ai_will_do = {
-			factor = 20
+			factor = 60
 		}
 		completion_reward = {
 			add_ideas = ITA_saga_giarabub_idea
+			custom_effect_tooltip = ITA_route_africa_tt
 		}
 	}
 
@@ -4427,7 +5006,7 @@ focus_tree = {
 		id = ITA_saga_the_boys_of_bir_el_gobi
 		icon = GFX_goal_saga_ITA_saga_the_boys_of_bir_el_gobi
 		x = 35
-		y = 11
+		y = 12
 		cost = 3
 		prerequisite = {
 			focus = ITA_saga_giarabub
@@ -4448,13 +5027,44 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_saga_el_alamein
-		icon = GFX_goal_saga_ITA_saga_el_alamein
+		id = ITA_saga_tobruk_in_a_day
+		icon = GFX_goal_saga_ITA_saga_tobruk_in_a_day
 		x = 35
-		y = 12
+		y = 13
 		cost = 3
 		prerequisite = {
 			focus = ITA_saga_the_boys_of_bir_el_gobi
+		}
+		available = {
+			has_war_with = ENG
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			army_experience = 50
+			country_event = {
+				id = ita_saga.49
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 300
+			}
+			add_fuel = 20000
+		}
+	}
+
+	focus = {
+		id = ITA_saga_el_alamein
+		icon = GFX_goal_saga_ITA_saga_el_alamein
+		x = 35
+		y = 14
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_tobruk_in_a_day
 		}
 		available = {
 			has_war_with = ENG
@@ -4478,11 +5088,15 @@ focus_tree = {
 	focus = {
 		id = ITA_saga_malta_delenda_est
 		icon = GFX_goal_saga_ITA_saga_malta_delenda_est
-		x = 38
-		y = 10
+		x = 37
+		y = 11
 		cost = 3
 		prerequisite = {
 			focus = ITA_saga_the_hour_of_destiny
+		}
+		mutually_exclusive = {
+			focus = ITA_saga_giarabub
+			focus = ITA_saga_hill_731
 		}
 		available = {
 			has_war_with = ENG
@@ -4491,10 +5105,11 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		ai_will_do = {
-			factor = 30
+			factor = 4
 		}
 		completion_reward = {
 			add_ideas = ITA_saga_malta_idea
+			custom_effect_tooltip = ITA_route_malta_tt
 		}
 	}
 
@@ -4502,13 +5117,10 @@ focus_tree = {
 		id = ITA_saga_operation_c3
 		icon = GFX_goal_saga_ITA_saga_operation_c3
 		x = 37
-		y = 11
+		y = 12
 		cost = 3
 		prerequisite = {
 			focus = ITA_saga_malta_delenda_est
-		}
-		mutually_exclusive = {
-			focus = ITA_saga_tobruk_in_a_day
 		}
 		available = {
 			has_war_with = ENG
@@ -4522,35 +5134,11 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 25
 			navy_experience = 25
-		}
-	}
-
-	focus = {
-		id = ITA_saga_tobruk_in_a_day
-		icon = GFX_goal_saga_ITA_saga_tobruk_in_a_day
-		x = 39
-		y = 11
-		cost = 3
-		prerequisite = {
-			focus = ITA_saga_malta_delenda_est
-		}
-		mutually_exclusive = {
-			focus = ITA_saga_operation_c3
-		}
-		available = {
-			has_war_with = ENG
-		}
-		search_filters = {
-			FOCUS_FILTER_ARMY_XP
-		}
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			army_experience = 50
-			country_event = {
-				id = ita_saga.49
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 50
 			}
+			ITA_route_spawn_marines = yes
 		}
 	}
 
@@ -4558,11 +5146,10 @@ focus_tree = {
 		id = ITA_saga_mid_august
 		icon = GFX_goal_saga_ITA_saga_mid_august
 		x = 37
-		y = 12
+		y = 13
 		cost = 3
 		prerequisite = {
 			focus = ITA_saga_operation_c3
-			focus = ITA_saga_tobruk_in_a_day
 		}
 		available = {
 			has_war_with = ENG
@@ -4580,14 +5167,138 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_saga_mare_clausum
-		icon = GFX_goal_saga_ITA_saga_mare_clausum
+		id = ITA_saga_hill_731
+		icon = GFX_goal_saga_ITA_saga_hill_731
+		x = 39
+		y = 11
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_the_hour_of_destiny
+		}
+		mutually_exclusive = {
+			focus = ITA_saga_giarabub
+			focus = ITA_saga_malta_delenda_est
+		}
+		available = {
+			44 = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = ITA_route_balkans_tt
+			ITA_route_spawn_balkan = yes
+			army_experience = 25
+			country_event = {
+				id = ita_saga.55
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_guns_of_leros
+		icon = GFX_goal_saga_ITA_saga_the_guns_of_leros
 		x = 39
 		y = 12
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_hill_731
+		}
+		available = {
+			controls_state = 164
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			164 = {
+				if = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 3
+						instant_build = yes
+						province = 10007
+					}
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			add_ideas = ITA_saga_leros_idea
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_red_earth_of_mostar
+		icon = GFX_goal_saga_ITA_saga_the_red_earth_of_mostar
+		x = 39
+		y = 13
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_the_guns_of_leros
+		}
+		available = {
+			has_country_flag = ITA_yugoslavia_fallen
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_resource = {
+				type = aluminium
+				amount = 16
+				state = 44
+			}
+			add_resource = {
+				type = chromium
+				amount = 8
+				state = 44
+			}
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_mare_clausum
+		icon = GFX_goal_saga_ITA_saga_mare_clausum
+		x = 37
+		y = 15
 		cost = 2
 		prerequisite = {
-			focus = ITA_saga_operation_c3
-			focus = ITA_saga_tobruk_in_a_day
+			focus = ITA_saga_el_alamein
+			focus = ITA_saga_mid_august
+			focus = ITA_saga_the_red_earth_of_mostar
 		}
 		available = {
 			controls_state = 116
@@ -4626,7 +5337,7 @@ focus_tree = {
 		id = ITA_saga_the_corps_in_russia
 		icon = GFX_goal_saga_ITA_saga_the_corps_in_russia
 		x = 41
-		y = 10
+		y = 11
 		cost = 3
 		prerequisite = {
 			focus = ITA_saga_the_hour_of_destiny
@@ -4650,7 +5361,7 @@ focus_tree = {
 		id = ITA_saga_isbuscenskij
 		icon = GFX_goal_saga_ITA_saga_isbuscenskij
 		x = 41
-		y = 11
+		y = 12
 		cost = 3
 		prerequisite = {
 			focus = ITA_saga_the_corps_in_russia
@@ -4678,7 +5389,7 @@ focus_tree = {
 		id = ITA_saga_the_sergeant_in_the_snow
 		icon = GFX_goal_saga_ITA_saga_the_sergeant_in_the_snow
 		x = 41
-		y = 12
+		y = 13
 		cost = 3
 		prerequisite = {
 			focus = ITA_saga_isbuscenskij
@@ -4704,7 +5415,7 @@ focus_tree = {
 		id = ITA_by_blood_alone
 		icon = GFX_goal_saga_ITA_by_blood_alone
 		x = 43
-		y = 10
+		y = 11
 		cost = 5
 		prerequisite = {
 			focus = ITA_saga_the_hour_of_destiny
@@ -4764,7 +5475,7 @@ focus_tree = {
 		id = ITA_saga_the_villa_on_the_lake
 		icon = GFX_goal_saga_ITA_saga_the_villa_on_the_lake
 		x = 43
-		y = 11
+		y = 12
 		cost = 5
 		prerequisite = {
 			focus = ITA_by_blood_alone
@@ -4919,6 +5630,9 @@ focus_tree = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_RESEARCH
 		}
+		ai_will_do = {
+			factor = 15
+		}
 		completion_reward = {
 			custom_effect_tooltip = ITA_increase_artillery_production_military_industry_tt
 			hidden_effect = {
@@ -4968,6 +5682,9 @@ focus_tree = {
 				has_full_control_of_state = 736
 				has_full_control_of_state = 852
 			}
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
 		}
 		ai_will_do = {
 			factor = 15
@@ -5124,107 +5841,20 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_preserve_army_traditions
-		icon = GFX_goal_saga_ITA_preserve_army_traditions
-		x = 70
-		y = 1
-		cost = 4
-		prerequisite = {
-			focus = ITA_army_primacy_bba
-		}
-		mutually_exclusive = {
-			focus = ITA_a_bandits_war
-		}
-		search_filters = {
-			FOCUS_FILTER_BALANCE_OF_POWER
-			FOCUS_FILTER_INDUSTRY
-			FOCUS_FILTER_ARMY_XP
-		}
-		ai_will_do = {
-			factor = 15
-		}
-		completion_reward = {
-			ITA_crown_medium = yes
-			add_breakthrough_points = {
-				specialization = specialization_land
-				value = 2
-			}
-			add_to_variable = {
-				ITA_re_army_army_org_factor = 0.05
-			}
-			add_to_variable = {
-				ITA_re_army_morale_factor = 0.05
-			}
-			add_to_variable = {
-				ITA_re_modifier_army_sub_unit_infantry_defence_factor = 0.05
-			}
-			custom_effect_tooltip = ITA_preserve_army_traditions_re_tt
-			army_experience = 25
-			add_doctrine_cost_reduction = {
-				name = ITA_preserve_army_traditions
-				cost_reduction = 0.75
-				uses = 1
-				category = land_doctrine
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_a_bandits_war
-		icon = GFX_goal_saga_ITA_a_bandits_war
-		x = 72
-		y = 1
-		cost = 4
-		prerequisite = {
-			focus = ITA_army_primacy_bba
-		}
-		mutually_exclusive = {
-			focus = ITA_preserve_army_traditions
-		}
-		search_filters = {
-			FOCUS_FILTER_INDUSTRY
-			FOCUS_FILTER_RESEARCH
-			FOCUS_FILTER_ARMY_XP
-		}
-		ai_will_do = {
-			factor = 15
-		}
-		completion_reward = {
-			add_to_variable = {
-				ITA_re_org_loss_when_moving = -0.15
-			}
-			add_to_variable = {
-				ITA_re_army_speed_factor = 0.07
-			}
-			custom_effect_tooltip = ITA_a_bandits_war_re_tt
-			add_doctrine_cost_reduction = {
-				name = ITA_a_bandits_war
-				cost_reduction = 0.75
-				uses = 2
-				category = land_doctrine
-			}
-			add_tech_bonus = {
-				name = ITA_a_bandits_war
-				bonus = 1.5
-				uses = 1
-				category = cat_mechanized_equipment
-			}
-		}
-	}
-
-	focus = {
 		id = ITA_army_leaders
 		icon = GFX_goal_saga_ITA_army_leaders
-		x = 68
-		y = 2
+		x = 67
+		y = 1
 		cost = 4
 		prerequisite = {
-			focus = ITA_preserve_army_traditions
-			focus = ITA_a_bandits_war
+			focus = ITA_army_primacy_bba
 		}
 		search_filters = {
 			FOCUS_FILTER_BALANCE_OF_POWER
 			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			ITA_crown_small = yes
@@ -5246,18 +5876,48 @@ focus_tree = {
 	}
 
 	focus = {
+		id = ITA_moschettieri_del_duce
+		icon = GFX_goal_saga_ITA_moschettieri_del_duce
+		x = 67
+		y = 2
+		cost = 3
+		prerequisite = {
+			focus = ITA_army_leaders
+		}
+		search_filters = {
+			FOCUS_FILTER_BALANCE_OF_POWER
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			ITA_duce_small = yes
+			add_to_variable = {
+				ITA_re_army_core_defence_factor = 0.05
+			}
+			add_to_variable = {
+				ITA_re_modifier_army_sub_unit_militia_max_org_factor = 0.05
+			}
+			custom_effect_tooltip = ITA_moschettieri_del_duce_re_tt
+		}
+	}
+
+	focus = {
 		id = ITA_superesercito
 		icon = GFX_goal_saga_ITA_superesercito
-		x = 71
-		y = 2
+		x = 72
+		y = 1
 		cost = 4
 		prerequisite = {
-			focus = ITA_preserve_army_traditions
-			focus = ITA_a_bandits_war
+			focus = ITA_army_primacy_bba
 		}
 		search_filters = {
 			FOCUS_FILTER_BALANCE_OF_POWER
 			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			ITA_crown_small = yes
@@ -5265,12 +5925,12 @@ focus_tree = {
 				ITA_re_land_doctrine_cost_factor = -0.1
 			}
 			add_to_variable = {
-				ITA_re_army_army_org_factor = 0.05
+				ITA_re_army_army_org_factor = 0.10
 			}
 			add_to_variable = {
 				ITA_re_org_loss_when_moving = -0.05
 			}
-			custom_effect_tooltip = ITA_superesercito_re_tt
+			custom_effect_tooltip = ITA_route_superesercito_tt
 			army_experience = 50
 			ITA_improve_regio_esercito_dm_effect = yes
 		}
@@ -5279,12 +5939,11 @@ focus_tree = {
 	focus = {
 		id = ITA_italian_tankettes
 		icon = GFX_goal_saga_ITA_italian_tankettes
-		x = 75
-		y = 2
+		x = 77
+		y = 1
 		cost = 4
 		prerequisite = {
-			focus = ITA_preserve_army_traditions
-			focus = ITA_a_bandits_war
+			focus = ITA_army_primacy_bba
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -5369,121 +6028,11 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_moschettieri_del_duce
-		icon = GFX_goal_saga_ITA_moschettieri_del_duce
-		x = 67
-		y = 3
-		cost = 3
-		prerequisite = {
-			focus = ITA_army_leaders
-		}
-		search_filters = {
-			FOCUS_FILTER_BALANCE_OF_POWER
-			FOCUS_FILTER_POLITICAL
-		}
-		completion_reward = {
-			ITA_duce_small = yes
-			add_to_variable = {
-				ITA_re_army_core_defence_factor = 0.05
-			}
-			add_to_variable = {
-				ITA_re_modifier_army_sub_unit_militia_max_org_factor = 0.05
-			}
-			custom_effect_tooltip = ITA_moschettieri_del_duce_re_tt
-		}
-	}
-
-	focus = {
-		id = ITA_bersaglieri
-		icon = GFX_goal_saga_ITA_bersaglieri
-		x = 70
-		y = 3
-		cost = 4
-		prerequisite = {
-			focus = ITA_army_leaders
-			focus = ITA_superesercito
-		}
-		search_filters = {
-			FOCUS_FILTER_ARMY_XP
-			FOCUS_FILTER_RESEARCH
-			FOCUS_FILTER_MANPOWER
-		}
-		completion_reward = {
-			add_to_variable = {
-				ITA_re_special_forces_cap = 0.05
-			}
-			add_to_variable = {
-				ITA_re_special_forces_attack_factor = 0.03
-			}
-			add_to_variable = {
-				ITA_re_special_forces_defence_factor = 0.03
-			}
-			custom_effect_tooltip = ITA_bersaglieri_re_tt
-			army_experience = 15
-			add_tech_bonus = {
-				name = ITA_bersaglieri
-				bonus = 0.75
-				uses = 2
-				category = special_forces
-			}
-			set_technology = {
-				bicycle_infantry = 1
-				popup = no
-			}
-			division_template = {
-				name = "Reggimento Bersaglieri"
-				division_names_group = ITA_INF_01
-				regiments = {
-					bicycle_battalion = {
-						x = 0
-						y = 0
-					}
-					bicycle_battalion = {
-						x = 0
-						y = 1
-					}
-					bicycle_battalion = {
-						x = 1
-						y = 0
-					}
-					bicycle_battalion = {
-						x = 1
-						y = 1
-					}
-				}
-				support = {
-					engineer = {
-						x = 0
-						y = 0
-					}
-					artillery = {
-						x = 0
-						y = 1
-					}
-				}
-			}
-			capital_scope = {
-				create_unit = {
-					division = "division_template = \"Reggimento Bersaglieri\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-					owner = ROOT
-					count = 3
-				}
-			}
-			country_event = {
-				id = ita_saga.24
-			}
-		}
-	}
-
-	focus = {
 		id = ITA_self_propelled_guns
 		icon = GFX_goal_saga_ITA_self_propelled_guns
-		x = 73
-		y = 3
+		x = 77
+		y = 2
 		cost = 4
-		prerequisite = {
-			focus = ITA_superesercito
-		}
 		prerequisite = {
 			focus = ITA_italian_tankettes
 		}
@@ -5498,6 +6047,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			custom_effect_tooltip = ITA_self_propelled_guns_military_industry_tt
@@ -5538,8 +6090,8 @@ focus_tree = {
 	focus = {
 		id = ITA_ferrea_mole_ferreo_cuore
 		icon = GFX_goal_saga_ITA_ferrea_mole_ferreo_cuore
-		x = 75
-		y = 3
+		x = 79
+		y = 2
 		cost = 4
 		prerequisite = {
 			focus = ITA_italian_tankettes
@@ -5548,6 +6100,9 @@ focus_tree = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_RESEARCH
 			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			custom_effect_tooltip = ITA_ferrea_mole_ferreo_cuore_military_industry_tt
@@ -5583,8 +6138,8 @@ focus_tree = {
 	focus = {
 		id = ITA_saga_savoia_cavalleria
 		icon = GFX_goal_saga_ITA_saga_savoia_cavalleria
-		x = 77
-		y = 3
+		x = 81
+		y = 2
 		cost = 4
 		prerequisite = {
 			focus = ITA_italian_tankettes
@@ -5603,69 +6158,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_saga_folgore
-		icon = GFX_goal_saga_ITA_saga_folgore
-		x = 68
-		y = 4
-		cost = 4
-		prerequisite = {
-			focus = ITA_moschettieri_del_duce
-			focus = ITA_bersaglieri
-		}
-		search_filters = {
-			FOCUS_FILTER_ARMY_XP
-		}
-		ai_will_do = {
-			factor = 15
-		}
-		completion_reward = {
-			add_ideas = ITA_saga_folgore_idea
-			army_experience = 25
-			country_event = {
-				id = ita_saga.25
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_divisioni_alpine
-		icon = GFX_goal_saga_ITA_divisioni_alpine
-		x = 70
-		y = 4
-		cost = 4
-		prerequisite = {
-			focus = ITA_bersaglieri
-		}
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-			FOCUS_FILTER_ARMY_XP
-		}
-		completion_reward = {
-			add_to_variable = {
-				ITA_re_special_forces_cap = 0.02
-			}
-			add_to_variable = {
-				ITA_re_modifier_army_sub_unit_mountaineers_defence_factor = 0.03
-			}
-			add_to_variable = {
-				ITA_re_modifier_army_sub_unit_mountaineers_max_org_factor = 0.05
-			}
-			custom_effect_tooltip = ITA_divisioni_alpine_re_tt
-			army_experience = 15
-			add_tech_bonus = {
-				name = ITA_divisioni_alpine
-				bonus = 1.5
-				uses = 1
-				category = mountaineers_tech
-			}
-		}
-	}
-
-	focus = {
 		id = ITA_modernize_ansaldo_facilities
 		icon = GFX_goal_saga_ITA_modernize_ansaldo_facilities
-		x = 74
-		y = 4
+		x = 78
+		y = 3
 		cost = 4
 		prerequisite = {
 			focus = ITA_self_propelled_guns
@@ -5674,6 +6170,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_to_variable = {
@@ -5686,10 +6185,6 @@ focus_tree = {
 				ITA_military_industry_dm_industrial_capacity_dockyard = 0.05
 			}
 			custom_effect_tooltip = ITA_modernize_ansaldo_facilities_military_industry_tt
-			add_to_variable = {
-				ITA_iri_consumer_goods_factor = 0.01
-			}
-			custom_effect_tooltip = ITA_ricostruzione_industriale_cg_penalty_tt
 			if = {
 				limit = {
 					has_full_control_of_state = 158
@@ -5738,16 +6233,119 @@ focus_tree = {
 	}
 
 	focus = {
+		id = ITA_preserve_army_traditions
+		icon = GFX_goal_saga_ITA_preserve_army_traditions
+		x = 69
+		y = 2
+		cost = 4
+		prerequisite = {
+			focus = ITA_superesercito
+		}
+		mutually_exclusive = {
+			focus = ITA_a_bandits_war
+			focus = ITA_saga_few_but_good
+		}
+		search_filters = {
+			FOCUS_FILTER_BALANCE_OF_POWER
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 60
+		}
+		completion_reward = {
+			add_breakthrough_points = {
+				specialization = specialization_land
+				value = 2
+			}
+			add_to_variable = {
+				ITA_re_army_army_org_factor = 0.05
+			}
+			add_to_variable = {
+				ITA_re_army_morale_factor = 0.05
+			}
+			add_to_variable = {
+				ITA_re_modifier_army_sub_unit_infantry_defence_factor = 0.05
+			}
+			custom_effect_tooltip = ITA_preserve_army_traditions_re_tt
+			army_experience = 25
+			add_doctrine_cost_reduction = {
+				name = ITA_preserve_army_traditions
+				cost_reduction = 0.75
+				uses = 1
+				category = land_doctrine
+			}
+			custom_effect_tooltip = ITA_route_mass_tt
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_ninety_one
+		icon = GFX_goal_saga_ITA_saga_the_ninety_one
+		x = 69
+		y = 3
+		cost = 3
+		prerequisite = {
+			focus = ITA_preserve_army_traditions
+		}
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 5000
+			}
+			ITA_route_spawn_line = yes
+			ITA_route_spawn_line = yes
+			add_ideas = ITA_route_mass_1
+		}
+	}
+
+	focus = {
+		id = ITA_saga_ta_pum
+		icon = GFX_goal_saga_ITA_saga_ta_pum
+		x = 69
+		y = 4
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_the_ninety_one
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = ITA_saga_ta_pum
+				bonus = 0.75
+				uses = 2
+				category = artillery
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 500
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_mass_1
+				add_idea = ITA_route_mass_2
+			}
+		}
+	}
+
+	focus = {
 		id = ITA_saga_eight_million_bayonets
 		icon = GFX_goal_saga_ITA_saga_eight_million_bayonets
-		x = 72
+		x = 69
 		y = 5
 		cost = 4
 		prerequisite = {
-			focus = ITA_divisioni_alpine
-		}
-		prerequisite = {
-			focus = ITA_modernize_ansaldo_facilities
+			focus = ITA_saga_ta_pum
 		}
 		search_filters = {
 			FOCUS_FILTER_POLITICAL
@@ -5756,7 +6354,324 @@ focus_tree = {
 			factor = 15
 		}
 		completion_reward = {
-			add_ideas = ITA_saga_bayonets_idea
+			ITA_route_spawn_line = yes
+			ITA_route_spawn_line = yes
+			swap_ideas = {
+				remove_idea = ITA_route_mass_2
+				add_idea = ITA_route_mass_3
+			}
+			country_event = {
+				id = ita_saga.50
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_a_bandits_war
+		icon = GFX_goal_saga_ITA_a_bandits_war
+		x = 72
+		y = 2
+		cost = 4
+		prerequisite = {
+			focus = ITA_superesercito
+		}
+		mutually_exclusive = {
+			focus = ITA_preserve_army_traditions
+			focus = ITA_saga_few_but_good
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			add_to_variable = {
+				ITA_re_org_loss_when_moving = -0.15
+			}
+			add_to_variable = {
+				ITA_re_army_speed_factor = 0.07
+			}
+			custom_effect_tooltip = ITA_a_bandits_war_re_tt
+			add_doctrine_cost_reduction = {
+				name = ITA_a_bandits_war
+				cost_reduction = 0.75
+				uses = 2
+				category = land_doctrine
+			}
+			add_tech_bonus = {
+				name = ITA_a_bandits_war
+				bonus = 1.5
+				uses = 1
+				category = cat_mechanized_equipment
+			}
+			custom_effect_tooltip = ITA_route_armor_tt
+		}
+	}
+
+	focus = {
+		id = ITA_bersaglieri
+		icon = GFX_goal_saga_ITA_bersaglieri
+		x = 72
+		y = 3
+		cost = 4
+		prerequisite = {
+			focus = ITA_a_bandits_war
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = ITA_bersaglieri
+				bonus = 0.75
+				uses = 2
+				category = motorized_equipment
+			}
+			army_experience = 15
+			ITA_route_spawn_motor = yes
+			ITA_route_spawn_motor = yes
+			add_ideas = ITA_route_armor_1
+			country_event = {
+				id = ita_saga.24
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_babini_brigade
+		icon = GFX_goal_saga_ITA_saga_the_babini_brigade
+		x = 72
+		y = 4
+		cost = 3
+		prerequisite = {
+			focus = ITA_bersaglieri
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = ITA_saga_the_babini_brigade
+				bonus = 0.75
+				uses = 2
+				category = armor
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 500
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_armor_1
+				add_idea = ITA_route_armor_2
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_ram
+		icon = GFX_goal_saga_ITA_saga_the_ram
+		x = 72
+		y = 5
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_the_babini_brigade
+		}
+		available = {
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			ITA_route_spawn_armor = yes
+			ITA_route_spawn_armor = yes
+			swap_ideas = {
+				remove_idea = ITA_route_armor_2
+				add_idea = ITA_route_armor_3
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_few_but_good
+		icon = GFX_goal_saga_ITA_saga_few_but_good
+		x = 75
+		y = 2
+		cost = 4
+		prerequisite = {
+			focus = ITA_superesercito
+		}
+		mutually_exclusive = {
+			focus = ITA_preserve_army_traditions
+			focus = ITA_a_bandits_war
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = ITA_route_elite_tt
+			add_breakthrough_points = {
+				specialization = specialization_land
+				value = 2
+			}
+			add_doctrine_cost_reduction = {
+				name = ITA_saga_few_but_good
+				cost_reduction = 0.75
+				uses = 1
+				category = land_doctrine
+			}
+			add_to_variable = {
+				ITA_re_army_army_org_factor = 0.05
+			}
+			add_to_variable = {
+				ITA_re_army_morale_factor = 0.05
+			}
+			custom_effect_tooltip = ITA_route_elite_re_tt
+			add_tech_bonus = {
+				name = ITA_saga_few_but_good
+				bonus = 0.75
+				uses = 2
+				category = special_forces
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_divisioni_alpine
+		icon = GFX_goal_saga_ITA_divisioni_alpine
+		x = 75
+		y = 3
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_few_but_good
+		}
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			army_experience = 15
+			add_tech_bonus = {
+				name = ITA_divisioni_alpine
+				bonus = 1.5
+				uses = 1
+				category = mountaineers_tech
+			}
+			ITA_route_spawn_alpini = yes
+			ITA_route_spawn_alpini = yes
+			add_ideas = ITA_route_elite_1
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_guastatori
+		icon = GFX_goal_saga_ITA_saga_the_guastatori
+		x = 75
+		y = 4
+		cost = 3
+		prerequisite = {
+			focus = ITA_divisioni_alpine
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = ITA_saga_the_guastatori
+				bonus = 1.0
+				uses = 2
+				category = support_tech
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 500
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_elite_1
+				add_idea = ITA_route_elite_2
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_folgore
+		icon = GFX_goal_saga_ITA_saga_folgore
+		x = 75
+		y = 5
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_the_guastatori
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			ITA_route_spawn_folgore = yes
+			ITA_route_spawn_folgore = yes
+			army_experience = 25
+			swap_ideas = {
+				remove_idea = ITA_route_elite_2
+				add_idea = ITA_route_elite_3
+			}
+			country_event = {
+				id = ita_saga.25
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_comando_supremo
+		icon = GFX_goal_saga_ITA_saga_comando_supremo
+		x = 72
+		y = 6
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_eight_million_bayonets
+			focus = ITA_saga_the_ram
+			focus = ITA_saga_folgore
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			ITA_crown_medium = yes
+			add_ideas = ITA_saga_comando_supremo_idea
+			add_command_power = 25
+			army_experience = 50
 		}
 	}
 
@@ -5766,11 +6681,14 @@ focus_tree = {
 		id = ITA_air_innovations_bba
 		icon = GFX_goal_saga_ITA_air_innovations_bba
 		x = 71
-		y = 7
+		y = 8
 		cost = 3
 		search_filters = {
 			FOCUS_FILTER_RESEARCH
 			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_breakthrough_points = {
@@ -5796,8 +6714,8 @@ focus_tree = {
 	focus = {
 		id = ITA_citta_dell_aria
 		icon = GFX_goal_saga_ITA_citta_dell_aria
-		x = 67
-		y = 8
+		x = 66
+		y = 9
 		cost = 3
 		prerequisite = {
 			focus = ITA_air_innovations_bba
@@ -5808,6 +6726,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_tech_bonus = {
@@ -5870,8 +6791,8 @@ focus_tree = {
 	focus = {
 		id = ITA_reggianes_exports
 		icon = GFX_goal_saga_ITA_reggianes_exports
-		x = 66
-		y = 9
+		x = 65
+		y = 10
 		cost = 3
 		prerequisite = {
 			focus = ITA_citta_dell_aria
@@ -5882,6 +6803,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_RESEARCH
 			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_to_variable = {
@@ -5947,8 +6871,8 @@ focus_tree = {
 	focus = {
 		id = ITA_diving_bombers
 		icon = GFX_goal_saga_ITA_diving_bombers
-		x = 68
-		y = 9
+		x = 67
+		y = 10
 		cost = 3
 		prerequisite = {
 			focus = ITA_citta_dell_aria
@@ -5988,39 +6912,13 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_saga_command_of_the_air
-		icon = GFX_goal_saga_ITA_saga_command_of_the_air
-		x = 70
-		y = 8
-		cost = 3
-		prerequisite = {
-			focus = ITA_air_innovations_bba
-		}
-		mutually_exclusive = {
-			focus = ITA_saga_the_assault_men
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_ideas = ITA_saga_command_of_the_air_idea
-		}
-	}
-
-	focus = {
 		id = ITA_saga_the_assault_men
 		icon = GFX_goal_saga_ITA_saga_the_assault_men
-		x = 72
-		y = 8
+		x = 67
+		y = 11
 		cost = 3
 		prerequisite = {
-			focus = ITA_air_innovations_bba
-		}
-		mutually_exclusive = {
-			focus = ITA_saga_command_of_the_air
+			focus = ITA_diving_bombers
 		}
 		search_filters = {
 			FOCUS_FILTER_AIR_XP
@@ -6040,11 +6938,13 @@ focus_tree = {
 		y = 9
 		cost = 3
 		prerequisite = {
-			focus = ITA_saga_command_of_the_air
-			focus = ITA_saga_the_assault_men
+			focus = ITA_air_innovations_bba
 		}
 		search_filters = {
 			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_to_variable = {
@@ -6063,252 +6963,50 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_expand_rome_flying_school
-		icon = GFX_goal_saga_ITA_expand_rome_flying_school
-		x = 75
-		y = 8
-		cost = 3
-		prerequisite = {
-			focus = ITA_air_innovations_bba
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		completion_reward = {
-			add_to_variable = {
-				ITA_ra_air_ace_generation_chance_factor = 0.05
-			}
-			add_to_variable = {
-				ITA_ra_air_night_penalty = -0.1
-			}
-			add_to_variable = {
-				ITA_ra_air_weather_penalty = -0.1
-			}
-			add_to_variable = {
-				ITA_ra_air_training_xp_gain_factor = 0.05
-			}
-			custom_effect_tooltip = ITA_expand_rome_flying_school_ra_tt
-			air_experience = 25
-			custom_effect_tooltip = ITA_reduced_chance_of_air_accidents_tt
-		}
-	}
-
-	focus = {
-		id = ITA_saga_the_air_armada
-		icon = GFX_goal_saga_ITA_saga_the_air_armada
-		x = 74
-		y = 9
-		cost = 3
-		prerequisite = {
-			focus = ITA_expand_rome_flying_school
-		}
-		search_filters = {
-			FOCUS_FILTER_WAR_SUPPORT
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 8
-		}
-		completion_reward = {
-			air_experience = 50
-			add_war_support = 0.05
-			country_event = {
-				id = ita_saga.26
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_officers_of_the_service_role
-		icon = GFX_goal_saga_ITA_officers_of_the_service_role
-		x = 76
-		y = 9
-		cost = 3
-		prerequisite = {
-			focus = ITA_expand_rome_flying_school
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		completion_reward = {
-			add_to_variable = {
-				ITA_ra_air_night_penalty = -0.05
-			}
-			add_to_variable = {
-				ITA_ra_air_weather_penalty = -0.05
-			}
-			add_to_variable = {
-				ITA_ra_air_accidents_factor = -0.1
-			}
-			custom_effect_tooltip = ITA_officers_of_the_service_role_ra_tt
-			air_experience = 25
-			add_ace = {
-				type = "fighter_good"
-				name = "Adriano"
-				surname = "Visconti"
-				callsign = "Tigre"
-			}
-			add_ace = {
-				type = "bomber_unique"
-				name = "Vittorio"
-				surname = "Sanseverino"
-				callsign = "Postino"
-			}
-			custom_effect_tooltip = ITA_reduced_chance_of_air_accidents_tt
-		}
-	}
-
-	focus = {
-		id = ITA_standardization
-		icon = GFX_goal_saga_ITA_standardization
-		x = 70
+		id = ITA_saga_command_of_the_air
+		icon = GFX_goal_saga_ITA_saga_command_of_the_air
+		x = 69
 		y = 10
 		cost = 3
 		prerequisite = {
 			focus = ITA_superaereo
 		}
 		mutually_exclusive = {
-			focus = ITA_specialization
+			focus = ITA_saga_the_prancing_horse
+			focus = ITA_saga_il_gobbo_maledetto
 		}
 		search_filters = {
-			FOCUS_FILTER_RESEARCH
-			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_AIR_XP
 		}
 		ai_will_do = {
-			factor = 15
+			factor = 60
 		}
 		completion_reward = {
-			add_to_variable = {
-				ITA_military_industry_air_equipment_upgrade_xp_cost = 0.25
-			}
-			custom_effect_tooltip = ITA_standardization_ra_tt
-			hidden_effect = {
-				add_ideas = ITA_hidden_standardization_ns
-			}
-			add_to_variable = {
-				ITA_iri_consumer_goods_factor = 0.01
-			}
-			custom_effect_tooltip = ITA_ricostruzione_industriale_cg_penalty_tt
-			add_tech_bonus = {
-				name = ITA_standardization
-				bonus = 0.75
+			custom_effect_tooltip = ITA_route_bombers_tt
+			add_ideas = ITA_route_bombers_1
+			add_doctrine_cost_reduction = {
+				name = ITA_saga_command_of_the_air
+				cost_reduction = 0.5
 				uses = 1
-				category = heavy_air
-				category = light_fighter
-				category = cat_strategic_bomber
+				category = air_doctrine
 			}
-			random_core_state = {
-				limit = {
-					is_fully_controlled_by = ROOT
-					free_building_slots = {
-						building = arms_factory
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-			ITA_improve_regia_aeronautica_dm_effect = yes
-		}
-	}
-
-	focus = {
-		id = ITA_specialization
-		icon = GFX_goal_saga_ITA_specialization
-		x = 72
-		y = 10
-		cost = 3
-		prerequisite = {
-			focus = ITA_superaereo
-		}
-		mutually_exclusive = {
-			focus = ITA_standardization
-		}
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-			FOCUS_FILTER_INDUSTRY
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 15
-		}
-		completion_reward = {
-			add_to_variable = {
-				ITA_military_industry_air_equipment_upgrade_xp_cost = -0.5
-			}
-			custom_effect_tooltip = ITA_specialization_ra_tt
-			hidden_effect = {
-				add_ideas = ITA_hidden_specialization_ns
-			}
-			add_to_variable = {
-				ITA_iri_consumer_goods_factor = 0.01
-			}
-			custom_effect_tooltip = ITA_ricostruzione_industriale_cg_penalty_tt
-			air_experience = 15
-			add_tech_bonus = {
-				name = ITA_specialization
-				bonus = 0.5
-				uses = 2
-				category = air_equipment
-			}
-			random_core_state = {
-				limit = {
-					is_fully_controlled_by = ROOT
-					free_building_slots = {
-						building = arms_factory
-						size > 0
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-			ITA_improve_regia_aeronautica_dm_effect = yes
-		}
-	}
-
-	focus = {
-		id = ITA_saga_the_prancing_horse
-		icon = GFX_goal_saga_ITA_saga_the_prancing_horse
-		x = 76
-		y = 10
-		cost = 3
-		prerequisite = {
-			focus = ITA_officers_of_the_service_role
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 15
-		}
-		completion_reward = {
-			air_experience = 25
-			add_ideas = ITA_saga_cavallino_idea
 		}
 	}
 
 	focus = {
 		id = ITA_long_range_aircraft
 		icon = GFX_goal_saga_ITA_long_range_aircraft
-		x = 68
+		x = 69
 		y = 11
 		cost = 3
 		prerequisite = {
-			focus = ITA_standardization
-			focus = ITA_specialization
+			focus = ITA_saga_command_of_the_air
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_to_variable = {
@@ -6343,14 +7041,524 @@ focus_tree = {
 				}
 				ITA_add_long_range_aircraft_templates = yes
 			}
+			swap_ideas = {
+				remove_idea = ITA_route_bombers_1
+				add_idea = ITA_route_bombers_2
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_piaggio_108
+		icon = GFX_goal_saga_ITA_saga_the_piaggio_108
+		x = 69
+		y = 12
+		cost = 3
+		prerequisite = {
+			focus = ITA_long_range_aircraft
+		}
+		search_filters = {
+			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = large_plane_airframe_2
+				amount = 24
+				producer = ITA
+				variant_name = "P.108"
+			}
+			add_tech_bonus = {
+				name = ITA_saga_the_piaggio_108
+				bonus = 1.0
+				uses = 1
+				category = heavy_air
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_bombers_2
+				add_idea = ITA_route_bombers_3
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_prancing_horse
+		icon = GFX_goal_saga_ITA_saga_the_prancing_horse
+		x = 71
+		y = 10
+		cost = 3
+		prerequisite = {
+			focus = ITA_superaereo
+		}
+		mutually_exclusive = {
+			focus = ITA_saga_command_of_the_air
+			focus = ITA_saga_il_gobbo_maledetto
+		}
+		search_filters = {
+			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = ITA_route_fighters_tt
+			air_experience = 25
+			add_ideas = ITA_route_fighters_1
+			add_doctrine_cost_reduction = {
+				name = ITA_saga_the_prancing_horse
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_last_of_the_biplanes
+		icon = GFX_goal_saga_ITA_saga_last_of_the_biplanes
+		x = 71
+		y = 11
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_the_prancing_horse
+		}
+		search_filters = {
+			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				prioritize = {
+					158
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_ace = {
+				type = "fighter_unique"
+				name = "Mario"
+				surname = "Visintini"
+				callsign = "Cacciatore"
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_fighters_1
+				add_idea = ITA_route_fighters_2
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_an_engine_from_stuttgart
+		icon = GFX_goal_saga_ITA_saga_an_engine_from_stuttgart
+		x = 71
+		y = 12
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_last_of_the_biplanes
+		}
+		search_filters = {
+			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			ITA_route_fighter_variant = yes
+			add_equipment_to_stockpile = {
+				type = small_plane_airframe_2
+				amount = 100
+				producer = ITA
+				variant_name = "C.202 Cavallino"
+			}
+			add_tech_bonus = {
+				name = ITA_saga_an_engine_from_stuttgart
+				bonus = 1.0
+				uses = 1
+				category = light_fighter
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_fighters_2
+				add_idea = ITA_route_fighters_3
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_il_gobbo_maledetto
+		icon = GFX_goal_saga_ITA_saga_il_gobbo_maledetto
+		x = 73
+		y = 10
+		cost = 3
+		prerequisite = {
+			focus = ITA_superaereo
+		}
+		mutually_exclusive = {
+			focus = ITA_saga_command_of_the_air
+			focus = ITA_saga_the_prancing_horse
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = ITA_route_torpedo_tt
+			add_ideas = ITA_route_torpedo_1
+			add_doctrine_cost_reduction = {
+				name = ITA_saga_il_gobbo_maledetto
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_school_at_gorizia
+		icon = GFX_goal_saga_ITA_saga_the_school_at_gorizia
+		x = 73
+		y = 11
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_il_gobbo_maledetto
+		}
+		search_filters = {
+			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				prioritize = {
+					160
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = ITA_saga_the_school_at_gorizia
+				bonus = 1.0
+				uses = 1
+				category = naval_bomber
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_torpedo_1
+				add_idea = ITA_route_torpedo_2
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_buscaglia_wing
+		icon = GFX_goal_saga_ITA_saga_buscaglia_wing
+		x = 73
+		y = 12
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_the_school_at_gorizia
+		}
+		search_filters = {
+			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			ITA_route_torpedo_variant = yes
+			add_equipment_to_stockpile = {
+				type = medium_plane_airframe_1
+				amount = 80
+				producer = ITA
+				variant_name = "SM.79 Sparviero"
+			}
+			air_experience = 25
+			swap_ideas = {
+				remove_idea = ITA_route_torpedo_2
+				add_idea = ITA_route_torpedo_3
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_expand_rome_flying_school
+		icon = GFX_goal_saga_ITA_expand_rome_flying_school
+		x = 77
+		y = 9
+		cost = 3
+		prerequisite = {
+			focus = ITA_air_innovations_bba
+		}
+		search_filters = {
+			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_to_variable = {
+				ITA_ra_air_ace_generation_chance_factor = 0.05
+			}
+			add_to_variable = {
+				ITA_ra_air_night_penalty = -0.1
+			}
+			add_to_variable = {
+				ITA_ra_air_weather_penalty = -0.1
+			}
+			add_to_variable = {
+				ITA_ra_air_training_xp_gain_factor = 0.05
+			}
+			custom_effect_tooltip = ITA_expand_rome_flying_school_ra_tt
+			air_experience = 25
+			custom_effect_tooltip = ITA_reduced_chance_of_air_accidents_tt
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_air_armada
+		icon = GFX_goal_saga_ITA_saga_the_air_armada
+		x = 76
+		y = 10
+		cost = 3
+		prerequisite = {
+			focus = ITA_expand_rome_flying_school
+		}
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 8
+		}
+		completion_reward = {
+			air_experience = 50
+			add_war_support = 0.05
+			country_event = {
+				id = ita_saga.26
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_officers_of_the_service_role
+		icon = GFX_goal_saga_ITA_officers_of_the_service_role
+		x = 78
+		y = 10
+		cost = 3
+		prerequisite = {
+			focus = ITA_expand_rome_flying_school
+		}
+		search_filters = {
+			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_to_variable = {
+				ITA_ra_air_night_penalty = -0.05
+			}
+			add_to_variable = {
+				ITA_ra_air_weather_penalty = -0.05
+			}
+			add_to_variable = {
+				ITA_ra_air_accidents_factor = -0.1
+			}
+			custom_effect_tooltip = ITA_officers_of_the_service_role_ra_tt
+			air_experience = 25
+			add_ace = {
+				type = "fighter_good"
+				name = "Adriano"
+				surname = "Visconti"
+				callsign = "Tigre"
+			}
+			add_ace = {
+				type = "bomber_unique"
+				name = "Vittorio"
+				surname = "Sanseverino"
+				callsign = "Postino"
+			}
+			custom_effect_tooltip = ITA_reduced_chance_of_air_accidents_tt
+		}
+	}
+
+	focus = {
+		id = ITA_standardization
+		icon = GFX_goal_saga_ITA_standardization
+		x = 70
+		y = 13
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_the_piaggio_108
+			focus = ITA_saga_an_engine_from_stuttgart
+			focus = ITA_saga_buscaglia_wing
+		}
+		mutually_exclusive = {
+			focus = ITA_specialization
+		}
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_to_variable = {
+				ITA_military_industry_air_equipment_upgrade_xp_cost = 0.25
+			}
+			custom_effect_tooltip = ITA_standardization_ra_tt
+			hidden_effect = {
+				add_ideas = ITA_hidden_standardization_ns
+			}
+			add_tech_bonus = {
+				name = ITA_standardization
+				bonus = 0.75
+				uses = 1
+				category = heavy_air
+				category = light_fighter
+				category = cat_strategic_bomber
+			}
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			ITA_improve_regia_aeronautica_dm_effect = yes
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			ITA_route_fighter_variant = yes
+			add_equipment_to_stockpile = {
+				type = small_plane_airframe_2
+				amount = 50
+				producer = ITA
+				variant_name = "C.202 Cavallino"
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_specialization
+		icon = GFX_goal_saga_ITA_specialization
+		x = 72
+		y = 13
+		cost = 3
+		prerequisite = {
+			focus = ITA_saga_the_piaggio_108
+			focus = ITA_saga_an_engine_from_stuttgart
+			focus = ITA_saga_buscaglia_wing
+		}
+		mutually_exclusive = {
+			focus = ITA_standardization
+		}
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_to_variable = {
+				ITA_military_industry_air_equipment_upgrade_xp_cost = -0.5
+			}
+			custom_effect_tooltip = ITA_specialization_ra_tt
+			hidden_effect = {
+				add_ideas = ITA_hidden_specialization_ns
+			}
+			air_experience = 15
+			add_tech_bonus = {
+				name = ITA_specialization
+				bonus = 0.5
+				uses = 2
+				category = air_equipment
+			}
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			ITA_improve_regia_aeronautica_dm_effect = yes
+			add_tech_bonus = {
+				name = ITA_specialization_2
+				bonus = 1.0
+				uses = 2
+				category = light_fighter
+			}
 		}
 	}
 
 	focus = {
 		id = ITA_bomber_designs
 		icon = GFX_goal_saga_ITA_bomber_designs
-		x = 70
-		y = 11
+		x = 69
+		y = 14
 		cost = 3
 		prerequisite = {
 			focus = ITA_standardization
@@ -6359,6 +7567,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			air_experience = 25
@@ -6390,8 +7601,8 @@ focus_tree = {
 	focus = {
 		id = ITA_fighter_designs
 		icon = GFX_goal_saga_ITA_fighter_designs
-		x = 72
-		y = 11
+		x = 71
+		y = 14
 		cost = 3
 		prerequisite = {
 			focus = ITA_standardization
@@ -6400,6 +7611,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			air_experience = 25
@@ -6431,8 +7645,8 @@ focus_tree = {
 	focus = {
 		id = ITA_tank_bait
 		icon = GFX_goal_saga_ITA_tank_bait
-		x = 74
-		y = 11
+		x = 73
+		y = 14
 		cost = 3
 		prerequisite = {
 			focus = ITA_standardization
@@ -6485,30 +7699,38 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_saga_il_gobbo_maledetto
-		icon = GFX_goal_saga_ITA_saga_il_gobbo_maledetto
-		x = 70
-		y = 12
+		id = ITA_saga_this_beautiful_dream
+		icon = GFX_goal_saga_ITA_saga_this_beautiful_dream
+		x = 68
+		y = 15
 		cost = 3
 		prerequisite = {
 			focus = ITA_bomber_designs
 		}
 		search_filters = {
-			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_RESEARCH
 		}
 		ai_will_do = {
-			factor = 15
+			factor = 10
 		}
 		completion_reward = {
-			add_ideas = ITA_saga_gobbo_idea
+			add_tech_bonus = {
+				name = ITA_saga_this_beautiful_dream
+				bonus = 0.5
+				uses = 2
+				category = air_equipment
+			}
+			country_event = {
+				id = ita_saga.27
+			}
 		}
 	}
 
 	focus = {
 		id = ITA_supremacy_in_the_skies
 		icon = GFX_goal_saga_ITA_supremacy_in_the_skies
-		x = 72
-		y = 12
+		x = 71
+		y = 15
 		cost = 4
 		prerequisite = {
 			focus = ITA_fighter_designs
@@ -6517,6 +7739,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_AIR_XP
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_to_variable = {
@@ -6555,40 +7780,12 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = ITA_saga_this_beautiful_dream
-		icon = GFX_goal_saga_ITA_saga_this_beautiful_dream
-		x = 72
-		y = 13
-		cost = 3
-		prerequisite = {
-			focus = ITA_supremacy_in_the_skies
-		}
-		search_filters = {
-			FOCUS_FILTER_RESEARCH
-		}
-		ai_will_do = {
-			factor = 10
-		}
-		completion_reward = {
-			add_tech_bonus = {
-				name = ITA_saga_this_beautiful_dream
-				bonus = 0.5
-				uses = 2
-				category = air_equipment
-			}
-			country_event = {
-				id = ita_saga.27
-			}
-		}
-	}
-
 	### REGIA MARINA
 
 	focus = {
 		id = ITA_naval_power_projection
 		icon = GFX_goal_saga_ITA_naval_power_projection
-		x = 88
+		x = 91
 		y = 0
 		cost = 4
 		search_filters = {
@@ -6691,7 +7888,7 @@ focus_tree = {
 	focus = {
 		id = ITA_intensify_torpedo_manufacturing
 		icon = GFX_goal_saga_ITA_intensify_torpedo_manufacturing
-		x = 82
+		x = 85
 		y = 1
 		cost = 2
 		prerequisite = {
@@ -6699,6 +7896,9 @@ focus_tree = {
 		}
 		search_filters = {
 			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_to_variable = {
@@ -6717,7 +7917,7 @@ focus_tree = {
 	focus = {
 		id = ITA_naval_air_coordination
 		icon = GFX_goal_saga_ITA_naval_air_coordination
-		x = 81
+		x = 85
 		y = 2
 		cost = 4
 		prerequisite = {
@@ -6727,6 +7927,9 @@ focus_tree = {
 			FOCUS_FILTER_AIR_XP
 			FOCUS_FILTER_NAVY_XP
 			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_to_variable = {
@@ -6769,104 +7972,60 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_decima_flottiglia_mas
-		icon = GFX_goal_saga_ITA_decima_flottiglia_mas
-		x = 83
-		y = 2
-		cost = 4
+		id = ITA_expand_naval_intelligence
+		icon = GFX_goal_saga_ITA_expand_naval_intelligence
+		x = 85
+		y = 3
+		cost = 3
 		prerequisite = {
-			focus = ITA_intensify_torpedo_manufacturing
+			focus = ITA_naval_air_coordination
 		}
 		search_filters = {
 			FOCUS_FILTER_NAVY_XP
 		}
+		ai_will_do = {
+			factor = 15
+		}
 		completion_reward = {
 			add_to_variable = {
-				ITA_rm_convoy_raiding_efficiency_factor = 0.02
+				ITA_rm_decryption_factor = 0.05
 			}
 			add_to_variable = {
-				ITA_rm_naval_critical_score_chance_factor = 0.02
+				ITA_rm_navy_intel_factor = 0.1
 			}
-			add_to_variable = {
-				ITA_rm_sub_retreat_speed = 0.05
-			}
-			custom_effect_tooltip = ITA_decima_flottiglia_mas_rm_tt
+			custom_effect_tooltip = ITA_expand_naval_intelligence_rm_tt
 			navy_experience = 25
-			show_unit_leaders_tooltip = ITA_junio_valerio_borghese
 		}
 	}
 
 	focus = {
-		id = ITA_midget_submarines
-		icon = GFX_goal_saga_ITA_midget_submarines
-		x = 82
-		y = 3
+		id = ITA_cooperation_programs
+		icon = GFX_goal_saga_ITA_cooperation_programs
+		x = 85
+		y = 4
 		cost = 3
 		prerequisite = {
-			focus = ITA_decima_flottiglia_mas
+			focus = ITA_expand_naval_intelligence
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_NAVY_XP
-			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
-			navy_experience = 15
-			add_doctrine_cost_reduction = {
-				name = ITA_midget_submarines
-				cost_reduction = 0.5
-				uses = 1
-				category = naval_doctrine
-			}
+			navy_experience = 25
+			add_political_power = 50
 			add_tech_bonus = {
-				name = ITA_midget_submarines
+				name = ITA_cooperation_programs
 				bonus = 1.0
 				uses = 1
 				category = dd_tech
 			}
-			random_owned_controlled_state = {
-				limit = {
-					is_fully_controlled_by = ROOT
-					is_coastal = yes
-				}
-				prioritize = {
-					158
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_saga_the_raid_on_alexandria
-		icon = GFX_goal_saga_ITA_saga_the_raid_on_alexandria
-		x = 84
-		y = 3
-		cost = 4
-		prerequisite = {
-			focus = ITA_decima_flottiglia_mas
-		}
-		available = {
-			has_war_with = ENG
-		}
-		search_filters = {
-			FOCUS_FILTER_WAR_SUPPORT
-			FOCUS_FILTER_NAVY_XP
-		}
-		ai_will_do = {
-			factor = 20
-		}
-		completion_reward = {
-			add_war_support = 0.05
-			navy_experience = 50
-			add_ideas = ITA_saga_alexandria_idea
-			country_event = {
-				id = ita_saga.29
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 20
 			}
 		}
 	}
@@ -6874,7 +8033,7 @@ focus_tree = {
 	focus = {
 		id = ITA_expand_naval_facilities
 		icon = GFX_goal_saga_ITA_expand_naval_facilities
-		x = 86
+		x = 88
 		y = 1
 		cost = 4
 		prerequisite = {
@@ -6892,6 +8051,9 @@ focus_tree = {
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_breakthrough_points = {
@@ -7028,7 +8190,7 @@ focus_tree = {
 	focus = {
 		id = ITA_improve_overseas_naval_bases
 		icon = GFX_goal_saga_ITA_improve_overseas_naval_bases
-		x = 85
+		x = 87
 		y = 2
 		cost = 3
 		prerequisite = {
@@ -7049,6 +8211,9 @@ focus_tree = {
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			if = {
@@ -7226,16 +8391,171 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_milizia_marittima_di_artiglieria
-		icon = GFX_goal_saga_ITA_milizia_marittima_di_artiglieria
-		x = 87
+		id = ITA_stockpile_fuel
+		icon = GFX_goal_saga_ITA_stockpile_fuel
+		x = 89
 		y = 2
 		cost = 3
 		prerequisite = {
 			focus = ITA_expand_naval_facilities
 		}
+		available = {
+			is_at_peace_exiled_countries_excluded = yes
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_timed_idea = {
+				idea = ITA_stockpiling_fuel
+				days = 730
+			}
+			if = {
+				limit = {
+					849 = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = fuel_silo
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				849 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = fuel_silo
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				random_core_state = {
+					limit = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = fuel_silo
+							size > 0
+							include_locked = yes
+						}
+					}
+					prioritize = {
+						852
+						736
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = fuel_silo
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					117 = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = fuel_silo
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				117 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = fuel_silo
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				random_core_state = {
+					limit = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = fuel_silo
+							size > 0
+							include_locked = yes
+						}
+					}
+					prioritize = {
+						157
+						162
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = fuel_silo
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					115 = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = fuel_silo
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				115 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = fuel_silo
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				random_core_state = {
+					limit = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = fuel_silo
+							size > 0
+							include_locked = yes
+						}
+					}
+					prioritize = {
+						156
+						114
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = fuel_silo
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_milizia_marittima_di_artiglieria
+		icon = GFX_goal_saga_ITA_milizia_marittima_di_artiglieria
+		x = 87
+		y = 3
+		cost = 3
+		prerequisite = {
+			focus = ITA_improve_overseas_naval_bases
+		}
 		search_filters = {
 			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_tech_bonus = {
@@ -7266,11 +8586,10 @@ focus_tree = {
 	focus = {
 		id = ITA_forza_navale_especiale
 		icon = GFX_goal_saga_ITA_forza_navale_especiale
-		x = 86
-		y = 3
+		x = 87
+		y = 4
 		cost = 4
 		prerequisite = {
-			focus = ITA_improve_overseas_naval_bases
 			focus = ITA_milizia_marittima_di_artiglieria
 		}
 		available = {
@@ -7287,7 +8606,7 @@ focus_tree = {
 		completion_reward = {
 			ITA_crown_small = yes
 			add_to_variable = {
-				ITA_rm_special_forces_cap = 0.02
+				ITA_rm_special_forces_cap = 0.05
 			}
 			add_to_variable = {
 				ITA_rm_amphibious_invasion = 0.05
@@ -7298,7 +8617,7 @@ focus_tree = {
 			add_to_variable = {
 				ITA_rm_invasion_preparation = -0.1
 			}
-			custom_effect_tooltip = ITA_forza_navale_especiale_rm_tt
+			custom_effect_tooltip = ITA_route_san_marco_tt
 			hidden_effect = {
 				if = {
 					limit = {
@@ -7519,7 +8838,7 @@ focus_tree = {
 	focus = {
 		id = ITA_supermarina
 		icon = GFX_goal_saga_ITA_supermarina
-		x = 90
+		x = 93
 		y = 1
 		cost = 4
 		prerequisite = {
@@ -7528,6 +8847,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_BALANCE_OF_POWER
 			FOCUS_FILTER_NAVY_XP
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			ITA_crown_small = yes
@@ -7572,80 +8894,243 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_expand_naval_intelligence
-		icon = GFX_goal_saga_ITA_expand_naval_intelligence
-		x = 89
+		id = ITA_navi_da_battaglia
+		icon = GFX_goal_saga_ITA_navi_da_battaglia
+		x = 91
 		y = 2
-		cost = 3
+		cost = 4
 		prerequisite = {
 			focus = ITA_supermarina
 		}
-		search_filters = {
-			FOCUS_FILTER_NAVY_XP
-		}
-		completion_reward = {
-			add_to_variable = {
-				ITA_rm_decryption_factor = 0.05
-			}
-			add_to_variable = {
-				ITA_rm_navy_intel_factor = 0.1
-			}
-			custom_effect_tooltip = ITA_expand_naval_intelligence_rm_tt
-			navy_experience = 25
-		}
-	}
-
-	focus = {
-		id = ITA_cooperation_programs
-		icon = GFX_goal_saga_ITA_cooperation_programs
-		x = 89
-		y = 3
-		cost = 3
-		prerequisite = {
-			focus = ITA_expand_naval_intelligence
+		mutually_exclusive = {
+			focus = ITA_saga_a_hundred_submarines
+			focus = ITA_decima_flottiglia_mas
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_NAVY_XP
+			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = {
+			factor = 60
 		}
 		completion_reward = {
-			navy_experience = 25
-			custom_effect_tooltip = ITA_cooperation_programs_decisions_tt
+			navy_experience = 15
+			add_doctrine_cost_reduction = {
+				name = ITA_navi_da_battaglia
+				cost_reduction = 0.50
+				uses = 2
+				category = naval_doctrine
+			}
+			add_tech_bonus = {
+				name = ITA_navi_da_battaglia
+				bonus = 1.5
+				uses = 2
+				category = bb_tech
+				category = bc_tech
+				technology = basic_heavy_battery
+				technology = improved_heavy_battery
+				technology = advanced_heavy_battery
+			}
 			if = {
 				limit = {
-					NOT = {
-						has_war_with = SWE
-						any_enemy_country = {
-							is_in_faction_with = SWE
-						}
-					}
+					has_dlc = "Man the Guns"
 				}
-				SWE = {
-					country_event = {
-						id = BBA_italy_naval_cooperation_programs.08
-						hours = 1
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_heavy_2
+						creator = "ITA"
+						version_name = "Littorio Class"
 					}
+					name = "Roma"
+					requested_factories = 1
+					progress = 0.45
+					amount = 1
 				}
-				custom_effect_tooltip = if_they_accept
-				effect_tooltip = {
-					custom_effect_tooltip = ITA_cooperation_programs_deal_sweden_tt
-					add_timed_idea = {
-						idea = ITA_sold_obsolete_escort_ships_ns
-						days = 365
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_heavy_2
+						creator = "ITA"
+						version_name = "Littorio Class"
 					}
+					name = "Impero"
+					requested_factories = 1
+					progress = 0.45
+					amount = 1
 				}
 			}
+			else = {
+				add_equipment_production = {
+					equipment = {
+						type = battleship_2
+						creator = "ITA"
+						version_name = "Littorio Class"
+					}
+					requested_factories = 1
+					progress = 0.45
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = battleship_2
+						creator = "ITA"
+						version_name = "Littorio Class"
+					}
+					requested_factories = 1
+					progress = 0.45
+					amount = 1
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_coastal = yes
+				}
+				prioritize = {
+					736
+					158
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			country_event = {
+				id = ita_saga.28
+			}
+			custom_effect_tooltip = ITA_route_line_tt
+			add_ideas = ITA_route_line_1
+		}
+	}
+
+	focus = {
+		id = ITA_saga_fire_in_the_dark
+		icon = GFX_goal_saga_ITA_saga_fire_in_the_dark
+		x = 91
+		y = 3
+		cost = 3
+		prerequisite = {
+			focus = ITA_navi_da_battaglia
+		}
+		search_filters = {
+			FOCUS_FILTER_NAVY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = ITA_saga_fire_in_the_dark
+				bonus = 1.0
+				uses = 1
+				category = radar_tech
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_line_1
+				add_idea = ITA_route_line_2
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_rn_roma
+		icon = GFX_goal_saga_ITA_saga_rn_roma
+		x = 91
+		y = 4
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_fire_in_the_dark
+		}
+		search_filters = {
+			FOCUS_FILTER_BALANCE_OF_POWER
+			FOCUS_FILTER_NAVY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			navy_experience = 50
+			swap_ideas = {
+				remove_idea = ITA_route_line_2
+				add_idea = ITA_route_line_3
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_a_hundred_submarines
+		icon = GFX_goal_saga_ITA_saga_a_hundred_submarines
+		x = 93
+		y = 2
+		cost = 4
+		prerequisite = {
+			focus = ITA_supermarina
+		}
+		mutually_exclusive = {
+			focus = ITA_navi_da_battaglia
+			focus = ITA_decima_flottiglia_mas
+		}
+		search_filters = {
+			FOCUS_FILTER_NAVY_XP
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			custom_effect_tooltip = ITA_route_boats_tt
+			ITA_route_spawn_boats = yes
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_doctrine_cost_reduction = {
+				name = ITA_saga_a_hundred_submarines
+				cost_reduction = 0.5
+				uses = 2
+				category = naval_doctrine
+			}
+			add_ideas = ITA_route_boats_1
 		}
 	}
 
 	focus = {
 		id = ITA_saga_betasom
 		icon = GFX_goal_saga_ITA_saga_betasom
-		x = 89
-		y = 4
+		x = 93
+		y = 3
 		cost = 4
 		prerequisite = {
-			focus = ITA_cooperation_programs
+			focus = ITA_saga_a_hundred_submarines
 		}
 		available = {
 			has_war_with = ENG
@@ -7658,7 +9143,10 @@ focus_tree = {
 		}
 		completion_reward = {
 			navy_experience = 25
-			add_ideas = ITA_saga_betasom_idea
+			swap_ideas = {
+				remove_idea = ITA_route_boats_1
+				add_idea = ITA_route_boats_2
+			}
 			country_event = {
 				id = ita_saga.30
 			}
@@ -7666,158 +9154,218 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_stockpile_fuel
-		icon = GFX_goal_saga_ITA_stockpile_fuel
-		x = 91
+		id = ITA_saga_the_leonardo
+		icon = GFX_goal_saga_ITA_saga_the_leonardo
+		x = 93
+		y = 4
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_betasom
+		}
+		available = {
+			has_war_with = ENG
+		}
+		search_filters = {
+			FOCUS_FILTER_NAVY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			ITA_route_spawn_boats = yes
+			add_tech_bonus = {
+				name = ITA_saga_the_leonardo
+				bonus = 1.0
+				uses = 1
+				category = ss_tech
+			}
+			swap_ideas = {
+				remove_idea = ITA_route_boats_2
+				add_idea = ITA_route_boats_3
+			}
+		}
+	}
+
+	focus = {
+		id = ITA_decima_flottiglia_mas
+		icon = GFX_goal_saga_ITA_decima_flottiglia_mas
+		x = 95
 		y = 2
-		cost = 3
+		cost = 4
 		prerequisite = {
 			focus = ITA_supermarina
 		}
-		available = {
-			is_at_peace_exiled_countries_excluded = yes
+		mutually_exclusive = {
+			focus = ITA_navi_da_battaglia
+			focus = ITA_saga_a_hundred_submarines
+		}
+		search_filters = {
+			FOCUS_FILTER_NAVY_XP
+		}
+		ai_will_do = {
+			factor = 4
+		}
+		completion_reward = {
+			add_to_variable = {
+				ITA_rm_convoy_raiding_efficiency_factor = 0.05
+			}
+			add_to_variable = {
+				ITA_rm_naval_critical_score_chance_factor = 0.05
+			}
+			add_to_variable = {
+				ITA_rm_sub_retreat_speed = 0.05
+			}
+			custom_effect_tooltip = ITA_route_decima_rm_tt
+			navy_experience = 25
+			show_unit_leaders_tooltip = ITA_junio_valerio_borghese
+			custom_effect_tooltip = ITA_route_decima_tt
+			add_ideas = ITA_route_decima_1
+		}
+	}
+
+	focus = {
+		id = ITA_midget_submarines
+		icon = GFX_goal_saga_ITA_midget_submarines
+		x = 95
+		y = 3
+		cost = 3
+		prerequisite = {
+			focus = ITA_decima_flottiglia_mas
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_NAVY_XP
+			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
-			add_timed_idea = {
-				idea = ITA_stockpiling_fuel
-				days = 730
+			navy_experience = 15
+			add_doctrine_cost_reduction = {
+				name = ITA_midget_submarines
+				cost_reduction = 0.5
+				uses = 1
+				category = naval_doctrine
 			}
-			if = {
+			add_tech_bonus = {
+				name = ITA_midget_submarines
+				bonus = 1.0
+				uses = 1
+				category = dd_tech
+			}
+			random_owned_controlled_state = {
 				limit = {
-					849 = {
-						is_controlled_by = ROOT
-						free_building_slots = {
-							building = fuel_silo
-							size > 0
-							include_locked = yes
-						}
-					}
+					is_fully_controlled_by = ROOT
+					is_coastal = yes
 				}
-				849 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = fuel_silo
-						level = 1
-						instant_build = yes
-					}
+				prioritize = {
+					158
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
 				}
 			}
-			else = {
-				random_core_state = {
-					limit = {
-						is_controlled_by = ROOT
-						free_building_slots = {
-							building = fuel_silo
-							size > 0
-							include_locked = yes
-						}
-					}
-					prioritize = {
-						852
-						736
-					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = fuel_silo
-						level = 1
-						instant_build = yes
-					}
-				}
+			swap_ideas = {
+				remove_idea = ITA_route_decima_1
+				add_idea = ITA_route_decima_2
 			}
-			if = {
-				limit = {
-					117 = {
-						is_controlled_by = ROOT
-						free_building_slots = {
-							building = fuel_silo
-							size > 0
-							include_locked = yes
-						}
-					}
-				}
-				117 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = fuel_silo
-						level = 1
-						instant_build = yes
-					}
-				}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_memento_audere_semper
+		icon = GFX_goal_saga_ITA_saga_memento_audere_semper
+		x = 95
+		y = 4
+		cost = 4
+		prerequisite = {
+			focus = ITA_midget_submarines
+		}
+		available = {
+			has_war = yes
+		}
+		search_filters = {
+			FOCUS_FILTER_NAVY_XP
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			navy_experience = 50
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 50
 			}
-			else = {
-				random_core_state = {
-					limit = {
-						is_controlled_by = ROOT
-						free_building_slots = {
-							building = fuel_silo
-							size > 0
-							include_locked = yes
-						}
-					}
-					prioritize = {
-						157
-						162
-					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = fuel_silo
-						level = 1
-						instant_build = yes
-					}
-				}
+			swap_ideas = {
+				remove_idea = ITA_route_decima_2
+				add_idea = ITA_route_decima_3
 			}
-			if = {
-				limit = {
-					115 = {
-						is_controlled_by = ROOT
-						free_building_slots = {
-							building = fuel_silo
-							size > 0
-							include_locked = yes
-						}
-					}
-				}
-				115 = {
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = fuel_silo
-						level = 1
-						instant_build = yes
-					}
-				}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_raid_on_alexandria
+		icon = GFX_goal_saga_ITA_saga_the_raid_on_alexandria
+		x = 95
+		y = 5
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_memento_audere_semper
+		}
+		available = {
+			has_war_with = ENG
+		}
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+			FOCUS_FILTER_NAVY_XP
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			navy_experience = 50
+			add_ideas = ITA_saga_alexandria_idea
+			country_event = {
+				id = ita_saga.29
 			}
-			else = {
-				random_core_state = {
-					limit = {
-						is_controlled_by = ROOT
-						free_building_slots = {
-							building = fuel_silo
-							size > 0
-							include_locked = yes
-						}
-					}
-					prioritize = {
-						156
-						114
-					}
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = {
-						type = fuel_silo
-						level = 1
-						instant_build = yes
-					}
-				}
-			}
+		}
+	}
+
+	focus = {
+		id = ITA_saga_the_night_of_taranto
+		icon = GFX_goal_saga_ITA_saga_the_night_of_taranto
+		x = 93
+		y = 5
+		cost = 4
+		prerequisite = {
+			focus = ITA_saga_rn_roma
+			focus = ITA_saga_the_leonardo
+			focus = ITA_saga_memento_audere_semper
+		}
+		available = {
+			has_war_with = ENG
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		completion_reward = {
+			add_ideas = ITA_saga_taranto_idea
+			ITA_crown_small = yes
 		}
 	}
 
 	focus = {
 		id = ITA_oto_naval_guns
 		icon = GFX_goal_saga_ITA_oto_naval_guns
-		x = 94
+		x = 97
 		y = 1
 		cost = 2
 		prerequisite = {
@@ -7829,6 +9377,9 @@ focus_tree = {
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_RESEARCH
+		}
+		ai_will_do = {
+			factor = 15
 		}
 		completion_reward = {
 			add_to_variable = {
@@ -7883,7 +9434,7 @@ focus_tree = {
 	focus = {
 		id = ITA_incrociatori_leggeri
 		icon = GFX_goal_saga_ITA_incrociatori_leggeri
-		x = 93
+		x = 97
 		y = 2
 		cost = 4
 		prerequisite = {
@@ -7894,6 +9445,9 @@ focus_tree = {
 			FOCUS_FILTER_RESEARCH
 			FOCUS_FILTER_NAVY_XP
 		}
+		ai_will_do = {
+			factor = 15
+		}
 		completion_reward = {
 			add_to_variable = {
 				ITA_rm_screening_efficiency = 0.05
@@ -7902,7 +9456,6 @@ focus_tree = {
 			hidden_effect = {
 				add_ideas = ITA_hidden_light_cruisers_production_ns
 			}
-			custom_effect_tooltip = ITA_ricostruzione_industriale_cg_penalty_tt
 			navy_experience = 25
 			add_doctrine_cost_reduction = {
 				name = ITA_incrociatori_leggeri
@@ -7923,7 +9476,7 @@ focus_tree = {
 	focus = {
 		id = ITA_incrociatori_pesanti
 		icon = GFX_goal_saga_ITA_incrociatori_pesanti
-		x = 98
+		x = 102
 		y = 2
 		cost = 4
 		prerequisite = {
@@ -7934,6 +9487,9 @@ focus_tree = {
 			FOCUS_FILTER_RESEARCH
 			FOCUS_FILTER_NAVY_XP
 		}
+		ai_will_do = {
+			factor = 15
+		}
 		completion_reward = {
 			add_to_variable = {
 				ITA_rm_strike_force_movement_org_loss = -0.05
@@ -7942,7 +9498,6 @@ focus_tree = {
 			hidden_effect = {
 				add_ideas = ITA_hidden_heavy_cruisers_production_ns
 			}
-			custom_effect_tooltip = ITA_ricostruzione_industriale_cg_penalty_tt
 			navy_experience = 25
 			add_doctrine_cost_reduction = {
 				name = ITA_incrociatori_pesanti
@@ -7961,151 +9516,9 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_cacciatorpediniere_di_scorta
-		icon = GFX_goal_saga_ITA_cacciatorpediniere_di_scorta
-		x = 92
-		y = 3
-		cost = 3
-		prerequisite = {
-			focus = ITA_incrociatori_leggeri
-		}
-		available = {
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}
-				has_tech = improved_ship_hull_light
-				has_tech = sonar
-			}
-			else = {
-				has_tech = improved_destroyer
-			}
-			has_tech = cavity_magnatron
-		}
-		search_filters = {
-			FOCUS_FILTER_INDUSTRY
-			FOCUS_FILTER_NAVY_XP
-			FOCUS_FILTER_RESEARCH
-		}
-		completion_reward = {
-			navy_experience = 15
-			add_doctrine_cost_reduction = {
-				name = ITA_cacciatorpediniere_di_scorta
-				cost_reduction = 0.50
-				uses = 2
-				category = naval_doctrine
-			}
-			add_tech_bonus = {
-				name = ITA_cacciatorpediniere_di_scorta
-				bonus = 1.0
-				uses = 1
-				category = dd_tech
-			}
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}
-				if = {
-					limit = {
-						has_tech = basic_light_battery
-					}
-					create_equipment_variant = {
-						name = "Comandanti Medaglie d'Oro Class"
-						type = ship_hull_light_3
-						name_group = ITA_DD_HISTORICAL
-						parent_version = 0
-						allow_without_tech = yes
-						modules = {
-							fixed_ship_battery_slot = dp_light_battery
-							fixed_ship_anti_air_slot = ship_anti_air_2
-							fixed_ship_fire_control_system_slot = ship_sonar_1
-							fixed_ship_radar_slot = ship_radar_1
-							fixed_ship_engine_slot = light_ship_engine_2
-							fixed_ship_torpedo_slot = ship_torpedo_2
-							mid_1_custom_slot = empty
-							rear_1_custom_slot = ship_depth_charge_2
-							front_1_custom_slot = dp_light_battery
-						}
-					}
-				}
-				else = {
-					create_equipment_variant = {
-						name = "Comandanti Medaglie d'Oro Class"
-						type = ship_hull_light_3
-						name_group = ITA_DD_HISTORICAL
-						parent_version = 0
-						allow_without_tech = yes
-						modules = {
-							fixed_ship_battery_slot = ship_light_battery_2
-							fixed_ship_anti_air_slot = ship_anti_air_2
-							fixed_ship_fire_control_system_slot = ship_sonar_1
-							fixed_ship_radar_slot = ship_radar_1
-							fixed_ship_engine_slot = light_ship_engine_2
-							fixed_ship_torpedo_slot = ship_torpedo_2
-							mid_1_custom_slot = empty
-							rear_1_custom_slot = ship_depth_charge_2
-							front_1_custom_slot = ship_light_battery_2
-						}
-					}
-				}
-				add_equipment_production = {
-					equipment = {
-						type = ship_hull_light_3
-						creator = "ITA"
-						version_name = "Comandanti Medaglie d'Oro Class"
-					}
-					name = "Comandante Margottini"
-					requested_factories = 2
-					progress = 0.35
-					amount = 3
-				}
-			}
-			else = {
-				create_equipment_variant = {
-					name = "Comandanti Medaglie d'Oro Class"
-					type = destroyer_3
-					allow_without_tech = yes
-					upgrades = {
-						ship_torpedo_upgrade = 2
-						destroyer_engine_upgrade = 2
-						ship_ASW_upgrade = 2
-						ship_anti_air_upgrade = 2
-					}
-				}
-				add_equipment_production = {
-					equipment = {
-						type = destroyer_3
-						creator = "ITA"
-						version_name = "Comandanti Medaglie d'Oro Class"
-					}
-					requested_factories = 2
-					progress = 0.35
-					amount = 3
-				}
-			}
-			random_owned_controlled_state = {
-				limit = {
-					is_fully_controlled_by = ROOT
-					is_coastal = yes
-				}
-				prioritize = {
-					162
-					158
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
 		id = ITA_ispettorato_dei_mezzi_antisommergibili
 		icon = GFX_goal_saga_ITA_ispettorato_dei_mezzi_antisommergibili
-		x = 94
+		x = 97
 		y = 3
 		cost = 3
 		prerequisite = {
@@ -8255,130 +9668,26 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_navi_da_battaglia
-		icon = GFX_goal_saga_ITA_navi_da_battaglia
-		x = 96
-		y = 3
-		cost = 4
+		id = ITA_cacciatorpediniere_di_scorta
+		icon = GFX_goal_saga_ITA_cacciatorpediniere_di_scorta
+		x = 97
+		y = 4
+		cost = 3
 		prerequisite = {
-			focus = ITA_incrociatori_pesanti
-		}
-		search_filters = {
-			FOCUS_FILTER_INDUSTRY
-			FOCUS_FILTER_NAVY_XP
-			FOCUS_FILTER_RESEARCH
-		}
-		completion_reward = {
-			navy_experience = 15
-			add_doctrine_cost_reduction = {
-				name = ITA_navi_da_battaglia
-				cost_reduction = 0.50
-				uses = 2
-				category = naval_doctrine
-			}
-			add_tech_bonus = {
-				name = ITA_navi_da_battaglia
-				bonus = 1.5
-				uses = 2
-				category = bb_tech
-				category = bc_tech
-				technology = basic_heavy_battery
-				technology = improved_heavy_battery
-				technology = advanced_heavy_battery
-			}
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}
-				add_equipment_production = {
-					equipment = {
-						type = ship_hull_heavy_2
-						creator = "ITA"
-						version_name = "Littorio Class"
-					}
-					name = "Roma"
-					requested_factories = 1
-					progress = 0.45
-					amount = 1
-				}
-				add_equipment_production = {
-					equipment = {
-						type = ship_hull_heavy_2
-						creator = "ITA"
-						version_name = "Littorio Class"
-					}
-					name = "Impero"
-					requested_factories = 1
-					progress = 0.45
-					amount = 1
-				}
-			}
-			else = {
-				add_equipment_production = {
-					equipment = {
-						type = battleship_2
-						creator = "ITA"
-						version_name = "Littorio Class"
-					}
-					requested_factories = 1
-					progress = 0.45
-					amount = 1
-				}
-				add_equipment_production = {
-					equipment = {
-						type = battleship_2
-						creator = "ITA"
-						version_name = "Littorio Class"
-					}
-					requested_factories = 1
-					progress = 0.45
-					amount = 1
-				}
-			}
-			random_owned_controlled_state = {
-				limit = {
-					is_fully_controlled_by = ROOT
-					is_coastal = yes
-				}
-				prioritize = {
-					736
-					158
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-			country_event = {
-				id = ita_saga.28
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_proper_carriers
-		icon = GFX_goal_saga_ITA_proper_carriers
-		x = 98
-		y = 3
-		cost = 4
-		prerequisite = {
-			focus = ITA_incrociatori_pesanti
-		}
-		mutually_exclusive = {
-			focus = ITA_refit_civilian_ships
+			focus = ITA_ispettorato_dei_mezzi_antisommergibili
 		}
 		available = {
 			if = {
 				limit = {
 					has_dlc = "Man the Guns"
 				}
-				has_tech = early_ship_hull_carrier
+				has_tech = improved_ship_hull_light
+				has_tech = sonar
 			}
 			else = {
-				has_tech = early_carrier
+				has_tech = improved_destroyer
 			}
+			has_tech = cavity_magnatron
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -8390,11 +9699,17 @@ focus_tree = {
 		}
 		completion_reward = {
 			navy_experience = 15
+			add_doctrine_cost_reduction = {
+				name = ITA_cacciatorpediniere_di_scorta
+				cost_reduction = 0.50
+				uses = 2
+				category = naval_doctrine
+			}
 			add_tech_bonus = {
-				name = ITA_proper_carriers
+				name = ITA_cacciatorpediniere_di_scorta
 				bonus = 1.0
 				uses = 1
-				category = cv_tech
+				category = dd_tech
 			}
 			if = {
 				limit = {
@@ -8402,73 +9717,80 @@ focus_tree = {
 				}
 				if = {
 					limit = {
-						NOT = {
-							has_tech = basic_ship_hull_carrier
+						has_tech = basic_light_battery
+					}
+					create_equipment_variant = {
+						name = "Comandanti Medaglie d'Oro Class"
+						type = ship_hull_light_3
+						name_group = ITA_DD_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = dp_light_battery
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_sonar_1
+							fixed_ship_radar_slot = ship_radar_1
+							fixed_ship_engine_slot = light_ship_engine_2
+							fixed_ship_torpedo_slot = ship_torpedo_2
+							mid_1_custom_slot = empty
+							rear_1_custom_slot = ship_depth_charge_2
+							front_1_custom_slot = dp_light_battery
 						}
 					}
-					set_technology = {
-						basic_ship_hull_carrier = 1
-					}
 				}
-				create_equipment_variant = {
-					name = "Aquila Class"
-					type = ship_hull_carrier_1
-					name_group = ITA_CV_HISTORICAL
-					parent_version = 0
-					allow_without_tech = yes
-					modules = {
-						fixed_ship_deck_slot_1 = ship_deck_space
-						fixed_ship_deck_slot_2 = ship_deck_space
-						fixed_ship_anti_air_slot = ship_anti_air_2
-						fixed_ship_radar_slot = empty
-						fixed_ship_engine_slot = carrier_ship_engine_2
-						fixed_ship_secondaries_slot = ship_secondaries_2
-						front_1_custom_slot = ship_deck_space
+				else = {
+					create_equipment_variant = {
+						name = "Comandanti Medaglie d'Oro Class"
+						type = ship_hull_light_3
+						name_group = ITA_DD_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_light_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_sonar_1
+							fixed_ship_radar_slot = ship_radar_1
+							fixed_ship_engine_slot = light_ship_engine_2
+							fixed_ship_torpedo_slot = ship_torpedo_2
+							mid_1_custom_slot = empty
+							rear_1_custom_slot = ship_depth_charge_2
+							front_1_custom_slot = ship_light_battery_2
+						}
 					}
 				}
 				add_equipment_production = {
 					equipment = {
-						type = ship_hull_carrier_1
+						type = ship_hull_light_3
 						creator = "ITA"
-						version_name = "Aquila Class"
+						version_name = "Comandanti Medaglie d'Oro Class"
 					}
-					name = "Aquila"
+					name = "Comandante Margottini"
 					requested_factories = 2
-					progress = 0.45
-					amount = 1
+					progress = 0.35
+					amount = 3
 				}
 			}
 			else = {
-				if = {
-					limit = {
-						NOT = {
-							has_tech = basic_carrier
-						}
-					}
-					set_technology = {
-						basic_carrier = 1
-					}
-				}
 				create_equipment_variant = {
-					name = "Aquila Class"
-					type = carrier_2
+					name = "Comandanti Medaglie d'Oro Class"
+					type = destroyer_3
 					allow_without_tech = yes
 					upgrades = {
-						ship_deckspace_upgrade = 3
-						carrier_armor_upgrade = 2
-						ship_engine_upgrade = 2
-						ship_reliability_upgrade = 2
+						ship_torpedo_upgrade = 2
+						destroyer_engine_upgrade = 2
+						ship_ASW_upgrade = 2
+						ship_anti_air_upgrade = 2
 					}
 				}
 				add_equipment_production = {
 					equipment = {
-						type = carrier_2
+						type = destroyer_3
 						creator = "ITA"
-						version_name = "Aquila Class"
+						version_name = "Comandanti Medaglie d'Oro Class"
 					}
 					requested_factories = 2
-					progress = 0.45
-					amount = 1
+					progress = 0.35
+					amount = 3
 				}
 			}
 			random_owned_controlled_state = {
@@ -8477,144 +9799,7 @@ focus_tree = {
 					is_coastal = yes
 				}
 				prioritize = {
-					158
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_refit_civilian_ships
-		icon = GFX_goal_saga_ITA_refit_civilian_ships
-		x = 100
-		y = 3
-		cost = 4
-		prerequisite = {
-			focus = ITA_incrociatori_pesanti
-		}
-		mutually_exclusive = {
-			focus = ITA_proper_carriers
-		}
-		search_filters = {
-			FOCUS_FILTER_INDUSTRY
-			FOCUS_FILTER_NAVY_XP
-			FOCUS_FILTER_RESEARCH
-		}
-		ai_will_do = {
-			factor = 15
-		}
-		completion_reward = {
-			custom_effect_tooltip = ITA_refit_civilian_ships_rm_tt
-			hidden_effect = {
-				add_ideas = ITA_hidden_deck_conversion_production_ns
-			}
-			navy_experience = 15
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}
-				if = {
-					limit = {
-						NOT = {
-							has_tech = early_ship_hull_carrier
-						}
-					}
-					set_technology = {
-						early_ship_hull_carrier = 1
-					}
-				}
-				create_equipment_variant = {
-					name = "Conte di Savoia Class - Converted Liner"
-					type = ship_hull_carrier_conversion_ca
-					name_group = ITA_CV_HISTORICAL
-					parent_version = 0
-					allow_without_tech = yes
-					modules = {
-						fixed_ship_deck_slot_1 = ship_deck_space
-						fixed_ship_anti_air_slot = ship_anti_air_2
-						fixed_ship_radar_slot = empty
-						fixed_ship_engine_slot = carrier_ship_engine_1
-						fixed_ship_secondaries_slot = ship_secondaries_1
-					}
-				}
-				add_equipment_production = {
-					equipment = {
-						type = ship_hull_carrier_conversion_ca
-						creator = "ITA"
-						version_name = "Conte di Savoia Class - Converted Liner"
-					}
-					name = "Conte di Savoia"
-					requested_factories = 1
-					progress = 0.65
-					amount = 1
-				}
-				add_equipment_production = {
-					equipment = {
-						type = ship_hull_carrier_conversion_ca
-						creator = "ITA"
-						version_name = "Conte di Savoia Class - Converted Liner"
-					}
-					name = "Rex"
-					requested_factories = 1
-					progress = 0.65
-					amount = 1
-				}
-			}
-			else = {
-				if = {
-					limit = {
-						NOT = {
-							has_tech = early_carrier
-						}
-					}
-					set_technology = {
-						early_carrier = 1
-					}
-				}
-				create_equipment_variant = {
-					name = "Conte di Savoia Class - Converted Liner"
-					type = carrier_1
-					allow_without_tech = yes
-					upgrades = {
-						ship_deckspace_upgrade = 2
-						carrier_armor_upgrade = 1
-						ship_engine_upgrade = 2
-						ship_reliability_upgrade = 2
-					}
-				}
-				add_equipment_production = {
-					equipment = {
-						type = carrier_1
-						creator = "ITA"
-						version_name = "Conte di Savoia Class - Converted Liner"
-					}
-					requested_factories = 1
-					progress = 0.65
-					amount = 1
-				}
-				add_equipment_production = {
-					equipment = {
-						type = carrier_1
-						creator = "ITA"
-						version_name = "Conte di Savoia Class - Converted Liner"
-					}
-					requested_factories = 1
-					progress = 0.65
-					amount = 1
-				}
-			}
-			random_owned_controlled_state = {
-				limit = {
-					is_fully_controlled_by = ROOT
-					is_coastal = yes
-				}
-				prioritize = {
+					162
 					158
 				}
 				add_extra_state_shared_building_slots = 2
@@ -8630,13 +9815,11 @@ focus_tree = {
 	focus = {
 		id = ITA_flotta_d_evasione
 		icon = GFX_goal_saga_ITA_flotta_d_evasione
-		x = 94
-		y = 4
+		x = 99
+		y = 3
 		cost = 4
 		prerequisite = {
-			focus = ITA_cacciatorpediniere_di_scorta
-			focus = ITA_ispettorato_dei_mezzi_antisommergibili
-			focus = ITA_navi_da_battaglia
+			focus = ITA_incrociatori_leggeri
 		}
 		available = {
 			if = {
@@ -9114,49 +10297,272 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ITA_saga_the_night_of_taranto
-		icon = GFX_goal_saga_ITA_saga_the_night_of_taranto
-		x = 96
-		y = 4
+		id = ITA_proper_carriers
+		icon = GFX_goal_saga_ITA_proper_carriers
+		x = 101
+		y = 3
 		cost = 4
 		prerequisite = {
-			focus = ITA_navi_da_battaglia
+			focus = ITA_incrociatori_pesanti
+		}
+		mutually_exclusive = {
+			focus = ITA_refit_civilian_ships
 		}
 		available = {
-			has_war_with = ENG
+			if = {
+				limit = {
+					has_dlc = "Man the Guns"
+				}
+				has_tech = early_ship_hull_carrier
+			}
+			else = {
+				has_tech = early_carrier
+			}
 		}
 		search_filters = {
-			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_NAVY_XP
+			FOCUS_FILTER_RESEARCH
 		}
 		ai_will_do = {
 			factor = 15
 		}
 		completion_reward = {
-			add_ideas = ITA_saga_taranto_idea
+			navy_experience = 15
+			add_tech_bonus = {
+				name = ITA_proper_carriers
+				bonus = 1.0
+				uses = 1
+				category = cv_tech
+			}
+			if = {
+				limit = {
+					has_dlc = "Man the Guns"
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_tech = basic_ship_hull_carrier
+						}
+					}
+					set_technology = {
+						basic_ship_hull_carrier = 1
+					}
+				}
+				create_equipment_variant = {
+					name = "Aquila Class"
+					type = ship_hull_carrier_1
+					name_group = ITA_CV_HISTORICAL
+					parent_version = 0
+					allow_without_tech = yes
+					modules = {
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_deck_slot_2 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_2
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = carrier_ship_engine_2
+						fixed_ship_secondaries_slot = ship_secondaries_2
+						front_1_custom_slot = ship_deck_space
+					}
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_carrier_1
+						creator = "ITA"
+						version_name = "Aquila Class"
+					}
+					name = "Aquila"
+					requested_factories = 2
+					progress = 0.45
+					amount = 1
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = {
+							has_tech = basic_carrier
+						}
+					}
+					set_technology = {
+						basic_carrier = 1
+					}
+				}
+				create_equipment_variant = {
+					name = "Aquila Class"
+					type = carrier_2
+					allow_without_tech = yes
+					upgrades = {
+						ship_deckspace_upgrade = 3
+						carrier_armor_upgrade = 2
+						ship_engine_upgrade = 2
+						ship_reliability_upgrade = 2
+					}
+				}
+				add_equipment_production = {
+					equipment = {
+						type = carrier_2
+						creator = "ITA"
+						version_name = "Aquila Class"
+					}
+					requested_factories = 2
+					progress = 0.45
+					amount = 1
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_coastal = yes
+				}
+				prioritize = {
+					158
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
 		}
 	}
 
 	focus = {
-		id = ITA_saga_rn_roma
-		icon = GFX_goal_saga_ITA_saga_rn_roma
-		x = 95
-		y = 5
-		cost = 5
+		id = ITA_refit_civilian_ships
+		icon = GFX_goal_saga_ITA_refit_civilian_ships
+		x = 103
+		y = 3
+		cost = 4
 		prerequisite = {
-			focus = ITA_flotta_d_evasione
-			focus = ITA_saga_the_night_of_taranto
+			focus = ITA_incrociatori_pesanti
+		}
+		mutually_exclusive = {
+			focus = ITA_proper_carriers
 		}
 		search_filters = {
-			FOCUS_FILTER_BALANCE_OF_POWER
+			FOCUS_FILTER_INDUSTRY
 			FOCUS_FILTER_NAVY_XP
+			FOCUS_FILTER_RESEARCH
 		}
 		ai_will_do = {
 			factor = 15
 		}
 		completion_reward = {
-			ITA_crown_small = yes
-			add_ideas = ITA_saga_roma_idea
-			navy_experience = 50
+			custom_effect_tooltip = ITA_refit_civilian_ships_rm_tt
+			hidden_effect = {
+				add_ideas = ITA_hidden_deck_conversion_production_ns
+			}
+			navy_experience = 15
+			if = {
+				limit = {
+					has_dlc = "Man the Guns"
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_tech = early_ship_hull_carrier
+						}
+					}
+					set_technology = {
+						early_ship_hull_carrier = 1
+					}
+				}
+				create_equipment_variant = {
+					name = "Conte di Savoia Class - Converted Liner"
+					type = ship_hull_carrier_conversion_ca
+					name_group = ITA_CV_HISTORICAL
+					parent_version = 0
+					allow_without_tech = yes
+					modules = {
+						fixed_ship_deck_slot_1 = ship_deck_space
+						fixed_ship_anti_air_slot = ship_anti_air_2
+						fixed_ship_radar_slot = empty
+						fixed_ship_engine_slot = carrier_ship_engine_1
+						fixed_ship_secondaries_slot = ship_secondaries_1
+					}
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_carrier_conversion_ca
+						creator = "ITA"
+						version_name = "Conte di Savoia Class - Converted Liner"
+					}
+					name = "Conte di Savoia"
+					requested_factories = 1
+					progress = 0.65
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_carrier_conversion_ca
+						creator = "ITA"
+						version_name = "Conte di Savoia Class - Converted Liner"
+					}
+					name = "Rex"
+					requested_factories = 1
+					progress = 0.65
+					amount = 1
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = {
+							has_tech = early_carrier
+						}
+					}
+					set_technology = {
+						early_carrier = 1
+					}
+				}
+				create_equipment_variant = {
+					name = "Conte di Savoia Class - Converted Liner"
+					type = carrier_1
+					allow_without_tech = yes
+					upgrades = {
+						ship_deckspace_upgrade = 2
+						carrier_armor_upgrade = 1
+						ship_engine_upgrade = 2
+						ship_reliability_upgrade = 2
+					}
+				}
+				add_equipment_production = {
+					equipment = {
+						type = carrier_1
+						creator = "ITA"
+						version_name = "Conte di Savoia Class - Converted Liner"
+					}
+					requested_factories = 1
+					progress = 0.65
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = carrier_1
+						creator = "ITA"
+						version_name = "Conte di Savoia Class - Converted Liner"
+					}
+					requested_factories = 1
+					progress = 0.65
+					amount = 1
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_coastal = yes
+				}
+				prioritize = {
+					158
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
 		}
 	}
 }

@@ -1,0 +1,1265 @@
+CRO_house_category = {
+	CRO_night_run = {
+		icon = GFX_decision_generic_naval
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_night_boats
+		}
+		available = {
+			has_capitulated = no
+			has_equipment = {
+				convoy > 8
+			}
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 75
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			random_list = {
+				75 = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment_1
+						amount = 1200
+						producer = CRO
+					}
+					add_equipment_to_stockpile = {
+						type = artillery_equipment_1
+						amount = 50
+						producer = CRO
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment_1
+						amount = 50
+						producer = CRO
+					}
+					add_fuel = 8000
+				}
+				25 = {
+					add_equipment_to_stockpile = {
+						type = convoy
+						amount = -8
+					}
+				}
+			}
+		}
+	}
+	CRO_double_shift = {
+		icon = GFX_decision_generic_factory
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_legions_arsenal
+		}
+		available = {
+			has_capitulated = no
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = CRO_saga_a_double_shift_idea
+				days = 60
+			}
+		}
+	}
+	CRO_syndicate_loan = {
+		icon = GFX_decision_generic_consumer_goods
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_gardens_and_trade
+		}
+		available = {
+			has_capitulated = no
+			OR = {
+				owns_state = 109
+				164 = {
+					is_owned_by = CRO
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+			}
+		}
+		cost = 60
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					owns_state = 109
+				}
+				109 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				164 = {
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_timed_idea = {
+				idea = CRO_saga_interest_on_the_loan_idea
+				days = 90
+			}
+		}
+	}
+	CRO_raise_front_rank = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = cro_special_forces
+		}
+		available = {
+			has_capitulated = no
+			custom_trigger_tooltip = {
+				tooltip = CRO_raised_tt
+				check_variable = {
+					CRO_raised < 4
+				}
+			}
+			has_manpower > 11000
+			has_equipment = {
+				infantry_equipment > 1200
+			}
+			has_equipment = {
+				artillery_equipment > 60
+			}
+		}
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			CRO_ensure_assault_template = yes
+			add_manpower = -10500
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1200
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = -60
+			}
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Jurisna Divizija\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+					owner = CRO
+					count = 1
+				}
+			}
+			hidden_effect = {
+				add_to_variable = {
+					CRO_raised = 1
+				}
+			}
+		}
+	}
+	CRO_raise_velebit = {
+		icon = GFX_decision_generic_mountain_fortification
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = YUG_mountain_brigades
+		}
+		available = {
+			has_capitulated = no
+			custom_trigger_tooltip = {
+				tooltip = CRO_raised_tt
+				check_variable = {
+					CRO_raised < 4
+				}
+			}
+			has_manpower > 11000
+			has_equipment = {
+				infantry_equipment > 1200
+			}
+			has_equipment = {
+				artillery_equipment > 60
+			}
+		}
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			CRO_ensure_velebit_template = yes
+			add_manpower = -10500
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1200
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = -60
+			}
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Gorska Divizija Velebit\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+					owner = CRO
+					count = 1
+				}
+			}
+			hidden_effect = {
+				add_to_variable = {
+					CRO_raised = 1
+				}
+			}
+		}
+	}
+	CRO_raise_island_companies = {
+		icon = GFX_decision_generic_human_torpedo
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_island_companies
+		}
+		available = {
+			has_capitulated = no
+			custom_trigger_tooltip = {
+				tooltip = CRO_raised_tt
+				check_variable = {
+					CRO_raised < 4
+				}
+			}
+			has_manpower > 11000
+			has_equipment = {
+				infantry_equipment > 1200
+			}
+			has_equipment = {
+				artillery_equipment > 60
+			}
+		}
+		cost = 40
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			CRO_ensure_marine_template = yes
+			add_manpower = -10500
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1200
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = -60
+			}
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Pomorska Divizija\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+					owner = CRO
+					count = 1
+				}
+			}
+			hidden_effect = {
+				add_to_variable = {
+					CRO_raised = 1
+				}
+			}
+		}
+	}
+	CRO_ask_the_consul = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = YUG_friendship_treaty_with_italy
+		}
+		available = {
+			has_capitulated = no
+			country_exists = ITA
+			NOT = {
+				has_war_with = ITA
+			}
+		}
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 120
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_fuel = 10000
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 10
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 60
+				producer = CRO
+			}
+		}
+	}
+	CRO_ask_vienna = {
+		icon = GFX_decision_generic_pickelhaube
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = YUG_invite_german_military_mission
+		}
+		available = {
+			has_capitulated = no
+			GER = {
+				exists = yes
+				has_capitulated = no
+			}
+		}
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 120
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			army_experience = 20
+			add_mastery = {
+				amount = 75
+				folder = land
+			}
+			CRO_berlin_small = yes
+		}
+	}
+	CRO_revise_the_plan = {
+		icon = GFX_decision_generic_construction
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_long_term_economic_planning
+		}
+		available = {
+			has_capitulated = no
+			owns_state = 109
+		}
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			109 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	CRO_ring_the_workshops = {
+		icon = GFX_decision_generic_industry
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_venerate_the_craftsman
+		}
+		available = {
+			has_capitulated = no
+		}
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 75
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1500
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 80
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 40
+				producer = CRO
+			}
+		}
+	}
+	CRO_another_year_of_shovels = {
+		icon = GFX_decision_generic_confiscation
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_prosecute_the_losers
+		}
+		available = {
+			has_capitulated = no
+			owns_state = 104
+			has_manpower > 5000
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_manpower = -5000
+			104 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	CRO_another_train_north = {
+		icon = GFX_decision_generic_train
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_sell_the_red_earth
+		}
+		available = {
+			has_capitulated = no
+			owns_state = 109
+			GER = {
+				exists = yes
+				has_capitulated = no
+			}
+		}
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 90
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_resource = {
+				type = aluminium
+				amount = -5
+				state = 109
+				days = 90
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1000
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 60
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 120
+				producer = CRO
+			}
+		}
+	}
+	CRO_trains_from_graz = {
+		icon = GFX_decision_generic_train
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_belgrade_mandate
+		}
+		available = {
+			has_capitulated = no
+			GER = {
+				exists = yes
+				has_capitulated = no
+			}
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 90
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1500
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 90
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 50
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = anti_air_equipment_1
+				amount = 50
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 60
+				producer = CRO
+			}
+			CRO_berlin_small = yes
+		}
+	}
+	CRO_borrow_an_officer = {
+		icon = GFX_decision_generic_pickelhaube
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_belgrade_mandate
+		}
+		available = {
+			has_capitulated = no
+			GER = {
+				exists = yes
+				has_capitulated = no
+			}
+			command_power > 20
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 120
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_command_power = -20
+			add_timed_idea = {
+				idea = CRO_saga_a_borrowed_officer_idea
+				days = 90
+			}
+			CRO_berlin_small = yes
+		}
+	}
+	CRO_sweep_the_hills = {
+		icon = GFX_decision_generic_scorched_earth
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_prinz_eugen
+		}
+		available = {
+			has_capitulated = no
+			has_manpower > 2500
+		}
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 120
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_manpower = -2500
+			every_owned_state = {
+				limit = {
+					NOT = {
+						is_core_of = CRO
+					}
+				}
+				add_resistance = -20
+				add_compliance = -8
+			}
+			army_experience = 10
+			CRO_berlin_small = yes
+		}
+	}
+	CRO_a_draft_for_the_east = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_369th_regiment
+		}
+		available = {
+			has_capitulated = no
+			GER = {
+				exists = yes
+				has_capitulated = no
+			}
+			has_war_with = SOV
+			has_manpower > 8000
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_manpower = -8000
+			add_timed_idea = {
+				idea = CRO_saga_the_draft_idea
+				days = 120
+			}
+			CRO_berlin_small = yes
+		}
+	}
+	CRO_tell_kasche_yes = {
+		icon = GFX_decision_generic_speech
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_two_sets_of_books
+		}
+		available = {
+			has_capitulated = no
+			GER = {
+				exists = yes
+				has_capitulated = no
+			}
+			power_balance_value = {
+				id = CRO_house_balance
+				value > -0.31
+			}
+			power_balance_value = {
+				id = CRO_house_balance
+				value < 0.31
+			}
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 90
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1800
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 70
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 50
+				producer = CRO
+			}
+			CRO_berlin_small = yes
+		}
+	}
+	CRO_tell_glaise_no = {
+		icon = GFX_decision_generic_independence
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_two_sets_of_books
+		}
+		available = {
+			has_capitulated = no
+			GER = {
+				exists = yes
+				has_capitulated = no
+			}
+			power_balance_value = {
+				id = CRO_house_balance
+				value > -0.31
+			}
+			power_balance_value = {
+				id = CRO_house_balance
+				value < 0.31
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 90
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_political_power = 50
+			army_experience = 10
+			CRO_zagreb_small = yes
+		}
+	}
+	CRO_exchange_the_prisoners = {
+		icon = GFX_decision_generic_protection
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_neutral_zone
+		}
+		available = {
+			has_capitulated = no
+			owns_state = 109
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 120
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_manpower = 7000
+			every_owned_state = {
+				limit = {
+					NOT = {
+						is_core_of = CRO
+					}
+				}
+				add_resistance = -10
+			}
+			CRO_zagreb_small = yes
+		}
+	}
+	CRO_borrow_the_police = {
+		icon = GFX_decision_generic_police_action
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_police_plenipotentiary
+		}
+		available = {
+			has_capitulated = no
+			GER = {
+				exists = yes
+				has_capitulated = no
+			}
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = CRO_saga_borrowed_police_idea
+				days = 120
+			}
+			CRO_berlin_small = yes
+		}
+	}
+	CRO_bargain_with_the_legation = {
+		icon = GFX_decision_generic_break_treaty
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_masters_in_our_own_house
+		}
+		available = {
+			has_capitulated = no
+			owns_state = 109
+			GER = {
+				exists = yes
+				has_capitulated = no
+			}
+			power_balance_value = {
+				id = CRO_house_balance
+				value < 0.71
+			}
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			109 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			CRO_zagreb_small = yes
+		}
+	}
+	CRO_leave_for_the_harvest = {
+		icon = GFX_decision_generic_forestry
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_masters_in_our_own_house
+		}
+		available = {
+			has_capitulated = no
+			owns_state = 109
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 240
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = CRO_saga_leave_for_the_harvest_idea
+				days = 45
+			}
+			add_manpower = 12000
+			add_political_power = 30
+		}
+	}
+	CRO_call_up_a_class = {
+		icon = GFX_decision_generic_civil_support
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_domobrani
+		}
+		available = {
+			has_capitulated = no
+			owns_state = 109
+		}
+		cost = 45
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_manpower = 20000
+			add_war_support = -0.05
+		}
+	}
+	CRO_the_fishermens_watch = {
+		icon = GFX_decision_generic_coastal_fortification
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_question_of_split
+		}
+		available = {
+			has_capitulated = no
+			owns_state = 109
+		}
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = CRO_saga_the_fishermens_watch_idea
+				days = 120
+			}
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 10
+				producer = CRO
+			}
+		}
+	}
+	CRO_send_men = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_active_mission = CRO_berlin_wants_men
+			NOT = {
+				has_country_flag = CRO_men_sent
+			}
+		}
+		available = {
+			has_manpower > 12000
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_manpower = -12000
+			set_country_flag = CRO_men_sent
+		}
+	}
+	CRO_send_rifles = {
+		icon = GFX_decision_generic_army_support
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_active_mission = CRO_berlin_wants_rifles
+			NOT = {
+				has_country_flag = CRO_rifles_sent
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 2000
+			}
+			has_equipment = {
+				artillery_equipment > 80
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -2000
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = -80
+			}
+			set_country_flag = CRO_rifles_sent
+		}
+	}
+	CRO_send_workers = {
+		icon = GFX_decision_generic_industry
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_active_mission = CRO_berlin_wants_workers
+			NOT = {
+				has_country_flag = CRO_workers_sent
+			}
+		}
+		available = { }
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = CRO_saga_workers_in_linz_idea
+				days = 120
+			}
+			set_country_flag = CRO_workers_sent
+		}
+	}
+	CRO_berlin_wants_men = {
+		icon = GFX_decision_generic_decision
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_capitulated = no
+		}
+		cancel_if_not_visible = yes
+		activation = {
+			always = no
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CRO_men_sent_tt
+				has_country_flag = CRO_men_sent
+			}
+		}
+		is_good = no
+		fire_only_once = no
+		days_mission_timeout = 60
+		complete_effect = {
+			CRO_berlin_pays = yes
+			hidden_effect = {
+				clr_country_flag = CRO_men_sent
+			}
+		}
+		timeout_effect = {
+			CRO_berlin_sulks = yes
+		}
+	}
+	CRO_berlin_wants_rifles = {
+		icon = GFX_decision_generic_decision
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_capitulated = no
+		}
+		cancel_if_not_visible = yes
+		activation = {
+			always = no
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CRO_rifles_sent_tt
+				has_country_flag = CRO_rifles_sent
+			}
+		}
+		is_good = no
+		fire_only_once = no
+		days_mission_timeout = 60
+		complete_effect = {
+			CRO_berlin_pays = yes
+			hidden_effect = {
+				clr_country_flag = CRO_rifles_sent
+			}
+		}
+		timeout_effect = {
+			CRO_berlin_sulks = yes
+		}
+	}
+	CRO_berlin_wants_workers = {
+		icon = GFX_decision_generic_decision
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_capitulated = no
+		}
+		cancel_if_not_visible = yes
+		activation = {
+			always = no
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CRO_workers_sent_tt
+				has_country_flag = CRO_workers_sent
+			}
+		}
+		is_good = no
+		fire_only_once = no
+		days_mission_timeout = 60
+		complete_effect = {
+			CRO_berlin_pays = yes
+			hidden_effect = {
+				clr_country_flag = CRO_workers_sent
+			}
+		}
+		timeout_effect = {
+			CRO_berlin_sulks = yes
+		}
+	}
+}

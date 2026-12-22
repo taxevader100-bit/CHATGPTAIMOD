@@ -1,0 +1,727 @@
+# Croatia: division templates, the balance, the crates from Rhodes and the letters from Berlin.
+# create_unit needs a template by name, so each is restored if it was renamed or deleted.
+CRO_ensure_exile_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Izgnanicka Divizija"
+			}
+		}
+		division_template = {
+			name = "Izgnanicka Divizija"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+			}
+		}
+	}
+}
+CRO_ensure_domobran_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Domobranska Divizija"
+			}
+		}
+		division_template = {
+			name = "Domobranska Divizija"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				artillery_brigade = { x = 3 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				anti_air = { x = 0 y = 2 }
+			}
+		}
+	}
+}
+CRO_ensure_assault_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Jurisna Divizija"
+			}
+		}
+		division_template = {
+			name = "Jurisna Divizija"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+				anti_air = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+CRO_ensure_velebit_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Gorska Divizija Velebit"
+			}
+		}
+		division_template = {
+			name = "Gorska Divizija Velebit"
+			regiments = {
+				mountaineers = { x = 0 y = 0 }
+				mountaineers = { x = 0 y = 1 }
+				mountaineers = { x = 0 y = 2 }
+				mountaineers = { x = 1 y = 0 }
+				mountaineers = { x = 1 y = 1 }
+				mountaineers = { x = 1 y = 2 }
+				mountaineers = { x = 2 y = 0 }
+				mountaineers = { x = 2 y = 1 }
+				mountaineers = { x = 2 y = 2 }
+				artillery_brigade = { x = 3 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+				anti_air = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+CRO_ensure_marine_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Pomorska Divizija"
+			}
+		}
+		division_template = {
+			name = "Pomorska Divizija"
+			regiments = {
+				marine = { x = 0 y = 0 }
+				marine = { x = 0 y = 1 }
+				marine = { x = 0 y = 2 }
+				marine = { x = 1 y = 0 }
+				marine = { x = 1 y = 1 }
+				marine = { x = 1 y = 2 }
+				marine = { x = 2 y = 0 }
+				marine = { x = 2 y = 1 }
+				marine = { x = 2 y = 2 }
+				marine = { x = 3 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+				anti_air = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+CRO_ensure_prinz_eugen_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "7. SS-Gebirgs-Division Prinz Eugen"
+			}
+		}
+		division_template = {
+			name = "7. SS-Gebirgs-Division Prinz Eugen"
+			regiments = {
+				mountaineers = { x = 0 y = 0 }
+				mountaineers = { x = 0 y = 1 }
+				mountaineers = { x = 0 y = 2 }
+				mountaineers = { x = 1 y = 0 }
+				mountaineers = { x = 1 y = 1 }
+				mountaineers = { x = 1 y = 2 }
+				mountaineers = { x = 2 y = 0 }
+				mountaineers = { x = 2 y = 1 }
+				mountaineers = { x = 2 y = 2 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+				anti_air = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+CRO_ensure_legion_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "369. Infanterie-Division"
+			}
+		}
+		division_template = {
+			name = "369. Infanterie-Division"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+				anti_air = { x = 0 y = 3 }
+				anti_tank = { x = 0 y = 4 }
+			}
+		}
+	}
+}
+CRO_ensure_handschar_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "13. SS-Division Handschar"
+			}
+		}
+		division_template = {
+			name = "13. SS-Division Handschar"
+			regiments = {
+				mountaineers = { x = 0 y = 0 }
+				mountaineers = { x = 0 y = 1 }
+				mountaineers = { x = 0 y = 2 }
+				mountaineers = { x = 1 y = 0 }
+				mountaineers = { x = 1 y = 1 }
+				mountaineers = { x = 1 y = 2 }
+				mountaineers = { x = 2 y = 0 }
+				mountaineers = { x = 2 y = 1 }
+				mountaineers = { x = 2 y = 2 }
+				artillery_brigade = { x = 3 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+				anti_air = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+CRO_ensure_police_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Njemacko-Hrvatska Policija"
+			}
+		}
+		division_template = {
+			name = "Njemacko-Hrvatska Policija"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+			}
+		}
+	}
+}
+CRO_ensure_hussar_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Husarska Brza Divizija"
+			}
+		}
+		division_template = {
+			name = "Husarska Brza Divizija"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
+				motorized = { x = 1 y = 1 }
+				motorized = { x = 1 y = 2 }
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 2 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+				anti_air = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+CRO_ensure_battery_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "Topnicka Divizija"
+			}
+		}
+		division_template = {
+			name = "Topnicka Divizija"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				anti_air = { x = 0 y = 2 }
+				anti_tank = { x = 0 y = 3 }
+			}
+		}
+	}
+}
+
+# Berlin's men on the left, Zagreb on the right.
+CRO_house_setup = {
+	if = {
+		limit = {
+			tag = CRO
+			NOT = {
+				has_power_balance = {
+					id = CRO_house_balance
+				}
+			}
+		}
+		set_power_balance = {
+			id = CRO_house_balance
+			left_side = CRO_house_berlin_side
+			right_side = CRO_house_zagreb_side
+			set_default = yes
+		}
+	}
+}
+CRO_berlin_small = {
+	if = {
+		limit = {
+			has_power_balance = {
+				id = CRO_house_balance
+			}
+		}
+		add_power_balance_value = {
+			id = CRO_house_balance
+			value = -0.04
+			tooltip_side = CRO_house_berlin_side
+		}
+	}
+}
+CRO_berlin_medium = {
+	if = {
+		limit = {
+			has_power_balance = {
+				id = CRO_house_balance
+			}
+		}
+		add_power_balance_value = {
+			id = CRO_house_balance
+			value = -0.10
+			tooltip_side = CRO_house_berlin_side
+		}
+	}
+}
+CRO_zagreb_small = {
+	if = {
+		limit = {
+			has_power_balance = {
+				id = CRO_house_balance
+			}
+		}
+		add_power_balance_value = {
+			id = CRO_house_balance
+			value = 0.04
+			tooltip_side = CRO_house_zagreb_side
+		}
+	}
+}
+CRO_zagreb_medium = {
+	if = {
+		limit = {
+			has_power_balance = {
+				id = CRO_house_balance
+			}
+		}
+		add_power_balance_value = {
+			id = CRO_house_balance
+			value = 0.10
+			tooltip_side = CRO_house_zagreb_side
+		}
+	}
+}
+# Draws the balance back towards the middle, from either side.
+CRO_house_middle = {
+	if = {
+		limit = {
+			power_balance_value = {
+				id = CRO_house_balance
+				value < -0.1
+			}
+		}
+		add_power_balance_value = {
+			id = CRO_house_balance
+			value = 0.10
+		}
+	}
+	else_if = {
+		limit = {
+			power_balance_value = {
+				id = CRO_house_balance
+				value > 0.1
+			}
+		}
+		add_power_balance_value = {
+			id = CRO_house_balance
+			value = -0.10
+		}
+	}
+}
+
+# Yugoslavia has fallen and Rhodes returns to Italy: machines, slots and steel leave the island and are set up in Croatia.
+# Not if an enemy holds the island. CRO_island_slots counts every slot Croatia added there.
+CRO_island_goes_home = {
+	if = {
+		limit = {
+			has_idea = CRO_saga_state_without_citizens_idea
+		}
+		remove_ideas = CRO_saga_state_without_citizens_idea
+	}
+	set_variable = {
+		CRO_crates_civ = 0
+	}
+	set_variable = {
+		CRO_crates_mil = 0
+	}
+	set_variable = {
+		CRO_crates_dock = 0
+	}
+	164 = {
+		if = {
+			limit = {
+				is_core_of = CRO
+			}
+			remove_core_of = CRO
+		}
+		if = {
+			limit = {
+				controller = {
+					NOT = {
+						has_war_with = CRO
+					}
+				}
+				NOT = {
+					has_state_flag = CRO_crates_sent
+				}
+			}
+			set_state_flag = CRO_crates_sent
+			set_variable = {
+				CRO.CRO_crates_civ = building_level@industrial_complex
+			}
+			set_variable = {
+				CRO.CRO_crates_mil = building_level@arms_factory
+			}
+			set_variable = {
+				CRO.CRO_crates_dock = building_level@dockyard
+			}
+			if = {
+				limit = {
+					arms_factory > 0
+				}
+				remove_building = {
+					type = arms_factory
+					level = 200
+				}
+			}
+			if = {
+				limit = {
+					industrial_complex > 0
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 200
+				}
+			}
+			if = {
+				limit = {
+					dockyard > 0
+				}
+				remove_building = {
+					type = dockyard
+					level = 200
+				}
+			}
+			for_loop_effect = {
+				end = var:CRO.CRO_island_slots
+				add_extra_state_shared_building_slots = -1
+			}
+			add_resource = {
+				type = steel
+				amount = -8
+			}
+			if = {
+				limit = {
+					CRO = {
+						has_completed_focus = CRO_saga_bricks_from_lindos
+					}
+				}
+				add_resource = {
+					type = steel
+					amount = -8
+				}
+			}
+		}
+	}
+	103 = {
+		for_loop_effect = {
+			end = var:CRO.CRO_crates_dock
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = dockyard
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	109 = {
+		for_loop_effect = {
+			end = var:CRO.CRO_crates_mil
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_completed_focus = CRO_saga_gardens_and_trade
+		}
+		104 = {
+			for_loop_effect = {
+				end = var:CRO.CRO_crates_civ
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	else = {
+		109 = {
+			for_loop_effect = {
+				end = var:CRO.CRO_crates_civ
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = CRO_crates_ready
+		}
+		if = {
+			limit = {
+				has_completed_focus = CRO_saga_the_night_boats
+			}
+			103 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_completed_focus = CRO_saga_the_legions_arsenal
+			}
+			109 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_completed_focus = CRO_saga_gardens_and_trade
+			}
+			104 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+}
+
+# Weekly: the letters from Berlin (German road every 150 days, middle way every 210) and trouble in the hills.
+CRO_house_weekly = {
+	CRO_house_setup = yes
+	if = {
+		limit = {
+			owns_state = 109
+			has_capitulated = no
+			GER = {
+				exists = yes
+				has_capitulated = no
+			}
+			OR = {
+				has_completed_focus = CRO_saga_the_belgrade_mandate
+				has_completed_focus = CRO_saga_two_sets_of_books
+			}
+			NOT = {
+				has_country_flag = CRO_berlin_letter
+			}
+		}
+		if = {
+			limit = {
+				has_completed_focus = CRO_saga_the_belgrade_mandate
+			}
+			set_country_flag = {
+				flag = CRO_berlin_letter
+				days = 150
+				value = 1
+			}
+		}
+		else = {
+			set_country_flag = {
+				flag = CRO_berlin_letter
+				days = 210
+				value = 1
+			}
+		}
+		random_list = {
+			34 = {
+				country_event = cro_saga.40
+			}
+			33 = {
+				country_event = cro_saga.41
+			}
+			33 = {
+				country_event = cro_saga.42
+			}
+		}
+	}
+	if = {
+		limit = {
+			owns_state = 109
+			has_capitulated = no
+			has_completed_focus = CRO_the_national_revolution
+			NOT = {
+				has_country_flag = CRO_hills_quiet
+			}
+		}
+		set_country_flag = {
+			flag = CRO_hills_quiet
+			days = 170
+			value = 1
+		}
+		country_event = {
+			id = cro_saga.50
+			days = 5
+		}
+	}
+}
+# Berlin has been given what it asked for.
+CRO_berlin_pays = {
+	add_equipment_to_stockpile = {
+		type = infantry_equipment_1
+		amount = 1500
+		producer = CRO
+	}
+	add_equipment_to_stockpile = {
+		type = artillery_equipment_1
+		amount = 90
+		producer = CRO
+	}
+	add_equipment_to_stockpile = {
+		type = anti_tank_equipment_1
+		amount = 60
+		producer = CRO
+	}
+	add_equipment_to_stockpile = {
+		type = support_equipment_1
+		amount = 60
+		producer = CRO
+	}
+	add_political_power = 25
+	CRO_berlin_small = yes
+}
+# Berlin has been refused, or kept waiting too long.
+CRO_berlin_sulks = {
+	add_timed_idea = {
+		idea = CRO_saga_the_cold_shoulder_idea
+		days = 90
+	}
+	CRO_zagreb_medium = yes
+}

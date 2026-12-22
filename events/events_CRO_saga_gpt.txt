@@ -7,17 +7,19 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.1.a
-		ai_chance = { base = 50 }
-		add_stability = 0.05
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 50
 	}
-
 	option = {
 		name = cro_saga.1.b
-		ai_chance = { base = 50 }
-		army_experience = 10
+		ai_chance = {
+			base = 50
+		}
+		army_experience = 15
 	}
 }
 
@@ -28,16 +30,18 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.2.a
-		ai_chance = { base = 50 }
+		ai_chance = {
+			base = 50
+		}
 		add_war_support = 0.05
 	}
-
 	option = {
 		name = cro_saga.2.b
-		ai_chance = { base = 50 }
+		ai_chance = {
+			base = 50
+		}
 		add_political_power = 50
 	}
 }
@@ -49,17 +53,19 @@ country_event = {
 	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.3.a
-		ai_chance = { base = 50 }
-		army_experience = 20
+		ai_chance = {
+			base = 50
+		}
+		army_experience = 25
 	}
-
 	option = {
 		name = cro_saga.3.b
-		ai_chance = { base = 50 }
-		add_war_support = 0.05
+		ai_chance = {
+			base = 50
+		}
+		add_manpower = 5000
 	}
 }
 
@@ -70,11 +76,19 @@ country_event = {
 	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
-
+	immediate = {
+		hidden_effect = {
+			CRO_island_goes_home = yes
+		}
+	}
 	option = {
 		name = cro_saga.4.a
-		ai_chance = { base = 50 }
+		ai_chance = {
+			base = 50
+		}
 		add_political_power = 100
+		add_manpower = 60000
+		custom_effect_tooltip = CRO_saga_crates_home_tt
 	}
 }
 
@@ -85,17 +99,26 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.5.a
-		ai_chance = { base = 50 }
-		add_stability = 0.05
+		ai_chance = {
+			base = 50
+		}
+		109 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
 	}
-
 	option = {
 		name = cro_saga.5.b
-		ai_chance = { base = 50 }
-		add_political_power = 75
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 100
 	}
 }
 
@@ -106,11 +129,12 @@ country_event = {
 	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.6.a
-		ai_chance = { base = 50 }
-		army_experience = 15
+		ai_chance = {
+			base = 50
+		}
+		army_experience = 25
 		add_war_support = 0.05
 	}
 }
@@ -207,15 +231,6 @@ country_event = {
 		name = cro_saga.10.b
 		ai_chance = { base = 5 }
 		CRO = {
-			uncomplete_national_focus = {
-				focus = CRO_saga_the_belgrade_mandate
-				uncomplete_children = no
-			}
-			remove_ideas = CRO_saga_the_belgrade_mandate
-			clr_country_flag = CRO_chose_serbia
-			set_country_flag = CRO_serbia_refused
-			add_stability = 0.10
-			add_political_power = 75
 			country_event = {
 				id = cro_saga.12
 				days = 1
@@ -231,17 +246,19 @@ country_event = {
 	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.11.a
-		ai_chance = { base = 50 }
-		army_experience = 25
+		ai_chance = {
+			base = 50
+		}
+		army_experience = 30
 	}
-
 	option = {
 		name = cro_saga.11.b
-		ai_chance = { base = 50 }
-		add_political_power = 50
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 60
 	}
 }
 
@@ -252,10 +269,20 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.12.a
-		ai_chance = { base = 50 }
+		ai_chance = {
+			base = 50
+		}
+		109 = {
+			add_extra_state_shared_building_slots = 4
+			add_building_construction = {
+				type = arms_factory
+				level = 4
+				instant_build = yes
+			}
+		}
+		add_political_power = 75
 	}
 }
 
@@ -266,17 +293,21 @@ country_event = {
 	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.13.a
-		ai_chance = { base = 60 }
+		ai_chance = {
+			base = 60
+		}
 		army_experience = 25
+		CRO_berlin_small = yes
 	}
-
 	option = {
 		name = cro_saga.13.b
-		ai_chance = { base = 40 }
+		ai_chance = {
+			base = 40
+		}
 		add_political_power = -50
+		CRO_zagreb_medium = yes
 	}
 }
 
@@ -287,17 +318,111 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.14.a
-		ai_chance = { base = 50 }
-		add_stability = 0.05
+		ai_chance = {
+			base = 50
+		}
+		every_owned_state = {
+			limit = {
+				OR = {
+					state = 107
+					state = 108
+					state = 914
+					state = 915
+					state = 916
+				}
+			}
+			add_compliance = 5
+		}
 	}
-
 	option = {
 		name = cro_saga.14.b
-		ai_chance = { base = 50 }
-		add_political_power = 50
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 60
+	}
+}
+
+country_event = {
+	id = cro_saga.15
+	title = cro_saga.15.t
+	desc = cro_saga.15.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cro_saga.15.a
+		ai_chance = {
+			base = 60
+		}
+		add_manpower = -10000
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_1
+			amount = 2000
+			producer = CRO
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment_1
+			amount = 120
+			producer = CRO
+		}
+		add_equipment_to_stockpile = {
+			type = anti_tank_equipment_1
+			amount = 80
+			producer = CRO
+		}
+		army_experience = 25
+		CRO_berlin_medium = yes
+	}
+	option = {
+		name = cro_saga.15.b
+		ai_chance = {
+			base = 40
+		}
+		add_manpower = 10000
+		add_timed_idea = {
+			idea = CRO_saga_the_cold_shoulder_idea
+			days = 90
+		}
+		CRO_zagreb_medium = yes
+	}
+}
+
+country_event = {
+	id = cro_saga.16
+	title = cro_saga.16.t
+	desc = cro_saga.16.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cro_saga.16.a
+		ai_chance = {
+			base = 60
+		}
+		add_manpower = -5000
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_1
+			amount = 1500
+			producer = CRO
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment_1
+			amount = 60
+			producer = CRO
+		}
+		CRO_berlin_medium = yes
+	}
+	option = {
+		name = cro_saga.16.b
+		ai_chance = {
+			base = 40
+		}
+		add_political_power = -50
+		add_manpower = 8000
+		CRO_zagreb_medium = yes
 	}
 }
 
@@ -394,11 +519,12 @@ country_event = {
 	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.21.a
-		ai_chance = { base = 50 }
-		add_stability = 0.05
+		ai_chance = {
+			base = 50
+		}
+		add_manpower = 15000
 		add_war_support = 0.05
 	}
 }
@@ -410,10 +536,12 @@ country_event = {
 	picture = GFX_report_event_generic_read_write
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.22.a
-		ai_chance = { base = 50 }
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 25
 	}
 }
 
@@ -424,17 +552,90 @@ country_event = {
 	picture = GFX_report_event_soldiers_marching
 	is_triggered_only = yes
 	fire_only_once = yes
-
 	option = {
 		name = cro_saga.23.a
-		ai_chance = { base = 50 }
-		add_war_support = 0.05
+		ai_chance = {
+			base = 50
+		}
+		add_manpower = 8000
 	}
-
 	option = {
 		name = cro_saga.23.b
-		ai_chance = { base = 50 }
-		army_experience = 20
+		ai_chance = {
+			base = 50
+		}
+		army_experience = 25
+	}
+}
+
+country_event = {
+	id = cro_saga.26
+	title = cro_saga.26.t
+	desc = cro_saga.26.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cro_saga.26.a
+		ai_chance = {
+			base = 50
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_1
+			amount = 3500
+			producer = CRO
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment_1
+			amount = 150
+			producer = CRO
+		}
+		add_political_power = 50
+		CRO_berlin_medium = yes
+	}
+	option = {
+		name = cro_saga.26.b
+		ai_chance = {
+			base = 25
+		}
+		add_manpower = 25000
+		add_timed_idea = {
+			idea = CRO_saga_the_cold_shoulder_idea
+			days = 90
+		}
+		CRO_zagreb_medium = yes
+	}
+	option = {
+		name = cro_saga.26.c
+		ai_chance = {
+			base = 25
+		}
+		army_experience = 50
+		CRO_house_middle = yes
+	}
+}
+
+country_event = {
+	id = cro_saga.27
+	title = cro_saga.27.t
+	desc = cro_saga.27.d
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cro_saga.27.a
+		ai_chance = {
+			base = 50
+		}
+		army_experience = 50
+		add_manpower = 10000
+	}
+	option = {
+		name = cro_saga.27.b
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 100
 	}
 }
 
@@ -476,6 +677,270 @@ country_event = {
 	option = {
 		name = cro_saga.31.b
 		ai_chance = { base = 50 }
-		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = cro_saga.32
+	title = cro_saga.32.t
+	desc = cro_saga.32.d
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cro_saga.32.a
+		ai_chance = {
+			base = 50
+		}
+		add_equipment_to_stockpile = {
+			type = convoy_1
+			amount = 8
+			producer = CRO
+		}
+	}
+	option = {
+		name = cro_saga.32.b
+		ai_chance = {
+			base = 50
+		}
+		navy_experience = 20
+	}
+}
+
+country_event = {
+	id = cro_saga.33
+	title = cro_saga.33.t
+	desc = cro_saga.33.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cro_saga.33.a
+		ai_chance = {
+			base = 50
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_1
+			amount = 1000
+			producer = CRO
+		}
+	}
+	option = {
+		name = cro_saga.33.b
+		ai_chance = {
+			base = 50
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment_1
+			amount = 50
+			producer = CRO
+		}
+		add_equipment_to_stockpile = {
+			type = support_equipment_1
+			amount = 50
+			producer = CRO
+		}
+	}
+}
+
+country_event = {
+	id = cro_saga.34
+	title = cro_saga.34.t
+	desc = cro_saga.34.d
+	picture = GFX_report_event_generic_calm_farmers
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = cro_saga.34.a
+		ai_chance = {
+			base = 50
+		}
+		add_political_power = 60
+	}
+	option = {
+		name = cro_saga.34.b
+		ai_chance = {
+			base = 50
+		}
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = cro_saga.40
+	title = cro_saga.40.t
+	desc = cro_saga.40.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = cro_saga.40.a
+		trigger = {
+			has_manpower > 12000
+		}
+		ai_chance = {
+			base = 50
+		}
+		add_manpower = -12000
+		CRO_berlin_pays = yes
+	}
+	option = {
+		name = cro_saga.40.b
+		ai_chance = {
+			base = 25
+		}
+		hidden_effect = {
+			clr_country_flag = CRO_men_sent
+		}
+		activate_mission = CRO_berlin_wants_men
+	}
+	option = {
+		name = cro_saga.40.c
+		ai_chance = {
+			base = 25
+		}
+		add_political_power = -25
+		CRO_berlin_sulks = yes
+	}
+}
+
+country_event = {
+	id = cro_saga.41
+	title = cro_saga.41.t
+	desc = cro_saga.41.d
+	picture = GFX_report_event_generic_rifles
+	is_triggered_only = yes
+	option = {
+		name = cro_saga.41.a
+		trigger = {
+			has_equipment = {
+				infantry_equipment > 2000
+			}
+			has_equipment = {
+				artillery_equipment > 80
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = -2000
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = -80
+		}
+		CRO_berlin_pays = yes
+	}
+	option = {
+		name = cro_saga.41.b
+		ai_chance = {
+			base = 25
+		}
+		hidden_effect = {
+			clr_country_flag = CRO_rifles_sent
+		}
+		activate_mission = CRO_berlin_wants_rifles
+	}
+	option = {
+		name = cro_saga.41.c
+		ai_chance = {
+			base = 25
+		}
+		add_political_power = -25
+		CRO_berlin_sulks = yes
+	}
+}
+
+country_event = {
+	id = cro_saga.42
+	title = cro_saga.42.t
+	desc = cro_saga.42.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	option = {
+		name = cro_saga.42.a
+		trigger = {
+			always = yes
+		}
+		ai_chance = {
+			base = 50
+		}
+		add_timed_idea = {
+			idea = CRO_saga_workers_in_linz_idea
+			days = 120
+		}
+		CRO_berlin_pays = yes
+	}
+	option = {
+		name = cro_saga.42.b
+		ai_chance = {
+			base = 25
+		}
+		hidden_effect = {
+			clr_country_flag = CRO_workers_sent
+		}
+		activate_mission = CRO_berlin_wants_workers
+	}
+	option = {
+		name = cro_saga.42.c
+		ai_chance = {
+			base = 15
+		}
+		add_political_power = -25
+		CRO_berlin_sulks = yes
+	}
+}
+
+country_event = {
+	id = cro_saga.50
+	title = cro_saga.50.t
+	desc = cro_saga.50.d
+	picture = GFX_report_event_yugoslavia_partisans
+	is_triggered_only = yes
+	option = {
+		name = cro_saga.50.a
+		ai_chance = {
+			base = 40
+		}
+		add_timed_idea = {
+			idea = CRO_saga_guarded_rails_idea
+			days = 60
+		}
+	}
+	option = {
+		name = cro_saga.50.b
+		trigger = {
+			has_manpower > 4000
+			has_equipment = {
+				infantry_equipment > 500
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+		add_manpower = -4000
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = -500
+		}
+		army_experience = 15
+		CRO_berlin_small = yes
+	}
+	option = {
+		name = cro_saga.50.c
+		trigger = {
+			OR = {
+				has_completed_focus = CRO_saga_masters_in_our_own_house
+				has_completed_focus = CRO_saga_the_neutral_zone
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+		add_political_power = -30
+		add_manpower = 3000
+		CRO_zagreb_small = yes
 	}
 }

@@ -52,54 +52,7 @@ YUG_ensure_war_template = {
 		}
 	}
 }
-CRO_ensure_domobran_template = {
-	if = {
-		limit = {
-			NOT = {
-				has_template = "Domobranska Divizija"
-			}
-		}
-		division_template = {
-			name = "Domobranska Divizija"
-			regiments = {
-				infantry = { x = 0 y = 0 }
-				infantry = { x = 0 y = 1 }
-				infantry = { x = 0 y = 2 }
-				infantry = { x = 1 y = 0 }
-				infantry = { x = 1 y = 1 }
-				infantry = { x = 1 y = 2 }
-				infantry = { x = 2 y = 0 }
-				infantry = { x = 2 y = 1 }
-				infantry = { x = 2 y = 2 }
-			}
-			support = {
-				engineer = { x = 0 y = 0 }
-				artillery = { x = 0 y = 1 }
-			}
-		}
-	}
-}
-CRO_ensure_ustasha_template = {
-	if = {
-		limit = {
-			NOT = {
-				has_template = "Ustaska Bojna"
-			}
-		}
-		division_template = {
-			name = "Ustaska Bojna"
-			regiments = {
-				infantry = { x = 0 y = 0 }
-				infantry = { x = 0 y = 1 }
-				infantry = { x = 0 y = 2 }
-				infantry = { x = 1 y = 0 }
-			}
-			support = {
-				engineer = { x = 0 y = 0 }
-			}
-		}
-	}
-}
+# Croatia's templates are in gpt_CRO_effects.txt.
 
 ITA_start_greek_war = {
 	if = {
@@ -452,7 +405,7 @@ ITA_partition_yugoslavia = {
 		}
 		109 = {
 			create_unit = {
-				division = "division_template = \"Domobranska Divizija\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+				division = "division_template = \"Domobranska Divizija\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
 				owner = CRO
 				count = 6
 			}
