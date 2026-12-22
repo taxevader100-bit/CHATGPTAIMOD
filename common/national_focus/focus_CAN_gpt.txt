@@ -10,6 +10,10 @@ focus_tree = {
 	}
 
 	default = no
+	continuous_focus_position = {
+		x = 50
+		y = 1850
+	}
 	shared_focus = ALLIED_cum
 
 	focus = {
@@ -25,7 +29,7 @@ focus_tree = {
 			FOCUS_FILTER_ARMY_XP
 		}
 		completion_reward = {
-			army_experience = 40
+			army_experience = 20
 			add_political_power = 25
 		}
 	}
@@ -46,13 +50,7 @@ focus_tree = {
 			FOCUS_FILTER_ARMY_XP
 		}
 		completion_reward = {
-			army_experience = 40
-			add_mastery_bonus = {
-				bonus = 0.10
-				days = 240
-				track = armor
-				name = CAN_tanks
-			}
+			army_experience = 20
 			276 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -87,7 +85,7 @@ focus_tree = {
 				uses = 2
 				category = infantry_weapons
 			}
-			army_experience = 15
+			army_experience = 10
 			467 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -270,8 +268,8 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = {
 				name = CAN_cmp
-				bonus = 1.5
-				uses = 2
+				bonus = 1.0
+				uses = 1
 				category = motorized_equipment
 			}
 			add_equipment_to_stockpile = {
@@ -315,8 +313,8 @@ focus_tree = {
 			add_ideas = CAN_firefly_idea
 			add_tech_bonus = {
 				name = CAN_tanks
-				bonus = 1.5
-				uses = 2
+				bonus = 1.0
+				uses = 1
 				technology = medium_guns2
 				technology = medium_guns3
 			}
@@ -356,8 +354,8 @@ focus_tree = {
 			add_ideas = CAN_kangaroo_idea
 			add_tech_bonus = {
 				name = CAN_kangaroo
-				bonus = 1.5
-				uses = 2
+				bonus = 1.0
+				uses = 1
 				category = cat_mechanized_equipment
 			}
 			276 = {
@@ -400,7 +398,7 @@ focus_tree = {
 			else = {
 				add_ideas = CAN_tank_medium_3
 			}
-			army_experience = 50
+			army_experience = 25
 			add_mastery_bonus = {
 				bonus = 0.10
 				days = 240
@@ -571,7 +569,7 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			army_experience = 15
+			army_experience = 10
 		}
 	}
 
@@ -598,11 +596,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = CAN_crocodile_idea
-			army_experience = 25
+			army_experience = 12
 			add_tech_bonus = {
 				name = CAN_tanks
 				bonus = 1.0
-				uses = 2
+				uses = 1
 				technology = heavy_guns2
 				technology = heavy_guns3
 			}
@@ -640,7 +638,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = CAN_spare_track_idea
-			army_experience = 25
+			army_experience = 12
 			add_tech_bonus = {
 				name = CAN_tanks
 				bonus = 1.0
@@ -688,7 +686,7 @@ focus_tree = {
 			else = {
 				add_ideas = CAN_tank_heavy_3
 			}
-			army_experience = 50
+			army_experience = 25
 			add_mastery_bonus = {
 				bonus = 0.10
 				days = 240
@@ -797,12 +795,12 @@ focus_tree = {
 			FOCUS_FILTER_ARMY_XP
 		}
 		completion_reward = {
-			army_experience = 50
+			army_experience = 25
 			add_ideas = CAN_first_army_idea
 			add_doctrine_cost_reduction = {
 				name = CAN_first_army
-				cost_reduction = 0.5
-				uses = 2
+				cost_reduction = 0.25
+				uses = 1
 				category = land_doctrine
 			}
 		}
@@ -824,7 +822,7 @@ focus_tree = {
 			FOCUS_FILTER_ARMY_XP
 		}
 		completion_reward = {
-			army_experience = 25
+			army_experience = 12
 			add_command_power = 40
 			add_political_power = 75
 		}
@@ -856,7 +854,7 @@ focus_tree = {
 			}
 			add_tech_bonus = {
 				name = CAN_tanks
-				bonus = 1.0
+				bonus = 0.5
 				uses = 1
 				technology = basic_medium_tank_chassis
 				technology = improved_medium_tank_chassis
@@ -1402,7 +1400,7 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = CAN_route_volunteers_tt
 			add_ideas = CAN_volunteer_army_idea
-			army_experience = 25
+			army_experience = 12
 		}
 	}
 
@@ -1447,7 +1445,7 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			army_experience = 50
+			army_experience = 25
 			add_manpower = 25000
 			add_tech_bonus = {
 				name = CAN_vandoos
@@ -1572,7 +1570,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = CAN_tanks
 				bonus = 1.0
-				uses = 2
+				uses = 1
 				technology = improved_heavy_tank_chassis
 				technology = advanced_heavy_tank_chassis
 				technology = heavy_guns2
@@ -1616,7 +1614,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = CAN_tanks
 				bonus = 1.0
-				uses = 2
+				uses = 1
 				technology = basic_medium_tank_chassis
 				technology = improved_medium_tank_chassis
 				technology = advanced_medium_tank_chassis
@@ -1662,7 +1660,7 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			army_experience = 25
+			army_experience = 12
 		}
 	}
 
@@ -1718,11 +1716,11 @@ focus_tree = {
 			FOCUS_FILTER_POLITICAL
 		}
 		completion_reward = {
-			army_experience = 50
+			army_experience = 25
 			add_doctrine_cost_reduction = {
 				name = CAN_canloan
 				cost_reduction = 0.25
-				uses = 2
+				uses = 1
 				category = land_doctrine
 			}
 		}
@@ -2066,7 +2064,7 @@ focus_tree = {
 			FOCUS_FILTER_WAR_SUPPORT
 		}
 		completion_reward = {
-			army_experience = 50
+			army_experience = 25
 			add_war_support = 0.05
 		}
 	}
@@ -2092,7 +2090,7 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = CAN_route_normandy_tt
 			add_ideas = CAN_normandy_idea
-			army_experience = 25
+			army_experience = 12
 		}
 	}
 
@@ -2117,7 +2115,7 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = CAN_route_italy_tt
 			add_ideas = CAN_italy_idea
-			army_experience = 25
+			army_experience = 12
 		}
 	}
 
@@ -2137,13 +2135,7 @@ focus_tree = {
 			FOCUS_FILTER_WAR_SUPPORT
 		}
 		completion_reward = {
-			army_experience = 50
-			add_mastery_bonus = {
-				bonus = 0.10
-				days = 240
-				track = armor
-				name = CAN_tanks
-			}
+			army_experience = 25
 			276 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -2171,13 +2163,7 @@ focus_tree = {
 			FOCUS_FILTER_WAR_SUPPORT
 		}
 		completion_reward = {
-			army_experience = 50
-			add_mastery_bonus = {
-				bonus = 0.10
-				days = 240
-				track = armor
-				name = CAN_tanks
-			}
+			army_experience = 25
 			276 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -2205,7 +2191,7 @@ focus_tree = {
 			FOCUS_FILTER_WAR_SUPPORT
 		}
 		completion_reward = {
-			army_experience = 25
+			army_experience = 12
 			add_ideas = CAN_scheldt_idea
 			add_manpower = 30000
 		}
@@ -2227,7 +2213,7 @@ focus_tree = {
 			FOCUS_FILTER_WAR_SUPPORT
 		}
 		completion_reward = {
-			army_experience = 25
+			army_experience = 12
 			add_ideas = CAN_dodgers_idea
 			add_manpower = 30000
 		}

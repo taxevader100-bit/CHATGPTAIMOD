@@ -3529,6 +3529,13 @@ focus_tree = {
 			factor = 40
 		}
 		completion_reward = {
+			634 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			hidden_effect = { USA_armed_forces_ensure = yes }
 			custom_effect_tooltip = USA_af_modify_tt
 			add_to_variable = { USA_af_army_org_factor = 0.05 tooltip = army_org_factor_tt }
@@ -3610,6 +3617,13 @@ focus_tree = {
 			factor = 40
 		}
 		completion_reward = {
+			650 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			hidden_effect = { USA_armed_forces_ensure = yes }
 			custom_effect_tooltip = USA_af_modify_tt
 			add_to_variable = { USA_af_amphibious_invasion = 0.05 tooltip = amphibious_invasion_tt }
@@ -3690,12 +3704,25 @@ focus_tree = {
 		y = 4
 		cost = 1
 		prerequisite = { focus = USA_pacific_war }
-		mutually_exclusive = { focus = USA_australia }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 20
 		}
 		completion_reward = {
+			288 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			640 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			RAJ = {
 				add_equipment_to_stockpile = {
 					type = infantry_equipment
@@ -3726,7 +3753,6 @@ focus_tree = {
 		y = 4
 		cost = 1
 		prerequisite = { focus = USA_pacific_war }
-		mutually_exclusive = { focus = USA_raj }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 20
@@ -3930,7 +3956,6 @@ focus_tree = {
 		y = 6
 		cost = 2
 		prerequisite = { focus = USA_battle_for_papua }
-		mutually_exclusive = { focus = USA_tarawa }
 		available = {
 			OR = {
 				has_war_with = JAP
@@ -3940,6 +3965,27 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 60 }
 		completion_reward = {
+			737 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			919 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			668 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			add_ideas = USA_way_mac_idea_1
 			army_experience = 25
 			country_event = { id = usa_saga.44 }
@@ -3953,7 +3999,6 @@ focus_tree = {
 		y = 6
 		cost = 2
 		prerequisite = { focus = USA_battle_for_papua }
-		mutually_exclusive = { focus = USA_hit_em }
 		available = {
 			OR = {
 				has_war_with = JAP
@@ -3963,6 +4008,20 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 100 }
 		completion_reward = {
+			639 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			633 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			add_ideas = USA_way_nimitz_idea_1
 			navy_experience = 25
 		}
@@ -4013,6 +4072,20 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
+			646 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			638 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			add_timed_idea = {
 				idea = USA_battle_of_philipine_sea
 				days = 180
@@ -4041,6 +4114,20 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 80 }
 		completion_reward = {
+			684 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			647 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			if = {
 				limit = { has_idea = USA_way_nimitz_idea_2 }
 				swap_ideas = {
@@ -4177,6 +4264,13 @@ focus_tree = {
 			factor = 50
 		}
 		completion_reward = {
+			645 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			hidden_effect = { USA_armed_forces_ensure = yes }
 			custom_effect_tooltip = USA_af_modify_tt
 			add_to_variable = { USA_af_special_forces_attack_factor = 0.05 tooltip = special_forces_attack_factor_tt }
@@ -4432,7 +4526,48 @@ focus_tree = {
 		ai_will_do = {
 			factor = 50
 		}
+		available = {
+			OR = {
+				has_war_with = GER
+				has_war_with = ITA
+			}
+		}
 		completion_reward = {
+			461 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			462 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			513 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			459 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			460 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			118 = {
 				set_building_level = {
 					type = air_base
@@ -4516,6 +4651,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			458 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			458 = {
 				add_building_construction = {
 					type = air_base
 					level = 4
@@ -4565,6 +4707,13 @@ focus_tree = {
 			factor = 50
 		}
 		completion_reward = {
+			115 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			army_experience = 25
 			navy_experience = 25
 		}
@@ -4585,6 +4734,55 @@ focus_tree = {
 			factor = 30
 		}
 		completion_reward = {
+			156 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			117 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			849 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			157 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			2 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			162 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			161 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			add_timed_idea = {
 				idea = USA_italian_landings_idea
 				days = 180
@@ -4619,6 +4817,34 @@ focus_tree = {
 			factor = 30
 		}
 		completion_reward = {
+			21 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			32 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			20 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			17 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			add_timed_idea = {
 				idea = USA_dragoon_landings_idea
 				days = 180
@@ -4655,6 +4881,41 @@ focus_tree = {
 			factor = 100
 		}
 		completion_reward = {
+			15 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			14 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			16 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			18 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			785 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			add_timed_idea = {
 				idea = USA_operation_overlord_idea
 				days = 180
@@ -4715,6 +4976,20 @@ focus_tree = {
 			factor = 50
 		}
 		completion_reward = {
+			34 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			8 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			hidden_effect = { USA_armed_forces_ensure = yes }
 			custom_effect_tooltip = USA_af_modify_tt
 			add_to_variable = { USA_af_winter_attrition_factor = -0.10 tooltip = winter_attrition_factor_tt }
@@ -4740,6 +5015,34 @@ focus_tree = {
 			factor = 50
 		}
 		completion_reward = {
+			51 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			42 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			57 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
+			55 = {
+				add_dynamic_modifier = {
+					scope = USA
+					modifier = USA_ground_offensive
+					days = 180
+				}
+			}
 			hidden_effect = { USA_armed_forces_ensure = yes }
 			custom_effect_tooltip = USA_af_modify_tt
 			add_to_variable = { USA_af_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
@@ -5299,7 +5602,6 @@ focus_tree = {
 		y = 4
 		cost = 4
 		prerequisite = { focus = USA_tank_experiments }
-		mutually_exclusive = { focus = USA_armored_infantry focus = USA_fort_sill }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 40 }
 		completion_reward = {
@@ -5449,41 +5751,12 @@ focus_tree = {
 	}
 
 	focus = {
-		id = USA_fort_sill
-		icon = GFX_goal_saga_USA_fort_sill
-		x = 82
-		y = 4
-		cost = 4
-		prerequisite = { focus = USA_tank_experiments }
-		mutually_exclusive = { focus = USA_ninety_divisions focus = USA_armored_infantry }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = {
-			factor = 30
-			modifier = {
-				is_historical_focus_on = yes
-				factor = 0
-			}
-		}
-		completion_reward = {
-			add_ideas = USA_way_guns_idea_1
-			add_tech_bonus = {
-				name = USA_fort_sill
-				uses = 2
-				bonus = 1.0
-				category = artillery
-			}
-			country_event = { id = usa_saga.37 }
-		}
-	}
-
-	focus = {
 		id = USA_armored_infantry
 		icon = GFX_goal_saga_USA_armored_infantry
 		x = 79
 		y = 4
 		cost = 4
 		prerequisite = { focus = USA_tank_experiments }
-		mutually_exclusive = { focus = USA_ninety_divisions focus = USA_fort_sill }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 30
@@ -5540,158 +5813,6 @@ focus_tree = {
 			custom_effect_tooltip = USA_af_modify_tt
 			add_to_variable = { USA_af_conscription = 0.01 tooltip = conscription_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
-		}
-	}
-
-	focus = {
-		id = USA_30_second_response_time
-		icon = GFX_goal_saga_USA_30_second_response_time
-		x = 82
-		y = 5
-		cost = 4
-		prerequisite = { focus = USA_fort_sill }
-		available = {
-			date > 1942.6.1
-		}
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
-		ai_will_do = {
-			factor = 30
-		}
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = USA_way_guns_idea_1
-				add_idea = USA_way_guns_idea_2
-			}
-			add_tech_bonus = {
-				name = USA_30_second_response_time
-				uses = 2
-				bonus = 0.5
-				category = artillery
-			}
-			division_template = {
-				name = "Reinforced Artillery Division"
-				regiments = {
-					infantry = {
-						x = 0
-						y = 0
-					}
-					infantry = {
-						x = 0
-						y = 1
-					}
-					infantry = {
-						x = 0
-						y = 2
-					}
-					infantry = {
-						x = 1
-						y = 0
-					}
-					infantry = {
-						x = 1
-						y = 1
-					}
-					infantry = {
-						x = 1
-						y = 2
-					}
-					infantry = {
-						x = 2
-						y = 0
-					}
-					infantry = {
-						x = 2
-						y = 1
-					}
-					artillery_brigade = {
-						x = 2
-						y = 2
-					}
-					artillery_brigade = {
-						x = 3
-						y = 0
-					}
-					artillery_brigade = {
-						x = 3
-						y = 1
-					}
-					artillery_brigade = {
-						x = 3
-						y = 2
-					}
-				}
-				support = {
-					engineer = {
-						x = 0
-						y = 0
-					}
-					artillery = {
-						x = 0
-						y = 1
-					}
-					anti_air = {
-						x = 0
-						y = 2
-					}
-					recon = {
-						x = 0
-						y = 3
-					}
-					signal_company = {
-						x = 0
-						y = 4
-					}
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = USA_long_toms
-		icon = GFX_goal_saga_USA_long_toms
-		x = 82
-		y = 6
-		cost = 4
-		prerequisite = { focus = USA_30_second_response_time }
-		available = { has_war = yes }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 30 }
-		completion_reward = {
-			369 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
-			}
-			add_equipment_to_stockpile = {
-				type = artillery_equipment_1
-				amount = 500
-				producer = USA
-			}
-		}
-	}
-
-	focus = {
-		id = USA_cub_overhead
-		icon = GFX_goal_saga_USA_cub_overhead
-		x = 82
-		y = 7
-		cost = 4
-		prerequisite = { focus = USA_long_toms }
-		available = {
-			has_war = yes
-			date > 1943.1.1
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 30 }
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = USA_way_guns_idea_2
-				add_idea = USA_way_guns_idea_3
-			}
-			army_experience = 50
 		}
 	}
 
@@ -5867,11 +5988,12 @@ focus_tree = {
 		id = USA_greatest_generation
 		icon = GFX_goal_saga_USA_greatest_generation
 		text_icon = USA_focus_style
-		x = 79
+		x = 77
 		y = 8
-		cost = 4
 		prerequisite = { focus = USA_willie_and_joe }
-		prerequisite = { focus = USA_mud_and_rain focus = USA_blood_and_guts focus = USA_cub_overhead }
+		prerequisite = { focus = USA_mud_and_rain }
+		prerequisite = { focus = USA_blood_and_guts }
+		cost = 4
 		available = {
 			has_war = yes
 			date > 1944.1.1
@@ -5930,7 +6052,6 @@ focus_tree = {
 		y = 11
 		cost = 4
 		prerequisite = { focus = USA_air_war_plans_division }
-		mutually_exclusive = { focus = USA_strategic_bombing focus = USA_black_cats }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
 		ai_will_do = {
 			factor = 20
@@ -5959,7 +6080,6 @@ focus_tree = {
 		y = 11
 		cost = 4
 		prerequisite = { focus = USA_air_war_plans_division }
-		mutually_exclusive = { focus = USA_air_support focus = USA_black_cats }
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		ai_will_do = {
 			factor = 40
@@ -6182,7 +6302,6 @@ focus_tree = {
 		y = 11
 		cost = 4
 		prerequisite = { focus = USA_air_war_plans_division }
-		mutually_exclusive = { focus = USA_air_support focus = USA_strategic_bombing }
 		search_filters = { FOCUS_FILTER_AIR_XP }
 		ai_will_do = {
 			factor = 15
@@ -6415,7 +6534,6 @@ focus_tree = {
 		y = 2
 		cost = 4
 		prerequisite = { focus = USA_bureau_of_ships }
-		mutually_exclusive = { focus = USA_carrier_primacy focus = USA_fleet_submarines }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
 		ai_will_do = {
 			factor = 15
@@ -6442,7 +6560,6 @@ focus_tree = {
 		y = 2
 		cost = 4
 		prerequisite = { focus = USA_bureau_of_ships }
-		mutually_exclusive = { focus = USA_battleship_primacy focus = USA_fleet_submarines }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
 		ai_will_do = {
 			factor = 40
@@ -6485,7 +6602,6 @@ focus_tree = {
 		y = 2
 		cost = 4
 		prerequisite = { focus = USA_bureau_of_ships }
-		mutually_exclusive = { focus = USA_battleship_primacy focus = USA_carrier_primacy }
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
 		ai_will_do = {
 			factor = 20
@@ -6761,7 +6877,6 @@ focus_tree = {
 		y = 5
 		cost = 10
 		prerequisite = { focus = USA_ching_lee focus = USA_murderers_row focus = USA_dud_torpedoes }
-		mutually_exclusive = { focus = USA_station_in_san_diego }
 		available = {
 			has_completed_focus = USA_war_plans_division
 			date > 1940.1.1
@@ -6791,7 +6906,6 @@ focus_tree = {
 		y = 5
 		cost = 5
 		prerequisite = { focus = USA_ching_lee focus = USA_murderers_row focus = USA_dud_torpedoes }
-		mutually_exclusive = { focus = USA_refit_at_pearl_harbor }
 		available = {
 			has_completed_focus = USA_war_plans_division
 			date > 1940.1.1

@@ -64,7 +64,7 @@ The owner called the USA tree "really good" and wanted Italy and Japan "in the s
 
 | Nation | Focuses | Chapters | File |
 |---|---|---|---|
-| USA (the model) | 213 | see file | `common/national_focus/focus_USA_gpt.txt` |
+| USA (the model) | 209 | see file | `common/national_focus/focus_USA_gpt.txt` |
 | Italy | 204 | 9 | `common/national_focus/focus_ITA_gpt.txt` |
 | Croatia | 127 | see file | `common/national_focus/focus_CRO_gpt.txt` |
 | Canada | 71 | see file | `common/national_focus/focus_CAN_gpt.txt` |
@@ -96,9 +96,9 @@ Every large chapter opens with one decision. Japan has six:
 
 Italy has the same for army, navy, air, strategy, economy and empire. Croatia has it for the island economy, the exile army and the fork between Berlin and Zagreb, with letters from Berlin that ask for men and rifles.
 
-The USA has six: Army, Navy, air, Lend-Lease or America first, Germany or Japan first, MacArthur or Nimitz.
+The USA is the exception: the owner had the choices in its army, navy and air chapters **removed**, along with the artillery path. Everything there can be taken in one game, so the spirits end lower (about +10% in each speciality). Its choices are political, plus Germany or Japan first and Bataan. Sixteen focuses give the timed offensive `USA_ground_offensive` (+15% army attack, 180 days) on the ground where the Americans really fought.
 
-Canada is the tank nation of the Allies: medium tanks (The Ram) or heavy tanks (The Churchill), volunteers or conscription, London or Washington, France or Italy.
+Canada is the tank nation of the Allies: medium tanks (The Ram) or heavy tanks (The Churchill), volunteers or conscription, London or Washington, France or Italy. The owner found its first military numbers too high, so keep its spirits at about +5% each.
 
 **Minors get no navy, no air force and no special forces** in focuses, decisions, spirits or events. The starting fleets of Croatia and Canada were left alone.
 
@@ -200,6 +200,7 @@ USA and Japan only. It shows who holds the islands. Germany and the Soviets do n
 - An empty file that shares a vanilla file's name switches the vanilla file off. Sometimes that is deliberate.
 - **Crash on starting a campaign:** it came from ports placed one map row off. In `map/buildings.txt` and `map/unitstacks.txt`, picture row = 2047 minus the z value.
 - `modifier_army_sub_unit_<unit>_attack_factor` only exists for infantry, marines, cavalry, militia, mountaineers and a few others. There is none for medium or heavy tanks: use the `army_armor_*` modifiers and a lower `build_cost_ic`.
+- Every focus tree needs `continuous_focus_position` below its lowest focus on the left. Without it the panel sits at x 50, y 1000 and hides what is there. One row is 130 high.
 - Script files are UTF-8 without BOM. Localisation `.yml` files need the BOM.
 - In triggers write `command_power > 20`. `has_command_power` does not work.
 - Do not use `dirty` in scripted windows.
