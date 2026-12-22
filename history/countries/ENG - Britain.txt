@@ -1,108 +1,101 @@
 capital = 126
-army_experience = 10
-navy_experience = 10
-air_experience = 2
 set_oob = "ENG_1936"
-# if = {
-# 	limit = {
-# 		has_dlc = "Man the Guns"
-# 	}
-# 	set_naval_oob = "ENG_1936_Naval"
-# 	else = {
-# 		set_naval_oob = "ENG_1936_Naval_Legacy"
-# 	}
-# }
-set_variable = {
-	var = min_fuel
-	value = 0.8
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_naval_oob = "ENG_1936_Naval"
+}
+else = {
+	set_naval_oob = "ENG_1936_Naval_Legacy"
 }
 
-add_timed_idea = {
-	idea = france_production_regrowth
-	days = 30
-}
 
 set_research_slots = 4
-set_stability = 0.65
-set_war_support = 0.11
+
+set_stability = 0.6
+set_war_support = 0.1
+add_command_power = 20
+
+# activate_mission = ENG_budget_taxes
+
 # Starting tech
 set_technology = {
-	basic_train = 1
 	infantry_weapons = 1
 	infantry_weapons1 = 1
 	tech_support = 1
-	paratroopers = 1
-	shocktroops = 1
 	tech_engineers = 1
 	tech_recon = 1
+	# tech_trucks = 1
 	motorised_infantry = 1
 	gw_artillery = 1
-	tech_mountaineers = 1
-	marines = 1
-	desertinfantry_at = 1
 	interwar_antiair = 1
+	basic_train = 1
+
 	interwar_antitank = 1
 	gwtank_chassis = 1
-	# rubber_on_tech = 1 # invalid tech removed
 	basic_light_tank_chassis = 1
 	improved_light_tank_chassis = 1
 	#improved_light_tank_chassis = 1  # PLACEHOLDER
-	basic_heavy_tank_chassis = 1	# PLACEHOLDER
+	basic_heavy_tank_chassis = 1  # PLACEHOLDER
 	#basic_medium_tank = 1 # PLACEHOLDER
 	iw_small_airframe = 1
-	camelry = 1
-	basic_small_airframe = 1
-	iw_medium_airframe = 1
-	basic_medium_airframe = 1
-	# aa_lmg = 1`
 	tech_field_hospital = 1
 	tech_mountaineers = 1
+	desertinfantry_at = 1
+	marines = 1
+	paratroopers = 1
+	shocktroops = 1
+	
+	basic_small_airframe = 1
+	# aircraft_construction = 1
+	# early_bombs = 1
+	aa_lmg = 1
+	range_improvements = 1
+
 	electronic_mechanical_engineering = 1
 	radio = 1
-	radio_detection = 1
 	fuel_silos = 1
+
+	# fuel_refining = 1
+	# mechanised_infantry = 1
+	# basic_heavy_tank_chassis = 1
+
 	synth_oil_experiments = 1
-	# #air_superiority = 1
-	# forward_interception = 1 
-	# fighter_ace_initiative = 1 
-	# dive_bombing = 1
-	# dogfighting_experience = 1
-	interwar_antitank = 1
-	# multialtitude_flying = 1
-	# dive_bombing = 1
+
 	armored_car1 = 1
+	mechanised_infantry = 1
 }
+
 set_grand_doctrine = grand_battleplan
 set_grand_doctrine = new_fleet_in_being
 
-# set_country_flag=fuel_system_enabled
-if = {
-	limit = {
-		not = {
-			has_dlc = "Man the Guns"
-		}
-	}
-	set_technology = {
-		early_destroyer = 1
-		basic_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		early_battlecruiser = 1
-		early_carrier = 1
-		transport = 1
-	}
+complete_special_project = {
+	project = sp:sp_air_radar
+	scientist = ENG_robert_watson_watt
 }
 
-if = {
-	limit = {
-		has_dlc = "Man the Guns"
-	}
+add_breakthrough_progress = {
+	specialization = specialization_naval
+	value = 0.6
+}
+add_breakthrough_progress = {
+	specialization = specialization_air
+	value = 0.5
+}
+
+
+
 	set_technology = {
-		# #basic_ship_hull_submarine = 1
+		gwtank_chassis = 1
+		basic_light_tank_chassis = 1
+	}
+
+
+	set_technology = {
+		# basic_naval_mines = 1
+		# submarine_mine_laying = 1
 		early_ship_hull_light = 1
 		basic_ship_hull_light = 1
-		# #early_ship_hull_submarine = 1
+		early_ship_hull_submarine = 1
 		early_ship_hull_cruiser = 1
 		basic_ship_hull_cruiser = 1
 		early_ship_hull_heavy = 1
@@ -111,152 +104,245 @@ if = {
 		basic_ship_hull_carrier = 1
 		basic_battery = 1
 		basic_light_battery = 1
-		# #basic_medium_battery = 1
+		#basic_medium_battery = 1
 		basic_heavy_battery = 1
 		basic_torpedo = 1
 		sonar = 1
 		smoke_generator = 1
 		basic_depth_charges = 1
-		# #basic_secondary_battery = 1
 		basic_cruiser_armor_scheme = 1
 		basic_heavy_armor_scheme = 1
 		mtg_transport = 1
-		#improved_airplane_launcher = 1
-		#improved_secondary_battery = 1
-		#cruiser_submarines = 1
+		# basic_fire_control_system = 1
 	}
-}
+
+
+
+set_variable = { var = eng_gateway_to_europe_influence value = 0 }
+
+add_dynamic_modifier = { modifier = ENG_army_dynamic_modifier }
+add_dynamic_modifier = { modifier = ENG_budget_strain_dynamic_modifier }
+
+
+set_variable = { ENG_motorized_attack_factor = 0 }
+set_variable = { ENG_mechanized_attack_factor = 0 }
+set_variable = { ENG_army_armor_attack_factor = 0 }
+set_variable = { ENG_army_artillery_attack_factor = 0 }
+set_variable = { ENG_army_armor_defence_factor = 0 }
+set_variable = { ENG_heat_attrition_factor = -0.2 }
+set_variable = { ENG_conscription_factor = 0 }
+
+
+set_variable = { ENG_budgetary_strain = 0 }
+
 
 add_ideas = {
 	stiff_upper_lip
 	ENG_the_war_to_end_all_wars
 	george_v
-	limited_conscription
+	ENG_bren_carrier_mech_idea
+	ENG_guns_expensive_idea
 	COOM_volunteers_majors
 }
-
+add_timed_idea = { idea = france_production_regrowth days = 30 }
+	
 add_equipment_to_stockpile = {
 	type = artillery_equipment_1
 	amount = 15000
 	producer = ENG
-}
-
+}  
 add_equipment_to_stockpile = {
 	type = support_equipment
 	amount = 5500
 	producer = ENG
-}
-
+} 
 add_equipment_to_stockpile = {
 	type = anti_tank_equipment_1
 	amount = 7750
 	producer = ENG
-}
-
+} 
 add_equipment_to_stockpile = {
 	type = infantry_equipment_1
 	amount = 130000
 	producer = ENG
-}
-
+} 
 add_equipment_to_stockpile = {
 	type = motorized_equipment_1
 	amount = 19150
 	producer = ENG
-}
+} 
 
 # add_equipment_to_stockpile = {
 # 	type = light_tank_equipment_2
 # 	amount = 1440
 # 	producer = ENG
 # } 
+
 add_equipment_to_stockpile = {
+type = anti_air_equipment_1
+amount = 3500
+producer = ENG
+}
+
+create_equipment_variant = {
+	type = infantry_equipment_1
+	design_team = mio:ENG_rsaf_enfield_organization
+	show_position = no
+	mark_older_equipment_obsolete = yes
+}
+create_equipment_variant = {
+	type = support_equipment_1
+	design_team = mio:ENG_british_government_tea_stockpile_organization
+	show_position = no
+	mark_older_equipment_obsolete = yes
+}
+create_equipment_variant = {
+	type = artillery_equipment_1
+	design_team = mio:ENG_royal_arsenal_organization
+	show_position = no
+	mark_older_equipment_obsolete = yes
+}
+create_equipment_variant = {
+	type = motorized_equipment_1
+	design_team = mio:ENG_royal_arsenal_organization
+	show_position = no
+	mark_older_equipment_obsolete = yes
+}
+create_equipment_variant = {
 	type = anti_air_equipment_1
-	amount = 3500
-	producer = ENG
+	design_team = mio:ENG_royal_arsenal_organization
+	show_position = no
+	mark_older_equipment_obsolete = yes
 }
-
 create_equipment_variant = {
-	name = "Hawker Hurricane"
-	type = small_plane_cas_airframe_1
-	modules = {
-		fixed_main_weapon_slot = tank_buster_1
-		fixed_auxiliary_weapon_slot_1 = tank_buster_1
-		engine_type_slot = engine_2_1x
-		special_type_slot_1 = lmg_defense_turret
-		special_type_slot_2 = dive_brakes_small
-	}
+	type = anti_tank_equipment_1
+	design_team = mio:ENG_royal_arsenal_organization
+	show_position = no
+	mark_older_equipment_obsolete = yes
 }
-
 create_equipment_variant = {
-	name = "Bristol Blenheim"
-	type = medium_plane_airframe_1
-	modules = {
-		fixed_main_weapon_slot = medium_bomb_bay
-		fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
-		engine_type_slot = engine_2_2x
-		special_type_slot_1 = lmg_defense_turret_2x
-		special_type_slot_2 = lmg_defense_turret_2x
-		special_type_slot_3 = empty
-		special_type_slot_4 = empty
-	}
+	type = motorized_equipment_1
+	design_team = mio:ENG_vauxhall_automotive_organization
+	show_position = no
+	mark_older_equipment_obsolete = yes
 }
-
 create_equipment_variant = {
-	name = "Fairey Barracuda"
-	type = cv_small_plane_naval_bomber_airframe_1
-	modules = {
-		fixed_main_weapon_slot = torpedo_mounting
-		fixed_auxiliary_weapon_slot_1 = empty
-		engine_type_slot = engine_2_1x
-		special_type_slot_1 = lmg_defense_turret
-		special_type_slot_2 = empty
-	}
+	type = mechanized_equipment_1
+	design_team = mio:ENG_vauxhall_automotive_organization
+	show_position = no
+	mark_older_equipment_obsolete = yes
 }
 
-create_equipment_variant = {
-	name = "Hawker Hurricane"
-	type = small_plane_airframe_1
-	modules = {
-		fixed_main_weapon_slot = light_mg_4x
-		fixed_auxiliary_weapon_slot_1 = light_mg_4x
-		engine_type_slot = engine_2_1x
-		special_type_slot_1 = lmg_defense_turret
-	}
-}
+# create_equipment_variant = {
+# 		name = "Matilda MK. I"
+# 		type = heavy_tank_chassis_1
+# 		design_team = mio:ENG_vauxhall_organization
+# 		parent_version = 0
+# 		show_position = no
+# 		modules = {
+# 			main_armament_slot = tank_close_support_gun
+# 			turret_type_slot = tank_heavy_two_man_tank_turret
+# 			suspension_type_slot = tank_bogie_suspension
+# 			armor_type_slot = tank_welded_armor
+# 			engine_type_slot = tank_gasoline_engine
+# 			special_type_slot_1 = smoke_launchers
+# 			special_type_slot_2 = additional_machine_guns
+# 			special_type_slot_3 = extra_ammo_storage
+# 		}
+# 		upgrades = {
+# 			tank_nsb_armor_upgrade = 0
+# 			tank_nsb_engine_upgrade = 8
+# 		}
+# 		icon = "GFX_basic_heavy_tank_chassis_medium"
+# }
+# create_equipment_variant = {
+# 		name = "Vickers 6 ton A"
+# 		type = light_tank_chassis_1
+# 		parent_version = 0
+# 		design_team = mio:ENG_vauxhall_organization
+# 		modules = {
+# 			main_armament_slot = tank_auto_cannon
+# 			turret_type_slot = tank_light_one_man_tank_turret
+# 			suspension_type_slot = tank_bogie_suspension
+# 			armor_type_slot = tank_welded_armor
+# 			engine_type_slot = tank_gasoline_engine
+# 			special_type_slot_1 = smoke_launchers
+# 			special_type_slot_2 = additional_machine_guns
+# 			special_type_slot_3 = extra_ammo_storage
+# 		}
+# 		upgrades = {
+# 			tank_nsb_armor_upgrade = 0
+# 			tank_nsb_engine_upgrade = 0
+# 		}
+# 		icon = "GFX_ENG_light_BAB_camo"
+# 		# obsolete = yes #export only
+# }
+# create_equipment_variant = {
+# 	type = armored_car_equipment_1
+# 	design_team = mio:ENG_crossley_motors_organization
+# 	show_position = no
+# 	mark_older_equipment_obsolete = yes
+# }
+# create_equipment_variant = {
+# 		name = "Hawker Hurricane"
+# 		type = small_plane_cas_airframe_1
+# 		modules = {
+# 			fixed_main_weapon_slot = tank_buster_1
+# 			fixed_auxiliary_weapon_slot_1 = tank_buster_1
+# 			engine_type_slot = engine_2_1x
+# 			special_type_slot_1 = lmg_defense_turret
+# 			special_type_slot_2 = dive_brakes_small
+# 		}
+# 	}
+# 		create_equipment_variant = {
+# 		name = "Bristol Blenheim"
+# 		type = medium_plane_airframe_1
+# 		modules = {
+# 			fixed_main_weapon_slot = medium_bomb_bay
+# 			fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
+# 			engine_type_slot = engine_2_2x
+# 			special_type_slot_1 = lmg_defense_turret_2x
+# 			special_type_slot_2 = lmg_defense_turret_2x
+# 			special_type_slot_3 = empty
+# 			special_type_slot_4 = empty
+# 		}
+# 	}
+# 		create_equipment_variant = {
+# 		name = "Fairey Barracuda"
+# 		type = cv_small_plane_naval_bomber_airframe_1
+# 		modules = {
+# 			fixed_main_weapon_slot = torpedo_mounting
+# 			fixed_auxiliary_weapon_slot_1 = empty
+# 			engine_type_slot = engine_2_1x
+# 			special_type_slot_1 = lmg_defense_turret
+# 			special_type_slot_2 = empty
+# 		}
+# 	}
+# 	create_equipment_variant = {
+# 		name = "Hawker Hurricane"
+# 		type = small_plane_airframe_1
+# 		modules = {
+# 			fixed_main_weapon_slot = light_mg_4x
+# 			fixed_auxiliary_weapon_slot_1 = light_mg_4x
+# 			engine_type_slot = engine_2_1x
+# 			special_type_slot_1 = lmg_defense_turret
+# 		}
+# 	}
 
-add_equipment_to_stockpile = {
-	type = small_plane_cas_airframe_1
-	variant_name = "Hawker Hurricane"
-	amount = 670
-}
-
-add_equipment_to_stockpile = {
-	type = medium_plane_airframe_1
-	variant_name = "Bristol Blenheim"
-	amount = 180
-}
-
-add_equipment_to_stockpile = {
-	type = cv_small_plane_naval_bomber_airframe_1
-	variant_name = "Fairey Barracuda"
-	amount = 138
-}
+# add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 variant_name = "Hawker Hurricane" amount = 670 } 
+# add_equipment_to_stockpile = { type = medium_plane_airframe_1 variant_name = "Bristol Blenheim" amount = 180 }
+# add_equipment_to_stockpile = { type = cv_small_plane_naval_bomber_airframe_1 variant_name = "Fairey Barracuda" amount = 138 }
 
 set_convoys = 1300
+
 # DIPLOMACY
-if = {
-	limit = {
-		OR = {
-			has_dlc = "Together for Victory"
-			has_dlc = "Man the Guns"
-		}
-	}
+
 	set_autonomy = {
 		target = RAJ
 		autonomous_state = autonomy_colony
 		freedom_level = 0.35
 	}
+
 	set_autonomy = {
 		target = CAN
 		autonomous_state = autonomy_dominion
@@ -277,708 +363,301 @@ if = {
 		autonomous_state = autonomy_dominion
 		freedom_level = 0.2
 	}
-	else = {
-		puppet = RAJ
-		puppet = AST
-		puppet = CAN
-		puppet = NZL
-		puppet = SAF
-	}
-}
 
-give_guarantee = POL
-give_guarantee = DEN
-give_guarantee = BEL
-give_guarantee = HOL
-give_guarantee = NOR
-add_to_tech_sharing_group = commonwealth_research
+	add_to_tech_sharing_group = commonwealth_research
+
+
 set_politics = {
 	ruling_party = democratic
 	last_election = "1935.11.14"
 	election_frequency = 48
-	elections_allowed = yes	##suspended through duration of war, which is handled via event
+	elections_allowed = yes ##suspended through duration of war, which is handled via event
 }
-
 set_popularities = {
-	democratic = 100
-	fascism = 0
-	communism = 0
+	democratic = 97
+	fascism = 2
+	communism = 1
 }
 
+
+# create_faction_from_template = faction_template_allies
+
+# 	add_faction_goal_slot = {
+# 		category  = long_term
+# 		value = 1 
+# 	}
 create_faction = Allies
+
 add_to_faction = ENG
-add_to_faction = FRA
+
 add_to_faction = CAN
 add_to_faction = AST
 add_to_faction = NZL
 add_to_faction = SAF
-add_to_faction = RAJ
-add_to_faction = NOR
-add_to_faction = HOL
-add_to_faction = BRA
+add_to_faction = FRA
+add_to_faction = RAJ		# Must be after puppet
+
+#give_guarantee = CZE
+
+# recruit_character = ENG_edward_halifax
+
 # Order matters - here Chamberlain becomes starting leader
-# create_country_leader = {
-# 	name = "Winston Churchill"
-# 	desc = "POLITICS_WINSTON_CHURCHILL_DESC"
-# 	picture = "Portrait_Britain_Winston_Churchill.dds"
-# 	expire = "1965.1.1"
-# 	ideology = conservatism
-# 	traits = {
-# 		#traits here need to also be added to events britain.9 and britain.10. Don't ask why.
-# 	}
-# }
-# create_country_leader = {
-# 	name = "Stanley Baldwin"
-# 	desc = "POLITICS_STANLEY_BALDWIN_DESC"
-# 	picture = "gfx//leaders//ENG//Portrait_Britain_Stanley_Baldwin.dds"
-# 	expire = "1938.1.1"
-# 	ideology = liberalism
-# 	traits = {
-# 		conservative_grandee
-# 	}
-# }
-# create_country_leader = {
-# 	name = "Oswald Mosley"
-# 	desc = "POLITICS_OSWALD_MOSLEY_DESC"
-# 	picture = "Portrait_Britain_Oswald_Mosley.dds"
-# 	expire = "1965.1.1"
-# 	ideology = fascism_ideology
-# 	traits = {
-# 	}
-# }
-# create_country_leader = {
-# 	name = "Harry Pollitt"
-# 	desc = "POLITICS_HARRY_POLLITT_DESC"
-# 	picture = "portrait_eng_harry_pollitt.dds"
-# 	expire = "1965.1.1"
-# 	ideology = leninism
-# 	traits = {
-# 	}
-# }
-# create_field_marshal = {
-# 	name = "Alan Brooke" # Aristocrat
-# 	id = 997
-# 	picture = "Portrait_Britain_Alan_Brooke.dds"
-# 	traits = {  trait_cautious career_officer trait_engineer combined_arms_expert ambusher logistics_wizard aggressive_assaulter inspirational_leader skilled_staffer war_hero old_guard infantry_officer panzer_leader}
-# 	skill = 5
-# 	attack_skill = 3
-# 	defense_skill = 6
-# 	planning_skill = 4
-# 	logistics_skill = 5
-# }
-# create_field_marshal = {
-# 	name = "Bernard Montgomery" # Aristocrat
-# 	id = 996
-# 	picture = "Portrait_Britain_Bernard_Montgomery.dds"
-# 	traits = { brilliant_strategist trait_cautious organizer logistics_wizard thorough_planner inspirational_leader aggressive_assaulter offensive_doctrine media_personality trait_cautious  infantry_officer trickster }
-# 	skill = 6 
-# 	attack_skill = 5
-# 	defense_skill = 5
-# 	planning_skill = 5
-# 	logistics_skill = 5
-# }
-# create_corps_commander = {
-# 	name = "Claude Auchinleck"
-# 	picture = "Portrait_Britain_Claude_Auchinleck.dds"
-# 	traits = { career_officer brilliant_strategist infantry_expert expert_improviser organizer trickster infantry_leader jungle_rat infantry_officer}
-# 	skill = 5
-# 	attack_skill = 6
-# 	defense_skill = 2
-# 	planning_skill = 5
-# 	logistics_skill = 3
-# }
-# create_corps_commander = {
-# 	name = "Neil Ritchie"
-# 	picture = "Portrait_Britain_Neil_Ritchie.dds"
-# 	traits = { inflexible_strategist infantry_officer politically_connected old_guard trait_reckless }
-# 	id = 2002
-# 	skill = 4
-# 	attack_skill = 7
-# 	defense_skill = 2
-# 	planning_skill = 3
-# 	logistics_skill = 3
-# }
-# create_corps_commander = {
-# 	name = "Alan Cunningham"
-# 	picture = "Portrait_Britain_Alan_Cunningham.dds"
-# 	traits = { trickster infantry_leader ambusher expert_improviser hill_fighter skilled_staffer infantry_officer}
-# 	skill = 5
-# 	attack_skill = 3
-# 	defense_skill = 7
-# 	planning_skill = 1
-# 	logistics_skill = 5
-# }
-# create_corps_commander = {
-# 	name = "William Slim"
-# 	picture = "Portrait_Britain_William_Slim.dds"
-# 	traits = { trickster jungle_rat fortress_buster expert_improviser trait_engineer war_hero infantry_officer brilliant_strategist politically_connected career_officer} 
-# 	skill = 5
-# 	attack_skill = 4
-# 	defense_skill = 4
-# 	planning_skill = 3
-# 	logistics_skill = 6
-# }
-# create_corps_commander = {
-# 	name = "Richard O'Connor"
-# 	id = 999
-# 	picture = "Portrait_Britain_Richard_OConnor.dds"
-# 	traits = { panzer_leader desert_fox trickster infantry_officer brilliant_strategist expert_improviser panzer_expert camouflage_expert }
-# 	skill = 5
-# 	attack_skill = 8
-# 	defense_skill = 3
-# 	planning_skill = 1
-# 	logistics_skill = 1
-# }
-# create_corps_commander = {
-# 	name = "William Platt"
-# 	picture = "Portrait_Britain_William_Platt.dds"
-# 	traits = { trait_engineer old_guard ranger trickster infantry_leader fortress_buster }
-# 	skill = 3
-# 	attack_skill = 3
-# 	defense_skill = 7
-# 	planning_skill = 5
-# 	logistics_skill = 4
-# }
-# create_field_marshal = {
-# 	name = "George Giffard"
-# 	picture = "Portrait_Britain_George_Giffard.dds"
-# 	traits = { defensive_doctrine infantry_leader infantry_expert inspirational_leader commando hill_fighter old_guard war_hero career_officer cavalry_officer}
-# 	skill = 5
-# 	attack_skill = 5
-# 	defense_skill = 2
-# 	planning_skill = 4
-# 	logistics_skill = 5
-# }
-# create_field_marshal = {
-# 	name = "Harold Alexander" # Aristocrat
-# 	id = 995
-# 	picture = "Portrait_Britain_Harold_Alexander.dds"
-# 	traits = { infantry_leader infantry_expert trickster offensive_doctrine guerilla_fighter trait_mountaineer infantry_officer harsh_leader politically_connected skilled_staffer}
-# 	skill = 5
-# 	attack_skill = 6
-# 	defense_skill = 3
-# 	planning_skill = 2
-# 	logistics_skill = 4
-# }
-# create_corps_commander = {
-# 	name = "Jackie Smyth"
-# 	picture = "Portrait_Britain_John_Jackie_Smyth.dds"
-# 	traits = { infantry_officer harsh_leader trait_reckless war_hero ambusher old_guard infantry_leader}
-# 	skill = 4
-# 	attack_skill = 3
-# 	defense_skill = 5
-# 	planning_skill = 3
-# 	logistics_skill = 5
-# }
-# create_corps_commander = {
-# 	name = "Thomas Jacomb Hutton"
-# 		picture = "Portrait_Britain_Thomas_Jacomb_Hutton.dds"
-# 		traits = { swamp_fox organizer skilled_staffer trait_cautious career_officer}
-# 		skill = 3
-# 		attack_skill = 5
-# 		defense_skill = 1
-# 		planning_skill = 1
-# 		logistics_skill = 6
-# }
-# create_corps_commander = {
-# 	name = "Arthur Percival"
-# 		picture = "Portrait_Britain_Arthur_Percival.dds"
-# 		traits = { inflexible_strategist career_officer skilled_staffer}
-# 		skill = 3
-# 		attack_skill = 1
-# 		defense_skill = 8
-# 		planning_skill = 5
-# 		logistics_skill = 4
-# }
-# create_corps_commander = {
-# 	name = "Merton Beckwith-Smith"
-# 		picture = "Portrait_Britain_Merton_Beckwith_Smith.dds"
-# 		traits = { commando infantry_leader infantry_expert camouflage_expert infantry_officer trait_reckless war_hero}
-# 		skill = 5
-# 		attack_skill = 4
-# 		defense_skill = 4
-# 		planning_skill = 4
-# 		logistics_skill = 4
-# }
-# create_corps_commander = {
-# 	name = "Henry Pownall"
-# 	picture = "Portrait_Britain_Henry_Pownall.dds"
-# 	traits = {infantry_leader ambusher infantry_officer armor_officer trait_reckless old_guard}
-# 	skill = 3
-# 	attack_skill = 3
-# 	defense_skill = 9
-# 	planning_skill = 2
-# 	logistics_skill = 2
-# }
-# create_field_marshal = {
-# 	name = "John Vereker Lord Gort" # Aristocrat
-# 	id = 994
-# 	picture = "Portrait_Britain_John_Vereker.dds"
-# 	traits = {infantry_leader trait_reckless war_hero unyielding_defender ambusher organizer old_guard politically_connected career_officer skilled_staffer inflexible_strategist defensive_doctrine}
-# 	skill = 4
-# 	attack_skill = 2
-# 	defense_skill = 6
-# 	planning_skill = 3
-# 	logistics_skill = 3
-# }
-# create_corps_commander = {
-# 	name = "Henry Wilson"
-# 		picture = "Portrait_Britain_Henry_Maitland_Wilson.dds"
-# 		traits = { trait_mountaineer winter_specialist infantry_leader ambusher infantry_officer harsh_leader }
-# 		skill = 3
-# 		attack_skill = 4
-# 		defense_skill = 4
-# 		planning_skill = 2
-# 		logistics_skill = 2
-# }
-# create_corps_commander = {
-# 	name = "(Use for Inf) William Gott"
-# 		picture = "Portrait_Britain_William_Gott.dds"
-# 		traits = {infantry_leader desert_fox ambusher expert_improviser armor_officer trait_reckless old_guard inflexible_strategist trickster}
-# 		skill = 4
-# 		attack_skill = 6
-# 		defense_skill = 6
-# 		planning_skill = 2
-# 		logistics_skill = 2
-# }
-# create_corps_commander = {
-# 	name = "Jock Campbell"
-# 		picture = "Portrait_Britain_Jock_Campbell.dds"
-# 		traits = { panzer_leader trait_engineer fortress_buster combined_arms_expert desert_fox war_hero career_officer trait_cautious skilled_staffer}
-# 		skill = 4
-# 		attack_skill = 4
-# 		defense_skill = 6
-# 		planning_skill = 2
-# 		logistics_skill = 7
-# }
-# create_corps_commander = {
-# 	name = "Oliver Leese" # Aristocrat
-# 	id = 993
-# 	picture = "Portrait_Britain_Oliver_Leese.dds"
-# 	traits = { panzer_leader panzer_expert trickster  hill_fighter infantry_officer inflexible_strategist media_personality }
-# 	skill = 4
-# 	attack_skill = 5
-# 	defense_skill = 4
-# 	planning_skill = 3
-# 	logistics_skill = 3
-# }
-# create_corps_commander = {
-# 	name = "Miles Dempsey"
-# 	picture = "Portrait_Britain_Miles_Dempsey.dds"
-# 	traits = { naval_invader camouflage_expert infantry_expert infantry_leader commando infantry_officer trait_reckless politically_connected}
-# 	skill = 4
-# 	attack_skill = 4
-# 	defense_skill = 1
-# 	planning_skill = 1
-# 	logistics_skill = 7
-# }
-# create_corps_commander = {
-# 	name = "Brian Horrocks"
-# 	picture = "Portrait_Britain_Brian_Horrocks.dds"
-# 	traits = { panzer_leader ranger combined_arms_expert fortress_buster trait_engineer inflexible_strategist career_officer}
-# 	skill = 4
-# 	attack_skill = 4
-# 	defense_skill = 3
-# 	planning_skill = 7
-# 	logistics_skill = 1
-# }
-# create_field_marshal = {
-# 	name = "Archibald Wavell" # Aristocrat
-# 	id = 998
-# 	picture = "Portrait_Britain_Archibald_Wavell.dds"
-# 	traits = { trait_reckless harsh_leader logistics_wizard thorough_planner defensive_doctrine expert_delegator skilled_staffer trait_engineer organizer infantry_leader politically_connected infantry_leader}
-# 	skill = 4
-# 	attack_skill = 3
-# 	defense_skill = 3
-# 	planning_skill = 1
-# 	logistics_skill = 9
-# }
-recruit_character = ENG_winston_churchill
+#recruit_character = ENG_oswald_mosley
 recruit_character = ENG_stanley_baldwin
-recruit_character = ENG_charles_kitchener
-recruit_character = ENG_hubert_lyons
-recruit_character = ENG_horatio_madden
-recruit_character = ENG_james_fownes_somerville
-recruit_character = ENG_charles_forbes
-recruit_character = ENG_henry_harwood
-recruit_character = ENG_algernon_willis
+recruit_character = ENG_winston_churchill
+recruit_character = ENG_neville_chamberlain
+#recruit_character = ENG_harry_pollitt
 recruit_character = ENG_alan_brooke
-recruit_character = ENG_thomas_jacomb_hutton
+recruit_character = ENG_bernard_montgomery
 recruit_character = ENG_claude_auchinleck
-recruit_character = ENG_miles_dempsey
-recruit_character = ENG_william_gott
-recruit_character = ENG_arthur_percival
-recruit_character = ENG_alan_cunningham
 recruit_character = ENG_neil_ritchie
+#recruit_character = ENG_alan_cunningham
 recruit_character = ENG_william_slim
 recruit_character = ENG_richard_oconnor
-recruit_character = ENG_henry_wilson
-recruit_character = ENG_william_platt
-recruit_character = ENG_merton_beckwithsmith
-recruit_character = ENG_henry_pownall
-recruit_character = ENG_brian_horrocks
-recruit_character = ENG_jackie_smyth
-recruit_character = ENG_john_vereker_lord_gort
-recruit_character = ENG_jock_campbell
-recruit_character = ENG_archibald_wavell
-recruit_character = ENG_bernard_montgomery
+#recruit_character = ENG_william_platt
+recruit_character = ENG_george_giffard
 recruit_character = ENG_harold_alexander
-recruit_character = ENG_philip_kerr
-recruit_character = ENG_nevile_henderson
-recruit_character = ENG_leslie_hore_belisha
-recruit_character = ENG_maxwell_aitken
+#recruit_character = ENG_jackie_smyth
+#recruit_character = ENG_thomas_jacomb_hutton
+recruit_character = ENG_arthur_percival
+#recruit_character = ENG_merton_beckwithsmith
+#recruit_character = ENG_henry_pownall
+# recruit_character = ENG_john_vereker
+#recruit_character = ENG_henry_wilson
+#recruit_character = ENG_william_gott
+#recruit_character = ENG_jock_campbell
+recruit_character = ENG_oliver_leese
+recruit_character = ENG_miles_dempsey
+recruit_character = ENG_brian_horrocks
+recruit_character = ENG_archibald_wavell
+recruit_character = ENG_james_fownes_somerville
+recruit_character = ENG_henry_harwood
+recruit_character = ENG_andrew_cunningham
+recruit_character = ENG_bruce_fraser
+recruit_character = ENG_john_tovey
+recruit_character = ENG_bernard_rawlings
+recruit_character = ENG_john_cunningham
+recruit_character = ENG_charles_forbes
+recruit_character = ENG_algernon_willis
+# recruit_character = ENG_arthur_power
+# recruit_character = ENG_horatio_dundas
+# recruit_character = ENG_edmund_ironside
+recruit_character = ENG_david_stirling
+# recruit_character = ENG_james_somerville
+# recruit_character = ENG_kenneth_anderson
+# recruit_character = ENG_louis_mountbatten
+# recruit_character = ENG_arthur_harris
+recruit_character = ENG_james_chadwick
+# recruit_character = ENG_jfc_fuller
+recruit_character = ENG_frank_whittle
+# recruit_character = ENG_random_communist_minister_15
+# recruit_character = ENG_random_communist_minister_14
+# recruit_character = ENG_ernle_chatfield
+# recruit_character = ENG_trafford_leigh_mallory
+# recruit_character = ENG_max_horton
+# recruit_character = ENG_tom_phillips
+# recruit_character = ENG_hugh_dowding
+# recruit_character = ENG_charles_portal
+# recruit_character = ENG_dudley_pound
+# recruit_character = ENG_raymond_briggs
+# recruit_character = ENG_frederick_bowhill
+# recruit_character = ENG_cyril_newall
+# recruit_character = ENG_sholto_douglas
+# recruit_character = ENG_edward_ellington
+recruit_character = ENG_john_vereker_lord_gort
+
+
+
+#recruit_character = ENG_john_beckett
+# recruit_character = ENG_corgis_1
+# recruit_character = ENG_corgis_2
+# recruit_character = ENG_corgis_3
+recruit_character = ENG_alan_turing
+# recruit_character = ENG_clement_attlee
 recruit_character = ENG_ernest_bevin
+recruit_character = ENG_leslie_hore_belisha
+
+recruit_character = ENG_nevile_henderson
+
+recruit_character = ENG_philip_kerr
+
 recruit_character = ENG_stewart_menzies
+recruit_character = ENG_maxwell_aitken
+#recruit_character = ENG_thomas_moore
+
 recruit_character = ENG_john_cockcroft
 recruit_character = ENG_charles_goodeve
 recruit_character = ENG_nevil_shute
 recruit_character = ENG_robert_watson_watt
-# create_navy_leader = {
-# 	name = "James Fownes Somerville" # Aristocrat
-# 	id = 983
-# 	picture = "Portrait_Britain_James_Fownes_Somerville.dds"
-# 	traits = { superior_tactician spotter air_controller blue_water_expert }
-# 	skill = 6
-# 	attack_skill = 6
-# 	defense_skill = 3
-# 	maneuvering_skill = 7
-# 	coordination_skill = 8
+
+
+	# recruit_character = ENG_jack_churchill 
+
+
+
+
+# if = {
+# 	limit = {
+# 		has_dlc = "La Resistance"
+# 	}
+# 	create_operative_leader = {
+# 		name = "Nancy Wake"
+# 		GFX = GFX_portrait_nancy_wake
+# 		traits = { operative_escape_artist }
+# 		bypass_recruitment = no
+# 		available_to_spy_master = yes
+# 		female = yes
+# 		nationalities = { ENG }
+# 	}
+
+# 	create_operative_leader = {
+# 		name = "Diana Rowden"
+# 		GFX = GFX_portrait_diana_rowden
+# 		traits = { }
+# 		bypass_recruitment = no
+# 		available_to_spy_master = yes
+# 		female = yes
+# 		nationalities = { ENG }
+# 	}
+
+# 	create_operative_leader = {
+# 		name = "Juan Pujol"
+# 		GFX = GFX_portrait_juan_pujol
+# 		traits = { operative_double_agent }
+# 		bypass_recruitment = no
+# 		available_to_spy_master = yes
+# 		nationalities = { ENG GER }
+# 	}
+
+# 	create_operative_leader = {
+# 		name = "Dusko Popov"
+# 		GFX = GFX_portrait_dusko_popov
+# 		traits = { operative_double_agent }
+# 		bypass_recruitment = no
+# 		available_to_spy_master = yes
+# 		nationalities = { ENG GER YUG }
+# 	}
 # }
-# create_navy_leader = {
-# 	name = "Henry Harwood" # Aristocrat
-# 	id = 984
-# 		picture = "Portrait_Britain_Henry_Harwood.dds"
-# 	traits = {  bold fly_swatter blue_water_expert }
-# 	skill = 3
-# 	attack_skill = 3
-# 	defense_skill = 2
-# 	maneuvering_skill = 3
-# 	coordination_skill = 2
-# }
-# create_navy_leader = {
-# 	name = "Andrew Cunningham"
-# 	id = 985
-# 	picture = "Portrait_Britain_Andrew_Cunningham.dds"
-# 	traits = { bold blockade_runner superior_tactician ironside air_controller inshore_fighter }
-# 	skill = 7
-# 	attack_skill = 7
-# 	defense_skill = 4
-# 	maneuvering_skill = 6
-# 	coordination_skill = 6
-# }
-# create_navy_leader = {
-# 	name = "Bruce Fraser"
-# 	id = 986
-# 		picture = "Portrait_Britain_Bruce_Fraser.dds"
-# 	traits = { blockade_runner air_controller arctic_water_expert  }
-# 	skill = 4
-# 	attack_skill = 3
-# 	defense_skill = 2
-# 	maneuvering_skill = 4
-# 	coordination_skill = 4
-# }
-# create_navy_leader = {
-# 	name = "John Tovey" # Aristocrat
-# 	id = 987
-# 		picture = "Portrait_Britain_John_Tovey.dds"
-# 	traits = { superior_tactician spotter fly_swatter arctic_water_expert }
-# 	skill = 4
-# 	attack_skill = 3
-# 	defense_skill = 3
-# 	maneuvering_skill = 2
-# 	coordination_skill = 5
-# }
-# create_navy_leader = {
-# 	name = "Bernard Rawlings" # Aristocrat
-# 	id = 988
-# 		picture = "Portrait_Britain_Bernard_Rawlings.dds"
-# 	traits = { fleet_protector ironside }
-# 	skill = 4
-# 	attack_skill = 4
-# 	defense_skill = 6
-# 	maneuvering_skill = 3
-# 	coordination_skill = 4
-# }
-# create_navy_leader = {
-# 	name = "John Cunningham"
-# 	id = 989
-# 		picture = "Portrait_Britain_John_Cunningham.dds"
-# 	traits = { ironside fly_swatter green_water_expert }
-# 	skill = 4
-# 	attack_skill = 2
-# 	defense_skill = 4
-# 	maneuvering_skill = 4
-# 	coordination_skill = 3
-# }
-# create_navy_leader = {
-# 	name = "Charles Forbes"
-# 	id = 990
-# 		picture = "Portrait_Britain_Charles_Forbes.dds"
-# 	traits = { fly_swatter cruiser_captain fleet_protector destroyer_leader  arctic_water_expert    }
-# 	skill = 5
-# 	attack_skill = 5
-# 	defense_skill = 2
-# 	maneuvering_skill = 3
-# 	coordination_skill = 6
-# }
-# create_navy_leader = {
-# 	name = "Algernon Willis"
-# 	id = 991
-# 		picture = "Portrait_Britain_Algernon_Willis.dds"
-# 	traits = { spotter blockade_runner smoke_screen_expert concealment_expert }
-# 	skill = 3
-# 	attack_skill = 2
-# 	defense_skill = 2
-# 	maneuvering_skill = 3
-# 	coordination_skill = 6
-# }
+
+
 ### Ship Variants ###
-if = {
-	limit = {
-		not = {
-			has_dlc = "Man the Guns"
-		}
-	}
-	### Variants ###
-	# Destroyers #
-	create_equipment_variant = {
-		name = "A/B/C/D Class"
-		type = destroyer_1
-		parent_version = 0
-		upgrades = {
-			ship_torpedo_upgrade = 1
-			destroyer_engine_upgrade = 3
-			ship_ASW_upgrade = 2
-			ship_anti_air_upgrade = 1
-		}
-		obsolete = yes
-	}
-	# Light Cruisers #
-	create_equipment_variant = {
-		name = "Emerald Class"
-		type = light_cruiser_1
-		parent_version = 0
-		upgrades = {
-			ship_reliability_upgrade = 3
-			ship_engine_upgrade = 3
-			ship_gun_upgrade = 2
-			ship_anti_air_upgrade = 3
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Amphion Class"
-		type = light_cruiser_1
-		parent_version = 1
-		upgrades = {
-			ship_reliability_upgrade = 3
-			ship_engine_upgrade = 3
-			ship_gun_upgrade = 3
-			ship_anti_air_upgrade = 3
-		}
-	}
-	# Heavy Cruisers #
-	create_equipment_variant = {
-		name = "County Class"
-		type = heavy_cruiser_1
-		parent_version = 0
-		upgrades = {
-			ship_reliability_upgrade = 2
-			ship_engine_upgrade = 3
-			ship_armor_upgrade = 3
-			ship_gun_upgrade = 3
-		}
-	}
-	# Battlecruisers #
-	create_equipment_variant = {
-		name = "BC1"
-		type = battle_cruiser_1
-		parent_version = 0
-		upgrades = {
-			ship_reliability_upgrade = 3
-			ship_engine_upgrade = 2
-			ship_armor_upgrade = 3
-			ship_gun_upgrade = 2
-		}
-	}
-	# Battleships #
-	create_equipment_variant = {
-		name = "BB1"
-		type = battleship_1
-		parent_version = 0
-		upgrades = {
-			ship_reliability_upgrade = 3
-			ship_engine_upgrade = 2
-			ship_armor_upgrade = 3
-			ship_gun_upgrade = 3
-		}
-	}
-	create_equipment_variant = {
-		name = "Queen Elizabeth Class"
-		type = battleship_1
-		parent_version = 0
-		upgrades = {
-			ship_reliability_upgrade = 1
-			ship_engine_upgrade = 2
-			ship_armor_upgrade = 1
-		}
-	}
-}
 
-if = {
-	limit = {
-		has_dlc = "Man the Guns"
-	}
-	### Variants ###
-	# Destroyers #
-	create_equipment_variant = {
-		name = "A/B/C/D Class"
-		type = ship_hull_light_1
-		name_group = ENG_DD_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = ship_sonar_1
-			fixed_ship_engine_slot = light_ship_engine_2
-			fixed_ship_torpedo_slot = ship_torpedo_1
-			mid_1_custom_slot = ship_torpedo_1
-			rear_1_custom_slot = ship_depth_charge_1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "E/F/G/H Class"
-		type = ship_hull_light_2
-		name_group = ENG_DD_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = ship_sonar_1
-			fixed_ship_engine_slot = light_ship_engine_2
-			fixed_ship_torpedo_slot = ship_torpedo_1
-			mid_1_custom_slot = ship_torpedo_1
-			rear_1_custom_slot = ship_depth_charge_1
-		}
-	}
-	create_equipment_variant = {
-		name = "Emerald Class"
-		type = ship_hull_cruiser_1
-		name_group = ENG_CL_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_medium_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_armor_slot = ship_armor_cruiser_3
-			fixed_ship_secondaries_slot = ship_secondaries_2
-			mid_1_custom_slot = ship_light_medium_battery_2
-			mid_2_custom_slot = ship_light_medium_battery_2
-			rear_1_custom_slot = ship_light_medium_battery_2
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Town Class"
-		type = ship_hull_cruiser_2
-		name_group = ENG_CL_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_light_medium_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_armor_slot = ship_armor_cruiser_3
-			fixed_ship_secondaries_slot = ship_secondaries_2
-			front_1_custom_slot = ship_light_medium_battery_2
-			mid_1_custom_slot = ship_light_medium_battery_2
-			mid_2_custom_slot = ship_light_medium_battery_2
-			rear_1_custom_slot = ship_light_medium_battery_2
-		}
-	}
-	# Heavy Cruisers #
-	create_equipment_variant = {
-		name = "County Class"
-		type = ship_hull_cruiser_1
-		name_group = ENG_CA_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_battery_slot = ship_medium_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			fixed_ship_secondaries_slot = ship_secondaries_2
-			mid_1_custom_slot = ship_medium_battery_2
-			mid_2_custom_slot = ship_medium_battery_2
-			rear_1_custom_slot = ship_medium_battery_2
-		}
-	}
-	create_equipment_variant = {
-		name = "Nelson Class"
-		type = ship_hull_heavy_1
-		name_group = ENG_BB_HISTORICAL
-		parent_version = 0
-		modules = {
-			#fixed_ship_battery_slot = ship_heavy_battery_2
-			fixed_ship_battery_slot = ship_heavy_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = heavy_ship_engine_2
-			fixed_ship_secondaries_slot = ship_secondaries_2
-			fixed_ship_armor_slot = ship_armor_bb_2
-			#fixed_ship_armor_slot = ship_armor_bb_2
-			#front_1_custom_slot = ship_heavy_battery_2
-			front_1_custom_slot = ship_heavy_battery_1
-			mid_1_custom_slot = ship_airplane_launcher_1
-			mid_2_custom_slot = ship_airplane_launcher_1
-			#rear_1_custom_slot = ship_heavy_battery_2
-			rear_1_custom_slot = ship_heavy_battery_1
-		}
-	}
-	create_equipment_variant = {
-		name = "Hermes Class"
-		type = ship_hull_carrier_conversion_ca
-		name_group = ENG_CVL_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_deck_slot_1 = ship_deck_space
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_secondaries_slot = empty
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Ark Royal Class"
-		type = ship_hull_carrier_1
-		name_group = ENG_CV_HISTORICAL
-		parent_version = 0
-		modules = {
-			fixed_ship_deck_slot_1 = ship_deck_space
-			fixed_ship_deck_slot_2 = ship_deck_space
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = carrier_ship_engine_2
-			fixed_ship_secondaries_slot = empty
-			front_1_custom_slot = ship_deck_space
-		}
-	}
-}
 
-### Vanilla navy restore: starting fleets and ship designs from the base game ###
-if = {
-	limit = { has_dlc = "Man the Guns" }
-	set_naval_oob = "ENG_1936_Naval"
+
+
+	# create_equipment_variant = { #Note: There is a copy of this variant in Finnish National Focus file (FIN_bring_foreign_armor_experts). Any changes here should also be applied there
+	# 	name = "Light Tank Mk. IV"
+	# 	type = light_tank_chassis_1
+	# 	parent_version = 0
+	# 	design_team = mio:ENG_vauxhall_organization
+	# 	show_position = no
+	# 	modules = {
+	# 		main_armament_slot = tank_heavy_machine_gun
+	# 		turret_type_slot = tank_light_one_man_tank_turret
+	# 		suspension_type_slot = tank_christie_suspension
+	# 		armor_type_slot = tank_riveted_armor
+	# 		engine_type_slot = tank_gasoline_engine
+	# 	}
+	# 	upgrades = {
+	# 		tank_nsb_engine_upgrade = 2
+	# 		tank_nsb_armor_upgrade = 1
+	# 	}
+	# 	icon = "GFX_ENG_basic_light_tank_medium"
+	# 	obsolete = yes #used for oob
+	# }
+	# create_equipment_variant = {
+	# 	name = "Light Tank Mk. VI"
+	# 	type = light_tank_chassis_1
+	# 	parent_version = 1
+	# 	design_team = mio:ENG_vauxhall_organization
+	# 	show_position = no
+	# 	modules = {
+	# 		main_armament_slot = tank_heavy_machine_gun
+	# 		turret_type_slot = tank_light_two_man_tank_turret
+	# 		suspension_type_slot = tank_bogie_suspension
+	# 		armor_type_slot = tank_riveted_armor
+	# 		engine_type_slot = tank_gasoline_engine
+	# 		special_type_slot_1 = tank_radio_1
+	# 		special_type_slot_2 = smoke_launchers
+	# 	}
+	# 	icon = "GFX_ENG_basic_light_tank_medium"
+	# 	upgrades = {
+	# 		tank_nsb_engine_upgrade = 2
+	# 		tank_nsb_armor_upgrade = 2
+	# 	}
+	# }
+
+	# create_equipment_variant = {
+	# 	name = "Medium Mk. II"
+	# 	type = medium_tank_chassis_0
+	# 	design_team = mio:ENG_vickers_armstrong_eng_organization
+	# 	parent_version = 0
+	# 	show_position = no
+	# 	modules = {
+	# 		main_armament_slot = tank_small_cannon
+	# 		turret_type_slot = tank_medium_three_man_tank_turret
+	# 		suspension_type_slot = tank_bogie_suspension
+	# 		armor_type_slot = tank_riveted_armor
+	# 		engine_type_slot = tank_gasoline_engine
+	# 		special_type_slot_1 = tank_radio_1
+	# 	}
+	# 	upgrades = {
+	# 		tank_nsb_armor_upgrade = 1
+	# 		tank_nsb_engine_upgrade = 2
+	# 	}
+	# 	icon = "GFX_ENG_basic_light_tank_medium"
+	# }
+
+	
+
+	# create_equipment_variant = {
+	# 	name = "Vickers 6 ton B"
+	# 	type = light_tank_chassis_0
+	# 	parent_version = 1
+	# 	design_team = mio:ENG_vauxhall_organization
+	# 	modules = {
+	# 		main_armament_slot = tank_small_cannon
+	# 		turret_type_slot = tank_light_two_man_tank_turret
+	# 		suspension_type_slot = tank_bogie_suspension
+	# 		armor_type_slot = tank_riveted_armor
+	# 		engine_type_slot = tank_gasoline_engine
+	# 	}
+	# 	upgrades = {
+	# 		tank_nsb_armor_upgrade = 3
+	# 		tank_nsb_engine_upgrade = 2
+	# 	}
+	# 	icon = "GFX_ENG_light_BAB_camo"
+	# 	obsolete = yes #export only
+	# }
+
+
+	### Variants ###
+	# Submarines #
+	create_equipment_variant = {
+		name = "O/P/R Class"
+		type = ship_hull_submarine_1
+		name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		design_team = mio:ENG_john_brown_organization
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_2
+			rear_1_custom_slot = empty
+		}
+	}
+	create_equipment_variant = {
+		name = "S Class"
+		type = ship_hull_submarine_1
+		name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		design_team = mio:ENG_john_brown_organization
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+			rear_1_custom_slot = ship_torpedo_sub_1
+		}
+	}
+	# Destroyers #
 	create_equipment_variant = {
 		name = "A/B/C/D Class"
 		type = ship_hull_light_1
@@ -986,12 +665,12 @@ if = {
 		parent_version = 0
 		design_team = mio:ENG_yarrow_shipbuilders_organization
 		modules = {
-			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_battery_slot = ship_light_battery_2
 			fixed_ship_anti_air_slot = empty
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
 			fixed_ship_radar_slot = ship_sonar_1
-			fixed_ship_torpedo_slot = ship_torpedo_1
 			fixed_ship_engine_slot = light_ship_engine_2
+			fixed_ship_torpedo_slot = ship_torpedo_1
 			mid_1_custom_slot = ship_torpedo_1
 			rear_1_custom_slot = ship_depth_charge_1
 		}
@@ -1004,12 +683,12 @@ if = {
 		parent_version = 0
 		design_team = mio:ENG_yarrow_shipbuilders_organization
 		modules = {
-			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_battery_slot = ship_light_battery_2
 			fixed_ship_anti_air_slot = ship_anti_air_1
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
 			fixed_ship_radar_slot = ship_sonar_1
-			fixed_ship_torpedo_slot = ship_torpedo_1
 			fixed_ship_engine_slot = light_ship_engine_2
+			fixed_ship_torpedo_slot = ship_torpedo_1
 			mid_1_custom_slot = ship_torpedo_1
 			rear_1_custom_slot = ship_depth_charge_1
 		}
@@ -1019,25 +698,38 @@ if = {
 		type = ship_hull_light_1
 		name_group = ENG_DD_HISTORICAL
 		parent_version = 0
-		design_team = mio:ENG_yarrow_shipbuilders_organization
+		design_team = mio:ENG_cammell_laird_organization
 		modules = {
 			fixed_ship_battery_slot = ship_light_battery_1
 			fixed_ship_anti_air_slot = ship_anti_air_1
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
 			fixed_ship_radar_slot = empty
-			fixed_ship_torpedo_slot = ship_torpedo_1
 			fixed_ship_engine_slot = light_ship_engine_1
-			mid_1_custom_slot = ship_torpedo_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = empty
 			rear_1_custom_slot = ship_depth_charge_1
-		}
-		optional_assets = {
-			{
-				icon = "GFX_commonwealth_destroyer_vampire"
-				model = "commonwealth_gfx_destroyer_1_entity"
-			}
 		}
 		obsolete = yes
 	}
+	create_equipment_variant = {
+		name = "S Class"
+		type = ship_hull_light_1
+		name_group = ENG_DD_HISTORICAL
+		parent_version = 0
+		design_team = mio:ENG_cammell_laird_organization
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = empty
+			rear_1_custom_slot = ship_depth_charge_1
+		}
+		obsolete = yes
+	}
+	# Light Cruisers #
 	create_equipment_variant = {
 		name = "C-Class"
 		type = ship_hull_cruiser_1
@@ -1046,15 +738,14 @@ if = {
 		design_team = mio:ENG_cammell_laird_organization
 		modules = {
 			fixed_ship_battery_slot = ship_light_medium_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
 			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = cruiser_ship_engine_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
 			fixed_ship_armor_slot = ship_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
 			mid_1_custom_slot = ship_torpedo_1
-			mid_2_custom_slot = ship_torpedo_1
-			rear_1_custom_slot = ship_light_battery_1
+			mid_2_custom_slot = empty
+			rear_1_custom_slot = empty
 		}
 		obsolete = yes
 	}
@@ -1070,11 +761,10 @@ if = {
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
 			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = cruiser_ship_engine_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
 			fixed_ship_armor_slot = ship_armor_cruiser_1
 			mid_1_custom_slot = ship_torpedo_1
 			mid_2_custom_slot = ship_torpedo_1
-			rear_1_custom_slot = ship_light_battery_1
+			rear_1_custom_slot = empty
 		}
 		obsolete = yes
 	}
@@ -1090,9 +780,8 @@ if = {
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
 			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_secondaries_slot = ship_secondaries_1
 			fixed_ship_armor_slot = ship_armor_cruiser_1
-			front_1_custom_slot = ship_light_battery_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
 			mid_1_custom_slot = ship_torpedo_1
 			mid_2_custom_slot = ship_torpedo_1
 			rear_1_custom_slot = ship_light_medium_battery_1
@@ -1111,18 +800,12 @@ if = {
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
 			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_secondaries_slot = ship_secondaries_1
 			fixed_ship_armor_slot = ship_armor_cruiser_1
-			front_1_custom_slot = ship_light_battery_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			front_1_custom_slot = empty
 			mid_1_custom_slot = ship_torpedo_1
 			mid_2_custom_slot = ship_airplane_launcher_1
 			rear_1_custom_slot = ship_light_medium_battery_2
-		}
-		optional_assets = {
-			{
-				icon = "GFX_commonwealth_light_cruiser_hobart"
-				model = "commonwealth_gfx_light_cruiser_entity"
-			}
 		}
 	}
 	create_equipment_variant = {
@@ -1145,25 +828,26 @@ if = {
 		}
 	}
 	create_equipment_variant = {
-		name = "Town Class"
-		type = ship_hull_cruiser_2
-		name_group = ENG_CL_HISTORICAL
-		parent_version = 0
-		design_team = mio:ENG_harland_wolff_organization
-		modules = {
-			fixed_ship_battery_slot = ship_light_medium_battery_2
-			fixed_ship_anti_air_slot = ship_anti_air_2
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_secondaries_slot = ship_secondaries_1
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			front_1_custom_slot = ship_light_battery_1
-			mid_1_custom_slot = ship_torpedo_1
-			mid_2_custom_slot = ship_torpedo_1
-			rear_1_custom_slot = ship_light_medium_battery_2
+			name = "Town Class"
+			type = ship_hull_cruiser_2
+			name_group = ENG_CL_HISTORICAL
+			parent_version = 0
+			design_team = mio:ENG_harland_wolff_organization
+			modules = {
+				fixed_ship_battery_slot = ship_light_medium_battery_2
+				fixed_ship_anti_air_slot = ship_anti_air_2
+				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = cruiser_ship_engine_2
+				fixed_ship_armor_slot = ship_armor_cruiser_2
+				fixed_ship_secondaries_slot = ship_secondaries_2
+				front_1_custom_slot = ship_anti_air_2
+				mid_1_custom_slot = ship_torpedo_1
+				mid_2_custom_slot = ship_secondaries_2
+				rear_1_custom_slot = ship_light_medium_battery_2
+			}
 		}
-	}
+	# Heavy Cruisers #
 	create_equipment_variant = {
 		name = "County Class"
 		type = ship_hull_cruiser_1
@@ -1176,17 +860,11 @@ if = {
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
 			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_secondaries_slot = ship_secondaries_1
 			fixed_ship_armor_slot = ship_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
 			mid_1_custom_slot = ship_airplane_launcher_1
 			mid_2_custom_slot = ship_torpedo_1
 			rear_1_custom_slot = ship_medium_battery_2
-		}
-		optional_assets = {
-			{
-				icon = "GFX_commonwealth_heavy_cruiser_australia"
-				model = "commonwealth_gfx_heavy_cruiser_entity"
-			}
 		}
 	}
 	create_equipment_variant = {
@@ -1201,9 +879,9 @@ if = {
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
 			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = cruiser_ship_engine_2
-			fixed_ship_secondaries_slot = ship_secondaries_1
 			fixed_ship_armor_slot = ship_armor_cruiser_1
-			mid_1_custom_slot = ship_torpedo_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			mid_1_custom_slot = empty
 			mid_2_custom_slot = ship_torpedo_1
 			rear_1_custom_slot = ship_airplane_launcher_1
 		}
@@ -1220,14 +898,14 @@ if = {
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
 			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = cruiser_ship_engine_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
 			fixed_ship_armor_slot = ship_armor_cruiser_1
-			mid_1_custom_slot = ship_torpedo_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
 			mid_2_custom_slot = ship_torpedo_1
-			rear_1_custom_slot = ship_light_battery_1
+			rear_1_custom_slot = empty
 		}
 		obsolete = yes
 	}
+	# Battlecruisers #
 	create_equipment_variant = {
 		name = "Renown Class"
 		type = ship_hull_heavy_1
@@ -1240,41 +918,43 @@ if = {
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
 			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = heavy_ship_engine_2
-			fixed_ship_secondaries_slot = ship_secondaries_1
+			fixed_ship_secondaries_slot = ship_secondaries_2
 			fixed_ship_armor_slot = ship_armor_bc_1
-			front_1_custom_slot = ship_heavy_battery_1
+			front_1_custom_slot = ship_anti_air_1
 			mid_1_custom_slot = ship_airplane_launcher_1
-			mid_2_custom_slot = ship_torpedo_1
-			rear_1_custom_slot = ship_torpedo_1
+			mid_2_custom_slot = ship_secondaries_1
+			rear_1_custom_slot = empty
 		}
 		obsolete = yes
 	}
+	# Battlecruisers #
 	create_equipment_variant = {
 		name = "Admiral Class"
 		type = ship_hull_heavy_1
 		name_group = ENG_BC_HISTORICAL
 		parent_version = 0
-		design_team = mio:ENG_john_brown_organization
+		design_team = mio:ENG_harland_wolff_organization
 		modules = {
 			fixed_ship_battery_slot = ship_heavy_battery_1
 			fixed_ship_anti_air_slot = ship_anti_air_1
 			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
 			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = heavy_ship_engine_2
-			fixed_ship_secondaries_slot = ship_secondaries_1
+			fixed_ship_secondaries_slot = ship_secondaries_2
 			fixed_ship_armor_slot = ship_armor_bc_2
-			front_1_custom_slot = ship_heavy_battery_1
-			mid_1_custom_slot = ship_torpedo_1
-			mid_2_custom_slot = ship_torpedo_1
+			front_1_custom_slot = ship_anti_air_1
+			mid_1_custom_slot = empty
+			mid_2_custom_slot = ship_secondaries_1
 			rear_1_custom_slot = ship_heavy_battery_1
 		}
 	}
+
 	create_equipment_variant = {
 		name = "G3 Design"
 		type = ship_hull_heavy_1
 		name_group = ENG_BC_HISTORICAL
 		parent_version = 0
-		design_team = mio:ENG_john_brown_organization
+		design_team = mio:ENG_harland_wolff_organization
 		modules = {
 			fixed_ship_battery_slot = ship_heavy_battery_2
 			fixed_ship_anti_air_slot = ship_anti_air_1
@@ -1284,37 +964,12 @@ if = {
 			fixed_ship_secondaries_slot = ship_secondaries_2
 			fixed_ship_armor_slot = ship_armor_bc_2
 			front_1_custom_slot = ship_heavy_battery_2
-			mid_1_custom_slot = ship_torpedo_1
-			mid_2_custom_slot = ship_torpedo_1
-			rear_1_custom_slot = ship_torpedo_1
-		}
-	}
-	create_equipment_variant = {
-		name = "Erebus Class"
-		type = ship_hull_cruiser_coastal_defense_ship
-		name_group = ENG_BM_HISTORICAL
-		parent_version = 0
-		design_team = mio:ENG_harland_wolff_organization
-		modules = {
-			fixed_ship_battery_slot = ship_heavy_battery_1
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = cruiser_ship_engine_1
-			fixed_ship_secondaries_slot = ship_secondaries_1
-			fixed_ship_armor_slot = ship_armor_cruiser_2
-			mid_1_custom_slot = empty
-			mid_2_custom_slot = empty
+			mid_1_custom_slot = ship_secondaries_1
+			mid_2_custom_slot = ship_anti_air_1
 			rear_1_custom_slot = empty
 		}
-		optional_assets = {
-			{
-				icon = "GFX_commonwealth_heavy_cruiser_erebus"
-				model = "commonwealth_gfx_heavy_cruiser_2_entity"
-			}
-		}
-		obsolete = yes
 	}
+	# Battleships #
 	create_equipment_variant = {
 		name = "Nelson Class"
 		type = ship_hull_heavy_1
@@ -1330,9 +985,9 @@ if = {
 			fixed_ship_secondaries_slot = ship_secondaries_2
 			fixed_ship_armor_slot = ship_armor_bb_2
 			front_1_custom_slot = ship_heavy_battery_2
-			mid_1_custom_slot = ship_torpedo_1
-			mid_2_custom_slot = ship_torpedo_1
-			rear_1_custom_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_secondaries_1
+			mid_2_custom_slot = empty
+			rear_1_custom_slot = empty
 		}
 		obsolete = yes
 	}
@@ -1350,16 +1005,10 @@ if = {
 			fixed_ship_engine_slot = heavy_ship_engine_1
 			fixed_ship_secondaries_slot = ship_secondaries_1
 			fixed_ship_armor_slot = ship_armor_bb_1
-			front_1_custom_slot = ship_heavy_battery_1
+			front_1_custom_slot = empty
 			mid_1_custom_slot = ship_airplane_launcher_1
-			mid_2_custom_slot = ship_torpedo_1
+			mid_2_custom_slot = ship_secondaries_1
 			rear_1_custom_slot = ship_heavy_battery_1
-		}
-		optional_assets = {
-			{
-				icon = "GFX_commonwealth_battleship_warspite"
-				model = "commonwealth_gfx_battleship_entity"
-			}
 		}
 		obsolete = yes
 	}
@@ -1377,9 +1026,9 @@ if = {
 			fixed_ship_engine_slot = heavy_ship_engine_1
 			fixed_ship_secondaries_slot = ship_secondaries_1
 			fixed_ship_armor_slot = ship_armor_bb_1
-			front_1_custom_slot = ship_heavy_battery_1
-			mid_1_custom_slot = ship_torpedo_1
-			mid_2_custom_slot = ship_torpedo_1
+			front_1_custom_slot = empty
+			mid_1_custom_slot = empty
+			mid_2_custom_slot = ship_secondaries_1
 			rear_1_custom_slot = ship_heavy_battery_1
 		}
 		obsolete = yes
@@ -1401,6 +1050,7 @@ if = {
 		}
 		obsolete = yes
 	}
+	
 	create_equipment_variant = {
 		name = "Hermes Class"
 		type = ship_hull_carrier_conversion_ca
@@ -1409,6 +1059,7 @@ if = {
 		design_team = mio:ENG_harland_wolff_organization
 		modules = {
 			fixed_ship_deck_slot_1 = ship_deck_space
+			fixed_ship_deck_slot_2 = empty
 			fixed_ship_anti_air_slot = ship_anti_air_1
 			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = cruiser_ship_engine_1
@@ -1434,114 +1085,113 @@ if = {
 		obsolete = yes
 	}
 	create_equipment_variant = {
-		name = "Ark Royal Class"
-		type = ship_hull_carrier_1
-		name_group = ENG_CV_HISTORICAL
-		parent_version = 0
-		design_team = mio:ENG_harland_wolff_organization
-		modules = {
-			fixed_ship_deck_slot_1 = ship_deck_space
-			fixed_ship_deck_slot_2 = ship_deck_space
-			fixed_ship_anti_air_slot = ship_anti_air_1
-			fixed_ship_radar_slot = empty
-			fixed_ship_engine_slot = carrier_ship_engine_2
-			fixed_ship_secondaries_slot = ship_secondaries_1
-			front_1_custom_slot = ship_deck_space
-		}
-	}
-}
-if = {
-	limit = { NOT = { has_dlc = "Man the Guns" } }
-	set_naval_oob = "ENG_1936_Naval_Legacy"
-	create_equipment_variant = {
-		name = "A/B/C/D Class"
-		type = destroyer_1
-		parent_version = 0
-		design_team = mio:ENG_yarrow_shipbuilders_organization
-		upgrades = {
-			ship_torpedo_upgrade = 1
-			destroyer_engine_upgrade = 3
-			ship_ASW_upgrade = 2
-			ship_anti_air_upgrade = 1
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Emerald Class"
-		type = light_cruiser_1
-		parent_version = 0
-		design_team = mio:ENG_john_brown_organization
-		upgrades = {
-			ship_reliability_upgrade = 3
-			ship_engine_upgrade = 3
-			ship_gun_upgrade = 2
-			ship_anti_air_upgrade = 3
-		}
-		obsolete = yes
-	}
-	create_equipment_variant = {
-		name = "Amphion Class"
-		type = light_cruiser_1
-		parent_version = 1
-		design_team = mio:ENG_john_brown_organization
-		upgrades = {
-			ship_reliability_upgrade = 3
-			ship_engine_upgrade = 3
-			ship_gun_upgrade = 3
-			ship_anti_air_upgrade = 3
-		}
-	}
-	create_equipment_variant = {
-		name = "County Class"
-		type = heavy_cruiser_1
-		parent_version = 0
-		design_team = mio:ENG_john_brown_organization
-		upgrades = {
-			ship_reliability_upgrade = 2
-			ship_engine_upgrade = 3
-			ship_armor_upgrade = 3
-			ship_gun_upgrade = 3
-		}
-		optional_assets = {
-			{
-				icon = "GFX_commonwealth_heavy_cruiser_australia"
-				model = "commonwealth_gfx_heavy_cruiser_entity"
+			name = "Ark Royal Class"
+			type = ship_hull_carrier_1
+			name_group = ENG_CV_HISTORICAL
+			parent_version = 0
+			design_team = mio:ENG_harland_wolff_organization
+			modules = {
+				fixed_ship_deck_slot_1 = ship_deck_space
+				fixed_ship_deck_slot_2 = ship_deck_space
+				fixed_ship_anti_air_slot = ship_anti_air_1
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = carrier_ship_engine_2
+				fixed_ship_secondaries_slot = ship_secondaries_2
+				front_1_custom_slot = ship_deck_space
 			}
 		}
-	}
-	create_equipment_variant = {
-		name = "Admiral Class"
-		type = battle_cruiser_1
-		parent_version = 0
-		design_team = mio:ENG_john_brown_organization
-		upgrades = {
-			ship_reliability_upgrade = 3
-			ship_engine_upgrade = 2
-			ship_armor_upgrade = 3
-			ship_gun_upgrade = 2
-		}
-	}
-	create_equipment_variant = {
-		name = "Nelson Class"
-		type = battleship_1
-		parent_version = 0
-		design_team = mio:ENG_cammell_laird_organization
-		upgrades = {
-			ship_reliability_upgrade = 3
-			ship_engine_upgrade = 2
-			ship_armor_upgrade = 3
-			ship_gun_upgrade = 3
-		}
-	}
-	create_equipment_variant = {
-		name = "Queen Elizabeth Class"
-		type = battleship_1
-		parent_version = 0
-		design_team = mio:ENG_cammell_laird_organization
-		upgrades = {
-			ship_reliability_upgrade = 1
-			ship_engine_upgrade = 2
-			ship_armor_upgrade = 1
-		}
-	}
-}
+	
+		# create_equipment_variant = {
+		# 	name = "Hawker Fury" #also covers Gloster Gauntlet, Hawker Demon
+		# 	type = small_plane_airframe_0
+		# 	design_team = mio:ENG_hawker_organization
+		# 	modules = {
+		# 		fixed_main_weapon_slot = light_mg_2x
+		# 		engine_type_slot = engine_1_1x
+		# 		special_type_slot_1 = empty
+		# 	}
+		# 	obsolete = yes
+		# }
+
+		# create_equipment_variant = {
+		# 	name = "Hawker Nimrod" 
+		# 	type = cv_small_plane_airframe_0
+		# 	design_team = mio:ENG_hawker_organization
+		# 	modules = {
+		# 		fixed_main_weapon_slot = light_mg_2x
+		# 		engine_type_slot = engine_1_1x
+		# 		special_type_slot_1 = empty
+		# 	}
+		# 	obsolete = yes
+		# }
+
+		# create_equipment_variant = {
+		# 	name = "Gloster Gladiator" 
+		# 	type = small_plane_airframe_0
+		# 	design_team = mio:ENG_supermarine_organization
+		# 	modules = {
+		# 		fixed_main_weapon_slot = light_mg_4x
+		# 		engine_type_slot = engine_1_1x
+		# 		special_type_slot_1 = empty
+		# 	}
+		# }
+
+		# create_equipment_variant = {
+		# 	name = "Fairey Gordon" 
+		# 	type = small_plane_cas_airframe_0
+		# 	design_team = mio:ENG_hawker_organization
+		# 	modules = {
+		# 		fixed_main_weapon_slot = bomb_locks
+		# 		engine_type_slot = engine_1_1x
+		# 		special_type_slot_1 = empty
+		# 	}
+		# 	obsolete = yes
+		# 	icon = "GFX_ENG_CAS1_medium"
+		# }
+		# create_equipment_variant = {
+		# 	name = "Vickers Vildebeest" 
+		# 	type = small_plane_naval_bomber_airframe_0
+		# 	design_team = mio:ENG_fairey_aviation_organization
+		# 	modules = {
+		# 		fixed_main_weapon_slot = torpedo_mounting
+		# 		engine_type_slot = engine_1_1x
+		# 		special_type_slot_1 = empty
+		# 	}
+		# 	icon = "GFX_ENG_naval_bomber1_medium" #TODO GABRIEL: change if art in before release
+		# }
+		# create_equipment_variant = {
+		# 	name = "Blackburn Shark" 
+		# 	type = cv_small_plane_naval_bomber_airframe_0
+		# 	design_team = mio:ENG_fairey_aviation_organization
+		# 	modules = {
+		# 		fixed_main_weapon_slot = torpedo_mounting
+		# 		engine_type_slot = engine_1_1x
+		# 		special_type_slot_1 = empty
+		# 	}
+		# 	icon = "GFX_ENG_naval_bomber1_medium"
+		# }
+		# create_equipment_variant = {
+		# 	name = "Handley Page Heyford" 
+		# 	type = medium_plane_airframe_0
+		# 	design_team = mio:ENG_de_havilland_organization
+		# 	modules = {
+		# 		fixed_main_weapon_slot = medium_bomb_bay
+		# 		engine_type_slot = engine_1_2x
+		# 		special_type_slot_1 = empty
+		# 	}
+		# 	obsolete = yes
+		# 	icon = GFX_ENG_early_bomber_medium
+		# }
+		# create_equipment_variant = {
+		# 	name = "Bristol Blenheim" 
+		# 	type = medium_plane_airframe_1
+		# 	design_team = mio:ENG_de_havilland_organization
+		# 	modules = {
+		# 		fixed_main_weapon_slot = medium_bomb_bay
+		# 		engine_type_slot = engine_2_2x
+		# 		special_type_slot_1 = lmg_defense_turret
+		# 	}
+		# 	icon = "GFX_ENG_heavy_fighter1_medium"
+		# }
+
+
