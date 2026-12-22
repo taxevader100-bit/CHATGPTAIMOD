@@ -1,0 +1,404 @@
+# Canada: orders that belong to one road.
+CAN_tank_country = {
+	CAN_tank_works = {
+		icon = generic_factory
+		cost = 75
+		visible = {
+			has_completed_focus = CAN_a_motorized_army
+		}
+		available = {
+			any_core_state = {
+				is_fully_controlled_by = ROOT
+				arms_factory < 15
+			}
+		}
+		days_re_enable = 180
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					arms_factory < 15
+					NOT = {
+						has_state_category = wasteland
+						has_state_category = small_island
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	CAN_order_column = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = {
+			has_completed_focus = CAN_tank_medium
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 6
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = CAN_order_column_idea
+				days = 45
+			}
+		}
+	}
+	CAN_order_barrage = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = {
+			has_completed_focus = CAN_tank_heavy
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 6
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = CAN_order_barrage_idea
+				days = 45
+			}
+		}
+	}
+	CAN_recruiting_train = {
+		icon = generic_civil_support
+		cost = 30
+		visible = {
+			has_completed_focus = CAN_volunteers
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			add_manpower = 20000
+			army_experience = 5
+		}
+	}
+	CAN_another_draft = {
+		icon = generic_civil_support
+		cost = 40
+		visible = {
+			has_completed_focus = CAN_commit_to_the_war
+		}
+		available = {
+			has_war = yes
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			add_manpower = 45000
+			add_war_support = -0.05
+		}
+	}
+	CAN_mutual_aid = {
+		icon = generic_army_support
+		cost = 25
+		visible = {
+			has_completed_focus = CAN_shadow_factories
+		}
+		available = {
+			country_exists = ENG
+			has_equipment = {
+				infantry_equipment > 3000
+			}
+			has_equipment = {
+				artillery_equipment > 100
+			}
+		}
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = {
+			factor = 2
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -3000
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = -100
+			}
+			ENG = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment_1
+					amount = 3000
+					producer = CAN
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment_1
+					amount = 100
+					producer = CAN
+				}
+			}
+			army_experience = 40
+		}
+	}
+	CAN_detroit_orders = {
+		icon = generic_industry
+		cost = 60
+		visible = {
+			has_completed_focus = CAN_ogdensburg
+		}
+		available = {
+			country_exists = USA
+			any_core_state = {
+				is_fully_controlled_by = ROOT
+				industrial_complex < 15
+			}
+		}
+		days_re_enable = 180
+		fire_only_once = no
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					industrial_complex < 15
+					NOT = {
+						has_state_category = wasteland
+						has_state_category = small_island
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	CAN_north_offensive = {
+		icon = generic_operation
+		cost = 40
+		visible = {
+			has_completed_focus = CAN_juno
+		}
+		available = {
+			has_war_with = GER
+		}
+		days_re_enable = 150
+		fire_only_once = no
+		ai_will_do = {
+			factor = 6
+		}
+		complete_effect = {
+			custom_effect_tooltip = CAN_offensive_tt
+			hidden_effect = {
+				15 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				14 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				16 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				29 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				18 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				6 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				34 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				7 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				35 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				36 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				30 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+			}
+		}
+	}
+	CAN_river_offensive = {
+		icon = generic_operation
+		cost = 40
+		visible = {
+			has_completed_focus = CAN_ortona
+		}
+		available = {
+			OR = {
+				has_war_with = GER
+				has_war_with = ITA
+			}
+		}
+		days_re_enable = 150
+		fire_only_once = no
+		ai_will_do = {
+			factor = 6
+		}
+		complete_effect = {
+			custom_effect_tooltip = CAN_offensive_tt
+			hidden_effect = {
+				115 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				156 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				117 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				849 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				157 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				2 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				162 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				161 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				159 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				158 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				160 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+				850 = {
+					add_dynamic_modifier = {
+						modifier = CAN_offensive
+						scope = CAN
+						days = 60
+					}
+				}
+			}
+		}
+	}
+}

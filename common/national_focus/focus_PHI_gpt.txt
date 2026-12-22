@@ -1326,7 +1326,12 @@ focus_tree = {
 		x = 38
 		y = 10
 		available = {
-			OR = { has_war_with = JAP has_completed_focus = PHI_subject_surrender }
+			OR = {
+				gpt_no_asia = yes
+				AND = {
+					OR = { has_war_with = JAP has_completed_focus = PHI_subject_surrender }
+				}
+			}
 		}
 		available_if_capitulated = yes
 		cost = 5

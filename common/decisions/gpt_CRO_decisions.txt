@@ -1,60 +1,4 @@
 CRO_house_category = {
-	CRO_night_run = {
-		icon = GFX_decision_generic_naval
-		allowed = {
-			original_tag = CRO
-		}
-		visible = {
-			tag = CRO
-			has_completed_focus = CRO_saga_the_night_boats
-		}
-		available = {
-			has_capitulated = no
-			has_equipment = {
-				convoy > 8
-			}
-		}
-		cost = 25
-		fire_only_once = no
-		days_re_enable = 75
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				factor = 0
-				NOT = {
-					has_political_power > 120
-				}
-			}
-		}
-		complete_effect = {
-			random_list = {
-				75 = {
-					add_equipment_to_stockpile = {
-						type = infantry_equipment_1
-						amount = 1200
-						producer = CRO
-					}
-					add_equipment_to_stockpile = {
-						type = artillery_equipment_1
-						amount = 50
-						producer = CRO
-					}
-					add_equipment_to_stockpile = {
-						type = support_equipment_1
-						amount = 50
-						producer = CRO
-					}
-					add_fuel = 8000
-				}
-				25 = {
-					add_equipment_to_stockpile = {
-						type = convoy
-						amount = -8
-					}
-				}
-			}
-		}
-	}
 	CRO_double_shift = {
 		icon = GFX_decision_generic_factory
 		allowed = {
@@ -150,34 +94,60 @@ CRO_house_category = {
 			}
 		}
 	}
-	CRO_raise_front_rank = {
+	CRO_pour_the_foundations = {
+		icon = GFX_decision_generic_construction
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_quarry
+		}
+		available = {
+			has_capitulated = no
+		}
+		cost = 45
+		fire_only_once = no
+		days_re_enable = 150
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = CRO_saga_the_big_pour_idea
+				days = 60
+			}
+			if = {
+				limit = {
+					owns_state = 109
+				}
+				109 = {
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+		}
+	}
+	CRO_send_for_shells = {
 		icon = GFX_decision_generic_army_support
 		allowed = {
 			original_tag = CRO
 		}
 		visible = {
 			tag = CRO
-			has_completed_focus = cro_special_forces
+			has_completed_focus = CRO_saga_rifles_and_guns
 		}
 		available = {
 			has_capitulated = no
-			custom_trigger_tooltip = {
-				tooltip = CRO_raised_tt
-				check_variable = {
-					CRO_raised < 4
-				}
-			}
-			has_manpower > 11000
-			has_equipment = {
-				infantry_equipment > 1200
-			}
-			has_equipment = {
-				artillery_equipment > 60
-			}
 		}
-		cost = 40
+		cost = 35
 		fire_only_once = no
-		days_re_enable = 150
+		days_re_enable = 120
 		ai_will_do = {
 			factor = 1
 			modifier = {
@@ -188,54 +158,34 @@ CRO_house_category = {
 			}
 		}
 		complete_effect = {
-			CRO_ensure_assault_template = yes
-			add_manpower = -10500
 			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = -1200
+				type = artillery_equipment_1
+				amount = 100
+				producer = CRO
 			}
 			add_equipment_to_stockpile = {
-				type = artillery_equipment
-				amount = -60
+				type = anti_air_equipment_1
+				amount = 50
+				producer = CRO
 			}
-			capital_scope = {
-				create_unit = {
-					division = "division_template = \"Jurisna Divizija\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-					owner = CRO
-					count = 1
-				}
-			}
-			hidden_effect = {
-				add_to_variable = {
-					CRO_raised = 1
-				}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 50
+				producer = CRO
 			}
 		}
 	}
-	CRO_raise_velebit = {
-		icon = GFX_decision_generic_mountain_fortification
+	CRO_open_the_lists = {
+		icon = GFX_decision_generic_civil_support
 		allowed = {
 			original_tag = CRO
 		}
 		visible = {
 			tag = CRO
-			has_completed_focus = YUG_mountain_brigades
+			has_completed_focus = CRO_saga_a_man_from_every_village
 		}
 		available = {
 			has_capitulated = no
-			custom_trigger_tooltip = {
-				tooltip = CRO_raised_tt
-				check_variable = {
-					CRO_raised < 4
-				}
-			}
-			has_manpower > 11000
-			has_equipment = {
-				infantry_equipment > 1200
-			}
-			has_equipment = {
-				artillery_equipment > 60
-			}
 		}
 		cost = 40
 		fire_only_once = no
@@ -250,58 +200,29 @@ CRO_house_category = {
 			}
 		}
 		complete_effect = {
-			CRO_ensure_velebit_template = yes
-			add_manpower = -10500
+			add_manpower = 10000
 			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = -1200
-			}
-			add_equipment_to_stockpile = {
-				type = artillery_equipment
-				amount = -60
-			}
-			capital_scope = {
-				create_unit = {
-					division = "division_template = \"Gorska Divizija Velebit\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-					owner = CRO
-					count = 1
-				}
-			}
-			hidden_effect = {
-				add_to_variable = {
-					CRO_raised = 1
-				}
+				type = infantry_equipment_1
+				amount = 800
+				producer = CRO
 			}
 		}
 	}
-	CRO_raise_island_companies = {
-		icon = GFX_decision_generic_human_torpedo
+	CRO_requisition_the_lorries = {
+		icon = GFX_decision_generic_trucks
 		allowed = {
 			original_tag = CRO
 		}
 		visible = {
 			tag = CRO
-			has_completed_focus = CRO_saga_the_island_companies
+			has_completed_focus = CRO_saga_the_yellow_buses
 		}
 		available = {
 			has_capitulated = no
-			custom_trigger_tooltip = {
-				tooltip = CRO_raised_tt
-				check_variable = {
-					CRO_raised < 4
-				}
-			}
-			has_manpower > 11000
-			has_equipment = {
-				infantry_equipment > 1200
-			}
-			has_equipment = {
-				artillery_equipment > 60
-			}
 		}
-		cost = 40
+		cost = 35
 		fire_only_once = no
-		days_re_enable = 150
+		days_re_enable = 120
 		ai_will_do = {
 			factor = 1
 			modifier = {
@@ -312,28 +233,12 @@ CRO_house_category = {
 			}
 		}
 		complete_effect = {
-			CRO_ensure_marine_template = yes
-			add_manpower = -10500
 			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = -1200
+				type = motorized_equipment_1
+				amount = 160
+				producer = CRO
 			}
-			add_equipment_to_stockpile = {
-				type = artillery_equipment
-				amount = -60
-			}
-			capital_scope = {
-				create_unit = {
-					division = "division_template = \"Pomorska Divizija\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
-					owner = CRO
-					count = 1
-				}
-			}
-			hidden_effect = {
-				add_to_variable = {
-					CRO_raised = 1
-				}
-			}
+			add_fuel = 6000
 		}
 	}
 	CRO_ask_the_consul = {
@@ -367,8 +272,8 @@ CRO_house_category = {
 		complete_effect = {
 			add_fuel = 10000
 			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 10
+				type = motorized_equipment_1
+				amount = 60
 				producer = CRO
 			}
 			add_equipment_to_stockpile = {
@@ -1038,20 +943,97 @@ CRO_house_category = {
 			add_war_support = -0.05
 		}
 	}
-	CRO_the_fishermens_watch = {
-		icon = GFX_decision_generic_coastal_fortification
+	CRO_open_the_zagreb_fair = {
+		icon = GFX_decision_generic_industry
 		allowed = {
 			original_tag = CRO
 		}
 		visible = {
 			tag = CRO
-			has_completed_focus = CRO_saga_the_question_of_split
+			has_completed_focus = CRO_saga_made_in_croatia
 		}
 		available = {
 			has_capitulated = no
 			owns_state = 109
 		}
-		cost = 30
+		cost = 45
+		fire_only_once = no
+		days_re_enable = 180
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_timed_idea = {
+				idea = CRO_saga_the_zagreb_fair_idea
+				days = 90
+			}
+		}
+	}
+	CRO_dig_another_line = {
+		icon = GFX_decision_generic_fortification
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_line_on_the_drina
+		}
+		available = {
+			has_capitulated = no
+			owns_state = 109
+			has_manpower > 3000
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 200
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					has_political_power > 120
+				}
+			}
+		}
+		complete_effect = {
+			add_manpower = -3000
+			every_owned_state = {
+				limit = {
+					is_core_of = CRO
+					is_controlled_by = CRO
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_border = yes
+					}
+				}
+			}
+		}
+	}
+	CRO_send_the_guard_train = {
+		icon = GFX_decision_generic_train
+		allowed = {
+			original_tag = CRO
+		}
+		visible = {
+			tag = CRO
+			has_completed_focus = CRO_saga_the_armoured_trains
+		}
+		available = {
+			has_capitulated = no
+			owns_state = 109
+		}
+		cost = 35
 		fire_only_once = no
 		days_re_enable = 150
 		ai_will_do = {
@@ -1065,13 +1047,8 @@ CRO_house_category = {
 		}
 		complete_effect = {
 			add_timed_idea = {
-				idea = CRO_saga_the_fishermens_watch_idea
-				days = 120
-			}
-			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 10
-				producer = CRO
+				idea = CRO_saga_the_guard_train_idea
+				days = 90
 			}
 		}
 	}

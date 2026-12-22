@@ -26,7 +26,7 @@ To start a rework, the owner can say: *"Read HANDOVER.md and rework Germany the 
 
 ### Content
 - Keep the historical sides. No leaving, switching or creating factions and no wars on historical allies, unless the owner asks.
-- No spies, agencies or operatives, and no nuclear focuses. No changes to equipment statistics.
+- Japan has no spy or nuclear focuses, at the owner's order. Ask before adding spies elsewhere. The USA still has both chapters until he decides. No changes to equipment statistics.
 - Do not glorify fascism, Stalinism or atrocities. Irony, consequences and ordinary people carry the story.
 
 ### Writing
@@ -66,7 +66,8 @@ The owner called the USA tree "really good" and wanted Italy and Japan "in the s
 |---|---|---|---|
 | USA (the model) | 185 | see file | `common/national_focus/focus_USA_gpt.txt` |
 | Italy | 204 | 9 | `common/national_focus/focus_ITA_gpt.txt` |
-| Croatia | 131 | see file | `common/national_focus/focus_CRO_gpt.txt` |
+| Croatia | 127 | see file | `common/national_focus/focus_CRO_gpt.txt` |
+| Canada | 71 | see file | `common/national_focus/focus_CAN_gpt.txt` |
 | Japan | 199 | 10 | `common/national_focus/focus_JAP_gpt.txt` |
 
 When rebuilding, keep the **old focus ids** wherever decisions, events or AI plans use them, and give them new names, texts, positions and icons. Compare the reward totals before and after (factories, slots, research, manpower).
@@ -94,6 +95,10 @@ Every large chapter opens with one decision. Japan has six:
 | What comes after victory? | Midway, Australia, India, dig in |
 
 Italy has the same for army, navy, air, strategy, economy and empire. Croatia has it for the island economy, the exile army and the fork between Berlin and Zagreb, with letters from Berlin that ask for men and rifles.
+
+Canada is the tank nation of the Allies: medium tanks (The Ram) or heavy tanks (The Churchill), volunteers or conscription, London or Washington, France or Italy.
+
+**Minors get no navy, no air force and no special forces** in focuses, decisions, spirits or events. The starting fleets of Croatia and Canada were left alone.
 
 ### Balance of power
 A tug of war inside the nation. Each side gives buffs and costs the other side something. The middle is mild.
@@ -147,6 +152,14 @@ Tested with Japan (the output is identical to the files in the mod) and with a t
 
 Files: `gpt_lottery_decisions.txt`, `gpt_lottery_effects.txt`, `gpt_lottery_events.txt`.
 
+### No Asia
+
+Two lobby settings mean the same thing: the game rule "SR No Asia" and the start "No asia". Ask for either with the trigger `gpt_no_asia = yes`. `gpt_no_asia_setup` runs once at the start: Japan, China and Manchuria (`JAP`, `CHI`, `MIN`) go to inactive Sweden, and the USA, Britain, India and Italy are rebalanced.
+
+- A focus that waits for a war with Japan needs a way out with `gpt_no_asia`.
+- Never hand land to Japan without checking `country_exists = JAP`, or it comes back to life.
+- The "No asia" start also takes the USA, Mexico, Australia and New Zealand out of the game. The rule does not.
+
 ### Pacific map
 USA and Japan only. It shows who holds the islands. Germany and the Soviets do not need it. The island terrains have combat width 80.
 
@@ -184,6 +197,7 @@ USA and Japan only. It shows who holds the islands. Germany and the Soviets do n
 - The mod **replaces** many vanilla folders (see `replace_path` in the `.mod` file), including focuses, events, history, ideas, decisions, characters, scripted effects and triggers. Anything borrowed from vanilla needs every idea, effect and event it refers to.
 - An empty file that shares a vanilla file's name switches the vanilla file off. Sometimes that is deliberate.
 - **Crash on starting a campaign:** it came from ports placed one map row off. In `map/buildings.txt` and `map/unitstacks.txt`, picture row = 2047 minus the z value.
+- `modifier_army_sub_unit_<unit>_attack_factor` only exists for infantry, marines, cavalry, militia, mountaineers and a few others. There is none for medium or heavy tanks: use the `army_armor_*` modifiers and a lower `build_cost_ic`.
 - Script files are UTF-8 without BOM. Localisation `.yml` files need the BOM.
 - In triggers write `command_power > 20`. `has_command_power` does not work.
 - Do not use `dirty` in scripted windows.

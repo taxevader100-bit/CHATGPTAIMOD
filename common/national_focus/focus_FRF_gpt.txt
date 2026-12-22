@@ -308,8 +308,17 @@ focus_tree = {
 
 		available_if_capitulated = yes
 
-		available = { 
-			has_war_with = JAP
+		available = {
+			OR = {
+				AND = {
+					gpt_no_asia = yes
+					date > 1941.6.1
+				}
+				AND = {
+ 
+					has_war_with = JAP
+				}
+			}
 		}
 
 		completion_reward = {

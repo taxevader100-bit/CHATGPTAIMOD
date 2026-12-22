@@ -1,0 +1,129 @@
+# Runs once at the start of a game without Asia.
+gpt_no_asia_setup = {
+	# Sweden is inactive and holds all land that is out of play.
+	if = {
+		limit = { country_exists = MIN }
+		SWE = {
+			annex_country = {
+				target = MIN
+				transfer_troops = no
+			}
+		}
+	}
+	if = {
+		limit = { country_exists = CHI }
+		SWE = {
+			annex_country = {
+				target = CHI
+				transfer_troops = no
+			}
+		}
+	}
+	if = {
+		limit = { country_exists = JAP }
+		SWE = {
+			annex_country = {
+				target = JAP
+				transfer_troops = no
+			}
+		}
+	}
+	every_state = {
+		limit = {
+			is_owned_by = SWE
+			OR = {
+				is_core_of = JAP
+				is_core_of = CHI
+				is_core_of = MIN
+			}
+		}
+		tz_remove_state_industry = yes
+	}
+	gpt_no_asia_balance = yes
+}
+
+# The Allies no longer have to share their strength with a war in the Pacific, so they start weaker.
+gpt_no_asia_balance = {
+	if = {
+		limit = { country_exists = USA }
+		USA = { add_ideas = the_price_of_no_asia }
+		every_state = {
+			limit = {
+				is_core_of = USA
+				is_owned_by = USA
+			}
+			remove_building = {
+				type = industrial_complex
+				level = 2
+			}
+			remove_building = {
+				type = dockyard
+				level = 2
+			}
+		}
+	}
+	if = {
+		limit = { country_exists = RAJ }
+		RAJ = { add_ideas = RAJ_famine }
+	}
+	if = {
+		limit = { 439 = { is_owned_by = RAJ } }
+		439 = { remove_building = { type = industrial_complex level = 2 } }
+	}
+	if = {
+		limit = { 430 = { is_owned_by = RAJ } }
+		430 = { remove_building = { type = industrial_complex level = 2 } }
+	}
+	if = {
+		limit = { 427 = { is_owned_by = RAJ } }
+		427 = { remove_building = { type = industrial_complex level = 2 } }
+	}
+	if = {
+		limit = { 443 = { is_owned_by = RAJ } }
+		443 = { remove_building = { type = industrial_complex level = 1 } }
+	}
+	if = {
+		limit = { 423 = { is_owned_by = RAJ } }
+		423 = { remove_building = { type = industrial_complex level = 1 } }
+	}
+	if = {
+		limit = { 425 = { is_owned_by = RAJ } }
+		425 = { remove_building = { type = industrial_complex level = 1 } }
+	}
+	if = {
+		limit = { 424 = { is_owned_by = RAJ } }
+		424 = { remove_building = { type = industrial_complex level = 1 } }
+	}
+	if = {
+		limit = { 436 = { is_owned_by = RAJ } }
+		436 = { remove_building = { type = industrial_complex level = 1 } }
+	}
+	ENG = { add_ideas = USA_ships_for_victory_idea }
+	ITA = {
+		add_timed_idea = {
+			idea = GER_mefo_bills_1
+			days = 1330
+		}
+		add_timed_idea = {
+			idea = GER_mefo_bills_ended
+			days = 1330
+		}
+	}
+	if = {
+		limit = { 696 = { is_owned_by = ENG } }
+		696 = {
+			add_core_of = ENG
+			add_extra_state_shared_building_slots = 25
+			add_building_construction = {
+				type = industrial_complex
+				level = 8
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 7
+				instant_build = yes
+			}
+		}
+	}
+}

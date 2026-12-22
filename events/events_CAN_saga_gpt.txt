@@ -1,0 +1,147 @@
+add_namespace = can_saga
+
+country_event = {
+	id = can_saga.1
+	title = can_saga.1.t
+	desc = can_saga.1.d
+	picture = GFX_report_event_canadian_soldiers
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = can_saga.1.a
+		ai_chance = { base = 50 }
+		army_experience = 20
+	}
+
+	option = {
+		name = can_saga.1.b
+		ai_chance = { base = 50 }
+		add_political_power = 40
+	}
+}
+
+country_event = {
+	id = can_saga.2
+	title = can_saga.2.t
+	desc = can_saga.2.d
+	picture = GFX_report_event_canada_treaty
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = can_saga.2.a
+		ai_chance = { base = 50 }
+		add_political_power = 60
+	}
+
+	option = {
+		name = can_saga.2.b
+		ai_chance = { base = 50 }
+		army_experience = 20
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = can_saga.3
+	title = can_saga.3.t
+	desc = can_saga.3.d
+	picture = GFX_report_event_canadian_soldiers
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = can_saga.3.a
+		ai_chance = { base = 60 }
+		add_manpower = 20000
+		add_political_power = -50
+	}
+
+	option = {
+		name = can_saga.3.b
+		ai_chance = { base = 40 }
+		add_manpower = -20000
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = can_saga.4
+	title = can_saga.4.t
+	desc = can_saga.4.d
+	picture = GFX_report_event_canada_ronnie
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = can_saga.4.a
+		ai_chance = { base = 60 }
+		add_political_power = 50
+		add_manpower = -10000
+	}
+
+	option = {
+		name = can_saga.4.b
+		ai_chance = { base = 40 }
+		add_political_power = -50
+		add_manpower = 10000
+	}
+}
+
+country_event = {
+	id = can_saga.5
+	title = can_saga.5.t
+	desc = can_saga.5.d
+	picture = GFX_report_event_canadian_tank
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = can_saga.5.a
+		ai_chance = { base = 60 }
+		469 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {
+		name = can_saga.5.b
+		ai_chance = { base = 40 }
+		469 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+}
+
+country_event = {
+	id = can_saga.6
+	title = can_saga.6.t
+	desc = can_saga.6.d
+	picture = GFX_report_event_canada_army
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = can_saga.6.a
+		ai_chance = { base = 60 }
+		add_political_power = 100
+	}
+
+	option = {
+		name = can_saga.6.b
+		ai_chance = { base = 40 }
+		army_experience = 50
+		add_war_support = 0.05
+	}
+}

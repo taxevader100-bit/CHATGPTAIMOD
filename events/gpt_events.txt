@@ -70,28 +70,6 @@ country_event = {
 	option = { 
 		name = srevents.1.a 
 		# add_timed_idea = { idea = economic_recovery days = 1500 } # idea not defined in mod
-
-		if = {
-			limit = {
-				has_game_rule = {
-					rule = sr_no_asia
-					option = ENABLE_sr_no_asia
-				} 
-			}
-			add_ideas = the_price_of_no_asia
-			hidden_effect = {
-				every_state = { limit = { is_core_of = USA }
-					remove_building = {
-						type = industrial_complex
-						level = 2
-					}
-					remove_building = {
-						type = dockyard
-						level = 2
-					}
-				}
-			}
-		}
 	}
 	
 }
@@ -106,88 +84,7 @@ country_event = {
 	is_triggered_only = yes 
 	
 	option = { 
-		name = srevents.1.a 
-
-
-		if = {
-			limit = {
-				has_game_rule = {
-					rule = sr_no_asia
-					option = ENABLE_sr_no_asia
-				} 
-			}
-
-			hidden_effect = {
-			ENG = { add_ideas = USA_ships_for_victory_idea }
-			RAJ = { add_ideas = RAJ_famine }
-			ITA = { add_timed_idea = { idea = GER_mefo_bills_1 days = 1330 } }
-			ITA = { add_timed_idea = { idea = GER_mefo_bills_ended days = 1330 } } 
-			696 = { add_core_of = ENG }
-			696 = {
-				add_extra_state_shared_building_slots = 25
-				add_building_construction = {
-					type = industrial_complex
-					level = 8
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = arms_factory
-					level = 7
-					instant_build = yes
-				}
-					}
-			439 = {
-				remove_building = {
-						type = industrial_complex
-						level = 2
-					}
-				}
-			}
-			430 = {
-				remove_building = {
-						type = industrial_complex
-						level = 2
-					}
-			
-			
-			}
-			427 = {
-				remove_building = {
-						type = industrial_complex
-						level = 2
-					}
-			}
-			443 = {
-				remove_building = {
-						type = industrial_complex
-						level = 1
-					}
-			}
-			423 = {
-				remove_building = {
-						type = industrial_complex
-						level = 1
-					}
-			}
-			425 = {
-				remove_building = {
-						type = industrial_complex
-						level = 1
-					}
-			}
-			424 = {
-				remove_building = {
-						type = industrial_complex
-						level = 1
-					}
-			}
-			436 = {
-				remove_building = {
-						type = industrial_complex
-						level = 1
-					}
-			}
-		}
+		name = srevents.1.a
 	}
 	
 }

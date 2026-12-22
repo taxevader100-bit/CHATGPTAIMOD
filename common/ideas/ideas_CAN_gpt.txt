@@ -185,7 +185,7 @@ ideas = {
 				industrial_capacity_factory = 0.05
 				industrial_capacity_dockyard = 0.02
 				conscription_factor = 0.05
-				stability_factor = -0.05
+				political_power_factor = -0.05
 			}
 		}
 
@@ -271,45 +271,6 @@ ideas = {
 			}
 		}
 		
-		CAN_the_plan = {
-			
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				is_in_faction_with = ENG
-			}
-
-			removal_cost = -1
-
-			picture = generic_air_bonus
-			
-
-			equipment_bonus = {
-			
-				small_plane_cas_airframe = {
-					air_range = 0.1
-					air_ground_attack = 0.05
-					instant = yes
-				}
-
-				medium_plane_airframe = {
-					air_range = 0.1
-					air_ground_attack = 0.05
-					instant = yes
-				}
-		
-				transport_plane_equipment = {
-					air_range = 0.1
-					instant = yes
-				}
-			}
-
-			modifier = {
-				air_ace_generation_chance_factor = 0.10
-			}
-		}
 		
 		
 
@@ -338,26 +299,6 @@ ideas = {
 			}
 		}
 
-		CAN_trade_fleet = {
-			
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			removal_cost = -1
-			
-			picture = escort_effort_focus
-			
-			equipment_bonus = {
-				convoy = {
-					build_cost_ic = -0.25 instant = yes
-				}
-			}
-		}
 	}
 
 	# political_advisor = {
@@ -948,7 +889,7 @@ ideas = {
 			}
 
 			available = {
-				has_completed_focus = CAN_fund_fairchilds_development
+				always = no
 			}
 			
 			research_bonus = {
@@ -974,7 +915,7 @@ ideas = {
 			}
 
 			available = {
-				has_completed_focus = CAN_cookie_carriers
+				always = no
 			}
 			
 			research_bonus = {

@@ -685,7 +685,7 @@ country_event = {
 	id = cro_saga.32
 	title = cro_saga.32.t
 	desc = cro_saga.32.d
-	picture = GFX_report_event_merchant_ship_01
+	picture = GFX_report_event_generic_construction_site
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
@@ -693,18 +693,19 @@ country_event = {
 		ai_chance = {
 			base = 50
 		}
-		add_equipment_to_stockpile = {
-			type = convoy_1
-			amount = 8
-			producer = CRO
-		}
+		add_political_power = 50
 	}
 	option = {
 		name = cro_saga.32.b
 		ai_chance = {
 			base = 50
 		}
-		navy_experience = 20
+		add_equipment_to_stockpile = {
+			type = support_equipment_1
+			amount = 60
+			producer = CRO
+		}
+		army_experience = 10
 	}
 }
 

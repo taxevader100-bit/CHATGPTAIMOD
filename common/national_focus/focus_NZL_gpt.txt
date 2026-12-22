@@ -21,7 +21,15 @@ focus_tree = {
 		y = 0
 		cost = 10
 		available = {
-			ROOT = { has_war_with = JAP }
+			OR = {
+				AND = {
+					gpt_no_asia = yes
+					date > 1941.6.1
+				}
+				AND = {
+					ROOT = { has_war_with = JAP }
+				}
+			}
 		}
 		ai_will_do = {
 			factor = 9

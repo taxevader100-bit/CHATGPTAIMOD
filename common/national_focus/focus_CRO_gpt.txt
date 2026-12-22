@@ -1,4 +1,5 @@
 # Croatia. Starts in exile on Rhodes. Comes home when Yugoslavia falls.
+# A land power only: no navy, air or special forces in this tree.
 focus_tree = {
 	id = croatia_focus
 	country = {
@@ -26,22 +27,17 @@ focus_tree = {
 	}
 	shortcut = {
 		name = CRO_saga_island_shortcut
-		target = CRO_saga_the_night_boats
+		target = CRO_saga_the_legions_arsenal
 		scroll_wheel_factor = 0.65
 	}
 	shortcut = {
 		name = CRO_saga_exiles_shortcut
-		target = YUG_mountain_brigades
+		target = CRO_saga_a_man_from_every_village
 		scroll_wheel_factor = 0.65
 	}
 	shortcut = {
 		name = CRO_saga_money_shortcut
 		target = YUG_attract_foreign_capital
-		scroll_wheel_factor = 0.65
-	}
-	shortcut = {
-		name = CRO_saga_air_shortcut
-		target = YUG_local_developers
 		scroll_wheel_factor = 0.65
 	}
 	shortcut = {
@@ -185,7 +181,7 @@ focus_tree = {
 			focus = CRO_saga_a_government_of_forty_chairs
 		}
 		search_filters = {
-			FOCUS_FILTER_NAVY_XP
+			FOCUS_FILTER_POLITICAL
 		}
 		ai_will_do = {
 			factor = 40
@@ -194,12 +190,8 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			navy_experience = 25
-			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 20
-				producer = CRO
-			}
+			add_manpower = 8000
+			add_political_power = 75
 		}
 	}
 	focus = {
@@ -499,7 +491,7 @@ focus_tree = {
 					}
 				}
 			}
-			navy_experience = 20
+			add_political_power = 50
 		}
 	}
 	focus = {
@@ -1139,11 +1131,11 @@ focus_tree = {
 		x = 8
 		y = 5
 		cost = 5
+		mutually_exclusive = {
+			focus = CRO_saga_made_in_croatia
+		}
 		prerequisite = {
 			focus = CRO_saga_masters_in_our_own_house
-		}
-		mutually_exclusive = {
-			focus = CRO_saga_the_question_of_split
 		}
 		available = {
 			owns_state = 109
@@ -1275,8 +1267,8 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = CRO_saga_the_question_of_split
-		icon = GFX_goal_saga_CRO_saga_the_question_of_split
+		id = CRO_saga_made_in_croatia
+		icon = GFX_goal_saga_CRO_saga_made_in_croatia
 		x = 10
 		y = 5
 		cost = 5
@@ -1288,10 +1280,9 @@ focus_tree = {
 		}
 		available = {
 			owns_state = 109
-			owns_state = 103
 		}
 		search_filters = {
-			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_INDUSTRY
 		}
 		ai_will_do = {
 			factor = 40
@@ -1300,37 +1291,40 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			103 = {
+			109 = {
 				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
-					type = dockyard
-					level = 4
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
 					instant_build = yes
 				}
 			}
-			navy_experience = 25
 			swap_ideas = {
 				remove_idea = CRO_saga_masters_in_our_own_house_idea
-				add_idea = CRO_saga_the_adriatic_idea
+				add_idea = CRO_saga_made_in_croatia_idea
 			}
-			unlock_decision_tooltip = CRO_the_fishermens_watch
+			unlock_decision_tooltip = CRO_open_the_zagreb_fair
 		}
 	}
 	focus = {
-		id = CRO_saga_the_coast_batteries
-		icon = GFX_goal_saga_CRO_saga_the_coast_batteries
+		id = CRO_saga_the_wagon_works_at_brod
+		icon = GFX_goal_saga_CRO_saga_the_wagon_works_at_brod
 		x = 10
 		y = 6
 		cost = 5
 		prerequisite = {
-			focus = CRO_saga_the_question_of_split
+			focus = CRO_saga_made_in_croatia
 		}
 		available = {
 			owns_state = 109
-			owns_state = 103
 		}
 		search_filters = {
-			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_INDUSTRY
 		}
 		ai_will_do = {
 			factor = 40
@@ -1339,56 +1333,40 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			103 = {
+			109 = {
+				add_extra_state_shared_building_slots = 3
 				add_building_construction = {
-					type = coastal_bunker
-					level = 4
-					instant_build = yes
-					province = 3924
-				}
-			}
-			103 = {
-				add_building_construction = {
-					type = anti_air_building
+					type = arms_factory
 					level = 3
 					instant_build = yes
 				}
-			}
-			if = {
-				limit = {
-					owns_state = 345
-				}
-				345 = {
-					add_building_construction = {
-						type = coastal_bunker
-						level = 3
-						instant_build = yes
-						province = 6889
-					}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
 				}
 			}
-			set_technology = {
-				marines = 1
-				popup = no
+			add_equipment_to_stockpile = {
+				type = train_equipment_1
+				amount = 50
+				producer = CRO
 			}
-			CRO_ensure_marine_template = yes
-			add_manpower = 20000
 		}
 	}
 	focus = {
-		id = CRO_saga_the_sailors_of_azov
-		icon = GFX_goal_saga_CRO_saga_the_sailors_of_azov
+		id = CRO_saga_the_women_of_the_night_shift
+		icon = GFX_goal_saga_CRO_saga_the_women_of_the_night_shift
 		x = 10
 		y = 7
 		cost = 5
 		prerequisite = {
-			focus = CRO_saga_the_coast_batteries
+			focus = CRO_saga_the_wagon_works_at_brod
 		}
 		available = {
 			owns_state = 109
 		}
 		search_filters = {
-			FOCUS_FILTER_NAVY_XP
+			FOCUS_FILTER_INDUSTRY
 		}
 		ai_will_do = {
 			factor = 40
@@ -1397,30 +1375,29 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			navy_experience = 75
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
+			109 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
 				}
-				create_ship = {
-					type = ship_hull_light_2
-					equipment_variant = "Dubrovnik Class"
-					creator = CRO
-					amount = 4
-				}
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 3000
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 100
+				producer = CRO
 			}
 			add_tech_bonus = {
-				name = CRO_saga_the_sailors_of_azov
+				name = CRO_saga_the_women_of_the_night_shift
 				bonus = 1.0
 				uses = 2
-				category = dd_tech
-				category = ss_tech
-			}
-			add_doctrine_cost_reduction = {
-				name = CRO_saga_the_sailors_of_azov
-				cost_reduction = 0.5
-				uses = 2
-				category = naval_doctrine
+				category = industry
 			}
 		}
 	}
@@ -1432,7 +1409,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = {
 			focus = CRO_saga_every_village_its_own_ditch
-			focus = CRO_saga_the_sailors_of_azov
+			focus = CRO_saga_the_women_of_the_night_shift
 		}
 		available = {
 			owns_state = 109
@@ -1518,11 +1495,11 @@ focus_tree = {
 			}
 			else_if = {
 				limit = {
-					has_idea = CRO_saga_the_adriatic_idea
+					has_idea = CRO_saga_made_in_croatia_idea
 				}
 				swap_ideas = {
-					remove_idea = CRO_saga_the_adriatic_idea
-					add_idea = CRO_saga_the_shore_is_ours_idea
+					remove_idea = CRO_saga_made_in_croatia_idea
+					add_idea = CRO_saga_our_own_workshop_idea
 				}
 			}
 			every_owned_state = {
@@ -1647,11 +1624,7 @@ focus_tree = {
 					CRO_island_slots = 1
 				}
 			}
-			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 10
-				producer = CRO
-			}
+			add_political_power = 25
 		}
 	}
 	focus = {
@@ -1715,8 +1688,8 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = CRO_saga_the_night_boats
-		icon = GFX_goal_saga_CRO_saga_the_night_boats
+		id = CRO_saga_the_quarry
+		icon = GFX_goal_saga_CRO_saga_the_quarry
 		x = 13
 		y = 2
 		cost = 7
@@ -1743,18 +1716,23 @@ focus_tree = {
 			164 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-					type = dockyard
-					level = 2
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
 					instant_build = yes
 				}
 			}
-			add_ideas = CRO_saga_night_boats_1_idea
+			add_ideas = CRO_saga_stone_and_roads_1_idea
 			hidden_effect = {
 				add_to_variable = {
 					CRO_island_slots = 2
 				}
 			}
-			unlock_decision_tooltip = CRO_night_run
+			unlock_decision_tooltip = CRO_pour_the_foundations
 			country_event = {
 				id = cro_saga.32
 				days = 20
@@ -1762,19 +1740,19 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = CRO_saga_the_sponge_divers
-		icon = GFX_goal_saga_CRO_saga_the_sponge_divers
+		id = CRO_saga_the_lime_kilns
+		icon = GFX_goal_saga_CRO_saga_the_lime_kilns
 		x = 13
 		y = 3
 		cost = 7
 		prerequisite = {
-			focus = CRO_saga_the_night_boats
+			focus = CRO_saga_the_quarry
 		}
 		available = {
 			owns_state = 164
 		}
 		search_filters = {
-			FOCUS_FILTER_NAVY_XP
+			FOCUS_FILTER_INDUSTRY
 		}
 		ai_will_do = {
 			factor = 40
@@ -1783,29 +1761,34 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			navy_experience = 50
+			164 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
 			add_tech_bonus = {
-				name = CRO_saga_the_sponge_divers
+				name = CRO_saga_the_lime_kilns
 				bonus = 1.0
 				uses = 2
-				category = ss_tech
-				category = dd_tech
+				category = construction_tech
 			}
 			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 15
+				type = support_equipment_1
+				amount = 60
 				producer = CRO
 			}
 		}
 	}
 	focus = {
-		id = CRO_saga_the_slip_at_mandraki
-		icon = GFX_goal_saga_CRO_saga_the_slip_at_mandraki
+		id = CRO_saga_the_road_to_lindos
+		icon = GFX_goal_saga_CRO_saga_the_road_to_lindos
 		x = 13
 		y = 4
 		cost = 7
 		prerequisite = {
-			focus = CRO_saga_the_sponge_divers
+			focus = CRO_saga_the_lime_kilns
 		}
 		available = {
 			owns_state = 164
@@ -1823,7 +1806,7 @@ focus_tree = {
 			164 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
-					type = dockyard
+					type = industrial_complex
 					level = 1
 					instant_build = yes
 				}
@@ -1833,31 +1816,21 @@ focus_tree = {
 					CRO_island_slots = 1
 				}
 			}
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}
-				create_ship = {
-					type = ship_hull_light_2
-					equipment_variant = "Dubrovnik Class"
-					creator = CRO
-					amount = 2
-				}
-			}
+			add_political_power = 50
 			swap_ideas = {
-				remove_idea = CRO_saga_night_boats_1_idea
-				add_idea = CRO_saga_night_boats_2_idea
+				remove_idea = CRO_saga_stone_and_roads_1_idea
+				add_idea = CRO_saga_stone_and_roads_2_idea
 			}
 		}
 	}
 	focus = {
-		id = CRO_saga_every_patrol_by_name
-		icon = GFX_goal_saga_CRO_saga_every_patrol_by_name
+		id = CRO_saga_men_who_can_pour
+		icon = GFX_goal_saga_CRO_saga_men_who_can_pour
 		x = 13
 		y = 5
 		cost = 7
 		prerequisite = {
-			focus = CRO_saga_the_slip_at_mandraki
+			focus = CRO_saga_the_road_to_lindos
 		}
 		search_filters = {
 			FOCUS_FILTER_INDUSTRY
@@ -1870,19 +1843,19 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			swap_ideas = {
-				remove_idea = CRO_saga_night_boats_2_idea
-				add_idea = CRO_saga_night_boats_3_idea
+				remove_idea = CRO_saga_stone_and_roads_2_idea
+				add_idea = CRO_saga_stone_and_roads_3_idea
 			}
 			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 25
+				type = support_equipment_1
+				amount = 120
 				producer = CRO
 			}
-			add_doctrine_cost_reduction = {
-				name = CRO_saga_every_patrol
-				cost_reduction = 0.5
-				uses = 1
-				category = naval_doctrine
+			add_tech_bonus = {
+				name = CRO_saga_men_who_can_pour
+				bonus = 1.0
+				uses = 2
+				category = engineers_tech
 			}
 		}
 	}
@@ -1892,12 +1865,12 @@ focus_tree = {
 		x = 15
 		y = 2
 		cost = 7
+		mutually_exclusive = {
+			focus = CRO_saga_the_quarry
+			focus = CRO_saga_gardens_and_trade
+		}
 		prerequisite = {
 			focus = CRO_saga_bricks_from_lindos
-		}
-		mutually_exclusive = {
-			focus = CRO_saga_the_night_boats
-			focus = CRO_saga_gardens_and_trade
 		}
 		available = {
 			owns_state = 164
@@ -2074,12 +2047,12 @@ focus_tree = {
 		x = 17
 		y = 2
 		cost = 7
+		mutually_exclusive = {
+			focus = CRO_saga_the_quarry
+			focus = CRO_saga_the_legions_arsenal
+		}
 		prerequisite = {
 			focus = CRO_saga_bricks_from_lindos
-		}
-		mutually_exclusive = {
-			focus = CRO_saga_the_night_boats
-			focus = CRO_saga_the_legions_arsenal
 		}
 		available = {
 			owns_state = 164
@@ -2192,11 +2165,7 @@ focus_tree = {
 					CRO_island_slots = 1
 				}
 			}
-			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 15
-				producer = CRO
-			}
+			add_political_power = 75
 			swap_ideas = {
 				remove_idea = CRO_saga_the_gardens_1_idea
 				add_idea = CRO_saga_the_gardens_2_idea
@@ -2242,7 +2211,7 @@ focus_tree = {
 		y = 6
 		cost = 4
 		prerequisite = {
-			focus = CRO_saga_every_patrol_by_name
+			focus = CRO_saga_men_who_can_pour
 			focus = CRO_saga_three_shifts
 			focus = CRO_saga_the_quiet_syndicate
 		}
@@ -2258,13 +2227,13 @@ focus_tree = {
 		completion_reward = {
 			set_country_flag = CRO_crates_ready
 			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 15
+				type = support_equipment_1
+				amount = 80
 				producer = CRO
 			}
 			add_equipment_to_stockpile = {
 				type = infantry_equipment_1
-				amount = 1000
+				amount = 1500
 				producer = CRO
 			}
 			custom_effect_tooltip = CRO_saga_crates_tt
@@ -2307,8 +2276,8 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = cro_special_forces
-		icon = GFX_goal_saga_cro_special_forces
+		id = CRO_saga_rifles_and_guns
+		icon = GFX_goal_saga_CRO_saga_rifles_and_guns
 		x = 20
 		y = 1
 		cost = 7
@@ -2316,8 +2285,8 @@ focus_tree = {
 			focus = CRO_saga_the_legion_on_the_beach
 		}
 		mutually_exclusive = {
-			focus = YUG_mountain_brigades
-			focus = CRO_saga_the_island_companies
+			focus = CRO_saga_a_man_from_every_village
+			focus = CRO_saga_the_yellow_buses
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2329,18 +2298,18 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			CRO_ensure_assault_template = yes
-			add_manpower = 21000
-			add_ideas = CRO_saga_the_front_rank_1_idea
-			unlock_decision_tooltip = CRO_raise_front_rank
+			CRO_ensure_line_template = yes
+			add_manpower = 15000
+			add_ideas = CRO_saga_rifles_and_guns_1_idea
+			unlock_decision_tooltip = CRO_send_for_shells
 			add_equipment_to_stockpile = {
 				type = infantry_equipment_1
-				amount = 2000
+				amount = 1500
 				producer = CRO
 			}
 			add_equipment_to_stockpile = {
 				type = artillery_equipment_1
-				amount = 100
+				amount = 150
 				producer = CRO
 			}
 		}
@@ -2352,7 +2321,7 @@ focus_tree = {
 		y = 2
 		cost = 7
 		prerequisite = {
-			focus = cro_special_forces
+			focus = CRO_saga_rifles_and_guns
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2376,10 +2345,6 @@ focus_tree = {
 				uses = 1
 				category = land_doctrine
 			}
-			swap_ideas = {
-				remove_idea = CRO_saga_the_front_rank_1_idea
-				add_idea = CRO_saga_the_front_rank_2_idea
-			}
 		}
 	}
 	focus = {
@@ -2401,7 +2366,6 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			CRO_ensure_assault_template = yes
 			add_manpower = 11000
 			add_equipment_to_stockpile = {
 				type = artillery_equipment_1
@@ -2409,14 +2373,14 @@ focus_tree = {
 				producer = CRO
 			}
 			add_equipment_to_stockpile = {
-				type = infantry_equipment_1
-				amount = 1500
+				type = anti_air_equipment_1
+				amount = 60
 				producer = CRO
 			}
 			add_tech_bonus = {
 				name = CRO_saga_guns_in_the_front_row
 				bonus = 1.0
-				uses = 1
+				uses = 2
 				category = artillery
 			}
 		}
@@ -2443,11 +2407,16 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			CRO_ensure_assault_template = yes
-			add_manpower = 22000
+			CRO_ensure_line_template = yes
+			add_manpower = 20000
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 100
+				producer = CRO
+			}
 			swap_ideas = {
-				remove_idea = CRO_saga_the_front_rank_2_idea
-				add_idea = CRO_saga_the_front_rank_3_idea
+				remove_idea = CRO_saga_rifles_and_guns_1_idea
+				add_idea = CRO_saga_rifles_and_guns_2_idea
 			}
 			capital_scope = {
 				add_extra_state_shared_building_slots = 3
@@ -2460,8 +2429,8 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = YUG_mountain_brigades
-		icon = GFX_goal_saga_YUG_mountain_brigades
+		id = CRO_saga_a_man_from_every_village
+		icon = GFX_goal_saga_CRO_saga_a_man_from_every_village
 		x = 22
 		y = 1
 		cost = 7
@@ -2469,8 +2438,8 @@ focus_tree = {
 			focus = CRO_saga_the_legion_on_the_beach
 		}
 		mutually_exclusive = {
-			focus = cro_special_forces
-			focus = CRO_saga_the_island_companies
+			focus = CRO_saga_rifles_and_guns
+			focus = CRO_saga_the_yellow_buses
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2482,67 +2451,63 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			CRO_ensure_velebit_template = yes
-			add_manpower = 21000
-			add_ideas = CRO_saga_the_goat_paths_1_idea
-			unlock_decision_tooltip = CRO_raise_velebit
+			CRO_ensure_people_template = yes
+			add_manpower = 35000
+			add_ideas = CRO_saga_every_village_1_idea
+			unlock_decision_tooltip = CRO_open_the_lists
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 2500
+				producer = CRO
+			}
+		}
+	}
+	focus = {
+		id = CRO_saga_one_rifle_for_two
+		icon = GFX_goal_saga_CRO_saga_one_rifle_for_two
+		x = 22
+		y = 2
+		cost = 7
+		prerequisite = {
+			focus = CRO_saga_a_man_from_every_village
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_tech_bonus = {
+				name = CRO_saga_one_rifle_for_two
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+			}
+			add_doctrine_cost_reduction = {
+				name = CRO_saga_one_rifle_for_two
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
 			add_equipment_to_stockpile = {
 				type = infantry_equipment_1
 				amount = 2000
 				producer = CRO
 			}
-			add_equipment_to_stockpile = {
-				type = artillery_equipment_1
-				amount = 100
-				producer = CRO
-			}
 		}
 	}
 	focus = {
-		id = CRO_saga_above_the_tree_line
-		icon = GFX_goal_saga_CRO_saga_above_the_tree_line
-		x = 22
-		y = 2
-		cost = 7
-		prerequisite = {
-			focus = YUG_mountain_brigades
-		}
-		search_filters = {
-			FOCUS_FILTER_ARMY_XP
-		}
-		ai_will_do = {
-			factor = 40
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			add_tech_bonus = {
-				name = CRO_saga_above_the_tree_line
-				bonus = 1.0
-				uses = 2
-				category = mountaineers_tech
-			}
-			add_doctrine_cost_reduction = {
-				name = CRO_saga_above_the_tree_line
-				cost_reduction = 0.5
-				uses = 1
-				category = land_doctrine
-			}
-			swap_ideas = {
-				remove_idea = CRO_saga_the_goat_paths_1_idea
-				add_idea = CRO_saga_the_goat_paths_2_idea
-			}
-		}
-	}
-	focus = {
-		id = CRO_saga_the_mule_company
-		icon = GFX_goal_saga_CRO_saga_the_mule_company
+		id = CRO_saga_the_harvest_class
+		icon = GFX_goal_saga_CRO_saga_the_harvest_class
 		x = 22
 		y = 3
 		cost = 7
 		prerequisite = {
-			focus = CRO_saga_above_the_tree_line
+			focus = CRO_saga_one_rifle_for_two
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2554,40 +2519,34 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			CRO_ensure_velebit_template = yes
-			add_manpower = 11000
+			add_manpower = 20000
 			add_equipment_to_stockpile = {
-				type = artillery_equipment_1
-				amount = 100
+				type = infantry_equipment_1
+				amount = 1500
 				producer = CRO
 			}
 			add_equipment_to_stockpile = {
 				type = support_equipment_1
-				amount = 150
-				producer = CRO
-			}
-			add_equipment_to_stockpile = {
-				type = infantry_equipment_1
-				amount = 1000
+				amount = 120
 				producer = CRO
 			}
 			add_tech_bonus = {
-				name = CRO_saga_the_mule_company
+				name = CRO_saga_the_harvest_class
 				bonus = 1.0
 				uses = 1
-				category = logistics_tech
-				category = engineers_tech
+				category = support_tech
+				category = hospital_tech
 			}
 		}
 	}
 	focus = {
-		id = CRO_saga_the_pass_at_night
-		icon = GFX_goal_saga_CRO_saga_the_pass_at_night
+		id = CRO_saga_the_long_road_from_the_station
+		icon = GFX_goal_saga_CRO_saga_the_long_road_from_the_station
 		x = 22
 		y = 4
 		cost = 5
 		prerequisite = {
-			focus = CRO_saga_the_mule_company
+			focus = CRO_saga_the_harvest_class
 		}
 		available = {
 			owns_state = 109
@@ -2602,11 +2561,11 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			CRO_ensure_velebit_template = yes
-			add_manpower = 22000
+			CRO_ensure_people_template = yes
+			add_manpower = 40000
 			swap_ideas = {
-				remove_idea = CRO_saga_the_goat_paths_2_idea
-				add_idea = CRO_saga_the_goat_paths_3_idea
+				remove_idea = CRO_saga_every_village_1_idea
+				add_idea = CRO_saga_every_village_2_idea
 			}
 			capital_scope = {
 				add_extra_state_shared_building_slots = 3
@@ -2619,8 +2578,8 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = CRO_saga_the_island_companies
-		icon = GFX_goal_saga_CRO_saga_the_island_companies
+		id = CRO_saga_the_yellow_buses
+		icon = GFX_goal_saga_CRO_saga_the_yellow_buses
 		x = 24
 		y = 1
 		cost = 7
@@ -2628,8 +2587,8 @@ focus_tree = {
 			focus = CRO_saga_the_legion_on_the_beach
 		}
 		mutually_exclusive = {
-			focus = cro_special_forces
-			focus = YUG_mountain_brigades
+			focus = CRO_saga_rifles_and_guns
+			focus = CRO_saga_a_man_from_every_village
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2641,34 +2600,30 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			set_technology = {
-				marines = 1
-				popup = no
-			}
-			CRO_ensure_marine_template = yes
-			add_manpower = 21000
-			add_ideas = CRO_saga_the_island_companies_1_idea
-			unlock_decision_tooltip = CRO_raise_island_companies
+			CRO_ensure_column_template = yes
+			add_manpower = 12000
+			add_ideas = CRO_saga_the_fast_columns_1_idea
+			unlock_decision_tooltip = CRO_requisition_the_lorries
 			add_equipment_to_stockpile = {
 				type = infantry_equipment_1
-				amount = 2000
+				amount = 1200
 				producer = CRO
 			}
 			add_equipment_to_stockpile = {
-				type = artillery_equipment_1
-				amount = 100
+				type = motorized_equipment_1
+				amount = 350
 				producer = CRO
 			}
 		}
 	}
 	focus = {
-		id = CRO_saga_wet_boots
-		icon = GFX_goal_saga_CRO_saga_wet_boots
+		id = CRO_saga_forty_mechanics
+		icon = GFX_goal_saga_CRO_saga_forty_mechanics
 		x = 24
 		y = 2
 		cost = 7
 		prerequisite = {
-			focus = CRO_saga_the_island_companies
+			focus = CRO_saga_the_yellow_buses
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2681,31 +2636,33 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			add_tech_bonus = {
-				name = CRO_saga_wet_boots
+				name = CRO_saga_forty_mechanics
 				bonus = 1.0
 				uses = 2
-				category = marine_tech
+				category = motorized_equipment
+			}
+			add_tech_bonus = {
+				name = CRO_saga_forty_mechanics_shop
+				bonus = 1.0
+				uses = 1
+				category = maintenance_company_tech
 			}
 			add_doctrine_cost_reduction = {
-				name = CRO_saga_wet_boots
+				name = CRO_saga_forty_mechanics
 				cost_reduction = 0.5
 				uses = 1
 				category = land_doctrine
 			}
-			swap_ideas = {
-				remove_idea = CRO_saga_the_island_companies_1_idea
-				add_idea = CRO_saga_the_island_companies_2_idea
-			}
 		}
 	}
 	focus = {
-		id = CRO_saga_boats_with_flat_bottoms
-		icon = GFX_goal_saga_CRO_saga_boats_with_flat_bottoms
+		id = CRO_saga_petrol_in_wine_jars
+		icon = GFX_goal_saga_CRO_saga_petrol_in_wine_jars
 		x = 24
 		y = 3
 		cost = 7
 		prerequisite = {
-			focus = CRO_saga_wet_boots
+			focus = CRO_saga_forty_mechanics
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2717,33 +2674,37 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			CRO_ensure_marine_template = yes
-			add_manpower = 11000
+			add_fuel = 20000
 			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 30
+				type = motorized_equipment_1
+				amount = 250
 				producer = CRO
 			}
 			add_equipment_to_stockpile = {
-				type = infantry_equipment_1
-				amount = 1000
+				type = support_equipment_1
+				amount = 80
 				producer = CRO
 			}
-			navy_experience = 25
+			add_tech_bonus = {
+				name = CRO_saga_petrol_in_wine_jars
+				bonus = 1.0
+				uses = 1
+				category = logistics_tech
+				category = recon_tech
+			}
 		}
 	}
 	focus = {
-		id = CRO_saga_a_thousand_islands
-		icon = GFX_goal_saga_CRO_saga_a_thousand_islands
+		id = CRO_saga_zagreb_by_supper
+		icon = GFX_goal_saga_CRO_saga_zagreb_by_supper
 		x = 24
 		y = 4
 		cost = 5
 		prerequisite = {
-			focus = CRO_saga_boats_with_flat_bottoms
+			focus = CRO_saga_petrol_in_wine_jars
 		}
 		available = {
 			owns_state = 109
-			owns_state = 103
 		}
 		search_filters = {
 			FOCUS_FILTER_ARMY_XP
@@ -2755,11 +2716,16 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			CRO_ensure_marine_template = yes
-			add_manpower = 22000
+			CRO_ensure_column_template = yes
+			add_manpower = 20000
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 300
+				producer = CRO
+			}
 			swap_ideas = {
-				remove_idea = CRO_saga_the_island_companies_2_idea
-				add_idea = CRO_saga_the_island_companies_3_idea
+				remove_idea = CRO_saga_the_fast_columns_1_idea
+				add_idea = CRO_saga_the_fast_columns_2_idea
 			}
 			capital_scope = {
 				add_extra_state_shared_building_slots = 3
@@ -2779,8 +2745,8 @@ focus_tree = {
 		cost = 5
 		prerequisite = {
 			focus = CRO_saga_the_first_over_the_river
-			focus = CRO_saga_the_pass_at_night
-			focus = CRO_saga_a_thousand_islands
+			focus = CRO_saga_the_long_road_from_the_station
+			focus = CRO_saga_zagreb_by_supper
 		}
 		available = {
 			owns_state = 109
@@ -2861,8 +2827,13 @@ focus_tree = {
 				add_idea = CRO_saga_the_consuls_account_idea
 			}
 			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 20
+				type = motorized_equipment_1
+				amount = 150
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 60
 				producer = CRO
 			}
 			if = {
@@ -2898,23 +2869,32 @@ focus_tree = {
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
-			if = {
-				limit = {
-					has_dlc = "Man the Guns"
-				}
-				create_ship = {
-					type = ship_hull_light_2
-					equipment_variant = "Dubrovnik Class"
-					creator = CRO
-					amount = 3
-				}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 2000
+				producer = CRO
 			}
-			navy_experience = 35
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 120
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 200
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 100
+				producer = CRO
+			}
 			add_tech_bonus = {
 				name = CRO_saga_the_duces_tailor
 				bonus = 1.0
 				uses = 1
-				category = naval_equipment
+				category = artillery
+				category = motorized_equipment
 			}
 		}
 	}
@@ -3000,17 +2980,12 @@ focus_tree = {
 			add_political_power = 100
 			add_equipment_to_stockpile = {
 				type = infantry_equipment_1
-				amount = 1500
+				amount = 2000
 				producer = CRO
 			}
 			add_equipment_to_stockpile = {
 				type = support_equipment_1
 				amount = 80
-				producer = CRO
-			}
-			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 10
 				producer = CRO
 			}
 			add_tech_bonus = {
@@ -3023,372 +2998,9 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = YUG_modernize_the_air_force
-		icon = GFX_goal_saga_YUG_modernize_the_air_force
-		x = 41
-		y = 0
-		cost = 4
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 40
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			air_experience = 60
-			add_doctrine_cost_reduction = {
-				name = CRO_eleven_pilots
-				cost_reduction = 0.5
-				uses = 2
-				category = air_doctrine
-			}
-		}
-	}
-	focus = {
-		id = YUG_local_developers
-		icon = GFX_goal_saga_YUG_local_developers
-		x = 41
-		y = 1
-		cost = 7
-		prerequisite = {
-			focus = YUG_modernize_the_air_force
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 40
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			air_experience = 35
-			add_ideas = CRO_saga_the_borongaj_hangar_idea
-			add_tech_bonus = {
-				name = CRO_borongaj
-				bonus = 1.0
-				uses = 1
-				category = light_air
-			}
-		}
-	}
-	focus = {
-		id = YUG_zmaj
-		icon = GFX_goal_saga_YUG_zmaj
-		x = 39
-		y = 2
-		cost = 5
-		prerequisite = {
-			focus = YUG_local_developers
-		}
-		mutually_exclusive = {
-			focus = YUG_ikarus
-			focus = YUG_rogozarski
-		}
-		available = {
-			owns_state = 109
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 50
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			109 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-			swap_ideas = {
-				remove_idea = CRO_saga_the_borongaj_hangar_idea
-				add_idea = CRO_saga_the_dragons_idea
-			}
-			add_tech_bonus = {
-				name = CRO_zmaj
-				bonus = 1.0
-				uses = 2
-				category = light_fighter
-			}
-		}
-	}
-	focus = {
-		id = YUG_ikarus
-		icon = GFX_goal_saga_YUG_ikarus
-		x = 41
-		y = 2
-		cost = 5
-		prerequisite = {
-			focus = YUG_local_developers
-		}
-		mutually_exclusive = {
-			focus = YUG_rogozarski
-			focus = YUG_zmaj
-		}
-		available = {
-			owns_state = 109
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 40
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			109 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-			swap_ideas = {
-				remove_idea = CRO_saga_the_borongaj_hangar_idea
-				add_idea = CRO_saga_the_heavy_wings_idea
-			}
-			add_tech_bonus = {
-				name = CRO_ikarus
-				bonus = 1.0
-				uses = 2
-				category = cas_bomber
-				category = tactical_bomber
-			}
-		}
-	}
-	focus = {
-		id = YUG_rogozarski
-		icon = GFX_goal_saga_YUG_rogozarski
-		x = 43
-		y = 2
-		cost = 5
-		prerequisite = {
-			focus = YUG_local_developers
-		}
-		mutually_exclusive = {
-			focus = YUG_ikarus
-			focus = YUG_zmaj
-		}
-		available = {
-			owns_state = 109
-			owns_state = 103
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 20
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			109 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-			103 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = dockyard
-					level = 1
-					instant_build = yes
-				}
-			}
-			swap_ideas = {
-				remove_idea = CRO_saga_the_borongaj_hangar_idea
-				add_idea = CRO_saga_the_floatplanes_idea
-			}
-			add_tech_bonus = {
-				name = CRO_rogozarski
-				bonus = 1.0
-				uses = 2
-				category = naval_bomber
-			}
-		}
-	}
-	focus = {
-		id = CRO_saga_the_fifteenth_squadron
-		icon = GFX_goal_saga_CRO_saga_the_fifteenth_squadron
-		x = 39
-		y = 3
-		cost = 5
-		prerequisite = {
-			focus = YUG_zmaj
-		}
-		available = {
-			owns_state = 109
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 40
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			if = {
-				limit = {
-					country_exists = GER
-				}
-				add_equipment_to_stockpile = {
-					type = small_plane_airframe_1
-					amount = 120
-					producer = GER
-					variant_name = "Bf 109A"
-				}
-			}
-			air_experience = 75
-		}
-	}
-	focus = {
-		id = CRO_saga_the_borrowed_bombers
-		icon = GFX_goal_saga_CRO_saga_the_borrowed_bombers
-		x = 41
-		y = 3
-		cost = 5
-		prerequisite = {
-			focus = YUG_ikarus
-		}
-		available = {
-			owns_state = 109
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 40
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			if = {
-				limit = {
-					country_exists = GER
-				}
-				add_equipment_to_stockpile = {
-					type = small_plane_cas_airframe_1
-					amount = 80
-					producer = GER
-					variant_name = "Ju 87"
-				}
-			}
-			if = {
-				limit = {
-					country_exists = GER
-				}
-				add_equipment_to_stockpile = {
-					type = medium_plane_airframe_1
-					amount = 40
-					producer = GER
-					variant_name = "He 111"
-				}
-			}
-			air_experience = 75
-		}
-	}
-	focus = {
-		id = CRO_saga_the_seaplanes_of_divulje
-		icon = GFX_goal_saga_CRO_saga_the_seaplanes_of_divulje
-		x = 43
-		y = 3
-		cost = 5
-		prerequisite = {
-			focus = YUG_rogozarski
-		}
-		available = {
-			owns_state = 109
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 40
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			if = {
-				limit = {
-					country_exists = GER
-				}
-				add_equipment_to_stockpile = {
-					type = cv_small_plane_naval_bomber_airframe_1
-					amount = 90
-					producer = GER
-					variant_name = "Do 22"
-				}
-			}
-			air_experience = 40
-			navy_experience = 40
-		}
-	}
-	focus = {
-		id = YUG_the_ik_3
-		icon = GFX_goal_saga_YUG_the_ik_3
-		x = 41
-		y = 4
-		cost = 5
-		prerequisite = {
-			focus = CRO_saga_the_fifteenth_squadron
-			focus = CRO_saga_the_borrowed_bombers
-			focus = CRO_saga_the_seaplanes_of_divulje
-		}
-		available = {
-			owns_state = 109
-		}
-		search_filters = {
-			FOCUS_FILTER_AIR_XP
-		}
-		ai_will_do = {
-			factor = 40
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		completion_reward = {
-			add_tech_bonus = {
-				name = YUG_the_ik_3
-				bonus = 2.0
-				uses = 2
-				category = light_air
-				category = medium_air
-			}
-			109 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-	}
-	focus = {
 		id = CRO_emergency_powers_to_pavlec
 		icon = GFX_goal_saga_CRO_emergency_powers_to_pavlec
-		x = 49
+		x = 41
 		y = 0
 		cost = 0.2
 		available = {
@@ -3417,17 +3029,12 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 22
 				add_building_construction = {
 					type = industrial_complex
-					level = 3
+					level = 8
 					instant_build = yes
 				}
 				add_building_construction = {
 					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = dockyard
-					level = 10
+					level = 8
 					instant_build = yes
 				}
 			}
@@ -3451,7 +3058,7 @@ focus_tree = {
 	focus = {
 		id = CRO_the_national_revolution
 		icon = GFX_goal_saga_CRO_the_national_revolution
-		x = 49
+		x = 41
 		y = 1
 		cost = 5
 		prerequisite = {
@@ -3485,7 +3092,7 @@ focus_tree = {
 	focus = {
 		id = CRO_long_term_economic_planning
 		icon = GFX_goal_saga_CRO_long_term_economic_planning
-		x = 47
+		x = 39
 		y = 2
 		cost = 5
 		prerequisite = {
@@ -3523,7 +3130,7 @@ focus_tree = {
 	focus = {
 		id = CRO_the_national_bureau_of_statistics
 		icon = GFX_goal_saga_CRO_the_national_bureau_of_statistics
-		x = 47
+		x = 39
 		y = 3
 		cost = 5
 		prerequisite = {
@@ -3562,7 +3169,7 @@ focus_tree = {
 	focus = {
 		id = CRO_saga_the_dam_on_paper
 		icon = GFX_goal_saga_CRO_saga_the_dam_on_paper
-		x = 47
+		x = 39
 		y = 4
 		cost = 5
 		prerequisite = {
@@ -3598,7 +3205,7 @@ focus_tree = {
 	focus = {
 		id = CRO_venerate_the_craftsman
 		icon = GFX_goal_saga_CRO_venerate_the_craftsman
-		x = 49
+		x = 41
 		y = 2
 		cost = 5
 		prerequisite = {
@@ -3636,7 +3243,7 @@ focus_tree = {
 	focus = {
 		id = CRO_aid_small_businesses
 		icon = GFX_goal_saga_CRO_aid_small_businesses
-		x = 49
+		x = 41
 		y = 3
 		cost = 5
 		prerequisite = {
@@ -3674,7 +3281,7 @@ focus_tree = {
 	focus = {
 		id = CRO_work
 		icon = GFX_goal_saga_CRO_work
-		x = 49
+		x = 41
 		y = 4
 		cost = 5
 		prerequisite = {
@@ -3712,7 +3319,7 @@ focus_tree = {
 	focus = {
 		id = CRO_prosecute_the_losers
 		icon = GFX_goal_saga_CRO_prosecute_the_losers
-		x = 51
+		x = 43
 		y = 2
 		cost = 5
 		prerequisite = {
@@ -3750,7 +3357,7 @@ focus_tree = {
 	focus = {
 		id = CRO_mandatory_work_service
 		icon = GFX_goal_saga_CRO_mandatory_work_service
-		x = 51
+		x = 43
 		y = 3
 		cost = 5
 		prerequisite = {
@@ -3800,7 +3407,7 @@ focus_tree = {
 	focus = {
 		id = CRO_destroy_decadence
 		icon = GFX_goal_saga_CRO_destroy_decadence
-		x = 51
+		x = 43
 		y = 4
 		cost = 5
 		prerequisite = {
@@ -3838,7 +3445,7 @@ focus_tree = {
 	focus = {
 		id = CRO_a_nation_reborn
 		icon = GFX_goal_saga_CRO_a_nation_reborn
-		x = 49
+		x = 41
 		y = 5
 		cost = 5
 		prerequisite = {
@@ -3866,7 +3473,7 @@ focus_tree = {
 	focus = {
 		id = CRO_national_regeneration
 		icon = GFX_goal_saga_CRO_national_regeneration
-		x = 49
+		x = 41
 		y = 6
 		cost = 5
 		prerequisite = {
@@ -3901,7 +3508,7 @@ focus_tree = {
 	focus = {
 		id = CRO_saga_sell_the_red_earth
 		icon = GFX_goal_saga_CRO_saga_sell_the_red_earth
-		x = 48
+		x = 40
 		y = 7
 		cost = 5
 		prerequisite = {
@@ -3955,7 +3562,7 @@ focus_tree = {
 	focus = {
 		id = CRO_integralism
 		icon = GFX_goal_saga_CRO_integralism
-		x = 50
+		x = 42
 		y = 7
 		cost = 5
 		prerequisite = {
@@ -4002,7 +3609,7 @@ focus_tree = {
 	focus = {
 		id = CRO_saga_the_trains_to_linz
 		icon = GFX_goal_saga_CRO_saga_the_trains_to_linz
-		x = 48
+		x = 40
 		y = 8
 		cost = 5
 		prerequisite = {
@@ -4052,9 +3659,9 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = CRO_saga_pots_and_propellers
-		icon = GFX_goal_saga_CRO_saga_pots_and_propellers
-		x = 50
+		id = CRO_saga_pots_and_mess_tins
+		icon = GFX_goal_saga_CRO_saga_pots_and_mess_tins
+		x = 42
 		y = 8
 		cost = 5
 		prerequisite = {
@@ -4087,23 +3694,28 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 250
+				producer = CRO
+			}
 			add_tech_bonus = {
-				name = CRO_saga_pots_and_propellers
+				name = CRO_saga_pots_and_mess_tins
 				bonus = 1.0
 				uses = 2
-				category = air_equipment
+				category = industry
 			}
 		}
 	}
 	focus = {
 		id = CRO_political_unity
 		icon = GFX_goal_saga_CRO_political_unity
-		x = 49
+		x = 41
 		y = 9
 		cost = 5
 		prerequisite = {
 			focus = CRO_saga_the_trains_to_linz
-			focus = CRO_saga_pots_and_propellers
+			focus = CRO_saga_pots_and_mess_tins
 		}
 		available = {
 			owns_state = 109
@@ -4125,7 +3737,7 @@ focus_tree = {
 	focus = {
 		id = YUG_industrialization_program
 		icon = GFX_goal_saga_YUG_industrialization_program
-		x = 57
+		x = 49
 		y = 0
 		cost = 8
 		search_filters = {
@@ -4159,7 +3771,7 @@ focus_tree = {
 	focus = {
 		id = YUG_expand_the_mining_industry
 		icon = GFX_goal_saga_YUG_expand_the_mining_industry
-		x = 57
+		x = 49
 		y = 1
 		cost = 5
 		prerequisite = {
@@ -4195,11 +3807,11 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = YUG_expand_the_split_shipyards
-		icon = GFX_goal_saga_YUG_expand_the_split_shipyards
-		x = 60
+		id = CRO_saga_the_cement_of_split
+		icon = GFX_goal_saga_CRO_saga_the_cement_of_split
+		x = 52
 		y = 1
-		cost = 1
+		cost = 5
 		prerequisite = {
 			focus = YUG_industrialization_program
 		}
@@ -4210,17 +3822,22 @@ focus_tree = {
 			FOCUS_FILTER_INDUSTRY
 		}
 		ai_will_do = {
-			factor = 90
+			factor = 60
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 		completion_reward = {
 			103 = {
-				add_extra_state_shared_building_slots = 10
+				add_extra_state_shared_building_slots = 6
 				add_building_construction = {
-					type = dockyard
-					level = 10
+					type = industrial_complex
+					level = 4
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -4229,7 +3846,7 @@ focus_tree = {
 	focus = {
 		id = YUG_rare_minerals_exploitation
 		icon = GFX_goal_saga_YUG_rare_minerals_exploitation
-		x = 59
+		x = 51
 		y = 2
 		cost = 4
 		prerequisite = {
@@ -4258,7 +3875,7 @@ focus_tree = {
 	focus = {
 		id = YUG_develop_civilian_industry
 		icon = GFX_goal_saga_YUG_develop_civilian_industry
-		x = 55
+		x = 47
 		y = 2
 		cost = 5
 		prerequisite = {
@@ -4293,7 +3910,7 @@ focus_tree = {
 	focus = {
 		id = CRO_expand_artillery_arsenals
 		icon = GFX_goal_saga_CRO_expand_artillery_arsenals
-		x = 57
+		x = 49
 		y = 2
 		cost = 5
 		prerequisite = {
@@ -4328,7 +3945,7 @@ focus_tree = {
 	focus = {
 		id = CRO_saga_the_cable_from_kraljevac
 		icon = GFX_goal_saga_CRO_saga_the_cable_from_kraljevac
-		x = 55
+		x = 47
 		y = 3
 		cost = 5
 		prerequisite = {
@@ -4371,7 +3988,7 @@ focus_tree = {
 	focus = {
 		id = CRO_bosnian_steel
 		icon = GFX_goal_saga_CRO_bosnian_steel
-		x = 57
+		x = 49
 		y = 3
 		cost = 5
 		prerequisite = {
@@ -4406,7 +4023,7 @@ focus_tree = {
 	focus = {
 		id = YUG_expand_the_university_of_zagreb
 		icon = GFX_goal_saga_YUG_expand_the_university_of_zagreb
-		x = 56
+		x = 48
 		y = 4
 		cost = 6
 		prerequisite = {
@@ -4432,7 +4049,7 @@ focus_tree = {
 	focus = {
 		id = cro_secret_weapons
 		icon = GFX_goal_saga_cro_secret_weapons
-		x = 58
+		x = 50
 		y = 5
 		cost = 5
 		prerequisite = {
@@ -4453,14 +4070,14 @@ focus_tree = {
 				bonus = 1.0
 				uses = 2
 				category = electronics
-				category = rocketry
+				category = artillery
 			}
 		}
 	}
 	focus = {
 		id = CRO_croatian_rail_network
 		icon = GFX_goal_saga_CRO_croatian_rail_network
-		x = 56
+		x = 48
 		y = 5
 		cost = 5
 		prerequisite = {
@@ -4506,7 +4123,7 @@ focus_tree = {
 	focus = {
 		id = CRO_develop_bosnia
 		icon = GFX_goal_saga_CRO_develop_bosnia
-		x = 54
+		x = 46
 		y = 6
 		cost = 5
 		prerequisite = {
@@ -4538,7 +4155,7 @@ focus_tree = {
 	focus = {
 		id = CRO_expand_university_of_sarajevo
 		icon = GFX_goal_saga_CRO_expand_university_of_sarajevo
-		x = 56
+		x = 48
 		y = 6
 		cost = 6
 		prerequisite = {
@@ -4563,7 +4180,7 @@ focus_tree = {
 	focus = {
 		id = YUG_develop_slovenian_industry
 		icon = GFX_goal_saga_YUG_develop_slovenian_industry
-		x = 58
+		x = 50
 		y = 6
 		cost = 5
 		prerequisite = {
@@ -4600,7 +4217,7 @@ focus_tree = {
 	focus = {
 		id = YUG_central_management
 		icon = GFX_goal_saga_YUG_central_management
-		x = 56
+		x = 48
 		y = 7
 		cost = 5
 		prerequisite = {
@@ -4628,7 +4245,7 @@ focus_tree = {
 	focus = {
 		id = YUG_expand_the_sarajevo_arsenals
 		icon = GFX_goal_saga_YUG_expand_the_sarajevo_arsenals
-		x = 56
+		x = 48
 		y = 8
 		cost = 5
 		prerequisite = {
@@ -4660,7 +4277,7 @@ focus_tree = {
 	focus = {
 		id = YUG_army_modernization
 		icon = GFX_goal_saga_YUG_army_modernization
-		x = 66
+		x = 58
 		y = 0
 		cost = 7
 		search_filters = {
@@ -4679,7 +4296,7 @@ focus_tree = {
 	focus = {
 		id = YUG_small_arms
 		icon = GFX_goal_saga_YUG_small_arms
-		x = 66
+		x = 58
 		y = 1
 		cost = 7
 		prerequisite = {
@@ -4711,7 +4328,7 @@ focus_tree = {
 	focus = {
 		id = YUG_motorize_the_cavalry
 		icon = GFX_goal_saga_YUG_motorize_the_cavalry
-		x = 64
+		x = 56
 		y = 2
 		cost = 7
 		prerequisite = {
@@ -4747,7 +4364,7 @@ focus_tree = {
 	focus = {
 		id = YUG_motorized_recon_companies
 		icon = GFX_goal_saga_YUG_motorized_recon_companies
-		x = 64
+		x = 56
 		y = 3
 		cost = 7
 		prerequisite = {
@@ -4780,7 +4397,7 @@ focus_tree = {
 	focus = {
 		id = YUG_armored_cavalry
 		icon = GFX_goal_saga_YUG_armored_cavalry
-		x = 64
+		x = 56
 		y = 4
 		cost = 7
 		prerequisite = {
@@ -4813,7 +4430,7 @@ focus_tree = {
 	focus = {
 		id = YUG_modern_tanks
 		icon = GFX_goal_saga_YUG_modern_tanks
-		x = 64
+		x = 56
 		y = 5
 		cost = 7
 		prerequisite = {
@@ -4848,7 +4465,7 @@ focus_tree = {
 	focus = {
 		id = YUG_artillery_regiments
 		icon = GFX_goal_saga_YUG_artillery_regiments
-		x = 68
+		x = 60
 		y = 2
 		cost = 7
 		prerequisite = {
@@ -4884,7 +4501,7 @@ focus_tree = {
 	focus = {
 		id = YUG_anti_tank_defenses
 		icon = GFX_goal_saga_YUG_anti_tank_defenses
-		x = 68
+		x = 60
 		y = 3
 		cost = 7
 		prerequisite = {
@@ -4916,7 +4533,7 @@ focus_tree = {
 	focus = {
 		id = CRO_artillery
 		icon = GFX_goal_saga_CRO_artillery
-		x = 68
+		x = 60
 		y = 4
 		cost = 7
 		prerequisite = {
@@ -4948,7 +4565,7 @@ focus_tree = {
 	focus = {
 		id = YUG_independent_engineer_regiments
 		icon = GFX_goal_saga_YUG_independent_engineer_regiments
-		x = 68
+		x = 60
 		y = 5
 		cost = 7
 		prerequisite = {
@@ -4981,7 +4598,7 @@ focus_tree = {
 	focus = {
 		id = YUG_motorized_logistics
 		icon = GFX_goal_saga_YUG_motorized_logistics
-		x = 66
+		x = 58
 		y = 6
 		cost = 6
 		prerequisite = {
@@ -5015,7 +4632,7 @@ focus_tree = {
 	focus = {
 		id = YUG_army_maneuvers
 		icon = GFX_goal_saga_YUG_army_maneuvers
-		x = 66
+		x = 58
 		y = 7
 		cost = 6
 		prerequisite = {
@@ -5043,7 +4660,7 @@ focus_tree = {
 	focus = {
 		id = YUG_supremacy_of_offense
 		icon = GFX_goal_saga_YUG_supremacy_of_offense
-		x = 66
+		x = 58
 		y = 8
 		cost = 6
 		prerequisite = {
@@ -5071,7 +4688,7 @@ focus_tree = {
 	focus = {
 		id = CRO_rebuild_the_military
 		icon = GFX_goal_saga_CRO_rebuild_the_military
-		x = 71
+		x = 63
 		y = 0
 		cost = 5
 		available = {
@@ -5101,7 +4718,7 @@ focus_tree = {
 	focus = {
 		id = CRO_hidden_materials
 		icon = GFX_goal_saga_CRO_hidden_materials
-		x = 71
+		x = 63
 		y = 1
 		cost = 5
 		prerequisite = {
@@ -5155,7 +4772,7 @@ focus_tree = {
 	focus = {
 		id = CRO_analyze_our_defeat
 		icon = GFX_goal_saga_CRO_analyze_our_defeat
-		x = 71
+		x = 63
 		y = 2
 		cost = 5
 		prerequisite = {
@@ -5177,6 +4794,214 @@ focus_tree = {
 			army_experience = 75
 			add_doctrine_cost_reduction = {
 				name = CRO_eleven_days
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+	focus = {
+		id = CRO_saga_the_line_on_the_drina
+		icon = GFX_goal_saga_CRO_saga_the_line_on_the_drina
+		x = 62
+		y = 3
+		cost = 5
+		prerequisite = {
+			focus = CRO_analyze_our_defeat
+		}
+		mutually_exclusive = {
+			focus = CRO_saga_the_armoured_trains
+		}
+		available = {
+			owns_state = 109
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_core_of = CRO
+					is_controlled_by = CRO
+				}
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_border = yes
+					}
+				}
+			}
+			add_ideas = CRO_saga_the_drina_line_idea
+			unlock_decision_tooltip = CRO_dig_another_line
+		}
+	}
+	focus = {
+		id = CRO_saga_a_stove_in_every_bunker
+		icon = GFX_goal_saga_CRO_saga_a_stove_in_every_bunker
+		x = 62
+		y = 4
+		cost = 5
+		prerequisite = {
+			focus = CRO_saga_the_line_on_the_drina
+		}
+		available = {
+			owns_state = 109
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			109 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = CRO_saga_a_stove_in_every_bunker
+				bonus = 1.0
+				uses = 2
+				category = engineers_tech
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 150
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = anti_air_equipment_1
+				amount = 100
+				producer = CRO
+			}
+		}
+	}
+	focus = {
+		id = CRO_saga_the_armoured_trains
+		icon = GFX_goal_saga_CRO_saga_the_armoured_trains
+		x = 64
+		y = 3
+		cost = 5
+		prerequisite = {
+			focus = CRO_analyze_our_defeat
+		}
+		mutually_exclusive = {
+			focus = CRO_saga_the_line_on_the_drina
+		}
+		available = {
+			owns_state = 109
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = train_equipment_1
+				amount = 80
+				producer = CRO
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 100
+				producer = CRO
+			}
+			add_ideas = CRO_saga_the_armoured_trains_idea
+			unlock_decision_tooltip = CRO_send_the_guard_train
+		}
+	}
+	focus = {
+		id = CRO_saga_the_wagon_in_front
+		icon = GFX_goal_saga_CRO_saga_the_wagon_in_front
+		x = 64
+		y = 4
+		cost = 5
+		prerequisite = {
+			focus = CRO_saga_the_armoured_trains
+		}
+		available = {
+			owns_state = 109
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 40
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			109 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = CRO_saga_the_wagon_in_front
+				bonus = 1.0
+				uses = 2
+				category = train_tech
+				category = logistics_tech
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 150
+				producer = CRO
+			}
+		}
+	}
+	focus = {
+		id = CRO_saga_the_crossing_keeper
+		icon = GFX_goal_saga_CRO_saga_the_crossing_keeper
+		x = 63
+		y = 5
+		cost = 5
+		prerequisite = {
+			focus = CRO_saga_a_stove_in_every_bunker
+			focus = CRO_saga_the_wagon_in_front
+		}
+		available = {
+			owns_state = 109
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		ai_will_do = {
+			factor = 60
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			army_experience = 75
+			add_political_power = 50
+			add_doctrine_cost_reduction = {
+				name = CRO_saga_the_crossing_keeper
 				cost_reduction = 0.5
 				uses = 1
 				category = land_doctrine

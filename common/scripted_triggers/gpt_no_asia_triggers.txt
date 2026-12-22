@@ -1,0 +1,10 @@
+# True in a game without Asia: either the lobby rule is on, or the "No asia" start was picked.
+gpt_no_asia = {
+	OR = {
+		has_game_rule = {
+			rule = sr_no_asia
+			option = ENABLE_sr_no_asia
+		}
+		has_start_date > 1936.1.1.15
+	}
+}

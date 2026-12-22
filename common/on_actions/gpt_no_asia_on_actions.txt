@@ -1,0 +1,14 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					gpt_no_asia = yes
+					NOT = { has_global_flag = gpt_no_asia_done }
+				}
+				set_global_flag = gpt_no_asia_done
+				gpt_no_asia_setup = yes
+			}
+		}
+	}
+}
