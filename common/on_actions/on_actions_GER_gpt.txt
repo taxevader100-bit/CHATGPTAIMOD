@@ -88,7 +88,10 @@ on_actions = {
 				limit = {
 					has_dynamic_modifier = { modifier = GER_france_conquered }
 				}
-				add_to_variable = { GER_france_conquered_production_cap = 0.005 }
+				# Counted in percent, because the game keeps only three decimals: 0.75 is +0.75% a month.
+				add_to_variable = { GER_france_conquered_percent = 0.75 }
+				set_variable = { GER_france_conquered_production_cap = GER_france_conquered_percent }
+				divide_variable = { GER_france_conquered_production_cap = 100 }
 				force_update_dynamic_modifier = yes
 			}
 		}
