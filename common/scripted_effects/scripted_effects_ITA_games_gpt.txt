@@ -1,0 +1,687 @@
+# ITA mini games. Every button calls one of these.
+ITA_mg_miglia_start = {
+	set_variable = {
+		ITA_mm_car = 6
+	}
+	set_variable = {
+		ITA_mm_done = 0
+	}
+	set_variable = {
+		ITA_mm_gap = -16
+	}
+	set_variable = {
+		ITA_mm_lights = 0
+	}
+	set_variable = {
+		ITA_mm_over = 0
+	}
+	set_variable = {
+		ITA_mm_msg = 0
+	}
+	set_variable = {
+		ITA_mg_open = 1
+	}
+	add_to_variable = {
+		ITA_mg_tick = 1
+	}
+}
+ITA_mg_miglia_push = {
+	random_list = {
+		40 = {
+			add_to_variable = {
+				ITA_mm_gap = 6
+			}
+			add_to_variable = {
+				ITA_mm_car = -1
+			}
+			set_variable = {
+				ITA_mm_msg = 1
+			}
+		}
+		28 = {
+			add_to_variable = {
+				ITA_mm_gap = 8
+			}
+			add_to_variable = {
+				ITA_mm_car = -2
+			}
+			set_variable = {
+				ITA_mm_msg = 2
+			}
+		}
+		32 = {
+			add_to_variable = {
+				ITA_mm_gap = 2
+			}
+			add_to_variable = {
+				ITA_mm_car = -3
+			}
+			set_variable = {
+				ITA_mm_msg = 3
+			}
+		}
+	}
+	add_to_variable = {
+		ITA_mm_done = 1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_mm_car < 1
+			}
+		}
+		set_variable = {
+			ITA_mm_car = 0
+		}
+		set_variable = {
+			ITA_mm_over = 3
+		}
+		ITA_mg_lose = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_mm_done > 5
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					ITA_mm_gap > 0
+				}
+			}
+			set_variable = {
+				ITA_mm_over = 1
+			}
+			ITA_mg_miglia_win = yes
+		}
+		else = {
+			set_variable = {
+				ITA_mm_over = 2
+			}
+			ITA_mg_lose = yes
+		}
+	}
+	add_to_variable = {
+		ITA_mg_tick = 1
+	}
+}
+ITA_mg_miglia_steady = {
+	random_list = {
+		50 = {
+			add_to_variable = {
+				ITA_mm_gap = 2
+			}
+			set_variable = {
+				ITA_mm_msg = 4
+			}
+		}
+		30 = {
+			add_to_variable = {
+				ITA_mm_gap = 3
+			}
+			add_to_variable = {
+				ITA_mm_car = -1
+			}
+			set_variable = {
+				ITA_mm_msg = 5
+			}
+		}
+		20 = {
+			add_to_variable = {
+				ITA_mm_gap = -1
+			}
+			set_variable = {
+				ITA_mm_msg = 6
+			}
+		}
+	}
+	add_to_variable = {
+		ITA_mm_done = 1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_mm_car < 1
+			}
+		}
+		set_variable = {
+			ITA_mm_car = 0
+		}
+		set_variable = {
+			ITA_mm_over = 3
+		}
+		ITA_mg_lose = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_mm_done > 5
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					ITA_mm_gap > 0
+				}
+			}
+			set_variable = {
+				ITA_mm_over = 1
+			}
+			ITA_mg_miglia_win = yes
+		}
+		else = {
+			set_variable = {
+				ITA_mm_over = 2
+			}
+			ITA_mg_lose = yes
+		}
+	}
+	add_to_variable = {
+		ITA_mg_tick = 1
+	}
+}
+ITA_mg_miglia_pit = {
+	add_to_variable = {
+		ITA_mm_gap = -2
+	}
+	add_to_variable = {
+		ITA_mm_car = 3
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_mm_car > 6
+			}
+		}
+		set_variable = {
+			ITA_mm_car = 6
+		}
+	}
+	set_variable = {
+		ITA_mm_msg = 7
+	}
+	add_to_variable = {
+		ITA_mm_done = 1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_mm_car < 1
+			}
+		}
+		set_variable = {
+			ITA_mm_car = 0
+		}
+		set_variable = {
+			ITA_mm_over = 3
+		}
+		ITA_mg_lose = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_mm_done > 5
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					ITA_mm_gap > 0
+				}
+			}
+			set_variable = {
+				ITA_mm_over = 1
+			}
+			ITA_mg_miglia_win = yes
+		}
+		else = {
+			set_variable = {
+				ITA_mm_over = 2
+			}
+			ITA_mg_lose = yes
+		}
+	}
+	add_to_variable = {
+		ITA_mg_tick = 1
+	}
+}
+ITA_mg_miglia_dark = {
+	set_variable = {
+		ITA_mm_lights = 1
+	}
+	random_list = {
+		60 = {
+			add_to_variable = {
+				ITA_mm_gap = 11
+			}
+			set_variable = {
+				ITA_mm_msg = 8
+			}
+		}
+		40 = {
+			add_to_variable = {
+				ITA_mm_gap = 1
+			}
+			add_to_variable = {
+				ITA_mm_car = -3
+			}
+			set_variable = {
+				ITA_mm_msg = 9
+			}
+		}
+	}
+	add_to_variable = {
+		ITA_mm_done = 1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_mm_car < 1
+			}
+		}
+		set_variable = {
+			ITA_mm_car = 0
+		}
+		set_variable = {
+			ITA_mm_over = 3
+		}
+		ITA_mg_lose = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_mm_done > 5
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					ITA_mm_gap > 0
+				}
+			}
+			set_variable = {
+				ITA_mm_over = 1
+			}
+			ITA_mg_miglia_win = yes
+		}
+		else = {
+			set_variable = {
+				ITA_mm_over = 2
+			}
+			ITA_mg_lose = yes
+		}
+	}
+	add_to_variable = {
+		ITA_mg_tick = 1
+	}
+}
+ITA_mg_raid_new_water = {
+	set_variable = {
+		ITA_rd_heard = 0
+	}
+	random_list = {
+		1 = {
+			set_variable = {
+				ITA_rd_patrol = 1
+			}
+			set_variable = {
+				ITA_rd_net = 2
+			}
+		}
+		1 = {
+			set_variable = {
+				ITA_rd_patrol = 1
+			}
+			set_variable = {
+				ITA_rd_net = 3
+			}
+		}
+		1 = {
+			set_variable = {
+				ITA_rd_patrol = 2
+			}
+			set_variable = {
+				ITA_rd_net = 1
+			}
+		}
+		1 = {
+			set_variable = {
+				ITA_rd_patrol = 2
+			}
+			set_variable = {
+				ITA_rd_net = 3
+			}
+		}
+		1 = {
+			set_variable = {
+				ITA_rd_patrol = 3
+			}
+			set_variable = {
+				ITA_rd_net = 1
+			}
+		}
+		1 = {
+			set_variable = {
+				ITA_rd_patrol = 3
+			}
+			set_variable = {
+				ITA_rd_net = 2
+			}
+		}
+	}
+}
+ITA_mg_raid_start = {
+	set_variable = {
+		ITA_rd_air = 13
+	}
+	set_variable = {
+		ITA_rd_alarm = 0
+	}
+	set_variable = {
+		ITA_rd_step = 0
+	}
+	set_variable = {
+		ITA_rd_over = 0
+	}
+	set_variable = {
+		ITA_rd_msg = 0
+	}
+	ITA_mg_raid_new_water = yes
+	set_variable = {
+		ITA_mg_open = 2
+	}
+	add_to_variable = {
+		ITA_mg_tick = 1
+	}
+}
+ITA_mg_raid_left = {
+	add_to_variable = {
+		ITA_rd_step = 1
+	}
+	add_to_variable = {
+		ITA_rd_air = -1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_rd_patrol = 1
+			}
+		}
+		add_to_variable = {
+			ITA_rd_alarm = 1
+		}
+		set_variable = {
+			ITA_rd_msg = 1
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_rd_net = 1
+			}
+		}
+		add_to_variable = {
+			ITA_rd_air = -1
+		}
+		set_variable = {
+			ITA_rd_msg = 2
+		}
+	}
+	else = {
+		set_variable = {
+			ITA_rd_msg = 3
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_rd_alarm > 1
+			}
+		}
+		set_variable = {
+			ITA_rd_over = 2
+		}
+		ITA_mg_lose = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_rd_air < 1
+			}
+		}
+		set_variable = {
+			ITA_rd_air = 0
+		}
+		set_variable = {
+			ITA_rd_over = 3
+		}
+		ITA_mg_lose = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_rd_step > 5
+			}
+		}
+		set_variable = {
+			ITA_rd_over = 1
+		}
+		ITA_mg_raid_win = yes
+	}
+	else = {
+		ITA_mg_raid_new_water = yes
+	}
+	add_to_variable = {
+		ITA_mg_tick = 1
+	}
+}
+ITA_mg_raid_mid = {
+	add_to_variable = {
+		ITA_rd_step = 1
+	}
+	add_to_variable = {
+		ITA_rd_air = -1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_rd_patrol = 2
+			}
+		}
+		add_to_variable = {
+			ITA_rd_alarm = 1
+		}
+		set_variable = {
+			ITA_rd_msg = 1
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_rd_net = 2
+			}
+		}
+		add_to_variable = {
+			ITA_rd_air = -1
+		}
+		set_variable = {
+			ITA_rd_msg = 2
+		}
+	}
+	else = {
+		set_variable = {
+			ITA_rd_msg = 3
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_rd_alarm > 1
+			}
+		}
+		set_variable = {
+			ITA_rd_over = 2
+		}
+		ITA_mg_lose = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_rd_air < 1
+			}
+		}
+		set_variable = {
+			ITA_rd_air = 0
+		}
+		set_variable = {
+			ITA_rd_over = 3
+		}
+		ITA_mg_lose = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_rd_step > 5
+			}
+		}
+		set_variable = {
+			ITA_rd_over = 1
+		}
+		ITA_mg_raid_win = yes
+	}
+	else = {
+		ITA_mg_raid_new_water = yes
+	}
+	add_to_variable = {
+		ITA_mg_tick = 1
+	}
+}
+ITA_mg_raid_right = {
+	add_to_variable = {
+		ITA_rd_step = 1
+	}
+	add_to_variable = {
+		ITA_rd_air = -1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_rd_patrol = 3
+			}
+		}
+		add_to_variable = {
+			ITA_rd_alarm = 1
+		}
+		set_variable = {
+			ITA_rd_msg = 1
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_rd_net = 3
+			}
+		}
+		add_to_variable = {
+			ITA_rd_air = -1
+		}
+		set_variable = {
+			ITA_rd_msg = 2
+		}
+	}
+	else = {
+		set_variable = {
+			ITA_rd_msg = 3
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_rd_alarm > 1
+			}
+		}
+		set_variable = {
+			ITA_rd_over = 2
+		}
+		ITA_mg_lose = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_rd_air < 1
+			}
+		}
+		set_variable = {
+			ITA_rd_air = 0
+		}
+		set_variable = {
+			ITA_rd_over = 3
+		}
+		ITA_mg_lose = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				ITA_rd_step > 5
+			}
+		}
+		set_variable = {
+			ITA_rd_over = 1
+		}
+		ITA_mg_raid_win = yes
+	}
+	else = {
+		ITA_mg_raid_new_water = yes
+	}
+	add_to_variable = {
+		ITA_mg_tick = 1
+	}
+}
+ITA_mg_raid_listen = {
+	add_to_variable = {
+		ITA_rd_air = -1
+	}
+	set_variable = {
+		ITA_rd_heard = 1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_rd_air < 1
+			}
+		}
+		set_variable = {
+			ITA_rd_air = 0
+		}
+		set_variable = {
+			ITA_rd_over = 3
+		}
+		ITA_mg_lose = yes
+	}
+	add_to_variable = {
+		ITA_mg_tick = 1
+	}
+}
+ITA_mg_close = {
+	set_variable = {
+		ITA_mg_open = 0
+	}
+	add_to_variable = {
+		ITA_mg_tick = 1
+	}
+}
+ITA_mg_lose = {
+	add_political_power = 10
+}
+ITA_mg_miglia_win = {
+	add_political_power = 25
+	add_timed_idea = {
+		idea = ITA_mg_miglia_idea
+		days = 90
+	}
+}
+ITA_mg_raid_win = {
+	add_political_power = 25
+	navy_experience = 25
+}

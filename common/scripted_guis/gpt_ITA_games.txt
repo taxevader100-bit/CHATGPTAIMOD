@@ -1,0 +1,69 @@
+scripted_gui = {
+	ITA_mg_miglia_gui = {
+		context_type = player_context
+		window_name = "ITA_mg_miglia_window"
+		dirty = ITA_mg_tick
+		visible = { is_ai = no tag = ITA check_variable = { ITA_mg_open = 1 } }
+		ai_enabled = { always = no }
+		triggers = {
+			c0_on_visible = { check_variable = { ITA_mm_car > 0 } }
+			c1_on_visible = { check_variable = { ITA_mm_car > 1 } }
+			c2_on_visible = { check_variable = { ITA_mm_car > 2 } }
+			c3_on_visible = { check_variable = { ITA_mm_car > 3 } }
+			c4_on_visible = { check_variable = { ITA_mm_car > 4 } }
+			c5_on_visible = { check_variable = { ITA_mm_car > 5 } }
+			l0_on_visible = { check_variable = { ITA_mm_done > 0 } }
+			l1_on_visible = { check_variable = { ITA_mm_done > 1 } }
+			l2_on_visible = { check_variable = { ITA_mm_done > 2 } }
+			l3_on_visible = { check_variable = { ITA_mm_done > 3 } }
+			l4_on_visible = { check_variable = { ITA_mm_done > 4 } }
+			l5_on_visible = { check_variable = { ITA_mm_done > 5 } }
+			push_click_enabled = { check_variable = { ITA_mm_over = 0 } }
+			steady_click_enabled = { check_variable = { ITA_mm_over = 0 } }
+			pit_click_enabled = { check_variable = { ITA_mm_over = 0 } }
+			dark_click_enabled = { check_variable = { ITA_mm_over = 0 } check_variable = { ITA_mm_lights = 0 } check_variable = { ITA_mm_done > 2 } }
+		}
+		effects = {
+			push_click = { ITA_mg_miglia_push = yes }
+			steady_click = { ITA_mg_miglia_steady = yes }
+			pit_click = { ITA_mg_miglia_pit = yes }
+			dark_click = { ITA_mg_miglia_dark = yes }
+			leave_click = { ITA_mg_close = yes }
+		}
+	}
+	ITA_mg_raid_gui = {
+		context_type = player_context
+		window_name = "ITA_mg_raid_window"
+		dirty = ITA_mg_tick
+		visible = { is_ai = no tag = ITA check_variable = { ITA_mg_open = 2 } }
+		ai_enabled = { always = no }
+		triggers = {
+			a0_on_visible = { check_variable = { ITA_rd_alarm > 0 } }
+			a1_on_visible = { check_variable = { ITA_rd_alarm > 1 } }
+			left_click_enabled = { check_variable = { ITA_rd_over = 0 } }
+			mid_click_enabled = { check_variable = { ITA_rd_over = 0 } }
+			right_click_enabled = { check_variable = { ITA_rd_over = 0 } }
+			listen_click_enabled = { check_variable = { ITA_rd_over = 0 } check_variable = { ITA_rd_heard = 0 } }
+			x0_on_visible = { check_variable = { ITA_rd_air > 0 } }
+			x1_on_visible = { check_variable = { ITA_rd_air > 1 } }
+			x2_on_visible = { check_variable = { ITA_rd_air > 2 } }
+			x3_on_visible = { check_variable = { ITA_rd_air > 3 } }
+			x4_on_visible = { check_variable = { ITA_rd_air > 4 } }
+			x5_on_visible = { check_variable = { ITA_rd_air > 5 } }
+			x6_on_visible = { check_variable = { ITA_rd_air > 6 } }
+			x7_on_visible = { check_variable = { ITA_rd_air > 7 } }
+			x8_on_visible = { check_variable = { ITA_rd_air > 8 } }
+			x9_on_visible = { check_variable = { ITA_rd_air > 9 } }
+			x10_on_visible = { check_variable = { ITA_rd_air > 10 } }
+			x11_on_visible = { check_variable = { ITA_rd_air > 11 } }
+			x12_on_visible = { check_variable = { ITA_rd_air > 12 } }
+		}
+		effects = {
+			left_click = { ITA_mg_raid_left = yes }
+			mid_click = { ITA_mg_raid_mid = yes }
+			right_click = { ITA_mg_raid_right = yes }
+			listen_click = { ITA_mg_raid_listen = yes }
+			leave_click = { ITA_mg_close = yes }
+		}
+	}
+}
