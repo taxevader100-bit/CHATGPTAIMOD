@@ -98,14 +98,15 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 | Nation | State |
 |---|---|
 | USA (209 focuses) | Done. Army, navy and air have no forks, at the owner's request. Do not add timed attack bonuses again |
-| Italy (204), Japan (199) | Done. Forks for army, navy, air, economy and strategy |
+| Italy (190), Japan (199) | Done. Forks for army, navy, air, economy and strategy |
 | Britain (55) | The original tree |
 | Croatia (127) | Done. Starts in Istria (852, all factories) and Zara (163), which return to Italy when Yugoslavia falls (`CRO_give_back_the_coast`). The economic tree can be finished there. Buildings, slots, ore and people then move home (`CRO_island_goes_home`), so any focus that builds in 852 must add its slots to `CRO_island_slots`. No fleet and no naval focuses, although it now has a coast. Some ids still say `island` or `lindos` |
 | Canada (71) | Done. Medium or heavy tanks, volunteers or conscription, London or Washington. Factories were cut by a third on 22 December at the owner's request |
-| Australia (147) | By deviouslittleman. Called the Australasian Confederation. Owns New Zealand's land, so **`NZL` does not exist at the start**: do not give it land, units or wars. Each conscription focus unlocks the next law |
-| Mexico (279) | By deviouslittleman, from Kaiserreich. New files end in `_MEX_tree_gpt`. No civil war. Balance not reviewed yet |
+| Australia (151) | By deviouslittleman. Called the Australasian Confederation. Owns New Zealand's land, so **`NZL` does not exist at the start**: do not give it land, units or wars. Each conscription focus unlocks the next law |
+| Brazil (81) | Starts as a USA colony, like Mexico and the Philippines. That level sends no factories to the USA and cannot be lowered |
+| Mexico (279) | By deviouslittleman, from Kaiserreich. Starts as a USA colony. New files end in `_MEX_tree_gpt`. No civil war. Balance not reviewed yet |
 | Czechoslovakia / Slovakia (55) | Tag `CZE`. Renamed by the cosmetic tag `CZE_SLO` when `GER_end_of_czechoslovakia` completes. Prewar spirits end then |
-| Germany (103), Soviet Union (151) | **Next.** See section 8. |
+| Germany (114), Soviet Union (151) | **Next.** See section 8. |
 
 **Systems**
 

@@ -2067,7 +2067,10 @@ focus_tree = {
 			factor = 10
 		}
 		available = {
-			is_in_faction = yes
+			OR = {
+				is_in_faction = yes
+				USA = { has_war = yes }
+			}
 		}
 		search_filters = { FOCUS_FILTER_HISTORICAL }
 		completion_reward = {
@@ -2108,7 +2111,10 @@ focus_tree = {
 		relative_position_id = BRA_natal_naval_base
 		cost = 5
 		available = {
-			is_in_faction = yes
+			OR = {
+				is_in_faction = yes
+				USA = { has_war = yes }
+			}
 		}
 		search_filters = { FOCUS_FILTER_HISTORICAL }
 		completion_reward = {
