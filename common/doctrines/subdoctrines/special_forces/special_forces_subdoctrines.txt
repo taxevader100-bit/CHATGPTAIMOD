@@ -602,3 +602,130 @@ paratroopers_2 = {
     }
 }
 
+
+siege_experts = {
+    track = { special_forces_first special_forces_second }
+    name = SUBDOCTRINE_SIEGE_EXPERTS
+    description = SUBDOCTRINE_SIEGE_EXPERTS_DESC
+    icon = GFX_doctrine_siege_artillery_medium
+
+    xp_cost = 60
+    xp_type = army
+
+    available = {
+        has_tech = shocktroops
+
+    }
+
+    ai_will_do = { base = 0 }
+
+	shocktroop = {
+		max_organisation = 10
+	}
+
+    rewards = {
+
+        storm_postions = {
+			shocktroop = {
+				plains = {
+					movement = 0.2
+				}
+				urban = {
+					movement = 0.2
+				}
+				desert = {
+					movement = 0.2
+				}
+				village = {
+					movement = 0.2
+				}
+			}
+			
+        }
+        siege_support = {
+            flamethrower = {
+				battalion_mult = {
+            		category = category_shocktroops
+            		breakthrough = 0.25
+        		}
+			}
+			super_heavy_artillery = {
+       			battalion_mult = {
+            		category = category_shocktroops
+            		breakthrough = 0.5
+        		}
+    		}
+			assault_engineer = {
+				battalion_mult = {
+            		category = category_shocktroops
+            		breakthrough = 0.5
+        		}
+			}
+			light_flame_tank = {
+				battalion_mult = {
+            		category = category_shocktroops
+            		breakthrough = 0.45
+        		}
+			}
+			medium_flame_tank = {
+				battalion_mult = {
+            		category = category_shocktroops
+            		breakthrough = 0.55
+        		}
+			}
+			heavy_flame_tank = {
+				battalion_mult = {
+            		category = category_shocktroops
+            		breakthrough = 0.65
+        		}
+			}
+
+        }
+        street_combat = {
+            shocktroop = {
+				max_organisation = 10
+			}
+			shocktroop = {
+				urban = {
+					attack = 0.1
+				}
+				village = {
+					attack = 0.1
+				}
+			}
+        }
+        small_arms_support = {
+			shocktroop = {
+				hard_attack = 1
+			}
+			anti_tank_battery = {
+				battalion_mult = {
+					category = category_shocktroops
+					hard_attack = 0.5
+				}
+			}
+        }
+        rubble_defence = {
+           shocktroop = {
+				urban = {
+					defence = 0.15
+				}
+				village = {
+					defence = 0.15
+				}
+		   }
+		#    engineer = {
+		# 		battalion_mult = {
+        #     		category = category_shocktroops
+        #     		defense = 0.1
+        # 		}
+		#    }
+		   armored_engineer = {
+				battalion_mult = {
+            		category = category_shocktroops
+            		defense = 0.15
+        		}
+		   }
+        }
+    }
+}

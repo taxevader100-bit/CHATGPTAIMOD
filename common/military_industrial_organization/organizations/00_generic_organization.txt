@@ -8195,6 +8195,326 @@ generic_armored_car_organization = {
 }
 
 
+ ############################
+ ####  Tank Destroyers  #####
+ ############################
+
+# TANK Destroyer GUNS DESIGNER / MANUFACTURER - based on generic_assault_guns_organization tree
+CZE_tank_destroyer_organization = { #Based on Skoda Armor - Plezn 
+	icon = GFX_idea_generic_tank_manufacturer_3
+
+	allowed = {
+		always = no # Archetype only - countries using it have their own verisons
+	}
+
+	equipment_type = { light_tank_destroyer_chassis medium_tank_destroyer_chassis heavy_tank_destroyer_chassis }
+	research_categories = { mio_cat_tech_all_armor_and_modules cat_anti_tank  }
+
+	tree_header_text = {
+		text = mio_header_light_tank_destroyers_department
+		x = 1
+	}
+
+	tree_header_text = {
+		text = mio_header_medium_tank_destroyers_department
+		x = 4.2
+	}
+
+	tree_header_text = {
+		text = mio_header_heavy_tank_destroyers_department
+		x = 7.1
+	}
+
+	initial_trait = {
+		name = CZE_mio_trait_initial_trait_tank_destroyer_guns_organization
+		
+		limit_to_equipment_type = { 
+			light_tank_destroyer_chassis medium_tank_destroyer_chassis heavy_tank_destroyer_chassis
+		}
+		
+		equipment_bonus = {
+			hard_attack = 0.10
+			armor_value = 0.05
+		}
+	}
+
+
+	trait = {
+		token = CZE_mio_trait_mobile_tank_destroyers
+		name = CZE_mio_trait_mobile_tank_destroyers
+		icon = GFX_generic_mio_department_icon_tank_light_tank_at
+
+		position = { x = 1 y = 0 }
+		
+		limit_to_equipment_type = { light_tank_destroyer_chassis }
+
+		equipment_bonus = {
+			hard_attack = 0.05
+			maximum_speed = 0.15
+		}
+	}
+
+	trait = {
+		token = CZE_mio_trait_light_tank_destroyer_artillery_gun_combo
+		name = CZE_mio_trait_light_tank_destroyer_artillery_gun_combo
+		icon = GFX_generic_mio_department_icon_tank_light_tank_spg
+		
+		position = { x = -1  y = 2 }
+
+		relative_position_id = CZE_mio_trait_mobile_tank_destroyers
+		
+		all_parents = { CZE_mio_trait_mobile_tank_destroyers }
+
+		mutually_exclusive = { CZE_mio_trait_light_tank_destroyer_gun_improved_muzzle_breaks }
+
+		limit_to_equipment_type = { light_tank_destroyer_chassis }
+
+		equipment_bonus = {
+			breakthrough = 0.05
+			soft_attack = 0.15
+		}
+	}
+
+	trait = {
+		token = CZE_mio_trait_light_tank_destroyer_gun_improved_muzzle_breaks
+		name = CZE_mio_trait_light_tank_destroyer_gun_improved_muzzle_breaks
+		icon = GFX_generic_mio_trait_icon_ap_attack
+				
+		position = { x = 1  y = 2 }
+
+		relative_position_id = CZE_mio_trait_mobile_tank_destroyers
+		
+		all_parents = { CZE_mio_trait_mobile_tank_destroyers }
+
+		mutually_exclusive = { CZE_mio_trait_light_tank_destroyer_artillery_gun_combo }
+
+		limit_to_equipment_type = { light_tank_destroyer_chassis }
+
+		equipment_bonus = {
+			reliability = 0.05
+			ap_attack = 0.15
+		}
+	}
+
+	trait = {
+		token = CZE_mio_trait_multi_purpose_ammunition_tank_destoryer 
+		name = CZE_mio_trait_multi_purpose_ammunition_tank_destoryer 
+		icon = GFX_generic_mio_department_icon_tank_light_tank_weapons
+		
+		position = { x = 0  y = 1 }
+
+		relative_position_id = CZE_mio_trait_mobile_tank_destroyers
+		
+		all_parents = { CZE_mio_trait_mobile_tank_destroyers }
+
+		#mutually_exclusive = { CZE_mio_trait_light_tank_destroyer_artillery_gun_combo }
+
+		limit_to_equipment_type = { light_tank_destroyer_chassis }
+
+		equipment_bonus = {
+			hard_attack = 0.05
+			soft_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = CZE_mio_trait_medium_tank_hunters_tank_destoryer
+		name = CZE_mio_trait_medium_tank_hunters_tank_destoryer
+		icon = GFX_generic_mio_department_icon_tank_medium_tank_at
+		
+		position = { x = 3 y = 0 }
+
+		relative_position_id = CZE_mio_trait_mobile_tank_destroyers
+		
+		#all_parents = { CZE_mio_trait_mobile_tank_destroyers }
+
+		#mutually_exclusive = { CZE_mio_trait_light_tank_destroyer_gun_improved_muzzle_breaks }
+
+		limit_to_equipment_type = { medium_tank_destroyer_chassis }
+
+		equipment_bonus = {
+			maximum_speed = 0.05
+			ap_attack = 0.05
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = CZE_mio_trait_low_profile_ambushers_tank_destoryer
+		name = CZE_mio_trait_low_profile_ambushers_tank_destoryer
+		icon = GFX_generic_mio_trait_icon_defense
+
+		position = { x = -1 y = 1 }
+		relative_position_id = CZE_mio_trait_medium_tank_hunters_tank_destoryer
+
+		any_parent = { CZE_mio_trait_medium_tank_hunters_tank_destoryer CZE_mio_trait_mobile_tank_destroyers }
+
+		mutually_exclusive = { CZE_mio_trait_armor_reinforced_sloped_armor_tank_destroyer }
+
+		equipment_bonus = {
+			defense = 0.05
+		}
+		
+		production_bonus = {
+			production_resource_penalty_factor = -0.10
+		}
+	}
+
+	trait = {
+		token = CZE_mio_trait_armor_reinforced_sloped_armor_tank_destroyer
+		name = CZE_mio_trait_armor_reinforced_sloped_armor_tank_destroyer
+		icon = GFX_generic_mio_department_icon_tank_general_armor
+
+		position = { x = 1 y = 1 }
+		relative_position_id = CZE_mio_trait_medium_tank_hunters_tank_destoryer
+
+		any_parent = { CZE_mio_trait_medium_tank_hunters_tank_destoryer CZE_mio_trait_heavy_mobile_siege_cannons }
+
+		mutually_exclusive = { CZE_mio_trait_low_profile_ambushers_tank_destoryer }
+		
+		equipment_bonus = {
+			defense = 0.05
+			armor_value = 0.1
+		}
+	}
+
+	trait = {
+		token = CZE_mio_trait_rear_and_low_ammo_compartment_tank_destroyer
+		name = CZE_mio_trait_rear_and_low_ammo_compartment_tank_destroyer
+		icon = GFX_generic_mio_department_icon_tank_medium_tank_weapons
+
+		position = { x = 1 y = 1 }
+		relative_position_id = CZE_mio_trait_low_profile_ambushers_tank_destoryer
+
+		any_parent = { CZE_mio_trait_low_profile_ambushers_tank_destoryer CZE_mio_trait_armor_reinforced_sloped_armor_tank_destroyer }
+
+		#mutually_exclusive = { CZE_mio_trait_armor_reinforced_sloped_armor_tank_destroyer }
+		
+		#production_bonus = {
+		#	production_resource_penalty_factor = -0.15
+		#}
+
+		limit_to_equipment_type = { medium_tank_destroyer_chassis }
+
+		equipment_bonus = {
+			defense = 0.05
+			breakthrough = 0.05
+			reliability = 0.1
+		}
+	}
+	
+	trait = {
+		token = CZE_mio_trait_medium_tank_destroyer_extended_barrel_length
+		name = CZE_mio_trait_medium_tank_destroyer_extended_barrel_length
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_production
+
+		position = { x = 2 y = 2 }
+		relative_position_id = CZE_mio_trait_medium_tank_hunters_tank_destoryer
+
+		any_parent = { CZE_mio_trait_medium_tank_hunters_tank_destoryer CZE_mio_trait_heavy_mobile_siege_cannons }
+
+		#mutually_exclusive = { CZE_mio_trait_armor_reinforced_sloped_armor_tank_destroyer }
+		
+		#production_bonus = {
+		#	production_resource_penalty_factor = -0.15
+		#}
+
+		equipment_bonus = {
+			ap_attack = 0.05
+			soft_attack = 0.05
+			reliability = -0.05
+			breakthrough = 0.05
+		}
+	}
+
+	trait = {
+		token = CZE_mio_trait_heavy_mobile_siege_cannons
+		name = CZE_mio_trait_heavy_mobile_siege_cannons
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_at
+		
+		position = { x = 6  y = 0 }
+
+		relative_position_id = CZE_mio_trait_mobile_tank_destroyers
+		
+		#all_parents = { CZE_mio_trait_mobile_tank_destroyers }
+
+		#mutually_exclusive = { CZE_mio_trait_light_tank_destroyer_gun_improved_muzzle_breaks }
+
+		limit_to_equipment_type = { heavy_tank_destroyer_chassis }
+
+		equipment_bonus = {
+			maximum_speed = -0.1
+			ap_attack = 0.25
+		}
+	}
+
+	trait = {
+		token = CZE_mio_traitfully_cast_turret_tank_destroyer_gun
+		name = generic_mio_trait_fully_cast_turret_assault_gun
+		icon = GFX_generic_mio_trait_icon_armor_value
+
+		position = { x = 0 y = 1 }
+		relative_position_id = CZE_mio_trait_heavy_mobile_siege_cannons
+
+		all_parents = { CZE_mio_trait_heavy_mobile_siege_cannons }
+
+		limit_to_equipment_type = { heavy_tank_destroyer_chassis }
+		
+		equipment_bonus = {
+			armor_value = 0.05
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = CZE_mio_trait_tank_destroyer_gun_improved_tracks
+		name = generic_mio_trait_assault_gun_improved_tracks
+		icon = GFX_generic_mio_department_icon_tank_general_engine
+
+		position = { x = 1 y = 2 }
+		relative_position_id = CZE_mio_trait_heavy_mobile_siege_cannons
+
+		all_parents = { CZE_mio_trait_heavy_mobile_siege_cannons }
+
+		limit_to_equipment_type = { heavy_tank_destroyer_chassis }
+		
+		equipment_bonus = {
+			maximum_speed = 0.1
+			reliability = 0.05
+		}
+	}
+
+	trait = {
+		token = CZE_mio_trait_medium_tank_destroyer_gun_high_velocity_rounds
+		name = CZE_mio_trait_medium_tank_destroyer_gun_high_velocity_rounds
+		icon = GFX_generic_mio_department_icon_tank_general_weapons 
+
+		position = { x = 0 y = 1 }
+		relative_position_id = CZE_mio_trait_rear_and_low_ammo_compartment_tank_destroyer
+
+		all_parents = { CZE_mio_trait_rear_and_low_ammo_compartment_tank_destroyer }
+
+		available = {
+			owner = {
+				has_tech = antitank2
+			}
+		}
+
+		#mutually_exclusive = { CZE_mio_trait_armor_reinforced_sloped_armor_tank_destroyer }
+		
+		#production_bonus = {
+		#	production_resource_penalty_factor = -0.15
+		#}
+
+		limit_to_equipment_type = { medium_tank_destroyer_chassis }
+
+		equipment_bonus = {
+			breakthrough = 0.15
+			ap_attack = 0.15
+			reliability = -0.1
+		}
+	}
+}
 
 
 
