@@ -1561,7 +1561,6 @@ focus_tree = {
 				has_completed_focus = USA_roosevelt_deal
 				has_completed_focus = USA_landon_deal
 			}
-			date > 1937.10.5
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
@@ -1615,12 +1614,13 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = USA_quarantine_speech }
 		mutually_exclusive = { focus = USA_limited_intervention }
-		available = {
-			date > 1938.8.1
-		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			factor = 20
+			modifier = { # the other path is locked until then, so the AI waits and picks between both
+				factor = 0
+				date < 1938.8.2
+			}
 		}
 		completion_reward = {
 			add_ideas = civil_works_administration
@@ -1912,6 +1912,7 @@ focus_tree = {
 		prerequisite = { focus = USA_military_construction focus = USA_public_project }
 		available = {
 			has_war_support > 0.3
+			date > 1938.10.9
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
@@ -2121,6 +2122,7 @@ focus_tree = {
 		prerequisite = { focus = USA_military_construction focus = USA_public_project }
 		available = {
 			has_war_support > 0.3
+			date > 1938.10.9
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
