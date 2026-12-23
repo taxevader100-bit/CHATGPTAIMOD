@@ -625,3 +625,149 @@ armored_cavalry_no_lar = {
         }
     }
 }
+
+dispersed_armor = {
+    track = armor
+    name = SUBDOCTRINE_DISPERSED_ARMOR
+    description = SUBDOCTRINE_DISPERSED_ARMOR_DESC
+    icon = GFX_doctrine_armored_infantry_support_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+
+        base = 1
+        modifier = {
+            factor = 25
+            OR = {
+               original_tag = ENG
+               original_tag = FRA
+            }
+        }
+        modifier = {
+            factor = 0.5
+            is_major = no
+        }
+    }
+
+    # EFFECTS
+    enable_tactic = tactic_blitz
+    
+    armored_car = {
+        combat_width = 2
+    }
+    light_armor = {
+        combat_width = 2
+    }
+    medium_armor = {
+        combat_width = 2
+    }
+    heavy_armor = {
+        combat_width = 2
+    }
+    amphibious_armor = {
+        combat_width = 2
+    }
+    
+    rewards = {
+        random_breakthrough = {
+            category_tanks = {
+                breakthrough = 0.25
+                defense = 0.25
+            }
+        }
+        
+        flexible_defence = {
+            category_tanks = {
+                soft_attack = 0.15
+                hard_attack = 0.15
+            }
+        }
+
+        regimental_support = {
+            # category_self_propelled_anti_air_regimental_support = {
+            #     air_attack = 0.5
+            # }
+            # category_tank_destroyer_regimental_support = {
+            #     hard_attack = 0.5
+            # }
+            super_heavy_armor = {
+                soft_attack = 0.25
+                hard_attack = 0.25
+            }
+        }
+
+        rugged = {
+            light_armor = {
+                hills = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+                forest = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+                jungle = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+
+            }
+            medium_armor = {
+                hills = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+                forest = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+                jungle = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+            }
+            heavy_armor = {
+                hills = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+                forest = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+                jungle = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+            }
+            amphibious_armor = {
+                hills = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+                forest = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+                jungle = {
+                    attack = 0.15
+                    defense = 0.15
+                }
+            }
+        }
+
+        proper_signals = {
+            category_tanks = {
+                max_organisation = 20
+            }
+        }
+
+        
+    }
+}
