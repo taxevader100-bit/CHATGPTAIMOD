@@ -85,7 +85,7 @@ Outside references for army strength are HORST (`3516496049`), TFB (`2559317737`
 
 - GitHub: https://github.com/taxevader100-bit/CHATGPTAIMOD. The paths below are on the owner's PC. Anyone else clones the repository and uses their own mod folder.
 - Repository: `AppData/Local/Temp/CHATGPTAIMOD`. It is in a Temp folder, so **push often** or move it.
-- Branches: `italy-rework` is the working branch and `main` follows it. Push only when the owner asks.
+- Branches: work on `main` and push only to `main`, unless the owner says otherwise. `italy-rework` is no longer updated. Push only when the owner asks.
 - Local mod: `Documents/Paradox Interactive/Hearts of Iron IV/mod/chatgptaiclubmod`. Copy only changed files, after checking that the owner has not edited them there.
 - The owner tests in the game. Map or history changes need a new campaign, and every player needs the same version.
 - Other people push too, sometimes straight to `main`. Fetch before every push and merge their work. Never force push. Merge large branches in a separate git worktree.
