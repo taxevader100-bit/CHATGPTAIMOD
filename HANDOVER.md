@@ -74,8 +74,8 @@ This mod is not vanilla. From `common/defines/gpt_defines.lua`:
 | Czechoslovakia / Slovakia | 11 | 12 (27 at most) |
 | Spain | 30 | 14 |
 | Australia (most focuses take half the usual time) | 20 | 22 |
-| Canada (14 on the London route) | 16 | 21 |
-| Croatia (about 19 and 23 while still in Istria) | 25 | 25 |
+| Canada (23 on the London route) | 25 | 32 |
+| Croatia (about 14 and 17 while still in Istria) | 19 | 19 |
 | Soviet Union | 34 | 72 |
 | Germany | 58 | 46 |
 
@@ -100,8 +100,8 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 | USA (209 focuses) | Done. Army, navy and air have no forks, at the owner's request. Do not add timed attack bonuses again |
 | Italy (190), Japan (199) | Done. Forks for army, navy, air, economy and strategy |
 | Britain (55) | The original tree |
-| Croatia (127) | Done. Starts in Istria (852, all factories) and Zara (163), which return to Italy when Yugoslavia falls (`CRO_give_back_the_coast`). The economic tree can be finished there. Buildings, slots, ore and people then move home (`CRO_island_goes_home`), so any focus that builds in 852 must add its slots to `CRO_island_slots`. No fleet and no naval focuses, although it now has a coast. Some ids still say `island` or `lindos` |
-| Canada (71) | Done. Medium or heavy tanks, volunteers or conscription, London or Washington. Factories were cut by a third on 22 December at the owner's request |
+| Croatia (127) | Done. Starts in Istria (852, all factories) and Zara (163), which return to Italy when Yugoslavia falls (`CRO_give_back_the_coast`). The economic tree can be finished there. Buildings, slots, ore and people then move home (`CRO_island_goes_home`), so any focus that builds in 852 must add its slots to `CRO_island_slots`. No fleet and no naval focuses, although it now has a coast. Some ids still say `island` or `lindos`. Focus factories were cut by a quarter on 23 December at the owner's request |
+| Canada (71) | Done. Medium or heavy tanks, volunteers or conscription, London or Washington. Factories were cut by a third on 22 December and raised by a quarter twice on 23 December, all at the owner's request |
 | Australia (151) | By deviouslittleman. Called the Australasian Confederation. Owns New Zealand's land, so **`NZL` does not exist at the start**: do not give it land, units or wars. Each conscription focus unlocks the next law |
 | Brazil (81) | Starts as a USA colony, like Mexico and the Philippines. That level sends no factories to the USA and cannot be lowered |
 | Mexico (279) | By deviouslittleman, from Kaiserreich. Starts as a USA colony. New files end in `_MEX_tree_gpt`. No civil war. Balance not reviewed yet |
