@@ -28,6 +28,35 @@ gpt_no_asia_setup = {
 			}
 		}
 	}
+	if = {
+		limit = { country_exists = BRA }
+		SWE = {
+			annex_country = {
+				target = BRA
+				transfer_troops = no
+			}
+		}
+	}
+	if = {
+		limit = { country_exists = SIA }
+		SWE = {
+			annex_country = {
+				target = SIA
+				transfer_troops = no
+			}
+			# Germany keeps the rubber rights Siam gives it in a normal game.
+			give_resource_rights = { receiver = GER state = 724 }
+		}
+	}
+	if = {
+		limit = { country_exists = PHI }
+		SWE = {
+			annex_country = {
+				target = PHI
+				transfer_troops = no
+			}
+		}
+	}
 	every_state = {
 		limit = {
 			is_owned_by = SWE
@@ -35,6 +64,9 @@ gpt_no_asia_setup = {
 				is_core_of = JAP
 				is_core_of = CHI
 				is_core_of = MIN
+				is_core_of = BRA
+				is_core_of = SIA
+				is_core_of = PHI
 			}
 		}
 		tz_remove_state_industry = yes
