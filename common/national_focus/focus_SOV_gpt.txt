@@ -371,7 +371,7 @@ focus_tree = {
 		completion_reward = {
 			# Moscow - Rostov on Don
 			build_railway = {
-				path = { 9330 3356 6279 6230 6398 6341 413 3527 11475 11412 6591 3540 3519 11459 11450 11434 9417 }
+				path = { 9330 3356 6279 6230 6398 6341 413 3527 11475 11412 6591 3540 3519 11459 11450 11434 3903 9417 }
 			}
 			# Stalingrad-Rostov on Don
 			build_railway = {
@@ -913,7 +913,7 @@ focus_tree = {
 						}
 						# Moscow - Voronezh
 						build_railway = {
-							path = { 6380 10789 6414 9348 9282 11268 9330 3356 6279 6230 6398 6341 413 3527 }
+							path = { 6380 9844 6414 9348 9282 11268 9330 3356 6279 6230 6398 6341 413 3527 }
 						}
 					}
 				}
@@ -931,7 +931,7 @@ focus_tree = {
 					}
 					# Moscow - Tula
 					build_railway = {
-						path = { 6380 10789 6414 9348 6290 6396 6262 }
+						path = { 6380 9844 6414 9348 6290 6396 6262 }
 					}
 				}
 			}
@@ -5054,11 +5054,10 @@ focus_tree = {
 			hidden_effect = {
 				add_dynamic_modifier = { modifier = SOV_revolutionary_vanguard_dynamic_modifier }
 			}
-			add_research_slot = 1
 			set_variable = { SOV_vanguard_production_speed_buildings_factor = -0.75 tooltip = production_speed_buildings_factor_tt }
-			set_variable = { SOV_vanguard_research_speed_factor = 0.50 tooltip = research_speed_factor_tt }
-			set_variable = { SOV_vanguard_special_project_speed_factor = 0.50 tooltip = special_project_speed_factor_tt }
-			add_breakthrough_points = { specialization = all value = 5 }
+			set_variable = { SOV_vanguard_research_speed_factor = 0.10 tooltip = research_speed_factor_tt }
+			set_variable = { SOV_vanguard_special_project_speed_factor = 0.10 tooltip = special_project_speed_factor_tt }
+			add_breakthrough_points = { specialization = all value = 1 }
 			hidden_effect = {
 				country_event = {
 					id = NSB_soviet_paranoia_system_events.01
@@ -5297,9 +5296,9 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			remove_dynamic_modifier = { modifier = SOV_factionalism_modifier }
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_war_support_factor = 0.05 tooltip = war_support_factor_tt }
-			add_to_variable = { SOV_vanguard_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
-			add_to_variable = { SOV_vanguard_experience_gain_army_factor = 0.10 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { SOV_vanguard_war_support_factor = 0.02 tooltip = war_support_factor_tt }
+			add_to_variable = { SOV_vanguard_breakthrough_factor = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { SOV_vanguard_experience_gain_army_factor = 0.05 tooltip = experience_gain_army_factor_tt }
 		}
 	}
 
@@ -5316,7 +5315,7 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_planning_speed = 1.0 tooltip = planning_speed_factor_tt }
+			add_to_variable = { SOV_vanguard_planning_speed = 0.20 tooltip = planning_speed_factor_tt }
 		}
 	}
 
@@ -5333,8 +5332,8 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_political_power_factor = 0.05 tooltip = political_power_factor_tt }
-			add_to_variable = { SOV_vanguard_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { SOV_vanguard_political_power_factor = 0.02 tooltip = political_power_factor_tt }
+			add_to_variable = { SOV_vanguard_industrial_capacity_factory = 0.02 tooltip = industrial_capacity_factory_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_timed_idea = {
 				idea = SOV_workers_government_idea
@@ -5358,8 +5357,8 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_army_org_regain = 0.10 tooltip = army_org_regain_tt }
-			add_to_variable = { SOV_vanguard_army_morale_factor = 0.05 tooltip = army_morale_factor_tt }
+			add_to_variable = { SOV_vanguard_army_org_regain = 0.04 tooltip = army_org_regain_tt }
+			add_to_variable = { SOV_vanguard_army_morale_factor = 0.02 tooltip = army_morale_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
 			add_to_variable = { SOV_the_red_army_mobilization_speed = 0.10 tooltip = mobilization_speed_tt }
@@ -5380,8 +5379,8 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
-			add_to_variable = { SOV_vanguard_max_planning_factor = 0.10 tooltip = max_planning_factor_tt }
+			add_to_variable = { SOV_vanguard_army_attack_factor = 0.02 tooltip = army_attack_factor_tt }
+			add_to_variable = { SOV_vanguard_max_planning_factor = 0.05 tooltip = max_planning_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			random_owned_controlled_state = {
 				limit = {
@@ -5401,9 +5400,9 @@ focus_tree = {
 			army_experience = 50
 			add_field_marshal_role = {
 				character = SOV_lev_trotsky
-				traits = { media_personality organisational_leader ranger panzer_leader organizer trickster }
+				traits = { media_personality organisational_leader organizer }
 				skill = 4
-				attack_skill = 7
+				attack_skill = 4
 				defense_skill = 2
 				planning_skill = 4
 				logistics_skill = 4
@@ -5424,8 +5423,8 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_army_armor_attack_factor = 0.075 tooltip = army_armor_attack_factor_tt }
-			add_to_variable = { SOV_vanguard_army_armor_speed_factor = 0.05 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { SOV_vanguard_army_armor_attack_factor = 0.03 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { SOV_vanguard_army_armor_speed_factor = 0.02 tooltip = army_armor_speed_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus = {
 				name = SOV_reigniting_the_revolutionary_spirit
@@ -5449,7 +5448,7 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_supply_consumption_factor = -0.05 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { SOV_vanguard_supply_consumption_factor = -0.02 tooltip = supply_consumption_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_popularity = {
 				ideology = communism
@@ -5505,7 +5504,7 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { SOV_vanguard_industrial_capacity_factory = 0.02 tooltip = industrial_capacity_factory_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus = {
 				name = SOV_strengthen_heavy_industry
@@ -5578,8 +5577,8 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
-			add_to_variable = { SOV_vanguard_land_doctrine_cost_factor = -0.10 tooltip = land_doctrine_cost_factor_tt }
+			add_to_variable = { SOV_vanguard_breakthrough_factor = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { SOV_vanguard_land_doctrine_cost_factor = -0.05 tooltip = land_doctrine_cost_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			army_experience = 50
 			add_war_support = 0.05
@@ -5599,15 +5598,15 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_supply_consumption_factor = -0.05 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { SOV_vanguard_supply_consumption_factor = -0.02 tooltip = supply_consumption_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			if = {
 				limit = { MON = { exists = yes } }
 				330 = {
-					add_extra_state_shared_building_slots = 6
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = arms_factory
-						level = 6
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -5640,9 +5639,9 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_send_volunteer_size = 4 tooltip = send_volunteer_size_tt }
-			add_to_variable = { SOV_vanguard_planning_speed = 0.10 tooltip = planning_speed_factor_tt }
-			add_to_variable = { SOV_vanguard_army_armor_attack_factor = 0.05 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { SOV_vanguard_send_volunteer_size = 2 tooltip = send_volunteer_size_tt }
+			add_to_variable = { SOV_vanguard_planning_speed = 0.05 tooltip = planning_speed_factor_tt }
+			add_to_variable = { SOV_vanguard_army_armor_attack_factor = 0.02 tooltip = army_armor_attack_factor_tt }
 		}
 	}
 
@@ -5659,8 +5658,8 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_political_power_factor = 0.10 tooltip = political_power_factor_tt }
-			add_to_variable = { SOV_vanguard_war_support_factor = 0.05 tooltip = war_support_factor_tt }
+			add_to_variable = { SOV_vanguard_political_power_factor = 0.05 tooltip = political_power_factor_tt }
+			add_to_variable = { SOV_vanguard_war_support_factor = 0.02 tooltip = war_support_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			every_country = {
 				limit = { is_subject_of = ROOT }
@@ -5687,9 +5686,9 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_revolutionary_vanguard_ns_intro
-			add_to_variable = { SOV_vanguard_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
-			add_to_variable = { SOV_vanguard_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
-			add_to_variable = { SOV_vanguard_army_org_regain = 0.05 tooltip = army_org_regain_tt }
+			add_to_variable = { SOV_vanguard_army_attack_factor = 0.02 tooltip = army_attack_factor_tt }
+			add_to_variable = { SOV_vanguard_breakthrough_factor = 0.02 tooltip = breakthrough_factor_tt }
+			add_to_variable = { SOV_vanguard_army_org_regain = 0.02 tooltip = army_org_regain_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			army_experience = 100
 		}
@@ -6130,9 +6129,9 @@ focus_tree = {
 				MON = {
 					add_ideas = MON_bukharin_development_aid
 					capital_scope = {
-						add_extra_state_shared_building_slots = 10
-						add_building_construction = { type = industrial_complex level = 5 instant_build = yes }
-						add_building_construction = { type = arms_factory level = 5 instant_build = yes }
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 					}
 				}
 			}
@@ -6270,11 +6269,11 @@ focus_tree = {
 			SOV_paranoia_medium_decrease_effect = yes
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_political_advisor_cost_factor = -0.25 tooltip = political_advisor_cost_factor_tt }
+			add_to_variable = { SOV_nep_political_advisor_cost_factor = -0.10 tooltip = political_advisor_cost_factor_tt }
 			hidden_effect = {
 				if = {
 					limit = { has_dynamic_modifier = { modifier = SOV_factionalism_modifier } }
-					add_to_variable = { SOV_factionalism_political_advisor_cost_factor = -0.25 }
+					add_to_variable = { SOV_factionalism_political_advisor_cost_factor = -0.10 }
 				}
 			}
 		}
@@ -6362,9 +6361,9 @@ focus_tree = {
 			hidden_effect = {
 				add_dynamic_modifier = { modifier = SOV_new_economic_policy_dynamic_modifier }
 			}
-			add_to_variable = { SOV_nep_stability_factor = 0.05 tooltip = stability_factor_tt }
-			add_to_variable = { SOV_nep_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { SOV_nep_production_factory_max_efficiency_factor = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { SOV_nep_stability_factor = 0.02 tooltip = stability_factor_tt }
+			add_to_variable = { SOV_nep_consumer_goods_factor = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { SOV_nep_production_factory_max_efficiency_factor = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
 		}
 	}
 
@@ -6401,9 +6400,9 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { SOV_nep_stability_factor = 0.05 tooltip = stability_factor_tt }
-			add_to_variable = { SOV_nep_local_resources_factor = 0.50 tooltip = local_resources_factor_tt }
+			add_to_variable = { SOV_nep_consumer_goods_factor = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { SOV_nep_stability_factor = 0.02 tooltip = stability_factor_tt }
+			add_to_variable = { SOV_nep_local_resources_factor = 0.10 tooltip = local_resources_factor_tt }
 		}
 	}
 
@@ -6420,8 +6419,8 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_political_power_factor = 0.10 tooltip = political_power_factor_tt }
-			add_to_variable = { SOV_nep_party_popularity_stability_factor = 0.10 tooltip = party_popularity_stability_factor_tt }
+			add_to_variable = { SOV_nep_political_power_factor = 0.05 tooltip = political_power_factor_tt }
+			add_to_variable = { SOV_nep_party_popularity_stability_factor = 0.05 tooltip = party_popularity_stability_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = SOV_administrative_reforms_idea
 		}
@@ -6440,9 +6439,9 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_production_factory_max_efficiency_factor = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
-			add_to_variable = { SOV_nep_line_change_production_efficiency_factor = 0.10 tooltip = line_change_production_efficiency_factor_tt }
-			add_to_variable = { SOV_nep_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { SOV_nep_production_factory_max_efficiency_factor = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { SOV_nep_line_change_production_efficiency_factor = 0.05 tooltip = line_change_production_efficiency_factor_tt }
+			add_to_variable = { SOV_nep_industrial_capacity_factory = 0.02 tooltip = industrial_capacity_factory_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			random_owned_controlled_state = {
 				limit = {
@@ -6487,7 +6486,7 @@ focus_tree = {
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_research_speed_factor = 0.05 tooltip = research_speed_factor_tt }
+			add_to_variable = { SOV_nep_research_speed_factor = 0.02 tooltip = research_speed_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus = {
 				name = SOV_a_new_theory_of_revolution
@@ -6512,8 +6511,8 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_global_building_slots_factor = 1.0 tooltip = global_building_slots_factor_tt }
-			add_to_variable = { SOV_nep_production_speed_buildings_factor = 0.25 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { SOV_nep_global_building_slots_factor = 0.05 tooltip = global_building_slots_factor_tt }
+			add_to_variable = { SOV_nep_production_speed_buildings_factor = 0.05 tooltip = production_speed_buildings_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = SOV_local_organizations_idea
 		}
@@ -6532,9 +6531,9 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { SOV_nep_industrial_capacity_dockyard = 0.05 tooltip = industrial_capacity_dockyard_tt }
-			add_to_variable = { SOV_nep_production_lack_of_resource_penalty_factor = -0.10 tooltip = production_lack_of_resource_penalty_factor_tt }
+			add_to_variable = { SOV_nep_industrial_capacity_factory = 0.02 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { SOV_nep_industrial_capacity_dockyard = 0.02 tooltip = industrial_capacity_dockyard_tt }
+			add_to_variable = { SOV_nep_production_lack_of_resource_penalty_factor = -0.05 tooltip = production_lack_of_resource_penalty_factor_tt }
 		}
 	}
 
@@ -6551,7 +6550,7 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_production_factory_efficiency_gain_factor = 0.10 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { SOV_nep_production_factory_efficiency_gain_factor = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			398 = {
 				if = {
@@ -6591,8 +6590,8 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_production_factory_max_efficiency_factor = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
-			add_to_variable = { SOV_nep_line_change_production_efficiency_factor = 0.10 tooltip = line_change_production_efficiency_factor_tt }
+			add_to_variable = { SOV_nep_production_factory_max_efficiency_factor = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { SOV_nep_line_change_production_efficiency_factor = 0.05 tooltip = line_change_production_efficiency_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			if = {
 				limit = {
@@ -6626,9 +6625,9 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_industry_repair_factor = 0.15 tooltip = industry_repair_factor_tt }
-			add_to_variable = { SOV_nep_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
-			add_to_variable = { SOV_nep_production_speed_buildings_factor = 0.25 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { SOV_nep_industry_repair_factor = 0.05 tooltip = industry_repair_factor_tt }
+			add_to_variable = { SOV_nep_consumer_goods_factor = -0.02 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { SOV_nep_production_speed_buildings_factor = 0.05 tooltip = production_speed_buildings_factor_tt }
 		}
 	}
 
@@ -6645,14 +6644,14 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_local_resources_factor = 0.10 tooltip = local_resources_factor_tt }
-			add_to_variable = { SOV_nep_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { SOV_nep_local_resources_factor = 0.05 tooltip = local_resources_factor_tt }
+			add_to_variable = { SOV_nep_industrial_capacity_factory = 0.02 tooltip = industrial_capacity_factory_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
-			add_resource = { type = steel amount = 500 state = 573 }
-			add_resource = { type = tungsten amount = 500 state = 573 }
-			add_resource = { type = aluminium amount = 500 state = 573 }
-			add_resource = { type = oil amount = 500 state = 573 }
-			add_resource = { type = rubber amount = 500 state = 573 }
+			add_resource = { type = steel amount = 20 state = 573 }
+			add_resource = { type = tungsten amount = 20 state = 573 }
+			add_resource = { type = aluminium amount = 20 state = 573 }
+			add_resource = { type = oil amount = 20 state = 573 }
+			add_resource = { type = rubber amount = 20 state = 573 }
 		}
 	}
 
@@ -6673,9 +6672,9 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_research_speed_factor = 0.05 tooltip = research_speed_factor_tt }
-			add_to_variable = { SOV_nep_production_factory_max_efficiency_factor = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
-			add_to_variable = { SOV_nep_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { SOV_nep_research_speed_factor = 0.02 tooltip = research_speed_factor_tt }
+			add_to_variable = { SOV_nep_production_factory_max_efficiency_factor = 0.02 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { SOV_nep_industrial_capacity_factory = 0.02 tooltip = industrial_capacity_factory_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_stability = 0.10
 			add_tech_bonus = {
@@ -6706,8 +6705,8 @@ focus_tree = {
 
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_nep_ns_intro
-			add_to_variable = { SOV_nep_stability_factor = 0.05 tooltip = stability_factor_tt }
-			add_to_variable = { SOV_nep_global_building_slots_factor = 0.10 tooltip = global_building_slots_factor_tt }
+			add_to_variable = { SOV_nep_stability_factor = 0.02 tooltip = stability_factor_tt }
+			add_to_variable = { SOV_nep_global_building_slots_factor = 0.05 tooltip = global_building_slots_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = SOV_enemies_of_the_people_idea
 		}

@@ -781,10 +781,10 @@ focus_tree = {
 		available = {
 			OR = {
 				ENG = {
-	  				controls_state = 1021 #Singapore
+	  				controls_state = 336 #Singapore
 	  				is_in_faction_with = AST
 				}
-				AST = { controls_state = 1021 } #Singapore
+				AST = { controls_state = 336 } #Singapore
 			}
 		}
 
@@ -818,7 +818,7 @@ focus_tree = {
 			IF = {
 				limit = {
 					ENG = {
-						controls_state = 1021 #Singapore 
+						controls_state = 336 #Singapore 
 					}
 				}
 				ENG = {
@@ -2263,8 +2263,6 @@ focus_tree = {
 
 		available = {
 
-			has_global_flag = LoN_disbanded_flag
-
 			737 = { #Bismarck
 				is_owned_by = ROOT
 				is_controlled_by = ROOT
@@ -2350,7 +2348,7 @@ focus_tree = {
 		available = {
 
 			ENG = {
-  				controls_state = 1021 #Singapore
+  				controls_state = 336 #Singapore
 			}
 
 			is_in_faction_with = ENG
@@ -2366,7 +2364,6 @@ focus_tree = {
 			ENG = { country_event = { id = AST_diplomatic_events.4 days = 7  random_days = 3 } }
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
-				1021 = { transfer_state_to = AST } #Singapore
 				711 = { transfer_state_to = AST } #Christmas Island
 				712 = { transfer_state_to = AST } #Cocos Islands
 			}
@@ -3541,12 +3538,18 @@ focus_tree = {
 
 			IF = {
 				limit = {
-					controls_state = 520 #Northern Territory
-					controls_state = 674 #Central Australia
 					controls_state = 519 #South Australia
+					controls_state = 871 #South West Australia
+					controls_state = 522 #Western Australia
+					controls_state = 870 #North West Australia
+					controls_state = 520 #Northern Territory
 				}
-				build_railway = { #straight down the middle thorugh Alice Springs 
-					path = { 8165 7623 12992 2223 10979 12915 1478 1454 }
+				# Central Australia (674) is impassable and cannot hold rail, so close the gaps in the western line
+				build_railway = {
+					path = { 10949 7608 }
+				}
+				build_railway = {
+					path = { 12993 2201 10958 10937 12311 1454 }
 				}
 
 			}
@@ -5606,16 +5609,16 @@ focus = {
 		completion_reward = {
 			IF = {
 				limit = {
-					controls_state = 674 #Central Australia
 					controls_state = 519 #South Australia
 				}
+				# Central Australia (674) is impassable, so the hub sits at the nearest railhead
 				build_railway = { 
-					path = { 2223 12992 7623 8165 10927 8186 }
+					path = { 8165 10927 8186 }
 				}
-				674 = {
+				519 = {
 					add_building_construction = {
 						type = supply_node
-						province = 2223
+						province = 8165
 						level = 1
 						instant_build = yes
 					}
