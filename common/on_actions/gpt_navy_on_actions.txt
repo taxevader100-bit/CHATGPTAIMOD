@@ -1,0 +1,59 @@
+on_actions = {
+	# ROOT owns the ship that was sunk
+	on_pride_of_the_fleet_sunk = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { has_country_flag = gpt_navy_pride_lost }
+				}
+				set_country_flag = gpt_navy_pride_lost
+				country_event = { id = gpt_navy.1 days = 1 }
+			}
+		}
+	}
+	# THIS is the admiral, FROM the country
+	on_navy_leader_won_combat = {
+		effect = {
+			FROM = {
+				if = {
+					limit = {
+						is_ai = no
+						NOT = { has_country_flag = gpt_navy_first_win }
+					}
+					set_country_flag = gpt_navy_first_win
+					country_event = { id = gpt_navy.2 days = 2 }
+				}
+			}
+		}
+	}
+	on_navy_leader_lost_combat = {
+		effect = {
+			FROM = {
+				if = {
+					limit = {
+						is_ai = no
+						NOT = { has_country_flag = gpt_navy_first_loss }
+					}
+					set_country_flag = gpt_navy_first_loss
+					country_event = { id = gpt_navy.3 days = 2 }
+				}
+			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					has_navy_size = { size > 9 }
+					NOT = { has_country_flag = gpt_navy_quiet }
+				}
+				random = {
+					chance = 25
+					gpt_navy_story = yes
+				}
+			}
+		}
+	}
+}

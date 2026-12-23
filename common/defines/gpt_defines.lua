@@ -378,6 +378,7 @@ NDefines.NAir.ESCORT_FACTOR = 2 -- (2 -> 3) to make sure that escorted planes ar
 
 NDefines.NAir.DISRUPTION_DEFENCE_SPEED_FACTOR = 75
 NDefines.NAir.AIR_WING_MAX_STATS_SPEED = 25000
+NDefines.NAir.AIR_WING_MAX_STATS_BOMBING = 200 -- (100) a fourth bomb bay on a strategic bomber was wasted
 
 
 -- Fuel Changes -- Reduced across the board -------------------------------------------------------------
@@ -469,7 +470,7 @@ NDefines.NMilitary.REINFORCE_CHANCE = 0.08 -- To make larger divisions more attr
 NDefines.NMilitary.MAX_DIVISION_SUPPORT_HEIGHT = 8 -- Number of support companies allowed per division
 NDefines.NProduction.BASE_FACTORY_SPEED = 5 -- (4 unpowered / 5 powered in vanilla)
 NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 4.5 -- (4.5)
-NDefines.NProduction.BASE_FACTORY_SPEED_NAV = 3.5
+NDefines.NProduction.BASE_FACTORY_SPEED_NAV = 1.75
 
 -- Disable coal/energy consumption across all factories and production lines.
 NDefines.NProduction.RESOURCE_TO_ENERGY_COEFFICIENT = 1
@@ -480,7 +481,7 @@ NDefines.NProduction.ENERGY_COST_CAP = 0.0
 NDefines.NProduction.ENERGY_SCALE_PER_TRADE_FACTORY_EXPORT = 0.0
 NDefines.NProduction.POWERED_FACTORY_SPEED = 5
 NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = 4.5
-NDefines.NProduction.POWERED_FACTORY_SPEED_NAV = 3.5
+NDefines.NProduction.POWERED_FACTORY_SPEED_NAV = 1.75
 NDefines.NAI.NUM_FACTORIES_IN_STATE_TO_WANT_ENERGY_REDUCTION = 99999
 NDefines.NAI.MIN_FACTORIES_TO_WANT_TO_IMPORT = {
 	0, -- oil
@@ -1075,7 +1076,7 @@ NDefines.NNavy.AA_EFFICIENCY_PENALTY_ON_MINIMUM_POSITIONING = 0.8
 NDefines.NNavy.ANTI_AIR_MULT_ON_INCOMING_AIR_DAMAGE = 0.03
 NDefines.NNavy.ANTI_AIR_POW_ON_INCOMING_AIR_DAMAGE = 0.58
 NDefines.NNavy.ANTI_AIR_TARGETING = 0.4
-NDefines.NNavy.BASE_CARRIER_SORTIE_EFFICIENCY = 0.2
+NDefines.NNavy.BASE_CARRIER_SORTIE_EFFICIENCY = 0.35
 NDefines.NNavy.BASE_ESCAPE_SPEED = 0.06
 NDefines.NNavy.BASE_GUN_COOLDOWNS = { 3.0, 6.0, 2.0, }
 NDefines.NNavy.BASE_JOIN_COMBAT_HOURS = 24

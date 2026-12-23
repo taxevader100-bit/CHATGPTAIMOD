@@ -1,0 +1,30 @@
+# Tells one story from the fleet. Each country hears each story once.
+gpt_navy_story = {
+	set_country_flag = { flag = gpt_navy_quiet value = 1 days = 180 }
+	random_list = {
+		10 = {
+			modifier = {
+				factor = 0
+				has_country_flag = gpt_navy_story_4
+			}
+			set_country_flag = gpt_navy_story_4
+			country_event = { id = gpt_navy.4 days = 3 random_days = 20 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				has_country_flag = gpt_navy_story_5
+			}
+			set_country_flag = gpt_navy_story_5
+			country_event = { id = gpt_navy.5 days = 3 random_days = 20 }
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				has_country_flag = gpt_navy_story_6
+			}
+			set_country_flag = gpt_navy_story_6
+			country_event = { id = gpt_navy.6 days = 3 random_days = 20 }
+		}
+	}
+}

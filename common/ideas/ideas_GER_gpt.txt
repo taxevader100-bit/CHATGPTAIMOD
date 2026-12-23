@@ -349,6 +349,49 @@ ideas = {
 			}
 	}
 		
+	GER_endsieg_fortress_idea = {
+		allowed = { always = no }
+		allowed_civil_war = { always = yes }
+		removal_cost = -1
+		picture = generic_fortification_engineer_western_european_2d
+		modifier = {
+			no_supply_grace = 120
+			out_of_supply_factor = -0.15
+		}
+	}
+	GER_endsieg_fire_brigade_idea = {
+		allowed = { always = no }
+		allowed_civil_war = { always = yes }
+		removal_cost = -1
+		picture = generic_armor
+		modifier = {
+			army_armor_speed_factor = 0.10
+			army_org_regain = 0.10
+			land_reinforce_rate = 0.05
+		}
+	}
+	GER_endsieg_redoubt_idea = {
+		allowed = { always = no }
+		allowed_civil_war = { always = yes }
+		removal_cost = -1
+		picture = generic_mountain_warfare
+		modifier = {
+			modifier_army_sub_unit_mountaineers_attack_factor = 0.10
+			modifier_army_sub_unit_mountaineers_defence_factor = 0.15
+		}
+	}
+	GER_endsieg_peoples_fighter_idea = {
+		allowed = { always = no }
+		allowed_civil_war = { always = yes }
+		removal_cost = -1
+		picture = generic_fighter_production_diverted
+		modifier = {
+			air_accidents_factor = 0.25
+		}
+		equipment_bonus = {
+			small_plane_airframe = { build_cost_ic = -0.20 instant = yes }
+		}
+	}
 	GER_Endsieg_1 = {
 			allowed = {
 				always = no
@@ -360,7 +403,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_production_bonus
+			picture = generic_fascist_workers
 
 			modifier = {
 			production_factory_start_efficiency_factor = 0.3
@@ -379,7 +422,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_production_bonus
+			picture = generic_fortify_the_borders
 
 			modifier = {
 			conscription = 0.01

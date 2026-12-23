@@ -1894,10 +1894,6 @@ focus_tree = {
 				}
 
 			}
-			ELSE = {
-				custom_effect_tooltip = available_designer
-				show_ideas_tooltip = HUN_danuvia_inf
-			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -2343,16 +2339,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
-		cost = 1
+		cost = 10
 
 		ai_will_do = {
 			factor = 2
 		}
 
 		available = {
-			any_controlled_state = {
-				is_coastal = yes
-			}
 		}
 
 		bypass = {
@@ -2364,51 +2357,16 @@ focus_tree = {
 		available_if_capitulated = no
 
 		completion_reward = {
-
-			IF = {
-				limit = {
-					NOT = {
-						any_controlled_state = {
-							is_coastal = yes
-						}
-					}
-				}
-				custom_effect_tooltip = wuw_HUN_enlarge_the_ganz_danubius_division_tt
-			}
-			ELSE = {
-				random_controlled_state = {
-					limit = {
-						is_coastal = yes
-					}
-					add_extra_state_shared_building_slots = 3
-					add_building_construction = {
-						type = dockyard
-						level = 3
-						instant_build = yes
-					}
+			random_owned_controlled_state = {
+				prioritize = { 43 155 154 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
 				}
 			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			IF = {
-				limit = {
-					has_dlc = "Arms Against Tyranny"
-				}
-
-				custom_effect_tooltip = available_mio_tt
-				show_mio_tooltip = HUN_ganz_danubius_organization
-
-				mio:HUN_ganz_danubius_organization = {
-					add_mio_size = 3
-				}
-
-			}
-			ELSE = {
-				custom_effect_tooltip = available_designer
-				show_ideas_tooltip = HUN_ganz_danubius
-			}
-
 		}
 	}
 
@@ -2455,11 +2413,11 @@ focus_tree = {
 	focus = {
 		id = wuw_HUN_reinstate_the_navy
 		icon = GFX_goal_generic_build_navy
-		prerequisite = { focus = wuw_HUN_secret_rearmament }
+		prerequisite = { focus = wuw_HUN_sailing_the_danube }
 		#mutually_exclusive = { focus = wuw_HUN_avoid_interventionalist_destablilization }
-		x = 9
+		x = 0
 		y = 1
-		relative_position_id = wuw_HUN_secret_rearmament
+		relative_position_id = wuw_HUN_sailing_the_danube
 
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_INDUSTRY }
 
@@ -2470,11 +2428,6 @@ focus_tree = {
 		}
 
 		available = {
-			any_state = {
-				is_controlled_by = ROOT
-				is_coastal = yes
-			}
-			
 		}
 
 		bypass = {
@@ -2486,35 +2439,13 @@ focus_tree = {
 		available_if_capitulated = no
 
 		completion_reward = {
-
-			navy_experience = 15
 			add_ideas = HUN_naval_warfare
-
-				custom_effect_tooltip = available_mio_tt
-				show_mio_tooltip = HUN_obudai_hajogyar_organization
-
-				mio:HUN_obudai_hajogyar_organization = {
-					add_mio_size = 3
-				}
-
-			
-			
-
 			custom_effect_tooltip = generic_skip_one_line_tt
-
 			IF = {
-				limit = {
-					NOT = {
-						OR = {
-							has_government = communism
-							has_government = fascism
-						}
-					}
-				}
+				limit = { NOT = { OR = { has_government = communism has_government = fascism } } }
 				custom_effect_tooltip = available_chief_of_navy
 				show_ideas_tooltip = HUN_miklos_horthy
 			}
-
 		}
 	}
 
@@ -2529,7 +2460,7 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_INDUSTRY }
 
-		cost = 5
+		cost = 10
 
 		ai_will_do = {
 			factor = 5
@@ -2547,18 +2478,19 @@ focus_tree = {
 		available_if_capitulated = no
 
 		completion_reward = {
-
-			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 50
-				producer = HUN
+			random_owned_controlled_state = {
+				prioritize = { 43 155 154 }
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
 			}
-
 			custom_effect_tooltip = generic_skip_one_line_tt
-
 			custom_effect_tooltip = available_chief_of_navy
 			show_ideas_tooltip = HUN_kalman_hardy
-
 		}
 	}
 
@@ -3366,10 +3298,6 @@ focus_tree = {
 				}
 
 			}
-			ELSE = {
-				custom_effect_tooltip = available_designer
-				show_ideas_tooltip = mavag_aircraft
-			}
 
 		}
 	}
@@ -3729,10 +3657,6 @@ focus_tree = {
 					add_mio_funds = 1500
 					add_mio_research_bonus = 0.05
 				}
-			}
-			ELSE = {
-				custom_effect_tooltip = available_industrial_concern
-				show_ideas_tooltip = HUN_mwg_raba
 			}
 
 		}
@@ -4340,17 +4264,13 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY_XP }
 
-		cost = 1
+		cost = 10
 
 		ai_will_do = {
 			factor = 10
 		}
 
 		available = {
-			any_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
 		}
 
 		bypass = {
@@ -4361,483 +4281,53 @@ focus_tree = {
 		continue_if_invalid = yes
 		available_if_capitulated = no
 
-		complete_tooltip = {
-			IF = {
-				limit = {
-					NOT = {
-						any_controlled_state = {
-							is_coastal = yes
-						}
-					}
-				}
-				custom_effect_tooltip = wuw_HUN_renew_the_shipping_industry_tt
-			}
-			ELSE = {
-				random_owned_controlled_state = {
-					limit = {
-						has_state_flag = HUN_dockyards_flag
-					}
-					add_extra_state_shared_building_slots = 3
-					add_building_construction = {
-						type = dockyard
-						level = 3
-						instant_build = yes
-					}
-				}
-			}
-		}
 
 		completion_reward = {
-			navy_experience = 50
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
 			IF = {
-				limit = {
-					NOT = {
-						any_controlled_state = {
-							is_coastal = yes
-						}
-					}
-				}
-				custom_effect_tooltip = wuw_HUN_renew_the_shipping_industry_tt
-			}
-			ELSE = {
-				random_owned_controlled_state = {
+				limit = { any_controlled_state = { is_coastal = yes } }
+				random_controlled_state = {
 					prioritize = { 103 }
-					limit = {
-						is_coastal = yes
-						free_building_slots = {
-							building = dockyard
-							size > 2
-							include_locked = yes
-						}
-					}
-					add_extra_state_shared_building_slots = 3
+					limit = { is_coastal = yes }
+					add_extra_state_shared_building_slots = 4
 					add_building_construction = {
 						type = dockyard
-						level = 3
+						level = 4
 						instant_build = yes
 					}
-					set_state_flag = HUN_dockyards_flag
+				}
+			}
+			ELSE = {
+				random_owned_controlled_state = {
+					prioritize = { 43 155 154 }
+					limit = { is_core_of = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
 				}
 			}
 		}
 	}
 
-	focus = {
-		id = wuw_HUN_embrace_navy_traditions
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		prerequisite = { focus = wuw_HUN_reinstate_the_navy }
-		mutually_exclusive = { focus = wuw_HUN_a_reformed_navy }
-		x = -1
-		y = 2
-		relative_position_id = wuw_HUN_reinstate_the_navy
 
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
 
-		cost = 1
 
-		ai_will_do = {
-			factor = 1
-		}
 
-		available = {
 
-		}
 
-		bypass = {
 
-		}
 
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
 
-		completion_reward = {
 
-			navy_experience = 15
 
-			add_doctrine_cost_reduction = {
-				name = wuw_HUN_embrace_navy_traditions
-				cost_reduction = 0.5
-				uses = 2
-				category = naval_doctrine
-			}
 
-		}
-	}
 
-	focus = {
-		id = wuw_HUN_a_reformed_navy
-		icon = GFX_goal_generic_wolf_pack
-		prerequisite = { focus = wuw_HUN_reinstate_the_navy }
-		mutually_exclusive = { focus = wuw_HUN_embrace_navy_traditions }
-		x = 1
-		y = 2
-		relative_position_id = wuw_HUN_reinstate_the_navy
 
-		search_filters = { FOCUS_FILTER_NAVY_XP }
 
-		cost = 1
 
-		ai_will_do = {
-			factor = 1
-		}
 
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-			navy_experience = 15
-			add_doctrine_cost_reduction = {
-				name = wuw_HUN_a_reformed_navy
-				cost_reduction = 0.5
-				uses = 2
-				category = naval_doctrine
-				
-			}
-		}
-	}
-
-	focus = {
-		id = wuw_HUN_invest_in_destroyer_models
-		icon = GFX_focus_generic_destroyer
-		prerequisite = { focus = wuw_HUN_embrace_navy_traditions focus = wuw_HUN_a_reformed_navy }
-		#mutually_exclusive = { focus = wuw_HUN_embrace_navy_traditions }
-		x = -1
-		y = 1
-		relative_position_id = wuw_HUN_a_reformed_navy
-
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
-
-		cost = 1
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-
-			navy_experience = 15
-
-			add_tech_bonus = {
-				name = wuw_HUN_invest_in_destroyer_models
-				bonus = 1
-				uses = 2
-				category = dd_tech
-			}
-
-		}
-	}
-
-	focus = {
-		id = wuw_HUN_cruiser_investments
-		icon = GFX_goal_generic_navy_cruiser
-		prerequisite = { focus = wuw_HUN_invest_in_destroyer_models }
-		#mutually_exclusive = { focus = wuw_HUN_embrace_navy_traditions }
-		x = 0
-		y = 1
-		relative_position_id = wuw_HUN_invest_in_destroyer_models
-
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
-
-		cost = 1
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-
-			navy_experience = 15
-
-			add_tech_bonus = {
-				name = wuw_HUN_cruiser_investments
-				bonus = 1.0
-				uses = 2
-				category = cl_tech
-				category = ca_tech
-			}
-
-		}
-	}
-
-	focus = {
-		id = wuw_HUN_wolfs_of_the_sea
-		icon = GFX_goal_generic_navy_submarine
-		prerequisite = { focus = wuw_HUN_a_reformed_navy }
-		#mutually_exclusive = { focus = wuw_HUN_embrace_navy_traditions }
-		x = 1
-		y = 1
-		relative_position_id = wuw_HUN_a_reformed_navy
-
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
-
-		cost = 1
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-
-			navy_experience = 15
-
-			add_tech_bonus = {
-				name = wuw_HUN_wolfs_of_the_sea
-				bonus = 1
-				uses = 2
-				category = dd_tech
-			}
-
-		}
-	}
-
-	focus = {
-		id = wuw_HUN_bringing_the_air_battle_to_the_seas
-		icon = GFX_goal_generic_navy_carrier
-		prerequisite = { focus = wuw_HUN_wolfs_of_the_sea }
-		#mutually_exclusive = { focus = wuw_HUN_embrace_navy_traditions }
-		x = 0
-		y = 1
-		relative_position_id = wuw_HUN_wolfs_of_the_sea
-
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
-
-		cost = 1
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-
-			navy_experience = 15
-
-			add_tech_bonus = {
-				name = wuw_HUN_bringing_the_air_battle_to_the_seas
-				bonus = 2
-				uses = 1
-				category = cv_tech
-			}
-
-		}
-	}
-
-	focus = {
-		id = wuw_HUN_capital_ship_efforts
-		icon = GFX_goal_generic_navy_battleship
-		prerequisite = { focus = wuw_HUN_embrace_navy_traditions }
-		#mutually_exclusive = { focus = wuw_HUN_embrace_navy_traditions }
-		x = -1
-		y = 1
-		relative_position_id = wuw_HUN_embrace_navy_traditions
-
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
-
-		cost = 1
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-
-			navy_experience = 15
-
-			add_tech_bonus = {
-				name = wuw_HUN_capital_ship_efforts
-				bonus = 1.0
-				uses = 2
-				category = bc_tech
-				category = bb_tech
-			}
-
-		}
-	}
-
-	focus = {
-		id = wuw_HUN_a_new_pride_of_the_fleet
-		icon = GFX_focus_generic_navy_battleship2
-		prerequisite = { focus = wuw_HUN_capital_ship_efforts }
-		#mutually_exclusive = { focus = wuw_HUN_capital_ship_efforts }
-		x = 0
-		y = 1
-		relative_position_id = wuw_HUN_capital_ship_efforts
-
-		cost = 5
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		allow_branch = {
-			has_dlc = "Man the Guns"
-		}
-
-		available = {
-			has_tech = basic_ship_hull_heavy
-			any_state = {
-				is_coastal = yes
-				is_controlled_by = ROOT
-			}
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-			create_equipment_variant = {
-				name = "Viribus Unitis Class"
-				type = ship_hull_heavy_2
-				parent_version = 0
-				allow_without_tech = yes #Makes no difference since focus requires appropriate tech (above), but it improves tooltip
-				modules = {
-					#fixed_ship_battery_slot = ship_heavy_battery_1
-					fixed_ship_battery_slot = ship_heavy_battery_1
-					fixed_ship_anti_air_slot = ship_anti_air_2
-					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-					fixed_ship_radar_slot = empty
-					fixed_ship_engine_slot = heavy_ship_engine_1
-					fixed_ship_secondaries_slot = dp_ship_secondaries
-					#fixed_ship_armor_slot = ship_armor_bb_1
-					#front_1_custom_slot = ship_heavy_battery_1
-					front_1_custom_slot = ship_heavy_battery_1
-					mid_1_custom_slot = dp_ship_secondaries
-					mid_2_custom_slot = ship_torpedo_1
-					rear_1_custom_slot = ship_heavy_battery_1
-				}
-				upgrades = {
-					ship_reliability_upgrade = 2
-					ship_engine_upgrade = 2
-					ship_armor_upgrade = 3
-					ship_gun_upgrade = 3
-				}
-			}
-
-			#Line Production
-			add_equipment_production = {
-				equipment = {
-					type = ship_hull_heavy_2
-					creator = "HUN"
-					version_name = "Viribus Unitis Class"
-				}
-				name = "Viribus Unitis"
-				requested_factories = 2
-				progress = 0.75
-				amount = 1
-			}
-		}
-	}
-
-	focus = {
-		id = wuw_HUN_degauss_ship_hulls
-		icon = GFX_goal_generic_navy_anti_submarine
-		prerequisite = { focus = wuw_HUN_a_new_pride_of_the_fleet focus = wuw_HUN_cruiser_investments focus = wuw_HUN_bringing_the_air_battle_to_the_seas }
-		#mutually_exclusive = { focus = wuw_HUN_a_new_pride_of_the_fleet }
-		x = 2
-		y = 1
-		relative_position_id = wuw_HUN_a_new_pride_of_the_fleet
-
-		search_filters = { FOCUS_FILTER_RESEARCH }
-
-		cost = 1
-
-		ai_will_do = {
-			factor = 1
-		}
-
-		available = {
-
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-			add_ideas = CAN_degauss_ship_hulls
-		}
-	}
 
 
 

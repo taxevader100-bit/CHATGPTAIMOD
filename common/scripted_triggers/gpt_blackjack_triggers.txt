@@ -1,0 +1,16 @@
+gpt_bj_can_build_industrial_complex = {
+	any_owned_state = {
+		is_core_of = PREV
+		is_fully_controlled_by = PREV
+		NOT = { industrial_complex > 14 }
+		NOT = { has_state_category = wasteland }
+	}
+}
+gpt_bj_can_build_arms_factory = {
+	any_owned_state = {
+		is_core_of = PREV
+		is_fully_controlled_by = PREV
+		NOT = { arms_factory > 14 }
+		NOT = { has_state_category = wasteland }
+	}
+}

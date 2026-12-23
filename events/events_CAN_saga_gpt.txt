@@ -1,27 +1,6 @@
 add_namespace = can_saga
 
 country_event = {
-	id = can_saga.1
-	title = can_saga.1.t
-	desc = can_saga.1.d
-	picture = GFX_report_event_canadian_soldiers
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = {
-		name = can_saga.1.a
-		ai_chance = { base = 50 }
-		army_experience = 20
-	}
-
-	option = {
-		name = can_saga.1.b
-		ai_chance = { base = 50 }
-		add_political_power = 40
-	}
-}
-
-country_event = {
 	id = can_saga.2
 	title = can_saga.2.t
 	desc = can_saga.2.d
@@ -54,38 +33,15 @@ country_event = {
 	option = {
 		name = can_saga.3.a
 		ai_chance = { base = 60 }
-		add_manpower = 20000
-		add_political_power = -50
+		add_manpower = 100000
+		add_stability = -0.10
 	}
 
 	option = {
 		name = can_saga.3.b
 		ai_chance = { base = 40 }
+		add_stability = 0.10
 		add_manpower = -20000
-		add_political_power = 50
-	}
-}
-
-country_event = {
-	id = can_saga.4
-	title = can_saga.4.t
-	desc = can_saga.4.d
-	picture = GFX_report_event_canada_ronnie
-	is_triggered_only = yes
-	fire_only_once = yes
-
-	option = {
-		name = can_saga.4.a
-		ai_chance = { base = 60 }
-		add_political_power = 50
-		add_manpower = -10000
-	}
-
-	option = {
-		name = can_saga.4.b
-		ai_chance = { base = 40 }
-		add_political_power = -50
-		add_manpower = 10000
 	}
 }
 

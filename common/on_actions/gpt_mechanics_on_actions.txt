@@ -698,6 +698,13 @@ on_startup = {
 	on_monthly = {
 		effect = {
 			tz_monthly_doctrine_mastery = yes
+			if = {
+				limit = {
+					date > 1937.12.31
+					NOT = { has_idea = gpt_political_momentum }
+				}
+				add_ideas = gpt_political_momentum
+			}
 		}
 	}
 

@@ -1,0 +1,160 @@
+add_namespace = gpt_navy
+
+# Stories from the fleet, for human players. 1 to 3 come from battles, the rest from gpt_navy_story.
+
+country_event = {
+	id = gpt_navy.1
+	title = gpt_navy.1.t
+	desc = gpt_navy.1.d
+	picture = GFX_report_event_SOV_purge_navy
+	is_triggered_only = yes
+
+	option = {
+		name = gpt_navy.1.a
+		ai_chance = { base = 50 }
+		add_war_support = 0.10
+	}
+	option = {
+		name = gpt_navy.1.b
+		ai_chance = { base = 50 }
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = PREV
+				is_coastal = yes
+			}
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = {
+				type = dockyard
+				level = 3
+				instant_build = yes
+			}
+		}
+	}
+}
+
+country_event = {
+	id = gpt_navy.2
+	title = gpt_navy.2.t
+	desc = gpt_navy.2.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	is_triggered_only = yes
+
+	option = {
+		name = gpt_navy.2.a
+		ai_chance = { base = 50 }
+		add_tech_bonus = {
+			name = gpt_navy_lessons
+			bonus = 1.0
+			uses = 2
+			category = naval_equipment
+		}
+	}
+	option = {
+		name = gpt_navy.2.b
+		ai_chance = { base = 50 }
+		add_war_support = 0.10
+	}
+}
+
+country_event = {
+	id = gpt_navy.3
+	title = gpt_navy.3.t
+	desc = gpt_navy.3.d
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+
+	option = {
+		name = gpt_navy.3.a
+		ai_chance = { base = 50 }
+		add_tech_bonus = {
+			name = gpt_navy_lessons
+			bonus = 1.0
+			uses = 2
+			category = naval_equipment
+		}
+	}
+	option = {
+		name = gpt_navy.3.b
+		ai_chance = { base = 50 }
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = PREV
+				is_coastal = yes
+			}
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+}
+
+country_event = {
+	id = gpt_navy.4
+	title = gpt_navy.4.t
+	desc = gpt_navy.4.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+
+	option = {
+		name = gpt_navy.4.a
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = gpt_navy_shrimp_map days = 365 }
+	}
+	option = {
+		name = gpt_navy.4.b
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = gpt_navy_quiet_listeners days = 365 }
+	}
+}
+
+country_event = {
+	id = gpt_navy.5
+	title = gpt_navy.5.t
+	desc = gpt_navy.5.d
+	picture = GFX_report_event_sailors_in_working_rig
+	is_triggered_only = yes
+
+	option = {
+		name = gpt_navy.5.a
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = gpt_navy_dazzle days = 365 }
+	}
+	option = {
+		name = gpt_navy.5.b
+		ai_chance = { base = 50 }
+		add_timed_idea = { idea = gpt_navy_grey days = 365 }
+	}
+}
+
+country_event = {
+	id = gpt_navy.6
+	title = gpt_navy.6.t
+	desc = gpt_navy.6.d
+	picture = GFX_report_event_generic_naval_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = gpt_navy.6.a
+		ai_chance = { base = 50 }
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = PREV
+				is_coastal = yes
+			}
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	option = {
+		name = gpt_navy.6.b
+		ai_chance = { base = 50 }
+		add_equipment_to_stockpile = { type = convoy_1 amount = 60 producer = ROOT }
+	}
+}

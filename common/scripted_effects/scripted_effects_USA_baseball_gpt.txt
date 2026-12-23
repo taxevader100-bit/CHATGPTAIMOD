@@ -1,0 +1,798 @@
+# World Series: Bottom of the Ninth. Every button calls one of these. USA_bb_over: 1 won, 2 lost, 3 tied.
+USA_mg_ninth_new_pitch = {
+	random_list = {
+		45 = {
+			set_variable = {
+				USA_bb_pitch = 1
+			}
+		}
+		30 = {
+			set_variable = {
+				USA_bb_pitch = 2
+			}
+		}
+		25 = {
+			set_variable = {
+				USA_bb_pitch = 3
+			}
+		}
+	}
+	random_list = {
+		66 = {
+			set_variable = {
+				USA_bb_tell = USA_bb_pitch
+			}
+		}
+		12 = {
+			set_variable = {
+				USA_bb_tell = 1
+			}
+		}
+		11 = {
+			set_variable = {
+				USA_bb_tell = 2
+			}
+		}
+		11 = {
+			set_variable = {
+				USA_bb_tell = 3
+			}
+		}
+	}
+}
+USA_mg_ninth_start = {
+	set_variable = {
+		USA_bb_balls = 0
+	}
+	set_variable = {
+		USA_bb_strikes = 0
+	}
+	set_variable = {
+		USA_bb_outs = 0
+	}
+	set_variable = {
+		USA_bb_runs = 0
+	}
+	set_variable = {
+		USA_bb_r1 = 0
+	}
+	set_variable = {
+		USA_bb_r2 = 0
+	}
+	set_variable = {
+		USA_bb_r3 = 0
+	}
+	set_variable = {
+		USA_bb_over = 0
+	}
+	set_variable = {
+		USA_bb_msg = 0
+	}
+	USA_mg_ninth_new_pitch = yes
+	set_variable = {
+		USA_mg_open = 2
+	}
+}
+USA_mg_ninth_single = {
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_r3 = 1
+			}
+		}
+		add_to_variable = {
+			USA_bb_runs = 1
+		}
+		set_variable = {
+			USA_bb_r3 = 0
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_r2 = 1
+			}
+		}
+		set_variable = {
+			USA_bb_r2 = 0
+		}
+		set_variable = {
+			USA_bb_r3 = 1
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_r1 = 1
+			}
+		}
+		set_variable = {
+			USA_bb_r1 = 0
+		}
+		set_variable = {
+			USA_bb_r2 = 1
+		}
+	}
+	set_variable = {
+		USA_bb_r1 = 1
+	}
+	set_variable = {
+		USA_bb_balls = 0
+	}
+	set_variable = {
+		USA_bb_strikes = 0
+	}
+	set_variable = {
+		USA_bb_msg = 1
+	}
+}
+USA_mg_ninth_double = {
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_r3 = 1
+			}
+		}
+		add_to_variable = {
+			USA_bb_runs = 1
+		}
+		set_variable = {
+			USA_bb_r3 = 0
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_r2 = 1
+			}
+		}
+		add_to_variable = {
+			USA_bb_runs = 1
+		}
+		set_variable = {
+			USA_bb_r2 = 0
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_r1 = 1
+			}
+		}
+		set_variable = {
+			USA_bb_r1 = 0
+		}
+		set_variable = {
+			USA_bb_r3 = 1
+		}
+	}
+	set_variable = {
+		USA_bb_r2 = 1
+	}
+	set_variable = {
+		USA_bb_balls = 0
+	}
+	set_variable = {
+		USA_bb_strikes = 0
+	}
+	set_variable = {
+		USA_bb_msg = 2
+	}
+}
+USA_mg_ninth_homer = {
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_r3 = 1
+			}
+		}
+		add_to_variable = {
+			USA_bb_runs = 1
+		}
+		set_variable = {
+			USA_bb_r3 = 0
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_r2 = 1
+			}
+		}
+		add_to_variable = {
+			USA_bb_runs = 1
+		}
+		set_variable = {
+			USA_bb_r2 = 0
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_r1 = 1
+			}
+		}
+		add_to_variable = {
+			USA_bb_runs = 1
+		}
+		set_variable = {
+			USA_bb_r1 = 0
+		}
+	}
+	add_to_variable = {
+		USA_bb_runs = 1
+	}
+	set_variable = {
+		USA_bb_balls = 0
+	}
+	set_variable = {
+		USA_bb_strikes = 0
+	}
+	set_variable = {
+		USA_bb_msg = 3
+	}
+}
+USA_mg_ninth_walk = {
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_r1 = 1
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_bb_r2 = 1
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						USA_bb_r3 = 1
+					}
+				}
+				add_to_variable = {
+					USA_bb_runs = 1
+				}
+			}
+			set_variable = {
+				USA_bb_r3 = 1
+			}
+		}
+		set_variable = {
+			USA_bb_r2 = 1
+		}
+	}
+	set_variable = {
+		USA_bb_r1 = 1
+	}
+	set_variable = {
+		USA_bb_balls = 0
+	}
+	set_variable = {
+		USA_bb_strikes = 0
+	}
+	set_variable = {
+		USA_bb_msg = 4
+	}
+}
+USA_mg_ninth_out = {
+	add_to_variable = {
+		USA_bb_outs = 1
+	}
+	set_variable = {
+		USA_bb_balls = 0
+	}
+	set_variable = {
+		USA_bb_strikes = 0
+	}
+}
+USA_mg_ninth_strike = {
+	add_to_variable = {
+		USA_bb_strikes = 1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_strikes > 2
+			}
+		}
+		USA_mg_ninth_out = yes
+		set_variable = {
+			USA_bb_msg = 7
+		}
+	}
+}
+USA_mg_ninth_fast = {
+	random_list = {
+		66 = {
+			if = {
+				limit = {
+					check_variable = {
+						USA_bb_pitch = 1
+					}
+				}
+				random_list = {
+					36 = {
+						USA_mg_ninth_single = yes
+					}
+					17 = {
+						USA_mg_ninth_double = yes
+					}
+					9 = {
+						USA_mg_ninth_homer = yes
+					}
+					16 = {
+						USA_mg_ninth_out = yes
+						set_variable = {
+							USA_bb_msg = 5
+						}
+					}
+					22 = {
+						set_variable = {
+							USA_bb_msg = 8
+						}
+						if = {
+							limit = {
+								check_variable = {
+									USA_bb_strikes < 2
+								}
+							}
+							add_to_variable = {
+								USA_bb_strikes = 1
+							}
+						}
+					}
+				}
+			}
+			else = {
+				random_list = {
+					62 = {
+						set_variable = {
+							USA_bb_msg = 6
+						}
+						USA_mg_ninth_strike = yes
+					}
+					18 = {
+						set_variable = {
+							USA_bb_msg = 8
+						}
+						if = {
+							limit = {
+								check_variable = {
+									USA_bb_strikes < 2
+								}
+							}
+							add_to_variable = {
+								USA_bb_strikes = 1
+							}
+						}
+					}
+					20 = {
+						USA_mg_ninth_out = yes
+						set_variable = {
+							USA_bb_msg = 9
+						}
+					}
+				}
+			}
+		}
+		34 = {
+			random_list = {
+				76 = {
+					set_variable = {
+						USA_bb_msg = 6
+					}
+					USA_mg_ninth_strike = yes
+				}
+				24 = {
+					set_variable = {
+						USA_bb_msg = 8
+					}
+					if = {
+						limit = {
+							check_variable = {
+								USA_bb_strikes < 2
+							}
+						}
+						add_to_variable = {
+							USA_bb_strikes = 1
+						}
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_runs > 1
+			}
+		}
+		set_variable = {
+			USA_bb_over = 1
+		}
+		USA_mg_ninth_win = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_bb_outs > 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_bb_runs = 1
+				}
+			}
+			set_variable = {
+				USA_bb_over = 3
+			}
+		}
+		else = {
+			set_variable = {
+				USA_bb_over = 2
+			}
+		}
+		USA_mg_ninth_lose = yes
+	}
+	else = {
+		USA_mg_ninth_new_pitch = yes
+	}
+}
+USA_mg_ninth_curve = {
+	random_list = {
+		66 = {
+			if = {
+				limit = {
+					check_variable = {
+						USA_bb_pitch = 2
+					}
+				}
+				random_list = {
+					36 = {
+						USA_mg_ninth_single = yes
+					}
+					17 = {
+						USA_mg_ninth_double = yes
+					}
+					9 = {
+						USA_mg_ninth_homer = yes
+					}
+					16 = {
+						USA_mg_ninth_out = yes
+						set_variable = {
+							USA_bb_msg = 5
+						}
+					}
+					22 = {
+						set_variable = {
+							USA_bb_msg = 8
+						}
+						if = {
+							limit = {
+								check_variable = {
+									USA_bb_strikes < 2
+								}
+							}
+							add_to_variable = {
+								USA_bb_strikes = 1
+							}
+						}
+					}
+				}
+			}
+			else = {
+				random_list = {
+					62 = {
+						set_variable = {
+							USA_bb_msg = 6
+						}
+						USA_mg_ninth_strike = yes
+					}
+					18 = {
+						set_variable = {
+							USA_bb_msg = 8
+						}
+						if = {
+							limit = {
+								check_variable = {
+									USA_bb_strikes < 2
+								}
+							}
+							add_to_variable = {
+								USA_bb_strikes = 1
+							}
+						}
+					}
+					20 = {
+						USA_mg_ninth_out = yes
+						set_variable = {
+							USA_bb_msg = 9
+						}
+					}
+				}
+			}
+		}
+		34 = {
+			random_list = {
+				76 = {
+					set_variable = {
+						USA_bb_msg = 6
+					}
+					USA_mg_ninth_strike = yes
+				}
+				24 = {
+					set_variable = {
+						USA_bb_msg = 8
+					}
+					if = {
+						limit = {
+							check_variable = {
+								USA_bb_strikes < 2
+							}
+						}
+						add_to_variable = {
+							USA_bb_strikes = 1
+						}
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_runs > 1
+			}
+		}
+		set_variable = {
+			USA_bb_over = 1
+		}
+		USA_mg_ninth_win = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_bb_outs > 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_bb_runs = 1
+				}
+			}
+			set_variable = {
+				USA_bb_over = 3
+			}
+		}
+		else = {
+			set_variable = {
+				USA_bb_over = 2
+			}
+		}
+		USA_mg_ninth_lose = yes
+	}
+	else = {
+		USA_mg_ninth_new_pitch = yes
+	}
+}
+USA_mg_ninth_change = {
+	random_list = {
+		66 = {
+			if = {
+				limit = {
+					check_variable = {
+						USA_bb_pitch = 3
+					}
+				}
+				random_list = {
+					36 = {
+						USA_mg_ninth_single = yes
+					}
+					17 = {
+						USA_mg_ninth_double = yes
+					}
+					9 = {
+						USA_mg_ninth_homer = yes
+					}
+					16 = {
+						USA_mg_ninth_out = yes
+						set_variable = {
+							USA_bb_msg = 5
+						}
+					}
+					22 = {
+						set_variable = {
+							USA_bb_msg = 8
+						}
+						if = {
+							limit = {
+								check_variable = {
+									USA_bb_strikes < 2
+								}
+							}
+							add_to_variable = {
+								USA_bb_strikes = 1
+							}
+						}
+					}
+				}
+			}
+			else = {
+				random_list = {
+					62 = {
+						set_variable = {
+							USA_bb_msg = 6
+						}
+						USA_mg_ninth_strike = yes
+					}
+					18 = {
+						set_variable = {
+							USA_bb_msg = 8
+						}
+						if = {
+							limit = {
+								check_variable = {
+									USA_bb_strikes < 2
+								}
+							}
+							add_to_variable = {
+								USA_bb_strikes = 1
+							}
+						}
+					}
+					20 = {
+						USA_mg_ninth_out = yes
+						set_variable = {
+							USA_bb_msg = 9
+						}
+					}
+				}
+			}
+		}
+		34 = {
+			random_list = {
+				76 = {
+					set_variable = {
+						USA_bb_msg = 6
+					}
+					USA_mg_ninth_strike = yes
+				}
+				24 = {
+					set_variable = {
+						USA_bb_msg = 8
+					}
+					if = {
+						limit = {
+							check_variable = {
+								USA_bb_strikes < 2
+							}
+						}
+						add_to_variable = {
+							USA_bb_strikes = 1
+						}
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_runs > 1
+			}
+		}
+		set_variable = {
+			USA_bb_over = 1
+		}
+		USA_mg_ninth_win = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_bb_outs > 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_bb_runs = 1
+				}
+			}
+			set_variable = {
+				USA_bb_over = 3
+			}
+		}
+		else = {
+			set_variable = {
+				USA_bb_over = 2
+			}
+		}
+		USA_mg_ninth_lose = yes
+	}
+	else = {
+		USA_mg_ninth_new_pitch = yes
+	}
+}
+USA_mg_ninth_take = {
+	random_list = {
+		60 = {
+			set_variable = {
+				USA_bb_msg = 10
+			}
+			USA_mg_ninth_strike = yes
+		}
+		40 = {
+			add_to_variable = {
+				USA_bb_balls = 1
+			}
+			set_variable = {
+				USA_bb_msg = 11
+			}
+			if = {
+				limit = {
+					check_variable = {
+						USA_bb_balls > 3
+					}
+				}
+				USA_mg_ninth_walk = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			check_variable = {
+				USA_bb_runs > 1
+			}
+		}
+		set_variable = {
+			USA_bb_over = 1
+		}
+		USA_mg_ninth_win = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				USA_bb_outs > 2
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					USA_bb_runs = 1
+				}
+			}
+			set_variable = {
+				USA_bb_over = 3
+			}
+		}
+		else = {
+			set_variable = {
+				USA_bb_over = 2
+			}
+		}
+		USA_mg_ninth_lose = yes
+	}
+	else = {
+		USA_mg_ninth_new_pitch = yes
+	}
+}
+USA_mg_ninth_win = {
+	add_political_power = 100
+	add_timed_idea = {
+		idea = USA_mg_ninth_idea
+		days = 90
+	}
+}
+USA_mg_ninth_lose = {
+	if = {
+		limit = { check_variable = { USA_bb_over = 3 } }
+		add_political_power = 40
+	}
+	else = {
+		add_political_power = 10
+	}
+}
