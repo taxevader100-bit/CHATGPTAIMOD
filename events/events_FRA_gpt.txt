@@ -256,6 +256,7 @@ country_event = {
 			}
 			FRF = {
 				inherit_technology = FRA
+				FRF_inherit_doctrines = yes
 				add_timed_idea = { idea = FRF_lessons_of_defeat days = 30 }
 				set_technology = { FRF_get_tank_designer = 1 }
 
@@ -367,6 +368,10 @@ country_event = {
 			FRF = { add_timed_idea = { idea = france_production_regrowth days = 90 } }
 			FRF = { army_experience = 100 }
 			FRF = { add_mastery = { amount = 2000 } } # max out every doctrine track (land, sea, air)
+			FRF = { add_daily_mastery = { amount = 10 days = 60 name = FRF_lessons_of_defeat } } # for tracks picked after the fall
+			539 = { add_extra_state_shared_building_slots = 10 }
+			772 = { add_extra_state_shared_building_slots = 10 }
+			773 = { add_extra_state_shared_building_slots = 10 }
 			FRF = { add_political_power = 600 }
 			FRF = {
 				transfer_state = 295 
