@@ -32,7 +32,10 @@ country_event = {
 
 	trigger = {
 		tag = ENG
-		POL = { has_capitulated = yes }
+		OR = {
+			has_global_flag = poland_has_fallen
+			POL = { has_capitulated = yes }
+		}
 		OR = {
 			has_global_flag = fall_of_france
 			FRA = { surrender_progress > 0.1 }
@@ -63,7 +66,10 @@ country_event = {
 		
 	trigger = {
 		tag = ENG
-		POL = { has_capitulated = yes }
+		OR = {
+			has_global_flag = poland_has_fallen
+			POL = { has_capitulated = yes }
+		}
 		OR = {
 			has_global_flag = fall_of_france
 			FRA = { surrender_progress > 0.1 }
