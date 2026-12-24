@@ -932,6 +932,43 @@ focus_tree = {
 	}
 
 	focus = {
+		id = tizard_mission_focus
+		available = {				
+			date > 1941.6.1
+		} 
+		
+		icon = GFX_goal_generic_scientific_exchange
+		x = -1
+		y = 1
+		prerequisite = { focus = aircraft_production_focus }
+		relative_position_id = aircraft_production_focus
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+		search_filters = {FOCUS_FILTER_RESEARCH}	
+		completion_reward = {
+			add_tech_bonus = {
+				name = fighter_command_focus
+				bonus = 1.5
+				uses = 1
+				category = light_fighter
+				category = cat_heavy_fighter
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			USA = {
+				add_tech_bonus = {
+				name = fighter_command_focus
+				bonus = 1.5
+				uses = 1
+				category = light_fighter
+				category = cat_heavy_fighter
+				}
+			}
+		}
+	}
+
+	focus = {
 		id = ENG_projectile_development_establishment
 		icon = GFX_focus_rocketry
 		prerequisite = { focus = aircraft_production_focus focus = coastal_command_focus }
@@ -2714,6 +2751,31 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			558 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			447 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			326 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			build_railway = {
                 level = 5
                 start_province = 4076
@@ -3141,6 +3203,10 @@ focus_tree = {
 				# 	province = 12299
 				# }
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+				add_dynamic_modifier = {
+					modifier = ENG_da_rock
+				}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
 			add_to_variable = { ENG_budgetary_strain = 0.40 tooltip = consumer_goods_factor_tt }
