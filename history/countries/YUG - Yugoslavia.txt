@@ -3,7 +3,7 @@ add_ideas = no_training
 army_experience = 10
 navy_experience = 10
 air_experience = 2
-oob = "YUG_1936"
+
 if = {
 	limit = { has_dlc = "Man the Guns" }
 		# (vanilla navy restore) set_naval_oob = "YUG_1936_naval_mtg"
@@ -71,6 +71,51 @@ add_equipment_to_stockpile = {
 	type = train_equipment_1
 	amount = 50
 	producer = YUG
+}
+
+create_equipment_variant = {
+				name = "FT-17"
+				type = light_tank_chassis_2	
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					main_armament_slot = tank_auto_cannon_2
+					turret_type_slot = tank_light_three_man_tank_turret
+					suspension_type_slot = tank_horstmann_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_2
+					special_type_slot_2 = secondary_turret_small_cannon
+					special_type_slot_3 = auto_loader
+					special_type_slot_4 = additional_machine_guns
+					special_type_slot_9 = empty
+				}
+				upgrades={
+					tank_nsb_engine_upgrade=11
+					tank_nsb_armor_upgrade=0
+				}
+}
+
+create_equipment_variant = {
+				name = "R35"
+				type = medium_tank_chassis_1	
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_medium_cannon_2
+					turret_type_slot = tank_medium_two_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_2
+					special_type_slot_2 = smoke_launchers
+					special_type_slot_3 = auto_loader
+					special_type_slot_4 = stabilizer
+					special_type_slot_9 = empty
+				}
+				upgrades={
+					tank_nsb_engine_upgrade=11
+					tank_nsb_armor_upgrade=5
+				}
 }
 
 if = {

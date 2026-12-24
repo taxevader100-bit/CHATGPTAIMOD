@@ -46,6 +46,7 @@ focus_tree = {
 					traits = { chamberlain_appeaser rearmer }
 				}
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = low_economic_mobilisation
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_timed_idea = { idea = ENG_steady_as_she_goes_idea days = 365 }
@@ -81,22 +82,39 @@ focus_tree = {
 					traits = { british_bulldog }
 				}
 			}
-			
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_ideas = partial_economic_mobilisation
 			custom_effect_tooltip = generic_skip_one_line_tt
 			reduce_focus_completion_cost = {
 				focus = { 
 						royal_ordinance_focus ENG_rof_wrexham ENG_royal_small_arms_factory
+						ENG_bovington_tank_school aircraft_production_focus
 				}
 				cost = 35
 			}
-			# add_ideas = ENG_prepare_for_the_inevitable_and_wartime_industry_idea
-			# custom_effect_tooltip = generic_skip_one_line_tt
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_timed_idea = {
+				idea = ENG_peacetime_expend days = 1110
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_to_faction = BEL
+			BEL = { load_oob = ENG_containment_belgium }	
+			
+			add_to_faction = POL
+			POL = { load_oob = ENG_containment_poland }
+			
+			add_to_faction = GRE
+			GRE = { load_oob = ENG_containment_greece }
+			
+			add_to_faction = YUG
+			YUG = { load_oob = YUG_1936 }
+			
+			add_to_faction = ALB
+			ALB = { load_oob = ALB_1936 }
 
-			# ENG = {
-			# 	every_subject_country = {
-			# 		add_ideas = ENG_bef_volunteers
-			# 	}
-			# }
+			add_to_faction = DEN
+			DEN = { load_oob = DEN_1936 }
 		}
 	}
 
@@ -120,20 +138,9 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			##custom_effect_tooltip = ENG_reduce_general_rearm_focus_cost_tt
-			# custom_effect_tooltip = generic_skip_one_line_tt
-
-			# army_experience = 50
-			# custom_effect_tooltip = generic_skip_one_line_tt
-			# add_doctrine_cost_reduction = {
-			# 	cost_reduction = 0.5
-			# 	uses = 1
-			# 	category = land_doctrine
-			# }
 		}
 	}
-	
-	
+
 	focus = {
 		id = ENG_bovington_tank_school
 		icon = GFX_focus_generic_army_tanks2
@@ -2033,12 +2040,13 @@ focus_tree = {
 	focus = {
 		id = ENG_general_rearmament_focus
 		prerequisite = { focus = ENG_committee_of_imperial_defence }
-		available = {
-			GER = { has_completed_focus = GER_anschluss }
-		}
-
 		continue_if_invalid = yes
-
+		available = {
+			OR = { 
+				GER = { has_completed_focus = GER_anschluss }
+				has_completed_focus = ENG_containment
+			}
+		}
 		icon = GFX_focus_generic_military_industry
 		x = 0
 		y = 1
@@ -2178,7 +2186,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		
-		cost = 1
+		cost = 5
 
 		available = {
 			NOT = {
