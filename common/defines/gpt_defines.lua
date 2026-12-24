@@ -59,7 +59,7 @@ NDefines.NMilitary.COMBAT_SUPPLY_LACK_DEFENDER_DEFEND = -0.28     -- defend comb
 --NDefines.NSupply.CAPITAL_ADDED_PENALTY_PER_PROVINCE = 1.2, -- added penalty as we move away from origin
 
 -- defines that are used for supply reach for built nodes
-NDefines.NSupply.NODE_INITIAL_SUPPLY_FLOW = 3.2   --vanilla 2.8
+NDefines.NSupply.NODE_INITIAL_SUPPLY_FLOW = 2.5   --vanilla 2.8
 NDefines.NSupply.NODE_STARTING_PENALTY_PER_PROVINCE = 0.40   --vanilla 0.5
 NDefines.NSupply.NODE_ADDED_PENALTY_PER_PROVINCE = 0.55 --vanilla 0.7
 
@@ -131,8 +131,8 @@ NDefines.NSupply.SUPPLY_FROM_DAMAGED_INFRA = 0.6         --0.15 vanilla      -- 
 NDefines.NSupply.SUPPLY_BASE_MULT = 0.2							-- multiplier on supply base values
 --NDefines.NSupply.SUPPLY_DISRUPTION_DAILY_RECOVERY = 1.5,		-- every day nodes recover this much of their accumulated disruption.
 
-NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN = 1 -- railways will be put on cooldown when they are captured by enemy and will not be usable during the cooldown
-NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN_CORE = 1
+NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN = 5 -- railways will be put on cooldown when they are captured by enemy and will not be usable during the cooldown
+NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN_CORE = 3
 --NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN_CIVILWAR = 0,
 
 --NDefines.NSupply.DEFAULT_STARTING_TRUCK_RATIO = 1.5, -- countries get this ratio of starting truck in their buffers compared to their need

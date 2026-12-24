@@ -7006,16 +7006,7 @@ generic_infantry_equipment_organization = {
 	icon = GFX_idea_generic_infantry_equipment_manufacturer_2
 
 	allowed = {
-		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = BEL tag = CZE tag = HUN tag = CRO tag = ROM tag = MEX tag = TUR tag = EST } }
-		NOT = {
-			AND = {
-				tag = POL
-				OR = {
-					has_dlc = "Poland: United and Ready"
-					has_dlc = "No Step Back"
-				}
-			}
-		}
+		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = HUN tag = ROM tag = MEX } }
 		NOT = {
 			AND = {
 				OR = { tag = AST tag = SAF tag = NZL tag = CAN tag = RAJ }
@@ -7039,32 +7030,14 @@ generic_infantry_equipment_organization = {
 		}
 		NOT = {
 			AND = {
-				OR = { tag = SPR tag = POR }
+				tag = SPR
 				has_dlc = "La Resistance"
 			}
 		}
 		NOT = {
 			AND = {
-				OR = { tag = BUL tag = GRE }
+				tag = BUL
 				has_dlc = "Battle for the Bosporus"
-			}
-		}
-		NOT = {
-			AND = {
-				OR = { tag = EST tag = LAT tag = LIT }
-				has_dlc = "No Step Back"
-			}
-		}
-		NOT = {
-			AND = {
-				OR = { tag = ETH tag = SWI }
-				has_dlc = "By Blood Alone"
-			}
-		}
-		NOT = {
-			AND = {
-				OR = { tag = FIN tag = NOR tag = DEN tag = SWE }
-				has_dlc = "Arms Against Tyranny"
 			}
 		}
 	}

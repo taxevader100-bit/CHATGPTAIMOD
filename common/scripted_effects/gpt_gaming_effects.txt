@@ -1,0 +1,172 @@
+# Slots and Uma Musume races. Open to every nation. Printed odds are in gpt_gaming_l_english.yml.
+# Reels: 1 cherry, 2 lemon, 3 plum, 4 bell, 5 seven. gpt_slots_res: 1 nothing, 2 cherries, 3 plums, 4 bells, 5 sevens.
+# Runners: 1 Special Week, 2 Tokai Teio, 3 Gold Ship, 4 Rice Shower. The number is also the prize in factories.
+# gpt_race_res: 0 not run yet, 1 won, 2 lost. gpt_race_due = 1 while a prize waits to be claimed.
+gpt_gaming_open_window = {
+	set_variable = { gpt_gaming_open = 1 }
+	if = {
+		limit = { check_variable = { gpt_gaming_tab < 1 } }
+		set_variable = { gpt_gaming_tab = 1 }
+		set_variable = { gpt_race_bet = 1 }
+	}
+	if = {
+		limit = { check_variable = { gpt_slots_r1 < 1 } }
+		set_variable = { gpt_slots_r1 = 5 } set_variable = { gpt_slots_r2 = 5 } set_variable = { gpt_slots_r3 = 5 }
+	}
+}
+gpt_slots_spin = {
+	if = {
+		limit = { gpt_slots_ready = yes }
+		add_political_power = -25
+		set_country_flag = { flag = gpt_slots_played value = 1 days = 30 }
+		random_list = {
+			60 = {
+				set_variable = { gpt_slots_res = 1 }
+				random_list = {
+					1 = { set_variable = { gpt_slots_r1 = 2 } set_variable = { gpt_slots_r2 = 3 } set_variable = { gpt_slots_r3 = 4 } }
+					1 = { set_variable = { gpt_slots_r1 = 1 } set_variable = { gpt_slots_r2 = 2 } set_variable = { gpt_slots_r3 = 5 } }
+					1 = { set_variable = { gpt_slots_r1 = 4 } set_variable = { gpt_slots_r2 = 5 } set_variable = { gpt_slots_r3 = 3 } }
+					1 = { set_variable = { gpt_slots_r1 = 5 } set_variable = { gpt_slots_r2 = 2 } set_variable = { gpt_slots_r3 = 1 } }
+					1 = { set_variable = { gpt_slots_r1 = 3 } set_variable = { gpt_slots_r2 = 4 } set_variable = { gpt_slots_r3 = 2 } }
+					1 = { set_variable = { gpt_slots_r1 = 2 } set_variable = { gpt_slots_r2 = 1 } set_variable = { gpt_slots_r3 = 4 } }
+					1 = { set_variable = { gpt_slots_r1 = 5 } set_variable = { gpt_slots_r2 = 5 } set_variable = { gpt_slots_r3 = 3 } }
+					1 = { set_variable = { gpt_slots_r1 = 4 } set_variable = { gpt_slots_r2 = 4 } set_variable = { gpt_slots_r3 = 2 } }
+				}
+			}
+			20 = {
+				set_variable = { gpt_slots_res = 2 }
+				random_list = {
+					1 = { set_variable = { gpt_slots_r1 = 1 } set_variable = { gpt_slots_r2 = 1 } set_variable = { gpt_slots_r3 = 2 } }
+					1 = { set_variable = { gpt_slots_r1 = 1 } set_variable = { gpt_slots_r2 = 1 } set_variable = { gpt_slots_r3 = 3 } }
+					1 = { set_variable = { gpt_slots_r1 = 1 } set_variable = { gpt_slots_r2 = 1 } set_variable = { gpt_slots_r3 = 4 } }
+					1 = { set_variable = { gpt_slots_r1 = 1 } set_variable = { gpt_slots_r2 = 1 } set_variable = { gpt_slots_r3 = 5 } }
+				}
+				add_political_power = 25
+			}
+			12 = {
+				set_variable = { gpt_slots_res = 3 }
+				set_variable = { gpt_slots_r1 = 3 } set_variable = { gpt_slots_r2 = 3 } set_variable = { gpt_slots_r3 = 3 }
+				add_political_power = 50
+			}
+			6 = {
+				set_variable = { gpt_slots_res = 4 }
+				set_variable = { gpt_slots_r1 = 4 } set_variable = { gpt_slots_r2 = 4 } set_variable = { gpt_slots_r3 = 4 }
+				gpt_gaming_build_civ = yes
+			}
+			2 = {
+				set_variable = { gpt_slots_res = 5 }
+				set_variable = { gpt_slots_r1 = 5 } set_variable = { gpt_slots_r2 = 5 } set_variable = { gpt_slots_r3 = 5 }
+				gpt_gaming_build_civ = yes
+				gpt_gaming_build_civ = yes
+			}
+		}
+	}
+}
+gpt_race_run = {
+	if = {
+		limit = { gpt_race_ready = yes }
+		add_political_power = -50
+		set_country_flag = { flag = gpt_race_played value = 1 days = 60 }
+		random_list = {
+			47 = { set_variable = { gpt_race_winner = 1 } }
+			24 = { set_variable = { gpt_race_winner = 2 } }
+			17 = { set_variable = { gpt_race_winner = 3 } }
+			12 = { set_variable = { gpt_race_winner = 4 } }
+		}
+		if = {
+			limit = { check_variable = { gpt_race_winner = gpt_race_bet } }
+			set_variable = { gpt_race_res = 1 }
+			set_variable = { gpt_race_due = 1 }
+		}
+		else = { set_variable = { gpt_race_res = 2 } }
+	}
+}
+gpt_race_run_ai = {
+	random_list = {
+		1 = { set_variable = { gpt_race_bet = 1 } }
+		1 = { set_variable = { gpt_race_bet = 2 } }
+		1 = { set_variable = { gpt_race_bet = 3 } }
+		1 = { set_variable = { gpt_race_bet = 4 } }
+	}
+	gpt_race_run = yes
+	random_list = {
+		1 = { gpt_race_claim_civ = yes gpt_race_claim_mil = yes }
+		1 = { gpt_race_claim_mil = yes gpt_race_claim_civ = yes }
+	}
+}
+gpt_race_claim_civ = {
+	if = {
+		limit = {
+			check_variable = { gpt_race_due = 1 }
+			gpt_gaming_can_build_civ = yes
+		}
+		set_variable = { gpt_race_due = 0 }
+		gpt_gaming_build_civ = yes
+		if = {
+			limit = { check_variable = { gpt_race_winner > 1 } }
+			gpt_gaming_build_civ = yes
+		}
+		if = {
+			limit = { check_variable = { gpt_race_winner > 2 } }
+			gpt_gaming_build_civ = yes
+		}
+		if = {
+			limit = { check_variable = { gpt_race_winner > 3 } }
+			gpt_gaming_build_civ = yes
+		}
+	}
+}
+gpt_race_claim_mil = {
+	if = {
+		limit = {
+			check_variable = { gpt_race_due = 1 }
+			gpt_gaming_can_build_mil = yes
+		}
+		set_variable = { gpt_race_due = 0 }
+		gpt_gaming_build_mil = yes
+		if = {
+			limit = { check_variable = { gpt_race_winner > 1 } }
+			gpt_gaming_build_mil = yes
+		}
+		if = {
+			limit = { check_variable = { gpt_race_winner > 2 } }
+			gpt_gaming_build_mil = yes
+		}
+		if = {
+			limit = { check_variable = { gpt_race_winner > 3 } }
+			gpt_gaming_build_mil = yes
+		}
+	}
+}
+gpt_gaming_build_civ = {
+	random_owned_controlled_state = {
+		limit = {
+			is_core_of = PREV
+			is_fully_controlled_by = PREV
+			NOT = { industrial_complex > 14 }
+			NOT = { has_state_category = wasteland }
+		}
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = {
+			type = industrial_complex
+			level = 1
+			instant_build = yes
+		}
+	}
+}
+gpt_gaming_build_mil = {
+	random_owned_controlled_state = {
+		limit = {
+			is_core_of = PREV
+			is_fully_controlled_by = PREV
+			NOT = { arms_factory > 14 }
+			NOT = { has_state_category = wasteland }
+		}
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = {
+			type = arms_factory
+			level = 1
+			instant_build = yes
+		}
+	}
+}

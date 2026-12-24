@@ -1,0 +1,30 @@
+gpt_gaming_can_build_civ = {
+	any_owned_state = {
+		is_core_of = PREV
+		is_fully_controlled_by = PREV
+		NOT = { industrial_complex > 14 }
+		NOT = { has_state_category = wasteland }
+	}
+}
+gpt_gaming_can_build_mil = {
+	any_owned_state = {
+		is_core_of = PREV
+		is_fully_controlled_by = PREV
+		NOT = { arms_factory > 14 }
+		NOT = { has_state_category = wasteland }
+	}
+}
+gpt_slots_ready = {
+	NOT = { has_country_flag = gpt_slots_played }
+	has_political_power > 24.9
+	gpt_gaming_can_build_civ = yes
+}
+gpt_race_ready = {
+	NOT = { has_country_flag = gpt_race_played }
+	NOT = { check_variable = { gpt_race_due = 1 } }
+	has_political_power > 49.9
+	OR = {
+		gpt_gaming_can_build_civ = yes
+		gpt_gaming_can_build_mil = yes
+	}
+}

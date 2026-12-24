@@ -1,0 +1,93 @@
+# The races and slots window. Rules are in gpt_gaming_effects.txt.
+scripted_gui = {
+	gpt_gaming_gui = {
+		context_type = player_context
+		window_name = "gpt_gaming_window"
+		visible = { is_ai = no check_variable = { gpt_gaming_open = 1 } }
+		ai_enabled = { always = no }
+		properties = {
+			s_reel1 = { frame = gpt_slots_r1 }
+			s_reel2 = { frame = gpt_slots_r2 }
+			s_reel3 = { frame = gpt_slots_r3 }
+		}
+		triggers = {
+			s_cabinet_visible = { check_variable = { gpt_gaming_tab = 2 } }
+			s_reel1_visible = { check_variable = { gpt_gaming_tab = 2 } }
+			s_reel2_visible = { check_variable = { gpt_gaming_tab = 2 } }
+			s_reel3_visible = { check_variable = { gpt_gaming_tab = 2 } }
+			s_pull_visible = { check_variable = { gpt_gaming_tab = 2 } }
+			s_head_visible = { check_variable = { gpt_gaming_tab = 2 } }
+			s_pay0_visible = { check_variable = { gpt_gaming_tab = 2 } }
+			s_pay1_visible = { check_variable = { gpt_gaming_tab = 2 } }
+			s_pay2_visible = { check_variable = { gpt_gaming_tab = 2 } }
+			s_pay3_visible = { check_variable = { gpt_gaming_tab = 2 } }
+			s_pay4_visible = { check_variable = { gpt_gaming_tab = 2 } }
+			s_res0_visible = { check_variable = { gpt_gaming_tab = 2 } check_variable = { gpt_slots_res = 0 } }
+			s_res1_visible = { check_variable = { gpt_gaming_tab = 2 } check_variable = { gpt_slots_res = 1 } }
+			s_res2_visible = { check_variable = { gpt_gaming_tab = 2 } check_variable = { gpt_slots_res = 2 } }
+			s_res3_visible = { check_variable = { gpt_gaming_tab = 2 } check_variable = { gpt_slots_res = 3 } }
+			s_res4_visible = { check_variable = { gpt_gaming_tab = 2 } check_variable = { gpt_slots_res = 4 } }
+			s_res5_visible = { check_variable = { gpt_gaming_tab = 2 } check_variable = { gpt_slots_res = 5 } }
+			h_track_visible = { check_variable = { gpt_gaming_tab = 1 } }
+			h_start1_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 0 } }
+			h_lost1_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res > 0 } NOT = { check_variable = { gpt_race_winner = 1 } } }
+			h_won1_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res > 0 } check_variable = { gpt_race_winner = 1 } }
+			h_chip1_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_bet = 1 } }
+			h_bet1_visible = { check_variable = { gpt_gaming_tab = 1 } }
+			h_odds1_visible = { check_variable = { gpt_gaming_tab = 1 } }
+			h_start2_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 0 } }
+			h_lost2_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res > 0 } NOT = { check_variable = { gpt_race_winner = 2 } } }
+			h_won2_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res > 0 } check_variable = { gpt_race_winner = 2 } }
+			h_chip2_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_bet = 2 } }
+			h_bet2_visible = { check_variable = { gpt_gaming_tab = 1 } }
+			h_odds2_visible = { check_variable = { gpt_gaming_tab = 1 } }
+			h_start3_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 0 } }
+			h_lost3_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res > 0 } NOT = { check_variable = { gpt_race_winner = 3 } } }
+			h_won3_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res > 0 } check_variable = { gpt_race_winner = 3 } }
+			h_chip3_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_bet = 3 } }
+			h_bet3_visible = { check_variable = { gpt_gaming_tab = 1 } }
+			h_odds3_visible = { check_variable = { gpt_gaming_tab = 1 } }
+			h_start4_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 0 } }
+			h_lost4_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res > 0 } NOT = { check_variable = { gpt_race_winner = 4 } } }
+			h_won4_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res > 0 } check_variable = { gpt_race_winner = 4 } }
+			h_chip4_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_bet = 4 } }
+			h_bet4_visible = { check_variable = { gpt_gaming_tab = 1 } }
+			h_odds4_visible = { check_variable = { gpt_gaming_tab = 1 } }
+			h_res0_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 0 } }
+			h_res11_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 1 } check_variable = { gpt_race_winner = 1 } }
+			h_res21_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 2 } check_variable = { gpt_race_winner = 1 } }
+			h_res12_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 1 } check_variable = { gpt_race_winner = 2 } }
+			h_res22_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 2 } check_variable = { gpt_race_winner = 2 } }
+			h_res13_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 1 } check_variable = { gpt_race_winner = 3 } }
+			h_res23_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 2 } check_variable = { gpt_race_winner = 3 } }
+			h_res14_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 1 } check_variable = { gpt_race_winner = 4 } }
+			h_res24_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_res = 2 } check_variable = { gpt_race_winner = 4 } }
+			h_run_visible = { check_variable = { gpt_gaming_tab = 1 } NOT = { check_variable = { gpt_race_due = 1 } } }
+			h_civ_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_due = 1 } }
+			h_mil_visible = { check_variable = { gpt_gaming_tab = 1 } check_variable = { gpt_race_due = 1 } }
+			tab1_click_enabled = { NOT = { check_variable = { gpt_gaming_tab = 1 } } }
+			tab2_click_enabled = { NOT = { check_variable = { gpt_gaming_tab = 2 } } }
+			s_pull_click_enabled = { gpt_slots_ready = yes }
+			h_bet1_click_enabled = { NOT = { check_variable = { gpt_race_due = 1 } } }
+			h_bet2_click_enabled = { NOT = { check_variable = { gpt_race_due = 1 } } }
+			h_bet3_click_enabled = { NOT = { check_variable = { gpt_race_due = 1 } } }
+			h_bet4_click_enabled = { NOT = { check_variable = { gpt_race_due = 1 } } }
+			h_run_click_enabled = { gpt_race_ready = yes }
+			h_civ_click_enabled = { gpt_gaming_can_build_civ = yes }
+			h_mil_click_enabled = { gpt_gaming_can_build_mil = yes }
+		}
+		effects = {
+			tab1_click = { set_variable = { gpt_gaming_tab = 1 } }
+			tab2_click = { set_variable = { gpt_gaming_tab = 2 } }
+			s_pull_click = { gpt_slots_spin = yes }
+			h_bet1_click = { set_variable = { gpt_race_bet = 1 } }
+			h_bet2_click = { set_variable = { gpt_race_bet = 2 } }
+			h_bet3_click = { set_variable = { gpt_race_bet = 3 } }
+			h_bet4_click = { set_variable = { gpt_race_bet = 4 } }
+			h_run_click = { gpt_race_run = yes }
+			h_civ_click = { gpt_race_claim_civ = yes }
+			h_mil_click = { gpt_race_claim_mil = yes }
+			leave_click = { set_variable = { gpt_gaming_open = 0 } }
+		}
+	}
+}
