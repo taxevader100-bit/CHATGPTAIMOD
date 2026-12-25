@@ -10,11 +10,22 @@ focus_tree = {
 	}
 
 	default = no
-	continuous_focus_position = { x = 50 y = 980 }
+	continuous_focus_position = { x = 50 y = 2500 }
 
+	# The tree has the shape of a ger: the Kurultai is the smoke hole, and each chapter hangs lower the further out it is.
 	shortcut = {
 		name = MON_khan_shortcut
 		target = MON_the_kurultai
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = MON_baron_shortcut
+		target = MON_the_baron
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = MON_ancestors_shortcut
+		target = MON_ministry_of_ancestors
 		scroll_wheel_factor = 0.65
 	}
 	shortcut = {
@@ -23,19 +34,41 @@ focus_tree = {
 		scroll_wheel_factor = 0.65
 	}
 	shortcut = {
+		name = MON_songs_shortcut
+		target = MON_the_ministry_of_songs
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
 		name = MON_horde_shortcut
 		target = MON_mongolia_people_army
 		scroll_wheel_factor = 0.65
 	}
+	shortcut = {
+		name = MON_horses_shortcut
+		target = MON_three_million_horses
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = MON_gobi_shortcut
+		target = MON_into_the_gobi
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = MON_visits_shortcut
+		target = MON_courtesy_visits
+		scroll_wheel_factor = 0.65
+	}
 
-	# The Kurultai: who the new horde thinks it is.
+	# The Kurultai
 
 	focus = {
 		id = MON_the_kurultai
 		icon = GFX_focus_YUG_pan_slavic_congress
-		x = 4
+		x = 85
 		y = 0
 		cost = 5
+		# The whole tree hangs from this focus, so this keeps an AI Mongolia out of all of it.
+		available = { is_ai = no }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 5 }
@@ -46,13 +79,28 @@ focus_tree = {
 	}
 
 	focus = {
+		id = MON_keeper_of_the_hats
+		icon = GFX_goal_saga_MON_keeper_of_the_hats
+		x = 73
+		y = 1
+		cost = 1
+		prerequisite = { focus = MON_the_kurultai }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
 		id = MON_the_marshal
 		icon = GFX_focus_AFG_defender_of_central_asia
-		x = 2
+		x = 77
 		y = 1
 		cost = 5
 		prerequisite = { focus = MON_the_kurultai }
-		mutually_exclusive = { focus = MON_the_eternal_blue_sky }
+		mutually_exclusive = { focus = MON_the_baron focus = MON_bogd_search focus = MON_the_eternal_blue_sky }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 5 }
@@ -63,29 +111,836 @@ focus_tree = {
 	}
 
 	focus = {
+		id = MON_the_baron
+		icon = GFX_goal_saga_MON_the_baron
+		x = 83
+		y = 1
+		cost = 2
+		prerequisite = { focus = MON_the_kurultai }
+		mutually_exclusive = { focus = MON_the_marshal focus = MON_bogd_search focus = MON_the_eternal_blue_sky }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = MON_baron_idea
+			hidden_effect = { set_global_flag = MON_choibalsan_ascended_flag }
+			add_country_leader_role = {
+				character = MON_baron
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = marxism
+					traits = { }
+				}
+				promote_leader = yes
+			}
+			set_cosmetic_tag = MON_BARON
+		}
+	}
+
+	focus = {
+		id = MON_bogd_search
+		icon = GFX_goal_saga_MON_bogd_search
+		x = 89
+		y = 1
+		cost = 2
+		prerequisite = { focus = MON_the_kurultai }
+		mutually_exclusive = { focus = MON_the_marshal focus = MON_the_baron focus = MON_the_eternal_blue_sky }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = MON_bogd_idea
+			hidden_effect = { set_global_flag = MON_choibalsan_ascended_flag }
+			add_country_leader_role = {
+				character = MON_ninth_bogd
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = marxism
+					traits = { }
+				}
+				promote_leader = yes
+			}
+			set_cosmetic_tag = MON_BOGD
+		}
+	}
+
+	focus = {
 		id = MON_the_eternal_blue_sky
 		icon = GFX_focus_GRE_a_land_of_mountains
-		x = 6
+		x = 93
 		y = 1
 		cost = 5
 		prerequisite = { focus = MON_the_kurultai }
-		mutually_exclusive = { focus = MON_the_marshal }
+		mutually_exclusive = { focus = MON_the_marshal focus = MON_the_baron focus = MON_bogd_search }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
 			add_ideas = MON_blue_sky_idea
+			hidden_effect = { set_global_flag = MON_choibalsan_ascended_flag }
+			add_country_leader_role = {
+				character = MON_old_khan
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = marxism
+					traits = { }
+				}
+				promote_leader = yes
+			}
 			set_cosmetic_tag = MON_BLUE_SKY
+		}
+	}
+
+	focus = {
+		id = MON_the_banquet
+		icon = GFX_goal_saga_MON_the_banquet
+		x = 97
+		y = 1
+		cost = 1
+		prerequisite = { focus = MON_the_kurultai }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_hat_pointed
+		icon = GFX_goal_saga_MON_hat_pointed
+		x = 72
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_keeper_of_the_hats }
+		mutually_exclusive = { focus = MON_hat_flat }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_hat_flat
+		icon = GFX_goal_saga_MON_hat_flat
+		x = 74
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_keeper_of_the_hats }
+		mutually_exclusive = { focus = MON_hat_pointed }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_m_portrait
+		icon = GFX_goal_saga_MON_m_portrait
+		x = 76
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_the_marshal }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_m_monastery_boy
+		icon = GFX_goal_saga_MON_m_monastery_boy
+		x = 78
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_the_marshal }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_b_ate_his_medal
+		icon = GFX_goal_saga_MON_b_ate_his_medal
+		x = 81
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_the_baron }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_b_sixteen_nations
+		icon = GFX_goal_saga_MON_b_sixteen_nations
+		x = 83
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_the_baron }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_b_yellow_robe
+		icon = GFX_goal_saga_MON_b_yellow_robe
+		x = 85
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_the_baron }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_bogd_toys
+		icon = GFX_goal_saga_MON_bogd_toys
+		x = 88
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_bogd_search }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_bogd_gandan
+		icon = GFX_goal_saga_MON_bogd_gandan
+		x = 90
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_bogd_search }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_sky_letter
+		icon = GFX_goal_saga_MON_sky_letter
+		x = 92
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_the_eternal_blue_sky }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_sky_mountain
+		icon = GFX_goal_saga_MON_sky_mountain
+		x = 94
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_the_eternal_blue_sky }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_salted_tea
+		icon = GFX_goal_saga_MON_salted_tea
+		x = 96
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_the_banquet }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = MON_airag
+		icon = GFX_goal_saga_MON_airag
+		x = 98
+		y = 2
+		cost = 1
+		prerequisite = { focus = MON_the_banquet }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_the_seal
+		icon = GFX_goal_saga_MON_the_seal
+		x = 73
+		y = 3
+		cost = 1
+		prerequisite = { focus = MON_hat_pointed focus = MON_hat_flat }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_m_ministers
+		icon = GFX_goal_saga_MON_m_ministers
+		x = 77
+		y = 3
+		cost = 1
+		prerequisite = { focus = MON_m_portrait }
+		prerequisite = { focus = MON_m_monastery_boy }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_b_hundred_fires
+		icon = GFX_goal_saga_MON_b_hundred_fires
+		x = 82
+		y = 3
+		cost = 1
+		prerequisite = { focus = MON_b_ate_his_medal }
+		prerequisite = { focus = MON_b_sixteen_nations }
+		prerequisite = { focus = MON_b_yellow_robe }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_b_stolen_king
+		icon = GFX_goal_saga_MON_b_stolen_king
+		x = 84
+		y = 3
+		cost = 1
+		prerequisite = { focus = MON_b_ate_his_medal }
+		prerequisite = { focus = MON_b_sixteen_nations }
+		prerequisite = { focus = MON_b_yellow_robe }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = MON_bogd_red_hats
+		icon = GFX_goal_saga_MON_bogd_red_hats
+		x = 89
+		y = 3
+		cost = 1
+		prerequisite = { focus = MON_bogd_toys }
+		prerequisite = { focus = MON_bogd_gandan }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_sky_no_tax
+		icon = GFX_goal_saga_MON_sky_no_tax
+		x = 93
+		y = 3
+		cost = 1
+		prerequisite = { focus = MON_sky_letter }
+		prerequisite = { focus = MON_sky_mountain }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_guest_rules
+		icon = GFX_goal_saga_MON_guest_rules
+		x = 96
+		y = 3
+		cost = 1
+		prerequisite = { focus = MON_salted_tea }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+			SOV = {
+				army_experience = 10
+			}
+		}
+	}
+
+	focus = {
+		id = MON_nine_white_banners
+		icon = GFX_goal_saga_MON_nine_white_banners
+		x = 73
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_the_seal }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = MON_m_border
+		icon = GFX_goal_saga_MON_m_border
+		x = 76
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_m_ministers }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			819 = {
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = { all_provinces = yes limit_to_border = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_m_the_question
+		icon = GFX_goal_saga_MON_m_the_question
+		x = 78
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_m_ministers }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = MON_b_the_list
+		icon = GFX_goal_saga_MON_b_the_list
+		x = 83
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_b_hundred_fires }
+		prerequisite = { focus = MON_b_stolen_king }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = MON_bogd_medicine
+		icon = GFX_goal_saga_MON_bogd_medicine
+		x = 88
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_bogd_red_hats }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_bogd_medicine
+				bonus = 0.5
+				uses = 1
+				category = support_tech
+			}
+		}
+	}
+
+	focus = {
+		id = MON_bogd_mercy
+		icon = GFX_goal_saga_MON_bogd_mercy
+		x = 90
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_bogd_red_hats }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_sky_felt_walls
+		icon = GFX_goal_saga_MON_sky_felt_walls
+		x = 92
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_sky_no_tax }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_sky_wolf
+		icon = GFX_goal_saga_MON_sky_wolf
+		x = 94
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_sky_no_tax }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_m_vote
+		icon = GFX_goal_saga_MON_m_vote
+		x = 77
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_m_border }
+		prerequisite = { focus = MON_m_the_question }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = MON_b_fortune_tellers
+		icon = GFX_goal_saga_MON_b_fortune_tellers
+		x = 83
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_b_the_list }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_bogd_blessing
+		icon = GFX_goal_saga_MON_bogd_blessing
+		x = 89
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_bogd_medicine }
+		prerequisite = { focus = MON_bogd_mercy }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_sky_election
+		icon = GFX_goal_saga_MON_sky_election
+		x = 93
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_sky_felt_walls }
+		prerequisite = { focus = MON_sky_wolf }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = MON_m_medals
+		icon = GFX_goal_saga_MON_m_medals
+		x = 77
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_m_vote }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_b_regent
+		icon = GFX_goal_saga_MON_b_regent
+		x = 80
+		y = 6
+		cost = 2
+		prerequisite = { focus = MON_b_fortune_tellers }
+		mutually_exclusive = { focus = MON_b_god_of_war focus = MON_b_tsar focus = MON_b_second_khan }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_baron_idea
+				add_idea = MON_baron_regent_idea
+			}
+			add_country_leader_role = {
+				character = MON_baron_regent
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = marxism
+					traits = { }
+				}
+				promote_leader = yes
+			}
+		}
+	}
+
+	focus = {
+		id = MON_b_god_of_war
+		icon = GFX_goal_saga_MON_b_god_of_war
+		x = 82
+		y = 6
+		cost = 2
+		prerequisite = { focus = MON_b_fortune_tellers }
+		mutually_exclusive = { focus = MON_b_regent focus = MON_b_tsar focus = MON_b_second_khan }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_baron_idea
+				add_idea = MON_baron_mad_idea
+			}
+			add_country_leader_role = {
+				character = MON_baron_mad
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = marxism
+					traits = { }
+				}
+				promote_leader = yes
+			}
+		}
+	}
+
+	focus = {
+		id = MON_b_tsar
+		icon = GFX_goal_saga_MON_b_tsar
+		x = 84
+		y = 6
+		cost = 2
+		prerequisite = { focus = MON_b_fortune_tellers }
+		mutually_exclusive = { focus = MON_b_regent focus = MON_b_god_of_war focus = MON_b_second_khan }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_baron_idea
+				add_idea = MON_baron_tsar_idea
+			}
+			add_country_leader_role = {
+				character = MON_baron_tsar
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = marxism
+					traits = { }
+				}
+				promote_leader = yes
+			}
+			set_cosmetic_tag = MON_BARON_TSAR
+		}
+	}
+
+	focus = {
+		id = MON_b_second_khan
+		icon = GFX_goal_saga_MON_b_second_khan
+		x = 86
+		y = 6
+		cost = 2
+		prerequisite = { focus = MON_b_fortune_tellers }
+		mutually_exclusive = { focus = MON_b_regent focus = MON_b_god_of_war focus = MON_b_tsar }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_baron_idea
+				add_idea = MON_baron_khan_idea
+			}
+			add_country_leader_role = {
+				character = MON_baron_khan
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = marxism
+					traits = { }
+				}
+				promote_leader = yes
+			}
+		}
+	}
+
+	focus = {
+		id = MON_bogd_elephant
+		icon = GFX_goal_saga_MON_bogd_elephant
+		x = 89
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_bogd_blessing }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = MON_sky_four_hounds
+		icon = GFX_goal_saga_MON_sky_four_hounds
+		x = 93
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_sky_election }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_b_drains
+		icon = GFX_goal_saga_MON_b_drains
+		x = 80
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_b_regent }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			330 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = MON_b_owls
+		icon = GFX_goal_saga_MON_b_owls
+		x = 82
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_b_god_of_war }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = MON_b_coronation
+		icon = GFX_goal_saga_MON_b_coronation
+		x = 84
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_b_tsar }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_b_empire_map
+		icon = GFX_goal_saga_MON_b_empire_map
+		x = 86
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_b_second_khan }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
 		}
 	}
 
 	focus = {
 		id = MON_the_great_yasa
 		icon = GFX_focus_AFG_curtail_pashtunwali_primacy
-		x = 4
-		y = 2
+		x = 85
+		y = 8
 		cost = 5
-		prerequisite = { focus = MON_the_marshal focus = MON_the_eternal_blue_sky }
+		prerequisite = { focus = MON_m_medals focus = MON_b_drains focus = MON_b_owls focus = MON_b_coronation focus = MON_b_empire_map focus = MON_bogd_elephant focus = MON_sky_four_hounds }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 5 }
@@ -97,10 +952,25 @@ focus_tree = {
 	}
 
 	focus = {
+		id = MON_state_shaman
+		icon = GFX_goal_saga_MON_state_shaman
+		x = 81
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_the_great_yasa }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
 		id = MON_the_yam
 		icon = GFX_focus_AFG_telegraph
-		x = 2
-		y = 3
+		x = 84
+		y = 9
 		cost = 5
 		prerequisite = { focus = MON_the_great_yasa }
 		available_if_capitulated = yes
@@ -120,8 +990,8 @@ focus_tree = {
 	focus = {
 		id = MON_one_monastery
 		icon = GFX_focus_smiling_buddha
-		x = 6
-		y = 3
+		x = 86
+		y = 9
 		cost = 5
 		prerequisite = { focus = MON_the_great_yasa }
 		available_if_capitulated = yes
@@ -134,10 +1004,164 @@ focus_tree = {
 	}
 
 	focus = {
+		id = MON_the_old_script
+		icon = GFX_goal_saga_MON_the_old_script
+		x = 89
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_the_great_yasa }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_the_old_script
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = MON_weather_office
+		icon = GFX_goal_saga_MON_weather_office
+		x = 80
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_state_shaman }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_fire_rules
+		icon = GFX_goal_saga_MON_fire_rules
+		x = 82
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_state_shaman }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_keep_script
+		icon = GFX_goal_saga_MON_keep_script
+		x = 88
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_the_old_script }
+		mutually_exclusive = { focus = MON_new_script }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_new_script
+		icon = GFX_goal_saga_MON_new_script
+		x = 90
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_the_old_script }
+		mutually_exclusive = { focus = MON_keep_script }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_ovoo_survey
+		icon = GFX_goal_saga_MON_ovoo_survey
+		x = 80
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_weather_office }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			820 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = MON_camel_library
+		icon = GFX_goal_saga_MON_camel_library
+		x = 88
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_keep_script focus = MON_new_script }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_camel_library
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = MON_one_newspaper
+		icon = GFX_goal_saga_MON_one_newspaper
+		x = 90
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_keep_script focus = MON_new_script }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_secret_history
+		icon = GFX_goal_saga_MON_secret_history
+		x = 88
+		y = 12
+		cost = 1
+		prerequisite = { focus = MON_camel_library }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_secret_history
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
 		id = MON_mobilize_the_steppes
 		icon = GFX_focus_AFG_against_kabul
-		x = 4
-		y = 4
+		x = 85
+		y = 13
 		cost = 10
 		prerequisite = { focus = MON_the_yam }
 		prerequisite = { focus = MON_one_monastery }
@@ -152,8 +1176,8 @@ focus_tree = {
 	focus = {
 		id = MON_every_fifth_horse
 		icon = GFX_focus_generic_horse_studs
-		x = 4
-		y = 5
+		x = 82
+		y = 14
 		cost = 5
 		prerequisite = { focus = MON_mobilize_the_steppes }
 		available_if_capitulated = yes
@@ -170,14 +1194,95 @@ focus_tree = {
 		}
 	}
 
-	# The economy: Moscow's credit or the caravans.
+	focus = {
+		id = MON_court
+		icon = GFX_goal_saga_MON_court
+		x = 86
+		y = 14
+		cost = 1
+		prerequisite = { focus = MON_mobilize_the_steppes }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = MON_imperial_stamps
+		icon = GFX_goal_saga_MON_imperial_stamps
+		x = 84
+		y = 15
+		cost = 1
+		prerequisite = { focus = MON_court }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = MON_chamberlain
+		icon = GFX_goal_saga_MON_chamberlain
+		x = 86
+		y = 15
+		cost = 2
+		prerequisite = { focus = MON_court }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = MON_court_1
+		}
+	}
+
+	focus = {
+		id = MON_blue_scarves
+		icon = GFX_goal_saga_MON_blue_scarves
+		x = 88
+		y = 15
+		cost = 1
+		prerequisite = { focus = MON_court }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = MON_golden_tent
+		icon = GFX_goal_saga_MON_golden_tent
+		x = 86
+		y = 16
+		cost = 2
+		prerequisite = { focus = MON_imperial_stamps }
+		prerequisite = { focus = MON_chamberlain }
+		prerequisite = { focus = MON_blue_scarves }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_court_1
+				add_idea = MON_court_2
+			}
+		}
+	}
+
+	# Herds and Factories
 
 	focus = {
 		id = MON_count_the_camels
 		icon = GFX_focus_generic_camel_corps
-		x = 15
-		y = 0
+		x = 60
+		y = 2
 		cost = 10
+		prerequisite = { focus = MON_the_kurultai }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = { factor = 5 }
@@ -196,8 +1301,8 @@ focus_tree = {
 	focus = {
 		id = MON_choibalsan_university
 		icon = GFX_focus_generic_university_1
-		x = 11
-		y = 1
+		x = 56
+		y = 3
 		cost = 10
 		prerequisite = { focus = MON_count_the_camels }
 		available_if_capitulated = yes
@@ -209,49 +1314,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = MON_soviet_experts
-		icon = GFX_focus_generic_befriend_mongolia
-		x = 11
-		y = 2
-		cost = 10
-		prerequisite = { focus = MON_choibalsan_university }
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 5 }
-		completion_reward = {
-			add_ideas = MON_sov_advisors
-			every_army_leader = {
-				add_skill_level = 1
-			}
-		}
-	}
-
-	focus = {
-		id = MON_soviet_science
-		icon = GFX_focus_PRC_form_the_yanan_university
-		x = 11
-		y = 3
-		cost = 10
-		prerequisite = { focus = MON_soviet_experts }
-		available_if_capitulated = yes
-		available = {
-			OR = {
-				SOV = { has_war_with = GER }
-				date > 1941.6.22
-			}
-		}
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		ai_will_do = { factor = 5 }
-		completion_reward = {
-			add_research_slot = 1
-		}
-	}
-
-	focus = {
 		id = MON_the_combine
 		icon = GFX_focus_AST_wool_agreement
-		x = 15
-		y = 1
+		x = 59
+		y = 3
 		cost = 10
 		prerequisite = { focus = MON_count_the_camels }
 		available_if_capitulated = yes
@@ -272,8 +1338,8 @@ focus_tree = {
 	focus = {
 		id = MON_the_nalaikh_line
 		icon = GFX_focus_generic_coal_mining
-		x = 19
-		y = 1
+		x = 63
+		y = 3
 		cost = 5
 		prerequisite = { focus = MON_count_the_camels }
 		available_if_capitulated = yes
@@ -293,10 +1359,28 @@ focus_tree = {
 	}
 
 	focus = {
+		id = MON_soviet_experts
+		icon = GFX_focus_generic_befriend_mongolia
+		x = 56
+		y = 4
+		cost = 10
+		prerequisite = { focus = MON_choibalsan_university }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = MON_sov_advisors
+			every_army_leader = {
+				add_skill_level = 1
+			}
+		}
+	}
+
+	focus = {
 		id = MON_soviet_investments
 		icon = GFX_focus_chi_mission_to_the_soviet_union
-		x = 13
-		y = 2
+		x = 58
+		y = 4
 		cost = 10
 		prerequisite = { focus = MON_the_combine }
 		mutually_exclusive = { focus = MON_the_silk_road }
@@ -319,8 +1403,8 @@ focus_tree = {
 	focus = {
 		id = MON_the_silk_road
 		icon = GFX_focus_RAJ_the_silk_road
-		x = 17
-		y = 2
+		x = 60
+		y = 4
 		cost = 10
 		prerequisite = { focus = MON_the_combine }
 		mutually_exclusive = { focus = MON_soviet_investments }
@@ -341,10 +1425,65 @@ focus_tree = {
 	}
 
 	focus = {
+		id = MON_coal_for_the_chimney
+		icon = GFX_goal_saga_MON_coal_for_the_chimney
+		x = 62
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_the_nalaikh_line }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			330 = {
+				add_resource = { type = steel amount = 8 }
+			}
+		}
+	}
+
+	focus = {
+		id = MON_wolfram
+		icon = GFX_goal_saga_MON_wolfram
+		x = 64
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_the_nalaikh_line }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			819 = {
+				add_resource = { type = tungsten amount = 8 }
+			}
+		}
+	}
+
+	focus = {
+		id = MON_soviet_science
+		icon = GFX_focus_PRC_form_the_yanan_university
+		x = 56
+		y = 5
+		cost = 10
+		prerequisite = { focus = MON_soviet_experts }
+		available_if_capitulated = yes
+		available = {
+			OR = {
+				SOV = { has_war_with = GER }
+				date > 1941.6.22
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
 		id = MON_soviet_model
 		icon = GFX_focus_AFG_a_modern_economy
-		x = 15
-		y = 3
+		x = 59
+		y = 5
 		cost = 10
 		prerequisite = { focus = MON_soviet_investments focus = MON_the_silk_road }
 		available_if_capitulated = yes
@@ -370,10 +1509,25 @@ focus_tree = {
 	}
 
 	focus = {
+		id = MON_gold_teeth
+		icon = GFX_goal_saga_MON_gold_teeth
+		x = 62
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_coal_for_the_chimney }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
 		id = MON_local_arms_production
 		icon = GFX_focus_PER_develop_qorkhaneh
-		x = 15
-		y = 4
+		x = 59
+		y = 6
 		cost = 10
 		prerequisite = { focus = MON_soviet_model }
 		available_if_capitulated = yes
@@ -402,8 +1556,8 @@ focus_tree = {
 	focus = {
 		id = MON_silver_tree
 		icon = GFX_focus_PER_embrace_opulence
-		x = 15
-		y = 5
+		x = 59
+		y = 7
 		cost = 10
 		prerequisite = { focus = MON_local_arms_production }
 		available_if_capitulated = yes
@@ -425,14 +1579,432 @@ focus_tree = {
 		}
 	}
 
-	# The army: Katyushas, tanks or special forces.
+	focus = {
+		id = MON_the_plan
+		icon = GFX_goal_saga_MON_the_plan
+		x = 60
+		y = 8
+		cost = 2
+		prerequisite = { focus = MON_silver_tree }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = MON_plan_1
+		}
+	}
+
+	focus = {
+		id = MON_meat_plant
+		icon = GFX_goal_saga_MON_meat_plant
+		x = 53
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_the_plan }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_power_station
+		icon = GFX_goal_saga_MON_power_station
+		x = 57
+		y = 9
+		cost = 2
+		prerequisite = { focus = MON_the_plan }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_pit_ponies
+		icon = GFX_goal_saga_MON_pit_ponies
+		x = 60
+		y = 9
+		cost = 2
+		prerequisite = { focus = MON_the_plan }
+		mutually_exclusive = { focus = MON_pit_engines }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_pit_engines
+		icon = GFX_goal_saga_MON_pit_engines
+		x = 62
+		y = 9
+		cost = 2
+		prerequisite = { focus = MON_the_plan }
+		mutually_exclusive = { focus = MON_pit_ponies }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_motor_road
+		icon = GFX_goal_saga_MON_motor_road
+		x = 66
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_the_plan }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			819 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = MON_tin_cans
+		icon = GFX_goal_saga_MON_tin_cans
+		x = 52
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_meat_plant }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = MON }
+		}
+	}
+
+	focus = {
+		id = MON_felt_boots
+		icon = GFX_goal_saga_MON_felt_boots
+		x = 54
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_meat_plant }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 400 producer = MON }
+		}
+	}
+
+	focus = {
+		id = MON_telephone_exchange
+		icon = GFX_goal_saga_MON_telephone_exchange
+		x = 56
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_power_station }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_telephone_exchange
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = MON_state_bank
+		icon = GFX_goal_saga_MON_state_bank
+		x = 58
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_power_station }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = MON_smelter
+		icon = GFX_goal_saga_MON_smelter
+		x = 61
+		y = 10
+		cost = 2
+		prerequisite = { focus = MON_pit_ponies focus = MON_pit_engines }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			818 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_truck_depot
+		icon = GFX_goal_saga_MON_truck_depot
+		x = 64
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_motor_road }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 producer = MON }
+		}
+	}
+
+	focus = {
+		id = MON_wool_washery
+		icon = GFX_goal_saga_MON_wool_washery
+		x = 66
+		y = 10
+		cost = 2
+		prerequisite = { focus = MON_motor_road }
+		mutually_exclusive = { focus = MON_hide_tannery }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			820 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_hide_tannery
+		icon = GFX_goal_saga_MON_hide_tannery
+		x = 68
+		y = 10
+		cost = 2
+		prerequisite = { focus = MON_motor_road }
+		mutually_exclusive = { focus = MON_wool_washery }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			820 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_sheepskin_coats
+		icon = GFX_goal_saga_MON_sheepskin_coats
+		x = 54
+		y = 11
+		cost = 2
+		prerequisite = { focus = MON_felt_boots }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_coop_shops
+		icon = GFX_goal_saga_MON_coop_shops
+		x = 56
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_telephone_exchange }
+		prerequisite = { focus = MON_state_bank }
+		mutually_exclusive = { focus = MON_private_market }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_private_market
+		icon = GFX_goal_saga_MON_private_market
+		x = 58
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_telephone_exchange }
+		prerequisite = { focus = MON_state_bank }
+		mutually_exclusive = { focus = MON_coop_shops }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = MON_bridge_on_the_tuul
+		icon = GFX_goal_saga_MON_bridge_on_the_tuul
+		x = 67
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_wool_washery focus = MON_hide_tannery }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			330 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = MON_plan_second
+		icon = GFX_goal_saga_MON_plan_second
+		x = 57
+		y = 12
+		cost = 2
+		prerequisite = { focus = MON_coop_shops focus = MON_private_market }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_plan_1
+				add_idea = MON_plan_2
+			}
+		}
+	}
+
+	focus = {
+		id = MON_machine_station
+		icon = GFX_goal_saga_MON_machine_station
+		x = 59
+		y = 13
+		cost = 2
+		prerequisite = { focus = MON_plan_second }
+		prerequisite = { focus = MON_smelter }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			819 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_third_shift
+		icon = GFX_goal_saga_MON_third_shift
+		x = 61
+		y = 13
+		cost = 1
+		prerequisite = { focus = MON_plan_second }
+		prerequisite = { focus = MON_smelter }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_third_shift
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = MON_five_winters
+		icon = GFX_goal_saga_MON_five_winters
+		x = 60
+		y = 14
+		cost = 2
+		prerequisite = { focus = MON_machine_station }
+		prerequisite = { focus = MON_third_shift }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_plan_2
+				add_idea = MON_plan_3
+			}
+		}
+	}
+
+	# The Horde
 
 	focus = {
 		id = MON_mongolia_people_army
 		icon = GFX_focus_SOV_organization_centralization_discipline
-		x = 28
-		y = 0
+		x = 111
+		y = 2
 		cost = 5
+		prerequisite = { focus = MON_the_kurultai }
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 5 }
@@ -444,8 +2016,8 @@ focus_tree = {
 	focus = {
 		id = MON_the_river_khalkha
 		icon = GFX_focus_generic_attack_mongolia
-		x = 23
-		y = 1
+		x = 104
+		y = 3
 		cost = 5
 		prerequisite = { focus = MON_mongolia_people_army }
 		available_if_capitulated = yes
@@ -463,26 +2035,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = MON_spirit_of_genghis
-		icon = GFX_focus_PER_modern_cataphract
-		x = 23
-		y = 2
-		cost = 5
-		prerequisite = { focus = MON_the_river_khalkha }
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 5 }
-		completion_reward = {
-			custom_effect_tooltip = MON_ghost_adviser_tt
-			show_ideas_tooltip = MON_buyannmeh
-		}
-	}
-
-	focus = {
 		id = MON_legacy_of_khanate
 		icon = GFX_goal_generic_cavalry
-		x = 28
-		y = 1
+		x = 110
+		y = 3
 		cost = 10
 		prerequisite = { focus = MON_mongolia_people_army }
 		available_if_capitulated = yes
@@ -505,8 +2061,8 @@ focus_tree = {
 	focus = {
 		id = MON_new_rifles
 		icon = GFX_goal_generic_small_arms
-		x = 33
-		y = 1
+		x = 117
+		y = 3
 		cost = 5
 		prerequisite = { focus = MON_mongolia_people_army }
 		available_if_capitulated = yes
@@ -529,10 +2085,46 @@ focus_tree = {
 	}
 
 	focus = {
+		id = MON_spirit_of_genghis
+		icon = GFX_focus_PER_modern_cataphract
+		x = 102
+		y = 4
+		cost = 5
+		prerequisite = { focus = MON_the_river_khalkha }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			custom_effect_tooltip = MON_ghost_adviser_tt
+			show_ideas_tooltip = MON_buyannmeh
+		}
+	}
+
+	focus = {
+		id = MON_map_school
+		icon = GFX_goal_saga_MON_map_school
+		x = 105
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_the_river_khalkha }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = MON_map_school
+				cost_reduction = 0.15
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
 		id = MON_seen_at_kaifeng
 		icon = GFX_focus_SOV_rocket
-		x = 25
-		y = 2
+		x = 108
+		y = 4
 		cost = 5
 		prerequisite = { focus = MON_legacy_of_khanate }
 		mutually_exclusive = { focus = MON_heavy_horse focus = MON_the_keshig }
@@ -578,77 +2170,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = MON_whistling_arrows
-		icon = GFX_focus_rocketry
-		x = 25
-		y = 3
-		cost = 5
-		prerequisite = { focus = MON_seen_at_kaifeng }
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 5 }
-		completion_reward = {
-			add_tech_bonus = {
-				name = MON_whistling_arrows
-				bonus = 1.0
-				uses = 3
-				category = rocketry
-			}
-			330 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = MON_petrol_horse
-		icon = GFX_goal_generic_army_motorized
-		x = 25
-		y = 4
-		cost = 5
-		prerequisite = { focus = MON_whistling_arrows }
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 5 }
-		completion_reward = {
-			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 1500 producer = MON }
-			add_tech_bonus = {
-				name = MON_petrol_horse
-				bonus = 1.0
-				uses = 2
-				category = motorized_equipment
-			}
-		}
-	}
-
-	focus = {
-		id = MON_the_sky_falls
-		icon = GFX_goal_generic_army_artillery2
-		x = 25
-		y = 5
-		cost = 10
-		prerequisite = { focus = MON_petrol_horse }
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 5 }
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = MON_rockets_2
-				add_idea = MON_rockets_3
-			}
-		}
-	}
-
-	focus = {
 		id = MON_heavy_horse
 		icon = GFX_focus_generic_tank_production
-		x = 28
-		y = 2
+		x = 110
+		y = 4
 		cost = 5
 		prerequisite = { focus = MON_legacy_of_khanate }
 		mutually_exclusive = { focus = MON_seen_at_kaifeng focus = MON_the_keshig }
@@ -693,84 +2218,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = MON_paid_by_herders
-		icon = GFX_focus_generic_tank_assembly
-		x = 28
-		y = 3
-		cost = 5
-		prerequisite = { focus = MON_heavy_horse }
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 5 }
-		completion_reward = {
-			330 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-			add_tech_bonus = {
-				name = MON_paid_by_herders
-				bonus = 1.0
-				uses = 2
-				technology = shit_guns
-				technology = medium_guns2
-				technology = medium_guns3
-				technology = heavy_guns2
-				technology = heavy_guns3
-			}
-		}
-	}
-
-	focus = {
-		id = MON_bain_tsagan
-		icon = GFX_focus_generic_tank_assault
-		x = 28
-		y = 4
-		cost = 5
-		prerequisite = { focus = MON_paid_by_herders }
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 5 }
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = MON_tanks_1
-				add_idea = MON_tanks_2
-			}
-			add_mastery_bonus = {
-				bonus = 0.10
-				days = 240
-				track = armor
-				name = MON_bain_tsagan
-			}
-		}
-	}
-
-	focus = {
-		id = MON_subutai
-		icon = GFX_goal_generic_army_tanks
-		x = 28
-		y = 5
-		cost = 10
-		prerequisite = { focus = MON_bain_tsagan }
-		available_if_capitulated = yes
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 5 }
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = MON_tanks_2
-				add_idea = MON_tanks_3
-			}
-		}
-	}
-
-	focus = {
 		id = MON_the_keshig
 		icon = GFX_focus_AFG_royal_guard
-		x = 31
-		y = 2
+		x = 112
+		y = 4
 		cost = 5
 		prerequisite = { focus = MON_legacy_of_khanate }
 		mutually_exclusive = { focus = MON_seen_at_kaifeng focus = MON_heavy_horse }
@@ -815,10 +2266,167 @@ focus_tree = {
 	}
 
 	focus = {
+		id = MON_shoot_backwards
+		icon = GFX_goal_saga_MON_shoot_backwards
+		x = 114
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_new_rifles }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_mastery = { amount = 25 folder = land }
+		}
+	}
+
+	focus = {
+		id = MON_sabres
+		icon = GFX_goal_saga_MON_sabres
+		x = 116
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_new_rifles }
+		mutually_exclusive = { focus = MON_carbines }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = MON }
+		}
+	}
+
+	focus = {
+		id = MON_carbines
+		icon = GFX_goal_saga_MON_carbines
+		x = 118
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_new_rifles }
+		mutually_exclusive = { focus = MON_sabres }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_carbines
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = MON_one_order
+		icon = GFX_goal_saga_MON_one_order
+		x = 120
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_new_rifles }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_feigned_retreat
+		icon = GFX_goal_saga_MON_feigned_retreat
+		x = 104
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_map_school }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = MON_the_ring
+		icon = GFX_goal_saga_MON_the_ring
+		x = 106
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_map_school }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_mastery = { amount = 25 folder = land }
+		}
+	}
+
+	focus = {
+		id = MON_whistling_arrows
+		icon = GFX_focus_rocketry
+		x = 108
+		y = 5
+		cost = 5
+		prerequisite = { focus = MON_seen_at_kaifeng }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_whistling_arrows
+				bonus = 1.0
+				uses = 3
+				category = rocketry
+			}
+			330 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_paid_by_herders
+		icon = GFX_focus_generic_tank_assembly
+		x = 110
+		y = 5
+		cost = 5
+		prerequisite = { focus = MON_heavy_horse }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = MON_paid_by_herders
+				bonus = 1.0
+				uses = 2
+				technology = shit_guns
+				technology = medium_guns2
+				technology = medium_guns3
+				technology = heavy_guns2
+				technology = heavy_guns3
+			}
+		}
+	}
+
+	focus = {
 		id = MON_marmot_hunters
 		icon = GFX_goal_generic_special_forces
-		x = 31
-		y = 3
+		x = 112
+		y = 5
 		cost = 5
 		prerequisite = { focus = MON_the_keshig }
 		available_if_capitulated = yes
@@ -843,10 +2451,91 @@ focus_tree = {
 	}
 
 	focus = {
+		id = MON_artillery_park
+		icon = GFX_goal_saga_MON_artillery_park
+		x = 117
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_sabres focus = MON_carbines }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_artillery_park
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = MON_night_march
+		icon = GFX_goal_saga_MON_night_march
+		x = 105
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_feigned_retreat }
+		prerequisite = { focus = MON_the_ring }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_petrol_horse
+		icon = GFX_goal_generic_army_motorized
+		x = 108
+		y = 6
+		cost = 5
+		prerequisite = { focus = MON_whistling_arrows }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 1500 producer = MON }
+			add_tech_bonus = {
+				name = MON_petrol_horse
+				bonus = 1.0
+				uses = 2
+				category = motorized_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = MON_bain_tsagan
+		icon = GFX_focus_generic_tank_assault
+		x = 110
+		y = 6
+		cost = 5
+		prerequisite = { focus = MON_paid_by_herders }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_tanks_1
+				add_idea = MON_tanks_2
+			}
+			add_mastery_bonus = {
+				bonus = 0.10
+				days = 240
+				track = armor
+				name = MON_bain_tsagan
+			}
+		}
+	}
+
+	focus = {
 		id = MON_the_great_hunt
 		icon = GFX_focus_SMB_special_forces_option_1
-		x = 31
-		y = 4
+		x = 112
+		y = 6
 		cost = 5
 		prerequisite = { focus = MON_marmot_hunters }
 		available_if_capitulated = yes
@@ -861,10 +2550,46 @@ focus_tree = {
 	}
 
 	focus = {
+		id = MON_the_sky_falls
+		icon = GFX_goal_generic_army_artillery2
+		x = 108
+		y = 7
+		cost = 10
+		prerequisite = { focus = MON_petrol_horse }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_rockets_2
+				add_idea = MON_rockets_3
+			}
+		}
+	}
+
+	focus = {
+		id = MON_subutai
+		icon = GFX_goal_generic_army_tanks
+		x = 110
+		y = 7
+		cost = 10
+		prerequisite = { focus = MON_bain_tsagan }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_tanks_2
+				add_idea = MON_tanks_3
+			}
+		}
+	}
+
+	focus = {
 		id = MON_nobody_crosses_the_gobi
 		icon = GFX_focus_generic_desert_training
-		x = 31
-		y = 5
+		x = 112
+		y = 7
 		cost = 10
 		prerequisite = { focus = MON_the_great_hunt }
 		available_if_capitulated = yes
@@ -881,8 +2606,8 @@ focus_tree = {
 	focus = {
 		id = MON_golden_horde
 		icon = GFX_focus_ger_great_red_menace
-		x = 28
-		y = 6
+		x = 110
+		y = 8
 		cost = 10
 		prerequisite = { focus = MON_the_sky_falls focus = MON_subutai focus = MON_nobody_crosses_the_gobi }
 		available_if_capitulated = yes
@@ -892,6 +2617,2358 @@ focus_tree = {
 			swap_ideas = {
 				remove_idea = MON_spirit_of_genghis_idea
 				add_idea = MON_golden_horde_idea
+			}
+		}
+	}
+
+	focus = {
+		id = MON_the_tumens
+		icon = GFX_goal_saga_MON_the_tumens
+		x = 111
+		y = 9
+		cost = 2
+		prerequisite = { focus = MON_golden_horde }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = MON_tumen_1
+		}
+	}
+
+	focus = {
+		id = MON_riders_school
+		icon = GFX_goal_saga_MON_riders_school
+		x = 104
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_the_tumens }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_recruit_tent
+		icon = GFX_goal_saga_MON_recruit_tent
+		x = 107
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_the_tumens }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 4000
+		}
+	}
+
+	focus = {
+		id = MON_tumen_second
+		icon = GFX_goal_saga_MON_tumen_second
+		x = 110
+		y = 10
+		cost = 2
+		prerequisite = { focus = MON_the_tumens }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_tumen_1
+				add_idea = MON_tumen_2
+			}
+		}
+	}
+
+	focus = {
+		id = MON_armoured_cars
+		icon = GFX_goal_saga_MON_armoured_cars
+		x = 112
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_the_tumens }
+		mutually_exclusive = { focus = MON_horse_guns }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_armoured_cars
+				bonus = 0.5
+				uses = 1
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = MON_horse_guns
+		icon = GFX_goal_saga_MON_horse_guns
+		x = 114
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_the_tumens }
+		mutually_exclusive = { focus = MON_armoured_cars }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_horse_guns
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = MON_army_workshop
+		icon = GFX_goal_saga_MON_army_workshop
+		x = 117
+		y = 10
+		cost = 2
+		prerequisite = { focus = MON_the_tumens }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			819 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_tumen_first
+		icon = GFX_goal_saga_MON_tumen_first
+		x = 104
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_riders_school }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = MON_widows_regiment
+		icon = GFX_goal_saga_MON_widows_regiment
+		x = 106
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_recruit_tent }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 4000
+		}
+	}
+
+	focus = {
+		id = MON_veterans
+		icon = GFX_goal_saga_MON_veterans
+		x = 108
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_recruit_tent }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			random_army_leader = {
+				add_skill_level = 1
+			}
+		}
+	}
+
+	focus = {
+		id = MON_anti_tank_dogs
+		icon = GFX_goal_saga_MON_anti_tank_dogs
+		x = 113
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_armoured_cars focus = MON_horse_guns }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 60 producer = MON }
+		}
+	}
+
+	focus = {
+		id = MON_field_kitchen
+		icon = GFX_goal_saga_MON_field_kitchen
+		x = 116
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_army_workshop }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = MON }
+		}
+	}
+
+	focus = {
+		id = MON_tumen_arsenal
+		icon = GFX_goal_saga_MON_tumen_arsenal
+		x = 118
+		y = 11
+		cost = 2
+		prerequisite = { focus = MON_army_workshop }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_medics
+		icon = GFX_goal_saga_MON_medics
+		x = 107
+		y = 12
+		cost = 1
+		prerequisite = { focus = MON_widows_regiment }
+		prerequisite = { focus = MON_veterans }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_medics
+				bonus = 0.5
+				uses = 1
+				category = support_tech
+			}
+		}
+	}
+
+	focus = {
+		id = MON_great_tumen
+		icon = GFX_goal_saga_MON_great_tumen
+		x = 111
+		y = 13
+		cost = 2
+		prerequisite = { focus = MON_medics }
+		prerequisite = { focus = MON_tumen_second }
+		prerequisite = { focus = MON_anti_tank_dogs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_tumen_2
+				add_idea = MON_tumen_3
+			}
+		}
+	}
+
+	# Songs and Games
+
+	focus = {
+		id = MON_the_ministry_of_songs
+		icon = GFX_goal_saga_MON_the_ministry_of_songs
+		x = 42
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_the_kurultai }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_throat_singing
+		icon = GFX_goal_saga_MON_throat_singing
+		x = 37
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_the_ministry_of_songs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = MON_three_games
+		icon = GFX_goal_saga_MON_three_games
+		x = 41
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_the_ministry_of_songs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_theatre
+		icon = GFX_goal_saga_MON_theatre
+		x = 46
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_the_ministry_of_songs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_horse_head_fiddle
+		icon = GFX_goal_saga_MON_horse_head_fiddle
+		x = 37
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_throat_singing }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_open_jacket
+		icon = GFX_goal_saga_MON_open_jacket
+		x = 40
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_three_games }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_child_jockeys
+		icon = GFX_goal_saga_MON_child_jockeys
+		x = 42
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_three_games }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_ballet
+		icon = GFX_goal_saga_MON_ballet
+		x = 44
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_theatre }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = MON_the_circus
+		icon = GFX_goal_saga_MON_the_circus
+		x = 46
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_theatre }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_poets
+		icon = GFX_goal_saga_MON_poets
+		x = 48
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_theatre }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_poets
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = MON_long_song
+		icon = GFX_goal_saga_MON_long_song
+		x = 36
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_horse_head_fiddle }
+		mutually_exclusive = { focus = MON_marching_song }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_marching_song
+		icon = GFX_goal_saga_MON_marching_song
+		x = 38
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_horse_head_fiddle }
+		mutually_exclusive = { focus = MON_long_song }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_archers_song
+		icon = GFX_goal_saga_MON_archers_song
+		x = 40
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_open_jacket }
+		prerequisite = { focus = MON_child_jockeys }
+		mutually_exclusive = { focus = MON_anklebones }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_archers_song
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = MON_anklebones
+		icon = GFX_goal_saga_MON_anklebones
+		x = 42
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_open_jacket }
+		prerequisite = { focus = MON_child_jockeys }
+		mutually_exclusive = { focus = MON_archers_song }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_first_film
+		icon = GFX_goal_saga_MON_first_film
+		x = 46
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_the_circus }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = MON_champions_battalion
+		icon = GFX_goal_saga_MON_champions_battalion
+		x = 41
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_archers_song focus = MON_anklebones }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_naadam_infantry
+		icon = GFX_goal_saga_MON_naadam_infantry
+		x = 42
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_champions_battalion }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_felt_makers
+		icon = GFX_goal_saga_MON_felt_makers
+		x = 38
+		y = 10
+		cost = 2
+		prerequisite = { focus = MON_naadam_infantry }
+		mutually_exclusive = { focus = MON_bow_makers }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			819 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_bow_makers
+		icon = GFX_goal_saga_MON_bow_makers
+		x = 40
+		y = 10
+		cost = 2
+		prerequisite = { focus = MON_naadam_infantry }
+		mutually_exclusive = { focus = MON_felt_makers }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_peoples_chorus
+		icon = GFX_goal_saga_MON_peoples_chorus
+		x = 42
+		y = 10
+		cost = 2
+		prerequisite = { focus = MON_naadam_infantry }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = MON_song_idea
+		}
+	}
+
+	focus = {
+		id = MON_radio_choir
+		icon = GFX_goal_saga_MON_radio_choir
+		x = 45
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_naadam_infantry }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_radio_choir
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = MON_snow_games
+		icon = GFX_goal_saga_MON_snow_games
+		x = 39
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_felt_makers focus = MON_bow_makers }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_snow_games
+				bonus = 0.5
+				uses = 1
+				category = support_tech
+			}
+		}
+	}
+
+	focus = {
+		id = MON_last_verse
+		icon = GFX_goal_saga_MON_last_verse
+		x = 42
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_peoples_chorus }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_gramophone
+		icon = GFX_goal_saga_MON_gramophone
+		x = 44
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_radio_choir }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_storytellers
+		icon = GFX_goal_saga_MON_storytellers
+		x = 46
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_radio_choir }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	# Horses
+
+	focus = {
+		id = MON_three_million_horses
+		icon = GFX_goal_saga_MON_three_million_horses
+		x = 133
+		y = 4
+		cost = 1
+		prerequisite = { focus = MON_the_kurultai }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_horse_census
+		icon = GFX_goal_saga_MON_horse_census
+		x = 125
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_three_million_horses }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_short_legs
+		icon = GFX_goal_saga_MON_short_legs
+		x = 128
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_three_million_horses }
+		mutually_exclusive = { focus = MON_long_legs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = MON }
+		}
+	}
+
+	focus = {
+		id = MON_long_legs
+		icon = GFX_goal_saga_MON_long_legs
+		x = 130
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_three_million_horses }
+		mutually_exclusive = { focus = MON_short_legs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_wild_horses
+		icon = GFX_goal_saga_MON_wild_horses
+		x = 132
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_three_million_horses }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_horse_trade
+		icon = GFX_goal_saga_MON_horse_trade
+		x = 136
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_three_million_horses }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = MON_horse_milk_corps
+		icon = GFX_goal_saga_MON_horse_milk_corps
+		x = 141
+		y = 5
+		cost = 1
+		prerequisite = { focus = MON_three_million_horses }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = MON_horse_names
+		icon = GFX_goal_saga_MON_horse_names
+		x = 124
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_horse_census }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_horse_doctors
+		icon = GFX_goal_saga_MON_horse_doctors
+		x = 126
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_horse_census }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_horse_doctors
+				bonus = 0.5
+				uses = 1
+				category = support_tech
+			}
+		}
+	}
+
+	focus = {
+		id = MON_remounts_first
+		icon = GFX_goal_saga_MON_remounts_first
+		x = 129
+		y = 6
+		cost = 2
+		prerequisite = { focus = MON_short_legs focus = MON_long_legs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = MON_remounts_1
+		}
+	}
+
+	focus = {
+		id = MON_horse_thieves
+		icon = GFX_goal_saga_MON_horse_thieves
+		x = 132
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_wild_horses }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_gift_horses
+		icon = GFX_goal_saga_MON_gift_horses
+		x = 134
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_horse_trade }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+			SOV = {
+				army_experience = 10
+			}
+		}
+	}
+
+	focus = {
+		id = MON_shaggy_artillery
+		icon = GFX_goal_saga_MON_shaggy_artillery
+		x = 136
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_horse_trade }
+		mutually_exclusive = { focus = MON_sledge_columns }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 50 producer = MON }
+		}
+	}
+
+	focus = {
+		id = MON_sledge_columns
+		icon = GFX_goal_saga_MON_sledge_columns
+		x = 138
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_horse_trade }
+		mutually_exclusive = { focus = MON_shaggy_artillery }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_fuel = 10000
+		}
+	}
+
+	focus = {
+		id = MON_saddle_makers
+		icon = GFX_goal_saga_MON_saddle_makers
+		x = 140
+		y = 6
+		cost = 2
+		prerequisite = { focus = MON_horse_milk_corps }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			819 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_cavalry_mortars
+		icon = GFX_goal_saga_MON_cavalry_mortars
+		x = 142
+		y = 6
+		cost = 2
+		prerequisite = { focus = MON_horse_milk_corps }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_night_herders
+		icon = GFX_goal_saga_MON_night_herders
+		x = 128
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_remounts_first }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_couriers
+		icon = GFX_goal_saga_MON_couriers
+		x = 130
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_remounts_first }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_stallion_law
+		icon = GFX_goal_saga_MON_stallion_law
+		x = 132
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_horse_thieves }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_coming_home
+		icon = GFX_goal_saga_MON_coming_home
+		x = 137
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_shaggy_artillery focus = MON_sledge_columns }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = MON_horse_archery_tanks
+		icon = GFX_goal_saga_MON_horse_archery_tanks
+		x = 142
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_cavalry_mortars }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_horse_archery_tanks
+				bonus = 0.5
+				uses = 1
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = MON_remounts_second
+		icon = GFX_goal_saga_MON_remounts_second
+		x = 129
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_night_herders }
+		prerequisite = { focus = MON_couriers }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = MON_wind_horse
+		icon = GFX_goal_saga_MON_wind_horse
+		x = 133
+		y = 9
+		cost = 2
+		prerequisite = { focus = MON_remounts_second }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_remounts_1
+				add_idea = MON_remounts_2
+			}
+		}
+	}
+
+	focus = {
+		id = MON_horse_monument
+		icon = GFX_goal_saga_MON_horse_monument
+		x = 133
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_wind_horse }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	# The Ancestors
+
+	focus = {
+		id = MON_ministry_of_ancestors
+		icon = GFX_goal_saga_MON_ministry_of_ancestors
+		x = 24
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_the_kurultai }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_ghost_ogedei
+		icon = GFX_goal_saga_MON_ghost_ogedei
+		x = 16
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_ministry_of_ancestors }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_ghost_subutai
+		icon = GFX_goal_saga_MON_ghost_subutai
+		x = 19
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_ministry_of_ancestors }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			random_army_leader = {
+				add_skill_level = 1
+			}
+		}
+	}
+
+	focus = {
+		id = MON_ancestors_first
+		icon = GFX_goal_saga_MON_ancestors_first
+		x = 22
+		y = 7
+		cost = 2
+		prerequisite = { focus = MON_ministry_of_ancestors }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = MON_ancestors_1
+		}
+	}
+
+	focus = {
+		id = MON_ghost_borte
+		icon = GFX_goal_saga_MON_ghost_borte
+		x = 26
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_ministry_of_ancestors }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = MON_ghost_rubruck
+		icon = GFX_goal_saga_MON_ghost_rubruck
+		x = 31
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_ministry_of_ancestors }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+			SOV = {
+				army_experience = 10
+			}
+		}
+	}
+
+	focus = {
+		id = MON_ghost_guillaume
+		icon = GFX_goal_saga_MON_ghost_guillaume
+		x = 16
+		y = 8
+		cost = 2
+		prerequisite = { focus = MON_ghost_ogedei }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_ghost_mukhali
+		icon = GFX_goal_saga_MON_ghost_mukhali
+		x = 18
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_ghost_subutai }
+		mutually_exclusive = { focus = MON_ghost_tolui }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = MON_ghost_mukhali
+				cost_reduction = 0.15
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = MON_ghost_tolui
+		icon = GFX_goal_saga_MON_ghost_tolui
+		x = 20
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_ghost_subutai }
+		mutually_exclusive = { focus = MON_ghost_mukhali }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = MON_black_banner
+		icon = GFX_goal_saga_MON_black_banner
+		x = 22
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_ancestors_first }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = MON_ghost_khutulun
+		icon = GFX_goal_saga_MON_ghost_khutulun
+		x = 24
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_ghost_borte }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_ghost_sorghaghtani
+		icon = GFX_goal_saga_MON_ghost_sorghaghtani
+		x = 27
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_ghost_borte }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_ghost_sorghaghtani
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = MON_ghost_accountant
+		icon = GFX_goal_saga_MON_ghost_accountant
+		x = 30
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_ghost_rubruck }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_ghost_bogd
+		icon = GFX_goal_saga_MON_ghost_bogd
+		x = 32
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_ghost_rubruck }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_ghost_batu
+		icon = GFX_goal_saga_MON_ghost_batu
+		x = 18
+		y = 9
+		cost = 2
+		prerequisite = { focus = MON_ghost_mukhali focus = MON_ghost_tolui }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_ghost_jebe
+		icon = GFX_goal_saga_MON_ghost_jebe
+		x = 20
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_ghost_mukhali focus = MON_ghost_tolui }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_ghost_jebe
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = MON_ghost_mandukhai
+		icon = GFX_goal_saga_MON_ghost_mandukhai
+		x = 26
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_ghost_sorghaghtani }
+		mutually_exclusive = { focus = MON_ghost_toregene }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			random_army_leader = {
+				add_skill_level = 1
+			}
+		}
+	}
+
+	focus = {
+		id = MON_ghost_toregene
+		icon = GFX_goal_saga_MON_ghost_toregene
+		x = 28
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_ghost_sorghaghtani }
+		mutually_exclusive = { focus = MON_ghost_mandukhai }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = MON_cold_office
+		icon = GFX_goal_saga_MON_cold_office
+		x = 24
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_ghost_batu }
+		prerequisite = { focus = MON_ghost_jebe }
+		prerequisite = { focus = MON_black_banner }
+		prerequisite = { focus = MON_ghost_khutulun }
+		prerequisite = { focus = MON_ghost_mandukhai focus = MON_ghost_toregene }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_ghost_census
+		icon = GFX_goal_saga_MON_ghost_census
+		x = 22
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_cold_office }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_ghost_school
+		icon = GFX_goal_saga_MON_ghost_school
+		x = 24
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_cold_office }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_ghost_school
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = MON_ghost_radio
+		icon = GFX_goal_saga_MON_ghost_radio
+		x = 26
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_cold_office }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_ghost_radio
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = MON_ancestors_second
+		icon = GFX_goal_saga_MON_ancestors_second
+		x = 24
+		y = 12
+		cost = 1
+		prerequisite = { focus = MON_ghost_school }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_ancestors_second
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = MON_the_grave
+		icon = GFX_goal_saga_MON_the_grave
+		x = 24
+		y = 13
+		cost = 2
+		prerequisite = { focus = MON_ghost_census }
+		prerequisite = { focus = MON_ancestors_second }
+		prerequisite = { focus = MON_ghost_radio }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_ancestors_1
+				add_idea = MON_ancestors_2
+			}
+		}
+	}
+
+	focus = {
+		id = MON_nine_fewer_than_mexico
+		icon = GFX_goal_saga_MON_nine_fewer_than_mexico
+		x = 24
+		y = 14
+		cost = 1
+		prerequisite = { focus = MON_the_grave }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	# The Gobi
+
+	focus = {
+		id = MON_into_the_gobi
+		icon = GFX_goal_saga_MON_into_the_gobi
+		x = 153
+		y = 6
+		cost = 1
+		prerequisite = { focus = MON_the_kurultai }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			817 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = MON_flaming_cliffs
+		icon = GFX_goal_saga_MON_flaming_cliffs
+		x = 147
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_into_the_gobi }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_bactrian_corps
+		icon = GFX_goal_saga_MON_bactrian_corps
+		x = 151
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_into_the_gobi }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_dig_wells
+		icon = GFX_goal_saga_MON_dig_wells
+		x = 155
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_into_the_gobi }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			817 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = MON_border_posts
+		icon = GFX_goal_saga_MON_border_posts
+		x = 159
+		y = 7
+		cost = 1
+		prerequisite = { focus = MON_into_the_gobi }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			817 = {
+				add_building_construction = {
+					type = bunker
+					level = 1
+					instant_build = yes
+					province = { all_provinces = yes limit_to_border = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_dragon_bones
+		icon = GFX_goal_saga_MON_dragon_bones
+		x = 146
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_flaming_cliffs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_dragon_bones
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = MON_fighting_dinosaurs
+		icon = GFX_goal_saga_MON_fighting_dinosaurs
+		x = 148
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_flaming_cliffs }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_camel_artillery
+		icon = GFX_goal_saga_MON_camel_artillery
+		x = 150
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_bactrian_corps }
+		mutually_exclusive = { focus = MON_camel_post }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 40 producer = MON }
+		}
+	}
+
+	focus = {
+		id = MON_camel_post
+		icon = GFX_goal_saga_MON_camel_post
+		x = 152
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_bactrian_corps }
+		mutually_exclusive = { focus = MON_camel_artillery }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_gobi_oil
+		icon = GFX_goal_saga_MON_gobi_oil
+		x = 155
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_dig_wells }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			817 = {
+				add_resource = { type = oil amount = 8 }
+			}
+		}
+	}
+
+	focus = {
+		id = MON_desert_eagles
+		icon = GFX_goal_saga_MON_desert_eagles
+		x = 158
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_border_posts }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_sand_navigation
+		icon = GFX_goal_saga_MON_sand_navigation
+		x = 160
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_border_posts }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_bone_museum
+		icon = GFX_goal_saga_MON_bone_museum
+		x = 146
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_dragon_bones }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_bone_museum
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = MON_saxaul
+		icon = GFX_goal_saga_MON_saxaul
+		x = 150
+		y = 9
+		cost = 2
+		prerequisite = { focus = MON_camel_artillery focus = MON_camel_post }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			817 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_caravan_masters
+		icon = GFX_goal_saga_MON_caravan_masters
+		x = 152
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_camel_artillery focus = MON_camel_post }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_caravan_masters
+				bonus = 0.5
+				uses = 1
+				category = motorized_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = MON_small_refinery
+		icon = GFX_goal_saga_MON_small_refinery
+		x = 154
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_gobi_oil }
+		mutually_exclusive = { focus = MON_tanker_trucks }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			330 = {
+				add_resource = { type = oil amount = 8 }
+			}
+		}
+	}
+
+	focus = {
+		id = MON_tanker_trucks
+		icon = GFX_goal_saga_MON_tanker_trucks
+		x = 156
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_gobi_oil }
+		mutually_exclusive = { focus = MON_small_refinery }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_fuel = 10000
+		}
+	}
+
+	focus = {
+		id = MON_poisoned_wells
+		icon = GFX_goal_saga_MON_poisoned_wells
+		x = 160
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_sand_navigation }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = MON }
+		}
+	}
+
+	focus = {
+		id = MON_gobi_company
+		icon = GFX_goal_saga_MON_gobi_company
+		x = 153
+		y = 10
+		cost = 2
+		prerequisite = { focus = MON_saxaul }
+		prerequisite = { focus = MON_caravan_masters }
+		prerequisite = { focus = MON_small_refinery focus = MON_tanker_trucks }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = MON_gobi_idea
+		}
+	}
+
+	focus = {
+		id = MON_camel_that_cried
+		icon = GFX_goal_saga_MON_camel_that_cried
+		x = 150
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_gobi_company }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = MON_cross_it_anyway
+		icon = GFX_goal_saga_MON_cross_it_anyway
+		x = 152
+		y = 11
+		cost = 2
+		prerequisite = { focus = MON_gobi_company }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			817 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_desert_rations
+		icon = GFX_goal_saga_MON_desert_rations
+		x = 154
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_gobi_company }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = MON_dinosaur_mascot
+		icon = GFX_goal_saga_MON_dinosaur_mascot
+		x = 156
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_gobi_company }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_petrol_dumps
+		icon = GFX_goal_saga_MON_petrol_dumps
+		x = 154
+		y = 12
+		cost = 1
+		prerequisite = { focus = MON_desert_rations }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_fuel = 10000
+		}
+	}
+
+	# Courtesy Visits
+
+	focus = {
+		id = MON_courtesy_visits
+		icon = GFX_goal_saga_MON_courtesy_visits
+		x = 6
+		y = 8
+		cost = 1
+		prerequisite = { focus = MON_the_kurultai }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = MON_letter_to_baghdad
+		icon = GFX_goal_saga_MON_letter_to_baghdad
+		x = 1
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_courtesy_visits }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_letter_to_kiev
+		icon = GFX_goal_saga_MON_letter_to_kiev
+		x = 5
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_courtesy_visits }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+			SOV = {
+				army_experience = 10
+			}
+		}
+	}
+
+	focus = {
+		id = MON_letter_to_paris
+		icon = GFX_goal_saga_MON_letter_to_paris
+		x = 8
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_courtesy_visits }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_letter_to_korea
+		icon = GFX_goal_saga_MON_letter_to_korea
+		x = 11
+		y = 9
+		cost = 1
+		prerequisite = { focus = MON_courtesy_visits }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 2000
+		}
+	}
+
+	focus = {
+		id = MON_persian_apology
+		icon = GFX_goal_saga_MON_persian_apology
+		x = 0
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_letter_to_baghdad }
+		mutually_exclusive = { focus = MON_persian_carpets }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = MON_persian_carpets
+		icon = GFX_goal_saga_MON_persian_carpets
+		x = 2
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_letter_to_baghdad }
+		mutually_exclusive = { focus = MON_persian_apology }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = MON_novgorod_mud
+		icon = GFX_goal_saga_MON_novgorod_mud
+		x = 4
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_letter_to_kiev }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_golden_horde_tax
+		icon = GFX_goal_saga_MON_golden_horde_tax
+		x = 6
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_letter_to_kiev }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = MON_vienna_1241
+		icon = GFX_goal_saga_MON_vienna_1241
+		x = 8
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_letter_to_paris }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_java_expedition
+		icon = GFX_goal_saga_MON_java_expedition
+		x = 10
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_letter_to_korea }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_marco_polo
+		icon = GFX_goal_saga_MON_marco_polo
+		x = 12
+		y = 10
+		cost = 1
+		prerequisite = { focus = MON_letter_to_korea }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_marco_polo
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = MON_letter_to_samarkand
+		icon = GFX_goal_saga_MON_letter_to_samarkand
+		x = 0
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_persian_apology focus = MON_persian_carpets }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_letter_to_samarkand
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = MON_mamluk_lesson
+		icon = GFX_goal_saga_MON_mamluk_lesson
+		x = 2
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_persian_apology focus = MON_persian_carpets }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = MON_mamluk_lesson
+				cost_reduction = 0.15
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = MON_winter_russia
+		icon = GFX_goal_saga_MON_winter_russia
+		x = 4
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_novgorod_mud }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = MON_winter_russia
+				cost_reduction = 0.15
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = MON_hungary_wells
+		icon = GFX_goal_saga_MON_hungary_wells
+		x = 8
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_vienna_1241 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = MON_ming_wall
+		icon = GFX_goal_saga_MON_ming_wall
+		x = 10
+		y = 11
+		cost = 1
+		prerequisite = { focus = MON_java_expedition }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_ming_wall
+				bonus = 0.5
+				uses = 1
+				category = engineers_tech
+			}
+		}
+	}
+
+	focus = {
+		id = MON_manners_office
+		icon = GFX_goal_saga_MON_manners_office
+		x = 6
+		y = 12
+		cost = 2
+		prerequisite = { focus = MON_hungary_wells }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_ideas = MON_manners_idea
+		}
+	}
+
+	focus = {
+		id = MON_polish_ears
+		icon = GFX_goal_saga_MON_polish_ears
+		x = 2
+		y = 13
+		cost = 1
+		prerequisite = { focus = MON_manners_office }
+		mutually_exclusive = { focus = MON_trumpet_of_krakow }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_polish_ears
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = MON_trumpet_of_krakow
+		icon = GFX_goal_saga_MON_trumpet_of_krakow
+		x = 4
+		y = 13
+		cost = 1
+		prerequisite = { focus = MON_manners_office }
+		mutually_exclusive = { focus = MON_polish_ears }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = MON_we_wrote_first
+		icon = GFX_goal_saga_MON_we_wrote_first
+		x = 6
+		y = 13
+		cost = 2
+		prerequisite = { focus = MON_manners_office }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_gunpowder_road
+		icon = GFX_goal_saga_MON_gunpowder_road
+		x = 8
+		y = 13
+		cost = 2
+		prerequisite = { focus = MON_manners_office }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			819 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_volga_cousins
+		icon = GFX_goal_saga_MON_volga_cousins
+		x = 10
+		y = 13
+		cost = 1
+		prerequisite = { focus = MON_manners_office }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 3000
+		}
+	}
+
+	focus = {
+		id = MON_tabriz_embassy
+		icon = GFX_goal_saga_MON_tabriz_embassy
+		x = 8
+		y = 14
+		cost = 1
+		prerequisite = { focus = MON_gunpowder_road }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+			SOV = {
+				army_experience = 10
 			}
 		}
 	}
