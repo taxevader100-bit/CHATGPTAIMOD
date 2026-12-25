@@ -1,0 +1,49 @@
+add_namespace = mon_saga
+
+# The Naadam, from the decision MON_hold_a_naadam.
+country_event = {
+	id = mon_saga.1
+	title = mon_saga.1.t
+	desc = mon_saga.1.d
+	picture = GFX_report_event_SOV_mongolia_cavalry
+	is_triggered_only = yes
+	option = {
+		name = mon_saga.1.a
+		ai_chance = { base = 1 }
+		add_manpower = 10000
+	}
+	option = {
+		name = mon_saga.1.b
+		ai_chance = { base = 1 }
+		add_command_power = 35
+	}
+	option = {
+		name = mon_saga.1.c
+		ai_chance = { base = 1 }
+		army_experience = 30
+	}
+}
+
+# Advice from the Khan, from the decision MON_ask_the_ghost.
+country_event = {
+	id = mon_saga.2
+	title = mon_saga.2.t
+	desc = mon_saga.2.d
+	picture = GFX_report_event_SOV_mongolia_fortify_border
+	is_triggered_only = yes
+	option = {
+		name = mon_saga.2.a
+		ai_chance = { base = 1 }
+		army_experience = 15
+	}
+	option = {
+		name = mon_saga.2.b
+		ai_chance = { base = 1 }
+		add_political_power = 45
+	}
+	option = {
+		name = mon_saga.2.c
+		ai_chance = { base = 1 }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 producer = MON }
+	}
+}

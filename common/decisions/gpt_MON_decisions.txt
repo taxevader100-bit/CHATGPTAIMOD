@@ -1,0 +1,26 @@
+MON_khan_category = {
+	MON_hold_a_naadam = {
+		icon = generic_cavalry
+		allowed = { original_tag = MON }
+		visible = { has_completed_focus = MON_the_kurultai }
+		cost = 50
+		days_re_enable = 365
+		fire_only_once = no
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			country_event = { id = mon_saga.1 }
+		}
+	}
+	MON_ask_the_ghost = {
+		icon = generic_army_support
+		allowed = { original_tag = MON }
+		visible = { has_completed_focus = MON_the_great_yasa }
+		cost = 25
+		days_re_enable = 120
+		fire_only_once = no
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			country_event = { id = mon_saga.2 }
+		}
+	}
+}

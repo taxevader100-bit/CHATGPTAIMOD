@@ -1,5 +1,15 @@
 on_actions = {
 
+	# Hidden: armies move 15% slower in the states the Soviet Union owns at the start.
+	on_startup = {
+		effect = {
+			every_state = {
+				limit = { is_owned_by = SOV }
+				add_dynamic_modifier = { modifier = SOV_distances }
+			}
+		}
+	}
+
 	# === From africa_on_actions.txt ===
 	on_startup = {
 		effect = {

@@ -1,348 +1,223 @@
 focus_tree = {
 	id = mongolia_focus
-	
+
 	country = {
 		factor = 0
-		
 		modifier = {
 			add = 10
 			tag = MON
 		}
-		
 	}
-	
+
 	default = no
-	
-	continuous_focus_position = { x = 2000 y = 2000 }
-	
-  # Collectivization Tree
+	continuous_focus_position = { x = 50 y = 980 }
+
+	shortcut = {
+		name = MON_khan_shortcut
+		target = MON_the_kurultai
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = MON_herds_shortcut
+		target = MON_count_the_camels
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
+		name = MON_horde_shortcut
+		target = MON_mongolia_people_army
+		scroll_wheel_factor = 0.65
+	}
+
+	# The Kurultai: who the new horde thinks it is.
 
 	focus = {
-		id = MON_collectivisation
-		icon = GFX_focus_prc_agrarian_socialism
-		x = 5
+		id = MON_the_kurultai
+		icon = GFX_focus_YUG_pan_slavic_congress
+		x = 4
 		y = 0
-		cost = 10
-
+		cost = 5
 		available_if_capitulated = yes
-		
-		available = {
-
-		}
-		
-		ai_will_do = {
-			factor = 2
-		}
-
-		complete_tooltip = {
-			
-		}
-
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = MON_collectivisation_1
-				add_idea = MON_collectivisation_2			
-			}
-			add_political_power = 200
-			every_owned_state = {
-				add_extra_state_shared_building_slots = 8
-			}
-		}
-	}
-	
-	focus = {
-		id = MON_buddhist_prosecution
-		icon = GFX_focus_mex_triumph_over_the_cristeros
-		x = 0
-		y = 1
-		cost = 10
-		prerequisite = { focus = MON_collectivisation }
-
-		available_if_capitulated = yes
-		
-		relative_position_id = MON_collectivisation
-		
-		ai_will_do = {
-			factor = 2
-		}
-
-		complete_tooltip = {
-			
-		}
-
-		completion_reward = {
-			add_stability = -0.05
-		}
-	}
-
-	focus = {
-		id = MON_trial_of_the_llamas
-		icon = GFX_focus_eng_concessions_to_the_trade_unions
-		x = 0
-		y = 1
-		cost = 10
-		prerequisite = { focus = MON_buddhist_prosecution }
-
-		available_if_capitulated = yes
-		
-		relative_position_id = MON_buddhist_prosecution
-		
-		ai_will_do = {
-			factor = 2
-		}
-
-		complete_tooltip = {
-			
-		}
-
-		completion_reward = {
-			add_stability = 0.15
-		}
-	}
-	
-	focus = {
-		id = MON_crush_the_counter_revolutionaries
-		icon = GFX_focus_generic_soviet_politics
-		x = 0
-		y = 1
-		cost = 10
-		prerequisite = { focus = MON_trial_of_the_llamas }
-
-		available_if_capitulated = yes
-		
-		relative_position_id = MON_trial_of_the_llamas
-		
-		ai_will_do = {
-			factor = 2
-		}
-
-		complete_tooltip = {
-			
-		}
-
-		completion_reward = {
-			add_political_power = 200
-		}
-	}
-	
-	focus = {
-		id = MON_sack_the_monastries
-		icon = GFX_focus_spr_masters_of_our_own_fate
-		x = 0
-		y = 1
-		cost = 10
-		prerequisite = { focus = MON_crush_the_counter_revolutionaries }
-
-		available_if_capitulated = yes
-		
-		relative_position_id = MON_crush_the_counter_revolutionaries
-		
-		ai_will_do = {
-			factor = 2
-		}
-
-		complete_tooltip = {
-			
-		}
-
-		completion_reward = {
-			add_stability = -0.1
-			add_timed_idea = { idea = MON_monastries days = 1400 }
-		}
-	}
-	
-	focus = {
-		id = MON_the_purge
-		icon = GFX_focus_SOV_military_purge
-		x = 9
-		y = 1
-		cost = 15
-		prerequisite = { focus = MON_collectivisation }
-		available = {
-			has_government = communism
-			date > 1937.1.1
-		}
-		
-		
-		available_if_capitulated = yes
-		
-		available = {
-
-		}
-		
-		ai_will_do = {
-			factor = 2
-		}
-
-		complete_tooltip = {
-			
-		}
-
-		completion_reward = {
-			add_timed_idea = { idea = MON_purge_1 days = 360 }
-		}
-	}
-	
-	
-	focus = {
-		id = MON_follow_the_soviets
-		icon = GFX_focus_generic_join_comintern
-		x = 0
-		y = 1
-		cost = 10
-		prerequisite = { focus = MON_the_purge }
-		relative_position_id = MON_the_purge
-		
-		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 100
-		}
-
-		completion_reward = {
-			add_stability = 0.1
 			add_political_power = 120
+			unlock_decision_category_tooltip = MON_khan_category
 		}
 	}
-	
-	focus = {
-		id = MON_finish_collectivisation
-		icon = GFX_goal_generic_soviet_construction
-		x = 3
-		y = 1
-		cost = 10
-		prerequisite = { focus = MON_collectivisation }
-		
-		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 50
-		}
-		
-		available = {
-		}
 
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = MON_collectivisation_2
-				add_idea = MON_collectivisation_3		
-			}
-			add_political_power = 150
-			330 = {
-				add_extra_state_shared_building_slots = 4
-			}
-		}
-	}
-	
 	focus = {
-		id = MON_collectivised_society
-		icon = GFX_focus_prc_agrarian_socialism
-		x = 0
-		y = 1
-		cost = 10
-		prerequisite = { focus = MON_finish_collectivisation }
-		relative_position_id = MON_finish_collectivisation
-		
-		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 50
-		}
-		
-		available = {
-		}
-
-		completion_reward = {
-			swap_ideas = {
-				remove_idea = MON_collectivisation_3
-				add_idea = MON_collectivisation_4
-			}
-			add_political_power = 300
-			330 = {
-				add_extra_state_shared_building_slots = 4
-			}
-		}
-	}
-	
-	focus = {
-		id = MON_support_pan_mongolism
-		icon = GFX_focus_por_workers_of_iberia
-		x = 0
+		id = MON_the_marshal
+		icon = GFX_focus_AFG_defender_of_central_asia
+		x = 2
 		y = 1
 		cost = 5
-		prerequisite = { focus = MON_collectivised_society}
-		relative_position_id = MON_collectivised_society
-		
+		prerequisite = { focus = MON_the_kurultai }
+		mutually_exclusive = { focus = MON_the_eternal_blue_sky }
 		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 0
-		}
-
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
-			add_stability = 0.1 
+			add_ideas = MON_red_khan_idea
+			set_cosmetic_tag = MON_RED_KHANATE
+		}
+	}
+
+	focus = {
+		id = MON_the_eternal_blue_sky
+		icon = GFX_focus_GRE_a_land_of_mountains
+		x = 6
+		y = 1
+		cost = 5
+		prerequisite = { focus = MON_the_kurultai }
+		mutually_exclusive = { focus = MON_the_marshal }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = MON_blue_sky_idea
+			set_cosmetic_tag = MON_BLUE_SKY
+		}
+	}
+
+	focus = {
+		id = MON_the_great_yasa
+		icon = GFX_focus_AFG_curtail_pashtunwali_primacy
+		x = 4
+		y = 2
+		cost = 5
+		prerequisite = { focus = MON_the_marshal focus = MON_the_eternal_blue_sky }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 100
+			add_command_power = 20
+			unlock_decision_tooltip = MON_ask_the_ghost
+		}
+	}
+
+	focus = {
+		id = MON_the_yam
+		icon = GFX_focus_AFG_telegraph
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = MON_the_great_yasa }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			every_owned_state = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_one_monastery
+		icon = GFX_focus_smiling_buddha
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = MON_the_great_yasa }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 15000
+			add_war_support = 0.05
 		}
 	}
 
 	focus = {
 		id = MON_mobilize_the_steppes
-		icon = GFX_focus_YUG_pan_slavic_congress
+		icon = GFX_focus_AFG_against_kabul
+		x = 4
+		y = 4
 		cost = 10
-		x = 0
-		y = 1
-		prerequisite = { focus = MON_support_pan_mongolism }
-		relative_position_id = MON_support_pan_mongolism
+		prerequisite = { focus = MON_the_yam }
+		prerequisite = { focus = MON_one_monastery }
 		available_if_capitulated = yes
-
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
 			add_ideas = MON_mobilize_steppes
 		}
 	}
-	
 
-  # University Sub Path
+	focus = {
+		id = MON_every_fifth_horse
+		icon = GFX_focus_generic_horse_studs
+		x = 4
+		y = 5
+		cost = 5
+		prerequisite = { focus = MON_mobilize_the_steppes }
+		available_if_capitulated = yes
+		available = {
+			SOV = { has_war_with = GER }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = MON }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 1000 producer = MON }
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 1000 producer = MON }
+			SOV = { army_experience = 25 }
+		}
+	}
 
-	
+	# The economy: Moscow's credit or the caravans.
+
+	focus = {
+		id = MON_count_the_camels
+		icon = GFX_focus_generic_camel_corps
+		x = 15
+		y = 0
+		cost = 10
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_collectivisation_1
+				add_idea = MON_collectivisation_3
+			}
+			add_political_power = 100
+			every_owned_state = {
+				add_extra_state_shared_building_slots = 8
+			}
+		}
+	}
+
 	focus = {
 		id = MON_choibalsan_university
-		icon = GFX_focus_generic_socialist_science
-		x = 7
+		icon = GFX_focus_generic_university_1
+		x = 11
 		y = 1
 		cost = 10
-		prerequisite = { focus = MON_collectivisation }
-		
+		prerequisite = { focus = MON_count_the_camels }
 		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 50
-		}
-		
-		available = {
-		}
-
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
 			add_research_slot = 1
 		}
 	}
-	
+
 	focus = {
 		id = MON_soviet_experts
-		icon = GFX_focus_YUG_pan_slavic_congress
-		x = 0
-		y = 1
+		icon = GFX_focus_generic_befriend_mongolia
+		x = 11
+		y = 2
 		cost = 10
 		prerequisite = { focus = MON_choibalsan_university }
-		relative_position_id = MON_choibalsan_university
-		
 		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 50
-		}
-		
-		available = {
-		}
-
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
 			add_ideas = MON_sov_advisors
 			every_army_leader = {
@@ -350,95 +225,41 @@ focus_tree = {
 			}
 		}
 	}
-	
-	focus = {
-		id = MON_support_the_anti_fascist_war
-		icon = GFX_focus_generic_provoke_border_clashes
-		x = 0
-		y = 1
-		cost = 10
-		prerequisite = { focus = MON_soviet_experts }
-		relative_position_id = MON_soviet_experts
-		
-		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 50
-		}
-		
-		available = {
-			SOV = { has_war_with = GER }
-		}
 
-		completion_reward = {
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 5000
-				producer = MON
-			}
-			add_equipment_to_stockpile = {
-				type = support_equipment
-				amount = 1000
-				producer = MON
-			}
-			add_equipment_to_stockpile = {
-				type = motorized_equipment
-				amount = 1000
-				producer = MON
-			}
-		}
-	}
-	
 	focus = {
 		id = MON_soviet_science
-		icon = GFX_focus_research
-		x = 0
-		y = 1
+		icon = GFX_focus_PRC_form_the_yanan_university
+		x = 11
+		y = 3
 		cost = 10
-		prerequisite = { focus = MON_support_the_anti_fascist_war }
-		relative_position_id = MON_support_the_anti_fascist_war
-		
+		prerequisite = { focus = MON_soviet_experts }
 		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 50
+		available = {
+			OR = {
+				SOV = { has_war_with = GER }
+				date > 1941.6.22
+			}
 		}
-
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
 			add_research_slot = 1
 		}
 	}
-	
-  # Industrail Deveoplment
-	
+
 	focus = {
-		id = MON_industrial_development
-		icon = GFX_focus_generic_industry_3
-		prerequisite = { focus = MON_collectivisation }
-		x = 1
+		id = MON_the_combine
+		icon = GFX_focus_AST_wool_agreement
+		x = 15
 		y = 1
 		cost = 10
-
+		prerequisite = { focus = MON_count_the_camels }
 		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 20
-		}
-
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
-			swap_ideas = {
-				remove_idea = MON_nomad_1
-				add_idea = MON_nomad_2		
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 3
+			330 = {
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
 					level = 2
@@ -447,108 +268,97 @@ focus_tree = {
 			}
 		}
 	}
-	
+
 	focus = {
-		id = MON_forced_urbanisation
-		icon = GFX_focus_spa_the_spanish_miracle
-		x = 0
+		id = MON_the_nalaikh_line
+		icon = GFX_focus_generic_coal_mining
+		x = 19
 		y = 1
 		cost = 5
-		prerequisite = { focus = MON_industrial_development }
-		relative_position_id = MON_industrial_development
-		
+		prerequisite = { focus = MON_count_the_camels }
 		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 2
-		}
-
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
 			330 = {
-				add_extra_state_shared_building_slots = 4
+				add_resource = { type = steel amount = 16 }
 			}
-			add_stability = -0.05
+			819 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			817 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
 		}
 	}
-	
+
 	focus = {
 		id = MON_soviet_investments
 		icon = GFX_focus_chi_mission_to_the_soviet_union
-		x = 0
-		y = 1
+		x = 13
+		y = 2
 		cost = 10
-		prerequisite = { focus = MON_forced_urbanisation }
-		relative_position_id = MON_forced_urbanisation
-		
+		prerequisite = { focus = MON_the_combine }
+		mutually_exclusive = { focus = MON_the_silk_road }
 		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 2
-		}
-
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 3
+			add_ideas = MON_sov_investments
+			330 = {
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
 					level = 2
 					instant_build = yes
 				}
 			}
-			add_ideas = MON_sov_investments
 		}
 	}
-	
+
+	focus = {
+		id = MON_the_silk_road
+		icon = GFX_focus_RAJ_the_silk_road
+		x = 17
+		y = 2
+		cost = 10
+		prerequisite = { focus = MON_the_combine }
+		mutually_exclusive = { focus = MON_soviet_investments }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = MON_caravan_idea
+			818 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
 	focus = {
 		id = MON_soviet_model
-		icon = GFX_focus_spa_the_spanish_miracle
-		x = 0
-		y = 1
+		icon = GFX_focus_AFG_a_modern_economy
+		x = 15
+		y = 3
 		cost = 10
-		prerequisite = { focus = MON_soviet_investments }
-		relative_position_id = MON_soviet_investments
-		
+		prerequisite = { focus = MON_soviet_investments focus = MON_the_silk_road }
 		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 2
-		}
-
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
 			swap_ideas = {
-				remove_idea = MON_nomad_2
-				add_idea = MON_nomad_3	
+				remove_idea = MON_collectivisation_3
+				add_idea = MON_collectivisation_4
 			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
+			330 = {
+				add_extra_state_shared_building_slots = 4
 			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
+			820 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = industrial_complex
@@ -558,31 +368,19 @@ focus_tree = {
 			}
 		}
 	}
-	
+
 	focus = {
 		id = MON_local_arms_production
-		icon = GFX_focus_war_production
-		x = 0
-		y = 1
+		icon = GFX_focus_PER_develop_qorkhaneh
+		x = 15
+		y = 4
 		cost = 10
 		prerequisite = { focus = MON_soviet_model }
-		relative_position_id = MON_soviet_model
-		
 		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 2
-		}
-
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = arms_factory
-						size > 1
-						include_locked = yes
-					}
-				}
+			330 = {
 				add_extra_state_shared_building_slots = 3
 				add_building_construction = {
 					type = arms_factory
@@ -590,14 +388,7 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = arms_factory
-						size > 1
-						include_locked = yes
-					}
-				}
+			819 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
@@ -607,241 +398,96 @@ focus_tree = {
 			}
 		}
 	}
-	
+
 	focus = {
-		id = MON_industrialised_nation
-		icon = GFX_focus_YUG_pan_slavic_congress
-		x = 0
-		y = 1
+		id = MON_silver_tree
+		icon = GFX_focus_PER_embrace_opulence
+		x = 15
+		y = 5
 		cost = 10
 		prerequisite = { focus = MON_local_arms_production }
-		relative_position_id = MON_local_arms_production
-		
 		available_if_capitulated = yes
-		
-		ai_will_do = {
-			factor = 2
-		}
-
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
-			remove_ideas = MON_nomad_3
-			767 = {
-					if = {
-						limit = { is_controlled_by = ROOT }
-						add_building_construction = {
-							type = infrastructure
-							level = 4
-							instant_build = yes
-						}
-					}
+			add_political_power = 150
+			818 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
 				}
+			}
+			330 = {
+				add_extra_state_shared_building_slots = 8
+			}
 		}
 	}
-	
-  # The Traditional Way
 
-
-  # Army
+	# The army: Katyushas, tanks or special forces.
 
 	focus = {
 		id = MON_mongolia_people_army
 		icon = GFX_focus_SOV_organization_centralization_discipline
-		x = 13
-		y = 2
-		cost = 2
-		prerequisite = { focus = MON_collectivisation }
-		ai_will_do = {
-			factor = 8
-		}
-
-		completion_reward = {
-			army_experience = 150
-		}
-	}
-
-	focus = {
-		id = MON_army_modernisation
-		icon = GFX_focus_generic_military_academy
-		prerequisite = { focus = MON_mongolia_people_army }
-		x = -2
-		y = 1
-		relative_position_id = MON_mongolia_people_army
-
+		x = 28
+		y = 0
 		cost = 5
-
-		ai_will_do = {
-			factor = 27
-		}
-
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
 			army_experience = 100
 		}
 	}
-	
+
 	focus = {
-		id = MON_new_rifles
-		icon = GFX_goal_generic_small_arms
-		prerequisite = { focus = MON_army_modernisation }
-		x = -1
+		id = MON_the_river_khalkha
+		icon = GFX_focus_generic_attack_mongolia
+		x = 23
 		y = 1
-		relative_position_id = MON_army_modernisation
-
-		cost = 10
-
-		ai_will_do = {
-			factor = 27
-		}
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = MONgaria
-				bonus = 1
-				uses = 2
-				category = infantry_weapons
-			}
-		}
-	}
-	
-	focus = {
-		id = MON_new_artillery
-		icon = GFX_goal_generic_army_artillery2
-		prerequisite = { focus = MON_new_rifles }
-		x = 0
-		y = 1
-		relative_position_id = MON_new_rifles
-
-		cost = 10
-
-		ai_will_do = {
-			factor = 27
-		}
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = MONgaria
-				bonus = 1
-				uses = 2
-				category = artillery
-			}
-		}
-	}
-	
-	focus = {
-		id = MON_motorisation
-		icon = GFX_goal_generic_army_motorized
-		prerequisite = { focus = MON_army_modernisation }
-		x = 1
-		y = 1
-		relative_position_id = MON_army_modernisation
-
 		cost = 5
-
-		ai_will_do = {
-			factor = 27
-		}
-
+		prerequisite = { focus = MON_mongolia_people_army }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
-			add_tech_bonus = {
-				name = MONgaria
-				bonus = 1.5
-				uses = 1
-				category = cat_mechanized_equipment
-			}
-		}
-	}
-	
-	focus = {
-		id = MON_armour
-		icon = GFX_goal_generic_army_tanks
-		prerequisite = { focus = MON_motorisation }
-		x = 0
-		y = 1
-		relative_position_id = MON_motorisation
-
-		cost = 10
-
-		ai_will_do = {
-			factor = 27
-		}
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = MONgaria
-				bonus = 1.15
-				uses = 2
-				category = armor
-			}
-			add_tech_bonus = {
-					name = GER_soviet_treaty
-					bonus = 1.5
-					uses = 2
-					technology = shit_guns
-					technology = medium_guns2
-					technology = medium_guns3
-					technology = heavy_guns3
-					technology = heavy_guns2
-					}
-		}
-	}
-	
-	focus = {
-		id = MON_tactical_innovations
-		icon = GFX_goal_generic_position_armies
-		prerequisite = { focus = MON_armour }
-		prerequisite = { focus = MON_new_artillery }
-		x = -1
-		y = 1
-		relative_position_id = MON_armour
-
-		cost = 10
-
-		ai_will_do = {
-			factor = 27
-		}
-
-		completion_reward = {
+			army_experience = 50
 			add_doctrine_cost_reduction = {
-				name = MONgaria
+				name = MON_the_river_khalkha
 				cost_reduction = 0.40
-				uses = 3
+				uses = 2
 				category = land_doctrine
 			}
 		}
 	}
-	
+
 	focus = {
-		id = MON_army_traditions
-		icon = GFX_goal_generic_medium_air
-		prerequisite = { focus = MON_mongolia_people_army }
-		x = 2
-		y = 1
-		relative_position_id = MON_mongolia_people_army
-
+		id = MON_spirit_of_genghis
+		icon = GFX_focus_PER_modern_cataphract
+		x = 23
+		y = 2
 		cost = 5
-
-		ai_will_do = {
-			factor = 27
-		}
-
+		prerequisite = { focus = MON_the_river_khalkha }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
-			army_experience = 100
+			custom_effect_tooltip = MON_ghost_adviser_tt
+			show_ideas_tooltip = MON_buyannmeh
 		}
 	}
-	
+
 	focus = {
 		id = MON_legacy_of_khanate
-		icon = GFX_focus_ger_great_red_menace
-		prerequisite = { focus = MON_army_traditions }
-		x = -1
+		icon = GFX_goal_generic_cavalry
+		x = 28
 		y = 1
-		relative_position_id = MON_army_traditions
-
 		cost = 10
-
-		ai_will_do = {
-			factor = 27
-		}
-
+		prerequisite = { focus = MON_mongolia_people_army }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
 			add_ideas = MON_spirit_of_genghis_idea
 			add_corps_commander_role = {
@@ -855,25 +501,398 @@ focus_tree = {
 			}
 		}
 	}
-	
+
 	focus = {
-		id = MON_spirit_of_genghis
-		icon = GFX_goal_generic_cavalry
-		prerequisite = { focus = MON_army_traditions }
-		x = 1
+		id = MON_new_rifles
+		icon = GFX_goal_generic_small_arms
+		x = 33
 		y = 1
-		relative_position_id = MON_army_traditions
-
-		cost = 10
-
-		ai_will_do = {
-			factor = 27
-		}
-
+		cost = 5
+		prerequisite = { focus = MON_mongolia_people_army }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = MON_buyannmeh
+			add_tech_bonus = {
+				name = MON_new_rifles
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+			}
+			add_tech_bonus = {
+				name = MON_new_rifles
+				bonus = 1.0
+				uses = 1
+				category = artillery
+			}
 		}
 	}
 
-}		
+	focus = {
+		id = MON_seen_at_kaifeng
+		icon = GFX_focus_SOV_rocket
+		x = 25
+		y = 2
+		cost = 5
+		prerequisite = { focus = MON_legacy_of_khanate }
+		mutually_exclusive = { focus = MON_heavy_horse focus = MON_the_keshig }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_steppe_rockets
+				add_idea = MON_rockets_2
+			}
+			add_tech_bonus = {
+				name = MON_seen_at_kaifeng
+				bonus = 1.0
+				uses = 1
+				ahead_reduction = 0.65
+				technology = motorized_rocket_unit
+			}
+			division_template = {
+				name = "Galt Sum Diviziin"
+				regiments = {
+					motorized = { x = 0 y = 0 }
+					motorized = { x = 0 y = 1 }
+					motorized = { x = 0 y = 2 }
+					motorized = { x = 0 y = 3 }
+					motorized = { x = 1 y = 0 }
+					motorized = { x = 1 y = 1 }
+					motorized = { x = 1 y = 2 }
+					motorized = { x = 1 y = 3 }
+					motorized_rocket_brigade = { x = 2 y = 0 }
+					motorized_rocket_brigade = { x = 2 y = 1 }
+					motorized_rocket_brigade = { x = 2 y = 2 }
+					motorized_rocket_brigade = { x = 2 y = 3 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					logistics_company = { x = 0 y = 1 }
+					maintenance_company = { x = 0 y = 2 }
+					anti_air = { x = 0 y = 3 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_whistling_arrows
+		icon = GFX_focus_rocketry
+		x = 25
+		y = 3
+		cost = 5
+		prerequisite = { focus = MON_seen_at_kaifeng }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = MON_whistling_arrows
+				bonus = 1.0
+				uses = 3
+				category = rocketry
+			}
+			330 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_petrol_horse
+		icon = GFX_goal_generic_army_motorized
+		x = 25
+		y = 4
+		cost = 5
+		prerequisite = { focus = MON_whistling_arrows }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 1500 producer = MON }
+			add_tech_bonus = {
+				name = MON_petrol_horse
+				bonus = 1.0
+				uses = 2
+				category = motorized_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = MON_the_sky_falls
+		icon = GFX_goal_generic_army_artillery2
+		x = 25
+		y = 5
+		cost = 10
+		prerequisite = { focus = MON_petrol_horse }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_rockets_2
+				add_idea = MON_rockets_3
+			}
+		}
+	}
+
+	focus = {
+		id = MON_heavy_horse
+		icon = GFX_focus_generic_tank_production
+		x = 28
+		y = 2
+		cost = 5
+		prerequisite = { focus = MON_legacy_of_khanate }
+		mutually_exclusive = { focus = MON_seen_at_kaifeng focus = MON_the_keshig }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_steppe_rockets
+				add_idea = MON_tanks_1
+			}
+			add_tech_bonus = {
+				name = MON_heavy_horse
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+			division_template = {
+				name = "Khuvisgalt Mongol"
+				regiments = {
+					medium_armor = { x = 0 y = 0 }
+					medium_armor = { x = 0 y = 1 }
+					medium_armor = { x = 0 y = 2 }
+					medium_armor = { x = 0 y = 3 }
+					medium_armor = { x = 1 y = 0 }
+					medium_armor = { x = 1 y = 1 }
+					medium_armor = { x = 1 y = 2 }
+					medium_armor = { x = 1 y = 3 }
+					motorized = { x = 2 y = 0 }
+					motorized = { x = 2 y = 1 }
+					motorized = { x = 2 y = 2 }
+					motorized = { x = 2 y = 3 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					logistics_company = { x = 0 y = 1 }
+					maintenance_company = { x = 0 y = 2 }
+					anti_air = { x = 0 y = 3 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_paid_by_herders
+		icon = GFX_focus_generic_tank_assembly
+		x = 28
+		y = 3
+		cost = 5
+		prerequisite = { focus = MON_heavy_horse }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = MON_paid_by_herders
+				bonus = 1.0
+				uses = 2
+				technology = shit_guns
+				technology = medium_guns2
+				technology = medium_guns3
+				technology = heavy_guns2
+				technology = heavy_guns3
+			}
+		}
+	}
+
+	focus = {
+		id = MON_bain_tsagan
+		icon = GFX_focus_generic_tank_assault
+		x = 28
+		y = 4
+		cost = 5
+		prerequisite = { focus = MON_paid_by_herders }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_tanks_1
+				add_idea = MON_tanks_2
+			}
+			add_mastery_bonus = {
+				bonus = 0.10
+				days = 240
+				track = armor
+				name = MON_bain_tsagan
+			}
+		}
+	}
+
+	focus = {
+		id = MON_subutai
+		icon = GFX_goal_generic_army_tanks
+		x = 28
+		y = 5
+		cost = 10
+		prerequisite = { focus = MON_bain_tsagan }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_tanks_2
+				add_idea = MON_tanks_3
+			}
+		}
+	}
+
+	focus = {
+		id = MON_the_keshig
+		icon = GFX_focus_AFG_royal_guard
+		x = 31
+		y = 2
+		cost = 5
+		prerequisite = { focus = MON_legacy_of_khanate }
+		mutually_exclusive = { focus = MON_seen_at_kaifeng focus = MON_heavy_horse }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_steppe_rockets
+				add_idea = MON_keshig_1
+			}
+			add_tech_bonus = {
+				name = MON_the_keshig
+				bonus = 1.0
+				uses = 2
+				category = special_forces
+			}
+			division_template = {
+				name = "Kheshig"
+				regiments = {
+					mountaineers = { x = 0 y = 0 }
+					mountaineers = { x = 0 y = 1 }
+					mountaineers = { x = 0 y = 2 }
+					mountaineers = { x = 0 y = 3 }
+					mountaineers = { x = 1 y = 0 }
+					mountaineers = { x = 1 y = 1 }
+					mountaineers = { x = 1 y = 2 }
+					mountaineers = { x = 1 y = 3 }
+					mountaineers = { x = 2 y = 0 }
+					mountaineers = { x = 2 y = 1 }
+					mountaineers = { x = 2 y = 2 }
+					mountaineers = { x = 2 y = 3 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					logistics_company = { x = 0 y = 1 }
+					field_hospital = { x = 0 y = 2 }
+					anti_tank = { x = 0 y = 3 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = MON_marmot_hunters
+		icon = GFX_goal_generic_special_forces
+		x = 31
+		y = 3
+		cost = 5
+		prerequisite = { focus = MON_the_keshig }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = MON_marmot_hunters
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = MON_the_great_hunt
+		icon = GFX_focus_SMB_special_forces_option_1
+		x = 31
+		y = 4
+		cost = 5
+		prerequisite = { focus = MON_marmot_hunters }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_keshig_1
+				add_idea = MON_keshig_2
+			}
+		}
+	}
+
+	focus = {
+		id = MON_nobody_crosses_the_gobi
+		icon = GFX_focus_generic_desert_training
+		x = 31
+		y = 5
+		cost = 10
+		prerequisite = { focus = MON_the_great_hunt }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_keshig_2
+				add_idea = MON_keshig_3
+			}
+		}
+	}
+
+	focus = {
+		id = MON_golden_horde
+		icon = GFX_focus_ger_great_red_menace
+		x = 28
+		y = 6
+		cost = 10
+		prerequisite = { focus = MON_the_sky_falls focus = MON_subutai focus = MON_nobody_crosses_the_gobi }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = MON_spirit_of_genghis_idea
+				add_idea = MON_golden_horde_idea
+			}
+		}
+	}
+}

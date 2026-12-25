@@ -76,6 +76,7 @@ This mod is not vanilla. From `common/defines/gpt_defines.lua`:
 | Australia (most focuses take half the usual time) | 20 | 22 |
 | Canada (19 on the London route) | 21 | 26 |
 | Croatia (about 14 and 17 while still in Istria) | 19 | 19 |
+| Mongolia | 8 | 7 |
 | Soviet Union | 34 | 72 |
 | Germany | 58 | 46 |
 
@@ -106,6 +107,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 | Brazil (81) | Starts as a USA colony, like Mexico and the Philippines. That level sends no factories to the USA and cannot be lowered |
 | Mexico (279) | By deviouslittleman, from Kaiserreich. Starts as a USA colony. New files end in `_MEX_tree_gpt`. No civil war. Balance not reviewed yet |
 | Czechoslovakia / Slovakia (55) | Tag `CZE`. Renamed by the cosmetic tag `CZE_SLO` when `GER_end_of_czechoslovakia` completes. Prewar spirits end then |
+| Mongolia (37) | Done. Deliberately silly at the owner's request. Katyushas, tanks or special forces (allowed here, at his request), Moscow's credit or the caravans. The first fork changes the country's name, flag and colour. Decisions in `gpt_MON_decisions.txt` |
 | Germany (114), Soviet Union (151) | **Next.** See section 8. |
 
 **Systems**
