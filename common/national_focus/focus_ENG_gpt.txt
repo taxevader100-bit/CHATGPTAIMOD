@@ -30,7 +30,7 @@ focus_tree = {
 		#prerequisite = { focus =  }
 		#relative_position_id = 
 		mutually_exclusive =  { focus = ENG_containment }
-		x = 30
+		x = 32
 		y = 0
 		
 		cost = 10
@@ -53,7 +53,45 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			reduce_focus_completion_cost = {
 				focus = { 
-						ENG_dominions ENG_special_areas_act ENG_rise_of_suburbia
+					 ENG_special_areas_act ENG_rise_of_suburbia aircraft_production_focus
+				}
+				cost = 35
+			}
+		}
+	}
+
+	focus = {
+		id = ENG_extreme_appeasement
+		icon = GFX_focus_SWE_privately_managed_vacation
+		#prerequisite = { focus =  }
+		relative_position_id = ENG_appeasement
+		mutually_exclusive =  { focus = ENG_appeasement focus = ENG_containment }
+		x = -2
+		y = 0
+		
+		cost = 5
+
+		
+
+		completion_reward = {
+			retire_country_leader = yes
+			add_country_leader_role = {
+				character = ENG_edward_halifax
+				promote_leader = yes
+				country_leader = {
+					ideology = conservatism
+					expire = "1965.1.1.1"
+					traits = { viceroy_emeritus cautious_arbiter }
+				}
+			}
+			add_political_power = 200
+			add_war_support = -0.15
+			custom_effect_tooltip = generic_skip_one_line_tt 
+			add_ideas = ENG_new_national_budget
+			custom_effect_tooltip = generic_skip_one_line_tt
+			reduce_focus_completion_cost = {
+				focus = { 
+						ENG_dominions ENG_friendship_fleet ENG_far_flung_empire_focus ENG_middle_east ENG_asia
 				}
 				cost = 35
 			}
@@ -66,7 +104,7 @@ focus_tree = {
 		#prerequisite = { focus =  }
 		relative_position_id = ENG_appeasement
 		mutually_exclusive =  { focus = ENG_appeasement }
-		x = 4
+		x = 2
 		y = 0
 		
 		cost = 10
@@ -79,7 +117,7 @@ focus_tree = {
 				country_leader = {
 					ideology = conservatism
 					expire = "1965.1.1.1"
-					traits = { british_bulldog }
+					traits = { british_bulldog hates_india }
 				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -217,8 +255,7 @@ focus_tree = {
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 			#add_doctrine_cost_reduction = {
 			#	cost_reduction = 0.5
 			#	uses = 1
@@ -253,8 +290,7 @@ focus_tree = {
 				category = cat_mechanized_equipment
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -298,8 +334,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ENG_hobart_funny_asf
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -456,8 +491,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ENG_mechanized_royal_marines_idea
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -573,8 +607,7 @@ focus_tree = {
 				category = engineers_tech
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -754,8 +787,7 @@ focus_tree = {
 					add_mio_funds = 2000
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	focus = {
@@ -792,8 +824,7 @@ focus_tree = {
 					add_mio_funds = 2000
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 			
 		}
 	}
@@ -829,8 +860,7 @@ focus_tree = {
 			
 			custom_effect_tooltip = ENG_vickers_experimental_facility_focus_tt
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 			hidden_effect = {
 				IF = {
 					limit = { 
@@ -891,8 +921,7 @@ focus_tree = {
 					add_mio_funds = 2000
 				}
 				custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	
@@ -933,8 +962,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = british_fighter_discount
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -995,8 +1023,7 @@ focus_tree = {
 					technology = experimental_rockets
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -1025,8 +1052,7 @@ focus_tree = {
 					}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -1411,8 +1437,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	focus = {
@@ -1489,7 +1514,7 @@ focus_tree = {
 		prerequisite = { focus = ENG_appeasement focus = ENG_containment }
 		relative_position_id = ENG_appeasement
 		
-		x = 16
+		x = 14
 		y = 1
 		
 		cost = 10
@@ -1599,65 +1624,65 @@ focus_tree = {
 			}
 		}
 	}
-	focus = {
-		id = ENG_imperial_trade_preference
-		icon = GFX_focus_generic_british_trade
+	# focus = {
+	# 	id = ENG_imperial_trade_preference
+	# 	icon = GFX_focus_generic_british_trade
 		
-		prerequisite = {  focus = ENG_special_areas_act }
-		relative_position_id = ENG_special_areas_act
-		x = 1
-		y = 1
+	# 	prerequisite = {  focus = ENG_special_areas_act }
+	# 	relative_position_id = ENG_special_areas_act
+	# 	x = 1
+	# 	y = 1
 		
-		cost = 5
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = ENG_budget_strain_consumer_goods_factor_limit_tt
-				check_variable = {
-					var = ENG_budgetary_strain 
-					value = 0.30
-					compare = greater_than_or_equals 
-				}
-			}
-		}
+	# 	cost = 5
+	# 	available = {
+	# 		custom_trigger_tooltip = {
+	# 			tooltip = ENG_budget_strain_consumer_goods_factor_limit_tt
+	# 			check_variable = {
+	# 				var = ENG_budgetary_strain 
+	# 				value = 0.30
+	# 				compare = greater_than_or_equals 
+	# 			}
+	# 		}
+	# 	}
 
-		completion_reward = {
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = -0.3 tooltip = consumer_goods_factor_tt }
-		}
-	}
-	focus = {
-		id = ENG_borrow_americans
-		icon = GFX_focus_generic_american_investments
+	# 	completion_reward = {
+	# 		custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
+	# 		add_to_variable = { ENG_budgetary_strain = -0.3 tooltip = consumer_goods_factor_tt }
+	# 	}
+	# }
+	# focus = {
+	# 	id = ENG_borrow_americans
+	# 	icon = GFX_focus_generic_american_investments
 		
-		prerequisite = {  focus = ENG_imperial_trade_preference }
-		relative_position_id = ENG_imperial_trade_preference
-		x = 1
-		y = 1
+	# 	prerequisite = {  focus = ENG_imperial_trade_preference }
+	# 	relative_position_id = ENG_imperial_trade_preference
+	# 	x = 1
+	# 	y = 1
 		
-		cost = 5
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = ENG_budget_strain_consumer_goods_factor_limit_tt
-				check_variable = {
-					var = ENG_budgetary_strain 
-					value = 0.30
-					compare = greater_than_or_equals 
-				}
-			}
-		}
+	# 	cost = 5
+	# 	available = {
+	# 		custom_trigger_tooltip = {
+	# 			tooltip = ENG_budget_strain_consumer_goods_factor_limit_tt
+	# 			check_variable = {
+	# 				var = ENG_budgetary_strain 
+	# 				value = 0.30
+	# 				compare = greater_than_or_equals 
+	# 			}
+	# 		}
+	# 	}
 
-		completion_reward = {
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = -0.3 tooltip = consumer_goods_factor_tt }
-		}
-	}
+	# 	completion_reward = {
+	# 		custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
+	# 		add_to_variable = { ENG_budgetary_strain = -0.3 tooltip = consumer_goods_factor_tt }
+	# 	}
+	# }
 	
 	######## war industry larp? ############
 	focus = {
 		id = royal_ordinance_focus
 		prerequisite = { focus = ENG_appeasement focus = ENG_containment }
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 22
+		x = 18
 		y = 1
 		relative_position_id = ENG_appeasement
 		cost = 10
@@ -1676,8 +1701,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	focus = {
@@ -1705,8 +1729,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ENG_prepare_for_the_inevitable_and_wartime_industry_idea
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	focus = {
@@ -1732,8 +1755,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	focus = {
@@ -1779,8 +1801,7 @@ focus_tree = {
 					add_mio_funds = 2000
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	
@@ -1806,8 +1827,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ENG_agency_factories_idea
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -1827,8 +1847,7 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ENG_contract_tt
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	focus = {
@@ -1850,8 +1869,7 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ENG_contract_tt
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	focus = {
@@ -1873,8 +1891,7 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ENG_contract_tt
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	focus = {
@@ -1893,8 +1910,7 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ENG_contract_tt
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	focus = {
@@ -1917,8 +1933,7 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ENG_contract_tt
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	########################################
@@ -1991,8 +2006,8 @@ focus_tree = {
 		id = ENG_committee_of_imperial_defence
 		icon = GFX_focus_eng_imperial_federation
 		prerequisite = { focus = ENG_appeasement focus = ENG_containment }
-		relative_position_id = ENG_appeasement
-		x = 2
+		# relative_position_id = ENG_appeasement
+		x = 32
 		y = 1
 		
 		cost = 5
@@ -2051,7 +2066,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = ENG_committee_of_imperial_defence
-		cost = 3
+		cost = 5
 		ai_will_do = {
 			factor = 1
 		}
@@ -2452,9 +2467,9 @@ focus_tree = {
 			activate_mission = ENG_mil_evac
 			activate_mission = ENG_civ_evac
 			
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.40 tooltip = consumer_goods_factor_tt }
+			# custom_effect_tooltip = generic_skip_one_line_tt
+			# custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
+			# add_to_variable = { ENG_budgetary_strain = 0.40 tooltip = consumer_goods_factor_tt }
 		}
 	}
 	focus = {
@@ -2545,8 +2560,7 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -2606,8 +2620,7 @@ focus_tree = {
 			# 	value = 0.5
 			# }
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 	
@@ -2664,8 +2677,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -2752,7 +2764,7 @@ focus_tree = {
 		
 		relative_position_id = ENG_committee_of_imperial_defence
 
-		cost = 5
+		cost = 10
 
 		ai_will_do = {
 			factor = 1
@@ -2796,8 +2808,7 @@ focus_tree = {
             }
 	
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -2845,8 +2856,7 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 10
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -2914,8 +2924,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 
 		}
 	}
@@ -2957,8 +2966,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -3025,8 +3033,7 @@ focus_tree = {
 				
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -3087,8 +3094,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -3101,7 +3107,7 @@ focus_tree = {
 		x = 4
 		y = 1
 		relative_position_id = ENG_far_flung_empire_focus
-		cost = 5
+		cost = 10
 
 		available = {
 			
@@ -3138,9 +3144,9 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.2 tooltip = consumer_goods_factor_tt }
+			# custom_effect_tooltip = generic_skip_one_line_tt
+			# custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
+			# add_to_variable = { ENG_budgetary_strain = 0.2 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -3215,9 +3221,9 @@ focus_tree = {
 				add_dynamic_modifier = {
 					modifier = ENG_da_rock
 				}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.40 tooltip = consumer_goods_factor_tt }
+			# custom_effect_tooltip = generic_skip_one_line_tt
+			# custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
+			# add_to_variable = { ENG_budgetary_strain = 0.40 tooltip = consumer_goods_factor_tt }
 		}
 	}
 	focus = {
@@ -3305,8 +3311,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
@@ -3345,14 +3350,14 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = ENG_budget_strain_consumer_goods_factor_limit_tt
-				check_variable = {
-					var = ENG_budgetary_strain 
-					value = 0.30
-					compare = greater_than_or_equals 
-				}
-			}
+			# custom_trigger_tooltip = {
+			# 	tooltip = ENG_budget_strain_consumer_goods_factor_limit_tt
+			# 	check_variable = {
+			# 		var = ENG_budgetary_strain 
+			# 		value = 0.30
+			# 		compare = greater_than_or_equals 
+			# 	}
+			# }
 			690 = {
 				CONTROLLER = {
 					OR = {
@@ -3400,9 +3405,9 @@ focus_tree = {
 			689 = {
 				set_compliance = 100
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = -0.3 tooltip = consumer_goods_factor_tt }
+			# custom_effect_tooltip = generic_skip_one_line_tt
+			# custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
+			# add_to_variable = { ENG_budgetary_strain = -0.3 tooltip = consumer_goods_factor_tt }
 		}
 	}
 
@@ -3498,7 +3503,7 @@ focus_tree = {
 		x = -4
 		y = 1
 		relative_position_id = ENG_far_flung_empire_focus
-		cost = 5
+		cost = 10
 
 		available = {
 			454 = {
@@ -3575,8 +3580,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = ENG_budget_strain_dynamic_modifier_tt
-			add_to_variable = { ENG_budgetary_strain = 0.1 tooltip = consumer_goods_factor_tt }
+			 
 		}
 	}
 
