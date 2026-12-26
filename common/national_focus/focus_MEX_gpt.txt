@@ -2397,6 +2397,19 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
+			# Britain and the USA hold these rights from game start (gpt_on_startup_effects.txt)
+			ENG = {
+				remove_resource_rights = 476
+				remove_resource_rights = 477
+			}
+			USA = {
+				remove_resource_rights = 479
+				remove_resource_rights = 480
+			}
+			add_to_variable = {
+				MEX_local_resources = 0.05
+			}
+			custom_effect_tooltip = MEX_plan_riq_tt
 			if = {
 				limit = {
 					has_idea = MEX_oil_concessions
@@ -5918,6 +5931,15 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
+			# Britain and the USA hold these rights from game start (gpt_on_startup_effects.txt)
+			ENG = {
+				remove_resource_rights = 476
+				remove_resource_rights = 477
+			}
+			USA = {
+				remove_resource_rights = 479
+				remove_resource_rights = 480
+			}
 			if = {
 				limit = {
 					has_idea = MEX_oil_concessions
