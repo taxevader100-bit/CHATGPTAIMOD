@@ -1,0 +1,53 @@
+add_namespace = sov_red_guards
+
+# Moscow lost in 1941. on_weekly_SOV (gpt_mechanics_on_actions.txt) calls it once, guarded by sr_fall_of_moscow.
+country_event = {
+	id = sov_red_guards.1
+	title = sov_red_guards.1.t
+	desc = sov_red_guards.1.d
+	picture = GFX_report_event_soviet_tanks
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			SOV_raise_red_guards = yes
+		}
+	}
+	option = {
+		name = sov_red_guards.1.a
+		custom_effect_tooltip = SOV_red_guards_tt
+	}
+}
+
+# The reserves in Gorki. Called right after sov_red_guards.1 by the same check.
+country_event = {
+	id = sov_red_guards.2
+	title = sov_red_guards.2.t
+	desc = sov_red_guards.2.d
+	picture = GFX_report_event_SOV_military_offensive
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			SOV_raise_gorki_reinforcements = yes
+		}
+	}
+	option = {
+		name = sov_red_guards.2.a
+		custom_effect_tooltip = SOV_gorki_reinforcements_tt
+	}
+}
+
+# The Zhukov super event, when Winter Offensive was finished before Moscow fell.
+country_event = {
+	id = sov_red_guards.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_idea = SOV_winter_offensive }
+			remove_ideas = SOV_winter_offensive
+		}
+		add_timed_idea = { idea = SOV_zhukov_counteroffensive days = 120 }
+		set_temp_variable = { tz_gdu_super_card = 35 }
+		tz_gdu_super_announce = yes
+	}
+}

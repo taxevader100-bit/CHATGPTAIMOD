@@ -1,0 +1,311 @@
+# Spawns two divisions each. Dates run from October 1941, two months apart, at the owner's request.
+GER_ss_panzer_category = {
+
+	GER_ss_raise_das_reich = {
+		icon = GFX_decision_GER_ss_das_reich
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1941.10.9
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			has_manpower > 29000
+			capital_scope = {
+				is_controlled_by = ROOT
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			add_manpower = -29000
+			custom_effect_tooltip = GER_ss_raise_das_reich_tt
+			hidden_effect = {
+				GER_ensure_ss_panzer_template = yes
+				GER_ensure_ss_panzer_designs = yes
+				GER_ss_pick_newest_equipment = yes
+				capital_scope = {
+					meta_effect = {
+						text = {
+							create_unit = {
+								division = "name = \"2. SS-Panzer-Division Das Reich\" division_template = \"SS-Panzer-Division\" start_experience_factor = 1.0 start_equipment_factor = 1.0 force_equipment_variants = { infantry_equipment_[INF] = { owner = \"GER\" } mechanized_equipment_[MEC] = { owner = \"GER\" } anti_air_equipment_[AAG] = { owner = \"GER\" } }"
+								owner = GER
+								count = 2
+							}
+						}
+						INF = "[?ss_inf|0]"
+						MEC = "[?ss_mec|0]"
+						AAG = "[?ss_aa|0]"
+					}
+				}
+			}
+		}
+	}
+
+	GER_ss_raise_totenkopf = {
+		icon = GFX_decision_GER_ss_totenkopf
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1941.12.9
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			has_manpower > 29000
+			capital_scope = {
+				is_controlled_by = ROOT
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			add_manpower = -29000
+			custom_effect_tooltip = GER_ss_raise_totenkopf_tt
+			hidden_effect = {
+				GER_ensure_ss_panzer_template = yes
+				GER_ensure_ss_panzer_designs = yes
+				GER_ss_pick_newest_equipment = yes
+				capital_scope = {
+					meta_effect = {
+						text = {
+							create_unit = {
+								division = "name = \"3. SS-Panzer-Division Totenkopf\" division_template = \"SS-Panzer-Division\" start_experience_factor = 1.0 start_equipment_factor = 1.0 force_equipment_variants = { infantry_equipment_[INF] = { owner = \"GER\" } mechanized_equipment_[MEC] = { owner = \"GER\" } anti_air_equipment_[AAG] = { owner = \"GER\" } }"
+								owner = GER
+								count = 2
+							}
+						}
+						INF = "[?ss_inf|0]"
+						MEC = "[?ss_mec|0]"
+						AAG = "[?ss_aa|0]"
+					}
+				}
+			}
+		}
+	}
+
+	GER_ss_raise_wiking = {
+		icon = GFX_decision_GER_ss_wiking
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1942.2.9
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			has_manpower > 29000
+			capital_scope = {
+				is_controlled_by = ROOT
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			add_manpower = -29000
+			custom_effect_tooltip = GER_ss_raise_wiking_tt
+			hidden_effect = {
+				GER_ensure_ss_panzer_template = yes
+				GER_ensure_ss_panzer_designs = yes
+				GER_ss_pick_newest_equipment = yes
+				capital_scope = {
+					meta_effect = {
+						text = {
+							create_unit = {
+								division = "name = \"5. SS-Panzer-Division Wiking\" division_template = \"SS-Panzer-Division\" start_experience_factor = 1.0 start_equipment_factor = 1.0 force_equipment_variants = { infantry_equipment_[INF] = { owner = \"GER\" } mechanized_equipment_[MEC] = { owner = \"GER\" } anti_air_equipment_[AAG] = { owner = \"GER\" } }"
+								owner = GER
+								count = 2
+							}
+						}
+						INF = "[?ss_inf|0]"
+						MEC = "[?ss_mec|0]"
+						AAG = "[?ss_aa|0]"
+					}
+				}
+			}
+		}
+	}
+
+	GER_ss_raise_leibstandarte = {
+		icon = GFX_decision_GER_ss_leibstandarte
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1942.4.9
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			has_manpower > 29000
+			capital_scope = {
+				is_controlled_by = ROOT
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			add_manpower = -29000
+			custom_effect_tooltip = GER_ss_raise_leibstandarte_tt
+			hidden_effect = {
+				GER_ensure_ss_panzer_template = yes
+				GER_ensure_ss_panzer_designs = yes
+				GER_ss_pick_newest_equipment = yes
+				capital_scope = {
+					meta_effect = {
+						text = {
+							create_unit = {
+								division = "name = \"1. SS-Panzer-Division Leibstandarte SS Adolf Hitler\" division_template = \"SS-Panzer-Division\" start_experience_factor = 1.0 start_equipment_factor = 1.0 force_equipment_variants = { infantry_equipment_[INF] = { owner = \"GER\" } mechanized_equipment_[MEC] = { owner = \"GER\" } anti_air_equipment_[AAG] = { owner = \"GER\" } }"
+								owner = GER
+								count = 2
+							}
+						}
+						INF = "[?ss_inf|0]"
+						MEC = "[?ss_mec|0]"
+						AAG = "[?ss_aa|0]"
+					}
+				}
+			}
+		}
+	}
+
+	GER_ss_raise_hohenstaufen = {
+		icon = GFX_decision_GER_ss_hohenstaufen
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1942.6.9
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			has_manpower > 29000
+			capital_scope = {
+				is_controlled_by = ROOT
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			add_manpower = -29000
+			custom_effect_tooltip = GER_ss_raise_hohenstaufen_tt
+			hidden_effect = {
+				GER_ensure_ss_panzer_template = yes
+				GER_ensure_ss_panzer_designs = yes
+				GER_ss_pick_newest_equipment = yes
+				capital_scope = {
+					meta_effect = {
+						text = {
+							create_unit = {
+								division = "name = \"9. SS-Panzer-Division Hohenstaufen\" division_template = \"SS-Panzer-Division\" start_experience_factor = 1.0 start_equipment_factor = 1.0 force_equipment_variants = { infantry_equipment_[INF] = { owner = \"GER\" } mechanized_equipment_[MEC] = { owner = \"GER\" } anti_air_equipment_[AAG] = { owner = \"GER\" } }"
+								owner = GER
+								count = 2
+							}
+						}
+						INF = "[?ss_inf|0]"
+						MEC = "[?ss_mec|0]"
+						AAG = "[?ss_aa|0]"
+					}
+				}
+			}
+		}
+	}
+
+	GER_ss_raise_frundsberg = {
+		icon = GFX_decision_GER_ss_frundsberg
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1942.8.9
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			has_manpower > 29000
+			capital_scope = {
+				is_controlled_by = ROOT
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			add_manpower = -29000
+			custom_effect_tooltip = GER_ss_raise_frundsberg_tt
+			hidden_effect = {
+				GER_ensure_ss_panzer_template = yes
+				GER_ensure_ss_panzer_designs = yes
+				GER_ss_pick_newest_equipment = yes
+				capital_scope = {
+					meta_effect = {
+						text = {
+							create_unit = {
+								division = "name = \"10. SS-Panzer-Division Frundsberg\" division_template = \"SS-Panzer-Division\" start_experience_factor = 1.0 start_equipment_factor = 1.0 force_equipment_variants = { infantry_equipment_[INF] = { owner = \"GER\" } mechanized_equipment_[MEC] = { owner = \"GER\" } anti_air_equipment_[AAG] = { owner = \"GER\" } }"
+								owner = GER
+								count = 2
+							}
+						}
+						INF = "[?ss_inf|0]"
+						MEC = "[?ss_mec|0]"
+						AAG = "[?ss_aa|0]"
+					}
+				}
+			}
+		}
+	}
+
+	GER_ss_raise_hitlerjugend = {
+		icon = GFX_decision_GER_ss_hitlerjugend
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1942.10.9
+			has_tech = basic_medium_tank_chassis
+			has_tech = mechanised_infantry
+			has_manpower > 29000
+			capital_scope = {
+				is_controlled_by = ROOT
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 10
+		}
+		complete_effect = {
+			add_manpower = -29000
+			custom_effect_tooltip = GER_ss_raise_hitlerjugend_tt
+			hidden_effect = {
+				GER_ensure_ss_panzer_template = yes
+				GER_ensure_ss_panzer_designs = yes
+				GER_ss_pick_newest_equipment = yes
+				capital_scope = {
+					meta_effect = {
+						text = {
+							create_unit = {
+								division = "name = \"12. SS-Panzer-Division Hitlerjugend\" division_template = \"SS-Panzer-Division\" start_experience_factor = 1.0 start_equipment_factor = 1.0 force_equipment_variants = { infantry_equipment_[INF] = { owner = \"GER\" } mechanized_equipment_[MEC] = { owner = \"GER\" } anti_air_equipment_[AAG] = { owner = \"GER\" } }"
+								owner = GER
+								count = 2
+							}
+						}
+						INF = "[?ss_inf|0]"
+						MEC = "[?ss_mec|0]"
+						AAG = "[?ss_aa|0]"
+					}
+				}
+			}
+		}
+	}
+}

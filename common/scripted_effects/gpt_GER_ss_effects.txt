@@ -1,0 +1,304 @@
+# create_unit needs a template by name, so it is restored if it was renamed or deleted. 40 width.
+GER_ensure_ss_panzer_template = {
+	if = {
+		limit = {
+			NOT = {
+				has_template = "SS-Panzer-Division"
+			}
+		}
+		division_template = {
+			name = "SS-Panzer-Division"
+			division_names_group = GER_Arm_01
+			regiments = {
+				mechanized = { x = 0 y = 0 }
+				mechanized = { x = 0 y = 1 }
+				mechanized = { x = 0 y = 2 }
+				mechanized = { x = 0 y = 3 }
+				mechanized = { x = 1 y = 0 }
+				mechanized = { x = 1 y = 1 }
+				mechanized = { x = 1 y = 2 }
+				mechanized = { x = 1 y = 3 }
+				medium_armor = { x = 2 y = 0 }
+				medium_armor = { x = 2 y = 1 }
+				medium_armor = { x = 2 y = 2 }
+				medium_armor = { x = 2 y = 3 }
+				medium_armor = { x = 3 y = 0 }
+				medium_armor = { x = 3 y = 1 }
+				medium_armor = { x = 3 y = 2 }
+				medium_armor = { x = 3 y = 3 }
+				medium_armor = { x = 4 y = 0 }
+				medium_armor = { x = 4 y = 1 }
+				medium_armor = { x = 4 y = 2 }
+				medium_armor = { x = 4 y = 3 }
+			}
+			regimental_support = {
+				medium_tank_destroyer_support = { x = 0 y = 0 }
+				medium_tank_destroyer_support = { x = 1 y = 0 }
+				medium_tank_destroyer_support = { x = 2 y = 0 }
+				medium_tank_destroyer_support = { x = 3 y = 0 }
+				medium_tank_destroyer_support = { x = 4 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				light_tank_recon = { x = 0 y = 1 }
+				signal_company = { x = 0 y = 2 }
+				logistics_company = { x = 0 y = 3 }
+				maintenance_company = { x = 0 y = 4 }
+				field_hospital = { x = 0 y = 5 }
+				anti_air = { x = 0 y = 6 }
+				light_flame_tank = { x = 0 y = 7 }
+			}
+		}
+	}
+}
+
+# Tanks arrive empty without a design to fill them. Germany's own designs are never touched: each
+# fallback appears only when there is no design of that kind, on the newest chassis researched.
+GER_ensure_ss_panzer_designs = {
+	if = {
+		limit = {
+			NOT = { has_design_based_on = medium_tank_chassis }
+		}
+		if = {
+			limit = { has_tech = advanced_medium_tank_chassis }
+			create_equipment_variant = {
+				name = "Panzer V Panther"
+				type = medium_tank_chassis_3
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_medium_cannon
+					turret_type_slot = tank_medium_three_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_1
+				}
+			}
+		}
+		else_if = {
+			limit = { has_tech = improved_medium_tank_chassis }
+			create_equipment_variant = {
+				name = "Panzer IV"
+				type = medium_tank_chassis_2
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_medium_cannon
+					turret_type_slot = tank_medium_three_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_1
+				}
+			}
+		}
+		else_if = {
+			limit = { has_tech = basic_medium_tank_chassis }
+			create_equipment_variant = {
+				name = "Panzer III"
+				type = medium_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_medium_cannon
+					turret_type_slot = tank_medium_three_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_1
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_design_based_on = medium_tank_destroyer_chassis }
+		}
+		if = {
+			limit = { has_tech = advanced_medium_tank_chassis }
+			create_equipment_variant = {
+				name = "Jagdpanther"
+				type = medium_tank_destroyer_chassis_3
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_medium_cannon
+					turret_type_slot = tank_medium_fixed_superstructure_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_1
+				}
+			}
+		}
+		else_if = {
+			limit = { has_tech = improved_medium_tank_chassis }
+			create_equipment_variant = {
+				name = "Jagdpanzer IV"
+				type = medium_tank_destroyer_chassis_2
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_medium_cannon
+					turret_type_slot = tank_medium_fixed_superstructure_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_1
+				}
+			}
+		}
+		else_if = {
+			limit = { has_tech = basic_medium_tank_chassis }
+			create_equipment_variant = {
+				name = "StuG III"
+				type = medium_tank_destroyer_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_medium_cannon
+					turret_type_slot = tank_medium_fixed_superstructure_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_1
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_design_based_on = light_tank_chassis }
+		}
+		if = {
+			limit = { has_tech = advanced_light_tank_chassis }
+			create_equipment_variant = {
+				name = "Luchs"
+				type = light_tank_chassis_3
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_machine_gun
+					turret_type_slot = tank_light_two_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_1
+				}
+			}
+		}
+		else_if = {
+			limit = { has_tech = improved_light_tank_chassis }
+			create_equipment_variant = {
+				name = "Panzer II"
+				type = light_tank_chassis_2
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_machine_gun
+					turret_type_slot = tank_light_two_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_1
+				}
+			}
+		}
+		else_if = {
+			limit = { has_tech = basic_light_tank_chassis }
+			create_equipment_variant = {
+				name = "Panzer I"
+				type = light_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_machine_gun
+					turret_type_slot = tank_light_two_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_1
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_design_based_on = light_tank_flame_chassis }
+		}
+		if = {
+			limit = { has_tech = advanced_light_tank_chassis }
+			create_equipment_variant = {
+				name = "Flammpanzer Luchs"
+				type = light_tank_flame_chassis_3
+				allow_without_tech = yes
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_machine_gun
+					turret_type_slot = tank_light_two_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = flamethrower
+				}
+			}
+		}
+		else_if = {
+			limit = { has_tech = improved_light_tank_chassis }
+			create_equipment_variant = {
+				name = "Flammpanzer II"
+				type = light_tank_flame_chassis_2
+				allow_without_tech = yes
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_machine_gun
+					turret_type_slot = tank_light_two_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = flamethrower
+				}
+			}
+		}
+		else_if = {
+			limit = { has_tech = basic_light_tank_chassis }
+			create_equipment_variant = {
+				name = "Flammpanzer I"
+				type = light_tank_flame_chassis_1
+				allow_without_tech = yes
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_machine_gun
+					turret_type_slot = tank_light_two_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = flamethrower
+				}
+			}
+		}
+	}
+}
+
+# Newest researched tier of the equipment that has no designs, read by the meta_effects in gpt_GER_ss_decisions.txt.
+GER_ss_pick_newest_equipment = {
+	set_temp_variable = { ss_inf = 1 }
+	if = {
+		limit = { has_tech = improved_infantry_weapons }
+		set_temp_variable = { ss_inf = 2 }
+	}
+	if = {
+		limit = { has_tech = advanced_infantry_weapons }
+		set_temp_variable = { ss_inf = 3 }
+	}
+	set_temp_variable = { ss_mec = 1 }
+	if = {
+		limit = { has_tech = mechanised_infantry2 }
+		set_temp_variable = { ss_mec = 2 }
+	}
+	if = {
+		limit = { has_tech = mechanised_infantry3 }
+		set_temp_variable = { ss_mec = 3 }
+	}
+	set_temp_variable = { ss_aa = 1 }
+	if = {
+		limit = { has_tech = antiair2 }
+		set_temp_variable = { ss_aa = 2 }
+	}
+	if = {
+		limit = { has_tech = antiair5 }
+		set_temp_variable = { ss_aa = 3 }
+	}
+}

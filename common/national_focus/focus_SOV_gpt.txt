@@ -2829,11 +2829,25 @@ focus_tree = {
 			add_to_variable = { SOV_barb_debuff_army_org_factor = 0.1 tooltip = army_org_factor_tt }
 			add_to_variable = { SOV_barb_debuff_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
-			add_timed_idea = { idea = SOV_winter_offensive days = 60 }
+			if = {
+				limit = { has_global_flag = SOV_moscow_lost_1941 }
+				add_timed_idea = { idea = SOV_zhukov_counteroffensive days = 120 }
+			}
+			else = {
+				add_timed_idea = { idea = SOV_winter_offensive days = 60 }
+			}
 			hidden_effect = {
-				every_country = {
-					limit = { is_ai = no }
-					country_event = tz_gdu_super_audio.11
+				# Moscow lost in 1941 and the reserves raised: the Zhukov card, which brings its own music
+				if = {
+					limit = { has_global_flag = SOV_moscow_lost_1941 }
+					set_temp_variable = { tz_gdu_super_card = 35 }
+					tz_gdu_super_announce = yes
+				}
+				else = {
+					every_country = {
+						limit = { is_ai = no }
+						country_event = tz_gdu_super_audio.11
+					}
 				}
 			}
 		}
@@ -3743,10 +3757,9 @@ focus_tree = {
 				days = 45
 			}
 			hidden_effect = {
-				every_country = {
-					limit = { is_ai = no }
-					country_event = tz_gdu_super_audio.12
-				}
+				# The card plays Katyusha itself
+				set_temp_variable = { tz_gdu_super_card = 36 }
+				tz_gdu_super_announce = yes
 			}
 		}
 	}

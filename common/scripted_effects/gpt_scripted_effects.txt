@@ -1288,9 +1288,78 @@ tz_gdu_super_show_next = {
 			country_event = tz_gdu_super_audio.9
 		}
 		else_if = {
+			limit = { check_variable = { tz_gdu_super_current = 35 } }
+			country_event = tz_gdu_super_audio.35
+		}
+		else_if = {
+			limit = { check_variable = { tz_gdu_super_current = 36 } }
+			country_event = tz_gdu_super_audio.12 # Katyusha
+		}
+		else_if = {
 			limit = { check_variable = { tz_gdu_super_current > 12 } check_variable = { tz_gdu_super_current < 23 } }
 			country_event = tz_gdu_super_audio.13
 		}
 	}
 	else = { clear_variable = tz_gdu_super_current }
+}
+
+# Atlantic Wall on the Greek coast. State scope; does nothing unless the state is Greek,
+# held by Germany or its faction, and not fortified yet. Called by GER_atlantikwall and,
+# for states taken after that focus, by on_weekly_GER.
+gpt_greek_wall = {
+	if = {
+		limit = {
+			OR = {
+				state = 47
+				state = 182
+				state = 184
+				state = 185
+				state = 186
+				state = 187
+				state = 731
+			}
+			NOT = { has_state_flag = gpt_greek_wall_built }
+			CONTROLLER = {
+				OR = {
+					tag = GER
+					is_in_faction_with = GER
+				}
+			}
+		}
+		set_state_flag = gpt_greek_wall_built
+		add_province_modifier = {
+			static_modifiers = { Atlantic_Wall_Garrison Atlantic_Wall_Garrison_1 }
+			province = {
+				all_provinces = yes
+				limit_to_coastal = yes
+			}
+		}
+	}
+}
+
+# Naval forts for the eastern Netherlands (910), which GER_atlantikwall used to leave out.
+# In France the wall covers only the Channel coast and Brittany, at the owner's request.
+# State scope, once per state, only while Germany or its faction holds it. Called like gpt_greek_wall.
+gpt_coast_forts = {
+	if = {
+		limit = {
+			NOT = { has_state_flag = gpt_coast_forts_built }
+			CONTROLLER = {
+				OR = {
+					tag = GER
+					is_in_faction_with = GER
+				}
+			}
+		}
+		set_state_flag = gpt_coast_forts_built
+		set_building_level = {
+			type = coastal_bunker
+			level = 5
+			province = {
+				all_provinces = yes
+				limit_to_coastal = yes
+				level < 5
+			}
+		}
+	}
 }

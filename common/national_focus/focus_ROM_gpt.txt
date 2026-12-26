@@ -2280,13 +2280,18 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			NOT = {
-				has_country_flag = ROM_wracked_by_anti_legionary_groups
+			custom_trigger_tooltip = {
+				tooltip = ROM_order_restored_tt
+				NOT = { has_country_flag = ROM_wracked_by_anti_legionary_groups }
 			}
 		}
 
 		completion_reward = {
-			custom_effect_tooltip = ROM_sideline_codreanu_decisions_tt
+			custom_effect_tooltip = ROM_sideline_codreanu_leader_tt
+			country_event = {
+				id = BA_romania_sideline_codreanu.1
+				hours = 6
+			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			random_owned_controlled_state = {
 				prioritize = { 46 84 82 }
@@ -2313,8 +2318,9 @@ focus_tree = {
 		cost = 10
 
 		available = {
-			NOT = {
-				has_country_leader = { ruling_only = yes character = ROM_octavian_goga }
+			custom_trigger_tooltip = {
+				tooltip = ROM_goga_replaced_tt
+				NOT = { has_country_leader = { ruling_only = yes character = ROM_octavian_goga } }
 			}
 		}
 
@@ -2336,8 +2342,9 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			NOT = {
-				has_country_flag = ROM_wracked_by_anti_legionary_groups
+			custom_trigger_tooltip = {
+				tooltip = ROM_order_restored_tt
+				NOT = { has_country_flag = ROM_wracked_by_anti_legionary_groups }
 			}
 		}
 
@@ -2639,8 +2646,9 @@ focus_tree = {
 		cost = 5
 
 		available = {
-			NOT = {
-				has_country_leader = { ruling_only = yes character = ROM_octavian_goga }
+			custom_trigger_tooltip = {
+				tooltip = ROM_goga_replaced_tt
+				NOT = { has_country_leader = { ruling_only = yes character = ROM_octavian_goga } }
 			}
 		}
 
@@ -3836,8 +3844,9 @@ focus_tree = {
 				limit = { has_completed_focus = ROM_anti_extremist_laws }
 				has_country_flag = ROM_armand_calinescu_assassinated
 			}
-			NOT = {
-				has_country_leader = { ruling_only = yes character = ROM_octavian_goga }
+			custom_trigger_tooltip = {
+				tooltip = ROM_goga_replaced_tt
+				NOT = { has_country_leader = { ruling_only = yes character = ROM_octavian_goga } }
 			}
 		}
 

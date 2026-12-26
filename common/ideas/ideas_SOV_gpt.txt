@@ -96,7 +96,25 @@ ideas = {
 
 			picture = generic_acquire_tanks
 			modifier = {
+				army_attack_factor = 0.05
 				# army_armor_attack_factor = 0.075
+				army_infantry_attack_factor = 0.05
+				winter_attrition_factor = -0.8
+				acclimatization_cold_climate_gain_factor = 100.0
+			}
+		}
+
+		# Moscow lost in 1941: replaces SOV_winter_offensive and includes its modifiers. Comes with super event card 35.
+		SOV_zhukov_counteroffensive = {
+			allowed = { always = no }
+
+			allowed_civil_war = { has_government = communism }
+
+			removal_cost = -1
+
+			picture = SOV_gregory_zhukov
+			modifier = {
+				army_attack_factor = 0.25
 				army_infantry_attack_factor = 0.05
 				winter_attrition_factor = -0.8
 				acclimatization_cold_climate_gain_factor = 100.0

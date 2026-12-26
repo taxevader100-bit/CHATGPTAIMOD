@@ -1,0 +1,295 @@
+# Moscow lost in 1941: 150 rifle and 12 tank divisions of Red Guards around Stalingrad, all 40 width (sov_red_guards.1).
+SOV_raise_red_guards = {
+	if = {
+		limit = {
+			NOT = { has_template = "Red Guards" }
+		}
+		division_template = {
+			name = "Red Guards"
+			division_names_group = SOV_INF_01
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 0 y = 4 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 1 y = 3 }
+				infantry = { x = 1 y = 4 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				infantry = { x = 2 y = 3 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
+				artillery_brigade = { x = 3 y = 3 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_template = "Red Guards Tank Division" }
+		}
+		division_template = {
+			name = "Red Guards Tank Division"
+			division_names_group = SOV_MEC_01
+			regiments = {
+				mechanized = { x = 0 y = 0 }
+				mechanized = { x = 0 y = 1 }
+				mechanized = { x = 0 y = 2 }
+				mechanized = { x = 0 y = 3 }
+				mechanized = { x = 1 y = 0 }
+				mechanized = { x = 1 y = 1 }
+				mechanized = { x = 1 y = 2 }
+				mechanized = { x = 1 y = 3 }
+				medium_armor = { x = 2 y = 0 }
+				medium_armor = { x = 2 y = 1 }
+				medium_armor = { x = 2 y = 2 }
+				medium_armor = { x = 2 y = 3 }
+				medium_armor = { x = 3 y = 0 }
+				medium_armor = { x = 3 y = 1 }
+				medium_armor = { x = 3 y = 2 }
+				medium_armor = { x = 3 y = 3 }
+				medium_armor = { x = 4 y = 0 }
+				medium_armor = { x = 4 y = 1 }
+				medium_armor = { x = 4 y = 2 }
+				medium_armor = { x = 4 y = 3 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				light_tank_recon = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				logistics_company = { x = 0 y = 3 }
+				maintenance_company = { x = 0 y = 4 }
+				field_hospital = { x = 0 y = 5 }
+				anti_air = { x = 0 y = 6 }
+			}
+		}
+	}
+	# The tanks arrive empty without a design to fill them.
+	if = {
+		limit = {
+			NOT = { has_design_based_on = medium_tank_chassis }
+		}
+		create_equipment_variant = {
+			name = "T-34"
+			type = medium_tank_chassis_1
+			allow_without_tech = yes
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_medium_cannon
+				turret_type_slot = tank_medium_two_man_tank_turret
+				suspension_type_slot = tank_christie_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+			}
+		}
+	}
+	# 10 rifle divisions in each of the 15 provinces, the tanks in and around the city.
+	if = {
+		limit = {
+			controls_state = 217
+		}
+		217 = {
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 498
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 520
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 919
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 3503
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 3529
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 3555
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 6527
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 6541
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 6920
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 9474
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 9504
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 9530
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 11447
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 11474
+			}
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 10
+				prioritize_location = 11484
+			}
+			create_unit = {
+				division = "name = \"Red Guards Tank Division\" division_template = \"Red Guards Tank Division\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 2
+				prioritize_location = 498
+			}
+			create_unit = {
+				division = "name = \"Red Guards Tank Division\" division_template = \"Red Guards Tank Division\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 2
+				prioritize_location = 919
+			}
+			create_unit = {
+				division = "name = \"Red Guards Tank Division\" division_template = \"Red Guards Tank Division\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 2
+				prioritize_location = 3529
+			}
+			create_unit = {
+				division = "name = \"Red Guards Tank Division\" division_template = \"Red Guards Tank Division\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 2
+				prioritize_location = 3555
+			}
+			create_unit = {
+				division = "name = \"Red Guards Tank Division\" division_template = \"Red Guards Tank Division\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 2
+				prioritize_location = 6920
+			}
+			create_unit = {
+				division = "name = \"Red Guards Tank Division\" division_template = \"Red Guards Tank Division\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 2
+				prioritize_location = 11474
+			}
+		}
+	}
+	# Stalingrad has already fallen: Samara, or any state still held.
+	else = {
+		random_owned_controlled_state = {
+			prioritize = { 251 }
+			create_unit = {
+				division = "name = \"Red Guards\" division_template = \"Red Guards\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 150
+			}
+			create_unit = {
+				division = "name = \"Red Guards Tank Division\" division_template = \"Red Guards Tank Division\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				owner = SOV
+				count = 12
+			}
+		}
+	}
+}
+
+# Moscow lost in 1941: 26 rifle divisions in Gorki, after SOV_hold_moscow in Hearts of Oak 2 (sov_red_guards.2).
+# In another state the Soviets hold if Gorki is lost too.
+SOV_raise_gorki_reinforcements = {
+	if = {
+		limit = {
+			NOT = { has_template = "Strelkovaya Diviziya - Reinforcements" }
+		}
+		division_template = {
+			name = "Strelkovaya Diviziya - Reinforcements"
+			division_names_group = SOV_INF_01
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 1 y = 3 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				infantry = { x = 2 y = 3 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
+				artillery_brigade = { x = 3 y = 3 }
+				anti_air_brigade = { x = 4 y = 0 }
+				anti_tank_brigade = { x = 4 y = 1 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				military_police = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+				anti_tank = { x = 0 y = 4 }
+			}
+		}
+	}
+	random_owned_controlled_state = {
+		prioritize = { 252 }
+		create_unit = {
+			division = "name = \"Strelkovaya Diviziya\" division_template = \"Strelkovaya Diviziya - Reinforcements\" start_experience_factor = 0.6 start_equipment_factor = 1.0"
+			owner = SOV
+			count = 26
+		}
+	}
+}

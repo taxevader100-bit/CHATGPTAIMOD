@@ -142,6 +142,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 - Scripts keep three decimals. For something like 0.75% a month, count in percent and divide by 100.
 - Names used as script tokens need a line in `common/synchronized_dynamic_tokens/gpt_tokens.txt`, or multiplayer can desync. `error.log` names the missing ones.
 - `effect_tooltip` only shows an effect. Something else must really give it.
+- Scripted peace deals run in `on_capitulation` (`gpt_mechanics_on_actions.txt`): Japan annexes China, and the USA annexes Japan with all its puppets and Siam.
 - A small state should not hold most of a country's victory points: losing 80% of them means surrender.
 - `on_startup` has no scope: triggers must sit inside a country, for example `GER = { ... }`. In history files a free-standing `else` is ignored, so write two `if` blocks.
 - Ship designs must follow this mod's own module rules (`dp_ship_secondaries`, no `ship_secondaries_3`). Copied vanilla designs are rejected and the ships start broken.
@@ -163,11 +164,15 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 **Germany**
 - Shares the Axis branch (`AXIS_cum`) with other nations. Check them after any change.
 - Two economic routes: the Four Year Plan or Schacht. On the Schacht route, `GER_france_taken` gives a spirit whose production efficiency cap grows 0.75% a month without a limit (`on_actions_GER_gpt.txt`).
+- Seven decisions (`gpt_GER_ss_decisions.txt`) raise two veteran SS panzer divisions each, one decision every two months from October 1941 to October 1942, at the owner's request. They use the newest researched equipment. The focus `GER_Recruit_The_SS` is separate and gives two tank and 19 infantry divisions.
+- The Atlantic Wall (`GER_atlantikwall`) covers only the Channel coast and Brittany in France, plus the Netherlands and Greece, at the owner's request.
 - Barbarossa already gives timed spirits (`GER_barbarossa`, 160 days) and city missions. A War Room must replace or fit these, not stack on them.
 - Ideas, not approved: the General Staff against Hitler's headquarters, a daily situation conference, the East region by region.
 
 **Soviet Union**
 - Paranoia, propaganda, industry relocation and the Great Patriotic War already work. Build on them.
+- Losing Moscow in 1941 raises 150 rifle and 12 tank divisions (40 width) of Red Guards around Stalingrad (`sov_red_guards.1`), plus 26 trained rifle divisions in Gorki copied from Hearts of Oak (`sov_red_guards.2`) and makes the focus Winter Offensive give the 120-day spirit `SOV_zhukov_counteroffensive` (+25% attack) instead of its usual one and show super event card 35 (music still missing, see `sound/gpt_super_sound.asset`), at the owner's request.
+- Super events: Winter Offensive after losing Moscow in 1941 (card 35) and Operation Uranus (card 36, with Katyusha). Both films are cut from public domain Soviet documentaries.
 - `focus_SOV_post_cap_gpt.txt` is a single focus, not a second tree.
 - Some focuses take stability. Look at that before removing the 14 that give it.
 - Ideas, not approved: the Party against the Red Army, a Stavka session, defensive operations for 1941.
