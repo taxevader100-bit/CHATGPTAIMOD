@@ -141,7 +141,14 @@ on_actions = {
 	}
 	on_startup = {
 		effect = {
-
+			every_state = {
+				limit = {
+					is_core_of = ENG
+				}
+				add_dynamic_modifier = {
+					modifier = ENG_isles_defence
+				}
+			}
 			IF = {
 				limit = {
 					has_start_date > 1936.1.1.12
