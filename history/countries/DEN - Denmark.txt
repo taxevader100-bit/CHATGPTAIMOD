@@ -1,7 +1,7 @@
 capital = 37
 add_ideas = no_training
 
-oob = "DEN_1936"
+
 if = {
 	limit = { has_dlc = "Man the Guns" }
 		# (vanilla navy restore) set_naval_oob = "DEN_1936_naval_mtg"
@@ -27,13 +27,24 @@ set_research_slots = 3
 set_stability = 0.9
 set_war_support = 0.1
 set_technology = {
+	
+	basic_train = 1
 	infantry_weapons = 1
 	infantry_weapons1 = 1
-	tech_support = 1		
-	tech_recon = 1
-	tech_engineers = 1
 	gw_artillery = 1
 	interwar_antiair = 1
+	motorised_infantry = 1
+	interwar_antitank = 1
+	gwtank_chassis = 1
+	basic_light_tank_chassis = 1
+	tech_mountaineers = 1
+	tech_support = 1
+	tech_recon = 1	
+	tech_engineers = 1
+	iw_small_airframe = 1
+		basic_medium_airframe = 1
+					aa_lmg = 1
+	armored_car1 = 1
 }
 if = {
 	limit = { not = { has_dlc = "Man the Guns" } }
@@ -57,7 +68,28 @@ if = {
 		mtg_transport = 1
 	}
 }
+create_equipment_variant = {
+				name = "Skrubaer"
+				type = armored_car_chassis_0	
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_small_cannon_3
+					turret_type_slot = car_three_man_tank_turret
+					suspension_type_slot = car_8x8_suspension
+					armor_type_slot = car_riveted_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_2
+					special_type_slot_2 = smoke_launchers
+				}
+				upgrades={
+					tank_nsb_engine_upgrade=12
+					tank_nsb_armor_upgrade=11
+				}
+			}
 
+complete_special_project = {
+	project = sp:sp_land_super_heavy_howitzer
+}
 
 1939.1.1 = {
 

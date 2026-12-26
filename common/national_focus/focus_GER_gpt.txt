@@ -1007,26 +1007,74 @@ focus_tree = {
 			# custom_effect_tooltip = GER_speer_reminder_tt
 			# custom_effect_tooltip = available_theorist 
 			# show_ideas_tooltip = speer
-			if = {
+			# if = {
+			# 	limit = {
+			# 		has_game_rule = {
+			# 			rule = italy_war
+			# 			option = COMPASS_ENBALED
+			# 		}
+			# 	}
+			# 	ITA = {
+			# 		declare_war_on = {
+			# 		target = ENG
+			# 		type = annex_everything
+			# 	}
+			# 	declare_war_on = {
+			# 		target = SAF
+			# 		type = annex_everything
+			# 	}
+			# 	declare_war_on = {
+			# 		target = CAN
+			# 		type = annex_everything
+			# 	}
+			# 	}
+			# }
+			if = { 
 				limit = {
-					has_game_rule = {
-						rule = italy_war
-						option = COMPASS_ENBALED
+					ENG = {
+						has_completed_focus = ENG_containment
 					}
 				}
-				ITA = {
+				every_country = {
+					limit = {
+						AND = {
+							is_in_faction_with = GER
+								NOT = {
+									tag = ITA
+								}
+						}
+					}
 					declare_war_on = {
-					target = ENG
-					type = annex_everything
-				}
-				declare_war_on = {
-					target = SAF
-					type = annex_everything
-				}
-				declare_war_on = {
-					target = CAN
-					type = annex_everything
-				}
+						target = HOL
+						type = annex_everything
+					}
+					declare_war_on = {
+						target = BEL
+						type = annex_everything
+					}
+					declare_war_on = {
+						target = YUG
+						type = annex_everything
+					}
+					declare_war_on = {
+						target = ALB
+						type = annex_everything
+					}
+					declare_war_on = {
+						target = GRE
+						type = annex_everything
+					}
+					declare_war_on = {
+						target = ALB
+						type = annex_everything
+					}
+					declare_war_on = {
+						target = DEN
+						type = annex_everything
+					}
+					add_timed_idea = {
+						idea = GER_fall_gelb days = 120
+					}
 				}
 			}
 			362 = {	add_core_of = GER }
@@ -1074,6 +1122,37 @@ focus_tree = {
 		}
 	}
 
+	focus = {
+		id = GER_sealion
+		icon = GFX_focus_attack_britain
+		prerequisite = { focus = GER_danzig_or_war }
+		available = {
+			ENG = {
+				NOT = {
+					controls_state = 118
+				}
+			}
+		}
+		
+		x = -1
+		y = 1
+		relative_position_id = GER_danzig_or_war
+		cost = 5
+		ai_will_do = {
+			factor = 1000
+		}	
+		completion_reward = {
+			every_state = {
+				limit = {
+					is_core_of = ENG
+				}
+				remove_dynamic_modifier = {
+					modifier = ENG_isles_defence
+				}
+			}
+		}
+	}
+
 			focus = {
 				id = GER_fall_gelb
 		
@@ -1082,6 +1161,11 @@ focus_tree = {
 				available = {
 					Date < 1940.6.1
 					NOT={ EFR = { owns_state = 26 } }
+				}
+				bypass = {
+					ENG = {
+						has_completed_focus = ENG_containment
+					}
 				}
 				x = -4
 				y = 1
@@ -2821,6 +2905,10 @@ focus_tree = {
 			has_war_with = ENG
 		}
 		
+		bypass = {
+			
+		}
+
 		x = 2
 		y = 1
 		relative_position_id = GER_danzig_or_war
@@ -2835,26 +2923,81 @@ focus_tree = {
 					remove_ideas = nor_bad_debuffs
 				}
 			}
-			
-			annex_country = { target = DEN transfer_troops = no }
-			
-			every_country = {
+			IF = {
 				limit = {
-					AND = {
-						is_in_faction_with = GER
+					ENG = {
 						NOT = {
-							tag = ITA
+							has_completed_focus = ENG_containment
 						}
 					}
 				}
-				
+				annex_country = { target = DEN transfer_troops = no }
+			
+				every_country = {
+					limit = {
+						AND = {
+							is_in_faction_with = GER
+							NOT = {
+								tag = ITA
+							}
+						}
+					}
+					
+					declare_war_on = {
+						target = NOR
+						type = annex_everything
+					}
+
+					ENG = { 
+						add_to_faction = NOR
+					}
+			
+					add_ideas = { DEN_sahnefront_ns }
+				}
+			}
+			else_if = {
+				limit = {
+					ENG = {
+						has_completed_focus = ENG_containment
+					}
+				}
 				declare_war_on = {
 					target = NOR
 					type = annex_everything
 				}
-			
-				add_ideas = { DEN_sahnefront_ns }
+
+				ENG = { 
+					add_to_faction = NOR
+				}
+
 			}
+			# else = {
+			# 	NOR = {
+			# 		add_to_war = {
+			# 			targeted_alliance = ENG
+			# 			enemy = GER
+			# 		}
+			# 	}
+			# }
+			# annex_country = { target = DEN transfer_troops = no }
+			
+			# every_country = {
+			# 	limit = {
+			# 		AND = {
+			# 			is_in_faction_with = GER
+			# 			NOT = {
+			# 				tag = ITA
+			# 			}
+			# 		}
+			# 	}
+				
+			# 	declare_war_on = {
+			# 		target = NOR
+			# 		type = annex_everything
+			# 	}
+			
+			# 	add_ideas = { DEN_sahnefront_ns }
+			# }
 			
 			add_tech_bonus = {
 				name = tp_bonus
