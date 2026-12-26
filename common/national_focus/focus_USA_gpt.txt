@@ -149,9 +149,6 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 2
 			}
 			add_manpower = 25000
-			country_event = {
-				id = usa_saga.2
-			}
 		}
 	}
 
@@ -238,9 +235,6 @@ focus_tree = {
 				remove_idea = new_deal
 				add_idea = roosevelt_new_deal
 			}
-			country_event = {
-				id = usa_saga.4
-			}
 			USA_home_house_medium = yes
 		}
 	}
@@ -274,9 +268,6 @@ focus_tree = {
 			}
 			add_ideas = monroe_doctrine
 			add_ideas = civilian_economy
-			country_event = {
-				id = usa_saga.5
-			}
 			USA_home_main_medium = yes
 		}
 	}
@@ -1570,7 +1561,6 @@ focus_tree = {
 				has_completed_focus = USA_roosevelt_deal
 				has_completed_focus = USA_landon_deal
 			}
-			date > 1937.10.5
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
@@ -1624,12 +1614,13 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = USA_quarantine_speech }
 		mutually_exclusive = { focus = USA_limited_intervention }
-		available = {
-			date > 1938.8.1
-		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			factor = 20
+			modifier = { # the other path is locked until then, so the AI waits and picks between both
+				factor = 0
+				date < 1938.8.2
+			}
 		}
 		completion_reward = {
 			add_ideas = civil_works_administration
@@ -1921,6 +1912,7 @@ focus_tree = {
 		prerequisite = { focus = USA_military_construction focus = USA_public_project }
 		available = {
 			has_war_support > 0.3
+			date > 1938.10.9
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
@@ -2074,9 +2066,6 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			country_event = {
-				id = usa_saga.15
-			}
 			USA_home_house_medium = yes
 		}
 	}
@@ -2120,9 +2109,6 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			country_event = {
-				id = usa_saga.16
-			}
 			USA_home_main_medium = yes
 		}
 	}
@@ -2136,6 +2122,7 @@ focus_tree = {
 		prerequisite = { focus = USA_military_construction focus = USA_public_project }
 		available = {
 			has_war_support > 0.3
+			date > 1938.10.9
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
@@ -2915,6 +2902,7 @@ focus_tree = {
 		y = 2
 		cost = 2
 		prerequisite = { focus = USA_embargo_japan }
+		bypass = { gpt_no_asia = yes }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 30
@@ -3239,6 +3227,7 @@ focus_tree = {
 		y = 2
 		cost = 2
 		prerequisite = { focus = USA_embargo_japan }
+		bypass = { gpt_no_asia = yes }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 50
@@ -3939,7 +3928,6 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = USA_way_mac_idea_1
 			army_experience = 25
-			country_event = { id = usa_saga.44 }
 		}
 	}
 
@@ -4288,9 +4276,6 @@ focus_tree = {
 				}
 			}
 			add_political_power = 200
-			country_event = {
-				id = usa_saga.25
-			}
 			set_temp_variable = {
 				tz_gdu_super_card = 32
 			}
@@ -4776,9 +4761,6 @@ focus_tree = {
 				}
 			}
 			add_political_power = 200
-			country_event = {
-				id = usa_saga.28
-			}
 			set_temp_variable = {
 				tz_gdu_super_card = 33
 			}
@@ -5081,8 +5063,6 @@ focus_tree = {
 				name = special_bonus
 				bonus = 1.0
 				uses = 1
-				technology = paratroopers
-				technology = paratroopers2
 				technology = tech_mountaineers
 				technology = tech_mountaineers2
 				technology = tech_engineers
@@ -5107,6 +5087,11 @@ focus_tree = {
 			factor = 40
 		}
 		completion_reward = {
+			hidden_effect = { USA_armed_forces_ensure = yes }
+			custom_effect_tooltip = USA_af_modify_tt
+			add_to_variable = { USA_af_army_infantry_attack_factor = 0.05 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { USA_af_army_infantry_defence_factor = 0.05 tooltip = army_infantry_defence_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
 			army_experience = 50
 		}
 	}
@@ -5141,7 +5126,7 @@ focus_tree = {
 
 	focus = {
 		id = USA_airborne_divisions
-		icon = GFX_goal_saga_USA_airborne_divisions
+		icon = GFX_focus_PER_wether_the_storm
 		x = 72
 		y = 3
 		cost = 4
@@ -5154,8 +5139,8 @@ focus_tree = {
 			hidden_effect = { USA_armed_forces_ensure = yes }
 			custom_effect_tooltip = USA_af_modify_tt
 			add_to_variable = { USA_af_special_forces_training_time_factor = -0.25 tooltip = special_forces_training_time_factor_tt }
-			add_to_variable = { USA_af_modifier_army_sub_unit_paratrooper_defence_factor = 0.10 tooltip = modifier_army_sub_unit_paratrooper_defence_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
+			add_tech_bonus = { name = USA_airborne_divisions bonus = 1.0 uses = 2 category = marine_tech }
 		}
 	}
 
@@ -5695,7 +5680,6 @@ focus_tree = {
 				add_idea = USA_way_armor_idea_3
 			}
 			army_experience = 50
-			country_event = { id = usa_saga.30 }
 		}
 	}
 
@@ -5981,9 +5965,6 @@ focus_tree = {
 			custom_effect_tooltip = USA_af_modify_tt
 			add_to_variable = { USA_af_air_escort_efficiency = 0.05 tooltip = air_escort_efficiency_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
-			country_event = {
-				id = usa_saga.31
-			}
 		}
 	}
 
@@ -6521,7 +6502,6 @@ focus_tree = {
 				add_idea = USA_way_silent_idea_3
 			}
 			navy_experience = 50
-			country_event = { id = usa_saga.39 }
 		}
 	}
 
@@ -6661,7 +6641,7 @@ focus_tree = {
 		completion_reward = {
 			hidden_effect = { USA_armed_forces_ensure = yes }
 			custom_effect_tooltip = USA_af_modify_tt
-			add_to_variable = { USA_af_special_forces_cap = 0.05 tooltip = special_forces_cap_tt }
+			add_to_variable = { USA_af_special_forces_attack_factor = 0.025 tooltip = special_forces_attack_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			navy_experience = 50
 		}
@@ -6714,8 +6694,11 @@ focus_tree = {
 				specialization = specialization_nuclear
 				value = 1.5
 			}
-			set_technology = {
-				atomic_research = 1
+			if = {
+				limit = {
+					NOT = { is_special_project_completed = sp:sp_nuclear_reactor }
+				}
+				complete_special_project = sp:sp_nuclear_reactor
 			}
 		}
 	}
@@ -6793,9 +6776,6 @@ focus_tree = {
 				tz_gdu_super_card = 31
 			}
 			tz_gdu_super_announce = yes
-			country_event = {
-				id = usa_saga.33
-			}
 		}
 	}
 
@@ -6827,7 +6807,7 @@ focus_tree = {
 		y = 9
 		cost = 5
 		prerequisite = { focus = USA_office_of_strategic_services }
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
 		ai_will_do = {
 			factor = 30
 		}
@@ -6858,9 +6838,6 @@ focus_tree = {
 			custom_effect_tooltip = USA_af_modify_tt
 			add_to_variable = { USA_af_max_planning_factor = 0.05 tooltip = max_planning_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
-			country_event = {
-				id = usa_saga.35
-			}
 		}
 	}
 
@@ -6871,7 +6848,7 @@ focus_tree = {
 		y = 9
 		cost = 5
 		prerequisite = { focus = USA_office_of_strategic_services }
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			factor = 30
 		}

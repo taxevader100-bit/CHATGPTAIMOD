@@ -93,7 +93,7 @@ focus_tree = {
 		x = 28
 		y = 0
 	
-		cost = 5
+		cost = 2.5
 
 		allow_branch = {
 			if = {
@@ -197,7 +197,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 4
+		cost = 2
 
 		available = {
 			# was: Japan and China opinion > 14, no war and no existing non-aggression pact (removed)
@@ -209,8 +209,16 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
-			add_political_power = 45
-			add_stability = 0.03
+			add_political_power = 100
+			add_stability = 0.05
+			add_war_support = 0.05
+			navy_experience = 25
+			add_tech_bonus = {
+				name = AST_the_pacific_pact
+				bonus = 1
+				uses = 2
+				category = naval_equipment
+			}
 			IF = { # Pacific cooperation with the Philippines
 				limit = { country_exists = PHI }
 				PHI = {
@@ -237,7 +245,7 @@ focus_tree = {
 		x = -3
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -301,7 +309,7 @@ focus_tree = {
 		x = 3
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -342,7 +350,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 4
+		cost = 2
 
 		available = {
 			# was: non-aggression pact with Japan or China (removed; the pact-based factory rewards below still need one)
@@ -354,8 +362,17 @@ focus_tree = {
 		available_if_capitulated = no
 	
 		completion_reward = {
-			add_political_power = 50
-			add_stability = 0.02
+			add_political_power = 100
+			add_stability = 0.05
+			AST_add_or_modify_forging_australias_future = yes
+			add_to_variable = { AST_forging_australias_future_spirit_production_speed_buildings_factor = 0.10 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { AST_forging_australias_future_spirit_local_resources_factor = 0.10 tooltip = local_resources_factor_tt }
+			add_tech_bonus = {
+				name = AST_advance_pacific_initiatives
+				bonus = 1
+				uses = 2
+				category = industry
+			}
 			IF = { # Pacific cooperation with the Philippines
 				limit = { country_exists = PHI }
 				PHI = {
@@ -424,7 +441,7 @@ focus_tree = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			threat > 0.10
@@ -454,7 +471,7 @@ focus_tree = {
 
 	focus = {
 		id = AST_department_of_munitions
-		icon = GFX_focus_research
+		icon = GFX_focus_generic_military_industry
 
 		prerequisite = { focus = AST_domestic_industry }
 #		mutually_exclusive = { }
@@ -463,7 +480,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_war = yes
@@ -492,7 +509,7 @@ focus_tree = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_stability > 0.70
@@ -530,7 +547,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -605,7 +622,7 @@ focus_tree = {
 		x = -9
 		y = 2
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -682,7 +699,7 @@ focus_tree = {
 		x = -2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -724,7 +741,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -759,15 +776,15 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			OR = {
 				ENG = {
-	  				controls_state = 1021 #Singapore
+	  				controls_state = 336 #Singapore
 	  				is_in_faction_with = AST
 				}
-				AST = { controls_state = 1021 } #Singapore
+				AST = { controls_state = 336 } #Singapore
 			}
 		}
 
@@ -801,7 +818,7 @@ focus_tree = {
 			IF = {
 				limit = {
 					ENG = {
-						controls_state = 1021 #Singapore 
+						controls_state = 336 #Singapore 
 					}
 				}
 				ENG = {
@@ -842,7 +859,7 @@ focus_tree = {
 		x = 0
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -925,7 +942,7 @@ focus_tree = {
 		x = -2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 	        is_in_faction_with = ENG
@@ -1034,7 +1051,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			is_subject_of = ENG
@@ -1073,7 +1090,7 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			is_subject_of = ENG
@@ -1117,7 +1134,7 @@ focus_tree = {
 		x = 0
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -1225,7 +1242,7 @@ focus_tree = {
 		x = 9
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -1299,7 +1316,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		allow_branch = {
 			has_completed_focus = AST_the_ultimate_overseas_duty
@@ -1349,7 +1366,7 @@ focus_tree = {
 		x = 1
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_war = yes
@@ -1438,7 +1455,7 @@ focus_tree = {
 		x = -1
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			OR = {
@@ -1495,7 +1512,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			ENG = {
@@ -1548,7 +1565,7 @@ focus_tree = {
 		x = -2
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 			has_dynamic_modifier = {
@@ -1661,7 +1678,7 @@ focus_tree = {
 		x = -0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_dynamic_modifier = {
@@ -1712,7 +1729,7 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 
@@ -1776,7 +1793,7 @@ focus_tree = {
 		x = 3
 		y = 2
 	
-		cost = 1
+		cost = 2
 
 		available = {
 			OR = {
@@ -1918,7 +1935,7 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 1
+		cost = 2
 
 		available = {
 		}
@@ -1967,7 +1984,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_war = yes
@@ -2020,7 +2037,7 @@ focus_tree = {
 		x = 9
 		y = 2
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -2086,7 +2103,7 @@ focus_tree = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -2153,7 +2170,7 @@ focus_tree = {
 
 	focus = {
 		id = AST_volunteers
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_generic_soldier_salute
 
 		prerequisite = { focus = AST_no_foreign_battlefields }
 #		mutually_exclusive = { }
@@ -2161,7 +2178,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -2192,7 +2209,7 @@ focus_tree = {
 
 	focus = {
 		id = AST_ratify_westminster_adoption_act
-		icon = GFX_focus_generic_treaty
+		icon = GFX_focus_AST_under_the_rule_of_canberra
 
 		prerequisite = { focus = AST_no_foreign_battlefields }
 #		mutually_exclusive = { }
@@ -2200,7 +2217,7 @@ focus_tree = {
 		x = 43
 		y = 3
 	
-		cost = 5
+		cost = 2.5
 
 
 		available = {
@@ -2242,11 +2259,9 @@ focus_tree = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
-
-			has_global_flag = LoN_disbanded_flag
 
 			737 = { #Bismarck
 				is_owned_by = ROOT
@@ -2328,12 +2343,12 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 
 			ENG = {
-  				controls_state = 1021 #Singapore
+  				controls_state = 336 #Singapore
 			}
 
 			is_in_faction_with = ENG
@@ -2349,7 +2364,6 @@ focus_tree = {
 			ENG = { country_event = { id = AST_diplomatic_events.4 days = 7  random_days = 3 } }
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
-				1021 = { transfer_state_to = AST } #Singapore
 				711 = { transfer_state_to = AST } #Christmas Island
 				712 = { transfer_state_to = AST } #Cocos Islands
 			}
@@ -2389,7 +2403,7 @@ focus_tree = {
 		x = 0
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -2448,7 +2462,7 @@ focus_tree = {
 		x = -2
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -2592,7 +2606,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -2632,7 +2646,7 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			OR = {
@@ -2690,7 +2704,7 @@ focus_tree = {
 		x = -4
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -2779,7 +2793,7 @@ focus_tree = {
 		x = 0
 		y = 3
 	
-		cost = 1
+		cost = 2
 
 		allow_branch = {
 			if = {
@@ -2853,7 +2867,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			is_in_faction_with = ENG
@@ -2932,7 +2946,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 			is_in_faction = yes
@@ -2989,7 +3003,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			has_war = yes
@@ -3030,7 +3044,7 @@ focus_tree = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			threat > 0.8
@@ -3075,7 +3089,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			threat > 0.8
@@ -3228,7 +3242,7 @@ focus_tree = {
 		x = 8
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		allow_branch = {
 		}
@@ -3354,7 +3368,7 @@ focus_tree = {
 
 		focus = {
 		id = AST_exports_for_economic_recovery
-		icon = GFX_goal_generic_positive_trade_relations
+		icon = GFX_focus_generic_merchant_fleet
 
 		prerequisite = { focus = AST_public_works }
 		mutually_exclusive = { focus = AST_lang_plan }
@@ -3411,7 +3425,7 @@ focus_tree = {
 		x = -2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			# was: own Nauru (725), which Australia cannot get in this mod
@@ -3454,7 +3468,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 			AST_jack_lang = { is_hired_as_advisor = yes }
@@ -3501,7 +3515,7 @@ focus_tree = {
 
 	focus = {
 		id = AST_standard_gauge_line_to_darwin
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_generic_railroad
 
 		prerequisite = { focus = AST_lang_plan focus = AST_exports_for_economic_recovery }
 #		mutually_exclusive = { }
@@ -3510,7 +3524,7 @@ focus_tree = {
 		x = 8
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3524,12 +3538,18 @@ focus_tree = {
 
 			IF = {
 				limit = {
-					controls_state = 520 #Northern Territory
-					controls_state = 674 #Central Australia
 					controls_state = 519 #South Australia
+					controls_state = 871 #South West Australia
+					controls_state = 522 #Western Australia
+					controls_state = 870 #North West Australia
+					controls_state = 520 #Northern Territory
 				}
-				build_railway = { #straight down the middle thorugh Alice Springs 
-					path = { 8165 7623 12992 2223 10979 12915 1478 1454 }
+				# Central Australia (674) is impassable and cannot hold rail, so close the gaps in the western line
+				build_railway = {
+					path = { 10949 7608 }
+				}
+				build_railway = {
+					path = { 12993 2201 10958 10937 12311 1454 }
 				}
 
 			}
@@ -3567,7 +3587,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 			AST_jack_lang = { is_hired_as_advisor = yes }
@@ -3636,7 +3656,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3681,7 +3701,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3718,7 +3738,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3760,7 +3780,7 @@ focus_tree = {
 		x = 0
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3805,7 +3825,7 @@ focus_tree = {
 		x = 5
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -3864,7 +3884,7 @@ focus_tree = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3915,7 +3935,7 @@ focus_tree = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -3956,14 +3976,14 @@ focus_tree = {
 
 focus = {
 		id = AST_bring_home_the_farmers
-		icon = GFX_focus_JAP_central_agricultural_association
+		icon = GFX_focus_generic_modernizing_agriculture
 		prerequisite = { focus = AST_industrial_expansion }
 #		mutually_exclusive = { }
 		relative_position_id = AST_industrial_expansion
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4005,7 +4025,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4066,7 +4086,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4095,7 +4115,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4129,7 +4149,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4169,7 +4189,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -4233,7 +4253,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -4270,7 +4290,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4305,14 +4325,14 @@ focus = {
 
 	focus = {
 		id = AST_populate_or_perish
-		icon = GFX_focus_generic_immigration
+		icon = GFX_focus_generic_population_growth
 #		prerequisite = { }
 #		mutually_exclusive = { }
 #		relative_position_id = 
 		x = 50
 		y = 0
 	
-		cost = 5
+		cost = 2.5
 
 
 
@@ -4349,7 +4369,7 @@ focus = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4374,14 +4394,14 @@ focus = {
 
 	focus = {
 		id = AST_new_deal
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_generic_welfare
 		prerequisite = { focus = AST_populate_or_perish }
 #		mutually_exclusive = { }
 		relative_position_id = AST_populate_or_perish
 		x = -2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			date > 1938.1.1
@@ -4410,7 +4430,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			OR = {
@@ -4444,7 +4464,7 @@ focus = {
 		x = 0
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4476,7 +4496,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4507,7 +4527,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			872 = {
@@ -4645,7 +4665,7 @@ focus = {
 		x = 3
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4690,7 +4710,7 @@ focus = {
 		x = 62
 		y = 0
 	
-		cost = 5
+		cost = 2.5
 
 
 
@@ -4729,7 +4749,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4750,7 +4770,7 @@ focus = {
 
 	focus = {
 		id = AST_invoke_the_1903_defence_act
-		icon = GFX_focus_generic_treaty
+		icon = GFX_focus_generic_court
 		prerequisite = { focus = AST_australian_military_forces }
 		#mutually_exclusive = { }
 		relative_position_id = AST_australian_military_forces
@@ -4760,7 +4780,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4794,7 +4814,7 @@ focus = {
 		x = -4
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4849,7 +4869,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4901,7 +4921,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -4943,7 +4963,7 @@ focus = {
 		x = 3
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -4980,7 +5000,7 @@ focus = {
 		x = 5
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5010,7 +5030,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5045,7 +5065,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5105,7 +5125,7 @@ focus = {
 		x = 1
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5148,7 +5168,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5176,7 +5196,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5205,7 +5225,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5241,7 +5261,7 @@ focus = {
 		x = 0
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5280,7 +5300,7 @@ focus = {
 
 	focus = {
 		id = AST_sentinel_tank_development
-		icon = GFX_goal_generic_army_tanks
+		icon = GFX_focus_generic_tank_assembly
 
 		prerequisite = { focus = AST_new_south_wales_government_railways }
 		prerequisite = { focus = AST_dingo_scout_car }
@@ -5290,7 +5310,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5327,7 +5347,7 @@ focus = {
 
 	focus = {
 		id = AST_establish_training_camps
-		icon = GFX_focus_generic_jungle_training
+		icon = GFX_focus_generic_advanced_military_studies
 
 		prerequisite = { focus = AST_second_australian_imperial_force }
 		#mutually_exclusive = { }
@@ -5335,7 +5355,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5372,7 +5392,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5400,7 +5420,7 @@ focus = {
 
 	focus = {
 		id = AST_defence_citizen_military_forces_act
-		icon = GFX_focus_generic_army_attack
+		icon = GFX_focus_generic_commonwealth_build_infantry
 
 		prerequisite = { focus = AST_second_australian_imperial_force }
 		prerequisite = { focus = AST_volunteer_defence_corps_taog }
@@ -5409,7 +5429,7 @@ focus = {
 		x = 3
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5446,7 +5466,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5467,7 +5487,7 @@ focus = {
 
 	focus = {
 		id = AST_army_inventions_directorate_taog
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_focus_generic_university_3
 
 		prerequisite = { focus = AST_department_of_supply_and_development_taog }
 		#mutually_exclusive = { }
@@ -5475,7 +5495,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -5533,7 +5553,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -5576,7 +5596,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5589,16 +5609,16 @@ focus = {
 		completion_reward = {
 			IF = {
 				limit = {
-					controls_state = 674 #Central Australia
 					controls_state = 519 #South Australia
 				}
+				# Central Australia (674) is impassable, so the hub sits at the nearest railhead
 				build_railway = { 
-					path = { 2223 12992 7623 8165 10927 8186 }
+					path = { 8165 10927 8186 }
 				}
-				674 = {
+				519 = {
 					add_building_construction = {
 						type = supply_node
-						province = 2223
+						province = 8165
 						level = 1
 						instant_build = yes
 					}
@@ -5628,7 +5648,7 @@ focus = {
 		x = 3
 		y = 2
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5669,7 +5689,7 @@ focus = {
 		x = 75
 		y = 0
 	
-		cost = 5
+		cost = 2.5
 
 
 
@@ -5698,7 +5718,7 @@ focus = {
 	#joint_focus
 	focus = {
 		id = AST_empire_air_training_scheme_taog
-		icon = GFX_goal_generic_build_airforce
+		icon = GFX_focus_generic_flight_instructors
 
 		prerequisite = { focus = AST_no1_flying_training_school }
 		#mutually_exclusive = { }
@@ -5706,7 +5726,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5738,7 +5758,7 @@ focus = {
 		x = -3
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5767,7 +5787,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5805,7 +5825,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5833,7 +5853,7 @@ focus = {
 		x = 3
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 
 		bypass = {
@@ -5887,7 +5907,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5913,7 +5933,7 @@ focus = {
 
 	focus = {
 		id = AST_volunteer_air_corps
-		icon = GFX_focus_generic_air_defense
+		icon = GFX_focus_generic_pilot_training
 
 		prerequisite = { focus = AST_improved_ground_crews }
 		#mutually_exclusive = { }
@@ -5921,7 +5941,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5949,7 +5969,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -5969,7 +5989,7 @@ focus = {
 
 	focus = {
 		id = AST_government_aircraft_factories
-		icon = GFX_goal_generic_air_production
+		icon = GFX_focus_generic_aircraft_production
 
 		prerequisite = { focus = AST_commonwealth_aircraft_corporation_taog }
 		#mutually_exclusive = { }
@@ -5977,7 +5997,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 
 		bypass = {
@@ -6014,7 +6034,7 @@ focus = {
 
 	focus = {
 		id = AST_hear_the_thunder
-		icon = GFX_goal_generic_air_bomber
+		icon = GFX_focus_generic_air_defense
 
 		prerequisite = { focus = AST_the_gathering_storm }
 		#mutually_exclusive = { }
@@ -6022,7 +6042,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6053,7 +6073,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6087,7 +6107,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 
 		bypass = {
@@ -6129,7 +6149,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6176,7 +6196,7 @@ focus = {
 		x = 83
 		y = 0
 
-		cost = 5
+		cost = 2.5
 
 
 
@@ -6242,7 +6262,7 @@ focus = {
 		x = -2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6272,7 +6292,7 @@ focus = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6316,7 +6336,7 @@ focus = {
 		x = 2
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6346,7 +6366,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -6410,7 +6430,7 @@ focus = {
 		x = 3
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -6481,7 +6501,7 @@ focus = {
 		x = -1
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -6523,7 +6543,7 @@ focus = {
 		x = 1
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 		}
@@ -6550,7 +6570,7 @@ focus = {
 
 	focus = {
 		id = AST_strike_from_down_under
-		icon = GFX_goal_generic_navy_submarine
+		icon = GFX_focus_AST_stretch_the_fleet
 
 		prerequisite = { focus = AST_cockatoo_island_shipyards_taog focus = AST_kangaroo_point_dry_dock_taog }
 		#mutually_exclusive = { }
@@ -6558,7 +6578,7 @@ focus = {
 		x = 3
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -6585,7 +6605,7 @@ focus = {
 
 	focus = {
 		id = AST_hmas_sydney
-		icon = GFX_goal_generic_navy_carrier
+		icon = GFX_focus_generic_air_carrier
 
 		prerequisite = { focus = AST_scrap_iron_flotilla_taog }
 		prerequisite = { focus = AST_cruising_for_a_bruising }
@@ -6596,7 +6616,7 @@ focus = {
 		x = 2
 		y = 1
 	
-		cost = 10
+		cost = 5
 
 		available = {
 		}
@@ -6728,7 +6748,7 @@ focus = {
 		x = -4
 		y = 4 # was 3; mutually exclusive line no longer runs through Australian Regular Army
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6750,7 +6770,7 @@ focus = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6773,7 +6793,7 @@ focus = {
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6797,7 +6817,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6821,7 +6841,7 @@ focus = {
 		x = 0
 		y = 3
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 
@@ -6847,7 +6867,7 @@ focus = {
 		x = 4
 		y = 4 # was 3; mutually exclusive line no longer runs through Australian Regular Army
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6874,13 +6894,13 @@ focus = {
 	}
 	focus = {
 		id = AST_desert_rats
-		icon = GFX_focus_generic_desert_training
+		icon = GFX_focus_AST_rats_tobruk
 		prerequisite = { focus = AST_australian_armoured_corps }
 		relative_position_id = AST_australian_armoured_corps
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6902,7 +6922,7 @@ focus = {
 		x = 1
 		y = 1
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 
@@ -6929,7 +6949,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6953,7 +6973,7 @@ focus = {
 		x = 0
 		y = 3
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 
@@ -6977,7 +6997,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -6998,13 +7018,13 @@ focus = {
 	}
 	focus = {
 		id = AST_operation_jaywick
-		icon = GFX_goal_generic_amphibious_assault
+		icon = GFX_focus_generic_secret_agent_operative
 		prerequisite = { focus = AST_strike_from_down_under }
 		relative_position_id = AST_strike_from_down_under
 		x = 1
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7026,7 +7046,7 @@ focus = {
 		x = -2
 		y = 1
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 
@@ -7050,7 +7070,7 @@ focus = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7072,7 +7092,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7099,7 +7119,7 @@ focus = {
 		x = 4
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7122,7 +7142,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7146,7 +7166,7 @@ focus = {
 		x = 6 # end of the row, clear of Walls and Whispers and the election panel
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7163,13 +7183,13 @@ focus = {
 	}
 	focus = {
 		id = AST_workers_educational_association
-		icon = GFX_focus_research
+		icon = GFX_focus_generic_university_1
 		prerequisite = { focus = AST_bring_on_the_giant }
 		relative_position_id = AST_bring_on_the_giant
 		x = 3
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7190,7 +7210,7 @@ focus = {
 		x = 1 # was 0; line no longer crosses Australian War Cabinet
 		y = 2
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7213,7 +7233,7 @@ focus = {
 		x = 4
 		y = 1
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 
@@ -7245,7 +7265,7 @@ focus = {
 		x = 0
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7267,7 +7287,7 @@ focus = {
 		x = -2
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7290,7 +7310,7 @@ focus = {
 		x = -1
 		y = 1
 
-		cost = 5
+		cost = 2.5
 
 		available_if_capitulated = no
 
@@ -7307,13 +7327,13 @@ focus = {
 	}
 	focus = {
 		id = AST_energy_independence
-		icon = GFX_goal_generic_oil_refinery
+		icon = GFX_focus_generic_energy
 		prerequisite = { focus = AST_a_northern_barrier focus = AST_demand_resources }
 		relative_position_id = AST_a_northern_barrier
 		x = 1
 		y = 1
 
-		cost = 10
+		cost = 5
 
 		available_if_capitulated = no
 

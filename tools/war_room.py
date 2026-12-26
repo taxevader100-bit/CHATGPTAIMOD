@@ -191,6 +191,7 @@ def render(cfg, SEC, colour, state, od):
 MX, MY = 17, 54
 WINW, WINH = 1400, 732
 PX = MX + 1056 + 12
+LIMITED, MAJOR = 20, 40  # price of an offensive in points
 
 
 def planner(t, cfg, SEC, OV, CT, LOC):
@@ -208,7 +209,7 @@ def planner(t, cfg, SEC, OV, CT, LOC):
     fx[P+"open"]=sv(f"{t}_op_window",1)
     fx[P+"close"]=sv(f"{t}_op_window",0)
     for k,*_ in SEC: fx[f"{P}pick_{k}"]=sv(P+"target",k)
-    for z,cost in ((1,10),(2,20)):
+    for z,cost in ((1,LIMITED),(2,MAJOR)):
         fx[f"{P}order_{z}"]=f"{av(P+'points',-cost)} {av(P+'active',1)} "+cif(*[(ck(P+"target","=",k),f"{sv(f'{P}state_{k}',1)} {sv(f'{P}size_{k}',z)} country_event = {{ id = gpt_offensive.{cfg['ev']+k} days = 10 }}") for k,*_ in SEC])
     adds=lambda ss,m,own:" ".join(f"{s} = {{ add_dynamic_modifier = {{ modifier = {m} scope = {own} days = 60 }} }}" for s in ss)
     for k,n_,ss,*_ in SEC:
@@ -216,7 +217,7 @@ def planner(t, cfg, SEC, OV, CT, LOC):
         fx[f"{P}begin_{k}"]=sv(f"{P}state_{k}",2)+" "+body(t)+(f" if = {{ limit = {{ {ov} = {{ exists = yes is_subject_of = {t} }} }} {body(ov)} }}" if ov else "")
         fx[f"{P}end_{k}"]=sv(f"{P}state_{k}",0)+" "+av(P+"active",-1)
     w_=" ".join(f"{cfg['ai'].get(k,10)} = {{ modifier = {{ factor = 0 NOT = {{ {P}can_{k} = yes }} }} modifier = {{ factor = 0 check_variable = {{ {P}state_{k} > 0 }} }} {sv(P+'target',k)} }}" for k,*_ in SEC)
-    fx[P+"monthly"]=f"{av(P+'points',8)} {av(P+'points',P+'income')} clamp_variable = {{ var = {P}points min = 0 max = 100 }} if = {{ limit = {{ {cfg['war']} NOT = {{ has_idea = {P}fronts_idea }} }} add_ideas = {P}fronts_idea }} else_if = {{ limit = {{ NOT = {{ {cfg['war']} }} has_idea = {P}fronts_idea }} remove_ideas = {P}fronts_idea }} if = {{ limit = {{ is_ai = yes {cfg['war']} check_variable = {{ {P}active < 3 }} check_variable = {{ {P}points > 9 }} }} {sv(P+'target',0)} random_list = {{ 1 = {{ }} {w_} }} if = {{ limit = {{ check_variable = {{ {P}target > 0 }} check_variable = {{ {P}points > 19 }} }} {P}order_2 = yes }} else_if = {{ limit = {{ check_variable = {{ {P}target > 0 }} }} {P}order_1 = yes }} }}"
+    fx[P+"monthly"]=f"{av(P+'points',8)} {av(P+'points',P+'income')} clamp_variable = {{ var = {P}points min = 0 max = 100 }} if = {{ limit = {{ {cfg['war']} NOT = {{ has_idea = {P}fronts_idea }} }} add_ideas = {P}fronts_idea }} else_if = {{ limit = {{ NOT = {{ {cfg['war']} }} has_idea = {P}fronts_idea }} remove_ideas = {P}fronts_idea }} if = {{ limit = {{ is_ai = yes {cfg['war']} check_variable = {{ {P}active < 3 }} check_variable = {{ {P}points > {LIMITED-1} }} }} {sv(P+'target',0)} random_list = {{ 1 = {{ }} {w_} }} if = {{ limit = {{ check_variable = {{ {P}target > 0 }} check_variable = {{ {P}points > {MAJOR-1} }} }} {P}order_2 = yes }} else_if = {{ limit = {{ check_variable = {{ {P}target > 0 }} }} {P}order_1 = yes }} }}"
     B221="GFX_button_221x34"; B123="GFX_button_123x34"
     L=[]; T=[]
     def ico(n,s,x,y,c): L.append(f'\t\ticonType = {{\n\t\t\tname = "{n}"\n\t\t\tspriteType = "{s}"\n\t\t\tposition = {{ x = {x} y = {y} }}\n\t\t}}'); T.append((n+"_visible",c))
@@ -233,15 +234,15 @@ def planner(t, cfg, SEC, OV, CT, LOC):
     txt("legend",P+"legend",X,300,W,60,"hoi_20b"); txt("help",P+"help",X,364,W,112,"hoi_18mbs")
     tgt=lambda c:"OR = { "+" ".join(f"AND = {{ check_variable = {{ {P}target = {k} }} {c(k)} }}" for k,*_ in SEC)+" }"
     ok=tgt(lambda k:f"check_variable = {{ {P}state_{k} = 0 }} {P}can_{k} = yes")
-    for n,z,y,c in (("limited",1,540,9),("major",2,582,19)): btn(n,f"{P}{n}",X+36,y,B221,f"{P}{n}_tt"); E[n]=f"{P}order_{z}"; T.append((n+"_click_enabled",f"check_variable = {{ {P}points > {c} }} check_variable = {{ {P}active < 3 }} {ok}"))
+    for n,z,y,c in (("limited",1,540,LIMITED-1),("major",2,582,MAJOR-1)): btn(n,f"{P}{n}",X+36,y,B221,f"{P}{n}_tt"); E[n]=f"{P}order_{z}"; T.append((n+"_click_enabled",f"check_variable = {{ {P}points > {c} }} check_variable = {{ {P}active < 3 }} {ok}"))
     btn("leave",P+"leave",X+85,640,B123); E["leave"]=P+"close"
     gui="guiTypes = {\n\tcontainerWindowType = {\n"+f'\t\tname = "{P}window_gui"\n\t\tposition = {{ x = 0 y = 0 }}\n\t\tsize = {{ width = {WINW} height = {WINH} }}\n\t\torientation = center\n\t\torigo = center\n\t\tmoveable = yes\n\t\tclick_to_front = yes\n\t\tclipping = no\n\t\tbackground = {{\n\t\t\tname = "Background"\n\t\t\tspriteType = "GFX_saga_{art}offensive_bg"\n\t\t}}\n'+"\n".join(L)+"\n\t}\n}\n"
     sg=f"scripted_gui = {{\n\t{P}gui = {{\n\t\tcontext_type = player_context\n\t\twindow_name = \"{P}window_gui\"\n\t\tvisible = {{ is_ai = no tag = {t} check_variable = {{ {P}window = 1 }} }}\n\t\tai_enabled = {{ always = no }}\n\t\ttriggers = {{\n"+"".join(f"\t\t\t{n} = {{ {c} }}\n" for n,c in T)+"\t\t}\n\t\teffects = {\n"+"".join(f"\t\t\t{n}_click = {{ {e_} = yes }}\n" for n,e_ in E.items())+"\t\t}\n\t}\n}\n"
     dt=[(f"Get{t}OpTarget",[(f"check_variable = {{ {P}target = {k} }}",f"{P}n{k}") for k,*_ in SEC]+[("always = yes",P+"n0")]),
         (f"Get{t}OpStatus",[(tgt(lambda k:f"check_variable = {{ {P}state_{k} = 1 }}"),P+"st_prep"),(tgt(lambda k:f"check_variable = {{ {P}state_{k} = 2 }}"),P+"st_live"),(tgt(lambda k:f"{P}held_{k} = yes"),P+"st_held"),(tgt(lambda k:f"{P}can_{k} = yes"),P+"st_open"),(f"check_variable = {{ {P}target > 0 }}",P+"st_shut"),("always = yes",P+"st_none")])]
     K_.update({P+"blank":" ",P+"title":cfg["title"],P+"points_text":f"Offensive points: §Y[?{P}points|0]§! / 100",P+"income_text":f"Each month: 8 + [?{P}income|0]",P+"active_text":f"Offensives running: [?{P}active|0] of 3",P+"n0":"No region chosen",P+"st_none":"Click a lamp on the map.",P+"st_prep":"§YGuns, rice and boots are moving up. The attack opens 10 days after the order.§!",P+"st_live":"§GThe offensive is under way. It lasts 60 days.§!",P+"st_held":"This region is in our hands.",P+"st_open":"§GWe can reach it.§! Choose the size of the offensive.",P+"st_shut":"§ROut of reach.§! Take the region next to it first.",
-     P+"legend":"Gold: can be attacked. Red: ours. Blue: out of reach.",P+"help":"At war our armies attack at §R-10%§! where nothing is planned. A planned region gives its bonus on that ground only. Three may run at once, so push one step at a time.",P+"limited":"Limited offensive (10)",P+"major":"Major offensive (20)",P+"leave":"Leave",
-     P+"limited_tt":"§G+15%§! army attack in this region for 60 days, after 10 days of preparation.",P+"major_tt":"§G+25%§! army attack and §G+10%§! speed in this region for 60 days, after 10 days of preparation.",
+     P+"legend":"Gold: can be attacked. Red: ours. Blue: out of reach.",P+"help":"At war our armies attack at §R-10%§! where nothing is planned. A planned region gives its bonus on that ground only. Three may run at once, so push one step at a time.",P+"limited":f"Limited offensive ({LIMITED})",P+"major":f"Major offensive ({MAJOR})",P+"leave":"Leave",
+     P+"limited_tt":"§G+10%§! army attack in this region for 60 days, after 10 days of preparation.",P+"major_tt":"§G+20%§! army attack and §G+10%§! speed in this region for 60 days, after 10 days of preparation.",
      P+"points_tt":"Offensive points: $RIGHT|+=0$",P+"income_tt":"Offensive points each month: $RIGHT|+=0$",P+"fronts_idea":cfg["fronts"][0],P+"fronts_idea_desc":cfg["fronts"][1]})
     for k,n_,ss,*_ in SEC: K_[f"{P}n{k}"]=n_; K_[f"{P}tt{k}"]=f"§Y{n_}§!\\n"+", ".join(LOC.get(f"STATE_{s}","") for s in ss)
     K_.update({P+k:v for k,v in cfg.get('loc',{}).items()})

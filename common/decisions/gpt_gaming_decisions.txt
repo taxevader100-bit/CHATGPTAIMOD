@@ -1,0 +1,51 @@
+gpt_gaming = {
+	gpt_gaming_enter = {
+		icon = generic_cavalry
+		allowed = { always = yes }
+		visible = { is_ai = no }
+		available = { NOT = { check_variable = { gpt_gaming_open = 1 } } }
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = gpt_gaming_enter_tt
+			hidden_effect = { gpt_gaming_open_window = yes }
+		}
+	}
+	# The AI has no window. These two play the same games with the same stakes and odds.
+	gpt_gaming_ai_slots = {
+		icon = generic_electricity
+		allowed = { always = yes }
+		visible = { is_ai = yes }
+		available = { gpt_slots_ready = yes }
+		cost = 0
+		days_re_enable = 30
+		fire_only_once = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { has_political_power > 400 }
+			}
+		}
+		complete_effect = { hidden_effect = { gpt_slots_spin = yes } }
+	}
+	gpt_gaming_ai_race = {
+		icon = generic_cavalry
+		allowed = { always = yes }
+		visible = { is_ai = yes }
+		available = { gpt_race_ready = yes }
+		cost = 0
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { has_political_power > 400 }
+			}
+		}
+		complete_effect = { hidden_effect = { gpt_race_run_ai = yes } }
+	}
+}

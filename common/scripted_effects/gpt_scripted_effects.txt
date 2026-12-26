@@ -179,6 +179,72 @@ SOV_barb_debuff_level_up = {
 }
 
 # === Merged from SR_postwar_scripted_effects.txt ===
+# Germany and the Soviet Union divide Poland. Germany annexes whatever is left, so no rump Poland survives.
+POL_scripted_peace = {
+	if = {
+		limit = {
+			country_exists = POL
+			GER = {
+				exists = yes
+				has_war_with = POL
+			}
+		}
+		set_global_flag = poland_has_fallen
+		POL = { set_equipment_fraction = 0.0 }
+		if = {
+			limit = {
+				SOV = {
+					exists = yes
+					NOT = { has_war_with = GER }
+				}
+			}
+			SOV = {
+				transfer_state = 784
+				transfer_state = 97
+				transfer_state = 96
+				transfer_state = 95
+				transfer_state = 94
+				transfer_state = 93
+				transfer_state = 91
+				transfer_state = 89
+				784 = { set_compliance = 100 }
+				97 = { set_compliance = 100 }
+				96 = { set_compliance = 100 }
+				95 = { set_compliance = 100 }
+				94 = { set_compliance = 100 }
+				93 = { set_compliance = 100 }
+				91 = { set_compliance = 100 }
+				89 = { set_compliance = 100 }
+			}
+		}
+		GER = {
+			transfer_state = 85
+			transfer_state = 86
+			transfer_state = 87
+			transfer_state = 98
+			transfer_state = 10
+			transfer_state = 90
+			transfer_state = 88
+			transfer_state = 92
+			transfer_state = 807
+			transfer_state = 353
+			transfer_state = 762
+			transfer_state = 72
+			annex_country = {
+				target = POL
+				transfer_troops = no
+			}
+			86 = { set_compliance = 60 }
+			762 = { set_compliance = 60 }
+		}
+		set_province_name = { id = 6558 name = "Posen" }
+		86 = { set_state_name = "Posen" }
+		set_province_name = { id = 6464 name = "Kattowitz" }
+		762 = { set_state_name = "Kattowitz" }
+		set_province_name = { id = 279 name = "Bromberg" }
+		set_province_name = { id = 3295 name = "Thorn" }
+	}
+}
 axis_defeat_without_sov = {
 set_global_flag = axis_lost
 	every_country = {
@@ -701,6 +767,7 @@ anti_air_brigade = { x = 2 y = 5 }
 					limit = {	
 						AND = {
 							is_fully_controlled_by = CHI
+							impassable = no
 						}
 					}
 					create_unit = {
@@ -771,6 +838,7 @@ anti_air_brigade = { x = 2 y = 5 }
 					limit = {	
 						AND = {
 							is_fully_controlled_by = CHI
+							impassable = no
 						}
 					}
 					create_unit = {
@@ -849,6 +917,7 @@ anti_air_brigade = { x = 2 y = 5 }
 					limit = {	
 						AND = {
 							is_fully_controlled_by = CHI
+							impassable = no
 						}
 					}
 					create_unit = {
@@ -1115,6 +1184,26 @@ JAP = {
 }
 }
 
+# === Merged from factionspy_scripted_effect.txt ===
+share_intel_with_allies={
+		add_intel = {
+                        target = PREV
+                        civilian_intel = 200
+                        army_intel = 200
+                        navy_intel = 200
+                        airforce_intel = 200
+                    }
+		PREV = {
+                    add_intel = {
+                        target = PREV
+                        civilian_intel = 200
+                        army_intel = 200
+                        navy_intel = 200
+                        airforce_intel = 200
+                    }
+                }
+}
+
 # === Merged from tz_doctrine_mastery_effects.txt ===
 # Country-scope monthly pulse. Unselected or locked tracks do not receive
 # progress; explicit history and focus awards use add_mastery separately.
@@ -1125,6 +1214,7 @@ tz_monthly_doctrine_mastery = {
 			OR = {
 				original_tag = GER
 				original_tag = FRA
+				original_tag = FRF
 			}
 		}
 		add_mastery = { amount = 25 }

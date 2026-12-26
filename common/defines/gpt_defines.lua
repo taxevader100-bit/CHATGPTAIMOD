@@ -59,7 +59,7 @@ NDefines.NMilitary.COMBAT_SUPPLY_LACK_DEFENDER_DEFEND = -0.28     -- defend comb
 --NDefines.NSupply.CAPITAL_ADDED_PENALTY_PER_PROVINCE = 1.2, -- added penalty as we move away from origin
 
 -- defines that are used for supply reach for built nodes
-NDefines.NSupply.NODE_INITIAL_SUPPLY_FLOW = 3.2   --vanilla 2.8
+NDefines.NSupply.NODE_INITIAL_SUPPLY_FLOW = 2.5   --vanilla 2.8
 NDefines.NSupply.NODE_STARTING_PENALTY_PER_PROVINCE = 0.40   --vanilla 0.5
 NDefines.NSupply.NODE_ADDED_PENALTY_PER_PROVINCE = 0.55 --vanilla 0.7
 
@@ -131,8 +131,8 @@ NDefines.NSupply.SUPPLY_FROM_DAMAGED_INFRA = 0.6         --0.15 vanilla      -- 
 NDefines.NSupply.SUPPLY_BASE_MULT = 0.2							-- multiplier on supply base values
 --NDefines.NSupply.SUPPLY_DISRUPTION_DAILY_RECOVERY = 1.5,		-- every day nodes recover this much of their accumulated disruption.
 
-NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN = 1 -- railways will be put on cooldown when they are captured by enemy and will not be usable during the cooldown
-NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN_CORE = 1
+NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN = 5 -- railways will be put on cooldown when they are captured by enemy and will not be usable during the cooldown
+NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN_CORE = 3
 --NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN_CIVILWAR = 0,
 
 --NDefines.NSupply.DEFAULT_STARTING_TRUCK_RATIO = 1.5, -- countries get this ratio of starting truck in their buffers compared to their need
@@ -208,6 +208,8 @@ NDefines.NSupply.AVAILABLE_MANPOWER_STATE_SUPPLY = 0.5						--Factor for state s
 -- === Merged from sr_defines.lua ===
 -- If you're reading this, don't say anything about this, this is a secret between us (๑>؂•̀๑) (decreased from 4.5 vanilla value to 4.0).
 NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 4.3
+NDefines.NOperatives.AGENCY_CREATION_DAYS = 9999
+NDefines.NOperatives.AGENCY_CREATION_FACTORIES = 9999
 NDefines.NDiplomacy.EMBARGO_COST = 9999
 NDefines.NIndustrialOrganisation.DESIGN_TEAM_CHANGE_XP_COST = 0
 ------ Recently Added -----
@@ -296,7 +298,7 @@ NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 30							-- vanilla 10 | days a client
 NDefines.NGame.LAG_DAYS_FOR_PAUSE = 50								-- vanilla 25 | kept above LAG_DAYS_FOR_LOWER_SPEED so the game slows before it pauses
 NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 12 							-- WAS 48 | drastically cuts down on save file sizes after WW2 starts and well into barbarossa
 NDefines.NGame.MESSAGE_TIMEOUT_DAYS = 14					     	 -- WAS 60 	| less messages lying around at the top of your screen
-NDefines.NGame.GAME_SPEED_SECONDS = { 0.25, 0.15, 0.094, 0.047, 0.0 } -- 0.375, 0.175, 0.1, 0.035, 0.0 game speeds for each level. Must be 5 entries with last one 0 for unbound
+NDefines.NGame.GAME_SPEED_SECONDS = { 0.375, 0.225, 0.141, 0.07, 0.0 } -- WAS 0.25, 0.15, 0.094, 0.047, 0.0 | game speeds for each level. Must be 5 entries with last one 0 for unbound
 ---------------------------------------------------------------
 NDefines.NTrade.ANTI_MONOPOLY_TRADE_FACTOR = -1						-- WAS -100 | This is added to the factor value when anti-monopoly threshold is exceeded; cucks Soviets/Japan often if the value is vanilla
 ---------------------------------------------------------------
@@ -376,6 +378,7 @@ NDefines.NAir.ESCORT_FACTOR = 2 -- (2 -> 3) to make sure that escorted planes ar
 
 NDefines.NAir.DISRUPTION_DEFENCE_SPEED_FACTOR = 75
 NDefines.NAir.AIR_WING_MAX_STATS_SPEED = 25000
+NDefines.NAir.AIR_WING_MAX_STATS_BOMBING = 200 -- (100) a fourth bomb bay on a strategic bomber was wasted
 
 
 -- Fuel Changes -- Reduced across the board -------------------------------------------------------------
@@ -467,7 +470,7 @@ NDefines.NMilitary.REINFORCE_CHANCE = 0.08 -- To make larger divisions more attr
 NDefines.NMilitary.MAX_DIVISION_SUPPORT_HEIGHT = 8 -- Number of support companies allowed per division
 NDefines.NProduction.BASE_FACTORY_SPEED = 5 -- (4 unpowered / 5 powered in vanilla)
 NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 4.5 -- (4.5)
-NDefines.NProduction.BASE_FACTORY_SPEED_NAV = 3.5
+NDefines.NProduction.BASE_FACTORY_SPEED_NAV = 1.75
 
 -- Disable coal/energy consumption across all factories and production lines.
 NDefines.NProduction.RESOURCE_TO_ENERGY_COEFFICIENT = 1
@@ -478,7 +481,7 @@ NDefines.NProduction.ENERGY_COST_CAP = 0.0
 NDefines.NProduction.ENERGY_SCALE_PER_TRADE_FACTORY_EXPORT = 0.0
 NDefines.NProduction.POWERED_FACTORY_SPEED = 5
 NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = 4.5
-NDefines.NProduction.POWERED_FACTORY_SPEED_NAV = 3.5
+NDefines.NProduction.POWERED_FACTORY_SPEED_NAV = 1.75
 NDefines.NAI.NUM_FACTORIES_IN_STATE_TO_WANT_ENERGY_REDUCTION = 99999
 NDefines.NAI.MIN_FACTORIES_TO_WANT_TO_IMPORT = {
 	0, -- oil
@@ -774,35 +777,46 @@ NDefines.NTechnology.LICENSE_PRODUCTION_TECH_BONUS = 0.10	-- WAS 0.2 | LICENSES 
 -- AI research/deploy performance defines are owned by zz_performance_defines.lua
 ---------------------------------------------------------------  
 ---------------------------------------------------------------
--- Intelligence agencies use vanilla creation and upgrade costs.
--- Three operatives can steal blueprints while the fourth maintains the network.
+------HORST RESISTANCE, COMPLIANCE, AND SPY AGENCY CHANGES-------
+---------------------------------------------------------------
+NDefines.NCountry.MAX_PROPAGANDA_STABILITY_IMPACT = 0 --  	Max total penalty from operative performing the propaganda mission in a country 
+NDefines.NCountry.MAX_PROPAGANDA_WAR_SUPPORT_IMPACT = 0		-- Max total penalty from operative performing the propaganda mission in a country
+--NDefines.NCountry.PROPAGANDA_STABILITY_DAILY_DECAY = 0.002		-- Amount of stability recovered daily from propaganda effort
+NDefines.NCountry.INTEL_FROM_ALLIANCE_FACTOR = 0.6
+NDefines.NOperatives.OPERATIVE_BASE_BOOST_IDEOLOGY = 0				-- Base amount of daily ideology drift provoked by an operative
+-- NDefines.NOperatives.PROPAGANDA_COUNTRY_STACKING_FACTOR = 0.2
+-- NDefines.NOperatives.PROPAGANDA_OPERATIVE_STACKING_FACTOR = 0.2
+-- NDefines.NOperatives.AGENCY_CREATION_DAYS = 0						-- Number of days needed to create an intelligence agency
+-- NDefines.NOperatives.AGENCY_CREATION_FACTORIES = 0
+NDefines.NOperatives.AGENCY_UPGRADE_DAYS = 100						-- Number of days needed to upgrade an intelligence agency
+NDefines.NOperatives.BASE_COUNTER_INTELLIGENCE_RATING = 0.5						-- Number of days needed to upgrade an intelligence agency
+NDefines.NOperatives.BECOME_SPYMASTER_PP_COST = 0					-- Number of political power used to become Spy Master
+NDefines.NOperatives.BECOME_SPYMASTER_MIN_UPGRADES = 0			-- Number of agency upgrades you need before becoming Spy Master						-- Number of days needed to upgrade an intelligence agency
 NDefines.NOperatives.AGENCY_UPGRADE_PER_OPERATIVE_SLOT = 1
-NDefines.NOperatives.MAX_OPERATIVE_SLOT_FROM_AGENCY_UPGRADES = 3
 NDefines.NOperatives.BUILD_INTEL_NETWORK_DAILY_XP_GAIN = 3
 NDefines.NOperatives.QUIET_INTEL_NETWORK_DAILY_XP_GAIN = 1
 NDefines.NOperatives.COUNTER_INTELLIGENCE_DAILY_XP_GAIN = 1.5
 NDefines.NOperatives.ROOT_OUT_RESISTANCE_DAILY_XP_GAIN = 1.5
 NDefines.NOperatives.AGENCY_OPERATIVE_RECRUITMENT_TIME = 5
 NDefines.NOperatives.OPERATION_COMPLETION_XP = 100
+NDefines.NOperatives.OPERATIVE_BASE_BOOST_IDEOLOGY = 0
+NDefines.NOperatives.OPERATIVE_BASE_PROPAGANDA_POWER = 0
 NDefines.NOperatives.ON_CAPTURE_COUNTERINTELLIGENCE_OPERATIVE_XP_GAIN = 300
 NDefines.NOperatives.INTEL_NETWORK_MIN_VP_TO_TARGET = 1
 NDefines.NOperatives.INTEL_NETWORK_MIN_STRENGTH_TO_TARGET = 1
-NDefines.NOperatives.OPERATIVE_SLOTS_FROM_FACTION_MEMBERS_FOR_SPY_MASTER = { 0, 0, 0, 0, 0, 0 }
-
--- The mission buttons are engine-defined. Only intelligence and security missions have effects.
-NDefines.NOperatives.OPERATIVE_BASE_BOOST_IDEOLOGY = 0
-NDefines.NOperatives.OPERATIVE_BASE_PROPAGANDA_POWER = 0
-NDefines.NOperatives.OPERATIVE_BASE_CONTROL_TRADE_DRIFT = 0
-NDefines.NOperatives.OPERATIVE_BASE_DIPLOMATIC_PRESSURE_AI_ACCEPTANCE_SCORE_DRIFT = 0
-NDefines.NOperatives.OPERATIVE_BASE_DIPLOMATIC_PRESSURE_TENSION_REQUIREMENTS_DRIFT = 0
-NDefines.NOperatives.BOOST_IDEOLOGY_DAILY_XP_GAIN = 0
-NDefines.NOperatives.PROPAGANDA_DAILY_XP_GAIN = 0
-NDefines.NOperatives.CONTROL_TRADE_DAILY_XP_GAIN = 0
-NDefines.NOperatives.DIPLOMATIC_PRESSURE_DAILY_XP_GAIN = 0
-
--- Intelligence reveals enemy forces without modifying division combat stats.
-NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.0
-NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_FACTOR_ATTACK = 0.0
+NDefines.NOperatives.OPERATIVE_BASE_CONTROL_TRADE_DRIFT = 1				-- The base daily drift in trade influence caused by an operative
+NDefines.NOperatives.CONTROL_TRADE_MAX_INFLUENCE = 200.0					-- The maximum amount of trade influence that can be gained through the control trade mission
+--DISABLED FROM HFU NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_FACTOR_ATTACK = 0.5 -- multiplier for attack value of intel combat bonus
+NDefines.NIntel.DYNAMIC_INTEL_SOURCE_EVENT_MAXIMUMS = { 200, 200, 200, 200 } --Intel from events was 40
+NDefines.NIntel.DYNAMIC_INTEL_SOURCE_EVENT_ABSOLUTE_MAXIMUMS = { 200, 200, 200, 200 } --Intel from events was 50
+NDefines.NOperatives.OPERATIVE_SLOTS_FROM_FACTION_MEMBERS_FOR_SPY_MASTER = {   --Not from HFU, Thrasy added this 
+        0,     0, -- 0 operative for [0, 10)
+        0,      0, -- 0.25 operative for [10, 50)
+        0,     0, -- 0.5 operative for >= 50
+	}
+NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.0 -- Removing meme modifiers
+---------------------------------------------------------------
+----------END OF HORST SPY/AGENCY/INTELLIGENCE CHANGES-----------
 ---------------------------------------------------------------
 ---------------------------------------------------------------
 -- Duplicate NAI diplomacy/silo/lend-lease overrides live in zz_performance_defines.lua
@@ -1019,7 +1033,8 @@ NDefines.NAI.BASE_DISTANCE_TO_CARE = 0                -- Countries that are too 
 --NDefines.NAI.IRRATIONALITY_LAMBDA = -1
 NDefines.NAI.DIPLO_PREFER_OTHER_FACTION = 0
 
--- Disable AI international arms market scanning for performance
+-- Disable AI spy agencies and AI international arms market scanning for performance
+NDefines.NOperatives.AGENCY_AI_BASE_NUM_FACTORIES = 9999.0
 NDefines.NAI.EQUIPMENT_MARKET_UPDATE_FREQUENCY_DAYS = 9999
 NDefines.NAI.EQUIPMENT_MARKET_MAX_CIVS_FOR_PURCHASES_RATIO = 0.0
 NDefines.NAI.EQUIPMENT_MARKET_BASE_MARKET_RATIO = 0.0
@@ -1061,7 +1076,7 @@ NDefines.NNavy.AA_EFFICIENCY_PENALTY_ON_MINIMUM_POSITIONING = 0.8
 NDefines.NNavy.ANTI_AIR_MULT_ON_INCOMING_AIR_DAMAGE = 0.03
 NDefines.NNavy.ANTI_AIR_POW_ON_INCOMING_AIR_DAMAGE = 0.58
 NDefines.NNavy.ANTI_AIR_TARGETING = 0.4
-NDefines.NNavy.BASE_CARRIER_SORTIE_EFFICIENCY = 0.2
+NDefines.NNavy.BASE_CARRIER_SORTIE_EFFICIENCY = 0.35
 NDefines.NNavy.BASE_ESCAPE_SPEED = 0.06
 NDefines.NNavy.BASE_GUN_COOLDOWNS = { 3.0, 6.0, 2.0, }
 NDefines.NNavy.BASE_JOIN_COMBAT_HOURS = 24

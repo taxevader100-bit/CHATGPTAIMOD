@@ -1,0 +1,454 @@
+###########################################################
+# Mexico - decisions for the expanded focus tree
+# (ported from "Mexico expandido | MTG Rework", rationalised for MP:
+#  no Congress support mechanic, support costs are stability instead)
+###########################################################
+
+MEX_category_military_issues = {
+
+	MEX_decision_interior_defence_plan = {
+		icon = generic_operation
+		allowed = { original_tag = MEX }
+		visible = {
+			has_completed_focus = MEX_focus_interior_defence_plan
+		}
+		available = {
+			has_defensive_war = yes
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 180
+		modifier = {
+			army_core_defence_factor = 0.10
+			army_org_regain = 0.05
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	MEX_decision_coastal_defence_plan = {
+		icon = generic_operation
+		allowed = { original_tag = MEX }
+		visible = {
+			has_completed_focus = MEX_focus_coastal_defence_plan
+		}
+		available = {
+			has_defensive_war = yes
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 180
+		modifier = {
+			army_core_attack_factor = 0.10
+			army_core_defence_factor = 0.10
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+
+MEX_resources_cat = {
+
+	MEX_fundar_la_empresa_dehojalata_y_lamina_en_el_df = {
+		icon = steel
+		allowed = { original_tag = MEX }
+		visible = {
+			owns_state = 277
+			controls_state = 277
+		}
+		available = {
+			owns_state = 277
+			controls_state = 277
+			has_completed_focus = MEX_aumentar_la_prospeccion_de_recursos
+		}
+		highlight_states = { highlight_state_targets = { state = 277 } }
+		fire_only_once = yes
+		cost = 25
+		days_remove = 60
+		modifier = { civilian_factory_use = 2 }
+		remove_effect = {
+			277 = { add_resource = { type = steel amount = 6 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	MEX_expandir_la_compania_carbonifera_sabinas = {
+		icon = coal
+		allowed = { original_tag = MEX }
+		visible = {
+			owns_state = 480
+			controls_state = 480
+			has_completed_focus = MEX_focus_expand_the_carbonifera_sabinas_company
+			480 = { has_resources_amount = { resource = coal amount < 12 } }
+		}
+		available = {
+			owns_state = 480
+			controls_state = 480
+			480 = { has_resources_amount = { resource = coal amount < 12 } }
+		}
+		highlight_states = { highlight_state_targets = { state = 480 } }
+		fire_only_once = no
+		cost = 25
+		days_remove = 60
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			480 = { add_resource = { type = coal amount = 4 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	MEX_expandir_las_minas_de_tugsteno_de_jalisco = {
+		icon = tungsten
+		allowed = { original_tag = MEX }
+		visible = {
+			owns_state = 478
+			controls_state = 478
+		}
+		available = {
+			owns_state = 478
+			controls_state = 478
+			has_completed_focus = MEX_aumentar_la_prospeccion_de_recursos
+		}
+		highlight_states = { highlight_state_targets = { state = 478 } }
+		fire_only_once = yes
+		cost = 25
+		days_remove = 120
+		modifier = { civilian_factory_use = 4 }
+		remove_effect = {
+			478 = { add_resource = { type = tungsten amount = 5 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	MEX_expandir_las_minas_de_tugsteno_de_sonora = {
+		icon = tungsten
+		allowed = { original_tag = MEX }
+		visible = {
+			owns_state = 483
+			controls_state = 483
+		}
+		available = {
+			owns_state = 483
+			controls_state = 483
+			has_completed_focus = MEX_aumentar_la_prospeccion_de_recursos
+		}
+		highlight_states = { highlight_state_targets = { state = 483 } }
+		fire_only_once = yes
+		cost = 25
+		days_remove = 120
+		modifier = { civilian_factory_use = 4 }
+		remove_effect = {
+			483 = { add_resource = { type = tungsten amount = 8 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	MEX_invertir_en_la_industria_de_aluminio_de_michoacan = {
+		icon = aluminium
+		allowed = { original_tag = MEX }
+		visible = {
+			owns_state = 485
+			controls_state = 485
+		}
+		available = {
+			owns_state = 485
+			controls_state = 485
+			has_completed_focus = MEX_aumentar_la_prospeccion_de_recursos
+		}
+		highlight_states = { highlight_state_targets = { state = 485 } }
+		fire_only_once = yes
+		cost = 25
+		days_remove = 120
+		modifier = { civilian_factory_use = 5 }
+		remove_effect = {
+			485 = { add_resource = { type = aluminium amount = 7 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	MEX_invertir_en_la_industria_de_aluminio_de_veracruz = {
+		icon = aluminium
+		allowed = { original_tag = MEX }
+		visible = {
+			owns_state = 477
+			controls_state = 477
+		}
+		available = {
+			owns_state = 477
+			controls_state = 477
+			has_completed_focus = MEX_aumentar_la_prospeccion_de_recursos
+		}
+		highlight_states = { highlight_state_targets = { state = 477 } }
+		fire_only_once = yes
+		cost = 25
+		days_remove = 120
+		modifier = { civilian_factory_use = 5 }
+		remove_effect = {
+			477 = { add_resource = { type = aluminium amount = 7 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	MEX_invertir_en_plantaciones_de_caucho_en_campeche = {
+		icon = rubber
+		allowed = { original_tag = MEX }
+		visible = {
+			owns_state = 475
+			controls_state = 475
+			has_completed_focus = MEX_desarrollar_la_industria_del_caucho
+		}
+		available = {
+			owns_state = 475
+			controls_state = 475
+		}
+		highlight_states = { highlight_state_targets = { state = 475 } }
+		fire_only_once = yes
+		cost = 25
+		days_remove = 60
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			475 = { add_resource = { type = rubber amount = 4 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	MEX_invertir_en_plantaciones_de_caucho_en_yucatan = {
+		icon = rubber
+		allowed = { original_tag = MEX }
+		visible = {
+			owns_state = 474
+			controls_state = 474
+			has_completed_focus = MEX_desarrollar_la_industria_del_caucho
+		}
+		available = {
+			owns_state = 474
+			controls_state = 474
+		}
+		highlight_states = { highlight_state_targets = { state = 474 } }
+		fire_only_once = yes
+		cost = 25
+		days_remove = 60
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			474 = { add_resource = { type = rubber amount = 6 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+}
+
+MEX_desarrollo_cat = {
+
+	MEX_desarrollar_el_norte_del_pais = {
+		priority = 1
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = MEX }
+		visible = {
+			has_completed_focus = MEX_programa_de_industrializacion
+		}
+		available = {
+			484 = { is_fully_controlled_by = ROOT }
+			483 = { is_fully_controlled_by = ROOT }
+			482 = { is_fully_controlled_by = ROOT }
+			481 = { is_fully_controlled_by = ROOT }
+			480 = { is_fully_controlled_by = ROOT }
+			479 = { is_fully_controlled_by = ROOT }
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 484 state = 483 state = 482 state = 481 state = 480 state = 479 }
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 30
+		modifier = { civilian_factory_use = 4 }
+		remove_effect = {
+			every_core_state = {
+				limit = {
+					OR = { state = 484 state = 483 state = 482 state = 481 state = 480 state = 479 }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_dynamic_modifier = { modifier = MEX_desarrollo_modifier days = 545 scope = MEX }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	MEX_desarrollar_el_centro_del_pais = {
+		priority = 1
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = MEX }
+		visible = {
+			has_completed_focus = MEX_programa_de_industrializacion
+		}
+		available = {
+			478 = { is_fully_controlled_by = ROOT }
+			477 = { is_fully_controlled_by = ROOT }
+			485 = { is_fully_controlled_by = ROOT }
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 478 state = 477 state = 485 }
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 30
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			every_core_state = {
+				limit = {
+					OR = { state = 478 state = 477 state = 485 }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_dynamic_modifier = { modifier = MEX_desarrollo_modifier days = 545 scope = MEX }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	MEX_desarrollar_la_capital = {
+		priority = 1
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = MEX }
+		visible = {
+			has_completed_focus = MEX_programa_de_industrializacion
+		}
+		available = {
+			277 = { is_fully_controlled_by = ROOT }
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 277 }
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 30
+		modifier = { civilian_factory_use = 2 }
+		remove_effect = {
+			277 = {
+				add_extra_state_shared_building_slots = 2
+				add_dynamic_modifier = { modifier = MEX_desarrollo_modifier days = 545 scope = MEX }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	MEX_desarrollar_el_sur_del_pais = {
+		priority = 1
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = MEX }
+		visible = {
+			has_completed_focus = MEX_programa_de_industrializacion
+		}
+		available = {
+			474 = { is_fully_controlled_by = ROOT }
+			475 = { is_fully_controlled_by = ROOT }
+			476 = { is_fully_controlled_by = ROOT }
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 474 state = 475 state = 476 }
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 30
+		modifier = { civilian_factory_use = 3 }
+		remove_effect = {
+			every_core_state = {
+				limit = {
+					OR = { state = 474 state = 475 state = 476 }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_dynamic_modifier = { modifier = MEX_desarrollo_modifier days = 545 scope = MEX }
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+}
+
+MEX_reformas_cat = {
+
+	MEX_reformar_el_art_3 = {
+		icon = eng_trade_unions_support
+		allowed = { original_tag = MEX }
+		visible = {
+			NOT = { has_completed_focus = MEX_focus_antidisestablishmentarianism }
+		}
+		available = {
+			has_political_power > 0
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 25
+		modifier = { political_power_gain = -0.2 }
+		remove_effect = {
+			add_ideas = MEX_educacion_socialista
+			add_stability = -0.04
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	MEX_aprobar_la_ley_federal_de_expropiacion = {
+		icon = SWI_dismiss_council
+		allowed = { original_tag = MEX }
+		visible = {
+			has_completed_focus = MEX_alinear_la_suprema_corte
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 90
+		modifier = { political_power_gain = -0.35 }
+		remove_effect = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	MEX_promover_la_alfabetizacion_en_lenguas_indigenas = {
+		icon = eng_trade_unions_support
+		allowed = { original_tag = MEX }
+		visible = {
+			has_completed_focus = MEX_focus_state_education
+		}
+		fire_only_once = no
+		cost = 50
+		days_remove = 30
+		days_re_enable = 60
+		modifier = { research_speed_factor = 0.06 }
+		remove_effect = {
+			add_stability = -0.04
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	MEX_fundar_la_escuela_normal_superior = {
+		icon = eng_trade_unions_support
+		allowed = { original_tag = MEX }
+		visible = {
+			has_completed_focus = MEX_focus_state_education
+		}
+		fire_only_once = yes
+		cost = 35
+		days_remove = 35
+		modifier = { research_speed_factor = 0.02 }
+		remove_effect = {
+			add_tech_bonus = { name = MEX_fundar_la_escuela_normal_superior bonus = 0.20 uses = 2 category = electronics }
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	MEX_establecer_la_educacion_tecnica_bajo_la_direccion_de_la_sep = {
+		icon = eng_trade_unions_support
+		allowed = { original_tag = MEX }
+		visible = {
+			has_completed_focus = MEX_focus_state_education
+		}
+		fire_only_once = yes
+		cost = 35
+		days_remove = 35
+		modifier = { research_speed_factor = 0.02 }
+		remove_effect = {
+			add_tech_bonus = { name = MEX_establecer_la_educacion_tecnica_bajo_la_direccion_de_la_sep bonus = 0.20 uses = 2 category = industry }
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+}

@@ -1,4 +1,18 @@
 USA_home_balance_category = {
+	USA_mg_play_ninth = {
+		icon = generic_civil_support
+		allowed = { original_tag = USA }
+		visible = { is_ai = no }
+		available = { NOT = { check_variable = { USA_mg_open > 0 } } }
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 90
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = USA_mg_start_tt
+			hidden_effect = { USA_mg_ninth_start = yes }
+		}
+	}
 	USA_mg_play_allot = {
 		icon = generic_factory
 		allowed = { original_tag = USA }

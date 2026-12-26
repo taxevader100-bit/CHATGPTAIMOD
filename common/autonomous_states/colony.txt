@@ -42,7 +42,11 @@ autonomy_state = {
 
 		if = {
 			limit = { has_dlc = "Death or Dishonor" }
-			NOT = { has_government = fascism }
+			# American subjects keep this level when they turn fascist, so they never fall to one that sends factories
+			OR = {
+				NOT = { has_government = fascism }
+				OVERLORD = { original_tag = USA }
+			}
 		}
 	}
 	

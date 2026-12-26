@@ -1893,17 +1893,11 @@ shared_focus = {
 		} 
 
 	completion_reward = {
-		IF = {
-			limit = { NOT = { has_tech = paratroopers }}
-			set_technology = { paratroopers = 1 }
-		}
-		ELSE_IF = {
-			limit = { NOT = { has_tech = paratroopers2 }}
-			set_technology = { paratroopers2 = 1 }
-		}
-		ELSE_IF = {
-			limit = { NOT = { has_tech = paratroopers3 }}
-			set_technology = { paratroopers3 = 1 }
+		add_tech_bonus = {
+			name = SMB_special_forces_option_3
+			bonus = 1.0
+			uses = 2
+			category = cas_bomber
 		}
 
 		IF = {

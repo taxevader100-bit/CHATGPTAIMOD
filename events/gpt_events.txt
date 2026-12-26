@@ -407,7 +407,6 @@ country_event = {
 			declare_war_on = { target = SAF type = annex_everything } 
 			declare_war_on = { target = RAJ type = annex_everything } 
 			declare_war_on = { target = AST type = annex_everything } 
-			declare_war_on = { target = NZL type = annex_everything }
 			declare_war_on = { target = USA type = annex_everything } 
 			declare_war_on = { target = GER type = annex_everything } 
 			declare_war_on = { target = ITA type = annex_everything }
@@ -2056,30 +2055,18 @@ country_event = {
 	picture = GFX_report_event_hol_cabinet_de_geer
 	hidden = yes
 	trigger = {
+		country_exists = POL
+		NOT = { has_global_flag = poland_has_fallen }
+		GER = { has_war_with = POL }
 		POL = {
 			surrender_progress > 0.6
-			}
 		}
+	}
 	fire_only_once = yes
 	immediate = {
-	SOV = {
-				transfer_state = 784
-				transfer_state = 96
-				transfer_state = 95
-				transfer_state = 97
-				transfer_state = 94
-				transfer_state = 93
-				transfer_state = 91
-				transfer_state = 89
-				}
-				GER = {
-					annex_country = {
-						target = POL
-						transfer_troops = no
-					}
-				}
-				}
-				}
+		POL_scripted_peace = yes
+	}
+}
 country_event = {
 	id = pol_cap.255
 	title = pol_cap.1.t
@@ -2646,7 +2633,7 @@ country_event = {
 		}
 	fire_only_once = yes
 	immediate = {
-		ENG = { 
+		ENG = { country_event = { id = britain.22 }
 		if = {
 		limit = {
 					AND = {

@@ -2,6 +2,396 @@ ideas = {
 
 	country = {
 
+		MON_red_khan_idea = {
+			picture = HUN_resurgent_communist_party_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+				industrial_capacity_factory = 0.05
+				conscription_factor = -0.05
+			}
+		}
+
+		MON_blue_sky_idea = {
+			picture = PER_metropolitan_iran_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.1
+				army_morale_factor = 0.1
+				political_power_factor = -0.05
+			}
+		}
+
+		MON_caravan_idea = {
+			picture = RAJ_special_economic_zones
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_expected_value = -0.1
+				production_speed_buildings_factor = 0.15
+				industrial_capacity_factory = 0.1
+				weekly_manpower = 1000
+			}
+		}
+
+		MON_golden_horde_idea = {
+			picture = MEN_true_mongol_state
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				cavalry_attack_factor = 0.15
+				cavalry_defence_factor = 0.1
+				experience_gain_army_factor = 0.2
+				supply_consumption_factor = -0.15
+				army_org_factor = 0.2
+				army_strength_factor = 0.2
+				army_speed_factor = 0.05
+			}
+		}
+
+		MON_rockets_2 = {
+			picture = generic_rocket_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				motorized_rocket_equipment = {
+					soft_attack = 0.3
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+
+		MON_rockets_3 = {
+			picture = generic_rocket_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			equipment_bonus = {
+				motorized_rocket_equipment = {
+					soft_attack = 0.4
+					build_cost_ic = -0.15
+					reliability = 0.1
+					instant = yes
+				}
+			}
+		}
+
+		MON_tanks_1 = {
+			picture = generic_acquire_tanks
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.05
+			}
+		}
+
+		MON_tanks_2 = {
+			picture = generic_acquire_tanks
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.05
+				army_armor_defence_factor = 0.05
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+
+		MON_tanks_3 = {
+			picture = generic_acquire_tanks
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.05
+				army_armor_defence_factor = 0.05
+				breakthrough_factor = 0.05
+				army_armor_speed_factor = 0.05
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+			}
+		}
+
+		MON_keshig_1 = {
+			picture = PER_special_units_division_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				special_forces_attack_factor = 0.05
+				special_forces_defence_factor = 0.05
+			}
+		}
+
+		MON_keshig_2 = {
+			picture = PER_special_units_division_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				special_forces_attack_factor = 0.1
+				special_forces_defence_factor = 0.1
+				special_forces_training_time_factor = -0.2
+			}
+		}
+
+		MON_keshig_3 = {
+			picture = PER_special_units_division_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				special_forces_attack_factor = 0.15
+				special_forces_defence_factor = 0.1
+				special_forces_training_time_factor = -0.2
+				special_forces_out_of_supply_factor = -0.2
+			}
+		}
+
+		MON_court_1 = {
+			picture = saga_MON_court_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+			}
+		}
+
+		MON_court_2 = {
+			picture = saga_MON_court_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+			}
+		}
+
+		MON_plan_1 = {
+			picture = saga_MON_plan_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		MON_plan_2 = {
+			picture = saga_MON_plan_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		MON_plan_3 = {
+			picture = saga_MON_plan_3
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.15
+			}
+		}
+
+		MON_tumen_1 = {
+			picture = saga_MON_tumen_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+			}
+		}
+
+		MON_tumen_2 = {
+			picture = saga_MON_tumen_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+			}
+		}
+
+		MON_tumen_3 = {
+			picture = saga_MON_tumen_3
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.1
+			}
+		}
+
+		MON_gobi_idea = {
+			picture = saga_MON_gobi_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				heat_attrition_factor = -0.2
+				out_of_supply_factor = -0.1
+			}
+		}
+
+		MON_manners_idea = {
+			picture = saga_MON_manners_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.1
+			}
+		}
+
+		MON_song_idea = {
+			picture = saga_MON_song_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		MON_remounts_1 = {
+			picture = saga_MON_remounts_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				cavalry_attack_factor = 0.05
+			}
+		}
+
+		MON_remounts_2 = {
+			picture = saga_MON_remounts_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				cavalry_attack_factor = 0.1
+				modifier_army_sub_unit_cavalry_speed_factor = 0.1
+			}
+		}
+
+		MON_ancestors_1 = {
+			picture = saga_MON_ancestors_1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.1
+			}
+		}
+
+		MON_ancestors_2 = {
+			picture = saga_MON_ancestors_2
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.2
+				experience_gain_army_factor = 0.05
+			}
+		}
+
+		MON_baron_idea = {
+			picture = saga_MON_baron_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+
+		MON_baron_regent_idea = {
+			picture = saga_MON_baron_regent_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				production_speed_buildings_factor = 0.1
+				stability_factor = -0.05
+			}
+		}
+
+		MON_baron_mad_idea = {
+			picture = saga_MON_baron_mad_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.15
+				experience_gain_army_factor = 0.1
+				stability_factor = -0.1
+			}
+		}
+
+		MON_baron_tsar_idea = {
+			picture = saga_MON_baron_tsar_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = -0.05
+			}
+		}
+
+		MON_baron_khan_idea = {
+			picture = saga_MON_baron_khan_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.1
+				supply_consumption_factor = -0.05
+				stability_factor = -0.05
+			}
+		}
+
+		MON_bogd_idea = {
+			picture = saga_MON_bogd_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.05
+				conscription_factor = -0.05
+			}
+		}
+
 		MON_steppe_rockets = {
 			picture = generic_rocket_bonus
 			allowed = { original_tag = MON }
@@ -16,7 +406,7 @@ ideas = {
 
 		MON_spirit_of_genghis_idea = {
 		
-			picture = FRA_army_of_aggression_focus
+			picture = MEN_mongol_banners
 			
 			allowed = {
 				always = no
@@ -40,7 +430,7 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				global_building_slots_factor = 1.0
+				global_building_slots_factor = 0.10
 			}
 		}
 
@@ -84,48 +474,7 @@ ideas = {
 		
 		}
 	
-		MON_purge_1 = {
-		
-			picture = generic_purge
-			
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			removal_cost = -1
-			
-			modifier = {
-				stability_weekly = 0.01
-				political_advisor_cost_factor = 0.25
-				economy_cost_factor = 0.25
-				trade_laws_cost_factor = 0.25
-			}		
-		
-		}
 	
-		MON_monastries = {
-
-			picture = SPR_seize_the_gold_reserves
-			
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			removal_cost = -1
-			
-			modifier = {
-				consumer_goods_expected_value = -0.05
-			}		
-		
-		}
 	
 		MON_collectivisation_1 = {
 
@@ -149,27 +498,6 @@ ideas = {
 			}
 		}
 		
-		MON_collectivisation_2 = {
-
-			picture = trotskyite_plot
-			
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			removal_cost = -1
-			
-			modifier = {
-				MONTHLY_POPULATION = -0.5
-				conscription_factor = -0.50
-				political_power_factor = -0.40
-				consumer_goods_expected_value = -0.05
-			}
-		}
 		
 		MON_collectivisation_3 = {
 
@@ -190,6 +518,7 @@ ideas = {
 				conscription_factor = -0.1
 				political_power_factor = -0.1
 				consumer_goods_expected_value = -0.05
+				weekly_manpower = 2500
 			}
 		}
 		
@@ -209,82 +538,12 @@ ideas = {
 			
 			modifier = {
 				consumer_goods_expected_value = -0.05
+				weekly_manpower = 2500
 			}
 		}
 
 		
-		MON_nomad_1 = {
-
-			picture = chi_army_corruption2
-			
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			removal_cost = -1
-			
-			modifier = {
-				local_building_slots_factor = -0.4
-				industrial_capacity_factory = -0.2
-				local_resources_factor = -0.2
-				production_speed_buildings_factor = -0.2
-				supply_consumption_factor = -0.1
-				mobilization_speed = -0.5
-				weekly_manpower = 2500
-			}
-		}
 		
-		MON_nomad_2 = {
-
-			picture = chi_army_corruption2
-			
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			removal_cost = -1
-			
-			modifier = {
-				local_building_slots_factor = -0.2
-				industrial_capacity_factory = -0.1
-				local_resources_factor = -0.1
-				production_speed_buildings_factor = -0.1
-				supply_consumption_factor = -0.05
-				mobilization_speed = -0.25
-				weekly_manpower = 2500
-			}
-		}	
-
-		MON_nomad_3 = {
-
-			picture = chi_army_corruption2
-			
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			removal_cost = -1
-			
-			modifier = {
-				local_building_slots_factor = -0.1
-				industrial_capacity_factory = -0.05
-				production_speed_buildings_factor = -0.05
-				mobilization_speed = -0.1
-				weekly_manpower = 2500
-			}
-		}
 		
 		MON_mobilize_steppes = {
 			picture = generic_victors_of_ww1

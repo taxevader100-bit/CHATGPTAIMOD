@@ -35,6 +35,7 @@ set_grand_doctrine = new_fleet_in_being
 
 add_timed_idea = { idea = france_production_regrowth days = 30 }
 
+add_intel = { target = SOV civilian_intel = 200 army_intel = 200 navy_intel = 200 airforce_intel = 200 }
 
 if = {
 	limit = {
@@ -50,10 +51,10 @@ set_convoys = 50
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_technology = {
-		#basic_ship_hull_submarine = 1
+		basic_ship_hull_submarine = 1
 		early_ship_hull_light = 1
 		basic_ship_hull_light = 1
-		#early_ship_hull_submarine = 1
+		early_ship_hull_submarine = 1
 		early_ship_hull_cruiser = 1
 		basic_ship_hull_cruiser = 1
 		early_ship_hull_heavy = 1
@@ -112,6 +113,8 @@ add_equipment_to_stockpile = {
 	producer = RAJ
 } 
 set_cosmetic_tag = RAJ_UK # British Raj
+
+add_ideas = USA_island_hopping8 # Pacific campaign spirit, moves together with the USA
 
 set_politics = {
 	ruling_party = neutrality
@@ -301,7 +304,7 @@ recruit_character = RAJ_sir_mohammed_iqbal
 recruit_character = RAJ_john_mathai
 
 recruit_character = RAJ_kodandera_madappa_cariappa
-# recruit_character = RAJ_kodendera_subayya_thimayya # character not defined in common/characters
+recruit_character = RAJ_kodandera_subayya_thimayya
 recruit_character = RAJ_jayanto_nath_chaudhuri
 recruit_character = RAJ_orde_wingate
 

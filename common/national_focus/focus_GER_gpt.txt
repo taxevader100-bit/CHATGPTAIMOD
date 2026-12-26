@@ -14,6 +14,11 @@ focus_tree = {
 	default = no
 	shared_focus = AXIS_cum
 	continuous_focus_position = { x = 100 y = 2000 }
+	shortcut = {
+		name = GER_endsieg_shortcut
+		target = GER_endsieg_focus1
+		scroll_wheel_factor = 0.65
+	}
 
 	focus = {
 		id = GER_rhineland
@@ -498,6 +503,7 @@ focus_tree = {
 		completion_reward = {
 			hidden_effect = {
 				set_variable = { GER_france_conquered_production_cap = 0 }
+				set_variable = { GER_france_conquered_percent = 0 }
 			}
 			add_dynamic_modifier = { modifier = GER_france_conquered }
 			28 = {
@@ -651,7 +657,6 @@ focus_tree = {
 					army_experience = 100
 					air_experience  = 100
 				}
-				RAJ = { add_ideas = the_price_of_no_asia }
 				SOV = { army_experience = 200 air_experience  = 300 }
 				GER = { air_experience  = 300 }
 				ITA = { air_experience  = 300 }
@@ -3118,7 +3123,7 @@ focus_tree = {
 	
 	focus = {
 		id = GER_plan_z
-		icon = GFX_goal_generic_navy_battleship
+		icon = GFX_focus_GER_plan_z
 		prerequisite = { focus = GER_naval_effort3 }
 		x = 0
 		y = 1
@@ -3332,7 +3337,7 @@ focus_tree = {
 				name = GER_u_boat_effort
 				bonus = 1.0
 				uses = 1
-				category = dd_tech
+				category = ss_tech
 			}
 			if = {
 				limit = {
@@ -3365,7 +3370,7 @@ focus_tree = {
 				name = GER_u_boat_effort
 				bonus = 1.0
 				uses = 1
-				category = dd_tech
+				category = ss_tech
 			}
 			if = {
 				limit = {
@@ -3378,7 +3383,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_trade_interdiction
-		icon = GFX_goal_generic_wolf_pack
+		icon = GFX_focus_generic_trade_interdiction
 		prerequisite = { focus = GER_u_boat_effort }
 		x = 2
 		y = 1
@@ -3558,7 +3563,7 @@ focus_tree = {
 		relative_position_id = GER_plan_z
 		x = -1
 		y = 1
-		icon = GFX_goal_generic_navy_battleship
+		icon = GFX_focus_GER_bismarck
 		cost = 1
 		available = {
 		   has_tech = improved_ship_hull_heavy
@@ -4522,7 +4527,7 @@ focus_tree = {
 
 					focus = { 
 						id = GER_total_war
-						icon = GFX_focus_total_war
+						icon = GFX_GER_total_war
 						prerequisite = { focus = GER_ussr_war_goal }
 						x = -2
 						y = 2
@@ -5682,8 +5687,8 @@ focus_tree = {
 						date > 1941.1.1 
 						surrender_progress > 0.1
 					}
-					x = 25
-					y = 8
+					x = 31
+					y = 9
 				
 			
 					cost = 0
@@ -5708,7 +5713,7 @@ focus_tree = {
 						has_global_flag = GDU_dday_started
 						}
 					}
-					x = 2
+					x = 6
 					y = 1
 				
 			
@@ -5725,7 +5730,7 @@ focus_tree = {
 				
 				focus = {
 					id = GER_endsieg_focus3
-					prerequisite = { focus = GER_endsieg_focus1 }
+					prerequisite = { focus = GER_endsieg_focus5 }
 					icon = GFX_focus_focus_fra_maquis
 					relative_position_id = GER_endsieg_focus1
 					available = {
@@ -5734,8 +5739,8 @@ focus_tree = {
 						has_global_flag = GDU_dday_started
 						}
 					}
-					x = -2
-					y = 1
+					x = 1
+					y = 2
 				
 			
 					cost = 2
@@ -5764,7 +5769,7 @@ focus_tree = {
 						has_global_flag = GDU_dday_started
 						}
 					}
-					x = 0
+					x = -1
 					y = 1
 				
 			
@@ -5782,7 +5787,7 @@ focus_tree = {
 				focus = {
 					id = GER_endsieg_focus5
 					prerequisite = { focus = GER_endsieg_focus1 }
-					icon = GFX_focus_spr_the_anti_fascist_workers_revolution
+					icon = GFX_focus_recruitment_drive
 					relative_position_id = GER_endsieg_focus1
 					available = {
 					OR = {
@@ -5791,7 +5796,7 @@ focus_tree = {
 						}
 					}
 					x = 1
-					y = 2
+					y = 1
 				
 			
 					cost = 2
@@ -5801,7 +5806,10 @@ focus_tree = {
 			
 					available_if_capitulated = no
 					completion_reward = {
+					hidden_effect = { set_technology = { irregular_inf = 1 popup = no } }
+					custom_effect_tooltip = GER_endsieg_volkssturm_tt
 					load_oob = GER_Volksstrum_Inf
+					country_event = { id = ger_endsieg.1 days = 1 }
 					}
 				}
 				
@@ -5816,8 +5824,8 @@ focus_tree = {
 						has_global_flag = GDU_dday_started
 						}
 					}
-					x = -1
-					y = 2
+					x = -4
+					y = 1
 				
 			
 					cost = 2
@@ -5830,6 +5838,381 @@ focus_tree = {
 					add_ideas = GER_Endsieg_3
 					}
 				}
+
+	######## ENDSIEG: THE LAST YEAR ########
+
+	focus = {
+		id = GER_endsieg_mountain
+		icon = GFX_GER_weapons_of_vengeance
+		prerequisite = { focus = GER_endsieg_focus6 }
+		relative_position_id = GER_endsieg_focus1
+		x = -4
+		y = 2
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+			60 = { is_controlled_by = ROOT }
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		available_if_capitulated = no
+		completion_reward = {
+			60 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GER_endsieg_speer
+		icon = GFX_focus_GER_ascension_of_speer
+		prerequisite = { focus = GER_endsieg_mountain }
+		mutually_exclusive = { focus = GER_endsieg_nero }
+		relative_position_id = GER_endsieg_focus1
+		x = -5
+		y = 3
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 5
+		}
+		available_if_capitulated = no
+		completion_reward = {
+			add_political_power = -100
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GER_endsieg_nero
+		icon = GFX_focus_GER_fuhrerprinzip_speer
+		prerequisite = { focus = GER_endsieg_mountain }
+		mutually_exclusive = { focus = GER_endsieg_speer }
+		relative_position_id = GER_endsieg_focus1
+		x = -3
+		y = 3
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = no
+		completion_reward = {
+			add_stability = -0.10
+			add_manpower = 250000
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 2000 producer = GER }
+			custom_effect_tooltip = GER_endsieg_nero_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						is_core_of = ROOT
+						NOT = { is_controlled_by = ROOT }
+						controller = { has_war_with = ROOT }
+					}
+					damage_building = { type = infrastructure damage = 3 }
+					damage_building = { type = industrial_complex damage = 3 }
+					damage_building = { type = arms_factory damage = 3 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GER_endsieg_peoples_fighter
+		icon = GFX_GER_peenemunde_research_jet_engine
+		prerequisite = { focus = GER_endsieg_focus4 }
+		relative_position_id = GER_endsieg_focus1
+		x = -1
+		y = 2
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = no
+		completion_reward = {
+			add_ideas = GER_endsieg_peoples_fighter_idea
+		}
+	}
+
+	focus = {
+		id = GER_endsieg_bicycles
+		icon = GFX_GER_panzerfausts_for_all
+		prerequisite = { focus = GER_endsieg_focus3 }
+		relative_position_id = GER_endsieg_focus1
+		x = 0
+		y = 3
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 2
+		}
+		available_if_capitulated = no
+		completion_reward = {
+			add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 3000 producer = GER }
+			hidden_effect = { set_technology = { bicycle_infantry = 1 popup = no } }
+			division_template = {
+				name = "Panzerjagd-Brigade"
+				division_names_group = GER_LTINF_01
+				regiments = {
+					bicycle_battalion = { x = 0 y = 0 }
+					bicycle_battalion = { x = 0 y = 1 }
+					bicycle_battalion = { x = 0 y = 2 }
+					bicycle_battalion = { x = 0 y = 3 }
+					bicycle_battalion = { x = 0 y = 4 }
+					bicycle_battalion = { x = 1 y = 0 }
+					bicycle_battalion = { x = 1 y = 1 }
+					bicycle_battalion = { x = 1 y = 2 }
+					bicycle_battalion = { x = 1 y = 3 }
+					bicycle_battalion = { x = 1 y = 4 }
+					bicycle_battalion = { x = 2 y = 0 }
+					bicycle_battalion = { x = 2 y = 1 }
+					bicycle_battalion = { x = 2 y = 2 }
+					bicycle_battalion = { x = 2 y = 3 }
+					bicycle_battalion = { x = 2 y = 4 }
+					bicycle_battalion = { x = 3 y = 0 }
+					bicycle_battalion = { x = 3 y = 1 }
+					anti_tank_brigade = { x = 3 y = 2 }
+					anti_tank_brigade = { x = 3 y = 3 }
+					anti_tank_brigade = { x = 3 y = 4 }
+					anti_tank_brigade = { x = 4 y = 0 }
+					anti_tank_brigade = { x = 4 y = 1 }
+					anti_tank_brigade = { x = 4 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GER_endsieg_hannibal
+		icon = GFX_focus_GER_navy
+		prerequisite = { focus = GER_endsieg_focus3 }
+		relative_position_id = GER_endsieg_focus1
+		x = 2
+		y = 3
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+			OR = {
+				763 = { is_controlled_by = ROOT }
+				5 = { is_controlled_by = ROOT }
+				63 = { is_controlled_by = ROOT }
+				62 = { is_controlled_by = ROOT }
+			}
+		}
+		ai_will_do = {
+			factor = 2
+		}
+		available_if_capitulated = no
+		completion_reward = {
+			add_manpower = 150000
+			add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = GER }
+		}
+	}
+
+	focus = {
+		id = GER_endsieg_fortress
+		icon = GFX_focus_GER_endsieg
+		prerequisite = { focus = GER_endsieg_focus2 }
+		mutually_exclusive = { focus = GER_endsieg_fire_brigade focus = GER_endsieg_redoubt }
+		relative_position_id = GER_endsieg_focus1
+		x = 4
+		y = 2
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 2
+		}
+		available_if_capitulated = no
+		completion_reward = {
+			add_ideas = GER_endsieg_fortress_idea
+			if = {
+				limit = { 64 = { is_controlled_by = ROOT } }
+				64 = { add_building_construction = { type = bunker level = 5 province = 11853 instant_build = yes } }
+			}
+			if = {
+				limit = { 66 = { is_controlled_by = ROOT } }
+				66 = { add_building_construction = { type = bunker level = 5 province = 9570 instant_build = yes } }
+			}
+			if = {
+				limit = { 763 = { is_controlled_by = ROOT } }
+				763 = { add_building_construction = { type = bunker level = 5 province = 6332 instant_build = yes } }
+			}
+			if = {
+				limit = { 4 = { is_controlled_by = ROOT } }
+				4 = { add_building_construction = { type = bunker level = 5 province = 11666 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = GER_endsieg_fire_brigade
+		icon = GFX_GER_standard_panzer
+		prerequisite = { focus = GER_endsieg_focus2 }
+		mutually_exclusive = { focus = GER_endsieg_fortress focus = GER_endsieg_redoubt }
+		relative_position_id = GER_endsieg_focus1
+		x = 6
+		y = 2
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+		available_if_capitulated = no
+		completion_reward = {
+			add_ideas = GER_endsieg_fire_brigade_idea
+		}
+	}
+
+	focus = {
+		id = GER_endsieg_redoubt
+		icon = GFX_focus_generic_mountain_fortification
+		prerequisite = { focus = GER_endsieg_focus2 }
+		mutually_exclusive = { focus = GER_endsieg_fortress focus = GER_endsieg_fire_brigade }
+		relative_position_id = GER_endsieg_focus1
+		x = 8
+		y = 2
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 2
+		}
+		available_if_capitulated = no
+		completion_reward = {
+			add_ideas = GER_endsieg_redoubt_idea
+			if = {
+				limit = { 153 = { is_controlled_by = ROOT } }
+				153 = { add_building_construction = { type = bunker level = 5 province = 673 instant_build = yes } }
+			}
+			if = {
+				limit = { 152 = { is_controlled_by = ROOT } }
+				152 = { add_building_construction = { type = bunker level = 5 province = 732 instant_build = yes } }
+			}
+			if = {
+				limit = { 52 = { is_controlled_by = ROOT } }
+				52 = { add_building_construction = { type = bunker level = 5 province = 708 instant_build = yes } }
+			}
+			if = {
+				limit = { 909 = { is_controlled_by = ROOT } }
+				909 = { add_building_construction = { type = bunker level = 5 province = 9661 instant_build = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = GER_endsieg_kolberg
+		icon = GFX_focus_GER_propaganda_master
+		prerequisite = { focus = GER_endsieg_fortress focus = GER_endsieg_fire_brigade focus = GER_endsieg_redoubt }
+		relative_position_id = GER_endsieg_focus1
+		x = 6
+		y = 3
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = no
+		completion_reward = {
+			add_political_power = -50
+			add_manpower = -20000
+			add_war_support = 0.10
+		}
+	}
+
+	focus = {
+		id = GER_endsieg_concert
+		icon = GFX_focus_GER_fund_the_film_department
+		prerequisite = { focus = GER_endsieg_bicycles focus = GER_endsieg_hannibal }
+		relative_position_id = GER_endsieg_focus1
+		x = 1
+		y = 4
+		cost = 1
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+			surrender_progress > 0.4
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = no
+		completion_reward = {
+			country_event = { id = ger_endsieg.3 }
+		}
+	}
 	 		
 }
 
