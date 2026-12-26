@@ -51,9 +51,12 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_timed_idea = { idea = ENG_steady_as_she_goes_idea days = 365 }
 			custom_effect_tooltip = generic_skip_one_line_tt
+			add_ideas = ENG_ball_bearings
+			custom_effect_tooltip = generic_skip_one_line_tt
 			reduce_focus_completion_cost = {
 				focus = { 
-					 ENG_special_areas_act ENG_rise_of_suburbia aircraft_production_focus
+					 ENG_special_areas_act ENG_rise_of_suburbia aircraft_production_focus ENG_royal_arsenal_woolwich
+					 uk_colonial_focus
 				}
 				cost = 35
 			}
@@ -87,7 +90,21 @@ focus_tree = {
 			add_political_power = 200
 			add_war_support = -0.15
 			custom_effect_tooltip = generic_skip_one_line_tt 
-			add_ideas = ENG_new_national_budget
+			add_timed_idea = {
+				idea = ENG_new_national_budget days = 1110
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_timed_idea = {
+				idea = ENG_maintain_naval_funding_idea days = 1110
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG = {
+				every_subject_country = {
+					add_timed_idea = {
+					idea = ENG_ordanance_board_conspriacy_idea days = 1110
+					}
+				}
+			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			reduce_focus_completion_cost = {
 				focus = { 
@@ -120,13 +137,17 @@ focus_tree = {
 					traits = { british_bulldog hates_india }
 				}
 			}
+			add_opinion_modifier = {
+				target = RAJ
+				modifier = ENG_hates_india
+			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = partial_economic_mobilisation
 			custom_effect_tooltip = generic_skip_one_line_tt
 			reduce_focus_completion_cost = {
 				focus = { 
 						royal_ordinance_focus ENG_rof_wrexham ENG_royal_small_arms_factory
-						ENG_bovington_tank_school aircraft_production_focus
+						ENG_bovington_tank_school aircraft_production_focus ENG_morblize_realm
 				}
 				cost = 35
 			}
@@ -161,7 +182,7 @@ focus_tree = {
 		id = ENG_army_rearm
 		icon = GFX_focus_mex_restore_the_army_of_christ
 		##overlay = GFX_focus_fast_overlay_generic_clock
-		prerequisite = { focus = ENG_appeasement focus = ENG_containment }
+		prerequisite = { focus = ENG_appeasement focus = ENG_containment focus = ENG_extreme_appeasement }
 		x = 10
 		y = 1
 		
@@ -667,9 +688,9 @@ focus_tree = {
 				days = 180
 				track = special_forces_first
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = ENG_david_stirling
+			# custom_effect_tooltip = generic_skip_one_line_tt
+			# custom_effect_tooltip = available_political_advisor
+			# show_ideas_tooltip = ENG_david_stirling
 		}
 	}
 
@@ -1059,7 +1080,7 @@ focus_tree = {
 	#### NAVAL REARM #####
 	focus = {
 		id = naval_rearmament_focus
-		prerequisite = { focus = ENG_appeasement focus = ENG_containment }
+		prerequisite = { focus = ENG_appeasement focus = ENG_containment focus = ENG_extreme_appeasement }
 		icon = GFX_goal_generic_construct_naval_dockyard
 		##overlay = GFX_focus_fast_overlay_generic_clock
 		x = 23
@@ -1414,32 +1435,32 @@ focus_tree = {
 			add_ideas = ENG_expand_the_repair_yards
 		}
 	}
-	focus = {
-		id = ENG_royal_navy_arm_depots
-		prerequisite = { focus = ENG_expand_the_repair_yards }
-		icon = GFX_goal_continuous_naval_production
-		x = 0
-		y = 1
-		relative_position_id = ENG_expand_the_repair_yards
-		cost = 5
-		ai_will_do = {
-			factor = 1
-		}
+	# focus = {
+	# 	id = ENG_royal_navy_arm_depots
+	# 	prerequisite = { focus = ENG_expand_the_repair_yards }
+	# 	icon = GFX_goal_continuous_naval_production
+	# 	x = 0
+	# 	y = 1
+	# 	relative_position_id = ENG_expand_the_repair_yards
+	# 	cost = 5
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}
 
-		search_filters = {FOCUS_FILTER_INDUSTRY}
-		completion_reward = {
-			130 = {
-				add_extra_state_shared_building_slots = 6
-				add_building_construction = {
-					type = dockyard
-					level = 6
-					instant_build = yes
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
+	# 	search_filters = {FOCUS_FILTER_INDUSTRY}
+	# 	completion_reward = {
+	# 		130 = {
+	# 			add_extra_state_shared_building_slots = 6
+	# 			add_building_construction = {
+	# 				type = dockyard
+	# 				level = 6
+	# 				instant_build = yes
+	# 			}
+	# 		}
+	# 		custom_effect_tooltip = generic_skip_one_line_tt
 			 
-		}
-	}
+	# 	}
+	# }
 	focus = {
 		id = ENG_vanguard
 		prerequisite = { focus = uk_battleship_focus }
@@ -1511,16 +1532,17 @@ focus_tree = {
 	focus = {
 		id = ENG_special_areas_act
 		icon = GFX_focus_generic_full_employment
-		prerequisite = { focus = ENG_appeasement focus = ENG_containment }
+		prerequisite = { focus = ENG_appeasement focus = ENG_containment focus = ENG_extreme_appeasement }
 		relative_position_id = ENG_appeasement
 		
-		x = 14
+		x = 12
 		y = 1
 		
 		cost = 10
 
 		completion_reward = {
-			# add_timed_idea = { idea = ENG_special_areas_act_idea days = 365 }
+			add_timed_idea = { idea = ENG_special_areas_act_idea days = 565 }
+			custom_effect_tooltip = generic_skip_one_line_tt
 			122 = { 
 				add_extra_state_shared_building_slots = 1 
 				add_building_construction = {
@@ -1609,9 +1631,9 @@ focus_tree = {
 	focus = {
 		id = ENG_legacy_industrial_revoultion
 		icon = GFX_focus_SWE_landsverk
-		relative_position_id = ENG_rise_of_suburbia
-		prerequisite = { focus = ENG_rise_of_suburbia }
-		x = -1
+		relative_position_id = ENG_special_areas_act
+		prerequisite = { focus = ENG_special_areas_act }
+		x = 1
 		y = 1
 		
 		cost = 5
@@ -1680,9 +1702,9 @@ focus_tree = {
 	######## war industry larp? ############
 	focus = {
 		id = royal_ordinance_focus
-		prerequisite = { focus = ENG_appeasement focus = ENG_containment }
+		prerequisite = { focus = ENG_appeasement focus = ENG_containment focus = ENG_extreme_appeasement }
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 18
+		x = 20
 		y = 1
 		relative_position_id = ENG_appeasement
 		cost = 10
@@ -1942,14 +1964,12 @@ focus_tree = {
 	focus = {
 		id = ENG_royal_arsenal_woolwich
 		icon = GFX_focus_research
-		prerequisite = { focus = ENG_special_areas_act }
-		relative_position_id = ENG_special_areas_act
-		x = 0
-		y = 2
+		prerequisite = { focus = ENG_appeasement focus = ENG_containment focus = ENG_extreme_appeasement }
+		relative_position_id = ENG_appeasement
+		x = 16
+		y = 1
 		
 		cost = 10
-
-		
 
 		completion_reward = {
 			add_research_slot = 1
@@ -2005,7 +2025,7 @@ focus_tree = {
 	focus = {
 		id = ENG_committee_of_imperial_defence
 		icon = GFX_focus_eng_imperial_federation
-		prerequisite = { focus = ENG_appeasement focus = ENG_containment }
+		prerequisite = { focus = ENG_appeasement focus = ENG_containment focus = ENG_extreme_appeasement }
 		# relative_position_id = ENG_appeasement
 		x = 32
 		y = 1
@@ -2057,10 +2077,11 @@ focus_tree = {
 		prerequisite = { focus = ENG_committee_of_imperial_defence }
 		continue_if_invalid = yes
 		available = {
-			OR = { 
+			OR = {
+				date > 1938.2.1
 				GER = { has_completed_focus = GER_anschluss }
-				has_completed_focus = ENG_containment
 			}
+			
 		}
 		icon = GFX_focus_generic_military_industry
 		x = 0
@@ -2072,36 +2093,42 @@ focus_tree = {
 		}
 		search_filters = {FOCUS_FILTER_INDUSTRY}	
 		completion_reward = {
-			add_ideas = british_austerity_idea
+			custom_effect_tooltip = ENG_british_austerity_dynamic_tt
+            add_to_variable = { ENG_consumer_goods_factor = -0.05 tooltip = consumer_goods_expected_value_tt }
+			add_to_variable = { ENG_global_building_slots_factor = 0.5 tooltip = global_building_slots_factor_tt }
+			# add_ideas = british_austerity_idea
 		}
 	}
-	# focus = {
-	# 	id = ENG_issue_gasmasks
-	# 	available = {
+	focus = {
+		id = ENG_issue_gasmasks
+		available = {
 			
-	# 	}
+		}
 
-	# 	prerequisite = { focus = ENG_home_defence }
-	# 	icon = GFX_goal_generic_construct_military
-	# 	x = 1
-	# 	y = 1
+		prerequisite = { focus = ENG_general_rearmament_focus }
+		icon = GFX_focus_generic_home_defense
+		x = -1
+		y = 1
 		
-	# 	relative_position_id = ENG_home_defence
-	# 	cost = 5
-	# 	ai_will_do = {
-	# 		factor = 1
-	# 	}
-	# 	search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY}	
-	# 	completion_reward = {
-	# 		add_war_support = 0.05
-	# 		add_stability = 0.1
-	# 	}
-	# }
+		relative_position_id = ENG_general_rearmament_focus
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY}	
+		completion_reward = {
+			# custom_effect_tooltip = ENG_british_austerity_dynamic_tt
+           	# add_to_variable = { ENG_war_support_factor = 0.05 tooltip = war_support_factor_tt }
+			# add_to_variable = { ENG_stability_factor = 0.1 tooltip = stability_factor_tt }
+			add_war_support = 0.05
+	 		add_stability = 0.1
+		}
+	}
 	
 	#### war deperatment ###
 	focus = {
 		id = ENG_war_cab
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_eng_motion_of_no_confidence
 		prerequisite = { focus = ENG_general_rearmament_focus }
 		relative_position_id = ENG_general_rearmament_focus
 		
@@ -2126,8 +2153,82 @@ focus_tree = {
 						traits = { british_bulldog }
 					}
 				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = ENG_british_austerity_dynamic_tt
+           	 	add_to_variable = { ENG_production_speed_arms_factory_factor = 0.2 tooltip = production_speed_arms_factory_factor_tt }
 		}
 	}
+
+	focus = {
+		id = ENG_ministry_of_supply
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = ENG_war_cab }
+		relative_position_id = ENG_war_cab
+		available = {
+			date > 1941.1.1
+		}
+		x = 4
+		y = 1
+		
+		cost = 1
+
+		available = {
+			
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = ENG_british_austerity_dynamic_tt
+           	 	add_to_variable = { ENG_political_power_factor = 0.15 tooltip = political_power_factor_tt }
+				add_to_variable = { ENG_production_speed_dockyard_factor = 0.2 tooltip = production_speed_dockyard_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ENG_national_savings_movement
+		prerequisite = { focus = ENG_ministry_of_supply }
+		icon = GFX_focus_GER_customs_union
+		x = 1
+		y = 1
+		relative_position_id = ENG_ministry_of_supply
+		available = {
+			date > 1942.1.1
+		}
+		cost = 1
+		ai_will_do = {
+			factor = 1
+		}
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			custom_effect_tooltip = ENG_british_austerity_dynamic_tt
+            add_to_variable = { ENG_consumer_goods_factor = -0.1 tooltip = consumer_goods_expected_value_tt }
+		}
+	}
+
+	focus = {
+		id = ENG_bevin_boys
+		prerequisite = { focus = ENG_ministry_of_supply }
+		icon = GFX_focus_generic_coal_mining
+		x = -1
+		y = 1
+		relative_position_id = ENG_ministry_of_supply
+		cost = 1
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			date > 1941.7.1
+		}
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			custom_effect_tooltip = ENG_british_austerity_dynamic_tt
+            add_to_variable = { ENG_production_lack_of_resource_penalty_factor = -0.3 tooltip = production_lack_of_resource_penalty_factor_tt }
+		}
+	}
+
 	focus = {
 		id = ENG_chiefs_of_staff_committee
 		prerequisite = { focus = ENG_war_cab }
@@ -2324,96 +2425,96 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = ENG_expand_the_secret_intelligence_service_focus 
+	# focus = {
+	# 	id = ENG_expand_the_secret_intelligence_service_focus 
 
-		prerequisite = { focus = ENG_war_cab }
+	# 	prerequisite = { focus = ENG_war_cab }
 
-		available = {
-		} 
+	# 	available = {
+	# 	} 
 
-		icon = GFX_focus_generic_secret_service_agency
+	# 	icon = GFX_focus_generic_secret_service_agency
 
-		x = 4
-		y = 1
-		relative_position_id = ENG_war_cab
+	# 	x = 4
+	# 	y = 1
+	# 	relative_position_id = ENG_war_cab
 
-		cost = 3
+	# 	cost = 3
 		
-		completion_reward = {
-			add_stability = 0.05
-		}
-	}
+	# 	completion_reward = {
+	# 		add_stability = 0.05
+	# 	}
+	# }
 
-	focus = {
-		id = ENG_operation_bodyguard_focus
+	# focus = {
+	# 	id = ENG_operation_bodyguard_focus
 
-		prerequisite = { focus = ENG_expand_the_secret_intelligence_service_focus }
+	# 	prerequisite = { focus = ENG_expand_the_secret_intelligence_service_focus }
 
-		available = {
-		} 
+	# 	available = {
+	# 	} 
 
-		icon = GFX_focus_RAJ_headhunt_army_personell
+	# 	icon = GFX_focus_RAJ_headhunt_army_personell
 
-		x = 0
-		y = 1
-		relative_position_id = ENG_expand_the_secret_intelligence_service_focus
+	# 	x = 0
+	# 	y = 1
+	# 	relative_position_id = ENG_expand_the_secret_intelligence_service_focus
 
-		cost = 1
+	# 	cost = 1
 		
-		completion_reward = {
-			if = {
-					# create template if not exist
-					limit = {
-						not = {
-							has_country_flag = fake_intel_template_created
-						}
-					}
-					division_template = {
-						name = "Fake Intel Division"
+	# 	completion_reward = {
+	# 		if = {
+	# 				# create template if not exist
+	# 				limit = {
+	# 					not = {
+	# 						has_country_flag = fake_intel_template_created
+	# 					}
+	# 				}
+	# 				division_template = {
+	# 					name = "Fake Intel Division"
 						
-						is_fake_intel_division = yes
-						is_locked = yes
-						regiments = {
-							fake_intel_unit = { x = 0 y = 0 }
-						}
-					}
-					set_country_flag = fake_intel_template_created
-				}
+	# 					is_fake_intel_division = yes
+	# 					is_locked = yes
+	# 					regiments = {
+	# 						fake_intel_unit = { x = 0 y = 0 }
+	# 					}
+	# 				}
+	# 				set_country_flag = fake_intel_template_created
+	# 			}
 				
-				# give it an id and store id & current date so it can be deleted later
-				if = {
-					limit = { NOT = { has_variable = fake_intel_id } }
-					set_variable = { fake_intel_id = 1000 }
-				}
-				set_temp_variable = { id_to_set = fake_intel_id }
-				add_to_variable = { fake_intel_id = 1 }
-				add_to_array = {
-					fake_intel_ids_to_delete = id_to_set
-				}
-				set_variable = { num_days_for_fake_intel_id@var:id_to_set = global.num_days }
+	# 			# give it an id and store id & current date so it can be deleted later
+	# 			if = {
+	# 				limit = { NOT = { has_variable = fake_intel_id } }
+	# 				set_variable = { fake_intel_id = 1000 }
+	# 			}
+	# 			set_temp_variable = { id_to_set = fake_intel_id }
+	# 			add_to_variable = { fake_intel_id = 1 }
+	# 			add_to_array = {
+	# 				fake_intel_ids_to_delete = id_to_set
+	# 			}
+	# 			set_variable = { num_days_for_fake_intel_id@var:id_to_set = global.num_days }
 				
-				# minimum of 0.25 of current armies or 24
-				set_temp_variable = { num_to_create = num_armies }
-				multiply_temp_variable = { num_to_create = 0.25 }
-				round_temp_variable = num_to_create
-				add_to_temp_variable = { num_to_create = 1 }
-				clamp_temp_variable = {
-					var = num_to_create
-					min = 24
-				}
+	# 			# minimum of 0.25 of current armies or 24
+	# 			set_temp_variable = { num_to_create = num_armies }
+	# 			multiply_temp_variable = { num_to_create = 0.25 }
+	# 			round_temp_variable = num_to_create
+	# 			add_to_temp_variable = { num_to_create = 1 }
+	# 			clamp_temp_variable = {
+	# 				var = num_to_create
+	# 				min = 24
+	# 			}
 				
-				# create actual units
-				capital_scope = {
-					create_unit = {
-						division = "division_template = \"Fake Intel Division\" start_experience_factor = 0.5" 
-						owner = PREV
-						count = num_to_create
-						id = id_to_set
-					}
-				}
-		}
-	}
+	# 			# create actual units
+	# 			capital_scope = {
+	# 				create_unit = {
+	# 					division = "division_template = \"Fake Intel Division\" start_experience_factor = 0.5" 
+	# 					owner = PREV
+	# 					count = num_to_create
+	# 					id = id_to_set
+	# 				}
+	# 			}
+	# 	}
+	# }
 
 	# focus = {
 	# 	id = ENG_bomber_harris
@@ -2463,7 +2564,7 @@ focus_tree = {
 					value = 20
 				}
 			}
-			
+			custom_effect_tooltip = generic_skip_one_line_tt
 			activate_mission = ENG_mil_evac
 			activate_mission = ENG_civ_evac
 			
@@ -2513,6 +2614,7 @@ focus_tree = {
 		id = ENG_dominions
 		icon = GFX_focus_eng_bring_the_dominions_back_into_the_fold
 		prerequisite = { focus = ENG_committee_of_imperial_defence }
+		mutually_exclusive = { focus = ENG_friendship_fleet focus = ENG_morblize_realm }
 		relative_position_id = ENG_committee_of_imperial_defence
 		x = -4
 		y = 1
@@ -2565,13 +2667,197 @@ focus_tree = {
 	}
 
 	focus = {
+		id = ENG_friendship_fleet
+		prerequisite = { focus = ENG_committee_of_imperial_defence }
+		mutually_exclusive = { focus = ENG_dominions focus = ENG_morblize_realm }
+		icon = GFX_focus_generic_sway_navy
+		x = -6
+		y = 1
+		relative_position_id = ENG_committee_of_imperial_defence
+		cost = 10
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			681 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 7
+				add_building_construction = {
+					type = dockyard
+					level = 7
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			285 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 7
+				add_building_construction = {
+					type = dockyard
+					level = 7
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			429 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 7
+				add_building_construction = {
+					type = dockyard
+					level = 7
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			464 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 7
+				add_building_construction = {
+					type = dockyard
+					level = 7
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			284 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 7
+				add_building_construction = {
+					type = dockyard
+					level = 7
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			 
+		}
+	}
+
+	focus = {
+		id = ENG_morblize_realm
+		prerequisite = { focus = ENG_committee_of_imperial_defence }
+		mutually_exclusive = { focus = ENG_dominions focus = ENG_friendship_fleet }
+		icon = GFX_focus_AFG_scavenging
+		x = -2
+		y = 1
+		relative_position_id = ENG_committee_of_imperial_defence
+		cost = 10
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = {
+			681 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 7
+				add_building_construction = {
+					type = dockyard
+					level = 7
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			285 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			429 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			464 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			284 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			 
+		}
+	}
+
+	focus = {
 		id = uk_colonial_focus 
-		prerequisite = { focus = ENG_dominions }
+		prerequisite = { focus = ENG_dominions focus = ENG_morblize_realm focus = ENG_friendship_fleet }
 		icon = GFX_focus_research2
 		x = 1
 		y = 1
 		relative_position_id = ENG_dominions
-		cost = 5
+		cost = 10
 
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
@@ -2624,66 +2910,11 @@ focus_tree = {
 		}
 	}
 	
-	focus = {
-		id = ENG_friendship_fleet
-		prerequisite = { focus = ENG_dominions }
-		icon = GFX_focus_generic_sway_navy
-		x = -1
-		y = 1
-		relative_position_id = ENG_dominions
-		cost = 10
-
-		available_if_capitulated = yes
-		search_filters = {FOCUS_FILTER_RESEARCH}
-		completion_reward = {
-			681 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = dockyard
-					level = 4
-					instant_build = yes
-				}
-			}
-			285 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = dockyard
-					level = 4
-					instant_build = yes
-				}
-			}
-			429 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = dockyard
-					level = 4
-					instant_build = yes
-				}
-			}
-			464 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = dockyard
-					level = 4
-					instant_build = yes
-				}
-			}
-			284 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = dockyard
-					level = 4
-					instant_build = yes
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			 
-		}
-	}
+	
 
 	focus = {
 		id = ENG_imperial_conference
-		prerequisite = { focus = ENG_dominions }
+		prerequisite = { focus = ENG_dominions focus = ENG_friendship_fleet focus = ENG_morblize_realm }
 
 		available = {
 			
@@ -2693,8 +2924,8 @@ focus_tree = {
 
 		icon = GFX_goal_generic_national_unity
 
-		x = 0
-		y = 2
+		x = -1
+		y = 1
 		relative_position_id = ENG_dominions
 		cost = 5
 		ai_will_do = {
@@ -3595,10 +3826,10 @@ focus_tree = {
 		
 		cost = 1
 
-		
-
 		completion_reward = {
-			add_ideas = ENG_imperial_conscription_idea
+			custom_effect_tooltip = ENG_army_dynamic_modifier_tt
+            add_to_variable = { ENG_non_core_manpower = 0.08 tooltip = non_core_manpower_tt }
+			# add_ideas = ENG_imperial_conscription_idea
 		}
 	}
 

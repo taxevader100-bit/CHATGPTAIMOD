@@ -124,8 +124,10 @@ add_breakthrough_progress = {
 set_variable = { var = eng_gateway_to_europe_influence value = 0 }
 
 add_dynamic_modifier = { modifier = ENG_army_dynamic_modifier }
-add_dynamic_modifier = { modifier = ENG_budget_strain_dynamic_modifier }
-
+# add_dynamic_modifier = { modifier = ENG_budget_strain_dynamic_modifier }
+add_dynamic_modifier = {
+	modifier = ENG_british_austerity_dynamic
+}
 
 set_variable = { ENG_motorized_attack_factor = 0 }
 set_variable = { ENG_mechanized_attack_factor = 0 }
@@ -137,7 +139,15 @@ set_variable = { ENG_conscription_factor = 0 }
 
 
 # set_variable = { ENG_budgetary_strain = 0 }
-
+set_variable = { ENG_stability_factor = 0 }
+set_variable = { ENG_political_power_factor = 0 }
+set_variable = { ENG_war_support_factor = 0 }
+set_variable = { ENG_production_speed_arms_factory_factor = 0 }
+set_variable = { ENG_production_speed_dockyard_factor = 0 }
+set_variable = { ENG_consumer_goods_factor = 0 }
+set_variable = { ENG_production_lack_of_resource_penalty_factor = 0 }
+set_variable = { ENG_line_change_production_efficiency_factor = 0 }
+set_variable = { ENG_global_building_slots_factor = 0 }
 
 add_ideas = {
 	stiff_upper_lip
@@ -236,105 +246,7 @@ create_equipment_variant = {
 	mark_older_equipment_obsolete = yes
 }
 
-# create_equipment_variant = {
-# 		name = "Matilda MK. I"
-# 		type = heavy_tank_chassis_1
-# 		design_team = mio:ENG_vauxhall_organization
-# 		parent_version = 0
-# 		show_position = no
-# 		modules = {
-# 			main_armament_slot = tank_close_support_gun
-# 			turret_type_slot = tank_heavy_two_man_tank_turret
-# 			suspension_type_slot = tank_bogie_suspension
-# 			armor_type_slot = tank_welded_armor
-# 			engine_type_slot = tank_gasoline_engine
-# 			special_type_slot_1 = smoke_launchers
-# 			special_type_slot_2 = additional_machine_guns
-# 			special_type_slot_3 = extra_ammo_storage
-# 		}
-# 		upgrades = {
-# 			tank_nsb_armor_upgrade = 0
-# 			tank_nsb_engine_upgrade = 8
-# 		}
-# 		icon = "GFX_basic_heavy_tank_chassis_medium"
-# }
-# create_equipment_variant = {
-# 		name = "Vickers 6 ton A"
-# 		type = light_tank_chassis_1
-# 		parent_version = 0
-# 		design_team = mio:ENG_vauxhall_organization
-# 		modules = {
-# 			main_armament_slot = tank_auto_cannon
-# 			turret_type_slot = tank_light_one_man_tank_turret
-# 			suspension_type_slot = tank_bogie_suspension
-# 			armor_type_slot = tank_welded_armor
-# 			engine_type_slot = tank_gasoline_engine
-# 			special_type_slot_1 = smoke_launchers
-# 			special_type_slot_2 = additional_machine_guns
-# 			special_type_slot_3 = extra_ammo_storage
-# 		}
-# 		upgrades = {
-# 			tank_nsb_armor_upgrade = 0
-# 			tank_nsb_engine_upgrade = 0
-# 		}
-# 		icon = "GFX_ENG_light_BAB_camo"
-# 		# obsolete = yes #export only
-# }
-# create_equipment_variant = {
-# 	type = armored_car_equipment_1
-# 	design_team = mio:ENG_crossley_motors_organization
-# 	show_position = no
-# 	mark_older_equipment_obsolete = yes
-# }
-# create_equipment_variant = {
-# 		name = "Hawker Hurricane"
-# 		type = small_plane_cas_airframe_1
-# 		modules = {
-# 			fixed_main_weapon_slot = tank_buster_1
-# 			fixed_auxiliary_weapon_slot_1 = tank_buster_1
-# 			engine_type_slot = engine_2_1x
-# 			special_type_slot_1 = lmg_defense_turret
-# 			special_type_slot_2 = dive_brakes_small
-# 		}
-# 	}
-# 		create_equipment_variant = {
-# 		name = "Bristol Blenheim"
-# 		type = medium_plane_airframe_1
-# 		modules = {
-# 			fixed_main_weapon_slot = medium_bomb_bay
-# 			fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
-# 			engine_type_slot = engine_2_2x
-# 			special_type_slot_1 = lmg_defense_turret_2x
-# 			special_type_slot_2 = lmg_defense_turret_2x
-# 			special_type_slot_3 = empty
-# 			special_type_slot_4 = empty
-# 		}
-# 	}
-# 		create_equipment_variant = {
-# 		name = "Fairey Barracuda"
-# 		type = cv_small_plane_naval_bomber_airframe_1
-# 		modules = {
-# 			fixed_main_weapon_slot = torpedo_mounting
-# 			fixed_auxiliary_weapon_slot_1 = empty
-# 			engine_type_slot = engine_2_1x
-# 			special_type_slot_1 = lmg_defense_turret
-# 			special_type_slot_2 = empty
-# 		}
-# 	}
-# 	create_equipment_variant = {
-# 		name = "Hawker Hurricane"
-# 		type = small_plane_airframe_1
-# 		modules = {
-# 			fixed_main_weapon_slot = light_mg_4x
-# 			fixed_auxiliary_weapon_slot_1 = light_mg_4x
-# 			engine_type_slot = engine_2_1x
-# 			special_type_slot_1 = lmg_defense_turret
-# 		}
-# 	}
 
-# add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 variant_name = "Hawker Hurricane" amount = 670 } 
-# add_equipment_to_stockpile = { type = medium_plane_airframe_1 variant_name = "Bristol Blenheim" amount = 180 }
-# add_equipment_to_stockpile = { type = cv_small_plane_naval_bomber_airframe_1 variant_name = "Fairey Barracuda" amount = 138 }
 
 set_convoys = 1300
 
