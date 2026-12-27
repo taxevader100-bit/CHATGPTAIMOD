@@ -75,9 +75,9 @@ This mod is not vanilla. From `common/defines/gpt_defines.lua`:
 | Bulgaria | 12 | 7 |
 | Czechoslovakia / Slovakia | 11 | 12 (27 at most) |
 | Spain | 30 | 14 |
-| Australia (most focuses take half the usual time) | 20 | 22 |
+| Australia (most focuses take half the usual time; measured before some civilian factories became military on 27 December) | 20 | 22 |
 | Canada (19 on the London route) | 21 | 26 |
-| Croatia (about 14 and 17 while still in Istria) | 19 | 19 |
+| Croatia (measured before 15 economic focuses were removed on 27 December, now lower) | 19 | 19 |
 | Mongolia (whole tree, about eight years) | 17 | 16 |
 | Soviet Union | 34 | 72 |
 | Germany | 58 | 46 |
@@ -103,7 +103,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 | USA (209 focuses) | Done. Army, navy and air have no forks, at the owner's request. Do not add timed attack bonuses again |
 | Italy (190), Japan (199) | Done. Forks for army, navy, air, economy and strategy |
 | Britain (87) | The rework by skrubway. Appeasement or containment, tanks or infantry, and three answers for the Empire. Also changed the British ideas and history file, and the start units of Albania, Denmark, the Netherlands and Yugoslavia. The containment units are in `history/units/ENG_containment_*`. His decisions and modifiers are in `skrubway_autismo.txt` and `skrubway_autism_modifers.txt`. Balance not reviewed yet |
-| Croatia (127) | Done. Starts in Istria (852, all factories) and Zara (163), which return to Italy when Yugoslavia falls (`CRO_give_back_the_coast`). The economic tree can be finished there. Buildings, slots, ore and people then move home (`CRO_island_goes_home`), so any focus that builds in 852 must add its slots to `CRO_island_slots`. No fleet and no naval focuses, although it now has a coast. Some ids still say `island` or `lindos`. Focus factories were cut by a quarter on 23 December at the owner's request |
+| Croatia (112) | Done. Starts in Istria (852, all factories) and Zara (163), which return to Italy when Yugoslavia falls (`CRO_give_back_the_coast`). The economic tree can be finished there. Buildings, slots, ore and people then move home (`CRO_island_goes_home`), so any focus that builds in 852 must add its slots to `CRO_island_slots`. No fleet and no naval focuses, although it now has a coast. Some ids still say `island`. Focus factories were cut by a quarter on 23 December at the owner's request. On 27 December deviouslittleman removed the 15 focuses of the exile economy (the Harbour Office to the Quarry, the Legion's Arsenal and Gardens and Trade) and their three decisions. The owner approved this: do not bring them back. While in exile the spirit A State without Citizens costs 5% consumer goods, also at the owner's request |
 | Canada (71) | Done. Medium or heavy tanks, volunteers or conscription, London or Washington. Factories were cut by a third on 22 December and raised by a quarter twice on 23 December, then cut by about 15%, all at the owner's request |
 | Australia (151) | By deviouslittleman. Called the Australasian Confederation. Owns New Zealand's land, so **`NZL` does not exist at the start**: do not give it land, units or wars. Each conscription focus unlocks the next law |
 | Brazil (81) | Starts as a USA colony, like Mexico and the Philippines. That level sends no factories to the USA and cannot be lowered |
