@@ -191,6 +191,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 - The focus Winter Offensive then gives the 120-day spirit `SOV_zhukov_counteroffensive` (+25% attack) instead of its usual one, and shows super event card 35.
 
 **Super events**
+- Card 30, D-Day. Shown by the landing check in `on_actions_GER_gpt.txt` when the Allies take a coastal state from the Axis, not by the focus Operation Overlord. Text and music from KaiserreduX (the Entente enters the war), film from the public domain newsreel "D-Day!" (1944).
 - Card 35, Winter Offensive after losing Moscow. It plays `sacred_war.wav`.
 - Card 36, Operation Uranus, with 30 seconds of Prokofiev's "The Battle on the Ice" (`battle_on_the_ice.wav`). Both films are cut from public domain Soviet documentaries.
 - Card 37, Operation Suvorov. Art, quote and music from TNO Requiem.

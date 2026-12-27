@@ -1,42 +1,80 @@
 on_actions = {
-	on_monthly_GER = {
+	# D-Day: the Allies take a coastal state between southern France and East Prussia from the Axis.
+	# Germany gets a mission to throw them out: success rewards Germany and punishes the Allies.
+	# ROOT = new controller, FROM = old controller, FROM.FROM = state
+	on_state_control_changed = {
 		effect = {
-			#### Check for DDay. If a DDay occurs, Axis gets a mission to defeat the DDay within 1 year; if they defeat it, Axis gets some buffs and Allies lose stability/war support because of the failed DDay. Germany's Totaler Krieg event also gets triggered upon DDay, if it has not already been triggered. The idea is that this gives Allies realistic incentives for DDay; they shouldn't want to launch one until they are sure that they will succeed, because in reality a failed DDay would have been a disaster and would have resulted in large amounts of lost/captured equipment (like Dunkirk) and would have been a PR disaster for the Democracies that relied on popular support for continuing the war. ####
 			if = {
 				limit = {
 					NOT = { has_global_flag = GDU_dday_started }
 					date > 1941.1.1
-
-					#For states look in on startup
-					any_of_scopes = {
-						array = global.dday_state_array
-
-						is_controlled_by_allied_country = yes
-					}
-				}
-
-						
-					set_global_flag = GDU_dday_started
-					GER = {
-						activate_mission = GER_defeat_dday
-						annex_country = { target = EFR transfer_troops = no }
-					}
-					ITA = { transfer_state = 32 transfer_state = 21 transfer_state = 460 
-					transfer_state = 513 transfer_state = 459 transfer_state = 514 }
-					# }
-					# ITA = {
-					# 	set_country_flag = case_anton
-					# }
-					news_event = { days = 0 id = news.809 }
-					if = {
-						limit = {
-							NOT = { has_global_flag = total_war }
+					# Same states as the mission GER_defeat_dday
+					FROM.FROM = {
+						OR = {
+							state = 735
+							state = 21
+							state = 18
+							state = 31
+							state = 19
+							state = 23
+							state = 30
+							state = 14
+							state = 15
+							state = 785
+							state = 29
+							state = 6
+							state = 7
+							state = 36
+							state = 56
+							state = 59
+							state = 58
+							state = 99
+							state = 61
+							state = 62
+							state = 63
+							state = 85
+							state = 763
 						}
-						# GER = { country_event = { id = pfu.21 } }
-						news_event = { days = 3 id = news.808 }
 					}
-				
+					is_in_faction_with_allies = yes
+					NOT = { original_tag = SOV }
+					has_war_with = GER
+					FROM = { is_in_faction_with_allies = no }
+					# While the Allies still hold Paris, France has not fallen and this is no landing
+					16 = { is_controlled_by_allied_country = no }
+				}
+				set_global_flag = GDU_dday_started
+				if = {
+					limit = { NOT = { has_global_flag = GDU_dday_defeated } }
+					GER = { activate_mission = GER_defeat_dday }
+				}
+				# Case Anton: Italy and Germany occupy what Vichy still controls
+				if = {
+					limit = { country_exists = EFR }
+					if = {
+						limit = { ITA = { exists = yes is_in_faction_with = GER } }
+						if = { limit = { EFR = { controls_state = 32 } } ITA = { transfer_state = 32 } }
+						if = { limit = { EFR = { controls_state = 21 } } ITA = { transfer_state = 21 } }
+						if = { limit = { EFR = { controls_state = 460 } } ITA = { transfer_state = 460 } }
+						if = { limit = { EFR = { controls_state = 513 } } ITA = { transfer_state = 513 } }
+						if = { limit = { EFR = { controls_state = 459 } } ITA = { transfer_state = 459 } }
+						if = { limit = { EFR = { controls_state = 514 } } ITA = { transfer_state = 514 } }
+					}
+					GER = { annex_country = { target = EFR transfer_troops = no } }
+				}
+				set_temp_variable = { tz_gdu_super_card = 30 }
+				tz_gdu_super_announce = yes
+				news_event = { id = news.809 }
+				if = {
+					limit = { NOT = { has_global_flag = total_war } }
+					news_event = { days = 3 id = news.808 }
+				}
 			}
+		}
+	}
+
+	on_monthly_GER = {
+		effect = {
 			# If the date is past march 1st 1943, Germany declares Total war
 			if = { limit = { date > 1943.3.1 } 
 				if = {
