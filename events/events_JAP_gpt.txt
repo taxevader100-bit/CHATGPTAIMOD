@@ -2836,16 +2836,6 @@ country_event = {
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
-		every_possible_country = {
-			limit = {
-				has_character = MEN_jodbajab
-			}
-			set_nationality = {
-			    target_country = ROOT
-			    character = MEN_jodbajab
-			}
-		}
-
 		set_country_flag = MON_jodbajab_arrived_in_the_country_flag
 
 	}
@@ -2950,29 +2940,6 @@ country_event = {
 			}
 			add_country_leader_role = {
 				character = MAN_jonjurjab
-				promote_leader = yes
-				country_leader = {
-					ideology = emperor_fascism
-					expire = "1952.1.1.1"
-					traits = { spirit_of_genghis } 
-				}
-			}
-		}
-		ELSE_IF = {
-			limit = {
-				has_country_flag = MON_jodbajab_arrived_in_the_country_flag
-			}
-			add_country_leader_role = {
-				character = MEN_jodbajab
-				promote_leader = yes
-				country_leader = {
-					ideology = japan_militarism_ideology
-					expire = "1952.1.1.1"
-					traits = { spirit_of_genghis } 
-				}
-			}
-			add_country_leader_role = {
-				character = MEN_jodbajab
 				promote_leader = yes
 				country_leader = {
 					ideology = emperor_fascism
@@ -3094,39 +3061,6 @@ country_event = {
 
 			    	PREV = {  # Original country
 			            # removed dead scope (MEN_jodbajab)
-		        	}
-		        	IF = {
-		        		limit = {
-		        			PREV.PREV = {
-		        				NOT = {
-		        					has_country_leader = {
-		        						ruling_only = yes
-		        						character = MEN_jodbajab
-		        					}
-		        				}
-		        				has_civil_war = yes
-		        			}
-		        		}
-		        		PREV.PREV = {
-		        			add_country_leader_role = {
-		        				character = MEN_jodbajab
-		        				promote_leader = yes
-		        				country_leader = {
-		        					ideology = japan_militarism_ideology
-		        					expire = "1952.1.1.1"
-		        					traits = { spirit_of_genghis } 
-		        				}
-		        			}
-		        			add_country_leader_role = {
-		        				character = MEN_jodbajab
-		        				promote_leader = yes
-		        				country_leader = {
-		        					ideology = emperor_fascism
-		        					expire = "1952.1.1.1"
-		        					traits = { spirit_of_genghis } 
-		        				}
-		        			}
-		        		}
 		        	}
 
 		        	PREV.PREV = {
