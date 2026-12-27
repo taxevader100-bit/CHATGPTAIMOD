@@ -1299,10 +1299,6 @@ tz_gdu_super_show_next = {
 			limit = { check_variable = { tz_gdu_super_current = 36 } }
 			country_event = tz_gdu_super_audio.12 # The Battle on the Ice
 		}
-		else_if = {
-			limit = { check_variable = { tz_gdu_super_current > 12 } check_variable = { tz_gdu_super_current < 23 } }
-			country_event = tz_gdu_super_audio.13
-		}
 	}
 	else = { clear_variable = tz_gdu_super_current }
 }
