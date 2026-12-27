@@ -18,7 +18,7 @@ focus_tree = {
 		}
 	}
 	default = no
-	
+	shared_focus = ALLIED_cum
 	
 	######### this is where the fun begins ###########
 
@@ -356,7 +356,6 @@ focus_tree = {
 
 		completion_reward = {
 			add_ideas = ENG_hobart_funny_asf
-			custom_effect_tooltip = generic_skip_one_line_tt
 			 
 		}
 	}
@@ -513,7 +512,6 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_ideas = ENG_mechanized_royal_marines_idea
-			custom_effect_tooltip = generic_skip_one_line_tt
 			 
 		}
 	}
@@ -558,34 +556,7 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = ENG_long_range_desert
-
-		prerequisite = { focus = ENG_tommy_atkins_supremacy }
-
-		icon = GFX_focus_PER_desert_training
-
-		x = 1
-		y = 1
-		relative_position_id = ENG_tommy_atkins_supremacy
-
-		cost = 5
-
-		ai_will_do = {
-			factor = 1
-		}	
-
-		available = {
-			
-		}
-
-		available_if_capitulated = no
-
-		completion_reward = {
-			custom_effect_tooltip = ENG_army_dynamic_modifier_tt
-			add_to_variable = { ENG_heat_attrition_factor = -0.1 tooltip = heat_attrition_factor_tt }
-		}
-	}
+	
 
 	# focus = {
 	# 	id = ENG_yeomanry
@@ -659,8 +630,59 @@ focus_tree = {
 	}
 
 	focus = {
+		id = ENG_great_war
+		icon = GFX_focus_generic_soldier_salute
+		##overlay = GFX_focus_fast_overlay_generic_clock
+		prerequisite = {  focus = ENG_tommy_atkins_supremacy }
+		relative_position_id = ENG_tommy_atkins_supremacy
+		x = 1
+		y = 1
+		
+		cost = 5
+
+		completion_reward = {
+			add_tech_bonus = {
+				bonus = 1.15
+				uses = 3
+				category = artillery
+			}
+			# custom_effect_tooltip = generic_skip_one_line_tt
+			# add_tech_bonus = {
+			# 	name = UK_secret_focus
+			# 	bonus = 1.15
+			# 	uses = 2
+			# 	category = rocketry
+			# }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+					limit = {
+						NOT = {
+							is_special_project_completed = sp:sp_land_super_heavy_howitzer
+						}
+					}
+					sp:sp_land_super_heavy_howitzer = {
+						add_project_progress_ratio = 0.75
+					}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			set_technology = { railway_gun = 1 }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+					limit = {
+						NOT = {
+							is_special_project_completed = sp:sp_land_super_heavy_railway_gun
+						}
+					}
+					sp:sp_land_super_heavy_railway_gun = {
+						add_project_progress_ratio = 0.75
+					}
+			}
+		}
+	}
+
+	focus = {
 		id = ENG_special_air_service
-		prerequisite = { focus = ENG_avre focus = ENG_forward_officers focus = ENG_mechanized_royal_marines focus = ENG_long_range_desert }
+		prerequisite = { focus = ENG_avre focus = ENG_forward_officers focus = ENG_mechanized_royal_marines focus = ENG_great_war }
 		##overlay = GFX_focus_fast_overlay_generic_clock
 		available = { 
 			
@@ -695,6 +717,34 @@ focus_tree = {
 			# show_ideas_tooltip = ENG_david_stirling
 		}
 	}
+
+	# focus = {
+	# 	id = ENG_long_range_desert
+
+	# 	prerequisite = { focus = ENG_special_air_service }
+
+	# 	icon = GFX_focus_PER_desert_training
+
+	# 	x = 1
+	# 	y = 1
+	# 	relative_position_id = ENG_special_air_service
+
+	# 	cost = 5
+
+	# 	ai_will_do = {
+	# 		factor = 1
+	# 	}	
+
+	# 	available = {
+			
+	# 	}
+
+	# 	available_if_capitulated = no
+
+	# 	completion_reward = {
+			
+	# 	}
+	# }
 
 	# focus = {
 	# 	id = ENG_sarawakrangers_focus 
@@ -793,7 +843,7 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = {
 				name = fighter_command_focus
-				bonus = 1.5
+				bonus = 1.15
 				uses = 1
 				category = light_fighter
 				category = cat_heavy_fighter
@@ -1194,6 +1244,15 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
+			123 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus = {
 				name = dd_bonus
 				bonus = 1.0
@@ -1295,12 +1354,23 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
+			125 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_doctrine_cost_reduction = {
 				name = uk_waves_focus
 				cost_reduction = 0.5
 				uses = 3
 				category = naval_doctrine
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			navy_experience = 50
 		}
 	}
 	focus = {
@@ -1320,6 +1390,14 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
+			130 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
 			navy_experience = 25
 			add_tech_bonus = {
 				name = uk_carrier_focus
@@ -1347,6 +1425,14 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
+			130 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
 			navy_experience = 25
 			add_tech_bonus = {
 				name = uk_battleship_focus
@@ -3192,9 +3278,9 @@ focus_tree = {
 				# 	instant_build = yes
 				# }	
 				custom_effect_tooltip = generic_skip_one_line_tt
-				# add_state_modifier = {
-				# 	modifier = { ENG_da_rock }
-				# }
+				add_dynamic_modifier = {
+					modifier = ENG_fortified_position
+				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			 
@@ -3258,9 +3344,9 @@ focus_tree = {
 				# 	level = 1
 				# 	instant_build = yes
 				# }
-				# add_dynamic_modifier = {
-				# 	modifier = ENG_da_rock
-				# }
+				add_dynamic_modifier = {
+					modifier = ENG_fortified_position
+				}
 				
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -3320,11 +3406,11 @@ focus_tree = {
 				# 	level = 1
 				# 	instant_build = yes
 				# }
-				# add_dynamic_modifier = {
-				# 	modifier = ENG_da_rock
-				# }
+				add_dynamic_modifier = {
+					modifier = ENG_fortified_position
+				}
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
+			
 			 
 		}
 	}
@@ -3541,7 +3627,6 @@ focus_tree = {
 					modifier = ENG_fortified_position
 				}
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
 			 
 		}
 	}
