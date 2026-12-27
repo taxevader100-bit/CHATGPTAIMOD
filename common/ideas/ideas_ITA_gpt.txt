@@ -71,7 +71,7 @@ ideas = {
 				light_tank_chassis = {
 					instant = yes
 					build_cost_ic = -0.05
-					reliability = 0.05
+					reliability = 0.04
 				}
 			}
 		}
@@ -135,8 +135,8 @@ ideas = {
 			equipment_bonus = { # WARNING!! Any changes here need to be applied in the Dynamic Modifier custom tooltip. Thanks for your attention.
 				armor = {
 					instant = yes
-					defense = 0.05
-					breakthrough = 0.05
+					defense = 0.04
+					breakthrough = 0.04
 				}
 			}
 		}
@@ -291,7 +291,7 @@ ideas = {
 				screen_ship = {
 					instant = yes
 					build_cost_ic = -0.1
-					naval_speed = 0.05
+					naval_speed = 0.04
 				}
 			}
 		}
@@ -314,7 +314,7 @@ ideas = {
 				capital_ship = {
 					instant = yes
 					build_cost_ic = -0.10
-					armor_value = 0.10
+					armor_value = 0.08
 				}
 			}
 		}
@@ -465,7 +465,7 @@ ideas = {
 				ship_hull_super_heavy_1 = {
 					instant = yes
 					build_cost_ic = -0.15
-					armor_value = 0.1
+					armor_value = 0.08
 				}
 			}
 		}
@@ -541,8 +541,8 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_pindus_idea
 			modifier = {
-				winter_attrition_factor = -0.10
-				army_core_defence_factor = 0.05
+				winter_attrition_factor = -0.08
+				army_core_defence_factor = 0.04
 			}
 		}
 		ITA_saga_savoia_idea = {
@@ -551,8 +551,8 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_savoia_idea
 			modifier = {
-				army_speed_factor = 0.05
-				recon_factor = 0.05
+				army_speed_factor = 0.04
+				recon_factor = 0.04
 			}
 		}
 		ITA_saga_alexandria_idea = {
@@ -561,8 +561,8 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_alexandria_idea
 			modifier = {
-				special_forces_attack_factor = 0.05
-				navy_submarine_attack_factor = 0.05
+				special_forces_attack_factor = 0.04
+				navy_submarine_attack_factor = 0.04
 			}
 		}
 		ITA_saga_taranto_idea = {
@@ -571,8 +571,8 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_taranto_idea
 			modifier = {
-				navy_anti_air_attack_factor = 0.10
-				naval_defense_factor = 0.05
+				navy_anti_air_attack_factor = 0.08
+				naval_defense_factor = 0.04
 			}
 		}
 		ITA_saga_giarabub_idea = {
@@ -581,8 +581,8 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_giarabub_idea
 			modifier = {
-				heat_attrition_factor = -0.10
-				army_defence_factor = 0.05
+				heat_attrition_factor = -0.08
+				army_defence_factor = 0.04
 			}
 		}
 		ITA_saga_gobi_idea = {
@@ -591,7 +591,7 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_gobi_idea
 			modifier = {
-				army_org_factor = 0.05
+				army_org_factor = 0.04
 			}
 		}
 		ITA_saga_alamein_idea = {
@@ -600,8 +600,8 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_alamein_idea
 			modifier = {
-				army_attack_factor = 0.05
-				army_core_defence_factor = 0.05
+				army_attack_factor = 0.04
+				army_core_defence_factor = 0.04
 			}
 		}
 		ITA_saga_malta_idea = {
@@ -610,7 +610,7 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_malta_idea
 			modifier = {
-				amphibious_invasion = 0.10
+				amphibious_invasion = 0.08
 				invasion_preparation = -0.10
 				naval_invasion_capacity = 5
 			}
@@ -621,8 +621,8 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_august_idea
 			modifier = {
-				navy_screen_attack_factor = 0.05
-				naval_strike_attack_factor = 0.05
+				navy_screen_attack_factor = 0.04
+				naval_strike_attack_factor = 0.04
 			}
 		}
 		ITA_saga_clausum_idea = {
@@ -631,7 +631,7 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_clausum_idea
 			modifier = {
-				naval_coordination = 0.10
+				naval_coordination = 0.08
 				supply_consumption_factor = -0.05
 			}
 		}
@@ -641,8 +641,8 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_armir_idea
 			modifier = {
-				winter_attrition_factor = -0.10
-				max_planning_factor = 0.05
+				winter_attrition_factor = -0.08
+				max_planning_factor = 0.04
 			}
 		}
 		ITA_saga_sergeant_idea = {
@@ -651,7 +651,7 @@ ideas = {
 			removal_cost = -1
 			picture = saga_ITA_saga_sergeant_idea
 			modifier = {
-				army_org_factor = 0.05
+				army_org_factor = 0.04
 				experience_loss_factor = -0.05
 			}
 		}
@@ -686,6 +686,30 @@ ideas = {
 			
 			modifier = {
 				stability_factor = 0.10				
+			}
+		}
+		# Italy starts with this. Cancelled once Italy or an ally holds Suez (446) and Alexandria (447).
+		ITA_egypt_supply_shortage = {
+
+			picture = generic_fortify_the_borders
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				446 = { is_controlled_by_ROOT_or_ally = yes }
+				447 = { is_controlled_by_ROOT_or_ally = yes }
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				supply_consumption_factor = 0.15
 			}
 		}
 		ITA_libya_stands = {
@@ -739,12 +763,12 @@ ideas = {
 				medium_tank_chassis = {
 					instant = yes
 					build_cost_ic = -0.05
-					reliability = 0.05
+					reliability = 0.04
 				}
 				light_tank_chassis = {
 					instant = yes
 					build_cost_ic = -0.05
-					reliability = 0.05
+					reliability = 0.04
 				}				
 			}
 		}
@@ -2438,7 +2462,7 @@ ideas = {
 				conscription_factor = 0.10
 				command_power_gain_mult = 0.05
 				drift_defence_factor = 0.10
-				army_org_factor = 0.05
+				army_org_factor = 0.04
 			}
 		}
 
@@ -2451,9 +2475,9 @@ ideas = {
 				conscription_factor = 0.10
 				command_power_gain_mult = 0.05
 				drift_defence_factor = 0.10
-				army_org_factor = 0.05
-				army_core_defence_factor = 0.05
-				army_core_attack_factor = 0.05
+				army_org_factor = 0.04
+				army_core_defence_factor = 0.04
+				army_core_attack_factor = 0.04
 				offensive_war_stability_factor = 0.10
 			}
 		}
@@ -2475,7 +2499,7 @@ ideas = {
 			modifier = {
 				conscription_factor = 0.05
 				drift_defence_factor = 0.05
-				army_org_factor = 0.05
+				army_org_factor = 0.04
 				offensive_war_stability_factor = 0.25
 			}
 		}
