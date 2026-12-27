@@ -21,88 +21,88 @@ country_event = {
 
 # Burma road yunnan
 
-# Chamberlain Resigns
-country_event = {
-	id = britain.9
-	title = britain.9.t
-	desc = britain.9.d
-	picture = GFX_report_event_chamberlain
+# # Chamberlain Resigns
+# country_event = {
+# 	id = britain.9
+# 	title = britain.9.t
+# 	desc = britain.9.d
+# 	picture = GFX_report_event_chamberlain
 
-	fire_only_once = yes
+# 	fire_only_once = yes
 
-	trigger = {
-		tag = ENG
-		OR = {
-			has_global_flag = poland_has_fallen
-			POL = { has_capitulated = yes }
-		}
-		OR = {
-			has_global_flag = fall_of_france
-			FRA = { surrender_progress > 0.1 }
-			HOL = { surrender_progress > 0.1 }
-			BEL = { surrender_progress > 0.1 }
-			DEN = { surrender_progress > 0.1 }
-			NOR = { surrender_progress > 0.1 }
-			AND = {
-				110 = { is_controlled_by = GER }
-				NOT = { is_in_faction_with = GER }
-			}
-		}
-		NOT = { has_country_flag = chamberlain_died }
-		has_country_leader = {
-			name = "Neville Chamberlain"
-			ruling_only = yes
-		}
-	}
+# 	trigger = {
+# 		tag = ENG
+# 		OR = {
+# 			has_global_flag = poland_has_fallen
+# 			POL = { has_capitulated = yes }
+# 		}
+# 		OR = {
+# 			has_global_flag = fall_of_france
+# 			FRA = { surrender_progress > 0.1 }
+# 			HOL = { surrender_progress > 0.1 }
+# 			BEL = { surrender_progress > 0.1 }
+# 			DEN = { surrender_progress > 0.1 }
+# 			NOR = { surrender_progress > 0.1 }
+# 			AND = {
+# 				110 = { is_controlled_by = GER }
+# 				NOT = { is_in_faction_with = GER }
+# 			}
+# 		}
+# 		NOT = { has_country_flag = chamberlain_died }
+# 		has_country_leader = {
+# 			name = "Neville Chamberlain"
+# 			ruling_only = yes
+# 		}
+# 	}
 
-	mean_time_to_happen = {
-		days = 1
-	}
+# 	mean_time_to_happen = {
+# 		days = 1
+# 	}
 
-	immediate = { set_country_flag = chamberlain_resigned }
+# 	immediate = { set_country_flag = chamberlain_resigned }
 	
-	option = {
-		name = britain.9.a
+# 	option = {
+# 		name = britain.9.a
 		
-	trigger = {
-		tag = ENG
-		OR = {
-			has_global_flag = poland_has_fallen
-			POL = { has_capitulated = yes }
-		}
-		OR = {
-			has_global_flag = fall_of_france
-			FRA = { surrender_progress > 0.1 }
-			HOL = { surrender_progress > 0.1 }
-			BEL = { surrender_progress > 0.1 }
-			DEN = { surrender_progress > 0.1 }
-			NOR = { surrender_progress > 0.1 }
-			AND = {
-				110 = { is_controlled_by = GER }
-				NOT = { is_in_faction_with = GER }
-			}
-		}
-		NOT = { has_country_flag = chamberlain_died }
-		has_country_leader = {
-			name = "Neville Chamberlain"
-			ruling_only = yes
-		}
-	}
+# 	trigger = {
+# 		tag = ENG
+# 		OR = {
+# 			has_global_flag = poland_has_fallen
+# 			POL = { has_capitulated = yes }
+# 		}
+# 		OR = {
+# 			has_global_flag = fall_of_france
+# 			FRA = { surrender_progress > 0.1 }
+# 			HOL = { surrender_progress > 0.1 }
+# 			BEL = { surrender_progress > 0.1 }
+# 			DEN = { surrender_progress > 0.1 }
+# 			NOR = { surrender_progress > 0.1 }
+# 			AND = {
+# 				110 = { is_controlled_by = GER }
+# 				NOT = { is_in_faction_with = GER }
+# 			}
+# 		}
+# 		NOT = { has_country_flag = chamberlain_died }
+# 		has_country_leader = {
+# 			name = "Neville Chamberlain"
+# 			ruling_only = yes
+# 		}
+# 	}
 		
-		create_country_leader = {
-			name = "Winston Churchill"
-			desc = "POLITICS_WINSTON_CHURCHILL_DESC"
-			picture = "GFX_tz_santa_eng_britain_winston_churchill"
-			expire = "1965.1.1"
-			ideology = conservatism
-			traits = {
-				british_bulldog
-			}
-		}
-		add_stability = 0.1
-		add_war_support = 0.1
-	}
-}
+# 		create_country_leader = {
+# 			name = "Winston Churchill"
+# 			desc = "POLITICS_WINSTON_CHURCHILL_DESC"
+# 			picture = "GFX_tz_santa_eng_britain_winston_churchill"
+# 			expire = "1965.1.1"
+# 			ideology = conservatism
+# 			traits = {
+# 				british_bulldog
+# 			}
+# 		}
+# 		add_stability = 0.1
+# 		add_war_support = 0.1
+# 	}
+# }
 
 # France wants to join allies
 country_event = {
@@ -195,33 +195,33 @@ country_event = {
 	}
 }
 
-# Stanley Baldwin Resigns
-country_event = {
-    id = britain.22
-    title = britain.22.t
-    desc = britain.22.d
-    picture = GFX_report_event_royal_parade
+# # Stanley Baldwin Resigns
+# country_event = {
+#     id = britain.22
+#     title = britain.22.t
+#     desc = britain.22.d
+#     picture = GFX_report_event_royal_parade
  
-    fire_only_once = yes
+#     fire_only_once = yes
  
-   is_triggered_only = yes
+#    is_triggered_only = yes
 
-    option = {
-        name = britain.22.a
-        retire_country_leader = yes
-        create_country_leader = {
-        	name = "Neville Chamberlain"
-        	desc = "POLITICS_NEVILLE_CHAMBERLAIN_DESC"
-        	picture = "GFX_tz_santa_eng_britain_neville_chamberlain"
-        	expire = "1965.1.1"
-        	ideology = conservatism
-        	traits = {
-        		chamberlain_appeaser rearmer
-        	}
-        }
-        set_country_flag = baldwin_resigned
-      }
-}
+#     option = {
+#         name = britain.22.a
+#         retire_country_leader = yes
+#         create_country_leader = {
+#         	name = "Neville Chamberlain"
+#         	desc = "POLITICS_NEVILLE_CHAMBERLAIN_DESC"
+#         	picture = "GFX_tz_santa_eng_britain_neville_chamberlain"
+#         	expire = "1965.1.1"
+#         	ideology = conservatism
+#         	traits = {
+#         		chamberlain_appeaser rearmer
+#         	}
+#         }
+#         set_country_flag = baldwin_resigned
+#       }
+# }
 
 # Shadow Scheme Factories
 country_event = {
