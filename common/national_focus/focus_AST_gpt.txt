@@ -493,6 +493,7 @@ focus_tree = {
 	
 		completion_reward = {
 			add_research_slot = 1
+			if = { limit = { has_idea = AST_tz_great_depression_3 } remove_ideas = AST_tz_great_depression_3 }
 		}
 
 		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_RESEARCH }
@@ -3333,14 +3334,14 @@ focus_tree = {
 					is_core_of = AST
 					is_fully_controlled_by = AST
 					free_building_slots = {
-						building = industrial_complex
+						building = arms_factory
 						size > 1
 						include_locked = yes
 					}
 				}
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-					type = industrial_complex
+					type = arms_factory
 					level = 1
 					instant_build = yes
 				}	
@@ -3349,11 +3350,12 @@ focus_tree = {
 			# --- specialisation/buff pass ---
 			AST_add_or_modify_forging_australias_future = yes
 			add_to_variable = { AST_forging_australias_future_spirit_political_power_gain = 0.1 tooltip = political_power_gain_tt }
+			add_to_variable = { AST_forging_australias_future_spirit_production_speed_industrial_complex_factor = -0.10 tooltip = production_speed_industrial_complex_factor_tt }
 			random_owned_controlled_state = {
 				limit = { is_core_of = ROOT is_fully_controlled_by = ROOT }
 				prioritize = { 285 }
 				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 			random_owned_controlled_state = {
 				limit = { is_core_of = ROOT is_fully_controlled_by = ROOT }
@@ -3403,11 +3405,13 @@ focus_tree = {
 			# --- specialisation/buff pass ---
 			AST_add_or_modify_forging_australias_future = yes
 			add_to_variable = { AST_forging_australias_future_spirit_research_speed_factor = 0.02 tooltip = research_speed_factor_tt }
+			add_to_variable = { AST_forging_australias_future_spirit_production_speed_industrial_complex_factor = 0.10 tooltip = production_speed_industrial_complex_factor_tt }
+			add_to_variable = { AST_forging_australias_future_spirit_production_speed_arms_factory_factor = -0.10 tooltip = production_speed_arms_factory_factor_tt }
 			random_owned_controlled_state = {
 				limit = { is_core_of = ROOT is_fully_controlled_by = ROOT }
 				prioritize = { 285 517 }
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 		}
 
@@ -3450,7 +3454,7 @@ focus_tree = {
 				limit = { is_core_of = ROOT is_fully_controlled_by = ROOT }
 				prioritize = { 519 285 }
 				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 		}
 
@@ -3468,7 +3472,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			AST_jack_lang = { is_hired_as_advisor = yes }
@@ -3481,9 +3485,8 @@ focus_tree = {
 	
 		completion_reward = {
 			AST_add_or_modify_forging_australias_future = yes
-			add_to_variable = { AST_forging_australias_future_spirit_consumer_goods_factor = -0.025 tooltip = consumer_goods_expected_value_tt }
 			add_to_variable = { AST_forging_australias_future_spirit_stability_factor = 0.05 tooltip = stability_factor_tt }
-			add_to_variable = { AST_forging_australias_future_spirit_production_speed_buildings_factor = 0.05 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { AST_forging_australias_future_spirit_production_speed_arms_factory_factor = 0.10 tooltip = production_speed_arms_factory_factor_tt }
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 			random_owned_controlled_state = {
@@ -3492,14 +3495,14 @@ focus_tree = {
 					is_core_of = AST
 					is_fully_controlled_by = AST
 					free_building_slots = {
-						building = industrial_complex
+						building = arms_factory
 						size > 1
 						include_locked = yes
 					}
 				}
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-					type = industrial_complex
+					type = arms_factory
 					level = 1
 					instant_build = yes
 				}	
@@ -3587,7 +3590,7 @@ focus_tree = {
 		x = 0
 		y = 1
 	
-		cost = 5
+		cost = 2.5
 
 		available = {
 			AST_jack_lang = { is_hired_as_advisor = yes }
@@ -3607,9 +3610,8 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			custom_effect_tooltip = AST_forging_australias_future_spirit_tt
-			add_to_variable = { AST_forging_australias_future_spirit_consumer_goods_factor = -0.025 tooltip = consumer_goods_expected_value_tt }
 			add_to_variable = { AST_forging_australias_future_spirit_stability_factor = 0.05 tooltip = stability_factor_tt }
-			add_to_variable = { AST_forging_australias_future_spirit_production_speed_buildings_factor = 0.05 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { AST_forging_australias_future_spirit_production_speed_arms_factory_factor = 0.10 tooltip = production_speed_arms_factory_factor_tt }
 			add_to_variable = { AST_forging_australias_future_spirit_political_power_gain = 0.05 tooltip = political_power_gain_tt }
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -3619,14 +3621,14 @@ focus_tree = {
 					is_core_of = AST
 					is_fully_controlled_by = AST
 					free_building_slots = {
-						building = industrial_complex
+						building = arms_factory
 						size > 1
 						include_locked = yes
 					}
 				}
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-					type = industrial_complex
+					type = arms_factory
 					level = 1
 					instant_build = yes
 				}	
@@ -3911,7 +3913,14 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 2
 			}
 		
-			if = { limit = { has_idea = AST_tz_great_depression_2 } swap_ideas = { remove_idea = AST_tz_great_depression_2 add_idea = AST_tz_great_depression_3 } }
+			if = {
+				limit = { has_idea = AST_tz_great_depression_2 has_completed_focus = AST_department_of_munitions }
+				remove_ideas = AST_tz_great_depression_2
+			}
+			else_if = {
+				limit = { has_idea = AST_tz_great_depression_2 }
+				swap_ideas = { remove_idea = AST_tz_great_depression_2 add_idea = AST_tz_great_depression_3 }
+			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			# --- specialisation/buff pass ---
 			add_political_power = 50
@@ -4129,7 +4138,6 @@ focus = {
 		
 			if = { limit = { has_idea = AST_tz_great_depression_1 } remove_ideas = AST_tz_great_depression_1 }
 			if = { limit = { has_idea = AST_tz_great_depression_2 } remove_ideas = AST_tz_great_depression_2 }
-			if = { limit = { has_idea = AST_tz_great_depression_3 } remove_ideas = AST_tz_great_depression_3 }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			# --- specialisation/buff pass ---
 			add_political_power = 50
@@ -4169,6 +4177,7 @@ focus = {
 			# --- specialisation/buff pass ---
 			AST_add_or_modify_forging_australias_future = yes
 			add_to_variable = { AST_forging_australias_future_spirit_production_speed_buildings_factor = 0.05 tooltip = production_speed_buildings_factor_tt }
+			add_to_variable = { AST_forging_australias_future_spirit_consumer_goods_factor = -0.025 tooltip = consumer_goods_expected_value_tt }
 			random_owned_controlled_state = {
 				limit = { is_core_of = ROOT is_fully_controlled_by = ROOT }
 				prioritize = { 517 285 }
@@ -4202,7 +4211,7 @@ focus = {
 		completion_reward = {
 			AST_add_or_modify_forging_australias_future = yes
 
-			add_to_variable = { AST_forging_australias_future_spirit_consumer_goods_factor = 0.025 tooltip = consumer_goods_expected_value_tt }
+			add_to_variable = { AST_forging_australias_future_spirit_production_speed_industrial_complex_factor = 0.10 tooltip = production_speed_industrial_complex_factor_tt }
 			add_to_variable = { AST_forging_australias_future_spirit_overlord_trade_cost_factor = -0.15 tooltip = overlord_trade_cost_factor_tt }
 			add_to_variable = { 
 				AST_forging_australias_future_spirit_resource_trade_cost_bonus_per_factory = 1
@@ -4312,7 +4321,7 @@ focus = {
 				limit = { is_core_of = ROOT is_fully_controlled_by = ROOT }
 				prioritize = { 285 517 }
 				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 		}
 
@@ -6776,8 +6785,8 @@ focus = {
 
 		completion_reward = {
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_special_forces_out_of_supply_factor = -0.30 tooltip = special_forces_out_of_supply_factor_tt }
-			add_to_variable = { AST_independent_companies_special_forces_attack_factor = 0.10 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_out_of_supply_factor = -0.10 tooltip = special_forces_out_of_supply_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_attack_factor = 0.05 tooltip = special_forces_attack_factor_tt }
 			add_to_variable = { AST_independent_companies_special_forces_training_time_factor = -0.30 tooltip = special_forces_training_time_factor_tt }
 		}
 
@@ -6824,8 +6833,8 @@ focus = {
 		completion_reward = {
 			army_experience = 25
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_special_forces_out_of_supply_factor = -0.20 tooltip = special_forces_out_of_supply_factor_tt }
-			add_to_variable = { AST_independent_companies_special_forces_defence_factor = 0.10 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_out_of_supply_factor = -0.05 tooltip = special_forces_out_of_supply_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_defence_factor = 0.06 tooltip = special_forces_defence_factor_tt }
 		}
 
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -6849,8 +6858,8 @@ focus = {
 			set_technology = { AST_commando_tech = 1 popup = no }
 			custom_effect_tooltip = AST_commando_tech_tt
 			AST_add_or_modify_independent_companies_spirit = yes
-			add_to_variable = { AST_independent_companies_special_forces_defence_factor = 0.10 tooltip = special_forces_defence_factor_tt }
-			add_to_variable = { AST_independent_companies_special_forces_attack_factor = 0.10 tooltip = special_forces_attack_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_defence_factor = 0.06 tooltip = special_forces_defence_factor_tt }
+			add_to_variable = { AST_independent_companies_special_forces_attack_factor = 0.05 tooltip = special_forces_attack_factor_tt }
 			add_to_variable = { AST_independent_companies_army_infantry_defence_factor = 0.10 tooltip = army_infantry_defence_factor_tt }
 		}
 
