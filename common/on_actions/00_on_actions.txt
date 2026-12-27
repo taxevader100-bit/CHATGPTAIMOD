@@ -338,27 +338,6 @@ on_actions = {
 				declare_war_on = { target = RAJ type = annex_everything } 
 				declare_war_on = { target = AST type = annex_everything } 
 			}
-			# Italy joins Germany's war as soon as the Axis declares on Poland.
-			if = {
-				limit = {
-					OR = { original_tag = GER is_in_faction_with = GER }
-					ITA = { exists = yes is_in_faction_with = GER }
-				}
-				ITA = {
-					if = {
-						limit = { NOT = { has_war_with = POL } }
-						add_to_war = { targeted_alliance = GER enemy = POL hostility_reason = ally }
-					}
-					if = {
-						limit = { NOT = { has_war_with = ENG } GER = { has_war_with = ENG } }
-						add_to_war = { targeted_alliance = GER enemy = ENG hostility_reason = ally }
-					}
-					if = {
-						limit = { NOT = { has_war_with = FRA } GER = { has_war_with = FRA } }
-						add_to_war = { targeted_alliance = GER enemy = FRA hostility_reason = ally }
-					}
-				}
-			}
 			hidden_effect = { 
 				ENG = { add_ideas = phoney_war }
 				CAN = { add_ideas = phoney_war }
