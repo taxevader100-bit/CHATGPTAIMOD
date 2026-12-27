@@ -1,0 +1,11 @@
+# The Front has everything, or never will: the Soviets are gone, or 90 days have passed since the breakup.
+gpt_front_is_ready = {
+	OR = {
+		SOV = { has_completed_focus = SOV_invincible_and_legendary }
+		NOT = { country_exists = SOV }
+		has_global_flag = {
+			flag = sov_cap_lol
+			days > 89
+		}
+	}
+}

@@ -2,6 +2,8 @@
 
 Historical **multiplayer** mod for Hearts of Iron IV **1.20**. It should be fun, balanced, and still feel like WW2. Read sections 1 to 4 before changing anything. The rest is reference.
 
+Focus counts, defines and the Britain, Germany and Soviet notes were last checked against the files on 27 December 2026. The factory table in section 3 was not measured again.
+
 ## 1. How a change should go
 
 1. **Read the request literally.** Do what was asked, no more. If the owner asks for a small thing, do not add a system.
@@ -90,7 +92,7 @@ Outside references for army strength are HORST (`3516496049`), TFB (`2559317737`
 - Local mod: `Documents/Paradox Interactive/Hearts of Iron IV/mod/chatgptaiclubmod`. Copy only changed files, after checking that the owner has not edited them there.
 - The owner tests in the game. Map or history changes need a new campaign, and every player needs the same version.
 - Other people push too, sometimes straight to `main`. Fetch before every push and merge their work. Never force push. Merge large branches in a separate git worktree.
-- **UK rework** (by skrubway): merged on 22 December and then **reverted at the owner's request**. The repaired version is on GitHub in the branch `CHUDWAY-UK-BIO-MODDING`. Do not merge it again unless he asks.
+- **UK rework** (by skrubway): **in `main` since 26 December, and it stays** (owner's decision, 27 December). It was reverted once on 22 December; do not revert it again. skrubway works in the branch `CHUDWAY-UK-BIO-MODDING` and merges it himself.
 
 ## 5. Where things are
 
@@ -100,15 +102,23 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 |---|---|
 | USA (209 focuses) | Done. Army, navy and air have no forks, at the owner's request. Do not add timed attack bonuses again |
 | Italy (190), Japan (199) | Done. Forks for army, navy, air, economy and strategy |
-| Britain (55) | The original tree |
+| Britain (87) | The rework by skrubway. Appeasement or containment, tanks or infantry, and three answers for the Empire. Also changed the British ideas and history file, and the start units of Albania, Denmark, the Netherlands and Yugoslavia. The containment units are in `history/units/ENG_containment_*`. His decisions and modifiers are in `skrubway_autismo.txt` and `skrubway_autism_modifers.txt`. Balance not reviewed yet |
 | Croatia (127) | Done. Starts in Istria (852, all factories) and Zara (163), which return to Italy when Yugoslavia falls (`CRO_give_back_the_coast`). The economic tree can be finished there. Buildings, slots, ore and people then move home (`CRO_island_goes_home`), so any focus that builds in 852 must add its slots to `CRO_island_slots`. No fleet and no naval focuses, although it now has a coast. Some ids still say `island` or `lindos`. Focus factories were cut by a quarter on 23 December at the owner's request |
 | Canada (71) | Done. Medium or heavy tanks, volunteers or conscription, London or Washington. Factories were cut by a third on 22 December and raised by a quarter twice on 23 December, then cut by about 15%, all at the owner's request |
 | Australia (151) | By deviouslittleman. Called the Australasian Confederation. Owns New Zealand's land, so **`NZL` does not exist at the start**: do not give it land, units or wars. Each conscription focus unlocks the next law |
 | Brazil (81) | Starts as a USA colony, like Mexico and the Philippines. That level sends no factories to the USA and cannot be lowered |
 | Mexico (279) | By deviouslittleman, from Kaiserreich. Starts as a USA colony. New files end in `_MEX_tree_gpt`. No civil war. Balance not reviewed yet |
 | Czechoslovakia / Slovakia (55) | Tag `CZE`. Renamed by the cosmetic tag `CZE_SLO` when `GER_end_of_czechoslovakia` completes. Prewar spirits end then |
-| Mongolia (270, drawn in the shape of a ger) | Done. Deliberately silly and far too big, both at the owner's request: rule 4 in section 1 does not apply here, but keep the finished totals where they are. The side focuses take one or two weeks and give little each. Icons come from KaiserreduX and other downloaded mods (`goals/mon_saga`). Katyushas, tanks or special forces (allowed here, at his request), Moscow's credit or the caravans. Four leaders: Choibalsan, Baron Ungern-Sternberg (four endings), the Ninth Bogd or the ghost of Genghis Khan, each with a name, flag and colour. The government stays communist on paper, so the Soviet alliance and the laws keep working, and the other three set `MON_choibalsan_ascended_flag` or an event brings Choibalsan back in 1939. Decisions in `gpt_MON_decisions.txt` |
-| Germany (114), Soviet Union (151) | **Next.** See section 8. |
+| Mongolia (270) | Done. See below |
+| Germany (120), Soviet Union (151) | **Next.** See section 8 |
+
+**Mongolia**
+- Drawn in the shape of a ger. Deliberately silly and far too big, both at the owner's request: rule 4 in section 1 does not apply here, but keep the finished totals where they are.
+- The side focuses take one or two weeks and give little each. Icons come from KaiserreduX and other downloaded mods (`goals/mon_saga`).
+- Forks: Katyushas, tanks or special forces (allowed here, at his request), and Moscow's credit or the caravans.
+- Four leaders: Choibalsan, Baron Ungern-Sternberg (four endings), the Ninth Bogd or the ghost of Genghis Khan, each with a name, flag and colour.
+- The government stays communist on paper, so the Soviet alliance and the laws keep working. The other three leaders set `MON_choibalsan_ascended_flag`, or an event brings Choibalsan back in 1939.
+- Decisions are in `gpt_MON_decisions.txt`.
 
 **Systems**
 
@@ -134,7 +144,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 - After removing a focus, idea or event, search the **whole mod** for its id. Other nations wait for it.
 - Script files are UTF-8 without BOM. Localisation needs the BOM.
 - A new state needs `history/states`, `map/buildings.txt` (every building type), `map/airports.txt` and `map/rocketsites.txt`. State numbers may not have gaps. Ports placed one map row off crash the campaign start.
-- Every tree needs `continuous_focus_position` below its lowest focus on the left. One row is 130 high.
+- Every tree needs `continuous_focus_position` below its lowest focus on the left. One row is 130 high. Still missing in the trees `FIN`, `FRA`, `FRF`, `NZL` and `SAF`.
 - `consumer_goods_expected_value`: positive is bad, negative is good.
 - There is no attack modifier for medium or heavy tanks alone. Use `army_armor_*` and `build_cost_ic`.
 - Write `command_power > 20`, not `has_command_power`. Do not use `dirty` in scripted windows.
@@ -161,21 +171,40 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 
 ## 8. Next: Germany and the Soviet Union
 
-**Germany**
+### Germany: what is there
+
 - Shares the Axis branch (`AXIS_cum`) with other nations. Check them after any change.
 - Two economic routes: the Four Year Plan or Schacht. On the Schacht route, `GER_france_taken` gives a spirit whose production efficiency cap grows 0.75% a month without a limit (`on_actions_GER_gpt.txt`).
 - Seven decisions (`gpt_GER_ss_decisions.txt`) raise two veteran SS panzer divisions each, one decision every two months from October 1941 to October 1942, at the owner's request. They use the newest researched equipment. The focus `GER_Recruit_The_SS` is separate and gives two tank and 19 infantry divisions.
 - The Atlantic Wall (`GER_atlantikwall`) covers only the Channel coast and Brittany in France, plus the Netherlands and Greece, at the owner's request.
 - Barbarossa already gives timed spirits (`GER_barbarossa`, 160 days) and city missions. A War Room must replace or fit these, not stack on them.
-- Ideas, not approved: the General Staff against Hitler's headquarters, a daily situation conference, the East region by region.
+- The last 5 focuses, at the right end of the tree, answer the West Russian Front (below). They stay hidden until the flag `gpt_operation_suvorov` is set, and are much weaker than the Front on purpose.
 
-**Soviet Union**
+### Soviet Union: what is there
+
 - Paranoia, propaganda, industry relocation and the Great Patriotic War already work. Build on them.
-- Losing Moscow in 1941 raises 150 rifle and 12 tank divisions (40 width) of Red Guards around Stalingrad (`sov_red_guards.1`), plus 26 trained rifle divisions in Gorki copied from Hearts of Oak (`sov_red_guards.2`) and makes the focus Winter Offensive give the 120-day spirit `SOV_zhukov_counteroffensive` (+25% attack) instead of its usual one and show super event card 35 (music still missing, see `sound/gpt_super_sound.asset`), at the owner's request.
-- Super events: Winter Offensive after losing Moscow in 1941 (card 35) and Operation Uranus (card 36, with Katyusha). Both films are cut from public domain Soviet documentaries.
-- `focus_SOV_post_cap_gpt.txt` is a single focus, not a second tree.
 - Some focuses take stability. Look at that before removing the 14 that give it.
-- Ideas, not approved: the Party against the Red Army, a Stavka session, defensive operations for 1941.
+
+**Losing Moscow in 1941** (at the owner's request)
+- `sov_red_guards.1` raises 150 rifle and 12 tank divisions of Red Guards (40 width) around Stalingrad.
+- `sov_red_guards.2` raises 26 trained rifle divisions in Gorki, copied from Hearts of Oak.
+- The focus Winter Offensive then gives the 120-day spirit `SOV_zhukov_counteroffensive` (+25% attack) instead of its usual one, and shows super event card 35.
+
+**Super events**
+- Card 35, Winter Offensive after losing Moscow. It plays `sacred_war.wav` as a stand-in: the intended Prokofiev track is missing, see `sound/gpt_super_sound.asset`.
+- Card 36, Operation Uranus, with Katyusha. Both films are cut from public domain Soviet documentaries.
+- Card 37, Operation Suvorov. Art, quote and music from TNO Requiem.
+
+**West Russian Revolutionary Front** (`focus_SOV_post_cap_gpt.txt`)
+- The tree loads only after the breakup event `sov_cap_tzar.133`. The Soviet part is TNO's First West Russian War, 7 focuses of 7 days.
+- A deliberate boss for Germany that may attack as soon as it is armed: 500 infantry and 40 tank divisions, 10,000 jets, all top tier, and reserves of about 30% of what the army carries.
+- Keep the time from the breakup to a full Front under 120 days.
+- The last focus, Operation Suvorov, declares the war and sets `gpt_operation_suvorov`.
+
+### Ideas, not approved
+
+- Germany: the General Staff against Hitler's headquarters, a daily situation conference, the East region by region.
+- Soviet Union: the Party against the Red Army, a Stavka session, defensive operations for 1941.
 
 ## 9. Open questions for the owner
 
@@ -183,5 +212,6 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 - Is No Asia too hard on the USA? Should the "No asia" start keep the USA in the game?
 - Has the crash on campaign start been confirmed as fixed? On 22 December the game loaded to day 1 without mod errors, but the owner's PC was short of memory and disk space, which may also cause crashes.
 - Should the Schacht route's monthly growth have a limit?
-- Does Mexico fit the balance targets in section 3?
+- Do Mexico and the reworked Britain fit the balance targets in section 3?
+- The commits merged on 27 December change plane, tank and marine commando statistics, against the rule in section 2. Keep them and change the rule, or take them back?
 - About 45 events are called but do not exist, mostly news pop-ups. They are harmless. Restore or remove them?

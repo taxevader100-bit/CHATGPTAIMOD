@@ -18,16 +18,35 @@ focus_tree = {
 
 	continuous_focus_position = { x = 6000 y = 1500 }
 
-     focus = {
+	# The Siberian wars. Neither the Soviets nor West Siberia start theirs before the Front is armed.
+	focus = {
 		id = attack_neighbour
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_goal_saga_SOV_the_neighbors
 		x = 2
 		y = 1
 		cost = 5
 		available = {
+			if = {
+				limit = {
+					OR = {
+						original_tag = SOV
+						original_tag = WSR
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = gpt_front_is_ready_tt
+					gpt_front_is_ready = yes
+				}
+			}
+			if = {
+				limit = { original_tag = SOV }
+				NOT = { has_war_with = GER }
+			}
 		}
 
 		search_filters = {FOCUS_FILTER_INDUSTRY}
+
+		ai_will_do = { factor = 1 }
 
 		completion_reward = {
             if = {
@@ -76,5 +95,253 @@ focus_tree = {
             }
 			Generic_spawn_inf_a_little = yes
         }
+	}
+
+	# The First West Russian War, after TNO Requiem. Soviets only: the Front is a deliberate boss for Germany.
+	# 6 focuses of 7 days from the breakup (sov_cap_tzar.133) to a fully armed Front.
+
+	focus = {
+		id = SOV_west_russian_front
+		icon = GFX_goal_saga_SOV_west_russian_front
+		x = 6
+		y = 1
+		cost = 1
+		allow_branch = { original_tag = SOV }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1000 }
+		completion_reward = {
+			custom_effect_tooltip = SOV_west_russian_front_tt
+			set_cosmetic_tag = SOV_WRRF
+			create_country_leader = {
+				name = "Georgy Zhukov"
+				desc = "POLITICS_GEORGY_ZHUKOV_FRONT_DESC"
+				picture = "GFX_portrait_saga_SOV_front_zhukov"
+				expire = "1965.1.1"
+				ideology = marxism
+				traits = { }
+			}
+			add_ideas = SOV_front_idea
+			add_manpower = 3000000
+			hidden_effect = {
+				every_owned_state = {
+					add_core_of = SOV
+				}
+				# The breakup only ends the war with Germany itself.
+				every_country = {
+					limit = {
+						has_war_with = SOV
+						OR = {
+							tag = GER
+							is_in_faction_with = GER
+							is_subject_of = GER
+						}
+					}
+					white_peace = SOV
+				}
+				SOV_front_technology = yes
+				news_event = { id = gpt_wrw.1 }
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_they_made_ready_for_war
+		icon = GFX_goal_saga_SOV_they_made_ready_for_war
+		x = 5
+		y = 2
+		cost = 1
+		prerequisite = { focus = SOV_west_russian_front }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1000 }
+		completion_reward = {
+			custom_effect_tooltip = SOV_front_infantry_tt
+			hidden_effect = {
+				SOV_raise_front_infantry = yes
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_hearts_of_steel
+		icon = GFX_goal_saga_SOV_hearts_of_steel
+		x = 7
+		y = 2
+		cost = 1
+		prerequisite = { focus = SOV_west_russian_front }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1000 }
+		completion_reward = {
+			add_ideas = SOV_front_economy_idea
+			398 = {
+				add_extra_state_shared_building_slots = 15
+				add_building_construction = {
+					type = arms_factory
+					level = 10
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+				add_resource = {
+					type = steel
+					amount = 300
+				}
+				add_resource = {
+					type = oil
+					amount = 300
+				}
+				add_resource = {
+					type = aluminium
+					amount = 300
+				}
+				add_resource = {
+					type = rubber
+					amount = 200
+				}
+				add_resource = {
+					type = tungsten
+					amount = 200
+				}
+				add_resource = {
+					type = chromium
+					amount = 200
+				}
+			}
+			249 = {
+				add_extra_state_shared_building_slots = 15
+				add_building_construction = {
+					type = arms_factory
+					level = 10
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+			}
+			651 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = arms_factory
+					level = 10
+					instant_build = yes
+				}
+			}
+			652 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = arms_factory
+					level = 10
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_an_invincible_union
+		icon = GFX_goal_saga_SOV_an_invincible_union
+		x = 5
+		y = 3
+		cost = 1
+		prerequisite = { focus = SOV_they_made_ready_for_war }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1000 }
+		completion_reward = {
+			custom_effect_tooltip = SOV_front_tanks_tt
+			hidden_effect = {
+				SOV_raise_front_tanks = yes
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_investments_in_plesetsk
+		icon = GFX_goal_saga_SOV_investments_in_plesetsk
+		x = 7
+		y = 3
+		cost = 1
+		prerequisite = { focus = SOV_hearts_of_steel }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1000 }
+		completion_reward = {
+			custom_effect_tooltip = SOV_front_air_tt
+			hidden_effect = {
+				SOV_raise_front_air_force = yes
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_invincible_and_legendary
+		icon = GFX_goal_saga_SOV_invincible_and_legendary
+		x = 6
+		y = 4
+		cost = 1
+		prerequisite = { focus = SOV_an_invincible_union }
+		prerequisite = { focus = SOV_investments_in_plesetsk }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1000 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_front_idea
+				add_idea = SOV_front_legendary_idea
+			}
+			army_experience = 100
+		}
+	}
+
+	focus = {
+		id = SOV_operation_suvorov
+		icon = GFX_goal_saga_SOV_operation_suvorov
+		x = 6
+		y = 5
+		cost = 1
+		prerequisite = { focus = SOV_invincible_and_legendary }
+		available = {
+			country_exists = GER
+			NOT = { has_war_with = GER }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1000 }
+		completion_reward = {
+			custom_effect_tooltip = SOV_operation_suvorov_tt
+			add_ideas = SOV_operation_suvorov_idea
+			hidden_effect = {
+				if = {
+					limit = {
+						country_exists = WSR
+						has_war_with = WSR
+					}
+					white_peace = WSR
+				}
+			}
+			if = {
+				limit = { country_exists = RKM }
+				declare_war_on = {
+					target = RKM
+					type = annex_everything
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_war_with = GER }
+				}
+				declare_war_on = {
+					target = GER
+					type = annex_everything
+				}
+			}
+			hidden_effect = {
+				# Reveals the German branch in focus_GER_gpt.txt.
+				set_global_flag = gpt_operation_suvorov
+				GER = { mark_focus_tree_layout_dirty = yes }
+				set_temp_variable = { tz_gdu_super_card = 37 }
+				tz_gdu_super_announce = yes
+			}
+		}
 	}
 }

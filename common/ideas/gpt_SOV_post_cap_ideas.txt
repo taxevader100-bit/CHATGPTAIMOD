@@ -1,0 +1,74 @@
+ideas = {
+	country = {
+		SOV_front_idea = {
+			picture = saga_SOV_front_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.15
+				army_defence_factor = 0.1
+				supply_consumption_factor = -0.3
+				out_of_supply_factor = -0.2
+				weekly_manpower = 10000
+			}
+		}
+		SOV_front_legendary_idea = {
+			picture = saga_SOV_front_legendary_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.25
+				army_defence_factor = 0.15
+				breakthrough_factor = 0.15
+				army_org_factor = 0.1
+				supply_consumption_factor = -0.5
+				out_of_supply_factor = -0.3
+				weekly_manpower = 20000
+			}
+		}
+		SOV_front_economy_idea = {
+			picture = saga_SOV_front_economy_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.5
+				production_factory_efficiency_gain_factor = 0.5
+				production_factory_max_efficiency_factor = 0.2
+				consumer_goods_expected_value = -0.2
+				production_lack_of_resource_penalty_factor = -0.5
+			}
+		}
+		SOV_operation_suvorov_idea = {
+			picture = saga_SOV_operation_suvorov_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.25
+				breakthrough_factor = 0.15
+				planning_speed = 0.25
+				air_attack_factor = 0.1
+				war_support_factor = 0.2
+			}
+		}
+
+		# Ends with the war against the Front.
+		GER_second_war_in_the_east_idea = {
+			picture = saga_GER_second_war_in_the_east_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			cancel = {
+				NOT = { has_war_with = SOV }
+			}
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.15
+				supply_consumption_factor = -0.1
+				dig_in_speed_factor = 0.2
+			}
+		}
+	}
+}

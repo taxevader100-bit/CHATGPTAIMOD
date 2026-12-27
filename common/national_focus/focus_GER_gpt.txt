@@ -19,6 +19,12 @@ focus_tree = {
 		target = GER_endsieg_focus1
 		scroll_wheel_factor = 0.65
 	}
+	shortcut = {
+		name = GER_second_war_shortcut
+		target = GER_the_east_is_not_quiet
+		scroll_wheel_factor = 0.65
+		trigger = { has_global_flag = gpt_operation_suvorov }
+	}
 
 	focus = {
 		id = GER_rhineland
@@ -6298,6 +6304,131 @@ focus_tree = {
 		available_if_capitulated = no
 		completion_reward = {
 			country_event = { id = ger_endsieg.3 }
+		}
+	}
+
+	# The second war in the east, 5 focuses of 7 days. Hidden until the West Russian Revolutionary Front attacks: SOV_operation_suvorov
+	# (focus_SOV_post_cap_gpt.txt) sets the flag and refreshes this tree. Kept well below the bonuses of the Front.
+
+	focus = {
+		id = GER_the_east_is_not_quiet
+		icon = GFX_goal_saga_GER_the_east_is_not_quiet
+		x = 43
+		y = 0
+		cost = 1
+		allow_branch = { has_global_flag = gpt_operation_suvorov }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 100 }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 100
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = GER_fortify_the_moskowien_line
+		icon = GFX_goal_saga_GER_fortify_the_moskowien_line
+		x = 41
+		y = 1
+		cost = 1
+		prerequisite = { focus = GER_the_east_is_not_quiet }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 200 }
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = GER_moskowien_line_tt
+			hidden_effect = {
+				GER_build_moskowien_line = yes
+			}
+		}
+	}
+
+	focus = {
+		id = GER_recall_the_eastern_veterans
+		icon = GFX_goal_saga_GER_recall_the_eastern_veterans
+		x = 43
+		y = 1
+		cost = 1
+		prerequisite = { focus = GER_the_east_is_not_quiet }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 150 }
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = GER_eastern_veterans_tt
+			hidden_effect = {
+				GER_raise_eastern_veterans = yes
+			}
+		}
+	}
+
+	focus = {
+		id = GER_arm_the_reichskommissariats
+		icon = GFX_goal_saga_GER_arm_the_reichskommissariats
+		x = 45
+		y = 1
+		cost = 1
+		prerequisite = { focus = GER_the_east_is_not_quiet }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 150 }
+		available_if_capitulated = yes
+		completion_reward = {
+			custom_effect_tooltip = GER_arm_the_reichskommissariats_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						country_exists = RKM
+						RKM = { is_subject_of = GER }
+					}
+					RKM = { GER_arm_a_reichskommissariat = yes }
+				}
+				if = {
+					limit = {
+						country_exists = RKO
+						RKO = { is_subject_of = GER }
+					}
+					RKO = { GER_arm_a_reichskommissariat = yes }
+				}
+				if = {
+					limit = {
+						country_exists = URK
+						URK = { is_subject_of = GER }
+					}
+					URK = { GER_arm_a_reichskommissariat = yes }
+				}
+				if = {
+					limit = {
+						country_exists = RKK
+						RKK = { is_subject_of = GER }
+					}
+					RKK = { GER_arm_a_reichskommissariat = yes }
+				}
+				if = {
+					limit = {
+						country_exists = GGV
+						GGV = { is_subject_of = GER }
+					}
+					GGV = { GER_arm_a_reichskommissariat = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GER_the_second_war_in_the_east
+		icon = GFX_goal_saga_GER_the_second_war_in_the_east
+		x = 43
+		y = 2
+		cost = 1
+		prerequisite = { focus = GER_fortify_the_moskowien_line focus = GER_recall_the_eastern_veterans focus = GER_arm_the_reichskommissariats }
+		available = {
+			has_war_with = SOV
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 300 }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_ideas = GER_second_war_in_the_east_idea
 		}
 	}
 	 		
