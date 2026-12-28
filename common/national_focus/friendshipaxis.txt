@@ -839,6 +839,17 @@ joint_focus = {
 			111 = { set_demilitarized_zone = yes }
 			149 = { set_demilitarized_zone = yes }
 			150 = { set_demilitarized_zone = yes }
+			# Quiet music for every player, once per game
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_global_flag = AXIS_finland_music_played } }
+					set_global_flag = AXIS_finland_music_played
+					every_country = {
+						limit = { is_ai = no }
+						country_event = tz_gdu_super_audio.38
+					}
+				}
+			}
 		}
 		
 		available = {
