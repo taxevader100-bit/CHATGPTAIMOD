@@ -2780,6 +2780,31 @@ focus_tree = {
 		}
 	}
 
+	# Needs a war already running, so an easy war cannot open the has_war focuses and laws early.
+	focus = {
+		id = USA_remember_the_maine
+		icon = GFX_focus_CHL_liberate_the_caribbean
+		x = 56
+		y = 2
+		cost = 5
+		prerequisite = { focus = USA_war_plan_gray }
+		available = {
+			has_war = yes
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			custom_effect_tooltip = USA_remember_the_maine_tt
+			hidden_effect = { USA_create_cuba = yes }
+			create_wargoal = {
+				type = annex_everything
+				target = CUB
+			}
+		}
+	}
+
 	focus = {
 		id = USA_fortify_our_islands
 		icon = GFX_goal_saga_USA_fortify_our_islands

@@ -1,0 +1,68 @@
+# Cuba (315) belongs to the SWE placeholder until the focus USA_remember_the_maine makes it a country.
+# Not a democracy on purpose: democracies cannot declare war on each other.
+
+USA_create_cuba = {
+	CUB = {
+		transfer_state = 315
+		set_capital = { state = 315 }
+		set_politics = {
+			ruling_party = neutrality
+			elections_allowed = no
+		}
+		set_popularities = {
+			democratic = 25
+			fascism = 5
+			communism = 10
+			neutrality = 60
+		}
+		create_country_leader = {
+			name = "Fulgencio Batista"
+			picture = "GFX_Portrait_South_America_Generic_land_5"
+			expire = "1965.1.1"
+			ideology = despotism
+			traits = { }
+		}
+		set_technology = {
+			infantry_weapons = 1
+			infantry_weapons1 = 1
+			popup = no
+		}
+		set_stability = 0.5
+		set_war_support = 0.5
+		add_manpower = 50000
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = CUB }
+		division_template = {
+			name = "Brigada de Infanteria"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+			}
+		}
+	}
+	315 = {
+		add_core_of = CUB
+		remove_core_of = SWE
+		add_building_construction = {
+			type = naval_base
+			level = 3
+			province = 7622
+			instant_build = yes
+		}
+		create_unit = {
+			division = "name = \"Brigada de Infanteria\" division_template = \"Brigada de Infanteria\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+			owner = CUB
+			count = 4
+			prioritize_location = 7622
+		}
+		create_unit = {
+			division = "name = \"Brigada de Infanteria\" division_template = \"Brigada de Infanteria\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+			owner = CUB
+			count = 2
+			prioritize_location = 7590
+		}
+	}
+}
