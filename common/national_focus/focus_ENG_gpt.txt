@@ -2348,8 +2348,8 @@ focus_tree = {
 		icon = GFX_focus_generic_italy_propaganda
 		prerequisite = { focus = ENG_chiefs_of_staff_committee }
 		relative_position_id = ENG_chiefs_of_staff_committee
-		mutually_exclusive = { focus = ENG_operation_compass_yes_italy_war }
-		x = -1
+		# mutually_exclusive = { focus = ENG_operation_compass_yes_italy_war }
+		x = 0
 		y = 1
 		
 		cost = 1
@@ -2381,43 +2381,43 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = ENG_operation_compass_yes_italy_war
-		icon = GFX_focus_attack_italy
-		prerequisite = { focus = ENG_chiefs_of_staff_committee }
-		relative_position_id = ENG_chiefs_of_staff_committee
-		mutually_exclusive = { focus = ENG_operation_compass_no_italy_war }
-		x = 1
-		y = 1
+	# focus = {
+	# 	id = ENG_operation_compass_yes_italy_war
+	# 	icon = GFX_focus_attack_italy
+	# 	prerequisite = { focus = ENG_chiefs_of_staff_committee }
+	# 	relative_position_id = ENG_chiefs_of_staff_committee
+	# 	mutually_exclusive = { focus = ENG_operation_compass_no_italy_war }
+	# 	x = 1
+	# 	y = 1
 		
-		cost = 2
+	# 	cost = 2
 
-		available = {
-			NOT = {
-				has_war_with = ITA
-				has_country_flag = operation_active
-			}
-			has_war_with = GER
-		}
-		completion_reward = {
-			ENG = {
-				add_timed_idea = {
-					idea = ENG_operation_compass_idea
-					days = 50
-				}
-			}
-			every_country = {
-				limit = {
-					is_in_faction_with = ENG
-				}
-				add_timed_idea = {
-                	idea = ENG_operation_compass_idea
-                	days = 50
-         	   }
-			}
-			set_country_flag = operation_active
-		}
-	}
+	# 	available = {
+	# 		NOT = {
+	# 			has_war_with = ITA
+	# 			has_country_flag = operation_active
+	# 		}
+	# 		has_war_with = GER
+	# 	}
+	# 	completion_reward = {
+	# 		ENG = {
+	# 			add_timed_idea = {
+	# 				idea = ENG_operation_compass_idea
+	# 				days = 50
+	# 			}
+	# 		}
+	# 		every_country = {
+	# 			limit = {
+	# 				is_in_faction_with = ENG
+	# 			}
+	# 			add_timed_idea = {
+    #             	idea = ENG_operation_compass_idea
+    #             	days = 50
+    #      	   }
+	# 		}
+	# 		set_country_flag = operation_active
+	# 	}
+	# }
 
 	focus = {
 		id = ENG_operation_crusader_focus

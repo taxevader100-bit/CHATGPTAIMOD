@@ -2798,9 +2798,211 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = USA_remember_the_maine_tt
 			hidden_effect = { USA_create_cuba = yes }
-			create_wargoal = {
-				type = annex_everything
+			declare_war_on = {
 				target = CUB
+				type = annex_everything
+			}
+			# create_wargoal = {
+			# 	type = annex_everything
+			# 	target = CUB
+			# }
+			add_offsite_building = {
+				type = arms_factory
+				level = 10
+			}
+			add_ideas = ENG_schizo
+			hidden_effect = {
+				
+				# SOV = {
+				# 	add_to_faction = CUB
+				# }
+				# every_country = {
+				# 		limit = {
+				# 			AND = {
+				# 				is_in_faction_with = SOV
+				# 			}
+				# 		}
+				# 		declare_war_on = {
+				# 			target = USA
+				# 			type = annex_everything
+				# 		}
+				# }
+				USA = {
+					set_cosmetic_tag = USA_JAMES
+				}
+				CUB = {
+					transfer_state = 357
+					transfer_state = 358
+					transfer_state = 360
+					transfer_state = 359
+					transfer_state = 361
+					transfer_state = 362
+					transfer_state = 365
+					transfer_state = 375
+					transfer_state = 376
+					transfer_state = 377
+					transfer_state = 378
+					transfer_state = 382
+					transfer_state = 385
+					transfer_state = 386
+					transfer_state = 391
+					transfer_state = 393
+					transfer_state = 395
+					transfer_state = 383
+					transfer_state = 370
+					
+					division_template = {
+					name = "Imaginary Cuban Threat"
+					priority = 2
+					division_names_group = USA_ARM_01
+					regiments = {
+						fake_intel_unit = { x = 0 y = 0 }
+						fake_intel_unit = { x = 0 y = 1 }
+						fake_intel_unit = { x = 0 y = 2 }
+						fake_intel_unit = { x = 0 y = 3 }
+						fake_intel_unit = { x = 0 y = 4 }
+						fake_intel_unit = { x = 1 y = 0 }
+						fake_intel_unit = { x = 1 y = 1 }
+						fake_intel_unit = { x = 1 y = 2 }
+						fake_intel_unit = { x = 1 y = 3 }
+						fake_intel_unit = { x = 1 y = 4 }
+						fake_intel_unit = { x = 2 y = 0 }
+						fake_intel_unit = { x = 2 y = 1 }
+						fake_intel_unit = { x = 2 y = 2 }
+						fake_intel_unit = { x = 2 y = 3 }
+						fake_intel_unit = { x = 2 y = 4 }
+						fake_intel_unit = { x = 3 y = 0 }
+						fake_intel_unit = { x = 3 y = 1 }
+						fake_intel_unit = { x = 3 y = 2 }
+						fake_intel_unit = { x = 3 y = 3 }
+						fake_intel_unit = { x = 3 y = 4 }
+						
+					}
+				}
+				
+				every_owned_state = {
+					
+					create_unit = {
+						division = "name = \"Imaginary Cuban Threat\" division_template = \"Imaginary Cuban Threat\" start_experience_factor = 0 start_equipment_factor = 1" 
+						owner = CUB
+					}
+					create_unit = {
+						division = "name = \"Imaginary Cuban Threat\" division_template = \"Imaginary Cuban Threat\" start_experience_factor = 0 start_equipment_factor = 1" 
+						owner = CUB
+					}
+					create_unit = {
+						division = "name = \"Imaginary Cuban Threat\" division_template = \"Imaginary Cuban Threat\" start_experience_factor = 0 start_equipment_factor = 1" 
+						owner = CUB
+					}
+					create_unit = {
+						division = "name = \"Imaginary Cuban Threat\" division_template = \"Imaginary Cuban Threat\" start_experience_factor = 0 start_equipment_factor = 1" 
+						owner = CUB
+					}
+					create_unit = {
+						division = "name = \"Imaginary Cuban Threat\" division_template = \"Imaginary Cuban Threat\" start_experience_factor = 0 start_equipment_factor = 1" 
+						owner = CUB
+					}
+					create_unit = {
+						division = "name = \"Imaginary Cuban Threat\" division_template = \"Imaginary Cuban Threat\" start_experience_factor = 0 start_equipment_factor = 1" 
+						owner = CUB
+					}
+					create_unit = {
+						division = "name = \"Imaginary Cuban Threat\" division_template = \"Imaginary Cuban Threat\" start_experience_factor = 0 start_equipment_factor = 1" 
+						owner = CUB
+					}
+					create_unit = {
+						division = "name = \"Imaginary Cuban Threat\" division_template = \"Imaginary Cuban Threat\" start_experience_factor = 0 start_equipment_factor = 1" 
+						owner = CUB
+					}
+					create_unit = {
+						division = "name = \"Imaginary Cuban Threat\" division_template = \"Imaginary Cuban Threat\" start_experience_factor = 0 start_equipment_factor = 1" 
+						owner = CUB
+					}
+					create_unit = {
+						division = "name = \"Imaginary Cuban Threat\" division_template = \"Imaginary Cuban Threat\" start_experience_factor = 0 start_equipment_factor = 1" 
+						owner = CUB
+					}
+				}
+			}
+				every_state = {
+					limit = {
+						is_core_of = USA
+					}
+					add_core_of = CUB
+				}
+				division_template = {
+					name = "Little Saint James Militia Force"
+					priority = 2
+					division_names_group = USA_ARM_01
+					regiments = {
+						militia = { x = 0 y = 0 }
+						militia = { x = 0 y = 1 }
+						militia = { x = 0 y = 2 }
+						militia = { x = 0 y = 3 }
+						militia = { x = 0 y = 4 }
+						militia = { x = 1 y = 0 }
+						militia = { x = 1 y = 1 }
+						militia = { x = 1 y = 2 }
+						militia = { x = 1 y = 3 }
+						militia = { x = 1 y = 4 }
+						militia = { x = 2 y = 0 }
+						militia = { x = 2 y = 1 }
+						militia = { x = 2 y = 2 }
+						militia = { x = 2 y = 3 }
+						militia = { x = 2 y = 4 }
+						militia = { x = 3 y = 0 }
+						militia = { x = 3 y = 1 }
+						militia = { x = 3 y = 2 }
+						militia = { x = 3 y = 3 }
+						militia = { x = 3 y = 4 }
+						
+					}
+				}
+					every_core_state = {
+						
+					
+					create_unit = {
+						division = "name = \"Little Saint James Militia Force\" division_template = \"Little Saint James Militia Force\" start_experience_factor = 0 start_equipment_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Little Saint James Militia Force\" division_template = \"Little Saint James Militia Force\" start_experience_factor = 0 start_equipment_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Little Saint James Militia Force\" division_template = \"Little Saint James Militia Force\" start_experience_factor = 0 start_equipment_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Little Saint James Militia Force\" division_template = \"Little Saint James Militia Force\" start_experience_factor = 0 start_equipment_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Little Saint James Militia Force\" division_template = \"Little Saint James Militia Force\" start_experience_factor = 0 start_equipment_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Little Saint James Militia Force\" division_template = \"Little Saint James Militia Force\" start_experience_factor = 0 start_equipment_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Little Saint James Militia Force\" division_template = \"Little Saint James Militia Force\" start_experience_factor = 0 start_equipment_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Little Saint James Militia Force\" division_template = \"Little Saint James Militia Force\" start_experience_factor = 0 start_equipment_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Little Saint James Militia Force\" division_template = \"Little Saint James Militia Force\" start_experience_factor = 0 start_equipment_factor = 0.1" 
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Little Saint James Militia Force\" division_template = \"Little Saint James Militia Force\" start_experience_factor = 0 start_equipment_factor = 0.1" 
+						owner = ROOT
+					}
+					
+				}
 			}
 		}
 	}
