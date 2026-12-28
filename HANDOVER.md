@@ -29,7 +29,7 @@ Focus counts, defines and the Britain, Germany and Soviet notes were last checke
 - Every percentage is at least 5%.
 - No stability rewards for nations that already sit high. The Soviets start at 50% and Germany at 75%, so check first.
 - Do not move the dates of wars and big milestones without asking.
-- Minors get no new navy, air force or special forces. No changes to equipment statistics.
+- Minors get no new navy, air force or special forces. No changes to equipment statistics unless the owner asks. The tank changes he asked for are in section 5.
 
 **Content**
 - Keep the historical sides. No new factions, side switches or wars on allies unless asked.
@@ -134,6 +134,10 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 | Paratroopers | Removed. The techs, doctrines, raids and airdrop projects are switched off, not deleted. Do not hand them out |
 | Submarines | Back in, all four hulls and both snorkels. Submarine focuses use `ss_tech`, not `dd_tech` |
 | Pacific map | USA and Japan only |
+| Tank guns and turrets | Changed on 27 December at the owner's request, so do not undo them. Tank howitzers lost 20% soft attack (51.2, 56.8 and 68). The heavy howitzer unlocks with Improved Medium Cannons (`medium_guns2`), halves the hard attack of the whole design and does not fit the light one-man turret. That turret refuses heavy cannons too, because the game blocks whole gun categories. All three fixed superstructures now have -70% breakthrough, -20% soft attack and -20% hard attack, and the heavy one costs 4. A buff to towed anti-tank guns was tried and taken back |
+| Land doctrines | Only the subdoctrines were cut, at the owner's request. Leave the grand doctrines alone. Tank breakthrough is now 10% from Armored Spearhead, 10% from Armored Cavalry (light tanks) and 5% from Dispersed Armor. Deep Battle gives the whole army 15%. Self-propelled support gives 15% soft attack and 20% breakthrough |
+| Deep desert colour | Deep desert uses the same ground textures as desert. The red comes only from the tint map `map/terrain/colormap_rgb_cityemissivemask_a.dds`, painted over the deep desert provinces. If those provinces change, repaint it from a fresh vanilla copy. Not yet seen in the game |
+| Tank designer | The equipment tag moved to the right of the equipment icon, because it covered a module slot the mod adds. If you move it again, move `tag_icon_bg`, `niche_button` and `niche_icon_selector` together in `tank_designer_view.gui`. Not yet seen in the game |
 
 **Adding a nation to the War Room:** add a region table like `JAP_SECTORS` and a full entry in `NATIONS`. It needs every key Japan has: `ev` (200, 400 and so on), `puppet`, `base`, `coast`, `south`, `war`, `title`, `fronts`, `ai`, `art`, `crop`, `button_date`, `sectors`. Replace Japanese flavour text through `loc`. Test with `--out some/folder`. By hand: set `<TAG>_op_points = 20` and `<TAG>_op_income = 0` in the history file, define `<TAG>_op_fronts_idea`, and let focuses add at most 7 income in total.
 
