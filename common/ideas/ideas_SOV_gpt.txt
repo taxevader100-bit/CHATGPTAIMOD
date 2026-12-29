@@ -57,7 +57,7 @@ ideas = {
 			}
 		}
 		SOV_tool_relocated = {
-			name = "Siberian Factories"
+			name = SOV_tool_relocated
 
 			removal_cost = -1
 
@@ -87,6 +87,90 @@ ideas = {
 			}
 		}
 
+		# Added with the reworked Soviet tree
+		SOV_defense_industry_tank_bonus = {
+			picture = CZE_skoda_armor
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			equipment_bonus = {
+				light_tank_chassis = { build_cost_ic = -0.1 instant = yes }
+				medium_tank_chassis = { build_cost_ic = -0.1 instant = yes }
+				heavy_tank_chassis = { build_cost_ic = -0.1 instant = yes }
+			}
+		}
+
+		SOV_defense_industry_infantry_bonus = {
+			picture = SOV_defense_industry
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			equipment_bonus = {
+				infantry_equipment = { build_cost_ic = -0.1 instant = yes }
+				support_equipment = { build_cost_ic = -0.1 instant = yes }
+				motorized_equipment = { build_cost_ic = -0.1 instant = yes }
+			}
+		}
+
+		SOV_soviet_guards_ns = {
+			picture = NORDIC_army_communist
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			modifier = {
+				army_infantry_attack_factor = 0.05
+				experience_loss_factor = -0.1
+			}
+		}
+
+		# One spirit in two stages: Lessons of War, then Kursk
+		SOV_operational_art_1_ns = {
+			name = SOV_operational_art
+			picture = SOV_red_army_alt
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			modifier = {
+				army_attack_factor = 0.05
+				planning_speed = 0.10
+			}
+		}
+
+		SOV_operational_art_2_ns = {
+			name = SOV_operational_art
+			picture = SOV_red_army_alt
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			modifier = {
+				army_attack_factor = 0.10
+				army_armor_attack_factor = 0.05
+				breakthrough_factor = 0.05
+				planning_speed = 0.15
+			}
+		}
+
+		SOV_kursk_salient_ns = {
+			picture = SOV_mine_warfare
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			modifier = {
+				army_core_defence_factor = 0.10
+				max_dig_in_factor = 0.10
+			}
+		}
+
+		SOV_submarine_yards_ns = {
+			picture = SOV_red_navy
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { original_tag = SOV }
+			equipment_bonus = {
+				ship_hull_submarine = { build_cost_ic = -0.1 instant = yes }
+			}
+		}
+
 		SOV_winter_offensive = {
 			allowed = { always = no }
 
@@ -96,9 +180,7 @@ ideas = {
 
 			picture = generic_acquire_tanks
 			modifier = {
-				army_attack_factor = 0.05
-				# army_armor_attack_factor = 0.075
-				army_infantry_attack_factor = 0.05
+				army_core_attack_factor = 0.15
 				winter_attrition_factor = -0.8
 				acclimatization_cold_climate_gain_factor = 100.0
 			}
@@ -114,7 +196,7 @@ ideas = {
 
 			picture = SOV_gregory_zhukov
 			modifier = {
-				army_attack_factor = 0.25
+				army_core_attack_factor = 0.25
 				army_infantry_attack_factor = 0.05
 				winter_attrition_factor = -0.8
 				acclimatization_cold_climate_gain_factor = 100.0
@@ -130,13 +212,11 @@ ideas = {
 
 			picture = generic_acquire_tanks
 			modifier = {
-				# army_armor_attack_factor = 0.075
-				# army_infantry_attack_factor = 0.05
-				army_armor_attack_factor = 0.15
-				army_infantry_attack_factor = 0.1
-				winter_attrition_factor = -0.85
+				army_armor_attack_factor = 0.1
+				army_infantry_attack_factor = 0.05
+				army_speed_factor = 0.1
+				winter_attrition_factor = -0.8
 				acclimatization_cold_climate_gain_factor = 100.0
-				army_speed_factor = 0.2
 			}
 		}
 		SOV_operation_uranus = {
@@ -148,10 +228,8 @@ ideas = {
 
 			picture = generic_acquire_tanks
 			modifier = {
-				# army_armor_attack_factor = 0.075
-				# army_infantry_attack_factor = 0.05
-				army_armor_attack_factor = 0.025
-				army_infantry_attack_factor = 0.075
+				army_core_attack_factor = 0.1
+				army_armor_attack_factor = 0.05
 				winter_attrition_factor = -0.8
 				acclimatization_cold_climate_gain_factor = 100.0
 			}
@@ -184,15 +262,7 @@ ideas = {
 				always = no
 			}
 
-			allowed_civil_war = {
-				OR = {
-					SOV_is_right_opposition = yes
-					has_country_leader = {
-						character = SOV_iosif_stalin
-						ruling_only = yes
-					}
-				}
-			}
+			allowed_civil_war = { has_government = communism }
 
 			modifier = {
 				stability_factor = -0.3
@@ -782,7 +852,7 @@ ideas = {
 		}
 
 		SOV_defense_industry_artillery_bonus = {
-			name = SOV_soviet_artillery
+			name = SOV_soviet_artillery_ns
 
 			picture = generic_artillery_regiments
 
@@ -835,7 +905,7 @@ ideas = {
 		}
 
 		SOV_desperate_measures_ns = {
-			name = SOV_desperate_measures
+			name = SOV_desperate_measures_ns
 
 			picture = tfv_can_conscription_crisis
 
@@ -850,6 +920,8 @@ ideas = {
 			}
 
 			modifier = {
+				army_core_defence_factor = 0.1
+				conscription_factor = 0.15
 				mobilization_speed = 0.25
 				minimum_training_level = -0.05
 				training_time_factor = -0.1
@@ -921,7 +993,7 @@ ideas = {
 		}
 
 		SOV_war_heroes_ns = {
-			name = SOV_war_heroes
+			name = SOV_war_heroes_ns
 
 			picture = SOV_war_heroes
 
@@ -945,7 +1017,7 @@ ideas = {
 		}
 
 		SOV_collectivist_propaganda_ns = {
-			name = SOV_collectivist_propaganda
+			name = SOV_collectivist_propaganda_ns
 
 			picture = por_iberian_workers_united
 
@@ -960,10 +1032,9 @@ ideas = {
 			}
 
 			modifier = {
-				stability_factor = 0.15
-				conscription_factor = 0.15
-				industrial_capacity_factory = 0.15
-
+				stability_factor = 0.1
+				conscription_factor = 0.1
+				industrial_capacity_factory = 0.1
 			}
 		}
 
@@ -984,7 +1055,7 @@ ideas = {
 
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.05
-				research_speed_factor = 0.15
+				research_speed_factor = 0.1
 			}
 		}
 
@@ -1004,11 +1075,11 @@ ideas = {
 			}
 
 			modifier = {
-				production_factory_efficiency_gain_factor = 0.075
-				research_speed_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.1
+				research_speed_factor = 0.1
 				drift_defence_factor = 0.05
 				communism_drift = 0.05
-				consumer_goods_factor = -0.2
+				consumer_goods_factor = -0.1
 			}
 		}
 
@@ -1211,20 +1282,6 @@ ideas = {
 			}
 		}
 
-		SOV_common_economic_space_sov_default = {
-			picture = generic_flexible_foreign_policy
-
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via event
-			}
-
-			modifier = {
-				consumer_goods_expected_value  = -0.03
-			}
-		}
-
 		SOV_soviet_german_trade_agreement = {
 			picture = can_wartime_prices_and_trade_board
 
@@ -1342,34 +1399,6 @@ ideas = {
 			}
 		}
 
-		SOV_puppet_international_of_soviet_republics_idea = {
-
-			picture = SPR_anti_fascist_crusade
-
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via decision
-			}
-
-			available = {
-				ROOT = { is_subject_of = SOV }
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			modifier = {
-				research_speed_factor = 2
-				war_support_factor = 0.1
-				surrender_limit = 0.1
-				army_defence_factor = 0.2
-				army_attack_factor = 0.2
-				stability_factor = 0.1
-			}
-		}
-
 		SOV_ambassador_karim_khakimov = {
 
 			picture = generic_spy_coup
@@ -1393,106 +1422,9 @@ ideas = {
 		}
 
 
-		SOV_soviet_commandos_poum = {
-
-			picture = generic_communist_army
-
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via event
-			}
-
-			modifier = {
-				army_attack_factor = 0.05
-				army_defence_factor = 0.05
-				army_org_factor = 0.05
-				recon_factor = 0.15
-			}
-		}
-
-		SOV_popular_speeches_poum = {
-
-			picture = POL_ideology_drift_defence
-
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via event
-			}
-
-			modifier = {
-				stability_weekly = 0.01
-				political_power_gain = 1
-				weekly_manpower = 500
-				war_support_factor = 0.1
-			}
-		}
-
-		SOV_agents_in_the_stalinist_command_poum = {
-
-			picture = generic_spy_political
-
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via event
-			}
-
-			targeted_modifier = {
-				tag = SPD
-				attack_bonus_against = 0.15
-				defense_bonus_against = 0.25
-				breakthrough_bonus_against = 0.15
-			}
-		}
-
 ###  ##   ##  ##  ###  ## ###     ### ###  ###  ##   ##
 #   #  # #   #  #  #  #    #       #  #  # #   #  # #   {~._.~}
 ##  ####  #  #     #   #   #       #  #  # ##  ####  #   ( Y )
-#   #  #   # #  #  #    #  #       #  #  # #   #  #   # ()~*~()
-#   #  # ##   ##  ### ##   #      ### ###  ### #  # ##  (_)-(_)
-		SOV_fascist_womens_movement_idea = {
-
-			picture = SOV_fascist_womens_movement
-
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				conscription_factor = 0.1
-				industrial_capacity_factory = 0.1
-				industrial_capacity_dockyard = 0.1
-			}
-		}
-
-		SOV_the_true_tsars_idea = {
-
-			picture = SOV_the_true_tsars
-
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				weekly_manpower = 1500
-				stability_factor = 0.1
-			}
-		}
-
 #		SOV_organize_wreckers_idea = {
 #
 #			picture = SOV_organize_wreckers
@@ -1515,245 +1447,6 @@ ideas = {
 #		}
 
 
-		SOV_uncertain_counter_revolution_idea = {
-
-			picture = generic_disjointed_gov
-
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				stability_factor = -0.05
-			}
-		}
-
-
-		SOV_consolidate_power = {
-			picture = generic_volunteer_expedition_bonus
-
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				communism_drift = -0.2
-				stability_weekly = 0.005
-			}
-		}
-
-		SOV_rebuild_the_nation = {
-			picture = generic_goods_red_bonus
-
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				consumer_goods_expected_value = -0.03
-				industry_repair_factor = 0.25
-			}
-		}
-
-		SOV_restore_the_glory_of_the_motherland = {
-			picture = generic_morale_bonus
-
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				production_speed_buildings_factor = 0.1
-			}
-		}
-
-		SOV_rebuild_the_savior_cathedral = {
-			picture = generic_exploit_mines
-
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				original_tag = SOV
-				NOT = { has_government = communism }
-			}
-
-			modifier = {
-				production_speed_buildings_factor = 0.1
-			}
-		}
-
-		SOV_modernize_the_far_eastern_fleet = {
-
-			picture = generic_navy_bonus
-
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				refit_ic_cost = -0.5
-				refit_speed = 0.5
-			}
-		}
-
-		SOV_russian_political_influence = {
-			picture = generic_fascism_drift_2
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				stability_factor = -0.02
-				fascism_drift = 0.1
-			}
-		}
-
-		SOV_legacy_of_rome = {
-			picture = generic_monarchist_uprising
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				neutrality_drift = 0.1
-				stability_weekly = 0.001
-				war_support_factor = 0.1
-				army_attack_factor = 0.05
-				army_org_factor = 0.05
-			}
-		}
-
-		SOV_the_iron_wall_of_russian_resolve = {
-			picture = man_five_year_plan_tank
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			equipment_bonus = {
-				super_heavy_tank_chassis = {
-					build_cost_ic = -0.2
-					reliability = 0.05 instant = yes
-					armor_value = 0.05
-				}
-			}
-		}
-
-		SOV_russian_corporate_state = {
-			picture = man_five_year_plan_industry
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				industrial_capacity_factory = 0.05
-				industrial_capacity_dockyard = 0.05
-			}
-		}
-
-		SOV_our_slavic_commitments = {
-			picture = FRA_matignon_agreements
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				army_defence_factor = 0.1
-				army_morale_factor = 0.1
-			}
-		}
-
-		SOV_siberian_lessons = {
-			picture = can_wartime_prices_and_trade_board
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				acclimatization_cold_climate_gain_factor = 0.25
-				supply_consumption_factor = -0.1
-			}
-		}
-
-		SOV_romanov_reconstruction = {
-			picture = generic_intel_bonus
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-				original_tag = SOV
-			}
-
-			modifier = {
-				stability_weekly = 0.002
-				political_power_factor = 0.15
-			}
-		}
 
 		### ###   ##  ### ### # # #   #
 		 #  #  # #  #  #    # # #  # #
@@ -1761,74 +1454,6 @@ ideas = {
 		 #  #  # #  #  #  #   # #   #
 		 #  #  #  ##   #  ### # #   #
 
-		# Left Opposition Ideas
-		SOV_workers_government_idea = {
-
-			picture = generic_production_bonus
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-
-			}
-
-			modifier = {
-				production_speed_infrastructure_factor = 1.0
-			}
-		}
-
-
-		SOV_system_decentralization_idea = {
-
-			picture = SOV_system_decentralization
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-
-			}
-
-			modifier = {
-				stability_factor = 0.1
-				war_support_factor = 0.1
-				political_power_factor = -0.05
-			}
-		}
-
-		SOV_the_local_soviets_idea = {
-
-			picture = generic_morale_bonus
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-
-			}
-
-			modifier = {
-				drift_defence_factor = 0.2
-				party_popularity_stability_factor = 0.1
-				political_power_factor = -0.05
-				offensive_war_stability_factor = 0.1
-				defensive_war_stability_factor = 0.2
-				max_surrender_limit_offset = 0.15
-			}
-		}
 
 		SOV_strong_trade_unions_idea = {
 
@@ -1852,323 +1477,6 @@ ideas = {
 				industrial_capacity_dockyard = 0.05
 			}
 		}
-		SOV_the_peoples_revolution_idea = {
-
-			picture = generic_volunteer_expedition_bonus
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-
-			}
-
-			modifier = {
-				max_command_power = 20
-				recruitable_population = 0.02
-			}
-		}
-
-		SOV_support_of_the_peasants_idea = {
-
-			picture = generic_agrarian_reform
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-				SOV_is_right_opposition = yes
-			}
-			available = {
-
-			}
-
-			modifier = {
-				supply_consumption_factor = -0.05
-				air_range_factor = 0.05
-				land_reinforce_rate = 0.02
-			}
-		}
-
-		SOV_bukharin_consumer_priorities = {
-
-			picture = hol_the_foundations_of_defense
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-				has_country_flag = picked_bukharin
-			}
-
-			research_bonus = {
-				armor = -0.20
-				air_equipment = -0.20
-			}
-		}
-
-		SOV_administrative_reforms_idea = {
-
-			picture = hol_the_foundations_of_defense
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-
-			}
-
-			modifier = {
-				consumer_goods_expected_value = -0.02
-			}
-		}
-		SOV_local_organizations_idea = {
-
-			picture = generic_local_self_management
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-
-			}
-
-			modifier = {
-				political_advisor_cost_factor = -0.15
-			}
-		}
-		SOV_enemies_of_the_people_idea = {
-
-			picture = SPR_international_brigades
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-
-			}
-
-			modifier = {
-				intelligence_agency_defense = 0.10
-				army_core_defence_factor = 0.05
-				attack_bonus_against_cores = 0.05
-			}
-		}
-
-		SOV_the_fourth_international_idea = {
-			name = SOV_the_fourth_international
-
-			picture = fourth_international
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-				has_completed_focus = SOV_the_fourth_international
-				SOV_is_left_opposition = yes
-			}
-
-			modifier = {
-				political_power_factor = 0.15
-			}
-		}
-
-		SOV_organized_wreckers_idea = {
-
-			picture = SOV_organize_wreckers
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			available = {
-				always = yes
-			}
-
-			modifier = {
-				industry_repair_factor = -0.25
-				custom_modifier_tooltip = SOV_organized_wreckers_idea_tt
-			}
-		}
-
-		SOV_arms_purchases_idea = {
-
-			picture = MEX_callistas
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-				always = yes
-			}
-
-			modifier = {
-				industrial_capacity_factory = -0.1
-				consumer_goods_expected_value = 0.1
-			}
-		}
-		SOV_covert_military_buildup_idea = {
-
-			picture = man_five_year_plan_industry
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-				always = yes
-			}
-			on_remove = {
-				SOV = {
-					var:SOV.SOV_civil_war_start_state = {
-						add_building_construction = {
-							type = arms_factory
-							level = 3
-							instant_build = yes
-						}
-					}
-					country_event = {
-						id = NSB_soviet_civil_war_common.124
-						hours = 1
-					}
-				}
-
-			}
-
-			modifier = {
-				industrial_capacity_factory = -0.05
-				consumer_goods_expected_value = 0.15
-			}
-		}
-
-		SOV_covert_ukrainian_military_buildup_idea = {
-
-			picture = HUN_secret_rearmament
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-				always = yes
-			}
-			on_remove = {
-				SOV = {
-					country_event = {
-						id = NSB_soviet_civil_war_common.113
-						hours = 1
-					}
-				}
-			}
-
-			modifier = {
-				industrial_capacity_factory = -0.05
-				command_power_gain_mult = -0.25
-			}
-		}
-
-		SOV_foreign_funds_idea = {
-
-			picture = generic_foreign_capital
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-				always = yes
-			}
-			modifier = {
-				consumer_goods_expected_value = -0.1
-			}
-		}
-
-		SOV_support_from_farmers = {
-
-			picture = LIT_invested_in_farms
-			removal_cost = -1
-
-			allowed = {
-				always = no
-			}
-			allowed_civil_war = {
-
-			}
-			available = {
-				always = yes
-			}
-			modifier = {
-				consumer_goods_expected_value = -0.05
-				attrition = -0.1
-			}
-		}
-
-		SOV_trotskyist_revolutionary_agitation = {
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via focus
-			}
-
-			picture = SPR_international_brigades
-
-			modifier = {
-				communism_drift = 0.03
-				stability_factor = -0.1
-				drift_defence_factor = -0.1
-				custom_modifier_tooltip = SOV_trotskyist_revolutionary_agitation_tt
-			}
-		}
-
-		SOV_trotskyist_revolutionary_agitation_weakened = {
-			name = SOV_trotskyist_revolutionary_agitation
-
-			picture = SPR_international_brigades
-
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via focus
-			}
-
-			modifier = {
-				communism_drift = 0.01
-				stability_factor = -0.05
-			}
-		}
-
 		SOV_politicized_military = {
 
 			picture = generic_reserve_divisions
@@ -2211,14 +1519,9 @@ ideas = {
 				land_doctrine_cost_factor = 0.2
 				naval_doctrine_cost_factor = 0.2
 				air_doctrine_cost_factor = 0.2
-
 				drift_defence_factor = 0.15
-				army_core_defence_factor = 0.03
-				army_core_attack_factor = 0.03
-				max_command_power = 50
-
-				army_org_factor = 0.05
-				army_morale_factor = -0.1
+				army_core_defence_factor = 0.08
+				max_command_power = 20
 			}
 		}
 
@@ -2237,72 +1540,13 @@ ideas = {
 				land_doctrine_cost_factor = 0.1
 				naval_doctrine_cost_factor = 0.1
 				air_doctrine_cost_factor = 0.1
-
 				drift_defence_factor = 0.1
 				army_core_defence_factor = 0.03
 				command_power_gain_mult = 0.1
-
-				army_org_factor = -0.05
-				army_morale_factor = 0.1
+				army_morale_factor = 0.05
 			}
 		}
 
-		SOV_for_the_common_good_allies = { #NS for Soviet Allies
-
-			picture = can_wartime_prices_and_trade_board
-
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via focus
-			}
-
-			cancel = {
-				NOT = { is_in_faction_with = SOV }
-			}
-
-			targeted_modifier = {
-				tag = SOV
-				trade_cost_for_target_factor = -0.2
-				extra_trade_to_target_factor = 0.2
-				cic_to_target_factor = 0.05
-			}
-			modifier = {
-				consumer_goods_expected_value = -0.03
-			}
-		}
-
-		SOV_for_the_common_good_subjects = { #NS for Soviet Puppets
-
-			picture = can_wartime_prices_and_trade_board
-
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via focus
-			}
-
-			cancel = {
-				NOT = { is_Subject_of = SOV }
-			}
-
-			on_remove = {
-				if = {
-					limit = {
-						is_in_faction_with = SOV
-					}
-					add_ideas = SOV_for_the_common_good_allies
-				}
-			}
-
-			modifier = {
-				extra_trade_to_overlord_factor = 0.2
-				overlord_trade_cost_factor = -0.2
-				cic_to_overlord_factor = 0.15
-				mic_to_overlord_factor = 0.15
-				consumer_goods_expected_value = -0.03
-			}
-		}
 	}
 
 ##     ## #### ########  ########  ######## ##    ##    #### ########  ########    ###     ######
@@ -2314,24 +1558,6 @@ ideas = {
 ##     ## #### ########  ########  ######## ##    ##    #### ########  ######## ##     ##  ######
 
 	hidden_ideas = {
-		SOV_non_communism_aversion_ns = {
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via event
-			}
-
-			allowed_civil_war = {
-				has_government = communism
-			}
-
-			modifier = {
-				democratic_acceptance = -35
-				fascism_acceptance = -35
-				neutrality_acceptance = -35
-			}
-		}
-
 		SOV_national_specialists_ns = {
 			name = SOV_national_specialists
 

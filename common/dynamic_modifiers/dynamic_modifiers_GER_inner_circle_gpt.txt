@@ -1,0 +1,79 @@
+# Raised by focuses. The variables start at zero in the German history file.
+
+GER_army_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_GER_army
+	army_armor_speed_factor = GER_military_army_armor_speed_factor
+	org_loss_when_moving = GER_military_org_loss_when_moving
+	equipment_capture = GER_military_equipment_capture
+	initiative_factor = GER_military_initiative_factor
+	army_fuel_consumption_factor = GER_military_army_fuel_consumption_factor
+	max_dig_in_factor = GER_military_max_dig_in_factor
+	acclimatization_cold_climate_gain_factor = GER_military_acclimatization_cold_climate_gain_factor
+	land_doctrine_cost_factor = GER_military_land_doctrine_cost_factor
+	modifier_army_sub_unit_militia_attack_factor = GER_military_modifier_army_sub_unit_militia_attack_factor
+	modifier_army_sub_unit_militia_defence_factor = GER_military_modifier_army_sub_unit_militia_defence_factor
+	modifier_army_sub_unit_militia_max_org_factor = GER_military_modifier_army_sub_unit_militia_max_org_factor
+	experience_gain_army_factor = GER_military_experience_gain_army_factor
+	army_morale_factor = GER_military_army_morale_factor
+	mobilization_speed = GER_military_mobilization_speed
+	unit_leader_as_advisor_cp_cost_factor = GER_military_unit_leader_as_advisor_cp_cost_factor
+	command_power_gain_mult = GER_military_command_power_gain_mult
+}
+
+GER_navy_fascist_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_GER_navy
+	screening_efficiency = GER_military_screening_efficiency
+	navy_max_range_factor = GER_military_navy_max_range_factor
+	convoy_raiding_efficiency_factor = GER_military_convoy_raiding_efficiency_factor
+	naval_hit_chance = GER_military_naval_hit_chance
+}
+
+GER_airforce_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_GER_airforce
+	air_accidents_factor = GER_military_air_accidents_factor
+	air_ace_generation_chance_factor = GER_military_air_ace_generation_chance_factor
+	air_fuel_consumption_factor = GER_military_air_fuel_consumption_factor
+}
+
+GER_wunderwaffen_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_GER_wunderwaffen
+	special_project_speed_factor = GER_wunderwaffen_special_project_speed_factor
+	production_speed_facility_factor = GER_wunderwaffen_production_speed_facility_factor
+}
+
+# Inner Circle
+
+GER_the_inner_circle_dm = {
+	icon = GFX_idea_generic_fascism_drift_2
+	enable = { always = yes }
+	remove_trigger = {
+		NOT = { has_government = fascism }
+	}
+	custom_modifier_tooltip = GER_the_inner_circle_dm_tt
+}
+
+GER_four_year_plan_initiative_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	remove_trigger = {
+		ROOT = {
+			NOT = { is_core_of = ROOT.controller }
+		}
+	}
+	state_resources_factor = 0.1
+}
+
+GER_reichs_labor_initiative_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	remove_trigger = {
+		ROOT = {
+			NOT = { is_core_of = ROOT.controller }
+		}
+	}
+	state_production_speed_buildings_factor = 0.1
+}

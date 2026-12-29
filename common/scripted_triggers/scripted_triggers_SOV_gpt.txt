@@ -403,90 +403,18 @@ SOV_soviet_civil_war_not_started = {
 	}
 }
 
-SOV_is_opposition_state = {
-	custom_trigger_tooltip = {
-		tooltip = SOV_is_opposition_state_tt
-		OR = {
-			AND = {
-				has_state_flag = SOV_left_opposition_state
-				SOV = { SOV_is_left_opposition = yes }
-			}
-			AND = {
-				has_state_flag = SOV_right_opposition_state
-				SOV = { SOV_is_right_opposition = yes }
-			}
-			AND = {
-				has_state_flag = SOV_exiles_state
-				SOV = { SOV_is_exiles = yes }
-			}
-		}
-	}
-}
 
-
-SOV_is_unaligned_state = {
-	custom_trigger_tooltip = {
-		tooltip = SOV_is_unaligned_state_tt
-		NOT = {	has_state_flag = SOV_left_opposition_state }
-		NOT = { has_state_flag = SOV_right_opposition_state } 
-		NOT = { has_state_flag = SOV_stalinist_state } 
-		NOT = { has_state_flag = SOV_exiles_state } 
-
-		NOT = { has_state_flag = SOV_is_aligning_left }
-		NOT = { has_state_flag = SOV_is_aligning_right }
-		NOT = { has_state_flag = SOV_is_aligning_exiles }
-	}
-}
-
+# The Trotsky, Bukharin and exile paths are gone. Mexican and news scripts still ask for them.
 SOV_is_left_opposition = {
-	#custom_trigger_tooltip = {
-		#tooltip = SOV_is_left_opposition_tt
-		SOV = { has_completed_focus = SOV_the_left_opposition }
-	#}
-}
-
-SOV_advisor_is_aligned_left = {
-	SOV_is_left_opposition = yes 
-	has_completed_focus = SOV_gain_support_from_party_members
-	tag = SOV
-}
-SOV_advisor_is_aligned_right = {
-	SOV_is_right_opposition = yes 
-	has_completed_focus = SOV_gain_support_from_party_members
-	tag = SOV
-}
-SOV_advisor_is_aligned_centre = {
-	original_tag = SOV
-	NOT = { tag = SOV }
-	any_country = {
-		original_tag = SOV 
-		NOT = { has_completed_focus = SOV_gain_support_from_party_members } 
-	}
+	always = no
 }
 
 SOV_is_right_opposition = {
-	#custom_trigger_tooltip = {
-		#tooltip = SOV_is_right_opposition_tt
-		SOV = { has_completed_focus = SOV_the_right_opposition }
-	#}
+	always = no
 }
 
 SOV_is_exiles = {
-	#custom_trigger_tooltip = {
-		#tooltip = SOV_is_exiles_tt
-		SOV = { always = no }
-	#}
-}
-
-SOV_is_opposition = {
-	custom_trigger_tooltip = {
-		tooltip = SOV_is_opposition_tt
-		OR = {
-			SOV_is_left_opposition = yes 
-			SOV_is_right_opposition = yes 
-			SOV_is_exiles = yes 
-		}
-	}
+	always = no
 }
 
 
