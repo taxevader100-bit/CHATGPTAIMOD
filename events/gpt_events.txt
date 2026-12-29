@@ -2182,6 +2182,11 @@ country_event = {
 		
 	fire_only_once = yes
 	immediate = {
+	if = {
+		limit = { GER = { has_war_with = SOV } }
+		set_temp_variable = { tz_gdu_super_card = 46 }
+		tz_gdu_super_announce = yes
+	}
 	set_global_flag = sov_cap_lol
 	SOV = {
 		load_focus_tree = post_sov_cap
@@ -6715,6 +6720,13 @@ country_event = {
 	hidden = yes
 	is_triggered_only = yes
 	immediate = { sound_effect = tz_gdu_super_finland }
+}
+
+country_event = {
+	id = tz_gdu_super_audio.46
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { sound_effect = tz_gdu_super_neu_berlin }
 }
 
 
