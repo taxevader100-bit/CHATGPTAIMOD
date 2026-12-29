@@ -28,19 +28,7 @@ ideas = {
 				production_speed_industrial_complex_factor = 0.075
 			}
 		}
-		sov_refinery_effort = {
-			allowed = {
-				always = no
-			}
 
-			picture = generic_exploit_mines
-
-			removal_cost = -1
-
-			modifier = {
-				production_speed_synthetic_refinery_factor = 0.20
-			}
-		}
 		SOV_tool_relocation = {
 			name = "Relocation of Industrial Equipment"
 
@@ -56,21 +44,7 @@ ideas = {
 				production_factory_max_efficiency_factor = -0.1
 			}
 		}
-		SOV_tool_relocated = {
-			name = SOV_tool_relocated
 
-			removal_cost = -1
-
-			picture = generic_license_production
-
-			allowed = {
-				always = no
-			}
-
-			modifier = {
-				production_factory_max_efficiency_factor = 0.1
-			}
-		}
 		SOV_Danger_To_Heartland = {
 			removal_cost = -1
 
@@ -112,43 +86,12 @@ ideas = {
 			}
 		}
 
-		SOV_soviet_guards_ns = {
-			picture = NORDIC_army_communist
-			removal_cost = -1
-			allowed = { always = no }
-			allowed_civil_war = { original_tag = SOV }
-			modifier = {
-				army_infantry_attack_factor = 0.05
-				experience_loss_factor = -0.1
-			}
-		}
+
 
 		# One spirit in two stages: Lessons of War, then Kursk
-		SOV_operational_art_1_ns = {
-			name = SOV_operational_art
-			picture = SOV_red_army_alt
-			removal_cost = -1
-			allowed = { always = no }
-			allowed_civil_war = { original_tag = SOV }
-			modifier = {
-				army_attack_factor = 0.05
-				planning_speed = 0.10
-			}
-		}
 
-		SOV_operational_art_2_ns = {
-			name = SOV_operational_art
-			picture = SOV_red_army_alt
-			removal_cost = -1
-			allowed = { always = no }
-			allowed_civil_war = { original_tag = SOV }
-			modifier = {
-				army_attack_factor = 0.10
-				army_armor_attack_factor = 0.05
-				breakthrough_factor = 0.05
-				planning_speed = 0.15
-			}
-		}
+
+
 
 		SOV_kursk_salient_ns = {
 			picture = SOV_mine_warfare
@@ -212,7 +155,7 @@ ideas = {
 
 			picture = generic_acquire_tanks
 			modifier = {
-				army_armor_attack_factor = 0.1
+				army_armor_attack_factor = 0.05
 				army_infantry_attack_factor = 0.05
 				army_speed_factor = 0.1
 				winter_attrition_factor = -0.8
@@ -946,29 +889,7 @@ ideas = {
 		}
 
 
-		SOV_nkvd_nsb = {
-			name = nkvd
 
-			picture = nkvd_2
-
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via focus
-			}
-
-			allowed_civil_war = {
-				tag = SOV
-			}
-
-			modifier = {
-				land_reinforce_rate = 0.075
-				dig_in_speed_factor = 0.05
-
-
-				
-			}
-		}
 
 		SOV_stakhanovite_movement = {
 
@@ -985,10 +906,10 @@ ideas = {
 			}
 
 			modifier = {
-					army_armor_attack_factor = 0.08
-					army_armor_defence_factor = 0.08
-					mechanized_attack_factor = 0.08
-					mechanized_defence_factor = 0.08
+					army_armor_attack_factor = 0.05
+					army_armor_defence_factor = 0.05
+					mechanized_attack_factor = 0.05
+					mechanized_defence_factor = 0.05
 			}
 		}
 
@@ -1161,24 +1082,7 @@ ideas = {
 			}
 		}
 
-		SOV_central_headquarters_of_the_partisan_movement = {
-			removal_cost = -1
 
-			picture = MEX_politicised_army
-
-			allowed = {
-				always = no # Added via focus
-			}
-
-			allowed_civil_war = {
-				tag = SOV
-			}
-
-			modifier = {
-				target_sabotage_factor = 0.15
-				resistance_damage_to_garrison_on_our_occupied_states = 0.1
-			}
-		}
 
 
 		SOV_national_academy_of_sciences_puppet = {
@@ -1338,24 +1242,7 @@ ideas = {
 			}
 		}
 
-		SOV_rehabilitated_military_ns = {
-			removal_cost = -1
 
-			allowed = {
-				always = no # Added via focus
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			picture = generic_morale_bonus
-
-			modifier = {
-				land_reinforce_rate = 0.02
-				army_morale_factor = 0.10
-			}
-		}
 
 		SOV_military_reorganization_ns = {
 

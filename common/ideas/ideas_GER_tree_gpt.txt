@@ -1,0 +1,58 @@
+# Spirits of the German focus tree. Most focuses raise the staged spirits in dynamic_modifiers_GER_tree_gpt.txt instead.
+ideas = {
+	country = {
+		GER_defense_of_the_reich_ns = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_anti_air
+			modifier = {
+				air_home_defence_factor = 0.1
+				production_speed_anti_air_building_factor = 0.25
+			}
+			equipment_bonus = {
+				small_plane_airframe = { build_cost_ic = -0.05 instant = yes }
+			}
+		}
+		GER_elastic_defence_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_armor
+			modifier = {
+				army_speed_factor = 0.05
+				org_loss_when_moving = -0.1
+			}
+		}
+		GER_hold_fast_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_fortification_engineer_western_european_2d
+			modifier = {
+				no_supply_grace = 72
+				out_of_supply_factor = -0.1
+			}
+		}
+		GER_defense_of_italy_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_fortification_engineer_western_european_2d
+			modifier = {
+				dig_in_speed_factor = 0.15
+				production_speed_bunker_factor = 0.25
+			}
+		}
+		GER_battle_of_berlin_idea = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_fortification_engineer_western_european_2d
+			modifier = {
+				army_core_defence_factor = 0.1
+				no_supply_grace = 72
+			}
+		}
+	}
+}

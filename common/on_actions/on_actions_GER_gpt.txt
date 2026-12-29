@@ -73,18 +73,6 @@ on_actions = {
 		}
 	}
 
-	# The Inner Circle ends when Germany stops being fascist, for example as a puppet
-	on_ruling_party_change = {
-		effect = {
-			if = {
-				limit = { original_tag = GER NOT = { has_government = fascism } }
-				if = { limit = { check_variable = { GER_ascended_advisor_1 = 0 compare = not_equals } } GER_remove_replaced_advisor_1_effects = yes }
-				if = { limit = { check_variable = { GER_ascended_advisor_2 = 0 compare = not_equals } } GER_remove_replaced_advisor_2_effects = yes }
-				if = { limit = { check_variable = { GER_ascended_advisor_3 = 0 compare = not_equals } } GER_remove_replaced_advisor_3_effects = yes }
-			}
-		}
-	}
-
 	on_monthly_GER = {
 		effect = {
 			# If the date is past march 1st 1943, Germany declares Total war

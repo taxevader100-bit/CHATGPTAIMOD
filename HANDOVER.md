@@ -2,7 +2,7 @@
 
 Historical **multiplayer** mod for Hearts of Iron IV **1.20**. It should be fun, balanced, and still feel like WW2. Read sections 1 to 4 before changing anything. The rest is reference.
 
-Focus counts, defines and the Britain, Germany and Soviet notes were last checked against the files on 27 December 2026. The factory table in section 3 was not measured again.
+Germany and the Soviet Union were rebuilt on 29 December 2026 and are described in section 8. **They have not been run in the game yet.** The other notes were last checked against the files on 27 December 2026.
 
 ## 1. How a change should go
 
@@ -21,12 +21,15 @@ Focus counts, defines and the Britain, Germany and Soviet notes were last checke
 | Unlocking a division design, equipment, manpower | Focuses that hand out divisions |
 | A real institution or rivalry of that nation | A card game, a car race |
 | One spirit raised in stages | Many small spirits |
+| A choice that changes the war or leads on to something | A choice that ends in nothing |
 
 ## 2. The owner's rules
 
 **Balance**
 - National choices have a downside, but the trade must still be **worth taking**. Military choices have no downside.
-- Every percentage is at least 5%.
+- Every percentage is at least 5%, unless the owner names a smaller number himself.
+- **Few spirits.** The owner says that Japan and the USA collect too many (45 and 56 ideas in the lobby save, against 29 for Germany). Do not change those two until he asks, and do not repeat it elsewhere.
+- Balance for human players. The owner does not care what the AI picks.
 - No stability rewards for nations that already sit high. The Soviets start at 50% and Germany at 75%, so check first.
 - Do not move the dates of wars and big milestones without asking.
 - Minors get no new navy, air force or special forces. No changes to equipment statistics unless the owner asks. The tank changes he asked for are in section 5.
@@ -39,7 +42,7 @@ Focus counts, defines and the Britain, Germany and Soviet notes were last checke
 
 **Writing and pictures**
 - Plain English, dry, human, a little funny, with true details. No em dashes in game text.
-- Focus names are real phrases, not "Industrial Effort II". Descriptions are 30 to 55 words with one true story.
+- Focus names say plainly what the focus does or which event it is ("Convert the Soviet Railways", "Operation Typhoon"). No clever references. Descriptions are 20 to 35 words: first the effect, then one true detail. Look at Horst for the tone.
 - Every focus and spirit has its own icon. Focus icons may come from the owner's workshop mods. Event pictures may not: use vanilla `GFX_report_event_*`.
 - Show the real change to a spirit (`swap_ideas`, or `Modify <spirit> by` with variable tooltips), never a sentence that describes it.
 
@@ -79,17 +82,23 @@ This mod is not vanilla. From `common/defines/gpt_defines.lua`:
 | Canada (19 on the London route) | 21 | 26 |
 | Croatia (measured before 15 economic focuses were removed on 27 December, now lower) | 19 | 19 |
 | Mongolia (whole tree, about eight years) | 17 | 16 |
-| Soviet Union (81 focuses, one route; 4 civilian and 4 military more go to Mongolia) | 18 | 56 |
-| Germany | 58 | 46 |
+| Soviet Union (97 focuses, one route) | 22 | 64 |
+| Germany (116 focuses, Four Year Plan, without the war in the West) | 11 | 36 |
 
-Outside references for army strength are HORST (`3516496049`), TFB (`2559317737`) and Hearts of Oak (`2566601386`) in the workshop folder.
+Outside references are HORST (`3516496049`) and GDU (`3659621171`) in the workshop folder. TFB (`2559317737`) and Hearts of Oak (`2566601386`) are not on the PC: the download of Oak stopped because the disk was full.
+
+**What a real lobby looks like** (save `FRF_1943_08_24_08`, 17 players, played on the trees of `main`)
+- Germany: 332 divisions, 122 of them given by the Atlantic Wall focus. 598 military factories, 170 of 552 working ones on medium tanks, 76 on fighters. No modern artillery, fighters, close air support, anti-air or medium tanks left in stock.
+- Soviet Union: 254 divisions, 651 military factories, 300 of them on medium tanks. Moscow was lost, Leningrad and Stalingrad were held.
+- In the recorded battles from April to August 1943 the Soviets lost about 11.9 million men and the Axis 2.9 million.
+- **The Soviets fight the whole Axis.** Of 3,644 recorded battles, Germany was in 2,503, Hungary in 1,132, Spain in 452, Japan in 415 and Croatia in 157. The European Axis had 1,439 military factories.
 
 ## 4. Working setup
 
 - GitHub: https://github.com/taxevader100-bit/CHATGPTAIMOD. The paths below are on the owner's PC. Anyone else clones the repository and uses their own mod folder.
 - Repository: `AppData/Local/Temp/CHATGPTAIMOD`. It is in a Temp folder, so **push often** or move it.
-- Branches: work on `main` and push only to `main`, unless the owner says otherwise. `italy-rework` is no longer updated. Push only when the owner asks.
-- Local mod: `Documents/Paradox Interactive/Hearts of Iron IV/mod/chatgptaiclubmod`. Copy only changed files, after checking that the owner has not edited them there.
+- Branches: work on `main` and push only to `main`, unless the owner says otherwise. **Exception: the new German and Soviet trees are on `rework/german-soviet-trees`. Do not merge them into `main` until the owner says so.** `italy-rework` is no longer updated. Push only when the owner asks.
+- Local mod: `Documents/Paradox Interactive/Hearts of Iron IV/mod/chatgptaiclubmod`. Copy only changed files, after checking that the owner has not edited them there. Since 29 December it holds `rework/german-soviet-trees`, not `main`. When a file is deleted in the repository, delete it there too.
 - The owner tests in the game. Map or history changes need a new campaign, and every player needs the same version.
 - Other people push too, sometimes straight to `main`. Fetch before every push and merge their work. Never force push. Merge large branches in a separate git worktree.
 - **UK rework** (by skrubway): **in `main` since 26 December, and it stays** (owner's decision, 27 December). It was reverted once on 22 December; do not revert it again. skrubway works in the branch `CHUDWAY-UK-BIO-MODDING` and merges it himself.
@@ -110,8 +119,8 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 | Mexico (279) | By deviouslittleman, from Kaiserreich. Starts as a USA colony. New files end in `_MEX_tree_gpt`. No civil war. Balance not reviewed yet |
 | Czechoslovakia / Slovakia (55) | Tag `CZE`. Renamed by the cosmetic tag `CZE_SLO` when `GER_end_of_czechoslovakia` completes. Prewar spirits end then |
 | Mongolia (270) | Done. See below |
-| Germany (202) | Reworked on the branch `rework/german-soviet-trees`, on the vanilla layout. See section 8 |
-| Soviet Union (81) | Reworked on the branch `rework/german-soviet-trees`. One Stalin path in nine chapters, see section 8. The opposition paths and the civil war are gone from the tree, the events, the effects and the spirits. Balance is estimated from the files, not tested in a game |
+| Germany (116) | New tree on the branch `rework/german-soviet-trees`: economy, the Reich at war, and the Wehrmacht with the Endsieg below it. See section 8 |
+| Soviet Union (97) | New tree on the branch `rework/german-soviet-trees`: industry, the Red Army with its air force and fleet, politics, and the war. See section 8 |
 
 **Mongolia**
 - Drawn in the shape of a ger. Deliberately silly and far too big, both at the owner's request: rule 4 in section 1 does not apply here, but keep the finished totals where they are.
@@ -130,7 +139,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 | Races and Slots | Replaced blackjack. One window with two tabs, opened from its decision category. Slots cost 25 political power every 30 days. Uma Musume races cost 50 every 60 days and pay 1 to 4 factories. The AI plays through two hidden decisions. The odds in `gpt_gaming_l_english.yml` must match `gpt_gaming_effects.txt` |
 | Bottom of the Ninth (USA) | Baseball minigame, in the category Main Street and the White House, every 90 days. Win 100 political power, tie 40, loss 10 |
 | Fleet stories | `gpt_navy` events, players only. Each country hears each story once |
-| Endsieg (Germany) | 17 focuses for a losing Germany. Events in `events_GER_endsieg_gpt.txt` |
+| Endsieg (Germany) | 11 focuses for a losing Germany, ending in the Battle of Berlin. Events in `events_GER_endsieg_gpt.txt` |
 | No Asia | Test with `gpt_no_asia = yes`. A focus that waits for war with Japan needs a way out. Check `country_exists = JAP` before giving Japan land |
 | Paratroopers | Removed. The techs, doctrines, raids and airdrop projects are switched off, not deleted. Do not hand them out |
 | Submarines | Back in, all four hulls and both snorkels. Submarine focuses use `ss_tech`, not `dd_tech` |
@@ -145,7 +154,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 ## 6. Technical traps
 
 - The `.mod` file **replaces** whole vanilla folders (focuses, events, ideas, decisions, characters, effects and more). Anything borrowed from vanilla needs every idea, effect, event and trait it refers to.
-- An empty file with a vanilla name switches the vanilla file off, sometimes on purpose. `ger_inner_circle_inlay_window.txt` is no longer empty: it shows the German Inner Circle.
+- An empty file with a vanilla name switches the vanilla file off, sometimes on purpose. Leave `ger_inner_circle_inlay_window.txt` alone.
 - After removing a focus, idea or event, search the **whole mod** for its id. Other nations wait for it.
 - Script files are UTF-8 without BOM. Localisation needs the BOM.
 - A new state needs `history/states`, `map/buildings.txt` (every building type), `map/airports.txt` and `map/rocketsites.txt`. State numbers may not have gaps. Ports placed one map row off crash the campaign start.
@@ -161,6 +170,9 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 - A small state should not hold most of a country's victory points: losing 80% of them means surrender.
 - `on_startup` has no scope: triggers must sit inside a country, for example `GER = { ... }`. In history files a free-standing `else` is ignored, so write two `if` blocks.
 - Ship designs must follow this mod's own module rules (`dp_ship_secondaries`, no `ship_secondaries_3`). Copied vanilla designs are rejected and the ships start broken.
+- Bonuses for one area are dynamic modifiers on states. `scope = GER` limits them to one country, and `attacker_modifier = yes` makes them count for attackers from outside the state. For several countries, add the modifier once per country (`GER_chosen_front_effect`).
+- Bonuses against one country sit in `targeted_modifier`, outside `modifier`. A script that reads only `modifier` misses the 20% of Fall Blau.
+- Saves are binary. Strings (tags, focuses, equipment, ideas) are readable in them, field names are numbers.
 - Every screen needs a decision that opens it and a button that closes it, for humans only (`is_ai = no`).
 
 ## 7. Checks before saying it is done
@@ -168,37 +180,49 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 1. Braces balance in every changed file.
 2. Every focus, idea, event, effect, picture and text that is used exists, across the whole mod.
 3. Every focus can be reached on every route. No overlaps.
-4. Finished-tree totals fit section 3. Look for one focus that gives far more than its neighbours.
-5. No stability rewards without a reason, nothing under 5%, no repeated icons.
-6. Costs, limits, AI behaviour and closing buttons work in every decision and screen.
-
+4. Finished-tree totals fit section 3. Look for one focus that gives far more than its neighbours. Add up all attack, defence and organisation of both sides, with `targeted_modifier` and all allies.
+5. No stability rewards without a reason, nothing under 5% that the owner did not ask for, no repeated icons, few spirits.
+6. Costs, limits and closing buttons work in every decision and screen.
 7. After the owner has run the game, read `Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log`, and `crashes/` if it crashed. The game finds errors that searching the files does not.
 
-## 8. Next: Germany and the Soviet Union
+## 8. Germany and the Soviet Union: the new trees
+
+Built on 29 December 2026 from vanilla, GDU, Horst, the old tree of this mod and the lobby save in section 3. On the branch `rework/german-soviet-trees` and in the local mod. **Next step: the owner tests, then read `error.log`.**
+
+Watch in the test: whether the Soviets hold in 1941 when the Allies do nothing. If they break, shorten the 150 days of `GER_chosen_front_effect` first and leave the percentages of the owner alone.
 
 ### Germany: what is there
 
-- 202 focuses in nine chapters: army, air force, navy, economy, politics and the west, Inner Circle, Barbarossa, Endsieg, and the East after Operation Suvorov. All old ids were kept. Vanilla's Oppose Hitler paths, its colonies, China, Japan, Turkey and Yugoslavia branches and the paratroopers were left out.
-- Texts are in `ger_tree_l_english.yml` and `ger_endsieg_l_english.yml`. Icons from the workshop mod Collapsing World are in `gfx/interface/goals/ger_saga` and `interface/gpt_GER_saga.gfx`.
-- **Inner Circle** (files `*_GER_inner_circle_gpt.txt`): Führerprinzip opens it, up to three advisers sit in it, and they finish their own focuses by event. The day counts at the top of `events_GER_inner_circle_gpt.txt` must stay seven times the costs at the top of `focus_GER_gpt.txt`. Göring needs the Four Year Plan. Start values are in the German history file.
-- The army, navy and air force each have one spirit that focuses raise in stages. The variables are called `GER_military_*`. None of them gives land attack or defence, on purpose.
-- Barbarossa: the start, dates, wars and missions are unchanged. The spirit `GER_barbarossa` lost its supply, railway, reinforcement and dig-in parts, and the answers after the start give them back one by one. Do not add to it without taking something away.
+- 116 focuses in three trees. Texts are in `ger_tree_l_english.yml`, spirits in `ideas_GER_tree_gpt.txt` and `dynamic_modifiers_GER_tree_gpt.txt`. The Inner Circle is gone.
+- **Few spirits.** Focuses raise three staged spirits: `GER_economy_modifier`, `GER_army_modifier` and `GER_airforce_modifier`. Cheaper equipment uses `add_equipment_bonus`, which needs no spirit. Do the same for anything new.
+- Names say what a focus does. Descriptions explain the effect with one historical detail.
+- **Three trees:** the economy, the Reich at war (diplomacy, the West, Africa, Barbarossa), and the Wehrmacht with army, air force and navy under one first focus. The army and the air force meet in Combined Arms.
+- **Economy:** Schacht, Thomas or the Four Year Plan. Every route reaches Fall Weiß with 44 to 46 factories and refineries from focuses. The tree of `main` gave 42 in the lobby game of 29 December 2026.
+- **Barbarossa:** the spirit `GER_barbarossa` is the one from `main` (160 days). Do not change it, nor the versions for Italy and the minors. On top of it, the area Germany chooses in 1941 and 1942 gives the whole Axis 2.5% attack and the Soviets 65% less entrenchment for 150 days, at the owner's request (`GER_chosen_front_effect`).
+- In 1942 Germany chooses the center (Second Moscow Offensive) or Stalingrad, which includes the Caucasus and its oil. Moscow itself has no bonus.
+- The attack bonuses against the Soviets are in `targeted_modifier` blocks: Barbarossa 17.5% (15% for Italy and the minors), Blau 20%, Citadel 18%, Solstice 15%. Read them when you compare the two sides.
+- Other choices in the East: railways, winter equipment or ammunition in the winter of 1941, and elastic defense or no retreat in 1943.
+- **Divisions from focuses:** only the Atlantic Wall (122, half equipped, the lobby needs them), the SS (21) and the Afrika Korps (17). All other focuses give Germany no units and no equipment, at the owner's request. The 102 Volkssturm divisions and two Tiger divisions of the old tree are gone. The Volkssturm now gives recruits and shorter training.
 - Shares the Axis branch (`AXIS_cum`) with other nations. Check them after any change.
-- Two economic routes: the Four Year Plan or Schacht. On the Schacht route, `GER_france_taken` gives a spirit whose production efficiency cap grows 0.75% a month without a limit (`on_actions_GER_gpt.txt`).
-- Seven decisions (`gpt_GER_ss_decisions.txt`) raise two veteran SS panzer divisions each, one decision every two months from October 1941 to October 1942, at the owner's request. They use the newest researched equipment. The focus `GER_Recruit_The_SS` is separate and gives two tank and 19 infantry divisions.
-- The Atlantic Wall (`GER_atlantikwall`) covers only the Channel coast and Brittany in France, plus the Netherlands and Greece, at the owner's request.
-- Barbarossa already gives timed spirits (`GER_barbarossa`, 160 days) and city missions. A War Room must replace or fit these, not stack on them.
-- The last 5 focuses, at the right end of the tree, answer the West Russian Front (below). They stay hidden until the flag `gpt_operation_suvorov` is set, and are much weaker than the Front on purpose.
+- On every route, `GER_france_taken` gives a spirit whose production efficiency cap grows 0.75% a month without a limit (`on_actions_GER_gpt.txt`). It excludes moving French industry to Germany.
+- Seven decisions (`gpt_GER_ss_decisions.txt`) raise two veteran SS panzer divisions each, one decision every two months from October 1941 to October 1942.
+- The last 3 focuses of the East answer the West Russian Front. They stay hidden until the flag `gpt_operation_suvorov` is set.
 
 ### Soviet Union: what is there
 
-- 81 focuses, about 65 on one route: the plan, the arsenal, the Party, agitprop, the Red Army, the border, the war, the air force and the fleet. Icons are in `goals/sov_saga`, sprites in `interface/gpt_SOV_saga.gfx`, texts in `sov_saga_l_english.yml`.
-- Forks: home engineers or foreign experts, civilian or arms plan, tanks or guns or rifles, heroes or the collective, three uses for the concrete, commissars or one commander, penal units or Guards, three ways to praise Stalin, ground attack or fighters, submarines or sailors ashore.
-- **Dates carry the balance.** The army attacks 5% worse until Military Reorganization in spring 1942. The Winter Offensive (from 1 December 1941, 75 days) and Uranus (November 1942 to February 1943, 60 days) use `army_core_attack_factor`, so they win back Soviet land and stop at the border. Permanent attack comes from the Guards (+5% infantry, from July 1942) and from `SOV_operational_art_1_ns` and `_2_ns` (January and June 1943, +10% in the end). Do not move these earlier.
-- Brothers and Sisters (`SOV_desperate_measures`) gives +10% defence on Soviet soil for 200 days. Nothing timed covers the summer of 1942 until Order 227, a decision that opens on 28 July 1942. That gap is on purpose.
-- Bagration opens on 1 June 1944. It used to be 1 January 1945.
-- Baltic, Karelia and Bessarabia still change hands through the German focus `GER_mol_rib_pact`. The Soviet focuses only build there.
-- `SOV_is_left_opposition`, `SOV_is_right_opposition` and `SOV_is_exiles` are now always false. Mexican events and one news event still ask for them.
+- 97 focuses in four trees: industry, the Red Army, politics, and the war as a tree of its own at the right end.
+- The war tree goes year by year. Its regional bonuses are state modifiers with `scope = SOV` (`dynamic_modifiers_SOV_war_gpt.txt`): 5% defence or attack and 10% supply for 90 to 150 days. They answer the areas Germany chooses, so look at both sides together.
+- Texts are in `sov_saga_l_english.yml`. The staged spirits are the Red Army, the air force, the plan and the defense industry.
+- The Stalin focuses (Great Commander to Father of the Nations) are the ones from `main` and do not exclude each other.
+- Stalingrad is one focus, at the owner's request. It ends the recovery penalty of 1941, reduces terrain penalties for good and gives 10% attack on Soviet soil for 120 days.
+- A choice must lead on to something or change the game by itself. The owner does not want choices that end in nothing.
+- **Dates carry the balance.** The army attacks 5% worse until Military Reorganization in spring 1942. Permanent attack for all troops is 5%, from Lessons of War in January 1943. The Guards give the infantry 5% more, and tanks get 5% after Kursk. The winter and Uranus bonuses only work on Soviet soil.
+- The Great Patriotic War (`SOV_desperate_measures`) gives 10% defence on Soviet soil for 200 days.
+- **They fight the whole Axis, not only Germany** (section 3). Their focuses give what the lobby game had: 64 military factories, 30% output, 25% efficiency and about a third more recruits.
+- The three fort lines are part of the choice of 1941: Leningrad brings the sea fortresses, Smolensk the lines around Moscow, Kyiv the Stalin Line.
+- Forks in the war: Urals, Siberia or Central Asia for the factories. At the front: Leningrad, Smolensk or Kyiv; Kharkiv or defense; Little Saturn or Iskra; Dnipro or Smolensk; Lviv or Iași; Zhukov or Konev.
+- Baltic, Karelia and Bessarabia still change hands through the German focus `GER_mol_rib_pact`.
+- `SOV_is_left_opposition`, `SOV_is_right_opposition` and `SOV_is_exiles` are always false. Mexican events and one news event still ask for them.
 
 **Losing Moscow in 1941** (at the owner's request)
 - `sov_red_guards.1` raises 150 rifle and 12 tank divisions of Red Guards (40 width) around Stalingrad.
@@ -221,15 +245,17 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 
 ### Ideas, not approved
 
-- Germany: the General Staff against Hitler's headquarters, a daily situation conference, the East region by region.
-- Soviet Union: the Party against the Red Army, a Stavka session, defensive operations for 1941.
+- Germany: the General Staff against Hitler's headquarters, a daily situation conference.
+- Soviet Union: the Party against the Red Army, a Stavka session.
 
 ## 9. Open questions for the owner
 
 - Should the USA lose its nuclear focuses, as Japan did?
 - Is No Asia too hard on the USA? Should the "No asia" start keep the USA in the game?
 - Has the crash on campaign start been confirmed as fixed? On 22 December the game loaded to day 1 without mod errors, but the owner's PC was short of memory and disk space, which may also cause crashes.
-- Should the Schacht route's monthly growth have a limit?
+- Should the monthly growth from the French factories (`GER_france_taken`) have a limit? It is open to every route now, not only Schacht.
+- Stalin as field marshal has attack 14 in `SOV_great_commander`, as on `main`. Is that a typo for 4?
+- North Africa still gives 5% attack and defence in the areas Germany chooses. Should it follow the 2.5% of the East?
 - Do Mexico and the reworked Britain fit the balance targets in section 3?
 - The commits merged on 27 December change plane, tank and marine commando statistics, against the rule in section 2. Keep them and change the rule, or take them back?
 - About 45 events are called but do not exist, mostly news pop-ups. They are harmless. Restore or remove them?
