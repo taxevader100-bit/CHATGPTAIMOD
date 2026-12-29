@@ -430,3 +430,103 @@ FRF_inherit_doctrines = {
 	if = { limit = { FRA = { has_doctrine = marines_2 } } set_sub_doctrine = marines_2 }
 	if = { limit = { FRA = { has_doctrine = dispersed_armor } } set_sub_doctrine = dispersed_armor }
 }
+
+# Scope: FRF, before FRA is annexed. Marks every special project France finished as finished for Free France,
+# which also gives the project's spirit, equipment and technology again.
+# Add new projects from common/special_projects/projects here.
+FRF_inherit_special_projects = {
+	# Checked in naval_projects.txt so the swap does not hand out a second Habakkuk
+	set_country_flag = FRF_inheriting_projects
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_air_bouncing_bomb } NOT = { is_special_project_completed = sp:sp_air_bouncing_bomb } } complete_special_project = sp:sp_air_bouncing_bomb }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_air_earthshaker_bomb } NOT = { is_special_project_completed = sp:sp_air_earthshaker_bomb } } complete_special_project = sp:sp_air_earthshaker_bomb }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_air_intercontinental_bomber } NOT = { is_special_project_completed = sp:sp_air_intercontinental_bomber } } complete_special_project = sp:sp_air_intercontinental_bomber }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_air_jet_engine } NOT = { is_special_project_completed = sp:sp_air_jet_engine } } complete_special_project = sp:sp_air_jet_engine }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_air_axial_jet_engine } NOT = { is_special_project_completed = sp:sp_air_axial_jet_engine } } complete_special_project = sp:sp_air_axial_jet_engine }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_air_supersonic_jet } NOT = { is_special_project_completed = sp:sp_air_supersonic_jet } } complete_special_project = sp:sp_air_supersonic_jet }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_air_helicopter } NOT = { is_special_project_completed = sp:sp_air_helicopter } } complete_special_project = sp:sp_air_helicopter }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_land_stronghold_network } NOT = { is_special_project_completed = sp:sp_land_stronghold_network } } complete_special_project = sp:sp_land_stronghold_network }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_land_military_engineering_vehicles } NOT = { is_special_project_completed = sp:sp_land_military_engineering_vehicles } } complete_special_project = sp:sp_land_military_engineering_vehicles }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_land_land_cruiser } NOT = { is_special_project_completed = sp:sp_land_land_cruiser } } complete_special_project = sp:sp_land_land_cruiser }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_land_super_heavy_howitzer } NOT = { is_special_project_completed = sp:sp_land_super_heavy_howitzer } } complete_special_project = sp:sp_land_super_heavy_howitzer }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_land_self_propelled_super_heavy_howitzer } NOT = { is_special_project_completed = sp:sp_land_self_propelled_super_heavy_howitzer } } complete_special_project = sp:sp_land_self_propelled_super_heavy_howitzer }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_land_super_heavy_railway_gun } NOT = { is_special_project_completed = sp:sp_land_super_heavy_railway_gun } } complete_special_project = sp:sp_land_super_heavy_railway_gun }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_land_multi_charge_large_caliber_gun } NOT = { is_special_project_completed = sp:sp_land_multi_charge_large_caliber_gun } } complete_special_project = sp:sp_land_multi_charge_large_caliber_gun }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_cruiser_submarine } NOT = { is_special_project_completed = sp:sp_naval_cruiser_submarine } } complete_special_project = sp:sp_naval_cruiser_submarine }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_fleet_submarine } NOT = { is_special_project_completed = sp:sp_naval_fleet_submarine } } complete_special_project = sp:sp_naval_fleet_submarine }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_nuclear_submarine } NOT = { is_special_project_completed = sp:sp_naval_nuclear_submarine } } complete_special_project = sp:sp_naval_nuclear_submarine }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_rocket_launching_submarine } NOT = { is_special_project_completed = sp:sp_naval_rocket_launching_submarine } } complete_special_project = sp:sp_naval_rocket_launching_submarine }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_nuclear_missile_submarine } NOT = { is_special_project_completed = sp:sp_naval_nuclear_missile_submarine } } complete_special_project = sp:sp_naval_nuclear_missile_submarine }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_nuclear_torpedo } NOT = { is_special_project_completed = sp:sp_naval_nuclear_torpedo } } complete_special_project = sp:sp_naval_nuclear_torpedo }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_midget_submarine } NOT = { is_special_project_completed = sp:sp_naval_midget_submarine } } complete_special_project = sp:sp_naval_midget_submarine }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_aip_engine } NOT = { is_special_project_completed = sp:sp_naval_aip_engine } } complete_special_project = sp:sp_naval_aip_engine }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_anechoic_tiles } NOT = { is_special_project_completed = sp:sp_naval_anechoic_tiles } } complete_special_project = sp:sp_naval_anechoic_tiles }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_torpedo_cruiser } NOT = { is_special_project_completed = sp:sp_naval_torpedo_cruiser } } complete_special_project = sp:sp_naval_torpedo_cruiser }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_super_heavy_battleship } NOT = { is_special_project_completed = sp:sp_naval_super_heavy_battleship } } complete_special_project = sp:sp_naval_super_heavy_battleship }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_modern_battleship } NOT = { is_special_project_completed = sp:sp_naval_modern_battleship } } complete_special_project = sp:sp_naval_modern_battleship }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_modern_carrier } NOT = { is_special_project_completed = sp:sp_naval_modern_carrier } } complete_special_project = sp:sp_naval_modern_carrier }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_ice_carrier } NOT = { is_special_project_completed = sp:sp_naval_ice_carrier } } complete_special_project = sp:sp_naval_ice_carrier }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_underway_replenishment } NOT = { is_special_project_completed = sp:sp_naval_underway_replenishment } } complete_special_project = sp:sp_naval_underway_replenishment }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_naval_proximity_fuze } NOT = { is_special_project_completed = sp:sp_naval_proximity_fuze } } complete_special_project = sp:sp_naval_proximity_fuze }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_nuclear_reactor } NOT = { is_special_project_completed = sp:sp_nuclear_reactor } } complete_special_project = sp:sp_nuclear_reactor }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_commercial_nuclear_reactor } NOT = { is_special_project_completed = sp:sp_commercial_nuclear_reactor } } complete_special_project = sp:sp_commercial_nuclear_reactor }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_nuclear_engines } NOT = { is_special_project_completed = sp:sp_nuclear_engines } } complete_special_project = sp:sp_nuclear_engines }
+	# Finishing this project gives a bomb, take that one back
+	if = {
+		limit = { FRA = { is_special_project_completed = sp:sp_nuclear_bomb } NOT = { is_special_project_completed = sp:sp_nuclear_bomb } }
+		complete_special_project = sp:sp_nuclear_bomb
+		add_nuclear_bombs = -1
+	}
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_thermo_nuclear_bomb } NOT = { is_special_project_completed = sp:sp_thermo_nuclear_bomb } } complete_special_project = sp:sp_thermo_nuclear_bomb }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_nuclear_warheads } NOT = { is_special_project_completed = sp:sp_nuclear_warheads } } complete_special_project = sp:sp_nuclear_warheads }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_rockets_flying_bomb } NOT = { is_special_project_completed = sp:sp_rockets_flying_bomb } } complete_special_project = sp:sp_rockets_flying_bomb }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_rockets_ballistic_missile } NOT = { is_special_project_completed = sp:sp_rockets_ballistic_missile } } complete_special_project = sp:sp_rockets_ballistic_missile }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_rockets_medium_range_ballistic_missile } NOT = { is_special_project_completed = sp:sp_rockets_medium_range_ballistic_missile } } complete_special_project = sp:sp_rockets_medium_range_ballistic_missile }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_rockets_long_range_ballistic_missile } NOT = { is_special_project_completed = sp:sp_rockets_long_range_ballistic_missile } } complete_special_project = sp:sp_rockets_long_range_ballistic_missile }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_rockets_ground_to_air_missile } NOT = { is_special_project_completed = sp:sp_rockets_ground_to_air_missile } } complete_special_project = sp:sp_rockets_ground_to_air_missile }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_rocket_interceptor } NOT = { is_special_project_completed = sp:sp_rocket_interceptor } } complete_special_project = sp:sp_rocket_interceptor }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_land_walkers } NOT = { is_special_project_completed = sp:sp_land_walkers } } complete_special_project = sp:sp_land_walkers }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_walker_modules } NOT = { is_special_project_completed = sp:sp_walker_modules } } complete_special_project = sp:sp_walker_modules }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_glide_bomb } NOT = { is_special_project_completed = sp:sp_esp_air_glide_bomb } } complete_special_project = sp:sp_esp_air_glide_bomb }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_night_maritime_radar } NOT = { is_special_project_completed = sp:sp_esp_air_night_maritime_radar } } complete_special_project = sp:sp_esp_air_night_maritime_radar }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_chaff_ecm } NOT = { is_special_project_completed = sp:sp_esp_air_chaff_ecm } } complete_special_project = sp:sp_esp_air_chaff_ecm }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_turboprop_engine } NOT = { is_special_project_completed = sp:sp_esp_air_turboprop_engine } } complete_special_project = sp:sp_esp_air_turboprop_engine }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_early_aam } NOT = { is_special_project_completed = sp:sp_esp_air_early_aam } } complete_special_project = sp:sp_esp_air_early_aam }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_aerial_refueling } NOT = { is_special_project_completed = sp:sp_esp_air_aerial_refueling } } complete_special_project = sp:sp_esp_air_aerial_refueling }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_silbervogel } NOT = { is_special_project_completed = sp:sp_esp_air_silbervogel } } complete_special_project = sp:sp_esp_air_silbervogel }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_vtol_triebflugel } NOT = { is_special_project_completed = sp:sp_esp_air_vtol_triebflugel } } complete_special_project = sp:sp_esp_air_vtol_triebflugel }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_flying_pancake } NOT = { is_special_project_completed = sp:sp_esp_air_flying_pancake } } complete_special_project = sp:sp_esp_air_flying_pancake }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_bat_pigeon_weapons } NOT = { is_special_project_completed = sp:sp_esp_air_bat_pigeon_weapons } } complete_special_project = sp:sp_esp_air_bat_pigeon_weapons }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_mistel_fugo } NOT = { is_special_project_completed = sp:sp_esp_air_mistel_fugo } } complete_special_project = sp:sp_esp_air_mistel_fugo }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_air_wind_cannon } NOT = { is_special_project_completed = sp:sp_esp_air_wind_cannon } } complete_special_project = sp:sp_esp_air_wind_cannon }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_infrared_night_vision } NOT = { is_special_project_completed = sp:sp_esp_land_infrared_night_vision } } complete_special_project = sp:sp_esp_land_infrared_night_vision }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_armored_rocket_barrage } NOT = { is_special_project_completed = sp:sp_esp_land_armored_rocket_barrage } } complete_special_project = sp:sp_esp_land_armored_rocket_barrage }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_airborne_assault_armor } NOT = { is_special_project_completed = sp:sp_esp_land_airborne_assault_armor } } complete_special_project = sp:sp_esp_land_airborne_assault_armor }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_early_atgm } NOT = { is_special_project_completed = sp:sp_esp_land_early_atgm } } complete_special_project = sp:sp_esp_land_early_atgm }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_penicillin_plasma } NOT = { is_special_project_completed = sp:sp_esp_land_penicillin_plasma } } complete_special_project = sp:sp_esp_land_penicillin_plasma }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_flying_tank } NOT = { is_special_project_completed = sp:sp_esp_land_flying_tank } } complete_special_project = sp:sp_esp_land_flying_tank }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_goliath_demolition } NOT = { is_special_project_completed = sp:sp_esp_land_goliath_demolition } } complete_special_project = sp:sp_esp_land_goliath_demolition }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_canal_defence_light } NOT = { is_special_project_completed = sp:sp_esp_land_canal_defence_light } } complete_special_project = sp:sp_esp_land_canal_defence_light }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_cultivator_trencher } NOT = { is_special_project_completed = sp:sp_esp_land_cultivator_trencher } } complete_special_project = sp:sp_esp_land_cultivator_trencher }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_kugelpanzer } NOT = { is_special_project_completed = sp:sp_esp_land_kugelpanzer } } complete_special_project = sp:sp_esp_land_kugelpanzer }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_panjandrum } NOT = { is_special_project_completed = sp:sp_esp_land_panjandrum } } complete_special_project = sp:sp_esp_land_panjandrum }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_land_submersible_tank } NOT = { is_special_project_completed = sp:sp_esp_land_submersible_tank } } complete_special_project = sp:sp_esp_land_submersible_tank }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_naval_hedgehog_squid } NOT = { is_special_project_completed = sp:sp_esp_naval_hedgehog_squid } } complete_special_project = sp:sp_esp_naval_hedgehog_squid }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_naval_acoustic_torpedo } NOT = { is_special_project_completed = sp:sp_esp_naval_acoustic_torpedo } } complete_special_project = sp:sp_esp_naval_acoustic_torpedo }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_naval_blind_fire_radar } NOT = { is_special_project_completed = sp:sp_esp_naval_blind_fire_radar } } complete_special_project = sp:sp_esp_naval_blind_fire_radar }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_naval_mulberry_pluto } NOT = { is_special_project_completed = sp:sp_esp_naval_mulberry_pluto } } complete_special_project = sp:sp_esp_naval_mulberry_pluto }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_naval_angled_deck_catapult } NOT = { is_special_project_completed = sp:sp_esp_naval_angled_deck_catapult } } complete_special_project = sp:sp_esp_naval_angled_deck_catapult }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_naval_maiale_torpedo } NOT = { is_special_project_completed = sp:sp_esp_naval_maiale_torpedo } } complete_special_project = sp:sp_esp_naval_maiale_torpedo }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_naval_tsunami_bomb } NOT = { is_special_project_completed = sp:sp_esp_naval_tsunami_bomb } } complete_special_project = sp:sp_esp_naval_tsunami_bomb }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_naval_rocket_lct_concrete } NOT = { is_special_project_completed = sp:sp_esp_naval_rocket_lct_concrete } } complete_special_project = sp:sp_esp_naval_rocket_lct_concrete }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_nuclear_electronic_computer } NOT = { is_special_project_completed = sp:sp_esp_nuclear_electronic_computer } } complete_special_project = sp:sp_esp_nuclear_electronic_computer }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_nuclear_transistor } NOT = { is_special_project_completed = sp:sp_esp_nuclear_transistor } } complete_special_project = sp:sp_esp_nuclear_transistor }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_nuclear_gaseous_diffusion } NOT = { is_special_project_completed = sp:sp_esp_nuclear_gaseous_diffusion } } complete_special_project = sp:sp_esp_nuclear_gaseous_diffusion }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_nuclear_coal_liquefaction } NOT = { is_special_project_completed = sp:sp_esp_nuclear_coal_liquefaction } } complete_special_project = sp:sp_esp_nuclear_coal_liquefaction }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_nuclear_sun_gun } NOT = { is_special_project_completed = sp:sp_esp_nuclear_sun_gun } } complete_special_project = sp:sp_esp_nuclear_sun_gun }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_nuclear_ku_go_death_ray } NOT = { is_special_project_completed = sp:sp_esp_nuclear_ku_go_death_ray } } complete_special_project = sp:sp_esp_nuclear_ku_go_death_ray }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_nuclear_sound_cannon } NOT = { is_special_project_completed = sp:sp_esp_nuclear_sound_cannon } } complete_special_project = sp:sp_esp_nuclear_sound_cannon }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_nuclear_tv8_nuclear_tank } NOT = { is_special_project_completed = sp:sp_esp_nuclear_tv8_nuclear_tank } } complete_special_project = sp:sp_esp_nuclear_tv8_nuclear_tank }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_nuclear_atomic_annie } NOT = { is_special_project_completed = sp:sp_esp_nuclear_atomic_annie } } complete_special_project = sp:sp_esp_nuclear_atomic_annie }
+	if = { limit = { FRA = { is_special_project_completed = sp:sp_esp_nuclear_nb36h_bomber } NOT = { is_special_project_completed = sp:sp_esp_nuclear_nb36h_bomber } } complete_special_project = sp:sp_esp_nuclear_nb36h_bomber }
+	clr_country_flag = FRF_inheriting_projects
+}

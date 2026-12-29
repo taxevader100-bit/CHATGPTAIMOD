@@ -2879,14 +2879,17 @@ sp_naval_ice_carrier = {
 					localization_key = SP_UNLOCK_TECH
 					TECH = sp_refined_pykrete
 				}
-				add_equipment_production =	{
-					equipment = {
-						type = ship_hull_carrier_3
-						version_name = "Habakkuk"
+				if = {
+					limit = { NOT = { has_country_flag = FRF_inheriting_projects } }
+					add_equipment_production =	{
+						equipment = {
+							type = ship_hull_carrier_3
+							version_name = "Habakkuk"
+						}
+						requested_factories = 1
+						progress = 0.95
+						amount = 1
 					}
-					requested_factories = 1
-					progress = 0.95
-					amount = 1
 				}
 			}
 			else = {
