@@ -707,6 +707,7 @@ sp_esp_land_panjandrum = {
 	ai_will_do = { base = 1 }
 
 	available = {
+		FROM = { OR = { has_tech = mtg_tank_landing_craft has_tech = tank_landing_craft } } # last naval invasion tech (with / without Man the Guns)
 		FROM = { has_tech = tech_engineers2 } # ESP rebalance: extra prerequisites
 		FROM = {
 			has_tech = rocket_artillery
