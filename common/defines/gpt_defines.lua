@@ -298,7 +298,7 @@ NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 30							-- vanilla 10 | days a client
 NDefines.NGame.LAG_DAYS_FOR_PAUSE = 50								-- vanilla 25 | kept above LAG_DAYS_FOR_LOWER_SPEED so the game slows before it pauses
 NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 12 							-- WAS 48 | drastically cuts down on save file sizes after WW2 starts and well into barbarossa
 NDefines.NGame.MESSAGE_TIMEOUT_DAYS = 14					     	 -- WAS 60 	| less messages lying around at the top of your screen
-NDefines.NGame.GAME_SPEED_SECONDS = { 999999.0, 0.225, 0.141, 0.075, 0.05 } -- WAS 0.25, 0.15, 0.094, 0.047, 0.0 | game speeds for each level. Must be 5 entries with last one 0 for unbound
+NDefines.NGame.GAME_SPEED_SECONDS = { 999999.0, 0.225, 0.141, 0.075, 0.005 } -- WAS 0.25, 0.15, 0.094, 0.047, 0.0 | game speeds for each level. Must be 5 entries with last one 0 for unbound
 ---------------------------------------------------------------
 NDefines.NTrade.ANTI_MONOPOLY_TRADE_FACTOR = -1						-- WAS -100 | This is added to the factor value when anti-monopoly threshold is exceeded; cucks Soviets/Japan often if the value is vanilla
 ---------------------------------------------------------------
@@ -573,7 +573,7 @@ NDefines.NAir.AIR_WING_XP_RECON_MISSION_COMPLETED_GAIN = 0					--recon mission
 NDefines.NAir.AIR_WING_XP_LOSS_WHEN_KILLED = 0									--if a plane dies, the game assumes that a pilot with this amount of xp died and recalcs average. 
 NDefines.NAir.AIR_WING_XP_TRAINING_MAX = 0							--Max average XP achieved with training.
 NDefines.NAir.AIR_WING_XP_MAX = 0 											--Per plane XP.
-NDefines.NAir.AIR_WING_XP_LEVELS = { 0 } 						--Experience needed to progress to the next level
+NDefines.NAir.AIR_WING_XP_LEVELS = { 1000 } 						--Experience needed to progress to the next level
 NDefines.NAir.ACE_DEATH_CHANCE_BASE = 0				-- Base chance % for ace pilot die when an airplane is shot down in the Ace wing.
 NDefines.NAir.ACE_DEATH_BY_OTHER_ACE_CHANCE = 0				-- chance to an ace dying by another ace if it was hit by ace in combat
 NDefines.NAir.ACE_DEATH_CHANCE_PLANES_MULT = 0		-- The more airplanes was lost in a single airplanes (more bloody it was) the higher chance of Ace to die.

@@ -1,0 +1,53 @@
+on_actions = {
+	# Automatic Decrease Unemployment for Germany.
+	# Costs, days and dates must match GER_decrease_unemployment and exploit_western_workers
+	# in decisions/decisions_GER_gpt.txt.
+	on_daily_GER = {
+		effect = {
+			# Keeps counting while switched off, so toggling cannot skip the wait
+			if = {
+				limit = { check_variable = { GER_auto_employment_days > 0 } }
+				subtract_from_variable = { GER_auto_employment_days = 1 }
+			}
+			# The wartime version is a separate decision, so it does not wait for the peacetime one
+			if = {
+				limit = {
+					date > 1939.10.1
+					NOT = { has_country_flag = GER_auto_employment_wartime }
+				}
+				set_country_flag = GER_auto_employment_wartime
+				set_variable = { GER_auto_employment_days = 0 }
+			}
+			if = {
+				limit = {
+					is_ai = no
+					has_country_flag = GER_auto_employment
+					has_completed_focus = GER_four_year_plan
+					NOT = { check_variable = { GER_auto_employment_days > 0 } }
+				}
+				# Peacetime: 100 political power, 100 days
+				if = {
+					limit = {
+						date < 1939.8.1
+						NOT = { has_decision = GER_decrease_unemployment }
+						has_political_power > 99.999
+					}
+					add_political_power = -100
+					GER_economy_up = yes
+					set_variable = { GER_auto_employment_days = 100 }
+				}
+				# Wartime: 150 political power, 120 days
+				else_if = {
+					limit = {
+						date > 1939.10.1
+						NOT = { has_decision = exploit_western_workers }
+						has_political_power > 149.999
+					}
+					add_political_power = -150
+					GER_economy_up = yes
+					set_variable = { GER_auto_employment_days = 120 }
+				}
+			}
+		}
+	}
+}
