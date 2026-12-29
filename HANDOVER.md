@@ -210,7 +210,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 - Card 35, Winter Offensive after losing Moscow. It plays `sacred_war.wav`.
 - Card 36, Operation Uranus, with 30 seconds of Prokofiev's "The Battle on the Ice" (`battle_on_the_ice.wav`). Both films are cut from public domain Soviet documentaries.
 - Card 37, Operation Suvorov. Art, quote and music from TNO Requiem.
-- Cards 41, 43, 44 and 45, Japan's conquests: the Philippines, the Pacific islands, Australia and India. Shown by the Japanese focuses that give the Allies and the USA their loss spirits. They have no sound. Photos are public domain, from Wikimedia Commons.
+- Cards 41, 43, 44 and 45, Japan's conquests: the Philippines, the Pacific islands, Australia and India. Shown by the Japanese focuses that give the Allies and the USA their loss spirits. Cards 41 and 44 play the Warship March (Gunkan Koshinkyoku) by the Imperial Japanese Navy Band, 1941. Cards 43 and 45 play the 1913 recording by Fumiko Nosho. Both recordings are public domain, from Wikimedia Commons. Photos are public domain, from Wikimedia Commons.
 - Card 46, the Soviet Union falls to Germany. Shown by the breakup event `sov_cap_tzar.133`. It plays `sound/haus_in_neu_berlin.wav`, the Wolfenstein song "House of the Rising Sun" by Wilbert Eckart & Volksmusik Stars. The song is under copyright and is not in the repository, so the card is silent until the owner adds the file.
 
 **West Russian Revolutionary Front** (`focus_SOV_post_cap_gpt.txt`)
