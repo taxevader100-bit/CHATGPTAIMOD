@@ -1,12 +1,8 @@
 on_actions = {
 	on_daily = {
 		effect = {
+			# The fleet command limit is gone. This clears its penalty from older saves.
 			if = {
-				limit = { is_ai = no has_navy_size = { size > 0 } }
-				gpt_update_fleet_cap = yes
-			}
-			# The AI does not organise its fleets around the limit, and empty navies do not need it.
-			else_if = {
 				limit = { has_dynamic_modifier = { modifier = gpt_fleet_cap } }
 				remove_dynamic_modifier = { modifier = gpt_fleet_cap }
 			}

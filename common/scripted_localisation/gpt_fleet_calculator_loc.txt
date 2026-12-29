@@ -1,7 +1,7 @@
 defined_text = {
 	name = GetGptCalcPoints
 	text = {
-		trigger = { check_variable = { gpt_calc_points > 150 } }
+		trigger = { always = no }
 		localization_key = gpt_calc_points_over
 	}
 	text = {
@@ -12,7 +12,7 @@ defined_text = {
 defined_text = {
 	name = GetGptCalcPenalty
 	text = {
-		trigger = { check_variable = { gpt_calc_points > 150 } }
+		trigger = { always = no }
 		localization_key = gpt_calc_penalty_over
 	}
 	text = {
@@ -34,7 +34,7 @@ defined_text = {
 defined_text = {
 	name = GetGptCalcHeavies
 	text = {
-		trigger = { check_variable = { gpt_calc_heavies < gpt_calc_cv } }
+		trigger = { check_variable = { gpt_calc_heavies < gpt_calc_heavies_needed } }
 		localization_key = gpt_calc_heavies_low
 	}
 	text = {
@@ -45,7 +45,7 @@ defined_text = {
 defined_text = {
 	name = GetGptCalcShips
 	text = {
-		trigger = { check_variable = { gpt_calc_ships > 54 } }
+		trigger = { check_variable = { gpt_calc_ships > 3 } }
 		localization_key = gpt_calc_ships_large
 	}
 	text = {

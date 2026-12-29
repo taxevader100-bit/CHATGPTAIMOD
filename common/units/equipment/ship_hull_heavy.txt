@@ -1,9 +1,8 @@
 equipments = {
 
 	ship_hull_heavy = {
-		naval_dominance_factor = 300 # 1.20 port: value from vanilla
-		naval_weather_penalty_factor = 1 # 1.20 port: value from vanilla
 		year = 1922
+
 
 		is_archetype = yes
 		is_buildable = no
@@ -33,7 +32,7 @@ equipments = {
 			}
 			fixed_ship_radar_slot = {
 				required = no
-				allowed_module_categories = { ship_radar ship_sonar }
+				allowed_module_categories = { ship_radar }
 			}
 			fixed_ship_engine_slot = {
 				required = yes
@@ -41,7 +40,7 @@ equipments = {
 			}
 			fixed_ship_secondaries_slot = {
 				required = yes
-				allowed_module_categories = { ship_secondaries ship_anti_air }
+				allowed_module_categories = { ship_secondaries ship_dp_secondaries}
 			}
 			fixed_ship_armor_slot = {
 				required = yes
@@ -57,22 +56,23 @@ equipments = {
 			mid_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 					ship_heavy_battery
 					ship_secondaries
+					ship_dp_secondaries
 				}
 			}
 			mid_2_custom_slot = mid_1_custom_slot
 			rear_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
+					ship_dp_secondaries
 					ship_heavy_battery
 					ship_secondaries
+					ship_dp_secondaries	
 				}
 			}
 		}
@@ -97,31 +97,21 @@ equipments = {
 		}
 		
 		lg_armor_piercing = 0
-		lg_attack = 0
-		
+		lg_attack = 0		
 		hg_armor_piercing = 0
-		hg_attack = 0
-		
+		hg_attack = 0	
 		torpedo_attack = 0
-		sub_attack = 0
-		
-		anti_air_attack = 0
-		
+		sub_attack = 0		
+		anti_air_attack = 0		
 		armor_value = 0
-
-		
 		surface_detection = 20
 		sub_detection = 1
 		surface_visibility = 20
-		naval_speed = 30
-		reliability = 0.80
-		
-		naval_range = 3000
-		
-		max_strength = 525
-
-		fuel_consumption = 67
-		
+		naval_speed = 24
+		reliability = 0.80	
+		naval_range = 3000		
+		max_strength = 750
+		fuel_consumption = 67	
 		build_cost_ic = 3300
 		resources = {
 			steel = 4
@@ -129,20 +119,18 @@ equipments = {
 		}
 
 		manpower = 4000
+		naval_dominance_factor = 858
+		naval_weather_penalty_factor = 1
 	}
 	###Special snowflake hull
 
 	ship_hull_pre_dreadnought = {
-		naval_dominance_factor = 240 # 1.20 port: value from vanilla
+		abbreviation = "hcb"
 		year = 1905
 		visual_tech_level_addition = 0
 		archetype = ship_hull_heavy
 		priority = 1500
 		visual_level = 0
-		module_count_limit = {
-			category = ship_heavy_battery
-			count < 5
-		}
 		module_slots = {
 			fixed_ship_battery_slot = inherit
 			fixed_ship_anti_air_slot = inherit
@@ -154,15 +142,15 @@ equipments = {
 			front_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_heavy_battery
+					ship_anti_air
 				}
 			}
 			mid_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
+					ship_dp_secondaries
 					ship_airplane_launcher
 					ship_heavy_battery
 					ship_secondaries
@@ -172,8 +160,8 @@ equipments = {
 				required = yes
 				allowed_module_categories = {
 					ship_anti_air
-					ship_torpedo
 					ship_airplane_launcher
+					ship_dp_secondaries
 					ship_heavy_battery
 					ship_secondaries
 				}
@@ -187,29 +175,25 @@ equipments = {
 		}
 		naval_range = 2250
 		
-		max_strength = 450
-		naval_speed = 18
+		max_strength = 650
+		naval_speed = 22
 		fuel_consumption = 67
 		reliability = 0.65
-		build_cost_ic = 2600
+		build_cost_ic = 3000
 		resources = {
 			steel = 3
 			chromium = 1
 		}
 
 		manpower = 3200
+		naval_dominance_factor = 780
 	}
 	ship_hull_heavy_1 = {
-		naval_dominance_factor = 300 # 1.20 port: value from vanilla
 		year = 1922
 		archetype = ship_hull_heavy
 		priority = 1500
 		parent = ship_hull_pre_dreadnought
 		visual_level = 0
-		module_count_limit = {
-			category = ship_heavy_battery
-			count < 5
-		}
 		module_slots = {
 			fixed_ship_battery_slot = {
 				required = yes
@@ -233,7 +217,7 @@ equipments = {
 			}
 			fixed_ship_secondaries_slot = {
 				required = yes
-				allowed_module_categories = { ship_secondaries ship_anti_air }
+				allowed_module_categories = { ship_secondaries ship_dp_secondaries}
 			}
 			fixed_ship_armor_slot = {
 				required = yes
@@ -242,24 +226,23 @@ equipments = {
 			front_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
+					ship_dp_secondaries
 					ship_heavy_battery
 				}
 			}
 			mid_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 					ship_heavy_battery
 					ship_secondaries
+					ship_dp_secondaries
 				}
 			}
 			mid_2_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 					ship_heavy_battery
@@ -268,11 +251,11 @@ equipments = {
 			rear_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 					ship_heavy_battery
 					ship_secondaries
+					ship_dp_secondaries
 				}
 			}
 		}
@@ -293,30 +276,22 @@ equipments = {
 
 		naval_range = 3000
 		
-		max_strength = 525
-		naval_speed = 30	
+		max_strength = 750
+		naval_speed = 24		
 		reliability = 0.80
 		fuel_consumption = 67
 		
-		build_cost_ic = 2800
+		build_cost_ic = 3300
+		naval_dominance_factor = 858
 	}
 
 	ship_hull_heavy_2 = {
-		naval_dominance_factor = 350 # 1.20 port: value from vanilla
 		year = 1936
 
 		archetype = ship_hull_heavy
 		priority = 1500
 		parent = ship_hull_heavy_1
 		visual_level = 1
-		module_count_limit = {
-			category = ship_heavy_battery
-			count < 5
-		}
-		module_count_limit = {
-			category = ship_torpedo
-			count < 3
-		}
 		module_slots = {
 			fixed_ship_battery_slot = inherit
 			fixed_ship_anti_air_slot = inherit
@@ -328,36 +303,27 @@ equipments = {
 			front_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_heavy_battery
 				}
 			}
 			mid_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 					ship_heavy_battery
 					ship_secondaries
+					ship_dp_secondaries
 				}
 			}
-			mid_2_custom_slot = {
-				required = yes
-				allowed_module_categories = {
-					ship_anti_air
-					ship_torpedo
-					ship_airplane_launcher
-					ship_heavy_battery
-				}
-			}
+			mid_2_custom_slot = mid_1_custom_slot
 			rear_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 					ship_heavy_battery
+					ship_dp_secondaries
 					ship_secondaries
 				}
 			}
@@ -369,11 +335,11 @@ equipments = {
 		}
 		naval_range = 3500
 		
-		max_strength = 555
-		naval_speed = 30		
+		max_strength = 800
+		naval_speed = 26		
 		reliability = 0.85
 		fuel_consumption = 67
-		build_cost_ic = 3000
+		build_cost_ic = 3400
 		resources = {
 			#oil = 1
 			steel = 5
@@ -381,24 +347,16 @@ equipments = {
 		}
 
 		manpower = 5200
+		naval_dominance_factor = 884
 	}
 
 	ship_hull_heavy_3 = {
-		naval_dominance_factor = 375 # 1.20 port: value from vanilla
 		year = 1940
 
 		archetype = ship_hull_heavy
 		priority = 1500
 		parent = ship_hull_heavy_2
 		visual_level = 1
-		module_count_limit = {
-			category = ship_heavy_battery
-			count < 5
-		}
-		module_count_limit = {
-			category = ship_torpedo
-			count < 2
-		}
 		module_slots = {
 			fixed_ship_battery_slot = inherit
 			fixed_ship_anti_air_slot = inherit
@@ -410,24 +368,22 @@ equipments = {
 			front_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_heavy_battery
 				}
 			}
 			mid_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 					ship_heavy_battery
 					ship_secondaries
+					ship_dp_secondaries
 				}
 			}
 			mid_2_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 					ship_heavy_battery
@@ -436,7 +392,6 @@ equipments = {
 			mid_3_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 				}
@@ -444,11 +399,11 @@ equipments = {
 			rear_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 					ship_heavy_battery
 					ship_secondaries
+					ship_dp_secondaries
 				}
 			}
 		}
@@ -459,12 +414,12 @@ equipments = {
 			
 		}
 		naval_range = 4000
-		naval_speed = 30
-		max_strength = 600
+		naval_speed = 28
+		max_strength = 850
 		reliability = 0.9
 		fuel_consumption = 67
 		
-		build_cost_ic = 3200
+		build_cost_ic = 3500
 		resources = {
 			#oil = 1
 			steel = 5
@@ -472,24 +427,16 @@ equipments = {
 		}
 
 		manpower = 6000
+		naval_dominance_factor = 910
 	}
 
 	ship_hull_heavy_4 = {
-		naval_dominance_factor = 400 # 1.20 port: value from vanilla
 		year = 1944
 
 		archetype = ship_hull_heavy
 		priority = 1500
 		parent = ship_hull_heavy_3
 		visual_level = 1
-		module_count_limit = {
-			category = ship_torpedo
-			count < 2
-		}
-		module_count_limit = {
-			category = ship_heavy_battery
-			count < 6
-		}
 		module_slots = {
 			fixed_ship_battery_slot = inherit
 			fixed_ship_anti_air_slot = inherit
@@ -501,47 +448,32 @@ equipments = {
 			front_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_heavy_battery
 				}
 			}
 			mid_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 					ship_heavy_battery
 					ship_secondaries
+					ship_dp_secondaries
 				}
 			}
-			mid_2_custom_slot = {
-				required = yes
-				allowed_module_categories = {
-					ship_anti_air
-					ship_torpedo
-					ship_airplane_launcher
-					ship_heavy_battery
-				}
-			}
-			mid_3_custom_slot = {
-				required = yes
-				allowed_module_categories = {
-					ship_anti_air
-					ship_torpedo
-					ship_airplane_launcher
-				}
-			}
+			mid_2_custom_slot = mid_1_custom_slot
+			mid_3_custom_slot = mid_1_custom_slot
 			rear_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_torpedo
 					ship_airplane_launcher
 					ship_heavy_battery
+					ship_dp_secondaries
 					ship_secondaries
 				}
 			}
+			rear_2_custom_slot = rear_1_custom_slot
 		}
 
 		default_modules = {
@@ -550,11 +482,11 @@ equipments = {
 		}
 		naval_range = 4500
 		
-		max_strength = 675
+		max_strength = 950
 		naval_speed = 30
 		fuel_consumption = 67
 		reliability = 0.95
-		build_cost_ic = 3400
+		build_cost_ic = 3600
 		resources = {
 			#oil = 1
 			steel = 5
@@ -562,20 +494,16 @@ equipments = {
 		}
 
 		manpower = 6000
+		naval_dominance_factor = 936
 	}
 
 	ship_hull_super_heavy_1 = {
-		naval_dominance_factor = 800 # 1.20 port: value from vanilla
 		year = 1940
 
 		archetype = ship_hull_heavy
 		model = super_heavy_battleship
 		visual_level = 1
 		priority = 1400
-		module_count_limit = {
-			category = ship_torpedo
-			count < 2
-		}
 		module_slots = {
 			fixed_ship_battery_slot = {
 				required = yes
@@ -599,7 +527,7 @@ equipments = {
 			}
 			fixed_ship_secondaries_slot = {
 				required = yes
-				allowed_module_categories = { ship_secondaries ship_anti_air }
+				allowed_module_categories = { ship_secondaries ship_dp_secondaries }
 			}
 			fixed_ship_armor_slot = {
 				required = yes
@@ -608,59 +536,32 @@ equipments = {
 			front_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_super_heavy_battery
 				}
 			}
-			front_2_custom_slot = {
-				required = yes
-				allowed_module_categories = {
-					ship_secondaries
-					ship_torpedo
-					ship_anti_air
-				}
-			}
+			front_2_custom_slot = front_1_custom_slot
 			mid_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_super_heavy_battery
 					ship_airplane_launcher
 					ship_secondaries
+					ship_dp_secondaries
 					ship_torpedo
 				}
 			}
-			mid_2_custom_slot = {
-				required = yes
-				allowed_module_categories = {
-					ship_anti_air
-					ship_airplane_launcher
-					ship_torpedo
-				}
-			}
-			mid_3_custom_slot = {
-				required = yes
-				allowed_module_categories = {
-					ship_anti_air
-					ship_airplane_launcher
-					ship_torpedo
-				}
-			}
+			mid_2_custom_slot = mid_1_custom_slot
+			mid_3_custom_slot = mid_1_custom_slot
 			rear_1_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_super_heavy_battery
 				}
 			}
 			rear_2_custom_slot = {
 				required = yes
 				allowed_module_categories = {
-					ship_anti_air
 					ship_super_heavy_battery
-					ship_torpedo
-					ship_airplane_launcher
-					ship_secondaries
 				}
 			}
 		}
@@ -672,9 +573,10 @@ equipments = {
 			front_1_custom_slot = empty
 			rear_1_custom_slot = empty
 		}
+		anti_air_attack = 4
 		naval_range = 4500
-		naval_speed = 32
-		max_strength = 1050
+		naval_speed = 27
+		max_strength = 1600
 		fuel_consumption = 75
 		reliability = 0.80
 		build_cost_ic = 5500
@@ -683,6 +585,7 @@ equipments = {
 			chromium = 2
 		}
 		manpower = 9000
+		naval_dominance_factor = 1430
 	}
 
 	battleship_1 = { 

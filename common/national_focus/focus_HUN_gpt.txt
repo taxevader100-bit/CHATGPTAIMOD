@@ -2411,45 +2411,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = wuw_HUN_reinstate_the_navy
-		icon = GFX_goal_generic_build_navy
-		prerequisite = { focus = wuw_HUN_sailing_the_danube }
-		#mutually_exclusive = { focus = wuw_HUN_avoid_interventionalist_destablilization }
-		x = 0
-		y = 1
-		relative_position_id = wuw_HUN_sailing_the_danube
-
-		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_INDUSTRY }
-
-		cost = 5
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		available = {
-		}
-
-		bypass = {
-
-		}
-
-		cancel_if_invalid = no
-		continue_if_invalid = yes
-		available_if_capitulated = no
-
-		completion_reward = {
-			add_ideas = HUN_naval_warfare
-			custom_effect_tooltip = generic_skip_one_line_tt
-			IF = {
-				limit = { NOT = { OR = { has_government = communism has_government = fascism } } }
-				custom_effect_tooltip = available_chief_of_navy
-				show_ideas_tooltip = HUN_miklos_horthy
-			}
-		}
-	}
-
-	focus = {
 		id = wuw_HUN_sailing_the_danube
 		icon = GFX_focus_generic_merchant_fleet
 		prerequisite = { focus = wuw_HUN_secret_rearmament }
@@ -2491,6 +2452,45 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = available_chief_of_navy
 			show_ideas_tooltip = HUN_kalman_hardy
+		}
+	}
+
+	focus = {
+		id = wuw_HUN_reinstate_the_navy
+		icon = GFX_goal_generic_build_navy
+		prerequisite = { focus = wuw_HUN_sailing_the_danube }
+		#mutually_exclusive = { focus = wuw_HUN_avoid_interventionalist_destablilization }
+		x = 0
+		y = 1
+		relative_position_id = wuw_HUN_sailing_the_danube
+
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_INDUSTRY }
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 15
+		}
+
+		available = {
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		available_if_capitulated = no
+
+		completion_reward = {
+			add_ideas = HUN_naval_warfare
+			custom_effect_tooltip = generic_skip_one_line_tt
+			IF = {
+				limit = { NOT = { OR = { has_government = communism has_government = fascism } } }
+				custom_effect_tooltip = available_chief_of_navy
+				show_ideas_tooltip = HUN_miklos_horthy
+			}
 		}
 	}
 

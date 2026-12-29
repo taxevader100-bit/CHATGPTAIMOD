@@ -1,98 +1,75 @@
 equipments = {
 
 	ship_hull_carrier = {
-		naval_dominance_factor = 300 # 1.20 port: value from vanilla
-		naval_weather_penalty_factor = 1 # 1.20 port: value from vanilla
 		year = 1922
-
 		is_archetype = yes
 		is_buildable = no
 		type = carrier
 		sprite = carrier
 		group_by = archetype
 		priority = 1000
-		
 		interface_category = interface_category_capital_ships
-		
 		upgrades = {
 			ship_deckspace_upgrade
 			carrier_armor_upgrade
 			ship_engine_upgrade
-			ship_reliability_upgrade			
+			ship_reliability_upgrade
 		}
-
 		module_slots = {
 			fixed_ship_deck_slot_1 = {
 				required = yes
-				allowed_module_categories = { ship_deck_space }
+				allowed_module_categories = {
+					ship_deck_space
+				}
 				gfx = ship_deck_space_slot
 			}
 			fixed_ship_deck_slot_2 = {
 				required = no
-				allowed_module_categories = { ship_deck_space ship_carrier_armor }
+				allowed_module_categories = {
+					ship_deck_space
+					ship_carrier_armor
+				}
 				gfx = ship_deck_space_slot
 			}
 			fixed_ship_anti_air_slot = {
 				required = no
-				allowed_module_categories = { ship_anti_air }
+				allowed_module_categories = {
+					ship_anti_air
+				}
 			}
 			fixed_ship_radar_slot = {
 				required = no
-				allowed_module_categories = { ship_radar }
+				allowed_module_categories = {
+					ship_radar
+				}
 			}
 			fixed_ship_engine_slot = {
 				required = yes
-				allowed_module_categories = { carrier_ship_engine }
+				allowed_module_categories = {
+					carrier_ship_engine
+				}
 			}
 			fixed_ship_secondaries_slot = {
 				required = no
-				allowed_module_categories = { ship_secondaries }
+				allowed_module_categories = {
+					ship_secondaries
+					ship_dp_secondaries
+				}
 			}
-			
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
 					ship_deck_space
 					ship_carrier_armor
 					ship_secondaries
-				}
-			}
-			mid_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_secondaries
-					ship_deck_space
-					ship_carrier_armor
-				}
-			}
-			mid_2_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_secondaries
-					ship_deck_space
-					ship_carrier_armor
-				}
-			}
-			mid_3_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_secondaries
-					ship_deck_space
-				}
-			}
-			mid_4_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_deck_space
+					ship_dp_secondaries
 				}
 			}
 		}
-		
 		module_count_limit = {
 			category = ship_radar
 			count < 2
 		}
-		
 		default_modules = {
 			fixed_ship_deck_slot_1 = empty
 			fixed_ship_deck_slot_2 = empty
@@ -102,85 +79,54 @@ equipments = {
 			fixed_ship_secondaries_slot = empty
 			front_1_custom_slot = empty
 		}
-		
 		lg_armor_piercing = 0
 		lg_attack = 0
-		
 		hg_armor_piercing = 0
 		hg_attack = 0
-		
 		torpedo_attack = 0
 		sub_attack = 0
-		
 		anti_air_attack = 0
-		
 		armor_value = 0
-
-		
-		surface_detection = 26
+		surface_detection = 20
 		sub_detection = 5
 		surface_visibility = 30
-		naval_speed = 26
-		reliability = 0.70
-		
+		naval_speed = 31
+		reliability = 0.7
 		naval_range = 3000
-		
-		max_strength = 375
-		
-
+		max_strength = 500
 		fuel_consumption = 87
-
 		# (Describes combat behaviour - hidden stat)
 		offensive_weapons = no
-		
-		build_cost_ic = 2400
+		build_cost_ic = 2450
 		resources = {
 			steel = 5
 			chromium = 1
 		}
-		
 		manpower = 4500
+		naval_dominance_factor = 588
+		naval_weather_penalty_factor = 1																																												  
 	}
 
 	ship_hull_carrier_1 = {
-		naval_dominance_factor = 300 # 1.20 port: value from vanilla
 		year = 1936
 		visual_level = 1
 		visual_tech_level_addition = 2
 		archetype = ship_hull_carrier
 		priority = 1000
-		
-		module_count_limit = {
-			category = ship_deck_space
-			count < 7
-		}
-		module_count_limit = {
-			category = ship_secondaries
-			count < 3
-		}
 		module_slots = inherit
-		naval_speed = 26
-
+		naval_speed = 31.13
 		default_modules = {
 			fixed_ship_engine_slot = carrier_ship_engine_2
 		}
+		naval_dominance_factor = 588
 	}
 
 	ship_hull_carrier_2 = {
-		naval_dominance_factor = 300 # 1.20 port: value from vanilla
 		year = 1940
 		visual_level = 1
 		archetype = ship_hull_carrier
 		priority = 1000
 		parent = ship_hull_carrier_1
-		module_count_limit = {
-			category = ship_deck_space
-			count < 9
-		}
-		module_count_limit = {
-			category = ship_secondaries
-			count < 3
-		}
 		module_slots = {
 			fixed_ship_deck_slot_1 = inherit
 			fixed_ship_deck_slot_2 = inherit
@@ -200,80 +146,36 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
+					ship_dp_secondaries
 					ship_deck_space
 					ship_carrier_armor
-				}
-			}
-			mid_2_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_secondaries
-					ship_deck_space
-					ship_carrier_armor
-				}
-			}
-			mid_3_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_secondaries
-					ship_deck_space
-				}
-			}
-			mid_4_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_deck_space
-				}
-			}
-			mid_5_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_deck_space
-				}
-			}
-			mid_6_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_deck_space
 				}
 			}
 		}
-
 		default_modules = {
 			front_1_custom_slot = empty
 			mid_1_custom_slot = empty
 			fixed_ship_engine_slot = carrier_ship_engine_3
 		}
 		naval_range = 4000
-		naval_speed = 26	
+		naval_speed = 31.25
 		reliability = 0.75
-		max_strength = 487.5
-		
-
-
+		max_strength = 650
 		build_cost_ic = 2600
 		resources = {
 			steel = 5
 			chromium = 1
 		}
 		manpower = 5000
+		naval_dominance_factor = 624
 	}
 
 	ship_hull_carrier_3 = {
-		naval_dominance_factor = 350 # 1.20 port: value from vanilla
 		year = 1944
 		visual_level = 1
 		archetype = ship_hull_carrier
 		priority = 1000
 		parent = ship_hull_carrier_2
-		module_count_limit = {
-			category = ship_deck_space
-			count < 11
-		}
-		module_count_limit = {
-			category = ship_secondaries
-			count < 4
-		}
 		module_slots = {
 			fixed_ship_deck_slot_1 = inherit
 			fixed_ship_deck_slot_2 = inherit
@@ -293,6 +195,7 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
+					ship_dp_secondaries
 					ship_deck_space
 					ship_carrier_armor
 				}
@@ -301,46 +204,9 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_secondaries
+					ship_dp_secondaries
 					ship_deck_space
 					ship_carrier_armor
-				}
-			}
-			mid_3_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_secondaries
-					ship_deck_space
-				}
-			}
-			mid_4_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_secondaries
-					ship_deck_space
-				}
-			}
-			mid_5_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_deck_space
-				}
-			}
-			mid_6_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_deck_space
-				}
-			}
-			mid_7_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_deck_space
-				}
-			}
-			mid_8_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_deck_space
 				}
 			}
 		}
@@ -349,101 +215,96 @@ equipments = {
 			mid_1_custom_slot = empty
 			mid_2_custom_slot = empty
 		}
-		
 		naval_range = 5000
-		naval_speed = 26	
+		naval_speed = 31.36
 		reliability = 0.8
-		max_strength = 525
-		
-
-
-		build_cost_ic = 2800
+		max_strength = 700
+		build_cost_ic = 3250
 		resources = {
 			steel = 5
 			chromium = 2
 		}
 		manpower = 5500
+		naval_dominance_factor = 780
 	}
 
 	ship_hull_carrier_conversion_bb = {
-		naval_dominance_factor = 250 # 1.20 port: value from vanilla
 		year = 1922
 		visual_level = 0
 		archetype = ship_hull_carrier
 		priority = 1100
-		can_convert_from = { ship_hull_heavy_1 ship_hull_heavy_2 ship_hull_heavy_3 ship_hull_heavy_4 ship_hull_super_heavy_1 }
+		can_convert_from = {
+			ship_hull_heavy_1
+			ship_hull_heavy_2
+			ship_hull_heavy_3
+			ship_hull_heavy_4
+			ship_hull_super_heavy_1
+		}
 		module_slots = {
 			fixed_ship_deck_slot_1 = inherit
 			fixed_ship_deck_slot_2 = inherit
 			fixed_ship_anti_air_slot = inherit
 			fixed_ship_radar_slot = inherit
 			fixed_ship_engine_slot = {
-				required = yes
-				allowed_module_categories = { heavy_ship_engine carrier_ship_engine }
+				required = no
+				allowed_module_categories = {
+					heavy_ship_engine
+					carrier_ship_engine
+				}
 			}
 			fixed_ship_secondaries_slot = inherit
 			mid_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
+					ship_secondaries
+					ship_dp_secondaries
+					ship_carrier_armor
 					ship_deck_space
-					ship_secondaries
-					ship_carrier_armor
-				}
-			}
-			mid_2_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_deck_space
-					ship_secondaries
-					ship_carrier_armor
-				}
-			}
-			mid_3_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_secondaries
-					ship_carrier_armor
 				}
 			}
 		}
-
 		default_modules = {
 			fixed_ship_engine_slot = heavy_ship_engine_1
 			mid_1_custom_slot = empty
 		}
 		naval_range = 4000
 		reliability = 0.65
-		max_strength = 487.5
-		naval_speed = 24
-
-
-		build_cost_ic = 2400
+		max_strength = 650
+		naval_speed = 23
+		build_cost_ic = 2700
 		resources = {
 			steel = 3
 			chromium = 1
 		}
 		manpower = 5000
+		naval_dominance_factor = 648
 	}
 
 	ship_hull_carrier_conversion_ca = {
-		naval_dominance_factor = 200 # 1.20 port: value from vanilla
 		year = 1922
 		visual_level = 0
 		archetype = ship_hull_carrier
 		priority = 1200
-		can_convert_from = { ship_hull_cruiser_1 ship_hull_cruiser_2 ship_hull_cruiser_3 ship_hull_cruiser_4 ship_hull_cruiser_panzerschiff }
+		can_convert_from = {
+			ship_hull_cruiser_1
+			ship_hull_cruiser_2
+			ship_hull_cruiser_3
+			ship_hull_cruiser_4
+			ship_hull_cruiser_panzerschiff
+		}
 		module_slots = {
 			fixed_ship_deck_slot_1 = inherit
-			# fixed_ship_deck_slot_2 = inherit
 			fixed_ship_anti_air_slot = inherit
 			fixed_ship_radar_slot = inherit
 			fixed_ship_engine_slot = {
-				required = yes
-				allowed_module_categories = { cruiser_ship_engine carrier_ship_engine }
+				required = no
+				allowed_module_categories = {
+					cruiser_ship_engine
+					carrier_ship_engine
+				}
 			}
 			fixed_ship_secondaries_slot = inherit
 		}
-
 		default_modules = {
 			fixed_ship_deck_slot_1 = empty
 			fixed_ship_deck_slot_2 = empty
@@ -453,18 +314,16 @@ equipments = {
 			fixed_ship_secondaries_slot = empty
 		}
 		naval_range = 4000
-		
-		max_strength = 187.5
-
-		surface_visibility = 30
-		
+		max_strength = 250
+		surface_visibility = 15
 		reliability = 0.65
-		naval_speed = 28
-		build_cost_ic = 2100
+		naval_speed = 26
+		build_cost_ic = 2000
 		resources = {
 			steel = 3
 		}
 		manpower = 1000
+		naval_dominance_factor = 480
 	}
 
 ###Prescripted designs for people without MtG

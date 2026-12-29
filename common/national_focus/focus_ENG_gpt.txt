@@ -497,26 +497,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = ENG_mechanized_royal_marines
-		icon = GFX_focus_generic_battleship_guns
-		##overlay = GFX_focus_fast_overlay_generic_clock
-		prerequisite = {  focus = ENG_metal_not_flesh }
-		relative_position_id = ENG_metal_not_flesh
-		x = -1
-		y = 1
-		
-		cost = 5
-
-		available = {
-			
-		}
-		completion_reward = {
-			add_ideas = ENG_mechanized_royal_marines_idea
-			 
-		}
-	}
-
-	focus = {
 		id = ENG_metal_not_flesh
 		icon = GFX_goal_generic_army_motorized
 		##overlay = GFX_focus_fast_overlay_generic_clock
@@ -534,6 +514,26 @@ focus_tree = {
 			add_to_variable = { ENG_motorized_attack_factor = 0.08 tooltip = motorized_attack_factor_tt }
 			add_to_variable = { ENG_army_armor_attack_factor = 0.08 tooltip = army_armor_attack_factor_tt }
 			add_to_variable = { ENG_army_armor_defence_factor = 0.08 tooltip = army_armor_defence_factor_tt }
+		}
+	}
+
+	focus = {
+		id = ENG_mechanized_royal_marines
+		icon = GFX_focus_generic_battleship_guns
+		##overlay = GFX_focus_fast_overlay_generic_clock
+		prerequisite = {  focus = ENG_metal_not_flesh }
+		relative_position_id = ENG_metal_not_flesh
+		x = -1
+		y = 1
+		
+		cost = 5
+
+		available = {
+			
+		}
+		completion_reward = {
+			add_ideas = ENG_mechanized_royal_marines_idea
+			 
 		}
 	}
 
@@ -1592,6 +1592,7 @@ focus_tree = {
 				mid_2_custom_slot = ship_airplane_launcher_2
 				mid_3_custom_slot = ship_airplane_launcher_2
 				rear_1_custom_slot = ship_heavy_battery_3
+				rear_2_custom_slot = dp_ship_secondaries
 			}
 			}
 			if = {
@@ -2422,7 +2423,7 @@ focus_tree = {
 	focus = {
 		id = ENG_operation_crusader_focus
 		icon = GFX_goal_tfv_saf_secure_interests_in_africa
-		prerequisite = { focus = ENG_operation_compass_no_italy_war focus = ENG_operation_compass_yes_italy_war }
+		prerequisite = { focus = ENG_operation_compass_no_italy_war }
 		relative_position_id = ENG_chiefs_of_staff_committee
 		x = -1
 		y = 2
@@ -2459,7 +2460,7 @@ focus_tree = {
 	focus = {
 		id = ENG_operation_husky_focus
 		icon = GFX_focus_generic_naval_invasion
-		prerequisite = { focus = ENG_operation_compass_no_italy_war focus = ENG_operation_compass_yes_italy_war }
+		prerequisite = { focus = ENG_operation_compass_no_italy_war }
 		relative_position_id = ENG_chiefs_of_staff_committee
 		x = 1
 		y = 2

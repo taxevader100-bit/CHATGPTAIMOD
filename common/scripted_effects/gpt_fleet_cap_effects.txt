@@ -1,8 +1,4 @@
-# Fleet command limit, adapted from Their Finest Bruh (TFB).
-# Every admiral can command 150 points of ships without a penalty:
-# destroyers and submarines 1, cruisers 2, battleships and battlecruisers 6, carriers 8.
-# An admiral above 150 costs the country 1% per point above 145. Several overloaded admirals add up.
-# The limit and the fleet calculator share these two effects.
+# Fleet calculator. The fleet command limit was removed, so ships only count for planning.
 
 # Turns the ship counts gpt_n_* into command points: gpt_fc_used.
 gpt_fleet_points_from_counts = {
@@ -24,17 +20,6 @@ gpt_fleet_points_from_counts = {
 	add_to_temp_variable = { gpt_fc_used = gpt_fc_part }
 }
 
-# Turns command points gpt_fc_used into that fleet's penalty: gpt_fc_fleet_penalty (0 or negative).
-gpt_fleet_penalty_from_points = {
-	set_temp_variable = { gpt_fc_fleet_penalty = 0 }
-	if = {
-		limit = { check_variable = { gpt_fc_used > 150 } }
-		set_temp_variable = { gpt_fc_fleet_penalty = gpt_fc_used }
-		subtract_from_temp_variable = { gpt_fc_fleet_penalty = 145 }
-		multiply_temp_variable = { gpt_fc_fleet_penalty = -0.01 }
-	}
-}
-
 # Navy leader scope: counts the admiral's ships into gpt_n_*.
 gpt_count_admiral_ships = {
 	set_temp_variable = { gpt_n_cv = num_ships_with_type@carrier }
@@ -44,28 +29,6 @@ gpt_count_admiral_ships = {
 	set_temp_variable = { gpt_n_cl = num_ships_with_type@light_cruiser }
 	set_temp_variable = { gpt_n_dd = num_ships_with_type@destroyer }
 	set_temp_variable = { gpt_n_ss = num_ships_with_type@submarine }
-}
-
-gpt_update_fleet_cap = {
-	set_temp_variable = { gpt_fc_highest = 0 }
-	set_temp_variable = { gpt_fc_penalty = 0 }
-	every_navy_leader = {
-		gpt_count_admiral_ships = yes
-		gpt_fleet_points_from_counts = yes
-		gpt_fleet_penalty_from_points = yes
-		if = {
-			limit = { check_variable = { gpt_fc_used > gpt_fc_highest } }
-			set_temp_variable = { gpt_fc_highest = gpt_fc_used }
-		}
-		add_to_temp_variable = { gpt_fc_penalty = gpt_fc_fleet_penalty }
-	}
-	clamp_temp_variable = { var = gpt_fc_penalty min = -0.95 max = 0 }
-	set_variable = { gpt_fleet_cap_highest = gpt_fc_highest }
-	set_variable = { gpt_fleet_cap_penalty = gpt_fc_penalty }
-	if = {
-		limit = { NOT = { has_dynamic_modifier = { modifier = gpt_fleet_cap } } }
-		add_dynamic_modifier = { modifier = gpt_fleet_cap }
-	}
 }
 
 # === Fleet calculator ===
@@ -85,9 +48,6 @@ gpt_calc_update = {
 	clamp_variable = { var = gpt_calc_ss min = 0 max = 300 }
 	set_temp_variable = { gpt_n_ss = gpt_calc_ss }
 	gpt_fleet_points_from_counts = yes
-	gpt_fleet_penalty_from_points = yes
-	clamp_temp_variable = { var = gpt_fc_fleet_penalty min = -0.95 max = 0 }
-	multiply_temp_variable = { gpt_fc_fleet_penalty = 100 }
 	set_variable = { gpt_calc_cv_points = gpt_calc_cv }
 	multiply_variable = { gpt_calc_cv_points = 8 }
 	set_variable = { gpt_calc_bb_points = gpt_calc_bb }
@@ -101,17 +61,18 @@ gpt_calc_update = {
 	set_variable = { gpt_calc_dd_points = gpt_calc_dd }
 	set_variable = { gpt_calc_ss_points = gpt_calc_ss }
 	set_variable = { gpt_calc_points = gpt_fc_used }
-	set_variable = { gpt_calc_penalty = gpt_fc_fleet_penalty }
 
 	set_variable = { gpt_calc_heavies = gpt_calc_bb }
 	add_to_variable = { gpt_calc_heavies = gpt_calc_bc }
 	add_to_variable = { gpt_calc_heavies = gpt_calc_ca }
 	set_variable = { gpt_calc_screens = gpt_calc_cl }
 	add_to_variable = { gpt_calc_screens = gpt_calc_dd }
-	# Full screening: 3 screens for every capital ship and carrier, 1 capital ship for every carrier.
+	# Full screening: 2 screens for every capital ship and carrier, 2 capital ships for every carrier.
 	set_variable = { gpt_calc_screens_needed = gpt_calc_heavies }
 	add_to_variable = { gpt_calc_screens_needed = gpt_calc_cv }
-	multiply_variable = { gpt_calc_screens_needed = 3 }
+	multiply_variable = { gpt_calc_screens_needed = 2 }
+	set_variable = { gpt_calc_heavies_needed = gpt_calc_cv }
+	multiply_variable = { gpt_calc_heavies_needed = 2 }
 
 	set_variable = { gpt_calc_ships = gpt_calc_heavies }
 	add_to_variable = { gpt_calc_ships = gpt_calc_cv }

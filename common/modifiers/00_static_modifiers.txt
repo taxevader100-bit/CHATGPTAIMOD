@@ -379,8 +379,11 @@ air_wing_experience_bonus_max = {
 }
 
 pride_of_the_fleet = {
-	experience_gain_navy_unit_factor = 0.25
-	critical_receive_chance = -0.5
+	experience_gain_navy_unit_factor = 0.5
+	critical_receive_chance = -0.25
+	naval_hit_chance = 0.25
+	navy_submarine_detection_factor = 1.0
+	sortie_efficiency = 0.1
 }
 
 
@@ -398,15 +401,14 @@ water_modifier_shark_infested = {
 }
 
 screening_bonus = { 
-	naval_retreat_speed = 0.1
-  	naval_hit_chance = 0.25 #0.825
-  	naval_defense_factor = 0.25 #1.000
+  naval_retreat_speed = 0.4
+  naval_hit_chance = 0.75
+  naval_defense_factor = 0.65
 }
 
-capital_screening_bonus = { 
-	naval_retreat_speed = 0.1
-	sortie_efficiency = 0.05
-	# fighter_sortie_efficiency = 0.15
+capital_screening_bonus = {
+  naval_retreat_speed = 0.1
+  fighter_sortie_efficiency = 0.15
 }
 
 ship_experience_bonus_max = {
@@ -416,7 +418,7 @@ ship_experience_bonus_max = {
 
 ship_experience_malus_min = {
     naval_damage_factor = -0.05
-    # naval_defense_factor = -0.05
+    naval_defense_factor = -0.05
 }
 
 carrier_experience_bonus_max = {
