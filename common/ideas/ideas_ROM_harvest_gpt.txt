@@ -1,0 +1,54 @@
+# Romanian harvest spirits, restored from vanilla 1.20 romania.txt (the mod replaces common/ideas).
+ideas = {
+	country = {
+		ROM_imported_romanian_harvest = {
+			allowed = { always = no }
+			
+			removal_cost = -1
+
+			modifier = {
+				supply_node_range = 0.15
+				out_of_supply_factor = -0.10
+				stability_factor = 0.05
+				army_morale_factor = 0.05
+				consumer_goods_factor = -0.15
+			}
+		}		
+		ROM_harvest_excellent = {
+			picture = ROM_harvest_excellent 
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.10
+				stability_factor = 0.10
+				supply_node_range = 0.15
+				political_power_factor = 0.2
+			}
+		}
+		ROM_harvest_good = {
+			picture = ROM_harvest_good 
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				stability_factor = 0.05
+			}
+		}
+		ROM_harvest_bad = {
+			picture = ROM_harvest_bad 
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+		ROM_harvest_terrible = {
+			picture = ROM_harvest_terrible 
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.10
+				stability_factor = -0.10
+				supply_node_range = -0.15
+				political_power_factor = -0.1
+			}
+		}	
+	}
+}

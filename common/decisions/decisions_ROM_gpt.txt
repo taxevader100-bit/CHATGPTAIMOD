@@ -1,8 +1,138 @@
 # Restored Romanian cooperation decisions from vanilla 1.20 ROM.txt.
 # The mod replaces common/decisions, so these partner actions did not load.
-# Not restored: faction invitations, guarantee demands, harvest sales (their ideas are not loaded),
+# Not restored: faction invitations, guarantee demands (their ideas are not loaded),
 # and seizing German or Italian assets. Hungary, Bulgaria and the USSR stay blocked.
 ROM_diplomacy_category = {
+	ROM_sell_current_harvest = {
+			allowed = { original_tag = ROM }
+			icon = GFX_decision_eng_trade_unions_support
+			target_array = global.rom_diplomacy_partners
+			visible = {
+				NOT = { is_in_array = { blocked_diplo_countries = FROM.id } }
+				has_variable = ROM_diplo_selected_country
+				var:ROM_diplo_selected_country = {
+					tag = FROM
+				}
+				OR = {
+					has_idea = ROM_harvest_excellent
+					has_idea = ROM_harvest_good
+					has_idea = ROM_harvest_bad
+					has_idea = ROM_harvest_terrible
+				}
+				FROM = {
+					NOT = { has_country_flag = ROM_accepted_harvest_trade }
+				}				
+			}
+			available = {
+				has_idea = free_trade
+				NOT = { has_country_flag = ROM_proposing_harvest_trade }
+				custom_trigger_tooltip = {
+					tooltip = {
+						localization_key = ROM_has_relation_target_higher
+						TARGET = FROM
+						AMOUNT = 3
+					}
+					FROM = {
+						check_variable = { ROM_relation_var > 2.5 }
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = ROM_recently_refused_harvest_tt
+					FROM = {
+						NOT = { has_country_flag = ROM_refused_harvest_trade }
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = ROM_accepted_harvest_tt
+					FROM = {
+						NOT = { has_country_flag = ROM_accepted_harvest_trade }
+					}
+				}								
+			}
+			
+			cost = 75
+			fire_only_once = no #it actually fires only once if they accept. 
+
+			complete_effect = {
+				set_country_flag = ROM_proposing_harvest_trade
+				
+				if = { limit = { has_idea = ROM_harvest_excellent } set_country_flag = ROM_selling_excellent }
+				else_if = { limit = { has_idea = ROM_harvest_good } set_country_flag = ROM_selling_good }
+				else_if = { limit = { has_idea = ROM_harvest_bad } set_country_flag = ROM_selling_bad }
+				else_if = { limit = { has_idea = ROM_harvest_terrible } set_country_flag = ROM_selling_terrible }
+
+				FROM = {
+					country_event = { id = BA_romania_harvest_trade.1 hours = 6 }
+				}
+
+				custom_effect_tooltip = if_they_accept_newline_tt
+				effect_tooltip = {
+					if = {
+						limit = { has_idea = ROM_harvest_excellent }
+						remove_ideas = ROM_harvest_excellent
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_political_power = 30
+						add_stability = -0.02
+					}
+					else_if = {
+						limit = { has_idea = ROM_harvest_good }
+						remove_ideas = ROM_harvest_good
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_political_power = 20
+						add_stability = -0.05
+					}
+					else_if = {
+						limit = { has_idea = ROM_harvest_bad }
+						remove_ideas = ROM_harvest_bad
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_political_power = 10
+						add_stability = -0.10
+						add_war_support = -0.05
+					}
+					else_if = {
+						limit = { has_idea = ROM_harvest_terrible }
+						remove_ideas = ROM_harvest_terrible
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_stability = -0.10
+						add_war_support = -0.10
+					}
+					
+					custom_effect_tooltip = generic_skip_one_line_tt
+
+					FROM = {
+						add_timed_idea = { idea = ROM_imported_romanian_harvest days = 240 }
+					}
+
+					custom_effect_tooltip = generic_skip_one_line_tt
+
+					if = {
+						limit = { FROM = { OR = { original_tag = GER original_tag = ITA } } }
+						add_offsite_building = { type = arms_factory level = 2 }
+						add_command_power = 25
+						army_experience = 15
+					}
+					else_if = {
+						limit = { FROM = { OR = { original_tag = ENG original_tag = FRA } } }
+						add_offsite_building = { type = industrial_complex level = 1 }
+						add_political_power = 25
+					}
+					else_if = {
+						limit = { FROM = { original_tag = SOV } }
+						add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = FROM }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = 250 producer = FROM }
+					}
+					else_if = {
+						limit = { FROM = { OR = { original_tag = CZE original_tag = POL } } }
+						add_offsite_building = { type = arms_factory level = 1 }
+						add_equipment_to_stockpile = { type = support_equipment amount = 750 producer = FROM }
+					}
+					else = {
+						add_offsite_building = { type = arms_factory level = 1 }
+						add_offsite_building = { type = industrial_complex level = 1 }
+					}
+				}
+			}
+	}
 	ROM_diplo_contract_foreign_labor = {
 		allowed = { original_tag = ROM }
 		icon = GFX_decision_generic_merge_plant_materiel

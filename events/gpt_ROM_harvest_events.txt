@@ -1,0 +1,867 @@
+# Romanian National Harvest Cycle, restored from vanilla 1.20 TTBE_Romania.txt (the mod replaces events).
+# Started from history/countries/ROM - Romania.txt.
+add_namespace = BA_romania_harvest
+add_namespace = BA_romania_harvest_trade
+
+#Romania wants to sale their harvest!
+country_event = {
+	id = BA_romania_harvest_trade.1
+	title = BA_romania_harvest_trade.1.t
+	desc = BA_romania_harvest_trade.1.d
+	picture = GFX_report_event_harvest_sale
+	is_triggered_only = yes
+
+	option = {
+		name = BA_romania_harvest_trade.1.a # Acc
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				check_variable = { ROM_relation_var > 4.5 }
+			}
+			modifier = {
+				add = 20
+				check_variable = { ROM_relation_var > 3.5 }
+			}
+			modifier = {
+				add = 20
+				check_variable = { ROM_relation_var > 2.5 }
+			}						
+		}
+		effect_tooltip = {
+			add_timed_idea = { idea = ROM_imported_romanian_harvest days = 240 }
+		}
+		FROM = {
+			country_event = { id = BA_romania_harvest_trade.2 hours = 6 }
+		}
+	}
+	option = {
+		name = BA_romania_harvest_trade.1.b # Refuse
+		ai_chance = {
+			base = 35
+			modifier = {
+				add = 35
+				check_variable = { ROM_relation_var < 1.5 }
+			}
+		}
+		add_political_power = 35
+		#This is to lock the decision so that you don't spam it...I found this out later
+			set_country_flag = {
+				flag = ROM_refused_harvest_trade
+				days = 100
+				value = 1
+			}
+		FROM = {
+			country_event = { id = BA_romania_harvest_trade.3 hours = 6 }
+		}
+	}
+}
+
+#FROM Accepts! Horray
+country_event = {
+	id = BA_romania_harvest_trade.2
+	title = BA_romania_harvest_trade.2.t
+	desc = BA_romania_harvest_trade.2.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+
+	option = {
+		name = BA_romania_harvest_trade.2.a
+		hidden_effect = {
+			clr_country_flag = ROM_proposing_harvest_trade
+		}
+
+		if = {
+			limit = { has_country_flag = ROM_selling_excellent }
+			remove_ideas = ROM_harvest_excellent
+			add_political_power = 30
+			add_stability = -0.02
+		}
+		else_if = {
+			limit = { has_country_flag = ROM_selling_good }
+			remove_ideas = ROM_harvest_good
+			add_political_power = 20
+			add_stability = -0.05
+		}
+		else_if = {
+			limit = { has_country_flag = ROM_selling_bad }
+			remove_ideas = ROM_harvest_bad
+			add_political_power = 10
+			add_stability = -0.10
+			add_war_support = -0.05
+		}
+		else_if = {
+			limit = { has_country_flag = ROM_selling_terrible }
+			remove_ideas = ROM_harvest_terrible
+			add_stability = -0.10 
+			add_war_support = -0.10
+		}
+		
+		custom_effect_tooltip = generic_skip_one_line_tt
+
+		FROM = {
+			add_timed_idea = { idea = ROM_imported_romanian_harvest days = 240 }
+		}
+
+		custom_effect_tooltip = generic_skip_one_line_tt
+
+		#Rewards are here 
+		if = {
+			limit = { FROM = { OR = { original_tag = GER original_tag = ITA } } }
+			add_offsite_building = { type = arms_factory level = 2 }
+			add_command_power = 25
+			army_experience = 15
+		}
+		else_if = {
+			limit = { FROM = { OR = { original_tag = ENG original_tag = FRA } } }
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_political_power = 25
+		}
+		else_if = {
+			limit = { FROM = { original_tag = SOV } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = FROM }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 250 producer = FROM }
+		}
+		else_if = {
+			limit = { FROM = { OR = { original_tag = CZE original_tag = POL } } }
+			add_offsite_building = { type = arms_factory level = 1 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 750 producer = FROM }
+		}
+		else = {
+			add_offsite_building = { type = arms_factory level = 1 }
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+
+		custom_effect_tooltip = generic_skip_one_line_tt
+
+		add_opinion_modifier = { target = FROM modifier = generic_small_trade_agreement }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = generic_small_trade_agreement } }
+
+		#These are necessary so that you don't try to oversell...
+		hidden_effect = {
+			clr_country_flag = ROM_selling_excellent
+			clr_country_flag = ROM_selling_good
+			clr_country_flag = ROM_selling_bad
+			clr_country_flag = ROM_selling_terrible
+		}
+
+		FROM = {	#Never again...
+			set_country_flag= ROM_accepted_harvest_trade
+		}
+	}
+}
+
+#FROM Refused!
+country_event = {
+	id = BA_romania_harvest_trade.3
+	title = BA_romania_harvest_trade.3.t
+	desc = BA_romania_harvest_trade.3.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BA_romania_harvest_trade.3.a
+		
+		add_political_power = 35
+
+		hidden_effect = {
+			clr_country_flag = ROM_proposing_harvest_trade
+			clr_country_flag = ROM_selling_excellent
+			clr_country_flag = ROM_selling_good
+			clr_country_flag = ROM_selling_bad
+			clr_country_flag = ROM_selling_terrible
+		}
+	}
+}
+
+#Harvest Events start here
+#Hidden event, is checked every July or September by on action, please do not waste time on it...
+country_event = {
+	id = BA_romania_harvest.1
+	hidden = yes
+	is_triggered_only = yes 
+
+	immediate = {
+		country_event = {
+			id = BA_romania_harvest.1
+			days = 365
+		}
+		if = {
+			limit = {
+				has_completed_focus = ROM_breadbasket_of_europe
+			}
+			random_list = {
+				#Excelent, fooooood!
+				15 = { 
+					#Muntenia
+					modifier = {
+						add = 2
+						46 = {
+							infrastructure > 5
+						}
+					}
+					modifier = {
+						add = 2
+						46 = {
+							infrastructure > 4
+						}
+					}
+					modifier = {
+						add = 2
+						46 = {
+							infrastructure > 3
+						}
+					}
+					modifier = {
+						add = 2
+						46 = {
+							infrastructure > 2
+						}
+					}
+					# Moldova
+					modifier = {
+						add = 2
+						79 = {
+							infrastructure > 5
+						}
+					}
+					modifier = {
+						add = 2
+						79 = {
+							infrastructure > 4
+						}
+					}
+					modifier = {
+						add = 2
+						79 = {
+							infrastructure > 3
+						}
+					}
+					modifier = {
+						add = 2
+						79 = {
+							infrastructure > 2
+						}
+					}
+					#Basarabia
+					modifier = {
+						add = 2
+						78 = {
+							infrastructure > 5
+						}
+					}
+					modifier = {
+						add = 2
+						78 = {
+							infrastructure > 4
+						}
+					}
+					modifier = {
+						add = 2
+						78 = {
+							infrastructure > 3
+						}
+					}
+					modifier = {
+						add = 2
+						78 = {
+							infrastructure > 2
+						}
+					}
+					#Oltenia
+					modifier = {
+						add = 2
+						81 = {
+							infrastructure > 5
+						}
+					}
+					modifier = {
+						add = 2
+						81 = {
+							infrastructure > 4
+						}
+					}
+					modifier = {
+						add = 2
+						81 = {
+							infrastructure > 3
+						}
+					}
+					modifier = {
+						add = 2
+						81 = {
+							infrastructure > 2
+						}
+					}															
+					modifier = {
+						factor = 2
+						has_completed_focus = ROM_agricultural_powerhouse_of_balkans
+					}
+					modifier = {
+						factor = 1.5
+						has_completed_focus = ROM_neo_agricultural_revolution
+					}
+					modifier = {
+						factor = 1.5
+						has_completed_focus = ROM_increase_exports
+					}
+					modifier = {
+						factor = 0
+						has_country_flag = ROM_first_harvest	#This is so the first one is always a goodo ne
+					}					
+					country_event = { id = BA_romania_harvest.2 days = 2 }				
+				} 
+	
+				#Gooood
+				40 = { 
+					#Muntenia
+					modifier = {
+						add = 1
+						46 = {
+							infrastructure > 5
+						}
+					}
+					modifier = {
+						add = 1
+						46 = {
+							infrastructure > 4
+						}
+					}
+					modifier = {
+						add = 1
+						46 = {
+							infrastructure > 3
+						}
+					}
+					modifier = {
+						add = 1
+						46 = {
+							infrastructure > 2
+						}
+					}
+					# Moldova
+					modifier = {
+						add = 1
+						79 = {
+							infrastructure > 5
+						}
+					}
+					modifier = {
+						add = 1
+						79 = {
+							infrastructure > 4
+						}
+					}
+					modifier = {
+						add = 1
+						79 = {
+							infrastructure > 3
+						}
+					}
+					modifier = {
+						add = 1
+						79 = {
+							infrastructure > 2
+						}
+					}
+					#Basarabia
+					modifier = {
+						add = 1
+						78 = {
+							infrastructure > 5
+						}
+					}
+					modifier = {
+						add = 1
+						78 = {
+							infrastructure > 4
+						}
+					}
+					modifier = {
+						add = 1
+						78 = {
+							infrastructure > 3
+						}
+					}
+					modifier = {
+						add = 1
+						78 = {
+							infrastructure > 2
+						}
+					}
+					#Oltenia
+					modifier = {
+						add = 1
+						81 = {
+							infrastructure > 5
+						}
+					}
+					modifier = {
+						add = 1
+						81 = {
+							infrastructure > 4
+						}
+					}
+					modifier = {
+						add = 1
+						81 = {
+							infrastructure > 3
+						}
+					}
+					modifier = {
+						add = 1
+						81 = {
+							infrastructure > 2
+						}
+					}					
+					modifier = {
+						factor = 1.5
+						has_completed_focus = ROM_agricultural_powerhouse_of_balkans
+					}
+					modifier = {
+						factor = 1.25
+						has_completed_focus = ROM_increase_exports
+					}				
+					country_event = { id = BA_romania_harvest.3 days = 2 } 
+				} 
+	
+				#Badish
+				40 = { 
+					#Muntenia
+					modifier = {
+						add = 1
+						46 = {
+							infrastructure < 5
+						}
+					}
+					modifier = {
+						add = 1
+						46 = {
+							infrastructure < 4
+						}
+					}
+					modifier = {
+						add = 1
+						46 = {
+							infrastructure < 3
+						}
+					}
+					modifier = {
+						add = 1
+						46 = {
+							infrastructure < 2
+						}
+					}
+					# Moldova
+					modifier = {
+						add = 1
+						79 = {
+							infrastructure < 5
+						}
+					}
+					modifier = {
+						add = 1
+						79 = {
+							infrastructure < 4
+						}
+					}
+					modifier = {
+						add = 1
+						79 = {
+							infrastructure < 3
+						}
+					}
+					modifier = {
+						add = 1
+						79 = {
+							infrastructure < 2
+						}
+					}
+					#Basarabia
+					modifier = {
+						add = 1
+						78 = {
+							infrastructure < 5
+						}
+					}
+					modifier = {
+						add = 1
+						78 = {
+							infrastructure < 4
+						}
+					}
+					modifier = {
+						add = 1
+						78 = {
+							infrastructure < 3
+						}
+					}
+					modifier = {
+						add = 1
+						78 = {
+							infrastructure < 2
+						}
+					}
+					#Oltenia
+					modifier = {
+						add = 1
+						81 = {
+							infrastructure < 5
+						}
+					}
+					modifier = {
+						add = 1
+						81 = {
+							infrastructure < 4
+						}
+					}
+					modifier = {
+						add = 1
+						81 = {
+							infrastructure < 3
+						}
+					}
+					modifier = {
+						add = 1
+						81 = {
+							infrastructure < 2
+						}
+					}					
+					modifier = {
+						factor = 0
+						has_country_flag = ROM_first_harvest	#This is so the first one is always a goodo ne
+					}					
+					country_event = { id = BA_romania_harvest.4 days = 2 } 
+				} 
+	
+				#Drought
+				20 = { 
+					modifier = {
+						factor = 0
+						has_country_flag = ROM_first_harvest	#This is so the first one is always a goodo ne
+					}					
+					modifier = {
+						factor = 0.5
+						has_completed_focus = ROM_agricultural_powerhouse_of_balkans
+					}
+					modifier = {
+						factor = 0
+						has_completed_focus = ROM_neo_agricultural_revolution
+					}
+					country_event = { id = BA_romania_harvest.5 days = 2 } 
+				}
+			}
+		}
+	}
+}
+
+#Excelent Harvests!
+country_event = {
+	id = BA_romania_harvest.2
+	title = BA_romania_harvest.2.t
+	desc = BA_romania_harvest.2.d
+	picture = GFX_report_event_excelent_harvest
+	is_triggered_only = yes
+
+	option = {
+		name = BA_romania_harvest.2.a
+		add_timed_idea = {
+			idea = ROM_harvest_excellent
+			days = 60
+		}
+		add_political_power = 30	#rains and stuff
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				OR = {
+					46 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					79 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					78 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					81 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}					
+				}		
+			}
+			custom_effect_tooltip = ROM_harvest_improve_chances_tt
+		}
+		if = {
+			limit = {
+				46 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_46_tt
+		}
+		if = {
+			limit = {
+				79 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_79_tt
+		}
+		if = {
+			limit = {
+				78 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_78_tt
+		}
+		if = {
+			limit = {
+				81 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_81_tt
+		}				
+	}
+}
+
+#Good-ish Harvests!
+country_event = {
+	id = BA_romania_harvest.3
+	title = BA_romania_harvest.3.t
+	desc = BA_romania_harvest.3.d
+	picture = GFX_report_event_good_harvest
+	is_triggered_only = yes
+
+	option = {
+		name = BA_romania_harvest.3.a
+		add_timed_idea = {
+			idea = ROM_harvest_good
+			days = 60
+		}
+		clr_country_flag = ROM_first_harvest	#This is so the first one is always a goodo one, next is random
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				OR = {
+					46 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					79 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					78 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					81 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}					
+				}		
+			}
+			custom_effect_tooltip = ROM_harvest_improve_chances_tt
+		}
+		if = {
+			limit = {
+				46 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_46_tt
+		}
+		if = {
+			limit = {
+				79 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_79_tt
+		}
+		if = {
+			limit = {
+				78 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_78_tt
+		}
+		if = {
+			limit = {
+				81 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_81_tt
+		}	
+	}
+}
+
+#Not so good harvets...
+country_event = {
+	id = BA_romania_harvest.4
+	title = BA_romania_harvest.4.t
+	desc = BA_romania_harvest.4.d
+	picture = GFX_report_event_bad_harvest
+	is_triggered_only = yes
+
+	option = {
+		name = BA_romania_harvest.4.a
+		add_timed_idea = {
+			idea = ROM_harvest_bad
+			days = 60
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				OR = {
+					46 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					79 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					78 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					81 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}					
+				}		
+			}
+			custom_effect_tooltip = ROM_harvest_improve_chances_tt
+		}
+		if = {
+			limit = {
+				46 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_46_tt
+		}
+		if = {
+			limit = {
+				79 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_79_tt
+		}
+		if = {
+			limit = {
+				78 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_78_tt
+		}
+		if = {
+			limit = {
+				81 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_81_tt
+		}		
+	}
+}
+
+#Uhhh...No food? O.o
+country_event = {
+	id = BA_romania_harvest.5
+	title = BA_romania_harvest.5.t
+	desc = BA_romania_harvest.5.d
+	picture = GFX_report_event_drought_harvest
+	is_triggered_only = yes
+
+	option = {
+		name = BA_romania_harvest.5.a
+		add_timed_idea = {
+			idea = ROM_harvest_terrible
+			days = 60
+		}
+		add_political_power = -50 #uhh...its the king's fault!
+		custom_effect_tooltip = generic_skip_one_line_tt
+		if = {
+			limit = {
+				OR = {
+					46 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					79 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					78 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}
+					81 = {
+						is_controlled_by = ROM
+						infrastructure < 5
+					}					
+				}		
+			}
+			custom_effect_tooltip = ROM_harvest_improve_chances_tt
+		}
+		if = {
+			limit = {
+				46 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_46_tt
+		}
+		if = {
+			limit = {
+				79 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_79_tt
+		}
+		if = {
+			limit = {
+				78 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_78_tt
+		}
+		if = {
+			limit = {
+				81 = {
+					is_controlled_by = ROM
+					infrastructure < 5
+				}				
+			}
+			custom_effect_tooltip = ROM_harvest_state_81_tt
+		}			
+	}
+}
