@@ -1049,7 +1049,7 @@ NDefines.NAir.PORT_STRIKE_DAMAGE_FACTOR = 0.7
 -- Below half the needed piercing, damage falls off faster than in TFB so light guns cannot wear down battleships.
 -- Plane stacking stays at the stricter vanilla values so allied carrier fleets cannot bypass the fleet cap.
 -- Surface ships have 50% more HP, so bases repair 50% more per level to keep repair times unchanged (vanilla 0.05).
-NDefines.NBuildings.NAVALBASE_REPAIR_MULT = 0.075
+NDefines.NBuildings.NAVALBASE_REPAIR_MULT = 0.105
 
 -- Naval combat rules taken from GDU 2.0. They belong with the GDU ship stats in common/units/equipment.
 NDefines.NNavy.CARRIER_ONLY_COMBAT_ACTIVATE_TIME = 0                     -- this is done due to constantly retreating with carrier fleets essentially making all other ships useless, delete-revert if you see it is unnecesary,
