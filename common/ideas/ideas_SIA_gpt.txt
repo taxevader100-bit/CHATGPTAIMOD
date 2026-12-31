@@ -763,6 +763,17 @@ ideas = {
 			modifier = { local_resources_factor = 0.05 }
 		}
 
+		# Makes up for the smaller starting industry and focus factories
+		idea_SIA_tz_building_boom = {
+			picture = generic_production_bonus
+			allowed = { original_tag = SIA }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.3
+				production_speed_arms_factory_factor = 0.3
+			}
+		}
+
 		idea_SIA_tz_modern_economy = {
 			picture = generic_flexible_foreign_policy
 			allowed = { original_tag = SIA }
