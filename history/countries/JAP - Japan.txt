@@ -329,21 +329,15 @@ add_intel = { target = SPR civilian_intel = 200 army_intel = 200 navy_intel = 20
 
 add_timed_idea = { idea = france_production_regrowth days = 30 }
 
-# Manchukuo is a subject of Japan. Must come before it joins the faction.
-# This subject type needs a fascist government, and MIN's own file loads after this one.
-MIN = { set_politics = { ruling_party = fascism elections_allowed = no } }
-if = {
-	limit = { has_dlc = "Waking the Tiger" }
-	set_autonomy = {
-		target = MIN
-		autonomous_state = autonomy_wtt_imperial_protectorate
-	}
+# Manchukuo is a regular puppet of Japan. Must come before it joins the faction.
+# Becoming a subject switches it to Japan's government, so set it back to fascism under Puyi afterwards.
+set_autonomy = {
+	target = MIN
+	autonomous_state = autonomy_puppet
 }
-else = {
-	set_autonomy = {
-		target = MIN
-		autonomous_state = autonomy_puppet
-	}
+MIN = {
+	set_politics = { ruling_party = fascism elections_allowed = no }
+	set_popularities = { fascism = 100 }
 }
 
 create_faction = "Greater East-Asian Co-Prosperity Sphere"

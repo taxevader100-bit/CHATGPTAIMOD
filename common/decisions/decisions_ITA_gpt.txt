@@ -260,6 +260,40 @@ foreign_politics = {
 		}
 	}
 
+	# Only for a human Italy, and only while Somalia is AI.
+	ITA_annex_somalia = {
+		targets = { SOM }
+		allowed = { original_tag = ITA }
+		visible = {
+			is_ai = no
+			country_exists = SOM
+			SOM = { NOT = { has_country_flag = SOM_became_british_somalia } }
+		}
+		available = {
+			is_ai = no
+			SOM = { exists = yes is_ai = yes }
+		}
+		cost = 0
+		fire_only_once = yes
+
+		complete_effect = {
+			SOM = {
+				every_owned_state = { set_state_flag = ITA_annexed_from_SOM }
+			}
+			annex_country = { target = SOM transfer_troops = yes }
+			every_owned_state = {
+				limit = {
+					OR = {
+						is_core_of = SOM
+						has_state_flag = ITA_annexed_from_SOM
+					}
+				}
+				set_compliance = 100
+				clr_state_flag = ITA_annexed_from_SOM
+			}
+		}
+	}
+
 	ITA_annex_bul = {
 			targets = { BUL }
 	
