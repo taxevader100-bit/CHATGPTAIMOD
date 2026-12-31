@@ -115,74 +115,88 @@ focus_tree = {
 		}
 	}
 
-	# focus = {
-	# 	id = ENG_containment
-	# 	icon = GFX_focus_SWI_fortify_border_with_germany
-	# 	#prerequisite = { focus =  }
-	# 	relative_position_id = ENG_appeasement
-	# 	mutually_exclusive =  { focus = ENG_appeasement focus = ENG_extreme_appeasement }
-	# 	x = 2
-	# 	y = 0
+	focus = {
+		id = ENG_containment
+		icon = GFX_focus_SWI_fortify_border_with_germany
+		#prerequisite = { focus =  }
+		relative_position_id = ENG_appeasement
+		mutually_exclusive =  { focus = ENG_appeasement focus = ENG_extreme_appeasement }
+		x = 2
+		y = 0
 		
-	# 	cost = 10
+		cost = 10
 
-	# 	completion_reward = {
-	# 		retire_country_leader = yes
-	# 		add_country_leader_role = {
-	# 			character = ENG_winston_churchill
-	# 			promote_leader = yes
-	# 			country_leader = {
-	# 				ideology = conservatism
-	# 				expire = "1965.1.1.1"
-	# 				traits = { british_bulldog hates_india }
-	# 			}
-	# 		}
-	# 		add_opinion_modifier = {
-	# 			target = RAJ
-	# 			modifier = ENG_hates_india
-	# 		}
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-	# 		add_ideas = partial_economic_mobilisation
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-	# 		reduce_focus_completion_cost = {
-	# 			focus = { 
-	# 					royal_ordinance_focus ENG_rof_wrexham ENG_royal_small_arms_factory
-	# 					ENG_bovington_tank_school aircraft_production_focus ENG_morblize_realm
-	# 			}
-	# 			cost = 35
-	# 		}
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-	# 		16 = {
-	# 			add_extra_state_shared_building_slots = 10
-	# 			add_building_construction = {
-	# 				type = arms_factory
-	# 				level = 10
-	# 				instant_build = yes
-	# 			}
-	# 		}
-	# 		20 = {
-	# 			add_extra_state_shared_building_slots = 10
-	# 			add_building_construction = {
-	# 				type = arms_factory
-	# 				level = 10
-	# 				instant_build = yes
-	# 			}
-	# 		}
-	# 		24 = {
-	# 			add_extra_state_shared_building_slots = 10
-	# 			add_building_construction = {
-	# 				type = arms_factory
-	# 				level = 10
-	# 				instant_build = yes
-	# 			}
-	# 		}
+		completion_reward = {
+			retire_country_leader = yes
+			add_country_leader_role = {
+				character = ENG_winston_churchill
+				promote_leader = yes
+				country_leader = {
+					ideology = conservatism
+					expire = "1965.1.1.1"
+					traits = { british_bulldog hates_india }
+				}
+			}
+			add_opinion_modifier = {
+				target = RAJ
+				modifier = ENG_hates_india
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_ideas = partial_economic_mobilisation
+			custom_effect_tooltip = generic_skip_one_line_tt
+			reduce_focus_completion_cost = {
+				focus = { 
+						royal_ordinance_focus ENG_rof_wrexham ENG_royal_small_arms_factory
+						ENG_bovington_tank_school aircraft_production_focus ENG_morblize_realm
+				}
+				cost = 35
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			16 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = arms_factory
+					level = 10
+					instant_build = yes
+				}
+			}
+			20 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = arms_factory
+					level = 10
+					instant_build = yes
+				}
+			}
+			24 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = arms_factory
+					level = 10
+					instant_build = yes
+				}
+			}
+			126 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = arms_factory
+					level = 10
+					instant_build = yes
+				}
+			}
 			
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-	# 		add_timed_idea = {
-	# 			idea = ENG_peacetime_expend days = 700
-	# 		}
-	# 	}
-	# }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_timed_idea = {
+				idea = ENG_peacetime_expend days = 700
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			every_subject_country = {
+				add_timed_idea = {
+					idea = ENG_exploiting_the_empire days = 700
+				}
+			}
+		}
+	}
 
 	############## ARMY REARM ###################
 	focus = {
@@ -480,7 +494,7 @@ focus_tree = {
 		id = ENG_ta_reform
 		icon = GFX_focus_RAJ_military_into_the_workforce
 		##overlay = GFX_focus_fast_overlay_generic_clock
-		prerequisite = {  focus = ENG_mech_army focus = ENG_hobart_funny_guy focus = ENG_royal_service_corps }
+		prerequisite = {  focus = ENG_mech_army focus = ENG_royal_service_corps }
 		relative_position_id = ENG_mech_army
 		x = 0
 		y = 1
@@ -548,7 +562,6 @@ focus_tree = {
 		##overlay = GFX_focus_fast_overlay_generic_clock
 		prerequisite = {  focus = ENG_ta_reform }
 		relative_position_id = ENG_ta_reform
-		mutually_exclusive = { focus = ENG_metal_not_flesh }
 		x = 0
 		y = 1
 		
@@ -585,7 +598,7 @@ focus_tree = {
 		id = ENG_avre
 		icon = GFX_SOV_pc_of_mechanical_engineering_ccp_2d_sov_compatibility
 		##overlay = GFX_focus_fast_overlay_generic_clock
-		prerequisite = {  focus = ENG_metal_not_flesh focus = ENG_tommy_atkins_supremacy }
+		prerequisite = {  focus = ENG_tommy_atkins_supremacy }
 		relative_position_id = ENG_tommy_atkins_supremacy
 		x = -2
 		y = 1
@@ -614,7 +627,7 @@ focus_tree = {
 		id = ENG_forward_officers
 		icon = GFX_goal_generic_army_artillery2
 		##overlay = GFX_focus_fast_overlay_generic_clock
-		prerequisite = {  focus = ENG_metal_not_flesh focus = ENG_tommy_atkins_supremacy }
+		prerequisite = {  focus = ENG_tommy_atkins_supremacy }
 		relative_position_id = ENG_tommy_atkins_supremacy
 		x = 2
 		y = 1
@@ -687,7 +700,7 @@ focus_tree = {
 
 	focus = {
 		id = ENG_special_air_service
-		prerequisite = { focus = ENG_avre focus = ENG_forward_officers focus = ENG_mechanized_royal_marines focus = ENG_great_war }
+		prerequisite = { focus = ENG_avre focus = ENG_forward_officers focus = ENG_great_war }
 		##overlay = GFX_focus_fast_overlay_generic_clock
 		available = { 
 			
@@ -1947,111 +1960,120 @@ focus_tree = {
 		}
 	}
 
-	# focus = {
-	# 	id = ENG_ici_filling_factories
-	# 	icon = GFX_focus_SWE_let_fly_all_guns
-	# 	prerequisite = { focus = ENG_agency_factories }
-	# 	relative_position_id = ENG_agency_factories
+	focus = {
+		id = ENG_ici_filling_factories
+		icon = GFX_focus_SWE_let_fly_all_guns
+		prerequisite = { focus = ENG_agency_factories }
+		relative_position_id = ENG_agency_factories
 		
-	# 	x = 2
-	# 	y = 1
+		x = 2
+		y = 1
 		
-	# 	cost = 5
+		cost = 5
 
-	# 	completion_reward = {
-	# 		add_timed_idea = { idea = ENG_ici_contract days = 70 }
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-	# 		custom_effect_tooltip = ENG_contract_tt
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-			 
-	# 	}
-	# }
-	# focus = {
-	# 	id = uk_small_arms_focus
-	# 	prerequisite = { focus = ENG_agency_factories }
-	# 	icon = GFX_SOV_cohesion_first_ccp_2d_sov_compatibility
-	# 	x = 0
-	# 	y = 1
-	# 	relative_position_id = ENG_agency_factories
-	# 	cost = 5
-	# 	ai_will_do = {
-	# 		factor = 1
-	# 	}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 2400 producer = ENG }
+			add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 1500 producer = ENG }
+			add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 1500 producer = ENG }
+		}
+	}
+	focus = {
+		id = uk_small_arms_focus
+		prerequisite = { focus = ENG_agency_factories }
+		icon = GFX_SOV_cohesion_first_ccp_2d_sov_compatibility
+		x = 0
+		y = 1
+		relative_position_id = ENG_agency_factories
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
 
-	# 	available_if_capitulated = yes
-	# 	search_filters = {FOCUS_FILTER_INDUSTRY}
-	# 	completion_reward = {
-	# 		add_timed_idea = { idea = british_arms_discount days = 70 }
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-	# 		custom_effect_tooltip = ENG_contract_tt
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-			 
-	# 	}
-	# }
-	# focus = {
-	# 	id = ENG_contact_ford
-	# 	prerequisite = { focus = ENG_agency_factories }
-	# 	icon = GFX_focus_generic_truck
-	# 	x = -2
-	# 	y = 1
-	# 	relative_position_id = ENG_agency_factories
-	# 	cost = 5
-	# 	ai_will_do = {
-	# 		factor = 1
-	# 	}
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 40000 producer = ENG }
+		}
+	}
+	focus = {
+		id = ENG_contact_ford
+		prerequisite = { focus = ENG_agency_factories }
+		icon = GFX_focus_generic_truck
+		x = -2
+		y = 1
+		relative_position_id = ENG_agency_factories
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
 
-	# 	available_if_capitulated = yes
-	# 	search_filters = {FOCUS_FILTER_INDUSTRY}
-	# 	completion_reward = {
-	# 		add_timed_idea = { idea = ENG_ford_focus days = 70 }
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-	# 		custom_effect_tooltip = ENG_contract_tt
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-			 
-	# 	}
-	# }
-	# focus = {
-	# 	id = ENG_royal_cordilite
-	# 	icon = GFX_goal_generic_air_naval_bomber
-	# 	prerequisite = { focus = ENG_agency_factories }
-	# 	relative_position_id = ENG_agency_factories
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 3000 producer = ENG }
+			add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 500 producer = ENG }
+		}
+	}
+	focus = {
+		id = ENG_royal_cordilite
+		icon = GFX_goal_generic_air_naval_bomber
+		prerequisite = { focus = ENG_agency_factories }
+		relative_position_id = ENG_agency_factories
 		
-	# 	x = 1
-	# 	y = 2
+		x = 1
+		y = 2
 		
-	# 	cost = 5
+		cost = 5
 
-	# 	completion_reward = {
-	# 		add_timed_idea = { idea = ENG_cordilite_idea days = 70 }
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-	# 		custom_effect_tooltip = ENG_contract_tt
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-			 
-	# 	}
-	# }
-	# focus = {
-	# 	id = ENG_american_sherman
-	# 	icon = GFX_goal_continuous_armor_production
-	# 	prerequisite = { focus = ENG_agency_factories }
-	# 	relative_position_id = ENG_agency_factories
+		completion_reward = {
+			create_ship = {
+				type = ship_hull_cruiser_2
+				equipment_variant = "Town Class"
+				creator = ENG
+				name = "HMS Nigeria"
+			}
+			create_ship = {
+				type = ship_hull_cruiser_2
+				equipment_variant = "Town Class"
+				creator = ENG
+				name = "HMS Trinidad"
+			}
+		}
+	}
+	focus = {
+		id = ENG_american_sherman
+		icon = GFX_goal_continuous_armor_production
+		prerequisite = { focus = ENG_agency_factories }
+		relative_position_id = ENG_agency_factories
 		
-	# 	x = -1
-	# 	y = 2
+		x = -1
+		y = 2
 		
-	# 	available = {
-	# 		is_in_faction_with = USA	
-	# 	}
+		available = {
+			is_in_faction_with = USA	
+		}
 
-	# 	cost = 5
+		cost = 5
 
-	# 	completion_reward = {
-	# 		add_timed_idea = { idea = ENG_sherman_hull_idea days = 70 }
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-	# 		custom_effect_tooltip = ENG_contract_tt
-	# 		custom_effect_tooltip = generic_skip_one_line_tt
-			 
-	# 	}
-	# }
+		completion_reward = {
+			create_equipment_variant = {
+				name = "M4 Sherman"
+				type = medium_tank_chassis_2
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					main_armament_slot = tank_medium_cannon
+					turret_type_slot = tank_medium_three_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_cast_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = tank_radio_2
+					special_type_slot_2 = wet_ammo_storage
+				}
+			}
+			add_equipment_to_stockpile = { type = medium_tank_chassis_2 variant_name = "M4 Sherman" amount = 200 producer = ENG }
+		}
+	}
 	########################################
 	########### WOOLICH RESEARCH ###########
 	########################################
