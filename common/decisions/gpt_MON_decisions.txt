@@ -24,3 +24,21 @@ MON_khan_category = {
 		}
 	}
 }
+
+# Same as Somalia's Legacy of the House of Abadi
+MON_house_of_borjigin_category = {
+	MON_the_legacy_of_the_house_of_borjigin = {
+		icon = GFX_decision_generic_research
+		allowed = { original_tag = MON }
+		visible = { NOT = { has_idea = MON_legacy_of_the_house_of_borjigin } }
+		available = { has_capitulated = no }
+		cost = 50
+		days_remove = 30
+		fire_only_once = yes
+		remove_effect = {
+			add_ideas = MON_legacy_of_the_house_of_borjigin
+			add_research_slot = 1
+		}
+		ai_will_do = { factor = 100 }
+	}
+}

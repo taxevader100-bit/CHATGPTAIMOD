@@ -1257,7 +1257,7 @@ focus_tree = {
 				uses = 2
 				category = infantry_weapons
 			}
-			army_experience = 65
+			army_experience = 95
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			custom_effect_tooltip = available_chief_of_army
@@ -1285,6 +1285,7 @@ focus_tree = {
 			focus = ROM_modernize_the_land_forces
 		}
 		completion_reward = {
+			army_experience = 30
 			add_research_slot = 1
 			if = {
 				limit = {
@@ -1337,7 +1338,7 @@ focus_tree = {
 				}
 			}
 		}
-		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MILITARY_CHARACTER }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH FOCUS_FILTER_MILITARY_CHARACTER }
 	}
 
 	focus = {
@@ -1668,6 +1669,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			army_experience = 30
 			add_tech_bonus = {
 				name = ROM_artillery_modernization
 				bonus = 1.0
@@ -1681,7 +1683,7 @@ focus_tree = {
 				category = rocketry
 			}
 		}
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 	}
 	focus = {
 		id = ROM_anti_aircraft_development
@@ -1698,6 +1700,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			army_experience = 30
 			if = {
 				limit = {
 					has_dlc = "Arms Against Tyranny"
@@ -1720,7 +1723,7 @@ focus_tree = {
 				amount = 100
 			}
 		}
-		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
 	}
 	focus = {
 		id = ROM_mechanize_the_army
@@ -1814,6 +1817,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			army_experience = 30
 			custom_effect_tooltip = ROM_armed_forces_dynamic_modifier_tt
 			add_to_variable = {
 				ROM_conscription_factor = 0.1
@@ -1830,7 +1834,7 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_war_support = 0.05
 		}
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT }
 	}
 	focus = {
 		id = ROM_the_new_kingdom
