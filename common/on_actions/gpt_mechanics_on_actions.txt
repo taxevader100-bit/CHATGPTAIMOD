@@ -171,6 +171,7 @@ on_actions = {
             ### FRA
             if = {
 				limit = { original_tag = FRA }
+				FRA_end_drole_de_guerre = yes
 				FRA = { set_technology = { french_anti_battleplan = 0 popup = no } }
 				539 = {
 					add_extra_state_shared_building_slots = var:FRA.FRA_battle_weeks_held
@@ -379,6 +380,8 @@ on_actions = {
 			}
             ### pol
 			if = { limit = { original_tag = POL }
+				# France loses heart while it waits: -10% core stats now and every 30 days
+				FRA_start_drole_de_guerre = yes
 				POL_scripted_peace = yes
 			}
             ### bel

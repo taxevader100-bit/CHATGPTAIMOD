@@ -1,5 +1,6 @@
 add_namespace = france
 add_namespace = lar_france_political_violence
+add_namespace = gpt_fra_drole
 
 # === From France.txt ===
 ###########################
@@ -457,3 +458,25 @@ country_event = {
 	}
 }
 
+
+# Every 30 days after Poland falls, France loses another 10% core attack and defense, down to -90%.
+country_event = {
+	id = gpt_fra_drole.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = FRA_drole_de_guerre_active
+				has_capitulated = no
+				has_war_with = GER
+			}
+			add_to_variable = { FRA_drole_core_stats = -0.1 }
+			clamp_variable = { var = FRA_drole_core_stats min = -0.9 max = 0 }
+			force_update_dynamic_modifier = yes
+			country_event = { id = gpt_fra_drole.1 days = 30 }
+		}
+		else = { FRA_end_drole_de_guerre = yes }
+	}
+}
