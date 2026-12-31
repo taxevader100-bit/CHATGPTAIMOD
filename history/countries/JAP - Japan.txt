@@ -303,6 +303,7 @@ clamp_variable = {
 }
 add_ideas = {
 	autarky_generic
+	JAP_manchukuo_trade
 	limited_conscription
 	war_economy
 	JAP_zaibatsus
@@ -327,6 +328,23 @@ add_intel = { target = ROM civilian_intel = 200 army_intel = 200 navy_intel = 20
 add_intel = { target = SPR civilian_intel = 200 army_intel = 200 navy_intel = 200 airforce_intel = 200 }
 
 add_timed_idea = { idea = france_production_regrowth days = 30 }
+
+# Manchukuo is a subject of Japan. Must come before it joins the faction.
+# This subject type needs a fascist government, and MIN's own file loads after this one.
+MIN = { set_politics = { ruling_party = fascism elections_allowed = no } }
+if = {
+	limit = { has_dlc = "Waking the Tiger" }
+	set_autonomy = {
+		target = MIN
+		autonomous_state = autonomy_wtt_imperial_protectorate
+	}
+}
+else = {
+	set_autonomy = {
+		target = MIN
+		autonomous_state = autonomy_puppet
+	}
+}
 
 create_faction = "Greater East-Asian Co-Prosperity Sphere"
 add_to_faction = JAP

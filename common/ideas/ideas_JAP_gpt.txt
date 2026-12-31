@@ -283,6 +283,19 @@ ideas = {
 			
 	}
 	
+	# Japan sells to Manchukuo even on a trade law with 0% exports. The seller holds the spirit, tag is the buyer.
+	JAP_manchukuo_trade = {
+		allowed = { always = no }
+		allowed_civil_war = { always = yes }
+		removal_cost = -1
+		picture = jap_zaibatsu
+		targeted_modifier = {
+			tag = MIN
+			extra_trade_to_target_factor = 0.5
+			trade_cost_for_target_factor = -0.5
+		}
+	}
+
 		game_impact_japan = {
 		allowed = {
 				always = no

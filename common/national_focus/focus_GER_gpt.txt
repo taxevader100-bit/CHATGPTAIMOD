@@ -1035,54 +1035,6 @@ focus_tree = {
 			# 	}
 			# 	}
 			# }
-			if = { 
-				limit = {
-					ENG = {
-						has_completed_focus = ENG_containment
-					}
-				}
-				every_country = {
-					limit = {
-						AND = {
-							is_in_faction_with = GER
-								NOT = {
-									tag = ITA
-								}
-						}
-					}
-					declare_war_on = {
-						target = HOL
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = BEL
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = YUG
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = ALB
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = GRE
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = ALB
-						type = annex_everything
-					}
-					declare_war_on = {
-						target = DEN
-						type = annex_everything
-					}
-					add_timed_idea = {
-						idea = GER_fall_gelb days = 120
-					}
-				}
-			}
 			362 = {	add_core_of = GER }
 			86 = {	add_core_of = GER }
 			807 = {	add_core_of = GER }
@@ -1167,11 +1119,6 @@ focus_tree = {
 				available = {
 					Date < 1940.6.1
 					NOT={ EFR = { owns_state = 26 } }
-				}
-				bypass = {
-					ENG = {
-						has_completed_focus = ENG_containment
-					}
 				}
 				x = -4
 				y = 1
@@ -2929,44 +2876,18 @@ focus_tree = {
 					remove_ideas = nor_bad_debuffs
 				}
 			}
-			IF = {
+			annex_country = { target = DEN transfer_troops = no }
+		
+			every_country = {
 				limit = {
-					ENG = {
+					AND = {
+						is_in_faction_with = GER
 						NOT = {
-							has_completed_focus = ENG_containment
+							tag = ITA
 						}
 					}
 				}
-				annex_country = { target = DEN transfer_troops = no }
-			
-				every_country = {
-					limit = {
-						AND = {
-							is_in_faction_with = GER
-							NOT = {
-								tag = ITA
-							}
-						}
-					}
-					
-					declare_war_on = {
-						target = NOR
-						type = annex_everything
-					}
-
-					ENG = { 
-						add_to_faction = NOR
-					}
-			
-					add_ideas = { DEN_sahnefront_ns }
-				}
-			}
-			else_if = {
-				limit = {
-					ENG = {
-						has_completed_focus = ENG_containment
-					}
-				}
+				
 				declare_war_on = {
 					target = NOR
 					type = annex_everything
@@ -2975,7 +2896,8 @@ focus_tree = {
 				ENG = { 
 					add_to_faction = NOR
 				}
-
+		
+				add_ideas = { DEN_sahnefront_ns }
 			}
 			# else = {
 			# 	NOR = {
