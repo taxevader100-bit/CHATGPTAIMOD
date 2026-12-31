@@ -12,7 +12,7 @@ ideas = {
 	country= {
 
 		SOV_mill_buff = {
-			name = "Military Specialists"
+			name = SOV_national_specialists
 
 			removal_cost = -1
 
@@ -24,8 +24,8 @@ ideas = {
 
 			modifier = {
 				production_factory_max_efficiency_factor = 0.05
-				consumer_goods_expected_value = -0.02
-				production_speed_industrial_complex_factor = 0.075
+				military_industrial_organization_research_bonus = 0.1
+				military_industrial_organization_funds_gain = 0.25
 			}
 		}
 
@@ -62,29 +62,7 @@ ideas = {
 		}
 
 		# Added with the reworked Soviet tree
-		SOV_defense_industry_tank_bonus = {
-			picture = CZE_skoda_armor
-			removal_cost = -1
-			allowed = { always = no }
-			allowed_civil_war = { original_tag = SOV }
-			equipment_bonus = {
-				light_tank_chassis = { build_cost_ic = -0.1 instant = yes }
-				medium_tank_chassis = { build_cost_ic = -0.1 instant = yes }
-				heavy_tank_chassis = { build_cost_ic = -0.1 instant = yes }
-			}
-		}
 
-		SOV_defense_industry_infantry_bonus = {
-			picture = SOV_defense_industry
-			removal_cost = -1
-			allowed = { always = no }
-			allowed_civil_war = { original_tag = SOV }
-			equipment_bonus = {
-				infantry_equipment = { build_cost_ic = -0.1 instant = yes }
-				support_equipment = { build_cost_ic = -0.1 instant = yes }
-				motorized_equipment = { build_cost_ic = -0.1 instant = yes }
-			}
-		}
 
 
 
@@ -94,7 +72,7 @@ ideas = {
 
 
 		SOV_kursk_salient_ns = {
-			picture = SOV_mine_warfare
+			picture = SOV_poster_kursk
 			removal_cost = -1
 			allowed = { always = no }
 			allowed_civil_war = { original_tag = SOV }
@@ -121,7 +99,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_acquire_tanks
+			picture = SOV_poster_winter
 			modifier = {
 				army_core_attack_factor = 0.15
 				winter_attrition_factor = -0.8
@@ -153,7 +131,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_acquire_tanks
+			picture = SOV_poster_saturn
 			modifier = {
 				army_armor_attack_factor = 0.05
 				army_infantry_attack_factor = 0.05
@@ -169,10 +147,11 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_acquire_tanks
+			picture = SOV_poster_uranus
 			modifier = {
 				army_core_attack_factor = 0.1
 				army_armor_attack_factor = 0.05
+				army_speed_factor = 0.05
 				winter_attrition_factor = -0.8
 				acclimatization_cold_climate_gain_factor = 100.0
 			}
@@ -185,7 +164,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_acquire_tanks
+			picture = SOV_poster_bagration
 			modifier = {
 				army_armor_attack_factor = 0.1
 				army_infantry_attack_factor = 0.10
@@ -794,36 +773,6 @@ ideas = {
 			}
 		}
 
-		SOV_defense_industry_artillery_bonus = {
-			name = SOV_soviet_artillery_ns
-
-			picture = generic_artillery_regiments
-
-			removal_cost = -1
-
-			allowed = {
-				always = no # Added via event
-			}
-
-			allowed_civil_war = {
-				original_tag = SOV #Every SOV has this
-			}
-
-			equipment_bonus = {
-				artillery_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				rocket_artillery_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				infantry_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-			}
-		}
 
 		SOV_the_road_of_life_ns = {
 			name = SOV_the_road_of_life
@@ -850,7 +799,7 @@ ideas = {
 		SOV_desperate_measures_ns = {
 			name = SOV_desperate_measures_ns
 
-			picture = tfv_can_conscription_crisis
+			picture = SOV_poster_desperate
 
 			removal_cost = -1
 
@@ -1246,7 +1195,7 @@ ideas = {
 
 		SOV_military_reorganization_ns = {
 
-			picture = generic_army_problems
+			picture = SOV_poster_reorg
 
 			removal_cost = -1
 
@@ -1366,7 +1315,7 @@ ideas = {
 		}
 		SOV_politicized_military = {
 
-			picture = generic_reserve_divisions
+			picture = SOV_poster_commissar
 
 			removal_cost = -1
 
@@ -1393,7 +1342,7 @@ ideas = {
 		SOV_politicized_military_keep = {
 			name = SOV_politicized_military
 
-			picture = generic_reserve_divisions
+			picture = SOV_poster_commissar
 
 			removal_cost = -1
 
@@ -1415,7 +1364,7 @@ ideas = {
 
 		SOV_politicized_military_swap = {
 
-			picture = generic_reserve_divisions
+			picture = SOV_poster_commissar
 
 			removal_cost = -1
 

@@ -1,0 +1,154 @@
+add_namespace = sov_stavka
+
+# Stavka sessions, called in turn by the decision SOV_call_the_stavka. Answers: the Party, the Red Army, the middle.
+country_event = {
+	id = sov_stavka.1
+	title = sov_stavka.1.t
+	desc = sov_stavka.1.d
+	picture = GFX_report_event_soviet_soldiers
+	is_triggered_only = yes
+	option = {
+		name = sov_stavka.1.a
+		ai_chance = { base = 33 }
+		add_manpower = 100000
+		SOV_party_medium = yes
+	}
+	option = {
+		name = sov_stavka.1.b
+		ai_chance = { base = 33 }
+		add_command_power = 40
+		SOV_army_medium = yes
+	}
+	option = {
+		name = sov_stavka.1.c
+		ai_chance = { base = 33 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = sov_stavka.2
+	title = sov_stavka.2.t
+	desc = sov_stavka.2.d
+	picture = GFX_report_event_soviet_purge_officers_01
+	is_triggered_only = yes
+	option = {
+		name = sov_stavka.2.a
+		ai_chance = { base = 33 }
+		add_political_power = 40
+		SOV_party_medium = yes
+	}
+	option = {
+		name = sov_stavka.2.b
+		ai_chance = { base = 33 }
+		army_experience = 40
+		SOV_army_medium = yes
+	}
+	option = {
+		name = sov_stavka.2.c
+		ai_chance = { base = 33 }
+		army_experience = 15
+		add_command_power = 15
+	}
+}
+
+country_event = {
+	id = sov_stavka.3
+	title = sov_stavka.3.t
+	desc = sov_stavka.3.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = sov_stavka.3.a
+		ai_chance = { base = 33 }
+		add_political_power = 40
+		SOV_party_medium = yes
+	}
+	option = {
+		name = sov_stavka.3.b
+		ai_chance = { base = 33 }
+		add_command_power = 40
+		SOV_army_medium = yes
+	}
+	option = {
+		name = sov_stavka.3.c
+		ai_chance = { base = 33 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = sov_stavka.4
+	title = sov_stavka.4.t
+	desc = sov_stavka.4.d
+	picture = GFX_report_event_soviet_invasion_map
+	is_triggered_only = yes
+	option = {
+		name = sov_stavka.4.a
+		ai_chance = { base = 33 }
+		add_war_support = 0.05
+		SOV_party_medium = yes
+	}
+	option = {
+		name = sov_stavka.4.b
+		ai_chance = { base = 33 }
+		army_experience = 40
+		SOV_army_medium = yes
+	}
+	option = {
+		name = sov_stavka.4.c
+		ai_chance = { base = 33 }
+		add_command_power = 25
+	}
+}
+
+country_event = {
+	id = sov_stavka.5
+	title = sov_stavka.5.t
+	desc = sov_stavka.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = sov_stavka.5.a
+		ai_chance = { base = 33 }
+		add_war_support = 0.05
+		SOV_party_medium = yes
+	}
+	option = {
+		name = sov_stavka.5.b
+		ai_chance = { base = 33 }
+		add_command_power = 40
+		SOV_army_medium = yes
+	}
+	option = {
+		name = sov_stavka.5.c
+		ai_chance = { base = 33 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = sov_stavka.6
+	title = sov_stavka.6.t
+	desc = sov_stavka.6.d
+	picture = GFX_report_event_soviet_army_greeted
+	is_triggered_only = yes
+	option = {
+		name = sov_stavka.6.a
+		ai_chance = { base = 33 }
+		add_manpower = 100000
+		SOV_party_medium = yes
+	}
+	option = {
+		name = sov_stavka.6.b
+		ai_chance = { base = 33 }
+		army_experience = 40
+		SOV_army_medium = yes
+	}
+	option = {
+		name = sov_stavka.6.c
+		ai_chance = { base = 33 }
+		add_political_power = 50
+	}
+}
+

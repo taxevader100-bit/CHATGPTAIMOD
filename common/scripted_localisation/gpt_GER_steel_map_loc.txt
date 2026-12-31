@@ -1,0 +1,151 @@
+# Texts of the steel board and the map table (interface/gpt_GER_steel_map.gui)
+defined_text = {
+	name = GetGERSteelArmy
+	text = {
+		trigger = { check_variable = { GER_st_army > 2 } }
+		localization_key = GER_st_army_3
+	}
+	text = {
+		trigger = { check_variable = { GER_st_army > 1 } }
+		localization_key = GER_st_army_2
+	}
+	text = {
+		trigger = { check_variable = { GER_st_army > 0 } }
+		localization_key = GER_st_army_1
+	}
+	text = {
+		localization_key = GER_st_none
+	}
+}
+defined_text = {
+	name = GetGERSteelLuftwaffe
+	text = {
+		trigger = { check_variable = { GER_st_air > 2 } }
+		localization_key = GER_st_air_3
+	}
+	text = {
+		trigger = { check_variable = { GER_st_air > 1 } }
+		localization_key = GER_st_air_2
+	}
+	text = {
+		trigger = { check_variable = { GER_st_air > 0 } }
+		localization_key = GER_st_air_1
+	}
+	text = {
+		localization_key = GER_st_none
+	}
+}
+defined_text = {
+	name = GetGERSteelNavy
+	text = {
+		trigger = { check_variable = { GER_st_navy > 2 } }
+		localization_key = GER_st_navy_3
+	}
+	text = {
+		trigger = { check_variable = { GER_st_navy > 1 } }
+		localization_key = GER_st_navy_2
+	}
+	text = {
+		trigger = { check_variable = { GER_st_navy > 0 } }
+		localization_key = GER_st_navy_1
+	}
+	text = {
+		localization_key = GER_st_none
+	}
+}
+defined_text = {
+	name = GetGERSteelReichsbahn
+	text = {
+		trigger = { check_variable = { GER_st_rail > 2 } }
+		localization_key = GER_st_rail_3
+	}
+	text = {
+		trigger = { check_variable = { GER_st_rail > 1 } }
+		localization_key = GER_st_rail_2
+	}
+	text = {
+		trigger = { check_variable = { GER_st_rail > 0 } }
+		localization_key = GER_st_rail_1
+	}
+	text = {
+		localization_key = GER_st_none
+	}
+}
+defined_text = {
+	name = GetGERSteelCivilians
+	text = {
+		trigger = { check_variable = { GER_st_civ > 2 } }
+		localization_key = GER_st_civ_3
+	}
+	text = {
+		trigger = { check_variable = { GER_st_civ > 1 } }
+		localization_key = GER_st_civ_2
+	}
+	text = {
+		trigger = { check_variable = { GER_st_civ > 0 } }
+		localization_key = GER_st_civ_1
+	}
+	text = {
+		localization_key = GER_st_none
+	}
+}
+defined_text = {
+	name = GetGERSteelNote
+	text = {
+		trigger = { check_variable = { GER_st_over > 1 } }
+		localization_key = GER_steel_note_0
+	}
+	text = {
+		trigger = { check_variable = { GER_st_over > 0 } }
+		localization_key = GER_steel_note_1
+	}
+	text = {
+		trigger = { check_variable = { GER_st_rail < 1 } }
+		localization_key = GER_steel_note_2
+	}
+	text = {
+		trigger = { check_variable = { GER_st_civ < 1 } }
+		localization_key = GER_steel_note_3
+	}
+	text = {
+		trigger = { check_variable = { GER_st_navy > 2 } }
+		localization_key = GER_steel_note_4
+	}
+	text = {
+		trigger = { check_variable = { GER_st_free > 0 } }
+		localization_key = GER_steel_note_5
+	}
+	text = {
+		localization_key = GER_steel_note_6
+	}
+}
+defined_text = {
+	name = GetGERMapNote
+	text = {
+		trigger = { has_country_flag = GER_campaign_running date > 1941.11.20 date < 1942.3.1 }
+		localization_key = GER_map_note_0
+	}
+	text = {
+		trigger = { has_country_flag = GER_campaign_running date > 1941.10.1 date < 1941.11.21 }
+		localization_key = GER_map_note_1
+	}
+	text = {
+		trigger = { has_country_flag = GER_campaign_running date < 1941.8.15 }
+		localization_key = GER_map_note_2
+	}
+	text = {
+		trigger = { check_variable = { GER_preps_done > 5 } }
+		localization_key = GER_map_note_3
+	}
+	text = {
+		trigger = { check_variable = { GER_preps_done > 2 } }
+		localization_key = GER_map_note_4
+	}
+	text = {
+		trigger = { date > 1941.3.1 }
+		localization_key = GER_map_note_5
+	}
+	text = {
+		localization_key = GER_map_note_6
+	}
+}

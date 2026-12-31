@@ -1,0 +1,148 @@
+# The map table at Zossen. Two preparations at a time, 60 days each. The time until June 1941 is not enough for all eight.
+GER_map_table_category = {
+	GER_prepare_rails = {
+		icon = GFX_decision_generic_train
+		allowed = { original_tag = GER }
+		visible = { NOT = { has_country_flag = GER_campaign_running } }
+		available = { custom_trigger_tooltip = { tooltip = GER_two_preps_tt check_variable = { GER_preps_running < 2 } }  }
+		cost = 40
+		fire_only_once = yes
+		days_remove = 60
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			hidden_effect = { add_to_variable = { GER_preps_running = 1 } }
+		}
+		remove_effect = {
+			GER_prep_done_rails = yes
+			build_railway = { level = 4 start_province = 11853 target_province = 6332 }
+			build_railway = { level = 4 start_province = 11853 target_province = 3544 }
+			build_railway = { level = 4 start_province = 362 target_province = 6580 }
+		}
+	}
+	GER_prepare_airfields = {
+		icon = GFX_decision_generic_air
+		allowed = { original_tag = GER }
+		visible = { NOT = { has_country_flag = GER_campaign_running } }
+		available = { custom_trigger_tooltip = { tooltip = GER_two_preps_tt check_variable = { GER_preps_running < 2 } }  }
+		cost = 30
+		fire_only_once = yes
+		days_remove = 60
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			hidden_effect = { add_to_variable = { GER_preps_running = 1 } }
+		}
+		remove_effect = {
+			GER_prep_done_airfields = yes
+			763 = {
+				add_building_construction = { type = air_base level = 10 instant_build = yes }
+			}
+			10 = {
+				add_building_construction = { type = air_base level = 10 instant_build = yes }
+			}
+			79 = {
+				add_building_construction = { type = air_base level = 10 instant_build = yes }
+			}
+			5 = {
+				add_building_construction = { type = air_base level = 10 instant_build = yes }
+			}
+		}
+	}
+	GER_prepare_coats = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = GER }
+		visible = { NOT = { has_country_flag = GER_campaign_running } }
+		available = { custom_trigger_tooltip = { tooltip = GER_two_preps_tt check_variable = { GER_preps_running < 2 } }  }
+		cost = 50
+		fire_only_once = yes
+		days_remove = 60
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			hidden_effect = { add_to_variable = { GER_preps_running = 1 } }
+		}
+		remove_effect = {
+			GER_prep_done_coats = yes
+		}
+	}
+	GER_prepare_fuel = {
+		icon = GFX_decision_oil
+		allowed = { original_tag = GER }
+		visible = { NOT = { has_country_flag = GER_campaign_running } }
+		available = { custom_trigger_tooltip = { tooltip = GER_two_preps_tt check_variable = { GER_preps_running < 2 } } has_fuel > 39999 }
+		cost = 25
+		fire_only_once = yes
+		days_remove = 60
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			add_fuel = -40000
+			hidden_effect = { add_to_variable = { GER_preps_running = 1 } }
+		}
+		remove_effect = {
+			GER_prep_done_fuel = yes
+		}
+	}
+	GER_prepare_trucks = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = GER }
+		visible = { NOT = { has_country_flag = GER_campaign_running } }
+		available = { custom_trigger_tooltip = { tooltip = GER_two_preps_tt check_variable = { GER_preps_running < 2 } } has_equipment = { motorized_equipment > 999 } }
+		cost = 25
+		fire_only_once = yes
+		days_remove = 60
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = motorized_equipment amount = -1000 }
+			hidden_effect = { add_to_variable = { GER_preps_running = 1 } }
+		}
+		remove_effect = {
+			GER_prep_done_trucks = yes
+		}
+	}
+	GER_prepare_maps = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = GER }
+		visible = { NOT = { has_country_flag = GER_campaign_running } }
+		available = { custom_trigger_tooltip = { tooltip = GER_two_preps_tt check_variable = { GER_preps_running < 2 } }  }
+		cost = 35
+		fire_only_once = yes
+		days_remove = 60
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			hidden_effect = { add_to_variable = { GER_preps_running = 1 } }
+		}
+		remove_effect = {
+			GER_prep_done_maps = yes
+		}
+	}
+	GER_prepare_bridges = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = GER }
+		visible = { NOT = { has_country_flag = GER_campaign_running } }
+		available = { custom_trigger_tooltip = { tooltip = GER_two_preps_tt check_variable = { GER_preps_running < 2 } }  }
+		cost = 30
+		fire_only_once = yes
+		days_remove = 60
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			hidden_effect = { add_to_variable = { GER_preps_running = 1 } }
+		}
+		remove_effect = {
+			GER_prep_done_bridges = yes
+		}
+	}
+	GER_prepare_workshops = {
+		icon = GFX_decision_generic_tank
+		allowed = { original_tag = GER }
+		visible = { NOT = { has_country_flag = GER_campaign_running } }
+		available = { custom_trigger_tooltip = { tooltip = GER_two_preps_tt check_variable = { GER_preps_running < 2 } }  }
+		cost = 40
+		fire_only_once = yes
+		days_remove = 60
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			hidden_effect = { add_to_variable = { GER_preps_running = 1 } }
+		}
+		remove_effect = {
+			GER_prep_done_workshops = yes
+		}
+	}
+}

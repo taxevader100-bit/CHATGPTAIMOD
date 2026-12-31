@@ -1,0 +1,66 @@
+# What 1941 costs if the map table was not finished (events_GER_steel_map_gpt.txt)
+ideas = {
+	country = {
+		GER_crisis_count = {
+			picture = GER_poster_count
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = -0.25
+				army_org_factor = -0.05
+			}
+		}
+		GER_crisis_tanks = {
+			picture = GER_poster_workshop
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = -0.1
+				army_armor_speed_factor = -0.1
+			}
+		}
+		GER_crisis_mud = {
+			picture = GER_poster_mud
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = -0.1
+				supply_consumption_factor = 0.1
+			}
+		}
+		GER_crisis_deep_mud = {
+			picture = GER_poster_mud
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = -0.2
+				supply_consumption_factor = 0.2
+			}
+		}
+		GER_crisis_frost = {
+			picture = GER_poster_frost
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.05
+				winter_attrition_factor = 0.15
+			}
+		}
+		GER_crisis_deep_frost = {
+			picture = GER_poster_frost
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.1
+				army_org_factor = -0.1
+				winter_attrition_factor = 0.3
+			}
+		}
+	}
+}

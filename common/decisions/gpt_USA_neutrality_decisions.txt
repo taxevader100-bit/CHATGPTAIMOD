@@ -1,0 +1,53 @@
+USA_congress = {
+	USA_call_the_roll = {
+		icon = generic_political_discourse
+		allowed = { original_tag = USA }
+		visible = {
+			tag = USA
+			is_ai = no
+			has_dynamic_modifier = { modifier = USA_neutrality_dm }
+			has_completed_focus = USA_lift_the_arms_embargo
+		}
+		available = {
+			NOT = { check_variable = { USA_mg_open > 0 } }
+			custom_trigger_tooltip = {
+				tooltip = USA_rc_any_bill_tt
+				USA_rc_any_bill = yes
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = USA_call_the_roll_tt
+			hidden_effect = { USA_rc_open = yes }
+		}
+	}
+	USA_leave_it_to_the_speaker = {
+		icon = ger_mefo_bills
+		allowed = { original_tag = USA }
+		visible = {
+			tag = USA
+			is_ai = no
+			has_dynamic_modifier = { modifier = USA_neutrality_dm }
+			has_completed_focus = USA_lift_the_arms_embargo
+		}
+		available = {
+			NOT = { check_variable = { USA_mg_open > 0 } }
+			NOT = { check_variable = { USA_rc_live = 1 } }
+			custom_trigger_tooltip = {
+				tooltip = USA_rc_any_bill_tt
+				USA_rc_any_bill = yes
+			}
+		}
+		cost = 75
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = USA_leave_it_to_the_speaker_tt
+			hidden_effect = { USA_rc_speaker = yes }
+		}
+	}
+}

@@ -1,13 +1,18 @@
 on_actions = {
 	on_startup = {
 		effect = {
-			USA = { USA_home_setup = yes }
+			USA = {
+				USA_home_setup = yes
+				USA_neutrality_setup = yes
+			}
 		}
 	}
 	# Weekly: campaigns begun before this existed get the balance too, and the AI signs its list every 120 days.
 	on_weekly_USA = {
 		effect = {
 			USA_home_setup = yes
+			USA_update_war_production = yes
+			USA_ai_takes_the_floor = yes
 			if = {
 				limit = {
 					is_ai = yes

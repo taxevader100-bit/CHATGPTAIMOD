@@ -1,4 +1,6 @@
-# The Soviet tree: industry, the Red Army with its air force and fleet, politics, and the war as a tree of its own.
+# The Soviet tree. Above: the three levels of the plan (build, arm, war), politics and the purge. Below: army, arms industry, air force, fleet and the war.
+# Plans and purge run on gpt_SOV_plan_purge_effects.txt and its decisions.
+# The later offensives are decisions (gpt_eastern_front_decisions.txt).
 # Dates carry the balance: 1941 defends, attack grows from late 1942.
 focus_tree = {
 	id = soviet_focus
@@ -12,17 +14,26 @@ focus_tree = {
 	}
 
 	default = no
-	initial_show_position = { x = 22 y = 0 }
-	continuous_focus_position = { x = 0 y = 1300 }
+	initial_show_position = { x = 14 y = 0 }
+	continuous_focus_position = { x = 1700 y = 1800 }
+
+	# One panel over each branch of the plan (common/focus_inlay_windows). A column is 96 wide, a row 130 high.
+	inlay_window = {
+		id = SOV_plan_level_1_inlay
+		position = { x = 418 y = 6 }
+	}
+	inlay_window = {
+		id = SOV_plan_level_2_inlay
+		position = { x = 1762 y = 6 }
+	}
+	inlay_window = {
+		id = SOV_plan_level_3_inlay
+		position = { x = 3202 y = 6 }
+	}
 
 	shortcut = {
 		name = SOV_saga_plan_shortcut
 		target = SOV_heavy_industry
-		scroll_wheel_factor = 0.65
-	}
-	shortcut = {
-		name = SOV_saga_army_shortcut
-		target = SOV_strengthen_the_mobilization_plan
 		scroll_wheel_factor = 0.65
 	}
 	shortcut = {
@@ -31,19 +42,24 @@ focus_tree = {
 		scroll_wheel_factor = 0.65
 	}
 	shortcut = {
+		name = SOV_saga_army_shortcut
+		target = SOV_strengthen_the_mobilization_plan
+		scroll_wheel_factor = 0.65
+	}
+	shortcut = {
 		name = SOV_saga_war_shortcut
 		target = SOV_desperate_measures
 		scroll_wheel_factor = 0.65
 	}
 
-	### Industry
+	### First level of the plan: build (the Second Five-Year Plan)
 
 	focus = {
 		id = SOV_heavy_industry
 		icon = GFX_goal_saga_SOV_heavy_industry
-		x = 4
-		y = 0
-		cost = 5
+		x = 7
+		y = 1
+		cost = 3
 		ai_will_do = { factor = 1 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		complete_tooltip = {
@@ -116,14 +132,13 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = SOV_improve_railway_network
 		icon = GFX_goal_saga_SOV_improve_railway_network
 		prerequisite = { focus = SOV_heavy_industry }
-		x = 2
-		y = 1
-		cost = 5
+		x = 3
+		y = 2
+		cost = 3
 		ai_will_do = { factor = 1 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
@@ -162,23 +177,463 @@ focus_tree = {
 			213 = { add_building_construction = { type = supply_node level = 1 province = 6181 instant_build = yes } }
 			custom_effect_tooltip = available_designer
 			show_ideas_tooltip = SOV_soviet_railways
+			add_tech_bonus = { name = SOV_improve_railway_network bonus = 1.0 uses = 1 category = train_tech }
 		}
 	}
-
+	focus = {
+		id = SOV_gosplan
+		icon = GFX_focus_generic_central_planning
+		prerequisite = { focus = SOV_heavy_industry }
+		x = 8
+		y = 2
+		cost = 3
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			unlock_decision_category_tooltip = SOV_gosplan_category
+			custom_effect_tooltip = SOV_q_cap_1_tt
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { SOV_q_cap < 1 } }
+					set_variable = { SOV_q_cap = 1 }
+				}
+			}
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0.1 tooltip = production_speed_industrial_complex_factor_tt }
+		}
+	}
+	focus = {
+		id = SOV_moscow_plan
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = SOV_heavy_industry }
+		x = 12
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			219 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 6
+					add_building_construction = { type = industrial_complex level = 6 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_moscow_plan bonus = 1.5 uses = 2 category = construction_tech }
+		}
+	}
+	focus = {
+		id = SOV_expand_the_donbas
+		icon = GFX_focus_generic_coal_mining
+		prerequisite = { focus = SOV_improve_railway_network }
+		mutually_exclusive = { focus = SOV_develop_the_urals }
+		x = 1
+		y = 3
+		cost = 5
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			227 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
+				}
+			}
+			226 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			221 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			221 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			202 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_develop_the_urals
+		icon = GFX_goal_saga_SOV_develop_the_urals
+		prerequisite = { focus = SOV_improve_railway_network }
+		mutually_exclusive = { focus = SOV_expand_the_donbas }
+		x = 3
+		y = 3
+		cost = 5
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			582 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			572 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			409 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_kuznetsk_basin
+		icon = GFX_focus_generic_mining_industry
+		prerequisite = { focus = SOV_improve_railway_network }
+		x = 5
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			570 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 5
+					add_building_construction = { type = industrial_complex level = 5 instant_build = yes }
+				}
+			}
+			add_resource = { type = steel amount = 60 state = 570 }
+		}
+	}
+	focus = {
+		id = SOV_national_specialists
+		icon = GFX_goal_saga_SOV_national_specialists
+		prerequisite = { focus = SOV_gosplan }
+		mutually_exclusive = { focus = SOV_foreign_experts }
+		x = 7
+		y = 3
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = SOV_national_specialists_tt
+			SOV_replace_industrial_designer = yes
+			hidden_effect = { add_ideas = SOV_national_specialists_ns }
+			add_ideas = SOV_mill_buff
+		}
+	}
+	focus = {
+		id = SOV_foreign_experts
+		icon = GFX_goal_saga_SOV_foreign_experts
+		prerequisite = { focus = SOV_gosplan }
+		mutually_exclusive = { focus = SOV_national_specialists }
+		x = 9
+		y = 3
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			219 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			252 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_foreign_experts bonus = 1.0 uses = 2 category = industry }
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = SOV_gosproyektstroy_1
+		}
+	}
+	focus = {
+		id = SOV_moscow_canal
+		icon = GFX_focus_generic_land_reclamation
+		prerequisite = { focus = SOV_moscow_plan }
+		x = 12
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			247 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				}
+			}
+			248 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_dnipro_dam
+		icon = GFX_focus_generic_hydroelectric_energy
+		prerequisite = { focus = SOV_expand_the_donbas }
+		x = 1
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			226 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			226 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_resource = { type = aluminium amount = 25 state = 226 }
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_local_resources_factor = 0.05 tooltip = local_resources_factor_tt }
+					}
+	}
+	focus = {
+		id = SOV_magnitogorsk
+		icon = GFX_focus_generic_steel_mill
+		prerequisite = { focus = SOV_develop_the_urals }
+		x = 3
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 2 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			572 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_resource = { type = steel amount = 40 state = 582 }
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_industry_repair_factor = 0.25 tooltip = industry_repair_factor_tt }
+			582 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_norilsk
+		icon = GFX_focus_generic_resource_extraction
+		prerequisite = { focus = SOV_kuznetsk_basin }
+		x = 5
+		y = 4
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			568 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			add_resource = { type = chromium amount = 60 state = 568 }
+			add_resource = { type = tungsten amount = 40 state = 568 }
+		}
+	}
+	focus = {
+		id = SOV_shock_work
+		icon = GFX_focus_generic_workers
+		prerequisite = { focus = SOV_national_specialists focus = SOV_foreign_experts }
+		x = 8
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			unlock_decision_tooltip = SOV_promise_more
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0.15 tooltip = production_speed_industrial_complex_factor_tt }
+			227 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_azovstal
+		icon = GFX_focus_generic_steel
+		prerequisite = { focus = SOV_dnipro_dam }
+		x = 1
+		y = 5
+		cost = 3
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			200 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			227 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			add_resource = { type = steel amount = 30 state = 227 }
+		}
+	}
+	focus = {
+		id = SOV_uralmash
+		icon = GFX_focus_generic_military_industry
+		prerequisite = { focus = SOV_magnitogorsk }
+		x = 3
+		y = 5
+		cost = 3
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			653 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			653 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			651 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_tractor_works
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SOV_shock_work }
+		x = 7
+		y = 5
+		cost = 3
+		ai_will_do = { factor = 20 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			217 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			221 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			572 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_tractor_works bonus = 1.0 uses = 1 category = cat_mechanized_equipment }
+		}
+	}
+	focus = {
+		id = SOV_machine_tools
+		icon = GFX_focus_generic_industrial_experts
+		prerequisite = { focus = SOV_shock_work }
+		x = 9
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = 0.1 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.15 tooltip = line_change_production_efficiency_factor_tt }
+			add_tech_bonus = { name = SOV_machine_tools bonus = 1.0 uses = 1 ahead_reduction = 1 category = industry }
+		}
+	}
+	focus = {
+		id = SOV_the_ussr_academy_of_sciences
+		icon = GFX_goal_saga_SOV_the_ussr_academy_of_sciences
+		prerequisite = { focus = SOV_azovstal focus = SOV_uralmash }
+		x = 2
+		y = 6
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
 	focus = {
 		id = SOV_finish_the_five_year_plan
 		icon = GFX_goal_saga_SOV_finish_the_five_year_plan
-		prerequisite = { focus = SOV_heavy_industry }
-		x = 6
-		y = 1
-		cost = 5
+		prerequisite = { focus = SOV_tractor_works }
+		prerequisite = { focus = SOV_machine_tools }
+		x = 8
+		y = 6
+		cost = 3
+		available = { OR = { custom_trigger_tooltip = { tooltip = SOV_quotas_2_tt check_variable = { SOV_quotas_done > 1 } } date > 1938.6.1 } }
 		ai_will_do = { factor = 1 }
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = SOV_fyp_controlled_factories_tier_1_tt
-				NOT = { num_of_controlled_factories < SOV_fyp_factory_requirement_tier_1 }
-			}
-		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		complete_tooltip = {
 			every_state = {
@@ -211,136 +666,81 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = SOV_develop_the_urals
-		icon = GFX_goal_saga_SOV_develop_the_urals
-		prerequisite = { focus = SOV_improve_railway_network }
-		x = 2
-		y = 2
-		cost = 10
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			582 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
-			}
-			572 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				}
-			}
-			409 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = SOV_national_specialists
-		icon = GFX_goal_saga_SOV_national_specialists
-		prerequisite = { focus = SOV_finish_the_five_year_plan }
-		mutually_exclusive = { focus = SOV_foreign_experts }
-		x = 5
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			custom_effect_tooltip = SOV_national_specialists_tt
-			SOV_replace_industrial_designer = yes
-			hidden_effect = { add_ideas = SOV_national_specialists_ns }
-			add_ideas = SOV_mill_buff
-		}
-	}
-
-	focus = {
-		id = SOV_foreign_experts
-		icon = GFX_goal_saga_SOV_foreign_experts
-		prerequisite = { focus = SOV_finish_the_five_year_plan }
-		mutually_exclusive = { focus = SOV_national_specialists }
-		x = 7
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			custom_effect_tooltip = available_designer
-			show_ideas_tooltip = SOV_gosproyektstroy_1
-		}
-	}
-
-	focus = {
-		id = SOV_the_ussr_academy_of_sciences
-		icon = GFX_goal_saga_SOV_the_ussr_academy_of_sciences
-		prerequisite = { focus = SOV_develop_the_urals }
-		x = 2
-		y = 3
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_research_slot = 1
-		}
-	}
+	### Second level of the plan: arm (the Third Five-Year Plan)
 
 	focus = {
 		id = SOV_third_five_year_plan
 		icon = GFX_goal_saga_SOV_third_five_year_plan
-		prerequisite = { focus = SOV_national_specialists focus = SOV_foreign_experts }
-		x = 6
-		y = 3
-		cost = 10
+		x = 21
+		y = 1
+		cost = 3
+		available = { has_completed_focus = SOV_finish_the_five_year_plan OR = { custom_trigger_tooltip = { tooltip = SOV_quotas_3_tt check_variable = { SOV_quotas_done > 2 } } date > 1939.3.1 } }
 		ai_will_do = { factor = 1 }
-		available = {
-			SOV_third_five_year_plan_available = yes
-			custom_trigger_tooltip = {
-				tooltip = SOV_fyp_controlled_factories_tier_2_tt
-				NOT = { num_of_controlled_factories < SOV_fyp_factory_requirement_tier_2 }
-			}
-		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = planned_economy_total } }
+				add_ideas = planned_economy_armament
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = SOV_modify_fyp_ns_intro
 			add_to_variable = {
 				SOV_fyp_production_factory_efficiency_gain_factor = 0.05
 				tooltip = production_factory_efficiency_gain_factor_tt
 			}
-			add_to_variable = { SOV_fyp_consumer_goods_factor = 0.2 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { SOV_fyp_consumer_goods_factor = 0.1 tooltip = consumer_goods_factor_tt }
 			hidden_effect = {
 				remove_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier }
 				add_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier }
 			}
-			custom_effect_tooltip = SOV_saga_third_plan_tt
+			custom_effect_tooltip = SOV_q_cap_2_tt
+			hidden_effect = {
+				if = {
+					limit = { check_variable = { SOV_q_cap < 2 } }
+					set_variable = { SOV_q_cap = 2 }
+				}
+			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus = { name = SOV_third_five_year_plan bonus = 0.75 uses = 2 category = construction_tech }
 		}
 	}
-
+	focus = {
+		id = SOV_chemical_industry
+		icon = GFX_focus_generic_rubber
+		prerequisite = { focus = SOV_third_five_year_plan }
+		x = 16
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			223 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				}
+			}
+			248 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = synthetic_refinery level = 3 instant_build = yes }
+				}
+			}
+			add_resource = { type = rubber amount = 18 state = 248 }
+			add_tech_bonus = { name = SOV_chemical_industry bonus = 1.5 uses = 3 category = synth_resources }
+		}
+	}
 	focus = {
 		id = SOV_reorganize_the_pc_of_heavy_industry
 		icon = GFX_goal_saga_SOV_reorganize_the_pc_of_heavy_industry
 		prerequisite = { focus = SOV_third_five_year_plan }
 		mutually_exclusive = { focus = SOV_shift_to_armaments_production }
-		x = 5
-		y = 4
-		cost = 10
+		x = 19
+		y = 2
+		cost = 3
 		ai_will_do = { factor = 1 }
-		available = {
-			SOV_third_five_year_plan_available = yes
-		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_fyp_ns_intro
@@ -375,25 +775,21 @@ focus_tree = {
 			add_tech_bonus = {
 				name = SOV_reorganize_the_pc_of_heavy_industry
 				bonus = 1.0
-				uses = 2
+				uses = 3
 				category = industry
 				category = electronics
 			}
 		}
 	}
-
 	focus = {
 		id = SOV_shift_to_armaments_production
 		icon = GFX_goal_saga_SOV_shift_to_armaments_production
 		prerequisite = { focus = SOV_third_five_year_plan }
 		mutually_exclusive = { focus = SOV_reorganize_the_pc_of_heavy_industry }
-		x = 7
-		y = 4
-		cost = 10
+		x = 23
+		y = 2
+		cost = 3
 		ai_will_do = { factor = 1 }
-		available = {
-			SOV_third_five_year_plan_available = yes
-		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_fyp_ns_intro
@@ -426,22 +822,152 @@ focus_tree = {
 				}
 			}
 			add_tech_bonus = { name = SOV_shift_to_armaments_production bonus = 1.0 uses = 2 category = infantry_weapons }
+			add_tech_bonus = { name = SOV_shift_to_armaments_production bonus = 1.0 uses = 1 category = industry category = electronics }
 		}
 	}
-
+	focus = {
+		id = SOV_gaz_trucks
+		icon = GFX_goal_generic_production2
+		prerequisite = { focus = SOV_third_five_year_plan }
+		x = 26
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			252 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			add_equipment_bonus = { name = SOV_gaz_trucks bonus = { motorized_equipment = { build_cost_ic = -0.15 instant = yes } } }
+			add_tech_bonus = { name = SOV_gaz_trucks bonus = 1.5 uses = 1 category = motorized_equipment }
+		}
+	}
+	focus = {
+		id = SOV_aluminium_plants
+		icon = GFX_focus_generic_aluminum
+		prerequisite = { focus = SOV_chemical_industry }
+		x = 16
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_resource = { type = aluminium amount = 60 state = 581 }
+			add_resource = { type = aluminium amount = 40 state = 200 }
+		}
+	}
+	focus = {
+		id = SOV_second_baku
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = SOV_reorganize_the_pc_of_heavy_industry }
+		x = 19
+		y = 3
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			251 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			251 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = synthetic_refinery level = 2 instant_build = yes }
+				}
+			}
+			add_resource = { type = oil amount = 40 state = 251 }
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_fuel_gain_factor_from_states = 0.1 tooltip = fuel_gain_factor_from_states_tt }
+		}
+	}
+	focus = {
+		id = SOV_reserve_plants
+		icon = GFX_focus_generic_reorient_production
+		prerequisite = { focus = SOV_shift_to_armaments_production }
+		x = 23
+		y = 3
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			573 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_production_lack_of_resource_penalty_factor = -0.25 tooltip = production_lack_of_resource_penalty_factor_tt }
+		}
+	}
+	focus = {
+		id = SOV_komsomolsk
+		icon = GFX_goal_generic_soviet_construction
+		prerequisite = { focus = SOV_gaz_trucks }
+		x = 26
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			409 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 5
+					add_building_construction = { type = arms_factory level = 5 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_karaganda
+		icon = GFX_focus_generic_industry_2
+		prerequisite = { focus = SOV_aluminium_plants }
+		x = 16
+		y = 4
+		cost = 2
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			881 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			882 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_resource = { type = steel amount = 20 state = 881 }
+		}
+	}
 	focus = {
 		id = SOV_steel_casting_industry
 		icon = GFX_goal_saga_SOV_steel_casting_industry
-		prerequisite = { focus = SOV_reorganize_the_pc_of_heavy_industry focus = SOV_shift_to_armaments_production }
-		x = 6
-		y = 5
-		cost = 5
+		prerequisite = { focus = SOV_second_baku focus = SOV_reserve_plants }
+		x = 21
+		y = 4
+		cost = 3
 		ai_will_do = { factor = 1 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_fyp_ns_intro
 			add_to_variable = { SOV_fyp_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { SOV_fyp_industrial_capacity_dockyard = 0.05 tooltip = industrial_capacity_dockyard_tt }
 			add_to_variable = { SOV_fyp_local_resources_factor = 0.1 tooltip = local_resources_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			227 = {
@@ -495,217 +1021,173 @@ focus_tree = {
 			add_tech_bonus = { name = SOV_oil_production bonus = 1.0 uses = 2 category = synth_resources }
 		}
 	}
-
 	focus = {
-		id = SOV_pc_of_mechanical_engineering
-		icon = GFX_goal_saga_SOV_pc_of_mechanical_engineering
-		prerequisite = { focus = SOV_heavy_industry }
-		x = 12
-		y = 1
+		id = SOV_mobilization_plans
+		icon = GFX_goal_generic_war_plan
+		prerequisite = { focus = SOV_steel_casting_industry }
+		x = 19
+		y = 5
 		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			OR = { date > 1938.2.1 GER = { has_completed_focus = GER_anschluss } }
-		}
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 30 }
+		available = { date > 1938.1.1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier }
-			add_research_slot = 1
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
-			add_to_variable = {
-				SOV_defense_industry_production_factory_max_efficiency_factor = 0.05
-				tooltip = production_factory_max_efficiency_factor_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_tech_bonus = { name = SOV_pc_of_mechanical_engineering bonus = 1 uses = 2 category = motorized_equipment }
-			219 = {
+			217 = {
 				if = {
 					limit = { is_controlled_by = ROOT }
 					add_extra_state_shared_building_slots = 2
 					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				}
 			}
-		}
-	}
-
-	focus = {
-		id = SOV_superior_war_machines
-		icon = GFX_goal_saga_SOV_superior_war_machines
-		prerequisite = { focus = SOV_pc_of_mechanical_engineering }
-		mutually_exclusive = { focus = SOV_soviet_artillery focus = SOV_the_means_to_wage_war }
-		x = 10
-		y = 2
-		cost = 10
-		ai_will_do = { factor = 2 }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
-			add_to_variable = {
-				SOV_defense_industry_tank_manufacturer_cost_factor = -0.25
-				tooltip = tank_manufacturer_cost_factor_tt
+			252 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = SOV_defense_industry_tank_bonus
 			221 = {
 				if = {
 					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
 				}
 			}
-			add_tech_bonus = { name = SOV_superior_war_machines bonus = 1.0 uses = 2 category = armor }
-			add_tech_bonus = {
-				name = SOV_superior_war_machines
-				bonus = 1.0
-				uses = 1
-				technology = medium_guns2
-				technology = medium_guns3
-				technology = heavy_guns2
-				technology = heavy_guns3
-			}
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.15 tooltip = line_change_production_efficiency_factor_tt }
 		}
 	}
-
 	focus = {
-		id = SOV_soviet_artillery
-		icon = GFX_goal_saga_SOV_soviet_artillery
-		prerequisite = { focus = SOV_pc_of_mechanical_engineering }
-		mutually_exclusive = { focus = SOV_superior_war_machines focus = SOV_the_means_to_wage_war }
-		x = 12
-		y = 2
-		cost = 10
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		id = SOV_state_reserves
+		icon = GFX_focus_generic_stockpile_fuel
+		prerequisite = { focus = SOV_steel_casting_industry }
+		x = 23
+		y = 5
+		cost = 4
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
-			add_to_variable = {
-				SOV_defense_industry_army_artillery_defence_factor = 0.05
-				tooltip = army_artillery_defence_factor_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = SOV_defense_industry_artillery_bonus
-			572 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
-			}
-			add_tech_bonus = { name = SOV_soviet_artillery bonus = 0.75 uses = 2 category = artillery }
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_production_lack_of_resource_penalty_factor = -0.25 tooltip = production_lack_of_resource_penalty_factor_tt }
+			add_to_variable = { SOV_fyp_local_resources_factor = 0.1 tooltip = local_resources_factor_tt }
 		}
 	}
-
 	focus = {
-		id = SOV_the_means_to_wage_war
-		icon = GFX_goal_saga_SOV_the_means_to_wage_war
-		prerequisite = { focus = SOV_pc_of_mechanical_engineering }
-		mutually_exclusive = { focus = SOV_superior_war_machines focus = SOV_soviet_artillery }
-		x = 14
-		y = 2
-		cost = 10
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
-			add_to_variable = {
-				SOV_defense_industry_materiel_manufacturer_cost_factor = -0.25
-				tooltip = materiel_manufacturer_cost_factor_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_ideas = SOV_defense_industry_infantry_bonus
-			223 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
-			}
-			add_tech_bonus = { name = SOV_the_means_to_wage_war bonus = 0.75 uses = 2 category = infantry_weapons }
-			add_tech_bonus = { name = SOV_the_means_to_wage_war bonus = 0.75 uses = 1 category = support_tech }
-		}
-	}
-
-	focus = {
-		id = SOV_development_of_tankograd
-		icon = GFX_goal_saga_SOV_development_of_tankograd
-		prerequisite = { focus = SOV_superior_war_machines focus = SOV_soviet_artillery focus = SOV_the_means_to_wage_war }
-		x = 12
-		y = 3
-		cost = 10
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_breakthrough_points = { specialization = specialization_land value = 2 }
-			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
-			add_to_variable = {
-				SOV_defense_industry_land_equipment_upgrade_xp_cost = -0.1
-				tooltip = land_equipment_upgrade_xp_cost_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			398 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
-				}
-			}
-			573 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
-				}
-			}
-			572 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = SOV_merge_tank_and_materiel_plants
-		icon = GFX_goal_saga_SOV_merge_tank_and_materiel_plants
-		prerequisite = { focus = SOV_development_of_tankograd }
-		x = 12
-		y = 4
+		id = SOV_tractors_into_tanks
+		icon = GFX_focus_generic_tank_production
+		prerequisite = { focus = SOV_mobilization_plans }
+		prerequisite = { focus = SOV_state_reserves }
+		x = 21
+		y = 6
 		cost = 5
-		ai_will_do = { factor = 1 }
+		ai_will_do = { factor = 40 }
+		available = { date > 1940.1.1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			217 = {
+				if = {
+					limit = {
+						is_controlled_by = ROOT
+						industrial_complex > 1
+					}
+					remove_building = { type = industrial_complex level = 2 }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			221 = {
+				if = {
+					limit = {
+						is_controlled_by = ROOT
+						industrial_complex > 1
+					}
+					remove_building = { type = industrial_complex level = 2 }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			572 = {
+				if = {
+					limit = {
+						is_controlled_by = ROOT
+						industrial_complex > 1
+					}
+					remove_building = { type = industrial_complex level = 2 }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	### Third level of the plan: war
+
+	focus = {
+		id = SOV_war_plan
+		icon = GFX_focus_generic_stalinist_industry
+		x = 36
+		y = 1
+		cost = 3
+		ai_will_do = { factor = 100 }
 		available = {
-			NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+			OR = {
+				has_war_with = GER
+				AND = {
+					has_completed_focus = SOV_third_five_year_plan
+					date > 1940.6.26
+					custom_trigger_tooltip = { tooltip = SOV_quotas_6_tt check_variable = { SOV_quotas_done > 5 } }
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
-			add_to_variable = { SOV_defense_industry_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
-			every_military_industrial_organization = {
-				limit = { has_mio_trait = SOV_mio_trait_merge_plant_no_174 }
-				unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_174
-				unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_112
-				unlock_mio_trait_tooltip = SOV_mio_trait_merge_ural_heavy_machine_building_plant
-			}
-			every_military_industrial_organization = {
-				limit = { has_mio_trait = SOV_mio_trait_merge_nkmz_plant }
-				unlock_mio_trait_tooltip = SOV_mio_trait_merge_nkmz_plant
-				unlock_mio_trait_tooltip = SOV_mio_trait_merge_magnitogorsk_metallurgical_plant
-			}
-			mio:SOV_grabin_design_bureau_organization = { unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_172 }
-			mio:SOV_tula_arms_plant_organization = { unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_622 }
-			mio:SOV_gaz_organization = { unlock_mio_trait_tooltip = SOV_mio_trait_merge_automobile_tool_plant }
+			add_ideas = planned_economy_total
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = SOV_q_cap_3_tt
+			hidden_effect = { set_variable = { SOV_q_cap = 3 } }
 		}
 	}
-
+	focus = {
+		id = SOV_labor_decree
+		icon = GFX_focus_generic_worker_administration
+		prerequisite = { focus = SOV_war_plan }
+		mutually_exclusive = { focus = SOV_reward_the_workers }
+		x = 31
+		y = 2
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = { date > 1940.6.26 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_industrial_capacity_factory = 0.1 tooltip = industrial_capacity_factory_tt }
+			add_stability = -0.1
+		}
+	}
+	focus = {
+		id = SOV_reward_the_workers
+		icon = GFX_focus_generic_welfare
+		prerequisite = { focus = SOV_war_plan }
+		mutually_exclusive = { focus = SOV_labor_decree }
+		x = 33
+		y = 2
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = { date > 1940.6.26 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.1 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { SOV_fyp_consumer_goods_factor = 0.05 tooltip = consumer_goods_factor_tt }
+			add_stability = 0.05
+		}
+	}
 	focus = {
 		id = SOV_move_industry_to_the_urals
 		icon = GFX_goal_saga_SOV_move_industry_to_the_urals
-		prerequisite = { focus = SOV_steel_casting_industry focus = SOV_merge_tank_and_materiel_plants }
-		x = 9
-		y = 6
+		prerequisite = { focus = SOV_war_plan }
+		x = 40
+		y = 2
 		cost = 2
 		ai_will_do = { factor = 50 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -718,14 +1200,29 @@ focus_tree = {
 		}
 		available = { has_completed_focus = SOV_desperate_measures }
 	}
-
+	focus = {
+		id = SOV_labor_reserves
+		icon = GFX_focus_generic_education
+		prerequisite = { focus = SOV_labor_decree focus = SOV_reward_the_workers }
+		x = 32
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 1 }
+		available = { date > 1940.10.2 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.1 tooltip = production_factory_efficiency_gain_factor_tt }
+			add_manpower = 200000
+		}
+	}
 	focus = {
 		id = SOV_evacuate_to_the_urals
 		icon = GFX_goal_saga_SOV_tool_relocation
 		prerequisite = { focus = SOV_move_industry_to_the_urals }
 		mutually_exclusive = { focus = SOV_evacuate_to_siberia focus = SOV_evacuate_to_central_asia }
-		x = 7
-		y = 7
+		x = 38
+		y = 3
 		cost = 10
 		ai_will_do = { factor = 50 }
 		available = { date > 1941.12.15 }
@@ -771,14 +1268,13 @@ focus_tree = {
 			add_to_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = 0.1 tooltip = production_factory_max_efficiency_factor_tt }
 		}
 	}
-
 	focus = {
 		id = SOV_evacuate_to_siberia
 		icon = GFX_goal_saga_SOV_transpolar_flights
 		prerequisite = { focus = SOV_move_industry_to_the_urals }
 		mutually_exclusive = { focus = SOV_evacuate_to_the_urals focus = SOV_evacuate_to_central_asia }
-		x = 9
-		y = 7
+		x = 40
+		y = 3
 		cost = 10
 		ai_will_do = { factor = 10 }
 		available = { date > 1941.12.15 }
@@ -821,14 +1317,13 @@ focus_tree = {
 			add_to_variable = { SOV_defense_industry_industry_repair_factor = 0.1 tooltip = industry_repair_factor_tt }
 		}
 	}
-
 	focus = {
 		id = SOV_evacuate_to_central_asia
 		icon = GFX_goal_saga_SOV_oil_production
 		prerequisite = { focus = SOV_move_industry_to_the_urals }
 		mutually_exclusive = { focus = SOV_evacuate_to_the_urals focus = SOV_evacuate_to_siberia }
-		x = 11
-		y = 7
+		x = 42
+		y = 3
 		cost = 10
 		ai_will_do = { factor = 10 }
 		available = { date > 1941.12.15 }
@@ -874,14 +1369,46 @@ focus_tree = {
 			}
 		}
 	}
-
+	focus = {
+		id = SOV_vegetable_gardens
+		icon = GFX_focus_generic_agricultural_subsidies
+		prerequisite = { focus = SOV_labor_reserves }
+		x = 31
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 20 }
+		available = { has_war = yes date > 1942.4.7 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_war_support = 0.05
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_consumer_goods_factor = -0.1 tooltip = consumer_goods_factor_tt }
+		}
+	}
+	focus = {
+		id = SOV_flow_production
+		icon = GFX_focus_generic_mass_production
+		prerequisite = { focus = SOV_labor_reserves }
+		x = 33
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 50 }
+		available = { has_war = yes date > 1942.2.1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.1 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.1 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
 	focus = {
 		id = SOV_everything_for_the_front
 		icon = GFX_goal_saga_SOV_found_the_pcdi
+		prerequisite = { focus = SOV_flow_production }
 		prerequisite = { focus = SOV_evacuate_to_the_urals focus = SOV_evacuate_to_siberia focus = SOV_evacuate_to_central_asia }
-		x = 9
-		y = 8
-		cost = 5
+		x = 36
+		y = 5
+		cost = 4
 		ai_will_do = { factor = 20 }
 		available = { has_war_with = GER date > 1942.3.1 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -912,515 +1439,94 @@ focus_tree = {
 					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
 				}
 			}
+			add_manpower = 200000
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
 		}
 	}
-
-	### The Red Army, the air force and the fleet
-
 	focus = {
-		id = SOV_strengthen_the_mobilization_plan
-		icon = GFX_goal_saga_SOV_strengthen_the_mobilization_plan
-		x = 22
-		y = 0
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_MANPOWER }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_conscription_factor = 0.25 tooltip = conscription_factor_tt }
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_mobilization_speed = 0.1 tooltip = mobilization_speed_tt }
-			add_to_variable = { SOV_the_red_army_conscription = 0.01 tooltip = conscription_tt }
-			add_to_variable = { SOV_the_red_army_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
-			add_to_variable = {
-				SOV_defense_industry_production_speed_bunker_factor = 0.1
-				tooltip = production_speed_bunker_factor_tt
-			}
-			add_to_variable = { SOV_defense_industry_max_dig_in_factor = 0.05 tooltip = max_dig_in_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_lessons_of_spain
-		icon = GFX_goal_saga_SOV_lessons_of_spain
-		prerequisite = { focus = SOV_strengthen_the_mobilization_plan }
-		x = 18
-		y = 1
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			date > 1937.3.1
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_army_org_factor = 0.1 tooltip = army_org_factor_tt }
-			army_experience = 50
-			air_experience = 25
-			add_tech_bonus = { name = SOV_lessons_of_spain bonus = 1.0 uses = 1 category = cat_anti_tank }
-			add_tech_bonus = { name = SOV_lessons_of_spain bonus = 1.0 uses = 1 category = armor }
-		}
-	}
-
-	focus = {
-		id = SOV_lessons_of_finland
-		icon = GFX_goal_saga_SOV_lessons_of_finland
-		prerequisite = { focus = SOV_lessons_of_spain }
-		x = 18
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			date > 1940.3.15
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			army_experience = 50
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = {
-				SOV_the_red_army_experience_gain_army_factor = 0.05
-				tooltip = experience_gain_army_factor_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_tech_bonus = {
-				name = SOV_lessons_of_khalkhin_gol
-				bonus = 0.75
-				uses = 1
-				category = motorized_equipment
-				category = support_tech
-			}
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
-			add_to_variable = { SOV_the_red_army_winter_attrition_factor = -0.1 tooltip = winter_attrition_factor_tt }
-			add_to_variable = { SOV_the_red_army_dig_in_speed_factor = 0.1 tooltip = dig_in_speed_factor_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-			army_experience = 25
-		}
-	}
-
-	focus = {
-		id = SOV_one_man_command
-		icon = GFX_goal_saga_SOV_one_man_command
-		prerequisite = { focus = SOV_lessons_of_finland }
-		mutually_exclusive = { focus = SOV_the_commissar_signs_too }
-		x = 17
-		y = 3
-		cost = 5
-		ai_will_do = { factor = 2 }
-		available = {
-			date > 1940.8.1
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			if = {
-				limit = { has_idea = SOV_politicized_military }
-				swap_ideas = { remove_idea = SOV_politicized_military add_idea = SOV_politicized_military_swap }
-			}
-			army_experience = 25
-		}
-	}
-
-	focus = {
-		id = SOV_the_commissar_signs_too
-		icon = GFX_goal_saga_SOV_the_commissar_signs_too
-		prerequisite = { focus = SOV_lessons_of_finland }
-		mutually_exclusive = { focus = SOV_one_man_command }
-		x = 19
-		y = 3
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			date > 1940.8.1
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			if = {
-				limit = { has_idea = SOV_politicized_military }
-				swap_ideas = { remove_idea = SOV_politicized_military add_idea = SOV_politicized_military_keep }
-			}
-			army_experience = 25
-		}
-	}
-
-	focus = {
-		id = SOV_military_reorganization
-		icon = GFX_goal_saga_SOV_military_reorganization
-		prerequisite = { focus = SOV_one_man_command focus = SOV_the_commissar_signs_too }
-		x = 18
-		y = 4
-		cost = 5
-		ai_will_do = { factor = 50 }
-		available = {
-			has_war = yes
-			date > 1942.2.15
-		}
-		select_effect = {
-			add_ideas = SOV_military_reorganization_ns
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
-			custom_effect_tooltip = SOV_focus_select_effect_tt
-			effect_tooltip = { add_ideas = SOV_military_reorganization_ns }
-			custom_effect_tooltip = SOV_focus_complete_effect_tt
-			custom_effect_tooltip = SOV_modify_barb_debuff_ns_intro
-			add_to_variable = {
-				SOV_barb_debuff_air_superiority_efficiency = 0.075
-				tooltip = air_superiority_efficiency_tt
-			}
-			add_to_variable = {
-				SOV_barb_debuff_army_bonus_air_superiority_factor = 0.025
-				tooltip = army_bonus_air_superiority_factor_tt
-			}
-			add_to_variable = { SOV_barb_debuff_air_intercept_efficiency = 0.075 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = {
-				SOV_barb_debuff_enemy_army_bonus_air_superiority_factor = -0.075
-				tooltip = enemy_army_bonus_air_superiority_factor_tt
-			}
-			add_to_variable = { SOV_barb_debuff_army_org_factor = 0.1 tooltip = army_org_factor_tt }
-			add_to_variable = { SOV_barb_debuff_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
-			add_to_variable = { SOV_barb_debuff_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-			hidden_effect = { remove_ideas = SOV_military_reorganization_ns }
-			army_experience = 200
-			add_command_power = 50
-			custom_effect_tooltip = SOV_saga_order_227_date_tt
-		}
-	}
-
-	focus = {
-		id = SOV_penal_battalions
-		icon = GFX_goal_saga_SOV_penal_battalions
-		prerequisite = { focus = SOV_military_reorganization }
-		mutually_exclusive = { focus = SOV_soviet_guards }
-		x = 17
-		y = 5
-		cost = 5
-		ai_will_do = { factor = 50 }
-		available = {
-			has_war = yes
-			date > 1942.7.1
-		}
-		search_filters = { FOCUS_FILTER_MANPOWER }
-		completion_reward = {
-			custom_effect_tooltip = SOV_saga_penal_tt
-			unlock_decision_tooltip = SOV_raise_penal_units
-			hidden_effect = {
-				set_technology = { penal_infantry = 1 popup = no }
-				division_template = {
-					name = "Shtrafnaya Chast"
-					division_names_group = SOV_PEN_01
-					is_locked = yes
-					regiments = {
-						penal_battalion = { x = 0 y = 0 }
-						penal_battalion = { x = 0 y = 1 }
-						penal_battalion = { x = 0 y = 2 }
-						penal_battalion = { x = 0 y = 3 }
-						penal_battalion = { x = 1 y = 0 }
-						penal_battalion = { x = 1 y = 1 }
-						penal_battalion = { x = 1 y = 2 }
-						penal_battalion = { x = 1 y = 3 }
-						penal_battalion = { x = 2 y = 0 }
-						penal_battalion = { x = 2 y = 1 }
-						penal_battalion = { x = 2 y = 2 }
-						penal_battalion = { x = 2 y = 3 }
-						artillery_brigade = { x = 3 y = 0 }
-						artillery_brigade = { x = 3 y = 1 }
-						anti_tank_brigade = { x = 3 y = 2 }
-					}
-					support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } }
-				}
-				SOV_spawn_penal_divisions_effect = yes
-			}
-		}
-	}
-
-	focus = {
-		id = SOV_soviet_guards
-		icon = GFX_goal_saga_SOV_soviet_guards
-		prerequisite = { focus = SOV_military_reorganization }
-		mutually_exclusive = { focus = SOV_penal_battalions }
-		x = 19
-		y = 5
-		cost = 5
-		ai_will_do = { factor = 70 }
-		available = {
-			has_war = yes
-			date > 1942.7.1
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_army_infantry_attack_factor = 0.05 tooltip = army_infantry_attack_factor_tt }
-			add_to_variable = { SOV_the_red_army_experience_loss_factor = -0.1 tooltip = experience_loss_factor_tt }
-			army_experience = 50
-		}
-	}
-
-	focus = {
-		id = SOV_rehabilitated_military
-		icon = GFX_goal_saga_SOV_rehabilitated_military
-		prerequisite = { focus = SOV_penal_battalions focus = SOV_soviet_guards }
-		x = 18
+		id = SOV_rebuild_stalingrad
+		icon = GFX_focus_generic_phoenix
+		prerequisite = { focus = SOV_everything_for_the_front }
+		x = 35
 		y = 6
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			date > 1942.6.1
-			NOT = { has_country_flag = SOV_paranoia_system_active_flag }
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-			army_experience = 25
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_land_reinforce_rate = 0.02 tooltip = land_reinforce_rate_tt }
-			add_to_variable = { SOV_the_red_army_army_morale_factor = 0.1 tooltip = army_morale_factor_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_expand_the_aircraft_industry
-		icon = GFX_goal_saga_SOV_expand_the_aircraft_industry
-		prerequisite = { focus = SOV_strengthen_the_mobilization_plan }
-		x = 23
-		y = 1
-		cost = 5
-		ai_will_do = { factor = 1 }
+		cost = 3
+		ai_will_do = { factor = 10 }
+		available = { date > 1943.3.1 217 = { is_fully_controlled_by = ROOT } }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			air_experience = 50
-			add_tech_bonus = { name = SOV_transpolar_flights bonus = 1.0 uses = 1 category = light_fighter }
-			custom_effect_tooltip = SOV_modify_airforce_ns_intro
-			add_to_variable = {
-				SOV_soviet_airforce_aircraft_manufacturer_cost_factor = -0.25
-				tooltip = aircraft_manufacturer_cost_factor_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			252 = {
+			217 = {
 				if = {
 					limit = { is_controlled_by = ROOT }
 					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-					add_building_construction = { type = air_base level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				}
 			}
-			251 = {
+			217 = {
 				if = {
 					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
 				}
 			}
 		}
 	}
-
 	focus = {
-		id = SOV_the_flying_tank
-		icon = GFX_goal_saga_SOV_the_flying_tank
-		prerequisite = { focus = SOV_expand_the_aircraft_industry }
-		mutually_exclusive = { focus = SOV_fighters_first }
-		x = 22
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_airforce_ns_intro
-			add_to_variable = { SOV_soviet_airforce_air_cas_present_factor = 0.1 tooltip = air_cas_present_factor_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_tech_bonus = { name = SOV_the_flying_tank bonus = 1.0 uses = 2 category = cas_bomber }
-			239 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = SOV_fighters_first
-		icon = GFX_goal_saga_SOV_fighters_first
-		prerequisite = { focus = SOV_expand_the_aircraft_industry }
-		mutually_exclusive = { focus = SOV_the_flying_tank }
-		x = 24
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_airforce_ns_intro
-			add_to_variable = { SOV_soviet_airforce_air_mission_efficiency = 0.05 tooltip = air_mission_efficiency_tt }
-			add_to_variable = { SOV_soviet_airforce_air_agility_factor = 0.05 tooltip = air_agility_factor_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_tech_bonus = { name = SOV_fighters_first bonus = 1.0 uses = 2 category = light_fighter }
-			251 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = SOV_merge_aircraft_plants
-		icon = GFX_goal_saga_SOV_merge_aircraft_plants
-		prerequisite = { focus = SOV_the_flying_tank focus = SOV_fighters_first }
-		x = 23
-		y = 3
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			NOT = { has_country_flag = SOV_paranoia_system_active_flag }
-		}
+		id = SOV_rebuild_the_donbas
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = SOV_everything_for_the_front }
+		x = 37
+		y = 6
+		cost = 3
+		ai_will_do = { factor = 20 }
+		available = { date > 1943.6.1 227 = { is_fully_controlled_by = ROOT } }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			custom_effect_tooltip = SOV_merge_aircraft_plants_tt
-			custom_effect_tooltip = SOV_soviet_airforce_aircraft_production_focus_tt
-			hidden_effect = {
-				add_ideas = SOV_increased_aircraft_production_ns_bonus
-				remove_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier }
-				add_dynamic_modifier = { modifier = SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier }
+			227 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				}
 			}
-		}
-	}
-
-	focus = {
-		id = SOV_raskovas_aviation_group
-		icon = GFX_goal_saga_SOV_raskovas_aviation_group
-		prerequisite = { focus = SOV_merge_aircraft_plants }
-		x = 23
-		y = 4
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			has_war = yes
-			date > 1941.10.8
-		}
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		completion_reward = {
-			add_breakthrough_points = { specialization = specialization_air value = 2 }
-			custom_effect_tooltip = SOV_modify_airforce_ns_intro
-			add_to_variable = { SOV_soviet_airforce_air_accidents_factor = -0.4 tooltip = air_accidents_factor_tt }
-			add_to_variable = {
-				SOV_soviet_airforce_air_ace_generation_chance_factor = 0.25
-				tooltip = air_ace_generation_chance_factor_tt
-			}
-			add_to_variable = { SOV_soviet_airforce_air_weather_penalty = -0.15 tooltip = air_weather_penalty_tt }
-			add_to_variable = {
-				SOV_soviet_airforce_air_training_xp_gain_factor = 0.15
-				tooltip = air_training_xp_gain_factor_tt
-			}
-			add_to_variable = {
-				SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor = -0.15
-				tooltip = air_wing_xp_loss_when_killed_factor_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			air_experience = 25
-			set_rule = { can_generate_female_aces = yes }
-			custom_effect_tooltip = SOV_modify_airforce_ns_intro
-			add_to_variable = { SOV_soviet_airforce_air_night_penalty = -0.2 tooltip = air_night_penalty_tt }
-			add_to_variable = {
-				SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor = -0.1
-				tooltip = air_wing_xp_loss_when_killed_factor_tt
-			}
-			add_to_variable = {
-				SOV_soviet_airforce_air_strategic_bomber_night_penalty = -0.1
-				tooltip = air_strategic_bomber_night_penalty_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			air_experience = 50
-			add_tech_bonus = { name = SOV_raskovas_aviation_group bonus = 1.0 uses = 1 category = cas_bomber }
-		}
-	}
-
-	focus = {
-		id = SOV_the_big_fleet
-		icon = GFX_goal_saga_SOV_the_big_fleet
-		prerequisite = { focus = SOV_strengthen_the_mobilization_plan }
-		x = 27
-		y = 1
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			navy_experience = 25
-			195 = {
+			226 = {
 				if = {
 					limit = { is_controlled_by = ROOT }
 					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = dockyard level = 2 instant_build = yes }
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				}
 			}
-			add_tech_bonus = { name = SOV_the_big_fleet bonus = 1.0 uses = 1 category = dd_tech category = cl_tech }
+			221 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_industry_repair_factor = 0.25 tooltip = industry_repair_factor_tt }
 		}
 	}
 
-	focus = {
-		id = SOV_submarines_of_the_shchuka_class
-		icon = GFX_goal_saga_SOV_submarines_of_the_shchuka_class
-		prerequisite = { focus = SOV_the_big_fleet }
-		x = 27
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_special_forces_cap = 0.05 tooltip = special_forces_cap_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-			234 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = dockyard level = 2 instant_build = yes }
-				}
-			}
-			add_tech_bonus = { name = SOV_sailors_ashore bonus = 1.0 uses = 2 category = marine_tech }
-			navy_experience = 25
-			add_ideas = SOV_submarine_yards_ns
-			408 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = dockyard level = 2 instant_build = yes }
-				}
-			}
-			add_tech_bonus = { name = SOV_submarines_of_the_shchuka_class bonus = 1.0 uses = 2 category = ss_tech }
-		}
-	}
-
-	### Politics: the Party, the purge, propaganda and diplomacy
+	### Politics and diplomacy
 
 	focus = {
 		id = SOV_the_centre
 		icon = GFX_goal_saga_SOV_the_centre
-		x = 35
+		x = 52
 		y = 0
-		cost = 5
+		cost = 3
 		ai_will_do = { factor = 1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
 		completion_reward = {
 			set_country_flag = picked_stalin
-			country_event = { id = NSB_soviet_paranoia_system_events.01 hours = 6 random_hours = 24 }
 			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_mobilization_speed = 0.1 tooltip = mobilization_speed_tt }
 			add_to_variable = { SOV_the_red_army_conscription = 0.02 tooltip = conscription_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			hidden_effect = { set_technology = { Soviet_Hero_City = 1 popup = no } }
 			add_dynamic_modifier = { modifier = SOV_the_politburo_good_dynamic_modifier }
 			custom_effect_tooltip = SOV_modify_the_politburo_ns_intro
-			add_to_variable = { SOV_the_politburo_political_power_factor = 0.05 tooltip = political_power_factor_tt }
-			add_to_variable = { SOV_the_politburo_drift_defence_factor = 0.05 tooltip = drift_defence_factor_tt }
+			add_to_variable = { SOV_the_politburo_political_power_factor = 0.1 tooltip = political_power_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_political_power = 100
 			add_stability = 0.1
@@ -1428,31 +1534,24 @@ focus_tree = {
 			SOV_paranoia_medium_decrease_effect = yes
 		}
 	}
-
 	focus = {
 		id = SOV_the_collectivization_process
 		icon = GFX_goal_saga_SOV_the_collectivization_process
 		prerequisite = { focus = SOV_the_centre }
-		x = 30
+		x = 46
 		y = 1
-		cost = 5
+		cost = 3
 		ai_will_do = { factor = 1 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_the_politburo_ns_intro
 			add_to_variable = { SOV_the_politburo_good_consumer_goods_factor = -0.15 tooltip = consumer_goods_factor_tt }
 			add_to_variable = {
-				SOV_the_politburo_production_speed_buildings_factor = 0.075
+				SOV_the_politburo_production_speed_buildings_factor = 0.1
 				tooltip = production_speed_buildings_factor_tt
 			}
-			add_to_variable = {
-				SOV_the_politburo_global_building_slots_factor = 0.1
-				tooltip = global_building_slots_factor_tt
-			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			add_political_power = 50
 			add_stability = -0.05
-			add_war_support = -0.05
 			if = {
 				limit = {
 					any_owned_state = {
@@ -1514,66 +1613,37 @@ focus_tree = {
 			SOV_paranoia_medium_decrease_effect = yes
 		}
 	}
-
 	focus = {
-		id = SOV_the_zinovyevite_terrorist_center
-		icon = GFX_goal_saga_SOV_the_zinovyevite_terrorist_center
+		id = SOV_stalins_cult_of_personality
+		icon = GFX_goal_saga_SOV_stalins_cult_of_personality
 		prerequisite = { focus = SOV_the_centre }
-		x = 33
+		x = 50
 		y = 1
-		cost = 5
+		cost = 3
+		available = { custom_trigger_tooltip = { tooltip = SOV_purge_is_over_tt has_country_flag = SOV_purge_ended_flag } has_completed_focus = SOV_expand_the_agitprop has_country_leader = { character = SOV_iosif_stalin ruling_only = yes } }
 		ai_will_do = { factor = 1 }
-		select_effect = {
-			set_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-		}
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA }
 		completion_reward = {
-			clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 30 }
-			set_country_flag = SOV_first_moscow_trial_flag
-			add_political_power = 25
-			SOV_paranoia_high_increase_effect = yes
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_land_reinforce_rate = 0.075 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { SOV_the_red_army_dig_in_speed_factor = 0.05 tooltip = dig_in_speed_factor_tt }
 			if = {
-				limit = { has_character = SOV_grigory_zinovyev }
-				SOV_grigory_zinovyev = { set_character_flag = SOV_targeted_for_purge_flag }
+				limit = { has_idea = trotskyite_plot_nsb }
+				remove_ideas = trotskyite_plot_nsb
 			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			if = {
-				limit = { has_character = SOV_lev_kamenev }
-				SOV_lev_kamenev = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			if = {
-				limit = { has_character = SOV_ivan_smirnov }
-				SOV_ivan_smirnov = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			if = {
-				limit = { has_character = SOV_grigory_sokolnikov }
-				SOV_grigory_sokolnikov = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			if = {
-				limit = { has_character = SOV_aleksandr_shlyapnikov }
-				SOV_aleksandr_shlyapnikov = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
-			hidden_effect = {
-				set_country_flag = SOV_purge_event_unavoidable_flag
-				SOV_trigger_great_purge_moscow_trial_effect = yes
-			}
-			custom_effect_tooltip = SOV_trigger_first_moscow_trial_tt
+			custom_effect_tooltip = unlock_propaganda_campaign_tt
+			unlock_decision_tooltip = SOV_propaganda_stalin
+			custom_effect_tooltip = propaganda_campaign_requirement_tt
+			SOV_party_small = yes
 		}
 	}
-
 	focus = {
 		id = SOV_expand_the_agitprop
 		icon = GFX_goal_saga_SOV_expand_the_agitprop
 		prerequisite = { focus = SOV_the_centre }
-		x = 37
+		x = 55
 		y = 1
-		cost = 5
+		cost = 3
 		ai_will_do = { factor = 1 }
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA }
 		completion_reward = {
@@ -1584,14 +1654,107 @@ focus_tree = {
 			unlock_decision_category_tooltip = SOV_propaganda_campaigns
 		}
 	}
-
+	focus = {
+		id = SOV_collective_security
+		icon = GFX_goal_saga_SOV_collective_security
+		prerequisite = { focus = SOV_the_centre }
+		x = 59
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_collective_security bonus = 1.5 uses = 2 category = radar_tech }
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = SOV_organization_centralization_discipline
+		icon = GFX_goal_saga_SOV_organization_centralization_discipline
+		prerequisite = { focus = SOV_the_collectivization_process }
+		x = 46
+		y = 2
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_politburo_ns_intro
+			add_to_variable = { SOV_the_politburo_economy_cost_factor = -0.2 tooltip = economy_cost_factor_tt }
+			add_to_variable = { SOV_the_politburo_trade_laws_cost_factor = -0.2 tooltip = trade_laws_cost_factor_tt }
+			add_to_variable = {
+				SOV_the_politburo_mobilization_laws_cost_factor = -0.2
+				tooltip = mobilization_laws_cost_factor_tt
+			}
+			add_to_variable = {
+				SOV_the_politburo_defensive_war_stability_factor = 0.25
+				tooltip = defensive_war_stability_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_stability = 0.05
+			217 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			SOV_paranoia_high_decrease_effect = yes
+		}
+	}
+	focus = {
+		id = SOV_inheritor_of_the_mantle_of_lenin
+		icon = GFX_goal_saga_SOV_inheritor_of_the_mantle_of_lenin
+		prerequisite = { focus = SOV_stalins_cult_of_personality }
+		x = 49
+		y = 2
+		cost = 2
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT}
+		completion_reward = {
+			add_war_support = 0.05
+			add_country_leader_trait = stalin_inheritor_of_lenin
+		}
+	}
+	focus = {
+		id = SOV_the_faithful_servant_of_lenin
+		icon = GFX_goal_saga_SOV_the_faithful_servant_of_lenin
+		prerequisite = { focus = SOV_stalins_cult_of_personality }
+		x = 51
+		y = 2
+		cost = 3
+		search_filters = {FOCUS_FILTER_STABILITY}
+		completion_reward = {
+			add_stability = 0.1
+			add_country_leader_trait = stalin_servant_of_lenin
+		}
+	}
+	focus = {
+		id = SOV_the_komsomol
+		icon = GFX_goal_saga_SOV_the_komsomol
+		prerequisite = { focus = SOV_expand_the_agitprop }
+		x = 55
+		y = 2
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			custom_effect_tooltip = unlock_propaganda_campaign_tt
+			unlock_decision_tooltip = SOV_propaganda_knowledge
+			unlock_decision_tooltip = SOV_propaganda_builders_of_communism
+			unlock_decision_tooltip = SOV_propaganda_sweep_scum_out
+			custom_effect_tooltip = unlock_propaganda_campaign_slot_tt
+			SOV_unlock_propaganda_campaign_slot_effect = yes
+			SOV_paranoia_low_decrease_effect = yes
+		}
+	}
 	focus = {
 		id = SOV_the_non_aggression_pact
 		icon = GFX_goal_saga_SOV_the_non_aggression_pact
 		prerequisite = { focus = SOV_collective_security }
-		x = 41
+		x = 59
 		y = 2
-		cost = 5
+		cost = 3
 		ai_will_do = { factor = 1 }
 		available = {
 			GER = { has_completed_focus = GER_mol_rib_pact }
@@ -1622,361 +1785,18 @@ focus_tree = {
 			812 = {
 				if = {
 					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 					add_extra_state_shared_building_slots = 2
 					add_building_construction = { type = dockyard level = 2 instant_build = yes }
 				}
 			}
-			808 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-					add_building_construction = { type = air_base level = 2 instant_build = yes }
-				}
-			}
-			11 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-					add_building_construction = { type = air_base level = 2 instant_build = yes }
-				}
-			}
-			78 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
-				}
-			}
 		}
 	}
-
-	focus = {
-		id = SOV_organization_centralization_discipline
-		icon = GFX_goal_saga_SOV_organization_centralization_discipline
-		prerequisite = { focus = SOV_the_collectivization_process }
-		x = 30
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_the_politburo_ns_intro
-			add_to_variable = { SOV_the_politburo_economy_cost_factor = -0.2 tooltip = economy_cost_factor_tt }
-			add_to_variable = { SOV_the_politburo_trade_laws_cost_factor = -0.2 tooltip = trade_laws_cost_factor_tt }
-			add_to_variable = {
-				SOV_the_politburo_mobilization_laws_cost_factor = -0.2
-				tooltip = mobilization_laws_cost_factor_tt
-			}
-			add_to_variable = { SOV_the_politburo_max_command_power = 20 tooltip = max_command_power_tt }
-			add_to_variable = {
-				SOV_the_politburo_defensive_war_stability_factor = 0.25
-				tooltip = defensive_war_stability_factor_tt
-			}
-			add_to_variable = {
-				SOV_the_politburo_max_surrender_limit_offset = 0.05
-				tooltip = max_surrender_limit_offset_tt
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_political_power = 50
-			add_stability = 0.05
-			217 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
-			}
-			SOV_paranoia_high_decrease_effect = yes
-		}
-	}
-
-	focus = {
-		id = SOV_the_anti_soviet_trotskyist_center
-		icon = GFX_goal_saga_SOV_the_anti_soviet_trotskyist_center
-		prerequisite = { focus = SOV_the_zinovyevite_terrorist_center }
-		x = 33
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			has_country_flag = { flag = SOV_first_moscow_trial_flag days > 175 }
-			custom_trigger_tooltip = {
-				tooltip = SOV_last_purge_focus_days_tt
-				has_country_flag = { flag = SOV_first_moscow_trial_flag days > 175 }
-			}
-		}
-		select_effect = {
-			set_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-		}
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
-		completion_reward = {
-			clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 }
-			set_country_flag = SOV_second_moscow_trial_flag
-			add_political_power = 25
-			if = {
-				limit = { has_idea = SOV_genrikh_yagoda }
-				remove_ideas = SOV_genrikh_yagoda
-			}
-			add_ideas = SOV_nikolay_yezhov
-			SOV_paranoia_high_increase_effect = yes
-			custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
-			custom_effect_tooltip = SOV_trigger_second_moscow_trial_tt
-			custom_effect_tooltip = SOV_increase_weekly_paranoia_in_trait_tt
-		}
-	}
-
-	focus = {
-		id = SOV_the_military_conspiracy
-		icon = GFX_goal_saga_SOV_the_military_conspiracy
-		prerequisite = { focus = SOV_the_anti_soviet_trotskyist_center }
-		x = 33
-		y = 3
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			has_country_flag = { flag = SOV_second_moscow_trial_flag days > 175 }
-			custom_trigger_tooltip = {
-				tooltip = SOV_last_purge_focus_days_military_tt
-				has_country_flag = { flag = SOV_second_moscow_trial_flag days > 175 }
-			}
-		}
-		select_effect = {
-			set_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-		}
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
-		completion_reward = {
-			clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 }
-			set_country_flag = SOV_trial_of_the_generals_flag
-			add_political_power = 25
-			SOV_paranoia_high_increase_effect = yes
-			if = {
-				limit = { has_character = SOV_mikhail_tukhachevsky }
-				SOV_mikhail_tukhachevsky = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			if = {
-				limit = { has_character = SOV_aleksandr_yegorov }
-				SOV_aleksandr_yegorov = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			if = {
-				limit = { has_character = SOV_vasily_blyukher }
-				SOV_vasily_blyukher = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			if = {
-				limit = { has_character = SOV_vitaly_primakov }
-				SOV_vitaly_primakov = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
-			hidden_effect = {
-				set_country_flag = SOV_purge_event_unavoidable_flag
-				SOV_great_purge_army_trial_of_the_generals_effect = yes
-			}
-			set_country_flag = SOV_stalinist_military_flag
-		}
-	}
-
-	focus = {
-		id = SOV_the_bloc_of_rights_and_trotskyites
-		icon = GFX_goal_saga_SOV_the_bloc_of_rights_and_trotskyites
-		prerequisite = { focus = SOV_the_military_conspiracy }
-		x = 33
-		y = 4
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			has_country_flag = { flag = SOV_trial_of_the_generals_flag days > 175 }
-			custom_trigger_tooltip = {
-				tooltip = SOV_last_purge_focus_days_rights_tt
-				has_country_flag = { flag = SOV_trial_of_the_generals_flag days > 175 }
-			}
-		}
-		select_effect = {
-			set_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-		}
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
-		completion_reward = {
-			if = {
-				limit = { has_idea = SOV_nikolay_yezhov }
-				remove_ideas = SOV_nikolay_yezhov
-			}
-			add_ideas = SOV_lavrenty_beriya
-			clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
-			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 }
-			set_country_flag = SOV_third_moscow_trial_flag
-			add_political_power = 25
-			if = {
-				limit = { has_character = SOV_nikolay_bukharin }
-				SOV_nikolay_bukharin = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			if = {
-				limit = { has_character = SOV_aleksey_rykov }
-				SOV_aleksey_rykov = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			if = {
-				limit = { has_character = SOV_mikhail_tomsky }
-				SOV_mikhail_tomsky = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			if = {
-				limit = { has_character = SOV_maksim_litvinov }
-				SOV_maksim_litvinov = { set_character_flag = SOV_targeted_for_purge_flag }
-			}
-			else = { SOV_add_random_character_to_purge_targets_effect = yes }
-			custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
-			hidden_effect = {
-				set_country_flag = SOV_purge_event_unavoidable_flag
-				SOV_trigger_great_purge_moscow_trial_effect = yes
-			}
-			custom_effect_tooltip = SOV_trigger_third_moscow_trial_tt
-			SOV_remove_paranoia_effect = yes
-		}
-	}
-
-	focus = {
-		id = SOV_stalins_cult_of_personality
-		icon = GFX_goal_saga_SOV_stalins_cult_of_personality
-		prerequisite = { focus = SOV_the_bloc_of_rights_and_trotskyites }
-		x = 33
-		y = 5
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			has_country_flag = { flag = SOV_third_moscow_trial_flag days > 175 }
-			custom_trigger_tooltip = {
-				tooltip = SOV_last_purge_focus_days_cult_tt
-				has_country_flag = { flag = SOV_third_moscow_trial_flag days > 175 }
-			}
-			has_completed_focus = SOV_expand_the_agitprop
-			has_country_leader = { character = SOV_iosif_stalin ruling_only = yes }
-		}
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_land_reinforce_rate = 0.075 tooltip = land_reinforce_rate_tt }
-			add_to_variable = { SOV_the_red_army_dig_in_speed_factor = 0.05 tooltip = dig_in_speed_factor_tt }
-			SOV_paranoia_high_decrease_effect = yes
-			if = {
-				limit = { has_idea = trotskyite_plot_nsb }
-				remove_ideas = trotskyite_plot_nsb
-			}
-			add_political_power = 25
-			custom_effect_tooltip = unlock_propaganda_campaign_tt
-			unlock_decision_tooltip = SOV_propaganda_stalin
-			custom_effect_tooltip = propaganda_campaign_requirement_tt
-		}
-	}
-
-	focus = {
-		id = SOV_the_komsomol
-		icon = GFX_goal_saga_SOV_the_komsomol
-		prerequisite = { focus = SOV_expand_the_agitprop }
-		x = 37
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_PROPAGANDA }
-		completion_reward = {
-			add_political_power = 50
-			add_stability = 0.05
-			custom_effect_tooltip = unlock_propaganda_campaign_tt
-			unlock_decision_tooltip = SOV_propaganda_knowledge
-			unlock_decision_tooltip = SOV_propaganda_builders_of_communism
-			unlock_decision_tooltip = SOV_propaganda_sweep_scum_out
-			custom_effect_tooltip = unlock_propaganda_campaign_slot_tt
-			SOV_unlock_propaganda_campaign_slot_effect = yes
-			SOV_paranoia_low_decrease_effect = yes
-		}
-	}
-
-	focus = {
-		id = SOV_positive_heroism
-		icon = GFX_goal_saga_SOV_positive_heroism
-		prerequisite = { focus = SOV_the_komsomol }
-		mutually_exclusive = { focus = SOV_collectivist_propaganda }
-		x = 36
-		y = 3
-		cost = 7
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_political_power = 25
-			army_experience = 50
-			add_ideas = SOV_stakhanovite_movement
-			custom_effect_tooltip = unlock_propaganda_campaign_tt
-			unlock_decision_tooltip = SOV_propaganda_heroes_forward
-			custom_effect_tooltip = unlock_propaganda_campaign_slot_tt
-			SOV_unlock_propaganda_campaign_slot_effect = yes
-		}
-	}
-
-	focus = {
-		id = SOV_collectivist_propaganda
-		icon = GFX_goal_saga_SOV_collectivist_propaganda
-		prerequisite = { focus = SOV_the_komsomol }
-		mutually_exclusive = { focus = SOV_positive_heroism }
-		x = 38
-		y = 3
-		cost = 7
-		ai_will_do = { factor = 2 }
-		search_filters = { FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
-		completion_reward = {
-			add_political_power = 25
-			add_ideas = SOV_collectivist_propaganda_ns
-			add_ideas = SOV_socialist_emulation_1_ns
-			custom_effect_tooltip = unlock_propaganda_campaign_tt
-			unlock_decision_tooltip = SOV_propaganda_for_the_motherland
-			custom_effect_tooltip = unlock_propaganda_campaign_slot_tt
-			SOV_unlock_propaganda_campaign_slot_effect = yes
-		}
-	}
-
-	focus = {
-		id = SOV_development_aid_for_eastern_allies
-		icon = GFX_goal_saga_SOV_development_aid_for_eastern_allies
-		prerequisite = { focus = SOV_the_non_aggression_pact }
-		x = 40
-		y = 3
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			MON = { is_ai = no }
-			date > 1938.1.1
-		}
-		bypass = {
-			MON = { is_ai = yes }
-		}
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			330 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
-			}
-			if = {
-				limit = { country_exists = MON }
-				MON = {
-					add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 15000 producer = SOV }
-					add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 1500 producer = SOV }
-					add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1500 producer = SOV }
-				}
-			}
-		}
-	}
-
 	focus = {
 		id = SOV_far_east_fortification
 		icon = GFX_goal_saga_SOV_far_east_fortification
-		prerequisite = { focus = SOV_the_non_aggression_pact }
-		x = 42
-		y = 3
+		prerequisite = { focus = SOV_collective_security }
+		x = 62
+		y = 2
 		cost = 3
 		ai_will_do = { factor = 1 }
 		available = {
@@ -2055,62 +1875,13 @@ focus_tree = {
 			}
 		}
 	}
-
-	focus = {
-		id = SOV_collective_security
-		icon = GFX_goal_saga_SOV_collective_security
-		prerequisite = { focus = SOV_the_centre }
-		x = 41
-		y = 1
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			add_political_power = 75
-			add_war_support = 0.05
-			add_tech_bonus = { name = SOV_collective_security bonus = 1.0 uses = 1 category = radar_tech }
-		}
-	}
-
-	focus = {
-		id = SOV_war_heroes
-		icon = GFX_goal_saga_SOV_war_heroes
-		prerequisite = { focus = SOV_positive_heroism }
-		x = 36
-		y = 4
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_PROPAGANDA }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
-			add_to_variable = { SOV_the_red_army_army_morale_factor = 0.05 tooltip = army_morale_factor_tt }
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = SOV_patriarch_sergy
-		}
-	}
-
-	focus = {
-		id = SOV_socialist_realism
-		icon = GFX_goal_saga_SOV_socialist_realism
-		prerequisite = { focus = SOV_collectivist_propaganda }
-		x = 38
-		y = 4
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			swap_ideas = { remove_idea = SOV_socialist_emulation_1_ns add_idea = SOV_socialist_emulation_2_ns }
-		}
-	}
-
 	focus = {
 		id = SOV_great_commander
 		icon = GFX_goal_saga_SOV_great_commander
 		prerequisite = { focus = SOV_organization_centralization_discipline }
-		x = 30
+		x = 46
 		y = 3
-		cost = 5
+		cost = 3
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = SOV_campaigns_10_tt
@@ -2132,52 +1903,16 @@ focus_tree = {
 			}
 		}
 	}
-
-	focus = {
-		id = SOV_architect_of_communism
-		icon = GFX_SOV_architect_of_communism_ccp_2d_sov_compatibility
-		prerequisite = { focus = SOV_great_commander }
-		x = 30
-		y = 4
-		cost = 5
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = SOV_campaigns_12_tt
-				check_variable = { SOV_propaganda_campaigns_taken = 12 compare = greater_than_or_equals }
-			}
-		}
-		search_filters = {FOCUS_FILTER_POLITICAL}
-		completion_reward = {
-			add_country_leader_trait = stalin_architect_of_communism
-		}
-	}
-
-	focus = {
-		id = SOV_inheritor_of_the_mantle_of_lenin
-		icon = GFX_goal_saga_SOV_inheritor_of_the_mantle_of_lenin
-		prerequisite = { focus = SOV_stalins_cult_of_personality }
-		x = 31
-		y = 6
-		cost = 2
-		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT}
-		completion_reward = {
-			add_war_support = 0.05
-			add_country_leader_trait = stalin_inheritor_of_lenin
-		}
-	}
-
 	focus = {
 		id = SOV_brilliant_genius
 		icon = GFX_focus_generic_socialist_science
 		prerequisite = { focus = SOV_inheritor_of_the_mantle_of_lenin }
-		x = 31
-		y = 7
+		x = 49
+		y = 3
 		cost = 3
 		search_filters = {FOCUS_FILTER_RESEARCH}
 		completion_reward = {
-			#Academies of Sciences decisions are 50% cheaper
-			divide_variable = { SOV_national_academy_of_sciences_construction_cost = 2 }
-			custom_effect_tooltip = SOV_brilliant_genius_academies_of_sciences_tt
+			add_tech_bonus = { name = SOV_brilliant_genius bonus = 1.0 uses = 2 category = industry category = electronics }
 			if = {
 				limit = {
 					always = no
@@ -2195,27 +1930,12 @@ focus_tree = {
 			}
 		}
 	}
-
-	focus = {
-		id = SOV_the_faithful_servant_of_lenin
-		icon = GFX_goal_saga_SOV_the_faithful_servant_of_lenin
-		prerequisite = { focus = SOV_stalins_cult_of_personality }
-		x = 35
-		y = 6
-		cost = 3
-		search_filters = {FOCUS_FILTER_STABILITY}
-		completion_reward = {
-			add_stability = 0.1
-			add_country_leader_trait = stalin_servant_of_lenin
-		}
-	}
-
 	focus = {
 		id = SOV_ban_excessive_hero_worship
 		icon = GFX_focus_renounce_the_treaty_of_trianon
 		prerequisite = { focus = SOV_the_faithful_servant_of_lenin }
-		x = 35
-		y = 7
+		x = 51
+		y = 3
 		cost = 2
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
 		completion_reward = {
@@ -2238,13 +1958,182 @@ focus_tree = {
 			}
 		}
 	}
-
+	focus = {
+		id = SOV_positive_heroism
+		icon = GFX_goal_saga_SOV_positive_heroism
+		prerequisite = { focus = SOV_the_komsomol }
+		mutually_exclusive = { focus = SOV_collectivist_propaganda }
+		x = 54
+		y = 3
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 50
+			add_ideas = SOV_stakhanovite_movement
+			custom_effect_tooltip = unlock_propaganda_campaign_tt
+			unlock_decision_tooltip = SOV_propaganda_heroes_forward
+			custom_effect_tooltip = unlock_propaganda_campaign_slot_tt
+			SOV_unlock_propaganda_campaign_slot_effect = yes
+		}
+	}
+	focus = {
+		id = SOV_collectivist_propaganda
+		icon = GFX_goal_saga_SOV_collectivist_propaganda
+		prerequisite = { focus = SOV_the_komsomol }
+		mutually_exclusive = { focus = SOV_positive_heroism }
+		x = 56
+		y = 3
+		cost = 3
+		ai_will_do = { factor = 2 }
+		search_filters = { FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = SOV_collectivist_propaganda_ns
+			add_ideas = SOV_socialist_emulation_1_ns
+			custom_effect_tooltip = unlock_propaganda_campaign_tt
+			unlock_decision_tooltip = SOV_propaganda_for_the_motherland
+			custom_effect_tooltip = unlock_propaganda_campaign_slot_tt
+			SOV_unlock_propaganda_campaign_slot_effect = yes
+		}
+	}
+	focus = {
+		id = SOV_trade_with_germany
+		icon = GFX_focus_generic_german_trade
+		prerequisite = { focus = SOV_the_non_aggression_pact }
+		mutually_exclusive = { focus = SOV_molotov_line }
+		x = 58
+		y = 3
+		cost = 3
+		ai_will_do = { factor = 2 }
+		available = { NOT = { has_war_with = GER } }
+		bypass = { has_war_with = GER }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			219 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			217 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_trade_with_germany bonus = 1.0 uses = 2 category = industry }
+			GER = {
+				add_fuel = 30000
+			}
+		}
+	}
+	focus = {
+		id = SOV_molotov_line
+		icon = GFX_goal_saga_SOV_the_new_border
+		prerequisite = { focus = SOV_the_non_aggression_pact }
+		mutually_exclusive = { focus = SOV_trade_with_germany }
+		x = 60
+		y = 3
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = { NOT = { has_war_with = GER } }
+		bypass = { has_war_with = GER }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = SOV_molotov_line_tt
+			hidden_effect = {
+				every_controlled_state = {
+					limit = {
+						any_neighbor_state = {
+							OR = { is_controlled_by = GER is_controlled_by = HUN is_controlled_by = ROM }
+						}
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						province = { all_provinces = yes limit_to_border = yes }
+						instant_build = yes
+					}
+				}
+			}
+			add_manpower = 100000
+		}
+	}
+	focus = {
+		id = SOV_development_aid_for_eastern_allies
+		icon = GFX_goal_saga_SOV_development_aid_for_eastern_allies
+		prerequisite = { focus = SOV_far_east_fortification }
+		x = 62
+		y = 3
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = {
+			MON = { is_ai = no }
+			date > 1938.1.1
+		}
+		bypass = {
+			MON = { is_ai = yes }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			330 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+			}
+			if = {
+				limit = { country_exists = MON }
+				MON = {
+					add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 15000 producer = SOV }
+					add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 1500 producer = SOV }
+					add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1500 producer = SOV }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_architect_of_communism
+		icon = GFX_SOV_architect_of_communism_ccp_2d_sov_compatibility
+		prerequisite = { focus = SOV_great_commander }
+		x = 46
+		y = 4
+		cost = 3
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_campaigns_12_tt
+				check_variable = { SOV_propaganda_campaigns_taken = 12 compare = greater_than_or_equals }
+			}
+		}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = {
+			add_country_leader_trait = stalin_architect_of_communism
+		}
+	}
+	focus = {
+		id = SOV_stalin_prizes
+		icon = GFX_focus_generic_university_2
+		prerequisite = { focus = SOV_brilliant_genius }
+		x = 48
+		y = 4
+		cost = 2
+		ai_will_do = { factor = 10 }
+		available = { date > 1939.12.20 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_stalin_prizes bonus = 1.0 uses = 2 category = industry }
+			add_tech_bonus = { name = SOV_stalin_prizes bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
 	focus = {
 		id = SOV_father_of_nations
 		icon = GFX_focus_SOV_father_of_nations
-		prerequisite = { focus = SOV_stalins_cult_of_personality }
-		x = 33
-		y = 7
+		prerequisite = { focus = SOV_brilliant_genius }
+		prerequisite = { focus = SOV_ban_excessive_hero_worship }
+		x = 50
+		y = 4
 		cost = 0
 		available = {
 			custom_trigger_tooltip = {
@@ -2267,14 +2156,1385 @@ focus_tree = {
 			}
 		}
 	}
+	focus = {
+		id = SOV_war_heroes
+		icon = GFX_goal_saga_SOV_war_heroes
+		prerequisite = { focus = SOV_positive_heroism }
+		x = 54
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_PROPAGANDA }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { SOV_the_red_army_army_morale_factor = 0.05 tooltip = army_morale_factor_tt }
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = SOV_patriarch_sergy
+		}
+	}
+	focus = {
+		id = SOV_socialist_realism
+		icon = GFX_goal_saga_SOV_socialist_realism
+		prerequisite = { focus = SOV_collectivist_propaganda }
+		x = 56
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_PROPAGANDA FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			swap_ideas = { remove_idea = SOV_socialist_emulation_1_ns add_idea = SOV_socialist_emulation_2_ns }
+		}
+	}
+	focus = {
+		id = SOV_german_machines
+		icon = GFX_goal_generic_trade
+		prerequisite = { focus = SOV_trade_with_germany }
+		x = 58
+		y = 4
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { date > 1940.2.11 NOT = { has_war_with = GER } }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			195 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_german_machines bonus = 1.5 uses = 2 ahead_reduction = 1 category = industry }
+		}
+	}
+	focus = {
+		id = SOV_man_the_new_line
+		icon = GFX_goal_saga_SOV_stalin_line
+		prerequisite = { focus = SOV_molotov_line }
+		x = 60
+		y = 4
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { date > 1940.6.26 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_dig_in_speed_factor = 0.25 tooltip = dig_in_speed_factor_tt }
+			add_manpower = 150000
+		}
+	}
+	focus = {
+		id = SOV_laboratory_no_2
+		icon = GFX_focus_generic_nuclear_development
+		prerequisite = { focus = SOV_stalin_prizes }
+		x = 47
+		y = 5
+		cost = 5
+		ai_will_do = { factor = 10 }
+		available = { date > 1943.2.10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_laboratory_no_2 bonus = 0.5 uses = 3 ahead_reduction = 1 category = nuclear }
+			add_tech_bonus = { name = SOV_laboratory_no_2 bonus = 1.0 uses = 1 category = electronics }
+		}
+	}
+	focus = {
+		id = SOV_engineering_university
+		icon = GFX_focus_generic_university_3
+		prerequisite = { focus = SOV_stalin_prizes }
+		x = 49
+		y = 5
+		cost = 2
+		ai_will_do = { factor = 10 }
+		available = { date > 1940.1.1 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_breakthrough_points = { specialization = specialization_land value = 2 }
+			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
+			add_to_variable = { SOV_defense_industry_production_speed_bunker_factor = 0.1 tooltip = production_speed_bunker_factor_tt }
+			add_to_variable = { SOV_defense_industry_production_speed_coastal_bunker_factor = 0.1 tooltip = production_speed_coastal_bunker_factor_tt }
+			add_tech_bonus = { name = SOV_engineering_university bonus = 1.0 uses = 1 category = engineers_tech }
+		}
+	}
 
-	### The Great Patriotic War: its own tree, from June 1941 to Berlin and Manchuria
+	### The purge, one stage after the other
+
+	focus = {
+		id = SOV_kirov_affair
+		icon = GFX_goal_saga_SOV_behead_the_snake
+		x = 67
+		y = 0
+		cost = 2
+		ai_will_do = { factor = 50 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 75
+			unlock_decision_category_tooltip = SOV_paranoia_system
+			custom_effect_tooltip = SOV_kirov_affair_tt
+		}
+	}
+	focus = {
+		id = SOV_the_zinovyevite_terrorist_center
+		icon = GFX_goal_saga_SOV_the_zinovyevite_terrorist_center
+		prerequisite = { focus = SOV_kirov_affair }
+		x = 67
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { custom_trigger_tooltip = { tooltip = SOV_purge_ready_tt check_variable = { SOV_purge_stage = 0 } check_variable = { SOV_purge_progress > 49 } } date > 1936.7.31 }
+		bypass = { check_variable = { SOV_purge_stage > 0 } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+		completion_reward = {
+			if = {
+				limit = { check_variable = { SOV_purge_stage < 1 } }
+				SOV_purge_stage_1_effect = yes
+			}
+			add_political_power = 50
+			SOV_paranoia_medium_decrease_effect = yes
+		}
+	}
+	focus = {
+		id = SOV_the_anti_soviet_trotskyist_center
+		icon = GFX_goal_saga_SOV_the_anti_soviet_trotskyist_center
+		prerequisite = { focus = SOV_the_zinovyevite_terrorist_center }
+		x = 66
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { custom_trigger_tooltip = { tooltip = SOV_purge_ready_tt check_variable = { SOV_purge_stage = 1 } check_variable = { SOV_purge_progress > 49 } } date > 1937.1.22 }
+		bypass = { check_variable = { SOV_purge_stage > 1 } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+		completion_reward = {
+			if = {
+				limit = { check_variable = { SOV_purge_stage < 2 } }
+				SOV_purge_stage_2_effect = yes
+			}
+			add_political_power = 50
+			SOV_paranoia_medium_decrease_effect = yes
+		}
+	}
+	focus = {
+		id = SOV_stalin_constitution
+		icon = GFX_focus_SOV_stalin_constitution
+		prerequisite = { focus = SOV_the_zinovyevite_terrorist_center }
+		x = 68
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 5 }
+		available = { date > 1936.12.5 }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.1
+			add_political_power = 75
+		}
+	}
+	focus = {
+		id = SOV_the_military_conspiracy
+		icon = GFX_goal_saga_SOV_the_military_conspiracy
+		prerequisite = { focus = SOV_the_anti_soviet_trotskyist_center }
+		x = 66
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { custom_trigger_tooltip = { tooltip = SOV_purge_ready_tt check_variable = { SOV_purge_stage = 2 } check_variable = { SOV_purge_progress > 49 } } date > 1937.6.10 }
+		bypass = { check_variable = { SOV_purge_stage > 2 } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+		completion_reward = {
+			if = {
+				limit = { check_variable = { SOV_purge_stage < 3 } }
+				SOV_purge_stage_3_effect = yes
+			}
+			add_political_power = 50
+			SOV_paranoia_medium_decrease_effect = yes
+		}
+	}
+	focus = {
+		id = SOV_sign_every_list
+		icon = GFX_focus_generic_court
+		prerequisite = { focus = SOV_the_military_conspiracy }
+		mutually_exclusive = { focus = SOV_protect_the_staff }
+		x = 64
+		y = 4
+		cost = 4
+		ai_will_do = { factor = 2 }
+		available = { SOV_purge_is_running = yes }
+		bypass = { has_country_flag = SOV_purge_ended_flag }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 200
+			SOV_paranoia_high_decrease_effect = yes
+			SOV_party_medium = yes
+			army_experience = -25
+		}
+	}
+	focus = {
+		id = SOV_protect_the_staff
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = { focus = SOV_the_military_conspiracy }
+		mutually_exclusive = { focus = SOV_sign_every_list }
+		x = 66
+		y = 4
+		cost = 4
+		ai_will_do = { factor = 5 }
+		available = { SOV_purge_is_running = yes }
+		bypass = { has_country_flag = SOV_purge_ended_flag }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			SOV_paranoia_medium_increase_effect = yes
+			SOV_army_medium = yes
+			SOV_recover_planning = yes
+		}
+	}
+	focus = {
+		id = SOV_order_447
+		icon = GFX_focus_SOV_great_purge
+		prerequisite = { focus = SOV_the_military_conspiracy }
+		x = 68
+		y = 4
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { custom_trigger_tooltip = { tooltip = SOV_purge_ready_tt check_variable = { SOV_purge_stage = 3 } check_variable = { SOV_purge_progress > 49 } } date > 1937.7.29 }
+		bypass = { check_variable = { SOV_purge_stage > 3 } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+		completion_reward = {
+			if = {
+				limit = { check_variable = { SOV_purge_stage < 4 } }
+				SOV_purge_stage_4_effect = yes
+			}
+			add_political_power = 50
+			SOV_paranoia_medium_decrease_effect = yes
+		}
+	}
+	focus = {
+		id = SOV_the_bloc_of_rights_and_trotskyites
+		icon = GFX_goal_saga_SOV_the_bloc_of_rights_and_trotskyites
+		prerequisite = { focus = SOV_order_447 }
+		x = 68
+		y = 5
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { custom_trigger_tooltip = { tooltip = SOV_purge_ready_tt check_variable = { SOV_purge_stage = 4 } check_variable = { SOV_purge_progress > 49 } } date > 1938.3.1 }
+		bypass = { check_variable = { SOV_purge_stage > 4 } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+		completion_reward = {
+			if = {
+				limit = { check_variable = { SOV_purge_stage < 5 } }
+				SOV_purge_stage_5_effect = yes
+			}
+			add_political_power = 50
+			SOV_paranoia_medium_decrease_effect = yes
+		}
+	}
+	focus = {
+		id = SOV_beria_takes_over
+		icon = GFX_focus_SOV_the_last_purge
+		prerequisite = { focus = SOV_the_bloc_of_rights_and_trotskyites }
+		x = 68
+		y = 6
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { custom_trigger_tooltip = { tooltip = SOV_purge_ready_tt check_variable = { SOV_purge_stage = 5 } check_variable = { SOV_purge_progress > 49 } } date > 1938.11.1 }
+		bypass = { check_variable = { SOV_purge_stage > 5 } }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA }
+		completion_reward = {
+			if = {
+				limit = { check_variable = { SOV_purge_stage < 6 } }
+				SOV_purge_stage_6_effect = yes
+			}
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = SOV_return_of_the_officers
+		icon = GFX_focus_generic_soldier_salute
+		prerequisite = { focus = SOV_beria_takes_over }
+		x = 67
+		y = 7
+		cost = 4
+		ai_will_do = { factor = 50 }
+		available = { has_country_flag = SOV_purge_ended_flag }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			SOV_recover_org = yes
+			SOV_recover_org = yes
+			SOV_recover_planning = yes
+			SOV_army_small = yes
+		}
+	}
+	focus = {
+		id = SOV_officer_courses
+		icon = GFX_focus_generic_advisors
+		prerequisite = { focus = SOV_beria_takes_over }
+		x = 69
+		y = 7
+		cost = 4
+		ai_will_do = { factor = 50 }
+		available = { has_country_flag = SOV_purge_ended_flag }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			SOV_recover_org = yes
+			SOV_recover_regain = yes
+			SOV_recover_defence = yes
+		}
+	}
+
+	### The Red Army
+
+	focus = {
+		id = SOV_strengthen_the_mobilization_plan
+		icon = GFX_goal_saga_SOV_strengthen_the_mobilization_plan
+		x = 7
+		y = 8
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_conscription_factor = 0.25 tooltip = conscription_factor_tt }
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_mobilization_speed = 0.1 tooltip = mobilization_speed_tt }
+			add_to_variable = { SOV_the_red_army_conscription = 0.01 tooltip = conscription_tt }
+			add_to_variable = { SOV_the_red_army_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			SOV_command_setup = yes
+			unlock_decision_category_tooltip = SOV_command_category
+		}
+	}
+	focus = {
+		id = SOV_lessons_of_spain
+		icon = GFX_goal_saga_SOV_lessons_of_spain
+		prerequisite = { focus = SOV_strengthen_the_mobilization_plan }
+		x = 3
+		y = 9
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = {
+			date > 1937.3.1
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_army_org_factor = 0.1 tooltip = army_org_factor_tt }
+			army_experience = 50
+			add_tech_bonus = { name = SOV_lessons_of_spain bonus = 1.0 uses = 1 category = cat_anti_tank }
+			add_tech_bonus = { name = SOV_lessons_of_spain bonus = 1.0 uses = 1 category = armor }
+		}
+	}
+	focus = {
+		id = SOV_mechanized_corps
+		icon = GFX_goal_generic_army_motorized
+		prerequisite = { focus = SOV_strengthen_the_mobilization_plan }
+		x = 11
+		y = 9
+		cost = 5
+		ai_will_do = { factor = 1 }
+		available = { date > 1940.6.1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_mechanized_corps bonus = 2.0 uses = 1 ahead_reduction = 2 category = cat_mechanized_equipment }
+			add_equipment_bonus = { name = SOV_mechanized_corps bonus = { mechanized_equipment = { build_cost_ic = -0.2 instant = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_lessons_of_finland
+		icon = GFX_goal_saga_SOV_lessons_of_finland
+		prerequisite = { focus = SOV_lessons_of_spain }
+		x = 2
+		y = 10
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = {
+			date > 1940.3.15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_tech_bonus = {
+				name = SOV_lessons_of_khalkhin_gol
+				bonus = 1.0
+				uses = 2
+				category = motorized_equipment
+				category = support_tech
+			}
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+			add_to_variable = { SOV_the_red_army_winter_attrition_factor = -0.15 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { SOV_the_red_army_dig_in_speed_factor = 0.15 tooltip = dig_in_speed_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			SOV_recover_defence = yes
+			SOV_recover_attack = yes
+		}
+	}
+	focus = {
+		id = SOV_deep_operations
+		icon = GFX_focus_generic_advanced_military_studies
+		prerequisite = { focus = SOV_lessons_of_spain }
+		x = 4
+		y = 10
+		cost = 5
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = SOV_deep_operations cost_reduction = 0.5 uses = 2 category = land_doctrine }
+		}
+	}
+	focus = {
+		id = SOV_anti_tank_regiments
+		icon = GFX_focus_generic_anti_tank_guns
+		prerequisite = { focus = SOV_mechanized_corps }
+		x = 9
+		y = 10
+		cost = 4
+		ai_will_do = { factor = 1 }
+		available = { has_war = yes date > 1941.7.1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_anti_tank_regiments bonus = 1.5 uses = 2 category = cat_anti_tank }
+			add_equipment_bonus = { name = SOV_anti_tank_regiments bonus = { anti_tank_equipment = { build_cost_ic = -0.2 instant = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_assault_guns
+		icon = GFX_focus_generic_self_propelled_gun
+		prerequisite = { focus = SOV_mechanized_corps }
+		x = 11
+		y = 10
+		cost = 4
+		ai_will_do = { factor = 1 }
+		available = { has_war = yes date > 1942.2.1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_bonus = { name = SOV_assault_guns bonus = { medium_tank_artillery_chassis = { build_cost_ic = -0.2 instant = yes } medium_tank_destroyer_chassis = { build_cost_ic = -0.2 instant = yes } heavy_tank_artillery_chassis = { build_cost_ic = -0.2 instant = yes } heavy_tank_destroyer_chassis = { build_cost_ic = -0.2 instant = yes } } }
+			add_tech_bonus = { name = SOV_assault_guns bonus = 1.0 uses = 1 category = cat_heavy_armor }
+		}
+	}
+	focus = {
+		id = SOV_cossacks
+		icon = GFX_focus_SOV_restore_cossack_units
+		prerequisite = { focus = SOV_mechanized_corps }
+		x = 13
+		y = 10
+		cost = 4
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_cavalry_attack_factor = 0.15 tooltip = cavalry_attack_factor_tt }
+			add_manpower = 100000
+		}
+	}
+	focus = {
+		id = SOV_one_man_command
+		icon = GFX_goal_saga_SOV_one_man_command
+		prerequisite = { focus = SOV_lessons_of_finland focus = SOV_deep_operations }
+		mutually_exclusive = { focus = SOV_the_commissar_signs_too }
+		x = 2
+		y = 11
+		cost = 3
+		ai_will_do = { factor = 2 }
+		available = {
+			date > 1940.8.1
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SOV_politicized_military }
+				swap_ideas = { remove_idea = SOV_politicized_military add_idea = SOV_politicized_military_swap }
+			}
+			SOV_army_medium = yes
+		}
+	}
+	focus = {
+		id = SOV_the_commissar_signs_too
+		icon = GFX_goal_saga_SOV_the_commissar_signs_too
+		prerequisite = { focus = SOV_lessons_of_finland focus = SOV_deep_operations }
+		mutually_exclusive = { focus = SOV_one_man_command }
+		x = 4
+		y = 11
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = {
+			date > 1940.8.1
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			if = {
+				limit = { has_idea = SOV_politicized_military }
+				swap_ideas = { remove_idea = SOV_politicized_military add_idea = SOV_politicized_military_keep }
+			}
+			SOV_party_medium = yes
+		}
+	}
+	focus = {
+		id = SOV_tank_armies
+		icon = GFX_goal_saga_SOV_invincible_and_legendary
+		prerequisite = { focus = SOV_anti_tank_regiments focus = SOV_assault_guns }
+		x = 10
+		y = 11
+		cost = 3
+		ai_will_do = { factor = 50 }
+		available = { has_war = yes date > 1942.5.25 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
+			add_to_variable = { SOV_the_red_army_army_armor_speed_factor = 0.05 tooltip = army_armor_speed_factor_tt }
+			add_to_variable = { SOV_the_red_army_supply_consumption_factor = -0.05 tooltip = supply_consumption_factor_tt }
+			add_command_power = 50
+			SOV_army_small = yes
+		}
+	}
+	focus = {
+		id = SOV_military_reorganization
+		icon = GFX_goal_saga_SOV_military_reorganization
+		prerequisite = { focus = SOV_one_man_command focus = SOV_the_commissar_signs_too }
+		x = 3
+		y = 12
+		cost = 3
+		ai_will_do = { factor = 50 }
+		available = {
+			has_war = yes
+			date > 1942.2.15
+		}
+		select_effect = {
+			add_ideas = SOV_military_reorganization_ns
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+			custom_effect_tooltip = SOV_focus_select_effect_tt
+			effect_tooltip = { add_ideas = SOV_military_reorganization_ns }
+			custom_effect_tooltip = SOV_focus_complete_effect_tt
+			custom_effect_tooltip = SOV_modify_barb_debuff_ns_intro
+			add_to_variable = {
+				SOV_barb_debuff_air_superiority_efficiency = 0.075
+				tooltip = air_superiority_efficiency_tt
+			}
+			add_to_variable = {
+				SOV_barb_debuff_army_bonus_air_superiority_factor = 0.025
+				tooltip = army_bonus_air_superiority_factor_tt
+			}
+			add_to_variable = { SOV_barb_debuff_air_intercept_efficiency = 0.075 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = {
+				SOV_barb_debuff_enemy_army_bonus_air_superiority_factor = -0.075
+				tooltip = enemy_army_bonus_air_superiority_factor_tt
+			}
+			add_to_variable = { SOV_barb_debuff_army_org_factor = 0.1 tooltip = army_org_factor_tt }
+			add_to_variable = { SOV_barb_debuff_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
+			add_to_variable = { SOV_barb_debuff_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			hidden_effect = { remove_ideas = SOV_military_reorganization_ns }
+			army_experience = 200
+			add_command_power = 50
+			custom_effect_tooltip = SOV_saga_order_227_date_tt
+			SOV_recover_everything = yes
+		}
+	}
+	focus = {
+		id = SOV_assault_engineers
+		icon = GFX_focus_generic_urban_training
+		prerequisite = { focus = SOV_tank_armies }
+		x = 9
+		y = 12
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { has_war = yes date > 1942.8.1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_assault_engineers bonus = 1.5 uses = 2 ahead_reduction = 2 category = engineers_tech }
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_special_forces_cap = 0.1 tooltip = special_forces_cap_tt }
+		}
+	}
+	focus = {
+		id = SOV_artillery_divisions
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = SOV_tank_armies }
+		x = 11
+		y = 12
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { has_war = yes date > 1942.7.1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_artillery_divisions bonus = 1.5 uses = 2 ahead_reduction = 1 category = artillery }
+			add_equipment_bonus = { name = SOV_artillery_divisions bonus = { artillery_equipment = { build_cost_ic = -0.1 instant = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_penal_battalions
+		icon = GFX_goal_saga_SOV_penal_battalions
+		prerequisite = { focus = SOV_military_reorganization }
+		mutually_exclusive = { focus = SOV_soviet_guards }
+		x = 2
+		y = 13
+		cost = 3
+		ai_will_do = { factor = 50 }
+		available = {
+			has_war = yes
+			date > 1942.7.1
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			custom_effect_tooltip = SOV_saga_penal_tt
+			unlock_decision_tooltip = SOV_raise_penal_units
+			hidden_effect = {
+				set_technology = { penal_infantry = 1 popup = no }
+				division_template = {
+					name = "Shtrafnaya Chast"
+					division_names_group = SOV_PEN_01
+					is_locked = yes
+					regiments = {
+						penal_battalion = { x = 0 y = 0 }
+						penal_battalion = { x = 0 y = 1 }
+						penal_battalion = { x = 0 y = 2 }
+						penal_battalion = { x = 0 y = 3 }
+						penal_battalion = { x = 1 y = 0 }
+						penal_battalion = { x = 1 y = 1 }
+						penal_battalion = { x = 1 y = 2 }
+						penal_battalion = { x = 1 y = 3 }
+						penal_battalion = { x = 2 y = 0 }
+						penal_battalion = { x = 2 y = 1 }
+						penal_battalion = { x = 2 y = 2 }
+						penal_battalion = { x = 2 y = 3 }
+						artillery_brigade = { x = 3 y = 0 }
+						artillery_brigade = { x = 3 y = 1 }
+						anti_tank_brigade = { x = 3 y = 2 }
+					}
+					support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } }
+				}
+				SOV_spawn_penal_divisions_effect = yes
+			}
+			SOV_party_medium = yes
+		}
+	}
+	focus = {
+		id = SOV_soviet_guards
+		icon = GFX_goal_saga_SOV_soviet_guards
+		prerequisite = { focus = SOV_military_reorganization }
+		mutually_exclusive = { focus = SOV_penal_battalions }
+		x = 4
+		y = 13
+		cost = 3
+		ai_will_do = { factor = 70 }
+		available = {
+			has_war = yes
+			date > 1942.7.1
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_army_infantry_attack_factor = 0.05 tooltip = army_infantry_attack_factor_tt }
+			add_to_variable = { SOV_the_red_army_experience_loss_factor = -0.1 tooltip = experience_loss_factor_tt }
+			army_experience = 50
+			SOV_army_medium = yes
+		}
+	}
+	focus = {
+		id = SOV_maskirovka
+		icon = GFX_focus_generic_infiltration
+		prerequisite = { focus = SOV_assault_engineers focus = SOV_artillery_divisions }
+		x = 10
+		y = 13
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { has_war = yes date > 1942.7.1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_planning_speed = 0.15 tooltip = planning_speed_tt }
+		}
+	}
+	focus = {
+		id = SOV_rehabilitated_military
+		icon = GFX_goal_saga_SOV_rehabilitated_military
+		prerequisite = { focus = SOV_penal_battalions focus = SOV_soviet_guards }
+		x = 2
+		y = 14
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = {
+			date > 1942.6.1
+			custom_trigger_tooltip = { tooltip = SOV_not_during_the_purge_tt NOT = { SOV_purge_is_running = yes } }
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_land_reinforce_rate = 0.02 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { SOV_the_red_army_army_morale_factor = 0.1 tooltip = army_morale_factor_tt }
+			SOV_army_small = yes
+		}
+	}
+	focus = {
+		id = SOV_suvorov_schools
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = SOV_penal_battalions focus = SOV_soviet_guards }
+		x = 4
+		y = 14
+		cost = 3
+		ai_will_do = { factor = 10 }
+		available = { date > 1943.1.6 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_experience_gain_army_factor = 0.1 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { SOV_the_red_army_experience_loss_factor = -0.1 tooltip = experience_loss_factor_tt }
+			army_experience = 50
+			SOV_army_small = yes
+		}
+	}
+
+	### The arms industry
+
+	focus = {
+		id = SOV_pc_of_mechanical_engineering
+		icon = GFX_goal_saga_SOV_pc_of_mechanical_engineering
+		x = 19
+		y = 8
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = {
+			OR = { date > 1938.2.1 GER = { has_completed_focus = GER_anschluss } }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier }
+			add_research_slot = 1
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
+			add_to_variable = {
+				SOV_defense_industry_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_tech_bonus = { name = SOV_pc_of_mechanical_engineering bonus = 1 uses = 2 category = motorized_equipment category = infantry_weapons }
+			219 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = SOV_modify_fyp_ns_intro
+			add_to_variable = { SOV_fyp_production_speed_arms_factory_factor = 0.1 tooltip = production_speed_arms_factory_factor_tt }
+		}
+	}
+	focus = {
+		id = SOV_superior_war_machines
+		icon = GFX_goal_saga_SOV_superior_war_machines
+		prerequisite = { focus = SOV_pc_of_mechanical_engineering }
+		x = 17
+		y = 9
+		cost = 3
+		ai_will_do = { factor = 2 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
+			add_to_variable = {
+				SOV_defense_industry_tank_manufacturer_cost_factor = -0.25
+				tooltip = tank_manufacturer_cost_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_equipment_bonus = {
+				name = SOV_defense_industry_tank_bonus
+				bonus = {
+					light_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+					medium_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+					heavy_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				}
+			}
+			221 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_superior_war_machines bonus = 1.5 uses = 2 category = armor }
+			add_tech_bonus = {
+				name = SOV_superior_war_machines
+				bonus = 1.5
+				uses = 2
+				technology = shit_guns technology = medium_guns2
+				technology = medium_guns3
+				technology = heavy_guns2
+				technology = heavy_guns3
+			}
+		}
+	}
+	focus = {
+		id = SOV_soviet_artillery
+		icon = GFX_goal_saga_SOV_soviet_artillery
+		prerequisite = { focus = SOV_pc_of_mechanical_engineering }
+		x = 19
+		y = 9
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
+			add_to_variable = {
+				SOV_defense_industry_army_artillery_defence_factor = 0.05
+				tooltip = army_artillery_defence_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_equipment_bonus = {
+				name = SOV_soviet_artillery_ns
+				bonus = {
+					artillery_equipment = { build_cost_ic = -0.05 instant = yes }
+					anti_air_equipment = { build_cost_ic = -0.05 instant = yes }
+				}
+			}
+			572 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_soviet_artillery bonus = 0.75 uses = 2 category = artillery }
+		}
+	}
+	focus = {
+		id = SOV_the_means_to_wage_war
+		icon = GFX_goal_saga_SOV_the_means_to_wage_war
+		prerequisite = { focus = SOV_pc_of_mechanical_engineering }
+		x = 21
+		y = 9
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
+			add_to_variable = {
+				SOV_defense_industry_materiel_manufacturer_cost_factor = -0.25
+				tooltip = materiel_manufacturer_cost_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_equipment_bonus = {
+				name = SOV_defense_industry_infantry_bonus
+				bonus = {
+					infantry_equipment = { build_cost_ic = -0.05 instant = yes }
+					support_equipment = { build_cost_ic = -0.05 instant = yes }
+					motorized_equipment = { build_cost_ic = -0.05 instant = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_the_means_to_wage_war bonus = 0.75 uses = 2 category = infantry_weapons }
+			add_tech_bonus = { name = SOV_the_means_to_wage_war bonus = 0.75 uses = 2 category = support_tech }
+		}
+	}
+	focus = {
+		id = SOV_t34
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = SOV_superior_war_machines }
+		x = 17
+		y = 10
+		cost = 5
+		ai_will_do = { factor = 10 }
+		available = { date > 1939.12.1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_t34 bonus = 1.5 uses = 2 ahead_reduction = 1 technology = basic_medium_tank_chassis technology = improved_medium_tank_chassis technology = advanced_medium_tank_chassis }
+			add_equipment_bonus = { name = SOV_t34 bonus = { medium_tank_chassis = { build_cost_ic = -0.1 instant = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_katyusha
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = { focus = SOV_soviet_artillery }
+		x = 19
+		y = 10
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { date > 1941.6.1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_katyusha bonus = 1.5 uses = 2 category = rocketry }
+			add_equipment_bonus = { name = SOV_katyusha bonus = { rocket_artillery_equipment = { build_cost_ic = -0.25 instant = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ppsh
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = SOV_the_means_to_wage_war }
+		x = 21
+		y = 10
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { date > 1940.12.1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_equipment_bonus = { name = SOV_ppsh bonus = { infantry_equipment = { build_cost_ic = -0.1 instant = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_development_of_tankograd
+		icon = GFX_goal_saga_SOV_development_of_tankograd
+		prerequisite = { focus = SOV_t34 focus = SOV_katyusha focus = SOV_ppsh }
+		x = 19
+		y = 11
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_breakthrough_points = { specialization = specialization_land value = 2 }
+			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
+			add_to_variable = {
+				SOV_defense_industry_land_equipment_upgrade_xp_cost = -0.1
+				tooltip = land_equipment_upgrade_xp_cost_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			398 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			573 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			572 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_merge_tank_and_materiel_plants
+		icon = GFX_goal_saga_SOV_merge_tank_and_materiel_plants
+		prerequisite = { focus = SOV_development_of_tankograd }
+		x = 18
+		y = 12
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = {
+			custom_trigger_tooltip = { tooltip = SOV_not_during_the_purge_tt NOT = { SOV_purge_is_running = yes } }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
+			add_to_variable = { SOV_defense_industry_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = 0.1 tooltip = production_factory_max_efficiency_factor_tt }
+			every_military_industrial_organization = {
+				limit = { has_mio_trait = SOV_mio_trait_merge_plant_no_174 }
+				unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_174
+				unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_112
+				unlock_mio_trait_tooltip = SOV_mio_trait_merge_ural_heavy_machine_building_plant
+			}
+			every_military_industrial_organization = {
+				limit = { has_mio_trait = SOV_mio_trait_merge_nkmz_plant }
+				unlock_mio_trait_tooltip = SOV_mio_trait_merge_nkmz_plant
+				unlock_mio_trait_tooltip = SOV_mio_trait_merge_magnitogorsk_metallurgical_plant
+			}
+			mio:SOV_grabin_design_bureau_organization = { unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_172 }
+			mio:SOV_tula_arms_plant_organization = { unlock_mio_trait_tooltip = SOV_mio_trait_merge_plant_no_622 }
+			mio:SOV_gaz_organization = { unlock_mio_trait_tooltip = SOV_mio_trait_merge_automobile_tool_plant }
+		}
+	}
+	focus = {
+		id = SOV_ammunition
+		icon = GFX_goal_generic_arms_artillery_grenades
+		prerequisite = { focus = SOV_development_of_tankograd }
+		x = 20
+		y = 12
+		cost = 3
+		ai_will_do = { factor = 10 }
+		available = { date > 1939.1.11 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			400 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			258 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			custom_effect_tooltip = SOV_modify_defense_industry_ns_intro
+			add_to_variable = { SOV_defense_industry_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+	}
+
+	### The air force
+
+	focus = {
+		id = SOV_expand_the_aircraft_industry
+		icon = GFX_goal_saga_SOV_expand_the_aircraft_industry
+		x = 27
+		y = 8
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			air_experience = 50
+			add_tech_bonus = { name = SOV_expand_the_aircraft_industry bonus = 1.0 uses = 1 category = plane_modules_tech }
+			custom_effect_tooltip = SOV_modify_airforce_ns_intro
+			add_to_variable = {
+				SOV_soviet_airforce_aircraft_manufacturer_cost_factor = -0.25
+				tooltip = aircraft_manufacturer_cost_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			252 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_building_construction = { type = air_base level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_the_flying_tank
+		icon = GFX_goal_saga_SOV_the_flying_tank
+		prerequisite = { focus = SOV_expand_the_aircraft_industry }
+		x = 25
+		y = 9
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_airforce_ns_intro
+			add_to_variable = { SOV_soviet_airforce_air_cas_present_factor = 0.1 tooltip = air_cas_present_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_tech_bonus = { name = SOV_the_flying_tank bonus = 1.0 uses = 1 category = plane_modules_tech }
+			239 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_fighters_first
+		icon = GFX_goal_saga_SOV_fighters_first
+		prerequisite = { focus = SOV_expand_the_aircraft_industry }
+		x = 27
+		y = 9
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_airforce_ns_intro
+			add_to_variable = { SOV_soviet_airforce_air_mission_efficiency = 0.05 tooltip = air_mission_efficiency_tt }
+			add_to_variable = { SOV_soviet_airforce_air_agility_factor = 0.05 tooltip = air_agility_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_tech_bonus = { name = SOV_fighters_first bonus = 1.0 uses = 2 category = plane_modules_tech }
+			251 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_polar_flights
+		icon = GFX_focus_generic_long_range_aircraft
+		prerequisite = { focus = SOV_expand_the_aircraft_industry }
+		x = 30
+		y = 9
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { date > 1937.6.17 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			air_experience = 100
+			add_tech_bonus = { name = SOV_polar_flights bonus = 1.5 uses = 2 category = plane_modules_tech }
+		}
+	}
+	focus = {
+		id = SOV_merge_aircraft_plants
+		icon = GFX_goal_saga_SOV_merge_aircraft_plants
+		prerequisite = { focus = SOV_the_flying_tank focus = SOV_fighters_first }
+		x = 26
+		y = 10
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = {
+			custom_trigger_tooltip = { tooltip = SOV_not_during_the_purge_tt NOT = { SOV_purge_is_running = yes } }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = SOV_merge_aircraft_plants_tt
+			custom_effect_tooltip = SOV_soviet_airforce_aircraft_production_focus_tt
+			hidden_effect = {
+				add_ideas = SOV_increased_aircraft_production_ns_bonus
+				remove_dynamic_modifier = { modifier = SOV_soviet_airforce_dynamic_modifier }
+				add_dynamic_modifier = { modifier = SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier }
+			}
+			SOV_recover_air = yes
+			SOV_recover_air = yes
+		}
+	}
+	focus = {
+		id = SOV_jet_institute
+		icon = GFX_focus_generic_jet_planes
+		prerequisite = { focus = SOV_polar_flights }
+		x = 30
+		y = 10
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { date > 1942.5.1 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_jet_institute bonus = 1.5 uses = 2 ahead_reduction = 2 category = jet_technology }
+		}
+	}
+	focus = {
+		id = SOV_raskovas_aviation_group
+		icon = GFX_goal_saga_SOV_raskovas_aviation_group
+		prerequisite = { focus = SOV_merge_aircraft_plants }
+		x = 25
+		y = 11
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available = {
+			has_war = yes
+			date > 1941.10.8
+		}
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_breakthrough_points = { specialization = specialization_air value = 2 }
+			custom_effect_tooltip = SOV_modify_airforce_ns_intro
+			add_to_variable = { SOV_soviet_airforce_air_accidents_factor = -0.4 tooltip = air_accidents_factor_tt }
+			add_to_variable = {
+				SOV_soviet_airforce_air_ace_generation_chance_factor = 0.25
+				tooltip = air_ace_generation_chance_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			set_rule = { can_generate_female_aces = yes }
+			custom_effect_tooltip = SOV_modify_airforce_ns_intro
+			add_to_variable = { SOV_soviet_airforce_air_night_penalty = -0.2 tooltip = air_night_penalty_tt }
+			add_to_variable = {
+				SOV_soviet_airforce_air_strategic_bomber_night_penalty = -0.1
+				tooltip = air_strategic_bomber_night_penalty_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+	}
+	focus = {
+		id = SOV_defend_the_cities
+		icon = GFX_focus_generic_air_defense
+		prerequisite = { focus = SOV_merge_aircraft_plants }
+		x = 27
+		y = 11
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			219 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+					add_building_construction = { type = radar_station level = 2 instant_build = yes }
+				}
+			}
+			195 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+					add_building_construction = { type = radar_station level = 2 instant_build = yes }
+				}
+			}
+			202 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+					add_building_construction = { type = radar_station level = 2 instant_build = yes }
+				}
+			}
+			217 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+					add_building_construction = { type = radar_station level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_defend_the_cities bonus = 1.0 uses = 1 category = radar_tech }
+		}
+	}
+	focus = {
+		id = SOV_air_armies
+		icon = GFX_focus_SOV_aviation_cult
+		prerequisite = { focus = SOV_raskovas_aviation_group focus = SOV_defend_the_cities }
+		x = 26
+		y = 12
+		cost = 3
+		ai_will_do = { factor = 50 }
+		available = { has_war = yes date > 1943.1.1 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_barb_debuff_ns_intro
+			add_to_variable = {
+				SOV_barb_debuff_air_superiority_efficiency = 0.15
+				tooltip = air_superiority_efficiency_tt
+			}
+			add_to_variable = {
+				SOV_barb_debuff_army_bonus_air_superiority_factor = 0.05
+				tooltip = army_bonus_air_superiority_factor_tt
+			}
+			add_to_variable = { SOV_barb_debuff_air_intercept_efficiency = 0.1 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = {
+				SOV_barb_debuff_enemy_army_bonus_air_superiority_factor = -0.175
+				tooltip = enemy_army_bonus_air_superiority_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = SOV_modify_airforce_ns_intro
+			add_to_variable = { SOV_soviet_airforce_air_night_penalty = -0.1 tooltip = air_night_penalty_tt }
+			add_to_variable = { SOV_soviet_airforce_air_mission_efficiency = 0.05 tooltip = air_mission_efficiency_tt }
+			add_to_variable = { SOV_soviet_airforce_air_cas_present_factor = 0.05 tooltip = air_cas_present_factor_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			air_experience = 50
+		}
+	}
+
+	### The fleet
+
+	focus = {
+		id = SOV_the_big_fleet
+		icon = GFX_goal_saga_SOV_the_big_fleet
+		x = 35
+		y = 8
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			195 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_the_big_fleet bonus = 1.0 uses = 1 category = dd_tech category = cl_tech }
+		}
+	}
+	focus = {
+		id = SOV_submarines_of_the_shchuka_class
+		icon = GFX_goal_saga_SOV_submarines_of_the_shchuka_class
+		prerequisite = { focus = SOV_the_big_fleet }
+		x = 34
+		y = 9
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_special_forces_cap = 0.05 tooltip = special_forces_cap_tt }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			234 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_sailors_ashore bonus = 1.0 uses = 2 category = marine_tech }
+			add_ideas = SOV_submarine_yards_ns
+			408 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = { name = SOV_submarines_of_the_shchuka_class bonus = 1.0 uses = 2 category = ss_tech }
+		}
+	}
+	focus = {
+		id = SOV_northern_fleet
+		icon = GFX_focus_generic_north_atlantic_fleet
+		prerequisite = { focus = SOV_the_big_fleet }
+		x = 36
+		y = 9
+		cost = 3
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			213 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				}
+			}
+			213 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+					add_building_construction = { type = anti_air_building level = 3 instant_build = yes }
+				}
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 50 }
+		}
+	}
+	focus = {
+		id = SOV_molotovsk_yard
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = SOV_submarines_of_the_shchuka_class focus = SOV_northern_fleet }
+		x = 35
+		y = 10
+		cost = 4
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			214 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 5
+					add_building_construction = { type = dockyard level = 5 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = SOV_arctic_convoys
+		icon = GFX_focus_generic_escort_efficiency
+		prerequisite = { focus = SOV_molotovsk_yard }
+		x = 35
+		y = 11
+		cost = 4
+		ai_will_do = { factor = 10 }
+		available = { has_war_with = GER date > 1941.8.31 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = SOV_arctic_convoys bonus = 1.5 uses = 2 category = dd_tech }
+			add_equipment_bonus = { name = SOV_arctic_convoys bonus = { convoy = { build_cost_ic = -0.2 instant = yes } } }
+		}
+	}
+
+	### The war
 
 	focus = {
 		id = SOV_desperate_measures
 		icon = GFX_goal_saga_SOV_desperate_measures
-		x = 50
-		y = 0
+		x = 48
+		y = 8
 		cost = 3
 		ai_will_do = { factor = 50 }
 		available = {
@@ -2520,93 +3780,12 @@ focus_tree = {
 			custom_effect_tooltip = SOV_desperate_measures_decisions_unlocked_tt
 		}
 	}
-
-	focus = {
-		id = SOV_the_road_of_life
-		icon = GFX_goal_saga_SOV_the_road_of_life
-		prerequisite = { focus = SOV_desperate_measures }
-		x = 44
-		y = 1
-		cost = 3
-		ai_will_do = { factor = 50 }
-		available = {
-			date > 1941.11.15
-			has_war = yes
-			195 = {
-				is_controlled_by = ROOT
-				any_neighbor_state = { is_owned_by = ROOT NOT = { is_fully_controlled_by = ROOT } }
-			}
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_timed_idea = { idea = SOV_the_road_of_life_ns days = 730 }
-		}
-	}
-
-	focus = {
-		id = SOV_partisan_movement
-		icon = GFX_goal_saga_SOV_partisan_movement
-		prerequisite = { focus = SOV_desperate_measures }
-		x = 46
-		y = 1
-		cost = 3
-		ai_will_do = { factor = 30 }
-		available = {
-			has_war = yes
-		}
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		completion_reward = {
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_target_sabotage_factor = 0.15 tooltip = target_sabotage_factor_tt }
-			add_to_variable = { SOV_the_red_army_resistance_damage_to_garrison_on_our_occupied_states = 0.1 tooltip = resistance_damage_to_garrison_on_our_occupied_states_tt }
-			every_state = {
-				limit = {
-					is_core_of = ROOT
-					NOT = { is_controlled_by = ROOT }
-				}
-				add_resistance = 10
-			}
-		}
-	}
-
-	focus = {
-		id = SOV_peoples_militia
-		icon = GFX_focus_SOV_mobilization_plan
-		prerequisite = { focus = SOV_desperate_measures }
-		x = 48
-		y = 1
-		cost = 2
-		ai_will_do = { factor = 40 }
-		available = { has_war = yes  }
-		search_filters = { FOCUS_FILTER_MANPOWER }
-		completion_reward = {
-			add_manpower = 150000
-			army_experience = 10
-		}
-	}
-
-	focus = {
-		id = SOV_state_defense_committee
-		icon = GFX_focus_SOV_the_supreme_soviet
-		prerequisite = { focus = SOV_desperate_measures }
-		x = 50
-		y = 1
-		cost = 1
-		ai_will_do = { factor = 60 }
-		available = { has_war = yes  }
-		search_filters = { FOCUS_FILTER_POLITICAL }
-		completion_reward = {
-			add_political_power = 75
-			add_command_power = 25
-		}
-	}
-
 	focus = {
 		id = SOV_last_stand
 		icon = GFX_goal_saga_SOV_last_stand
 		prerequisite = { focus = SOV_desperate_measures }
-		x = 52
-		y = 1
+		x = 41
+		y = 9
 		cost = 0.2
 		ai_will_do = { factor = 1000 }
 		available = {
@@ -2669,14 +3848,45 @@ focus_tree = {
 			}
 		}
 	}
-
+	focus = {
+		id = SOV_brothers_and_sisters
+		icon = GFX_focus_generic_radio_communication
+		prerequisite = { focus = SOV_desperate_measures }
+		x = 44
+		y = 9
+		cost = 1
+		ai_will_do = { factor = 50 }
+		available = { has_war_with = GER date > 1941.7.2 }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_war_support = 0.05
+			add_stability = 0.05
+			add_manpower = 50000
+			add_manpower = 150000
+		}
+	}
+	focus = {
+		id = SOV_state_defense_committee
+		icon = GFX_focus_SOV_the_supreme_soviet
+		prerequisite = { focus = SOV_desperate_measures }
+		x = 49
+		y = 9
+		cost = 1
+		ai_will_do = { factor = 60 }
+		available = { has_war = yes  }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 150
+			add_command_power = 50
+		}
+	}
 	focus = {
 		id = SOV_land_lease
 		icon = GFX_goal_saga_SOV_land_lease
 		prerequisite = { focus = SOV_desperate_measures }
 		x = 54
-		y = 1
-		cost = 5
+		y = 9
+		cost = 4
 		ai_will_do = { factor = 50 }
 		available = {
 			NOT = { has_idea = SOV_desperate_measures_ns }
@@ -2692,46 +3902,61 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 2000 }
 		}
 	}
-
 	focus = {
-		id = SOV_leningrad_symphony
-		icon = GFX_focus_SOV_worker_cluture
-		prerequisite = { focus = SOV_the_road_of_life }
-		x = 44
-		y = 2
-		cost = 2
-		ai_will_do = { factor = 10 }
-		available = { has_war = yes date > 1942.8.9 195 = { is_controlled_by = ROOT } }
+		id = SOV_the_road_of_life
+		icon = GFX_goal_saga_SOV_the_road_of_life
+		prerequisite = { focus = SOV_brothers_and_sisters }
+		x = 43
+		y = 10
+		cost = 3
+		ai_will_do = { factor = 50 }
+		available = {
+			date > 1941.11.15
+			has_war = yes
+			195 = {
+				is_controlled_by = ROOT
+				any_neighbor_state = { is_owned_by = ROOT NOT = { is_fully_controlled_by = ROOT } }
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_timed_idea = { idea = SOV_the_road_of_life_ns days = 730 }
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = SOV_partisan_movement
+		icon = GFX_goal_saga_SOV_partisan_movement
+		prerequisite = { focus = SOV_brothers_and_sisters }
+		x = 45
+		y = 10
+		cost = 3
+		ai_will_do = { factor = 30 }
+		available = {
+			has_war = yes
+		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
-			add_war_support = 0.05
-			add_political_power = 50
-		}
-	}
-
-	focus = {
-		id = SOV_rail_war
-		icon = GFX_focus_SOV_organize_wreckers
-		prerequisite = { focus = SOV_partisan_movement }
-		x = 46
-		y = 2
-		cost = 3
-		ai_will_do = { factor = 10 }
-		available = { has_war = yes date > 1943.6.1 }
-		completion_reward = {
 			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_target_sabotage_factor = 0.1 tooltip = target_sabotage_factor_tt }
+			add_to_variable = { SOV_the_red_army_target_sabotage_factor = 0.15 tooltip = target_sabotage_factor_tt }
 			add_to_variable = { SOV_the_red_army_resistance_damage_to_garrison_on_our_occupied_states = 0.1 tooltip = resistance_damage_to_garrison_on_our_occupied_states_tt }
+			every_state = {
+				limit = {
+					is_core_of = ROOT
+					NOT = { is_controlled_by = ROOT }
+				}
+				add_resistance = 10
+			}
+			add_to_variable = { SOV_the_red_army_target_sabotage_factor = 0.1 tooltip = target_sabotage_factor_tt }
 		}
 	}
-
 	focus = {
 		id = SOV_defend_the_luga_line
 		icon = GFX_focus_SOV_reinforce_northern_naval_bases
 		prerequisite = { focus = SOV_state_defense_committee }
 		mutually_exclusive = { focus = SOV_battle_of_smolensk focus = SOV_hold_kyiv }
-		x = 48
-		y = 2
+		x = 47
+		y = 10
 		cost = 1
 		ai_will_do = { factor = 20 }
 		available = { has_war = yes  }
@@ -2779,14 +4004,13 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = SOV_battle_of_smolensk
 		icon = GFX_focus_SOV_defense_of_moscow
 		prerequisite = { focus = SOV_state_defense_committee }
 		mutually_exclusive = { focus = SOV_defend_the_luga_line focus = SOV_hold_kyiv }
-		x = 50
-		y = 2
+		x = 49
+		y = 10
 		cost = 1
 		ai_will_do = { factor = 50 }
 		available = { has_war = yes  }
@@ -2820,14 +4044,13 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = SOV_hold_kyiv
 		icon = GFX_focus_SOV_breadbasket_of_the_union
 		prerequisite = { focus = SOV_state_defense_committee }
 		mutually_exclusive = { focus = SOV_defend_the_luga_line focus = SOV_battle_of_smolensk }
-		x = 52
-		y = 2
+		x = 51
+		y = 10
 		cost = 1
 		ai_will_do = { factor = 30 }
 		available = { has_war = yes  }
@@ -2951,14 +4174,13 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = SOV_second_land_lease
 		icon = GFX_goal_saga_SOV_second_land_lease
 		prerequisite = { focus = SOV_land_lease }
 		x = 54
-		y = 2
-		cost = 5
+		y = 10
+		cost = 4
 		ai_will_do = { factor = 50 }
 		available = {
 			date > 1942.6.6
@@ -2971,16 +4193,16 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 1100 }
 			add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 2300 }
 			add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 5600 }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 500 }
 		}
 	}
-
 	focus = {
 		id = SOV_Siberian_troops
 		icon = GFX_goal_saga_SOV_Siberian_troops
 		prerequisite = { focus = SOV_defend_the_luga_line focus = SOV_battle_of_smolensk focus = SOV_hold_kyiv }
-		x = 50
-		y = 3
-		cost = 5
+		x = 49
+		y = 11
+		cost = 4
 		ai_will_do = { factor = 50 }
 		available = {
 			date > 1941.10.1
@@ -3038,29 +4260,30 @@ focus_tree = {
 			custom_effect_tooltip = SR_siberian_reinforcments_tt
 		}
 	}
-
 	focus = {
-		id = SOV_november_parade
-		icon = GFX_focus_SOV_stalin
-		prerequisite = { focus = SOV_defend_the_luga_line focus = SOV_battle_of_smolensk focus = SOV_hold_kyiv }
-		x = 52
-		y = 3
-		cost = 1
-		ai_will_do = { factor = 20 }
-		available = { has_war = yes date > 1941.11.6 219 = { is_controlled_by = ROOT } }
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		id = SOV_persian_corridor
+		icon = GFX_focus_generic_truck
+		prerequisite = { focus = SOV_second_land_lease }
+		x = 54
+		y = 11
+		cost = 4
+		ai_will_do = { factor = 50 }
+		available = { has_war = yes date > 1942.10.1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			add_war_support = 0.05
-			add_command_power = 25
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 150 }
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 5000 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 3000 }
+			add_resource = { type = aluminium amount = 30 state = 252 }
+			add_resource = { type = rubber amount = 30 state = 229 }
 		}
 	}
-
 	focus = {
 		id = SOV_winter_offensive
 		icon = GFX_goal_saga_SOV_winter_offensive
 		prerequisite = { focus = SOV_Siberian_troops }
-		x = 50
-		y = 4
+		x = 48
+		y = 12
 		cost = 0.2
 		ai_will_do = { factor = 500 }
 		available = {
@@ -3106,74 +4329,36 @@ focus_tree = {
 			}
 		}
 	}
-
-	focus = {
-		id = SOV_kharkiv_offensive
-		icon = GFX_goal_saga_SOV_cohesion_first
-		mutually_exclusive = { focus = SOV_strategic_defense }
-		prerequisite = { focus = SOV_winter_offensive }
-		x = 49
-		y = 5
-		cost = 2
-		ai_will_do = { factor = 5 }
-		available = { has_war_with = GER date > 1942.4.15 date < 1942.7.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_timed_idea = { idea = SOV_kharkiv_offensive_idea days = 45 }
-		}
-	}
-
-	focus = {
-		id = SOV_strategic_defense
-		icon = GFX_goal_saga_SOV_lessons_of_khalkhin_gol
-		mutually_exclusive = { focus = SOV_kharkiv_offensive }
-		prerequisite = { focus = SOV_winter_offensive }
-		x = 51
-		y = 5
-		cost = 2
-		ai_will_do = { factor = 50 }
-		available = { has_war_with = GER date > 1942.4.15 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_timed_idea = { idea = SOV_strategic_defense_idea days = 120 }
-		}
-	}
-
 	focus = {
 		id = SOV_battle_of_stalingrad
 		icon = GFX_focus_SOV_builder_of_the_red_army
-		prerequisite = { focus = SOV_kharkiv_offensive focus = SOV_strategic_defense }
+		prerequisite = { focus = SOV_Siberian_troops }
 		x = 50
-		y = 6
+		y = 12
 		cost = 2
 		ai_will_do = { factor = 80 }
-		available = { has_war = yes date > 1942.8.23 }
+		available = { has_war = yes date > 1942.7.17 }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_barb_debuff_ns_intro
 			add_to_variable = { SOV_barb_debuff_army_org_regain = 0.1 tooltip = army_org_regain_tt }
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_terrain_penalty_reduction = 0.1 tooltip = terrain_penalty_reduction_tt }
 			add_timed_idea = { idea = SOV_retake_the_land_idea days = 120 }
-			army_experience = 50
+			custom_effect_tooltip = SOV_pavlovs_house_tt
+			hidden_effect = { 217 = { add_dynamic_modifier = { modifier = SOV_front_defense scope = SOV days = 120 } } }
+			add_to_variable = { SOV_the_red_army_experience_loss_factor = -0.05 tooltip = experience_loss_factor_tt }
 		}
 	}
-
 	focus = {
 		id = SOV_uranus
 		icon = GFX_goal_saga_SOV_uranus
 		prerequisite = { focus = SOV_battle_of_stalingrad }
 		x = 50
-		y = 7
+		y = 13
 		cost = 2
 		ai_will_do = { factor = 500 }
 		available = {
 			has_war = yes
-			date > 1942.11.1
-			date < 1943.3.1
-		}
-		bypass = {
-			date > 1943.3.1
+			date > 1942.10.15
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
@@ -3182,97 +4367,30 @@ focus_tree = {
 				set_temp_variable = { tz_gdu_super_card = 36 }
 				tz_gdu_super_announce = yes
 			}
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_terrain_penalty_reduction = 0.1 tooltip = terrain_penalty_reduction_tt }
+			army_experience = 50
 		}
 	}
-
-	focus = {
-		id = SOV_little_saturn
-		icon = GFX_focus_SOV_restore_cossack_units
-		prerequisite = { focus = SOV_uranus }
-		mutually_exclusive = { focus = SOV_operation_iskra }
-		x = 49
-		y = 8
-		cost = 2
-		ai_will_do = { factor = 500 }
-		available = {
-			has_war = yes
-			date > 1942.12.15
-			date < 1943.4.1
-		}
-		bypass = {
-			date > 1943.4.1
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_timed_idea = { idea = SOV_operation_little_saturn days = 45 }
-		}
-	}
-
-	focus = {
-		id = SOV_operation_iskra
-		icon = GFX_focus_SOV_the_road_of_life
-		prerequisite = { focus = SOV_uranus }
-		mutually_exclusive = { focus = SOV_little_saturn }
-		x = 51
-		y = 8
-		cost = 2
-		ai_will_do = { factor = 30 }
-		available = { has_war = yes date > 1943.1.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			custom_effect_tooltip = SOV_iskra_tt
-			hidden_effect = {
-				195 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 90 } }
-				208 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 90 } }
-				244 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 90 } }
-				263 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 90 } }
-				264 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 90 } }
-			}
-		}
-	}
-
 	focus = {
 		id = SOV_lessons_of_war
 		icon = GFX_goal_saga_SOV_lessons_of_war
-		prerequisite = { focus = SOV_little_saturn focus = SOV_operation_iskra }
+		prerequisite = { focus = SOV_uranus }
 		x = 50
-		y = 9
+		y = 14
 		cost = 3
 		ai_will_do = { factor = 50 }
 		available = {
 			has_war = yes
-			date > 1943.1.1
+			date > 1942.12.1
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			custom_effect_tooltip = SOV_modify_barb_debuff_ns_intro
-			add_to_variable = {
-				SOV_barb_debuff_air_superiority_efficiency = 0.15
-				tooltip = air_superiority_efficiency_tt
-			}
-			add_to_variable = {
-				SOV_barb_debuff_army_bonus_air_superiority_factor = 0.05
-				tooltip = army_bonus_air_superiority_factor_tt
-			}
-			add_to_variable = { SOV_barb_debuff_air_intercept_efficiency = 0.1 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = {
-				SOV_barb_debuff_enemy_army_bonus_air_superiority_factor = -0.175
-				tooltip = enemy_army_bonus_air_superiority_factor_tt
-			}
 			add_to_variable = { SOV_barb_debuff_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
-			custom_effect_tooltip = generic_skip_one_line_tt
-			custom_effect_tooltip = SOV_modify_airforce_ns_intro
-			add_to_variable = { SOV_soviet_airforce_air_night_penalty = -0.1 tooltip = air_night_penalty_tt }
-			add_to_variable = { SOV_soviet_airforce_air_mission_efficiency = 0.05 tooltip = air_mission_efficiency_tt }
-			add_to_variable = { SOV_soviet_airforce_air_cas_present_factor = 0.05 tooltip = air_cas_present_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
 			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
-			add_to_variable = {
-				SOV_the_red_army_experience_gain_army_factor = 0.1
-				tooltip = experience_gain_army_factor_tt
-			}
-			add_to_variable = { SOV_the_red_army_experience_loss_factor = -0.1 tooltip = experience_loss_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
 			add_to_variable = { SOV_the_red_army_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
@@ -3299,239 +4417,23 @@ focus_tree = {
 					remove_unit_leader_trait = trait_SOV_cowed_by_stalin_navy
 				}
 			}
+			add_to_variable = { SOV_the_red_army_max_command_power_mult = 0.1 tooltip = max_command_power_mult_tt }
 		}
 	}
-
-	focus = {
-		id = SOV_kursk_salient
-		icon = GFX_goal_saga_SOV_kursk_salient
-		prerequisite = { focus = SOV_lessons_of_war }
-		x = 50
-		y = 10
-		cost = 5
-		ai_will_do = { factor = 50 }
-		available = {
-			has_war = yes
-			date > 1943.6.1
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_timed_idea = { idea = SOV_kursk_salient_ns days = 60 }
-			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
-			add_to_variable = { SOV_the_red_army_army_armor_attack_factor = 0.05 tooltip = army_armor_attack_factor_tt }
-			add_to_variable = { SOV_the_red_army_breakthrough_factor = 0.05 tooltip = breakthrough_factor_tt }
-			add_to_variable = { SOV_the_red_army_planning_speed = 0.05 tooltip = planning_speed_tt }
-		}
-	}
-
-	focus = {
-		id = SOV_race_to_the_dnipro
-		icon = GFX_focus_generic_combined_arms
-		prerequisite = { focus = SOV_kursk_salient }
-		mutually_exclusive = { focus = SOV_smolensk_offensive }
-		x = 49
-		y = 11
-		cost = 2
-		ai_will_do = { factor = 60 }
-		available = { has_war = yes date > 1943.8.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			custom_effect_tooltip = SOV_dnipro_tt
-			hidden_effect = {
-				193 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				196 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				197 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				202 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				203 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				220 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				221 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				225 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				226 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				227 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				228 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				245 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-			}
-		}
-	}
-
-	focus = {
-		id = SOV_smolensk_offensive
-		icon = GFX_focus_generic_army_attack
-		prerequisite = { focus = SOV_kursk_salient }
-		mutually_exclusive = { focus = SOV_race_to_the_dnipro }
-		x = 51
-		y = 11
-		cost = 2
-		ai_will_do = { factor = 30 }
-		available = { has_war = yes date > 1943.8.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			custom_effect_tooltip = SOV_smolensk_offensive_tt
-			hidden_effect = {
-				207 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				209 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				210 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				222 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				224 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				241 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				242 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				243 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-				246 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
-			}
-		}
-	}
-
-	focus = {
-		id = SOV_bagration
-		icon = GFX_goal_saga_SOV_bagration
-		prerequisite = { focus = SOV_race_to_the_dnipro focus = SOV_smolensk_offensive }
-		x = 50
-		y = 12
-		cost = 2
-		ai_will_do = { factor = 50 }
-		available = {
-			has_war = yes
-			date > 1944.6.1
-		}
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_timed_idea = { idea = SOV_operation_bagration days = 45 }
-		}
-	}
-
-	focus = {
-		id = SOV_lviv_sandomierz_offensive
-		icon = GFX_focus_generic_communist_attack_poland
-		prerequisite = { focus = SOV_bagration }
-		mutually_exclusive = { focus = SOV_iasi_chisinau_offensive }
-		x = 49
-		y = 13
-		cost = 2
-		ai_will_do = { factor = 50 }
-		available = { has_war = yes date > 1944.7.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			custom_effect_tooltip = SOV_lviv_tt
-			hidden_effect = {
-				88 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				89 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				90 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				91 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				92 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				93 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				199 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				200 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-			}
-		}
-	}
-
-	focus = {
-		id = SOV_iasi_chisinau_offensive
-		icon = GFX_focus_generic_attack_romania
-		prerequisite = { focus = SOV_bagration }
-		mutually_exclusive = { focus = SOV_lviv_sandomierz_offensive }
-		x = 51
-		y = 13
-		cost = 2
-		ai_will_do = { factor = 40 }
-		available = { has_war = yes date > 1944.7.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			custom_effect_tooltip = SOV_iasi_tt
-			hidden_effect = {
-				46 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				78 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				79 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				80 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				192 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				198 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				766 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				907 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-			}
-		}
-	}
-
-	focus = {
-		id = SOV_vistula_oder_offensive
-		icon = GFX_focus_SOV_found_the_warsaw_pact
-		prerequisite = { focus = SOV_lviv_sandomierz_offensive focus = SOV_iasi_chisinau_offensive }
-		x = 50
-		y = 14
-		cost = 2
-		ai_will_do = { factor = 50 }
-		available = { has_war = yes date > 1945.1.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_timed_idea = { idea = SOV_vistula_oder_idea days = 60 }
-		}
-	}
-
-	focus = {
-		id = SOV_zhukov_takes_command
-		icon = GFX_focus_SOV_the_glory_of_the_red_army_alternative
-		mutually_exclusive = { focus = SOV_konev_takes_command }
-		prerequisite = { focus = SOV_vistula_oder_offensive }
-		x = 49
-		y = 15
-		cost = 2
-		ai_will_do = { factor = 30 }
-		available = { has_war_with = GER date > 1945.2.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_timed_idea = { idea = SOV_first_belorussian_front_idea days = 90 }
-		}
-	}
-
-	focus = {
-		id = SOV_konev_takes_command
-		icon = GFX_goal_saga_SOV_little_saturn
-		mutually_exclusive = { focus = SOV_zhukov_takes_command }
-		prerequisite = { focus = SOV_vistula_oder_offensive }
-		x = 51
-		y = 15
-		cost = 2
-		ai_will_do = { factor = 20 }
-		available = { has_war_with = GER date > 1945.2.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			add_timed_idea = { idea = SOV_first_ukrainian_front_idea days = 90 }
-		}
-	}
-
 	focus = {
 		id = SOV_victory_parade
 		icon = GFX_focus_SOV_the_glory_of_the_red_army_communism
-		prerequisite = { focus = SOV_zhukov_takes_command focus = SOV_konev_takes_command }
+		prerequisite = { focus = SOV_lessons_of_war }
 		x = 50
-		y = 16
+		y = 15
 		cost = 2
 		ai_will_do = { factor = 10 }
 		available = { OR = { NOT = { country_exists = GER } GER = { has_capitulated = yes } } }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
 			add_political_power = 150
 			add_war_support = 0.1
 			army_experience = 100
-		}
-	}
-
-	focus = {
-		id = SOV_manchurian_operation
-		icon = GFX_focus_SOV_south_manchuria_railway
-		prerequisite = { focus = SOV_victory_parade }
-		x = 50
-		y = 17
-		cost = 2
-		ai_will_do = { factor = 30 }
-		available = { has_war_with = JAP date > 1945.8.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		completion_reward = {
-			custom_effect_tooltip = SOV_manchuria_tt
-			hidden_effect = {
-				328 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				715 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				716 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-				761 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
-			}
 		}
 	}
 }

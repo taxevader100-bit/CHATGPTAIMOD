@@ -1,0 +1,252 @@
+add_namespace = ger_steel
+add_namespace = ger_map
+
+# Every four months one office asks for steel (GER_next_conference). Giving it is free, even if there is none left.
+country_event = {
+	id = ger_steel.1
+	title = ger_steel.1.t
+	desc = ger_steel.1.d
+	picture = GFX_report_event_german_inspect_troops
+	is_triggered_only = yes
+	option = {
+		name = ger_steel.1.a
+		trigger = { check_variable = { GER_st_army < 3 } }
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = GER_steel_gift_army_tt
+		hidden_effect = { GER_army_level_up = yes }
+	}
+	option = {
+		name = ger_steel.wait
+		trigger = { NOT = { has_political_power < 35 } }
+		ai_chance = { base = 40 }
+		add_political_power = -35
+	}
+	option = {
+		name = ger_steel.1.c
+		trigger = { has_army_experience > 24 }
+		ai_chance = { base = 20 }
+		army_experience = -25
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = ger_steel.2
+	title = ger_steel.2.t
+	desc = ger_steel.2.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+	option = {
+		name = ger_steel.2.a
+		trigger = { check_variable = { GER_st_air < 3 } }
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = GER_steel_gift_air_tt
+		hidden_effect = { GER_air_level_up = yes }
+	}
+	option = {
+		name = ger_steel.wait
+		trigger = { NOT = { has_political_power < 35 } }
+		ai_chance = { base = 40 }
+		add_political_power = -35
+	}
+	option = {
+		name = ger_steel.2.c
+		trigger = { has_air_experience > 24 }
+		ai_chance = { base = 20 }
+		air_experience = -25
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = ger_steel.3
+	title = ger_steel.3.t
+	desc = ger_steel.3.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = ger_steel.3.a
+		trigger = { check_variable = { GER_st_navy < 3 } }
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = GER_steel_gift_navy_tt
+		hidden_effect = { GER_navy_level_up = yes }
+	}
+	option = {
+		name = ger_steel.wait
+		trigger = { NOT = { has_political_power < 35 } }
+		ai_chance = { base = 40 }
+		add_political_power = -35
+	}
+	option = {
+		name = ger_steel.3.c
+		trigger = { has_navy_experience > 24 }
+		ai_chance = { base = 20 }
+		navy_experience = -25
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = ger_steel.4
+	title = ger_steel.4.t
+	desc = ger_steel.4.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	option = {
+		name = ger_steel.4.a
+		trigger = { check_variable = { GER_st_rail < 3 } }
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = GER_steel_gift_rail_tt
+		hidden_effect = { GER_rail_level_up = yes }
+	}
+	option = {
+		name = ger_steel.wait
+		trigger = { NOT = { has_political_power < 35 } }
+		ai_chance = { base = 40 }
+		add_political_power = -35
+	}
+	option = {
+		name = ger_steel.4.c
+		trigger = { has_equipment = { train_equipment > 29 } }
+		ai_chance = { base = 20 }
+		add_equipment_to_stockpile = { type = train_equipment amount = -30 }
+		add_political_power = 15
+	}
+}
+
+country_event = {
+	id = ger_steel.5
+	title = ger_steel.5.t
+	desc = ger_steel.5.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = ger_steel.5.a
+		trigger = { check_variable = { GER_st_civ < 3 } }
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = GER_steel_gift_civ_tt
+		hidden_effect = { GER_civ_level_up = yes }
+	}
+	option = {
+		name = ger_steel.wait
+		trigger = { NOT = { has_political_power < 35 } }
+		ai_chance = { base = 40 }
+		add_political_power = -35
+	}
+	option = {
+		name = ger_steel.5.c
+		ai_chance = { base = 20 }
+		add_stability = -0.05
+		add_political_power = 15
+	}
+}
+
+# 1941 puts the preparations to the test
+country_event = {
+	id = ger_map.1
+	title = ger_map.1.t
+	desc = ger_map.1.d
+	picture = GFX_report_event_german_troops
+	is_triggered_only = yes
+	option = {
+		name = ger_map.1.a
+		trigger = { has_country_flag = GER_prep_maps }
+		ai_chance = { base = 10 }
+		add_command_power = 40
+	}
+	option = {
+		name = ger_map.1.b
+		trigger = { NOT = { has_country_flag = GER_prep_maps } }
+		ai_chance = { base = 5 }
+		add_timed_idea = { idea = GER_crisis_count days = 60 }
+	}
+	option = {
+		name = ger_map.1.c
+		trigger = { NOT = { has_country_flag = GER_prep_maps } NOT = { has_political_power < 75 } }
+		ai_chance = { base = 5 }
+		add_political_power = -75
+		add_timed_idea = { idea = GER_crisis_count days = 20 }
+	}
+}
+
+country_event = {
+	id = ger_map.2
+	title = ger_map.2.t
+	desc = ger_map.2.d
+	picture = GFX_report_event_tank_factory
+	is_triggered_only = yes
+	option = {
+		name = ger_map.2.a
+		trigger = { has_country_flag = GER_prep_workshops }
+		ai_chance = { base = 10 }
+		army_experience = 40
+	}
+	option = {
+		name = ger_map.2.b
+		trigger = { NOT = { has_country_flag = GER_prep_workshops } }
+		ai_chance = { base = 5 }
+		add_timed_idea = { idea = GER_crisis_tanks days = 75 }
+	}
+	option = {
+		name = ger_map.2.c
+		trigger = { NOT = { has_country_flag = GER_prep_workshops } NOT = { has_political_power < 75 } }
+		ai_chance = { base = 5 }
+		add_political_power = -75
+		add_timed_idea = { idea = GER_crisis_tanks days = 30 }
+	}
+}
+
+country_event = {
+	id = ger_map.3
+	title = ger_map.3.t
+	desc = ger_map.3.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	option = {
+		name = ger_map.3.a
+		trigger = { GER_mud_ready = yes }
+		ai_chance = { base = 10 }
+		army_experience = 25
+		add_timed_idea = { idea = GER_crisis_mud days = 20 }
+	}
+	option = {
+		name = ger_map.3.b
+		trigger = { NOT = { GER_mud_ready = yes } NOT = { GER_mud_hopeless = yes } }
+		ai_chance = { base = 10 }
+		add_timed_idea = { idea = GER_crisis_mud days = 45 }
+	}
+	option = {
+		name = ger_map.3.c
+		trigger = { GER_mud_hopeless = yes }
+		ai_chance = { base = 10 }
+		add_timed_idea = { idea = GER_crisis_deep_mud days = 60 }
+	}
+}
+
+country_event = {
+	id = ger_map.4
+	title = ger_map.4.t
+	desc = ger_map.4.d
+	picture = GFX_report_event_finnish_soldiers_snow
+	is_triggered_only = yes
+	option = {
+		name = ger_map.4.a
+		trigger = { has_country_flag = GER_prep_coats }
+		ai_chance = { base = 10 }
+		add_timed_idea = { idea = GER_crisis_frost days = 45 }
+	}
+	option = {
+		name = ger_map.4.b
+		trigger = { NOT = { has_country_flag = GER_prep_coats } }
+		ai_chance = { base = 5 }
+		add_timed_idea = { idea = GER_crisis_deep_frost days = 90 }
+	}
+	option = {
+		name = ger_map.4.c
+		trigger = { NOT = { has_country_flag = GER_prep_coats } NOT = { has_political_power < 75 } }
+		ai_chance = { base = 5 }
+		add_political_power = -75
+		add_stability = -0.05
+		add_timed_idea = { idea = GER_crisis_deep_frost days = 45 }
+	}
+}

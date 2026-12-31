@@ -1,0 +1,905 @@
+guiTypes = {
+	containerWindowType = {
+		name = "USA_roll_call_window"
+		position = { x = 0 y = 0 }
+		size = { width = 760 height = 640 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+		clipping = no
+		background = {
+			name = "Background"
+			spriteType = "GFX_USA_rc_bg"
+		}
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 20 y = 19 }
+			font = "hoi_24header"
+			text = "USA_rc_title"
+			maxWidth = 720
+			maxHeight = 28
+			fixedsize = yes
+			format = center
+		}
+		instantTextBoxType = {
+			name = "bill"
+			position = { x = 24 y = 56 }
+			font = "hoi_18mbs"
+			text = "[GetUSA_rc_bill]"
+			maxWidth = 712
+			maxHeight = 22
+			fixedsize = yes
+			format = center
+		}
+		instantTextBoxType = {
+			name = "law"
+			position = { x = 24 y = 78 }
+			font = "hoi_18mbs"
+			text = "[GetUSA_rc_law]"
+			maxWidth = 712
+			maxHeight = 22
+			fixedsize = yes
+			format = center
+		}
+		instantTextBoxType = {
+			name = "ayes"
+			position = { x = 20 y = 110 }
+			font = "hoi_18mbs"
+			text = "USA_rc_ayes"
+			maxWidth = 80
+			maxHeight = 22
+			fixedsize = yes
+			format = left
+		}
+		instantTextBoxType = {
+			name = "need"
+			position = { x = 650 y = 110 }
+			font = "hoi_18mbs"
+			text = "USA_rc_need"
+			maxWidth = 92
+			maxHeight = 22
+			fixedsize = yes
+			format = right
+		}
+		iconType = {
+			name = "p1_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 104 y = 108 }
+		}
+		iconType = {
+			name = "p1_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 104 y = 108 }
+		}
+		iconType = {
+			name = "p2_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 129 y = 108 }
+		}
+		iconType = {
+			name = "p2_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 129 y = 108 }
+		}
+		iconType = {
+			name = "p3_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 154 y = 108 }
+		}
+		iconType = {
+			name = "p3_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 154 y = 108 }
+		}
+		iconType = {
+			name = "p4_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 179 y = 108 }
+		}
+		iconType = {
+			name = "p4_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 179 y = 108 }
+		}
+		iconType = {
+			name = "p5_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 204 y = 108 }
+		}
+		iconType = {
+			name = "p5_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 204 y = 108 }
+		}
+		iconType = {
+			name = "p6_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 229 y = 108 }
+		}
+		iconType = {
+			name = "p6_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 229 y = 108 }
+		}
+		iconType = {
+			name = "p7_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 254 y = 108 }
+		}
+		iconType = {
+			name = "p7_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 254 y = 108 }
+		}
+		iconType = {
+			name = "p8_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 279 y = 108 }
+		}
+		iconType = {
+			name = "p8_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 279 y = 108 }
+		}
+		iconType = {
+			name = "p9_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 304 y = 108 }
+		}
+		iconType = {
+			name = "p9_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 304 y = 108 }
+		}
+		iconType = {
+			name = "p10_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 329 y = 108 }
+		}
+		iconType = {
+			name = "p10_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 329 y = 108 }
+		}
+		iconType = {
+			name = "p11_off"
+			spriteType = "GFX_saga_gold_off"
+			position = { x = 354 y = 108 }
+		}
+		iconType = {
+			name = "p11_on"
+			spriteType = "GFX_saga_gold_on"
+			position = { x = 354 y = 108 }
+		}
+		iconType = {
+			name = "p12_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 387 y = 108 }
+		}
+		iconType = {
+			name = "p12_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 387 y = 108 }
+		}
+		iconType = {
+			name = "p13_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 412 y = 108 }
+		}
+		iconType = {
+			name = "p13_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 412 y = 108 }
+		}
+		iconType = {
+			name = "p14_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 437 y = 108 }
+		}
+		iconType = {
+			name = "p14_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 437 y = 108 }
+		}
+		iconType = {
+			name = "p15_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 462 y = 108 }
+		}
+		iconType = {
+			name = "p15_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 462 y = 108 }
+		}
+		iconType = {
+			name = "p16_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 487 y = 108 }
+		}
+		iconType = {
+			name = "p16_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 487 y = 108 }
+		}
+		iconType = {
+			name = "p17_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 512 y = 108 }
+		}
+		iconType = {
+			name = "p17_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 512 y = 108 }
+		}
+		iconType = {
+			name = "p18_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 537 y = 108 }
+		}
+		iconType = {
+			name = "p18_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 537 y = 108 }
+		}
+		iconType = {
+			name = "p19_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 562 y = 108 }
+		}
+		iconType = {
+			name = "p19_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 562 y = 108 }
+		}
+		iconType = {
+			name = "p20_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 587 y = 108 }
+		}
+		iconType = {
+			name = "p20_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 587 y = 108 }
+		}
+		iconType = {
+			name = "p21_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 612 y = 108 }
+		}
+		iconType = {
+			name = "p21_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 612 y = 108 }
+		}
+		instantTextBoxType = {
+			name = "n1"
+			position = { x = 86 y = 157 }
+			font = "hoi_18mbs"
+			text = "USA_rc_bloc_1"
+			maxWidth = 206
+			maxHeight = 22
+			fixedsize = yes
+			format = left
+		}
+		instantTextBoxType = {
+			name = "w1"
+			position = { x = 86 y = 178 }
+			font = "hoi_16mbs"
+			text = "USA_rc_bloc_1_sub"
+			maxWidth = 206
+			maxHeight = 22
+			fixedsize = yes
+			format = left
+		}
+		iconType = {
+			name = "s1_0_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 300 y = 165 }
+		}
+		iconType = {
+			name = "s1_0_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 300 y = 165 }
+		}
+		iconType = {
+			name = "s1_1_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 326 y = 165 }
+		}
+		iconType = {
+			name = "s1_1_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 326 y = 165 }
+		}
+		iconType = {
+			name = "s1_2_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 352 y = 165 }
+		}
+		iconType = {
+			name = "s1_2_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 352 y = 165 }
+		}
+		iconType = {
+			name = "s1_3_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 378 y = 165 }
+		}
+		iconType = {
+			name = "s1_3_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 378 y = 165 }
+		}
+		instantTextBoxType = {
+			name = "v1"
+			position = { x = 408 y = 167 }
+			font = "hoi_18mbs"
+			text = "USA_rc_bloc_1_votes"
+			maxWidth = 66
+			maxHeight = 22
+			fixedsize = yes
+			format = right
+		}
+		iconType = {
+			name = "t1"
+			spriteType = "GFX_USA_rc_lobby"
+			position = { x = 484 y = 163 }
+			pdx_tooltip = "USA_rc_lobby_tt"
+		}
+		buttonType = {
+			name = "talk1"
+			spriteType = "GFX_USA_rc_button"
+			position = { x = 524 y = 160 }
+			clicksound = click_default
+			buttonText = "USA_rc_talk"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_talk_tt"
+		}
+		buttonType = {
+			name = "prom1"
+			spriteType = "GFX_USA_rc_button"
+			position = { x = 634 y = 160 }
+			clicksound = click_default
+			buttonText = "USA_rc_promise"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_promise_1_tt"
+		}
+		instantTextBoxType = {
+			name = "n2"
+			position = { x = 86 y = 219 }
+			font = "hoi_18mbs"
+			text = "USA_rc_bloc_2"
+			maxWidth = 206
+			maxHeight = 22
+			fixedsize = yes
+			format = left
+		}
+		instantTextBoxType = {
+			name = "w2"
+			position = { x = 86 y = 240 }
+			font = "hoi_16mbs"
+			text = "USA_rc_bloc_2_sub"
+			maxWidth = 206
+			maxHeight = 22
+			fixedsize = yes
+			format = left
+		}
+		iconType = {
+			name = "s2_0_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 300 y = 227 }
+		}
+		iconType = {
+			name = "s2_0_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 300 y = 227 }
+		}
+		iconType = {
+			name = "s2_1_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 326 y = 227 }
+		}
+		iconType = {
+			name = "s2_1_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 326 y = 227 }
+		}
+		iconType = {
+			name = "s2_2_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 352 y = 227 }
+		}
+		iconType = {
+			name = "s2_2_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 352 y = 227 }
+		}
+		iconType = {
+			name = "s2_3_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 378 y = 227 }
+		}
+		iconType = {
+			name = "s2_3_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 378 y = 227 }
+		}
+		instantTextBoxType = {
+			name = "v2"
+			position = { x = 408 y = 229 }
+			font = "hoi_18mbs"
+			text = "USA_rc_bloc_2_votes"
+			maxWidth = 66
+			maxHeight = 22
+			fixedsize = yes
+			format = right
+		}
+		iconType = {
+			name = "t2"
+			spriteType = "GFX_USA_rc_lobby"
+			position = { x = 484 y = 225 }
+			pdx_tooltip = "USA_rc_lobby_tt"
+		}
+		buttonType = {
+			name = "talk2"
+			spriteType = "GFX_USA_rc_button"
+			position = { x = 524 y = 222 }
+			clicksound = click_default
+			buttonText = "USA_rc_talk"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_talk_tt"
+		}
+		buttonType = {
+			name = "prom2"
+			spriteType = "GFX_USA_rc_button"
+			position = { x = 634 y = 222 }
+			clicksound = click_default
+			buttonText = "USA_rc_promise"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_promise_2_tt"
+		}
+		instantTextBoxType = {
+			name = "n3"
+			position = { x = 86 y = 281 }
+			font = "hoi_18mbs"
+			text = "USA_rc_bloc_3"
+			maxWidth = 206
+			maxHeight = 22
+			fixedsize = yes
+			format = left
+		}
+		instantTextBoxType = {
+			name = "w3"
+			position = { x = 86 y = 302 }
+			font = "hoi_16mbs"
+			text = "USA_rc_bloc_3_sub"
+			maxWidth = 206
+			maxHeight = 22
+			fixedsize = yes
+			format = left
+		}
+		iconType = {
+			name = "s3_0_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 300 y = 289 }
+		}
+		iconType = {
+			name = "s3_0_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 300 y = 289 }
+		}
+		iconType = {
+			name = "s3_1_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 326 y = 289 }
+		}
+		iconType = {
+			name = "s3_1_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 326 y = 289 }
+		}
+		iconType = {
+			name = "s3_2_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 352 y = 289 }
+		}
+		iconType = {
+			name = "s3_2_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 352 y = 289 }
+		}
+		iconType = {
+			name = "s3_3_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 378 y = 289 }
+		}
+		iconType = {
+			name = "s3_3_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 378 y = 289 }
+		}
+		instantTextBoxType = {
+			name = "v3"
+			position = { x = 408 y = 291 }
+			font = "hoi_18mbs"
+			text = "USA_rc_bloc_3_votes"
+			maxWidth = 66
+			maxHeight = 22
+			fixedsize = yes
+			format = right
+		}
+		iconType = {
+			name = "t3"
+			spriteType = "GFX_USA_rc_lobby"
+			position = { x = 484 y = 287 }
+			pdx_tooltip = "USA_rc_lobby_tt"
+		}
+		buttonType = {
+			name = "talk3"
+			spriteType = "GFX_USA_rc_button"
+			position = { x = 524 y = 284 }
+			clicksound = click_default
+			buttonText = "USA_rc_talk"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_talk_tt"
+		}
+		buttonType = {
+			name = "prom3"
+			spriteType = "GFX_USA_rc_button"
+			position = { x = 634 y = 284 }
+			clicksound = click_default
+			buttonText = "USA_rc_promise"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_promise_3_tt"
+		}
+		instantTextBoxType = {
+			name = "n4"
+			position = { x = 86 y = 343 }
+			font = "hoi_18mbs"
+			text = "USA_rc_bloc_4"
+			maxWidth = 206
+			maxHeight = 22
+			fixedsize = yes
+			format = left
+		}
+		instantTextBoxType = {
+			name = "w4"
+			position = { x = 86 y = 364 }
+			font = "hoi_16mbs"
+			text = "USA_rc_bloc_4_sub"
+			maxWidth = 206
+			maxHeight = 22
+			fixedsize = yes
+			format = left
+		}
+		iconType = {
+			name = "s4_0_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 300 y = 351 }
+		}
+		iconType = {
+			name = "s4_0_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 300 y = 351 }
+		}
+		iconType = {
+			name = "s4_1_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 326 y = 351 }
+		}
+		iconType = {
+			name = "s4_1_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 326 y = 351 }
+		}
+		iconType = {
+			name = "s4_2_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 352 y = 351 }
+		}
+		iconType = {
+			name = "s4_2_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 352 y = 351 }
+		}
+		iconType = {
+			name = "s4_3_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 378 y = 351 }
+		}
+		iconType = {
+			name = "s4_3_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 378 y = 351 }
+		}
+		instantTextBoxType = {
+			name = "v4"
+			position = { x = 408 y = 353 }
+			font = "hoi_18mbs"
+			text = "USA_rc_bloc_4_votes"
+			maxWidth = 66
+			maxHeight = 22
+			fixedsize = yes
+			format = right
+		}
+		iconType = {
+			name = "t4"
+			spriteType = "GFX_USA_rc_lobby"
+			position = { x = 484 y = 349 }
+			pdx_tooltip = "USA_rc_lobby_tt"
+		}
+		buttonType = {
+			name = "talk4"
+			spriteType = "GFX_USA_rc_button"
+			position = { x = 524 y = 346 }
+			clicksound = click_default
+			buttonText = "USA_rc_talk"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_talk_tt"
+		}
+		buttonType = {
+			name = "prom4"
+			spriteType = "GFX_USA_rc_button"
+			position = { x = 634 y = 346 }
+			clicksound = click_default
+			buttonText = "USA_rc_promise"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_promise_4_tt"
+		}
+		instantTextBoxType = {
+			name = "n5"
+			position = { x = 86 y = 405 }
+			font = "hoi_18mbs"
+			text = "USA_rc_bloc_5"
+			maxWidth = 206
+			maxHeight = 22
+			fixedsize = yes
+			format = left
+		}
+		instantTextBoxType = {
+			name = "w5"
+			position = { x = 86 y = 426 }
+			font = "hoi_16mbs"
+			text = "USA_rc_bloc_5_sub"
+			maxWidth = 206
+			maxHeight = 22
+			fixedsize = yes
+			format = left
+		}
+		iconType = {
+			name = "s5_0_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 300 y = 413 }
+		}
+		iconType = {
+			name = "s5_0_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 300 y = 413 }
+		}
+		iconType = {
+			name = "s5_1_off"
+			spriteType = "GFX_saga_blue_off"
+			position = { x = 326 y = 413 }
+		}
+		iconType = {
+			name = "s5_1_on"
+			spriteType = "GFX_saga_blue_on"
+			position = { x = 326 y = 413 }
+		}
+		instantTextBoxType = {
+			name = "v5"
+			position = { x = 408 y = 415 }
+			font = "hoi_18mbs"
+			text = "USA_rc_bloc_5_votes"
+			maxWidth = 66
+			maxHeight = 22
+			fixedsize = yes
+			format = right
+		}
+		iconType = {
+			name = "t5"
+			spriteType = "GFX_USA_rc_lobby"
+			position = { x = 484 y = 411 }
+			pdx_tooltip = "USA_rc_lobby_tt"
+		}
+		buttonType = {
+			name = "talk5"
+			spriteType = "GFX_USA_rc_button"
+			position = { x = 524 y = 408 }
+			clicksound = click_default
+			buttonText = "USA_rc_talk"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_talk_tt"
+		}
+		buttonType = {
+			name = "prom5"
+			spriteType = "GFX_USA_rc_button"
+			position = { x = 634 y = 408 }
+			clicksound = click_default
+			buttonText = "USA_rc_promise"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_promise_5_tt"
+		}
+		instantTextBoxType = {
+			name = "hours"
+			position = { x = 24 y = 470 }
+			font = "hoi_18mbs"
+			text = "USA_rc_hours_left"
+			maxWidth = 96
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+		}
+		iconType = {
+			name = "h0_off"
+			spriteType = "GFX_saga_gold_off"
+			position = { x = 124 y = 467 }
+		}
+		iconType = {
+			name = "h0_on"
+			spriteType = "GFX_saga_gold_on"
+			position = { x = 124 y = 467 }
+		}
+		iconType = {
+			name = "h1_off"
+			spriteType = "GFX_saga_gold_off"
+			position = { x = 150 y = 467 }
+		}
+		iconType = {
+			name = "h1_on"
+			spriteType = "GFX_saga_gold_on"
+			position = { x = 150 y = 467 }
+		}
+		iconType = {
+			name = "h2_off"
+			spriteType = "GFX_saga_gold_off"
+			position = { x = 176 y = 467 }
+		}
+		iconType = {
+			name = "h2_on"
+			spriteType = "GFX_saga_gold_on"
+			position = { x = 176 y = 467 }
+		}
+		iconType = {
+			name = "h3_off"
+			spriteType = "GFX_saga_gold_off"
+			position = { x = 202 y = 467 }
+		}
+		iconType = {
+			name = "h3_on"
+			spriteType = "GFX_saga_gold_on"
+			position = { x = 202 y = 467 }
+		}
+		iconType = {
+			name = "h4_off"
+			spriteType = "GFX_saga_gold_off"
+			position = { x = 228 y = 467 }
+		}
+		iconType = {
+			name = "h4_on"
+			spriteType = "GFX_saga_gold_on"
+			position = { x = 228 y = 467 }
+		}
+		instantTextBoxType = {
+			name = "left"
+			position = { x = 270 y = 470 }
+			font = "hoi_18mbs"
+			text = "[GetUSA_rc_left]"
+			maxWidth = 466
+			maxHeight = 20
+			fixedsize = yes
+			format = right
+		}
+		instantTextBoxType = {
+			name = "msg"
+			position = { x = 24 y = 510 }
+			font = "hoi_18mbs"
+			text = "[GetUSA_rc_msg]"
+			maxWidth = 712
+			maxHeight = 22
+			fixedsize = yes
+			format = center
+		}
+		instantTextBoxType = {
+			name = "lobby"
+			position = { x = 24 y = 534 }
+			font = "hoi_18mbs"
+			text = "[GetUSA_rc_lobby]"
+			maxWidth = 712
+			maxHeight = 22
+			fixedsize = yes
+			format = center
+		}
+		instantTextBoxType = {
+			name = "rule"
+			position = { x = 24 y = 558 }
+			font = "hoi_16mbs"
+			text = "[GetUSA_rc_rule]"
+			maxWidth = 712
+			maxHeight = 20
+			fixedsize = yes
+			format = center
+		}
+		buttonType = {
+			name = "amend"
+			spriteType = "GFX_button_148x34"
+			position = { x = 142 y = 592 }
+			clicksound = click_default
+			buttonText = "USA_rc_amend"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_amend_tt"
+		}
+		buttonType = {
+			name = "vote"
+			spriteType = "GFX_button_148x34"
+			position = { x = 306 y = 592 }
+			clicksound = click_default
+			buttonText = "USA_rc_vote"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_vote_tt"
+		}
+		buttonType = {
+			name = "leave"
+			spriteType = "GFX_button_148x34"
+			position = { x = 470 y = 592 }
+			clicksound = click_default
+			buttonText = "USA_rc_leave"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "USA_rc_leave_tt"
+		}
+	}
+	containerWindowType = {
+		name = "USA_neutrality_window"
+		orientation = lower_left
+		position = { x = 0 y = 0 }
+		size = { width = 640 height = 112 }
+		clipping = no
+		iconType = {
+			name = "USA_neutrality_bg"
+			spriteType = "GFX_USA_neutrality_panel"
+			position = { x = 0 y = 0 }
+			context_aware_tooltip = USA_neutrality_panel_tt
+		}
+		instantTextBoxType = {
+			name = "USA_neutrality_title"
+			position = { x = 18 y = 12 }
+			font = "hoi_24header"
+			text = "USA_neutrality_title"
+			format = left
+			maxWidth = 238
+			maxHeight = 30
+		}
+		iconType = {
+			name = "USA_neutrality_bill_1"
+			spriteType = "GFX_USA_bill_1_off"
+			position = { x = 276 y = 24 }
+			context_aware_tooltip = USA_neutrality_bill_1_tt
+		}
+		iconType = {
+			name = "USA_neutrality_bill_2"
+			spriteType = "GFX_USA_bill_2_off"
+			position = { x = 347 y = 24 }
+			context_aware_tooltip = USA_neutrality_bill_2_tt
+		}
+		iconType = {
+			name = "USA_neutrality_bill_3"
+			spriteType = "GFX_USA_bill_3_off"
+			position = { x = 418 y = 24 }
+			context_aware_tooltip = USA_neutrality_bill_3_tt
+		}
+		iconType = {
+			name = "USA_neutrality_bill_4"
+			spriteType = "GFX_USA_bill_4_off"
+			position = { x = 489 y = 24 }
+			context_aware_tooltip = USA_neutrality_bill_4_tt
+		}
+		iconType = {
+			name = "USA_neutrality_bill_5"
+			spriteType = "GFX_USA_bill_5_off"
+			position = { x = 560 y = 24 }
+			context_aware_tooltip = USA_neutrality_bill_5_tt
+		}
+	}
+}

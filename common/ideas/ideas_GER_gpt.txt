@@ -117,13 +117,13 @@ ideas = {
 		}
 
 		removal_cost = -1
-		picture = SWE_land_air_warfare
+		picture = GER_poster_economy0
 		
 		modifier = {
-			consumer_goods_expected_value = 0.15
-			production_speed_buildings_factor = -0.2
-			production_factory_max_efficiency_factor = -0.05
 			research_speed_factor = 0.05
+			industrial_capacity_factory = -0.05
+			consumer_goods_expected_value = 0.15
+			production_speed_arms_factory_factor = -0.1
 		}
 	}
 	GER_war_economy1 = {
@@ -137,13 +137,11 @@ ideas = {
 		}
 
 		removal_cost = -1
-		picture = SWE_land_air_warfare
+		picture = GER_poster_economy1
 		
 		modifier = {
-			consumer_goods_expected_value = 0.10
-			production_speed_buildings_factor = -0.1
-			production_factory_max_efficiency_factor = 0
 			research_speed_factor = 0.05
+			consumer_goods_expected_value = 0.1
 		}
 	}
 	GER_war_economy2 = {
@@ -157,13 +155,14 @@ ideas = {
 		}
 
 		removal_cost = -1
-		picture = SWE_land_air_warfare
+		picture = GER_poster_economy2
 		
 		modifier = {
-			consumer_goods_expected_value = 0.08
-			production_speed_buildings_factor = 0
-			production_factory_max_efficiency_factor = 0.05
 			research_speed_factor = 0.05
+			industrial_capacity_factory = 0.05
+			consumer_goods_expected_value = 0.05
+			production_speed_arms_factory_factor = 0.05
+			production_speed_synthetic_refinery_factor = 0.2
 		}
 	}
 	GER_war_economy3 = {
@@ -177,13 +176,13 @@ ideas = {
 		}
 
 		removal_cost = -1
-		picture = SWE_land_air_warfare
+		picture = GER_poster_economy3
 		
 		modifier = {
-			consumer_goods_expected_value = 0
-			production_speed_buildings_factor = 0.025
-			production_factory_max_efficiency_factor = 0.05
 			research_speed_factor = 0.05
+			industrial_capacity_factory = 0.05
+			production_speed_arms_factory_factor = 0.1
+			production_speed_synthetic_refinery_factor = 0.2
 		}
 	}
 	GER_war_economy4 = {
@@ -197,13 +196,13 @@ ideas = {
 		}
 
 		removal_cost = -1
-		picture = SWE_land_air_warfare
+		picture = GER_poster_economy4
 		
 		modifier = {
-			consumer_goods_expected_value = -0.02
-			production_speed_buildings_factor = 0.05
-			production_factory_max_efficiency_factor = 0.05
 			research_speed_factor = 0.05
+			industrial_capacity_factory = 0.05
+			production_speed_arms_factory_factor = 0.15
+			production_speed_synthetic_refinery_factor = 0.2
 		}
 	}
 	GER_war_economy5 = {
@@ -217,13 +216,13 @@ ideas = {
 		}
 
 		removal_cost = -1
-		picture = SWE_land_air_warfare
+		picture = GER_poster_economy5
 		
 		modifier = {
-			consumer_goods_expected_value = -0.03
-			production_speed_buildings_factor = 0.075
-			production_factory_max_efficiency_factor = 0.05
-			research_speed_factor = 0.075
+			research_speed_factor = 0.05
+			industrial_capacity_factory = 0.1
+			production_speed_arms_factory_factor = 0.15
+			production_speed_synthetic_refinery_factor = 0.2
 		}
 	}
 	GER_war_economy6 = {
@@ -240,10 +239,11 @@ ideas = {
 		picture = SWE_land_air_warfare
 		
 		modifier = {
-			consumer_goods_expected_value = -0.04
-			production_speed_buildings_factor = 0.1
-			production_factory_max_efficiency_factor = 0.1
-			research_speed_factor = 0.1
+			research_speed_factor = 0.05
+			industrial_capacity_factory = 0.1
+			consumer_goods_expected_value = -0.05
+			production_speed_arms_factory_factor = 0.2
+			production_speed_synthetic_refinery_factor = 0.2
 		}
 	}
 	
@@ -606,9 +606,9 @@ ideas = {
 		picture = generic_production_bonus
 
 		modifier = {
-			production_speed_industrial_complex_factor = 0.45
-			production_speed_infrastructure_factor = 0.1
-			production_speed_arms_factory_factor = -0.15
+			production_speed_industrial_complex_factor = 0.35
+			trade_opinion_factor = 0.25
+			production_speed_arms_factory_factor = -0.1
 		}
 	}
 	
@@ -730,7 +730,7 @@ ideas = {
 			picture = generic_production_bonus
 
 			modifier = {
-				production_factory_max_efficiency_factor = 0.025
+				production_factory_max_efficiency_factor = 0.05
 				production_speed_arms_factory_factor = 0.10
 		}	
 	}
@@ -849,6 +849,7 @@ ideas = {
 		
 	
 		sour_loser = {
+			picture = GER_poster_versailles
 			
 			allowed = {
 				always = no
@@ -893,6 +894,7 @@ ideas = {
 		}
 
 		triumphant_will = {
+			picture = GER_poster_parade
 			
 			allowed = {
 				always = no
@@ -975,11 +977,10 @@ ideas = {
 			picture = generic_exploit_mines
 
 			modifier = {
-				min_export = -0.3 
-				production_speed_arms_factory_factor = 0.15
-				production_speed_dockyard_factor = 0.1
-				production_speed_industrial_complex_factor = 0.1
-				production_speed_synthetic_refinery_factor = 0.30
+				min_export = -0.3
+				local_resources_factor = 0.1
+				production_lack_of_resource_penalty_factor = -0.25
+				production_speed_synthetic_refinery_factor = 0.1
 			}
 		}
 		GER_schacht_idea = {
@@ -998,10 +999,11 @@ ideas = {
 			picture = generic_exploit_mines
 
 			modifier = {
-				production_speed_arms_factory_factor = 0.1
-				production_speed_dockyard_factor = 0.1
+				country_resource_tungsten = 20
+				country_resource_chromium = 20
+				country_resource_rubber = 12
 				production_speed_industrial_complex_factor = 0.1
-				production_speed_synthetic_refinery_factor = 0.30
+				production_speed_synthetic_refinery_factor = 0.2
 			}
 		}
 
@@ -1124,7 +1126,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_acquire_tanks
+			picture = GER_poster_barbarossa
 
 			targeted_modifier = {
 				tag = SOV
@@ -1179,7 +1181,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_acquire_tanks
+			picture = GER_poster_barbarossa
 
 			targeted_modifier = {
 				tag = SOV
@@ -1214,7 +1216,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_acquire_tanks
+			picture = GER_poster_barbarossa
 
 			targeted_modifier = {
 				tag = SOV
@@ -1251,7 +1253,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_acquire_tanks
+			picture = GER_poster_gelb
 
 			modifier = {
 				army_strength_factor = 0.2
@@ -1310,7 +1312,7 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_acquire_tanks
+			picture = GER_poster_blau
 			modifier = {
 				supply_consumption_factor = -0.05
 				army_strength_factor = 0.15
@@ -1419,14 +1421,13 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_production_bonus
+			picture = GER_poster_steel
 
 			modifier = {
-				industrial_capacity_factory = 0.075
-				production_factory_max_efficiency_factor = 0.05
+				industrial_capacity_factory = 0.1
+				production_factory_efficiency_gain_factor = 0.1
+				industry_repair_factor = 0.25
 				army_defence_factor = 0.05
-				consumer_goods_expected_value = -0.025
-				dig_in_speed_factor = 0.5
 			}
 			
 			equipment_bonus = {

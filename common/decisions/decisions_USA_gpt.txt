@@ -528,9 +528,7 @@ USA_war_plans = {
 		allowed = { original_tag = USA }
 		icon = generic_operation
 		
-		visible = { 
-			tag = ENG
-		}
+		visible = { has_completed_focus = USA_war_plan_silver }
 			
 		available = {
 			has_war_with = ITA
@@ -562,9 +560,7 @@ USA_war_plans = {
 			has_completed_focus = USA_war_plan_black
 		}
 		
-		visible = { 
-			tag = ENG
-		}
+		visible = { has_completed_focus = USA_war_plan_black }
 		
 		fire_only_once = yes
 
@@ -1283,25 +1279,6 @@ USA_radio_room = {
 		modifier = {
 			mobilization_speed = 0.10
 			training_time_factor = -0.05
-		}
-	}
-	USA_radio_uso_tour = {
-		icon = generic_prepare_civil_war
-		allowed = { original_tag = USA }
-		visible = {
-			has_country_flag = USA_uso_ready
-		}
-		available = {
-			has_war = yes
-		}
-		cost = 50
-		days_remove = 90
-		days_re_enable = 90
-		fire_only_once = no
-		ai_will_do = { factor = 10 }
-		modifier = {
-			army_morale_factor = 0.05
-			experience_gain_army_factor = 0.05
 		}
 	}
 }

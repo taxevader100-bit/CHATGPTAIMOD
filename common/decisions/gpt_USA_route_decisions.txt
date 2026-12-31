@@ -192,7 +192,7 @@ USA_route_orders = {
 	USA_ship_britain = {
 		icon = generic_naval
 		allowed = { original_tag = USA }
-		visible = { has_completed_focus = USA_lend_lease_act }
+		visible = { USA_lend_lease_passed = yes }
 		available = {
 			ENG = { has_war_with = GER }
 			NOT = { has_war_with = ENG }
@@ -221,7 +221,7 @@ USA_route_orders = {
 	USA_ship_russia = {
 		icon = generic_operation
 		allowed = { original_tag = USA }
-		visible = { has_completed_focus = USA_lend_lease_act }
+		visible = { USA_lend_lease_passed = yes }
 		available = {
 			SOV = { has_war_with = GER }
 			NOT = { has_war_with = SOV }
@@ -251,7 +251,7 @@ USA_route_orders = {
 		icon = generic_air
 		allowed = { original_tag = USA }
 		visible = {
-			has_completed_focus = USA_lend_lease_act
+			USA_lend_lease_passed = yes
 			NOT = { gpt_no_asia = yes }
 		}
 		available = {

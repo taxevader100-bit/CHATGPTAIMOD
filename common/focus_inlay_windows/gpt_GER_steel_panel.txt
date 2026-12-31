@@ -1,0 +1,38 @@
+# The panel over the German economy: who gets the steel right now.
+GER_steel_panel_inlay = {
+	window_name = GER_steel_panel_window
+	internal = yes
+	visible = { original_tag = GER }
+	scripted_images = {
+		GER_steel_panel_army = {
+			GFX_GER_steel_army_3 = { check_variable = { GER_st_army > 2 } }
+			GFX_GER_steel_army_2 = { check_variable = { GER_st_army > 1 } }
+			GFX_GER_steel_army_1 = { check_variable = { GER_st_army > 0 } }
+			GFX_GER_steel_army_0 = yes
+		}
+		GER_steel_panel_air = {
+			GFX_GER_steel_air_3 = { check_variable = { GER_st_air > 2 } }
+			GFX_GER_steel_air_2 = { check_variable = { GER_st_air > 1 } }
+			GFX_GER_steel_air_1 = { check_variable = { GER_st_air > 0 } }
+			GFX_GER_steel_air_0 = yes
+		}
+		GER_steel_panel_navy = {
+			GFX_GER_steel_navy_3 = { check_variable = { GER_st_navy > 2 } }
+			GFX_GER_steel_navy_2 = { check_variable = { GER_st_navy > 1 } }
+			GFX_GER_steel_navy_1 = { check_variable = { GER_st_navy > 0 } }
+			GFX_GER_steel_navy_0 = yes
+		}
+		GER_steel_panel_rail = {
+			GFX_GER_steel_rail_3 = { check_variable = { GER_st_rail > 2 } }
+			GFX_GER_steel_rail_2 = { check_variable = { GER_st_rail > 1 } }
+			GFX_GER_steel_rail_1 = { check_variable = { GER_st_rail > 0 } }
+			GFX_GER_steel_rail_0 = yes
+		}
+		GER_steel_panel_civ = {
+			GFX_GER_steel_civ_3 = { check_variable = { GER_st_civ > 2 } }
+			GFX_GER_steel_civ_2 = { check_variable = { GER_st_civ > 1 } }
+			GFX_GER_steel_civ_1 = { check_variable = { GER_st_civ > 0 } }
+			GFX_GER_steel_civ_0 = yes
+		}
+	}
+}

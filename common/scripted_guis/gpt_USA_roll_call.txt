@@ -1,0 +1,108 @@
+scripted_gui = {
+	USA_roll_call_gui = {
+		context_type = player_context
+		window_name = "USA_roll_call_window"
+		visible = {
+			is_ai = no
+			tag = USA
+			check_variable = { USA_mg_open = 4 }
+		}
+		ai_enabled = { always = no }
+		triggers = {
+			p1_on_visible = { check_variable = { USA_rc_votes > 20 } }
+			p2_on_visible = { check_variable = { USA_rc_votes > 39 } }
+			p3_on_visible = { check_variable = { USA_rc_votes > 59 } }
+			p4_on_visible = { check_variable = { USA_rc_votes > 79 } }
+			p5_on_visible = { check_variable = { USA_rc_votes > 99 } }
+			p6_on_visible = { check_variable = { USA_rc_votes > 118 } }
+			p7_on_visible = { check_variable = { USA_rc_votes > 138 } }
+			p8_on_visible = { check_variable = { USA_rc_votes > 158 } }
+			p9_on_visible = { check_variable = { USA_rc_votes > 178 } }
+			p10_on_visible = { check_variable = { USA_rc_votes > 197 } }
+			p11_on_visible = { check_variable = { USA_rc_votes > 217 } }
+			p12_on_visible = { check_variable = { USA_rc_votes > 237 } }
+			p13_on_visible = { check_variable = { USA_rc_votes > 257 } }
+			p14_on_visible = { check_variable = { USA_rc_votes > 277 } }
+			p15_on_visible = { check_variable = { USA_rc_votes > 297 } }
+			p16_on_visible = { check_variable = { USA_rc_votes > 317 } }
+			p17_on_visible = { check_variable = { USA_rc_votes > 337 } }
+			p18_on_visible = { check_variable = { USA_rc_votes > 357 } }
+			p19_on_visible = { check_variable = { USA_rc_votes > 377 } }
+			p20_on_visible = { check_variable = { USA_rc_votes > 397 } }
+			p21_on_visible = { check_variable = { USA_rc_votes > 417 } }
+			s1_0_on_visible = { check_variable = { USA_rc_s1 > 0 } }
+			s1_1_on_visible = { check_variable = { USA_rc_s1 > 1 } }
+			s1_2_on_visible = { check_variable = { USA_rc_s1 > 2 } }
+			s1_3_on_visible = { check_variable = { USA_rc_s1 > 3 } }
+			t1_visible = { check_variable = { USA_rc_target = 1 } }
+			talk1_click_enabled = { USA_rc_can_talk_1 = yes }
+			prom1_click_enabled = { USA_rc_can_promise_1 = yes }
+			s2_0_on_visible = { check_variable = { USA_rc_s2 > 0 } }
+			s2_1_on_visible = { check_variable = { USA_rc_s2 > 1 } }
+			s2_2_on_visible = { check_variable = { USA_rc_s2 > 2 } }
+			s2_3_on_visible = { check_variable = { USA_rc_s2 > 3 } }
+			t2_visible = { check_variable = { USA_rc_target = 2 } }
+			talk2_click_enabled = { USA_rc_can_talk_2 = yes }
+			prom2_click_enabled = { USA_rc_can_promise_2 = yes }
+			s3_0_on_visible = { check_variable = { USA_rc_s3 > 0 } }
+			s3_1_on_visible = { check_variable = { USA_rc_s3 > 1 } }
+			s3_2_on_visible = { check_variable = { USA_rc_s3 > 2 } }
+			s3_3_on_visible = { check_variable = { USA_rc_s3 > 3 } }
+			t3_visible = { check_variable = { USA_rc_target = 3 } }
+			talk3_click_enabled = { USA_rc_can_talk_3 = yes }
+			prom3_click_enabled = { USA_rc_can_promise_3 = yes }
+			s4_0_on_visible = { check_variable = { USA_rc_s4 > 0 } }
+			s4_1_on_visible = { check_variable = { USA_rc_s4 > 1 } }
+			s4_2_on_visible = { check_variable = { USA_rc_s4 > 2 } }
+			s4_3_on_visible = { check_variable = { USA_rc_s4 > 3 } }
+			t4_visible = { check_variable = { USA_rc_target = 4 } }
+			talk4_click_enabled = { USA_rc_can_talk_4 = yes }
+			prom4_click_enabled = { USA_rc_can_promise_4 = yes }
+			s5_0_on_visible = { check_variable = { USA_rc_s5 > 0 } }
+			s5_1_on_visible = { check_variable = { USA_rc_s5 > 1 } }
+			t5_visible = { check_variable = { USA_rc_target = 5 } }
+			talk5_click_enabled = { USA_rc_can_talk_5 = yes }
+			prom5_click_enabled = { USA_rc_can_promise_5 = yes }
+			h0_on_visible = {
+				check_variable = { USA_rc_hours > 0 }
+				check_variable = { USA_rc_over = 0 }
+			}
+			h1_on_visible = {
+				check_variable = { USA_rc_hours > 1 }
+				check_variable = { USA_rc_over = 0 }
+			}
+			h2_on_visible = {
+				check_variable = { USA_rc_hours > 2 }
+				check_variable = { USA_rc_over = 0 }
+			}
+			h3_on_visible = {
+				check_variable = { USA_rc_hours > 3 }
+				check_variable = { USA_rc_over = 0 }
+			}
+			h4_on_visible = {
+				check_variable = { USA_rc_hours > 4 }
+				check_variable = { USA_rc_over = 0 }
+			}
+			amend_click_enabled = { USA_rc_can_amend = yes }
+			vote_click_enabled = {
+				check_variable = { USA_rc_live = 1 }
+				check_variable = { USA_rc_over = 0 }
+			}
+		}
+		effects = {
+			talk1_click = { USA_rc_talk_1 = yes }
+			prom1_click = { USA_rc_promise_1 = yes }
+			talk2_click = { USA_rc_talk_2 = yes }
+			prom2_click = { USA_rc_promise_2 = yes }
+			talk3_click = { USA_rc_talk_3 = yes }
+			prom3_click = { USA_rc_promise_3 = yes }
+			talk4_click = { USA_rc_talk_4 = yes }
+			prom4_click = { USA_rc_promise_4 = yes }
+			talk5_click = { USA_rc_talk_5 = yes }
+			prom5_click = { USA_rc_promise_5 = yes }
+			amend_click = { USA_rc_amend = yes }
+			vote_click = { USA_rc_vote = yes }
+			leave_click = { USA_mg_close = yes }
+		}
+	}
+}

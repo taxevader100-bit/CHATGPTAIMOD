@@ -1,0 +1,524 @@
+# The later offensives of the war in the East. They were focuses until 29 December 2026.
+# The Soviets run one operation at a time (SOV_front_operation_running). Pairs with an _flag exclude each other.
+SOV_eastern_front_category = {
+	SOV_kharkiv_offensive = {
+		icon = generic_operation
+		allowed = { original_tag = SOV }
+		visible = { has_completed_focus = SOV_winter_offensive date < 1942.7.1 NOT = { has_country_flag = SOV_strategic_defense_flag } }
+		available = { has_war_with = GER date > 1942.4.15 }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_strategic_defense_excluded_tt
+			hidden_effect = { set_country_flag = SOV_kharkiv_offensive_flag }
+			add_timed_idea = { idea = SOV_kharkiv_offensive_idea days = 45 }
+
+			SOV_party_small = yes
+		}
+	}
+	SOV_strategic_defense = {
+		icon = generic_fortification
+		allowed = { original_tag = SOV }
+		visible = { has_completed_focus = SOV_winter_offensive date < 1943.1.1 NOT = { has_country_flag = SOV_kharkiv_offensive_flag } }
+		available = { has_war_with = GER date > 1942.4.15 }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 50 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_kharkiv_offensive_excluded_tt
+			hidden_effect = { set_country_flag = SOV_strategic_defense_flag }
+			add_timed_idea = { idea = SOV_strategic_defense_idea days = 120 }
+
+			SOV_army_small = yes
+		}
+	}
+	SOV_little_saturn = {
+		icon = generic_tank
+		allowed = { original_tag = SOV }
+		visible = { has_completed_focus = SOV_uranus date < 1943.5.1 }
+		available = { has_war = yes date > 1942.12.15 NOT = { has_country_flag = SOV_front_operation_running } }
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_front_operation_tt_45
+			hidden_effect = { set_country_flag = { flag = SOV_front_operation_running days = 45 value = 1 } }
+			add_timed_idea = { idea = SOV_operation_little_saturn days = 45 }
+
+		}
+	}
+	SOV_relieve_leningrad = {
+		icon = generic_operation
+		allowed = { original_tag = SOV }
+		highlight_states = {
+			highlight_state_targets = {
+				state = 195
+				state = 208
+				state = 244
+				state = 263
+				state = 264
+			}
+		}
+		visible = { has_completed_focus = SOV_uranus }
+		available = { has_war = yes date > 1943.1.1 NOT = { has_country_flag = SOV_front_operation_running } }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 30 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_front_operation_tt_45
+			hidden_effect = { set_country_flag = { flag = SOV_front_operation_running days = 45 value = 1 } }
+			custom_effect_tooltip = SOV_iskra_tt
+			hidden_effect = {
+				195 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 90 } }
+				208 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 90 } }
+				244 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 90 } }
+				263 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 90 } }
+				264 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 90 } }
+			}
+
+		}
+	}
+	SOV_race_to_the_dnipro = {
+		icon = generic_operation
+		allowed = { original_tag = SOV }
+		highlight_states = {
+			highlight_state_targets = {
+				state = 193
+				state = 196
+				state = 197
+				state = 202
+				state = 203
+				state = 220
+				state = 221
+				state = 225
+				state = 226
+				state = 227
+				state = 228
+				state = 245
+			}
+		}
+		visible = { date > 1943.7.12 }
+		available = { has_war = yes date > 1943.8.1 NOT = { has_country_flag = SOV_front_operation_running } }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 60 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_front_operation_tt_60
+			hidden_effect = { set_country_flag = { flag = SOV_front_operation_running days = 60 value = 1 } }
+			custom_effect_tooltip = SOV_dnipro_tt
+			hidden_effect = {
+				193 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				196 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				197 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				202 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				203 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				220 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				221 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				225 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				226 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				227 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				228 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				245 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+			}
+
+		}
+	}
+	SOV_smolensk_offensive = {
+		icon = generic_operation
+		allowed = { original_tag = SOV }
+		highlight_states = {
+			highlight_state_targets = {
+				state = 207
+				state = 209
+				state = 210
+				state = 222
+				state = 224
+				state = 241
+				state = 242
+				state = 243
+				state = 246
+			}
+		}
+		visible = { date > 1943.7.12 }
+		available = { has_war = yes date > 1943.8.1 NOT = { has_country_flag = SOV_front_operation_running } }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 30 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_front_operation_tt_60
+			hidden_effect = { set_country_flag = { flag = SOV_front_operation_running days = 60 value = 1 } }
+			custom_effect_tooltip = SOV_smolensk_offensive_tt
+			hidden_effect = {
+				207 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				209 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				210 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				222 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				224 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				241 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				242 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				243 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+				246 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 150 } }
+			}
+
+		}
+	}
+	SOV_lviv_sandomierz_offensive = {
+		icon = generic_operation
+		allowed = { original_tag = SOV }
+		highlight_states = {
+			highlight_state_targets = {
+				state = 88
+				state = 89
+				state = 90
+				state = 91
+				state = 92
+				state = 93
+				state = 199
+				state = 200
+			}
+		}
+		visible = { date > 1944.6.22 }
+		available = { has_war = yes date > 1944.7.1 NOT = { has_country_flag = SOV_front_operation_running } }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 50 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_front_operation_tt_45
+			hidden_effect = { set_country_flag = { flag = SOV_front_operation_running days = 45 value = 1 } }
+			custom_effect_tooltip = SOV_lviv_tt
+			hidden_effect = {
+				88 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				89 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				90 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				91 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				92 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				93 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				199 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				200 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+			}
+
+		}
+	}
+	SOV_iasi_chisinau_offensive = {
+		icon = generic_operation
+		allowed = { original_tag = SOV }
+		highlight_states = {
+			highlight_state_targets = {
+				state = 46
+				state = 78
+				state = 79
+				state = 80
+				state = 192
+				state = 198
+				state = 766
+				state = 907
+			}
+		}
+		visible = { date > 1944.6.22 }
+		available = { has_war = yes date > 1944.7.1 NOT = { has_country_flag = SOV_front_operation_running } }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 40 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_front_operation_tt_45
+			hidden_effect = { set_country_flag = { flag = SOV_front_operation_running days = 45 value = 1 } }
+			custom_effect_tooltip = SOV_iasi_tt
+			hidden_effect = {
+				46 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				78 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				79 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				80 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				192 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				198 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				766 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				907 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+			}
+
+		}
+	}
+	SOV_vistula_oder_offensive = {
+		icon = generic_tank
+		allowed = { original_tag = SOV }
+		visible = { date > 1944.6.22 }
+		available = { has_war = yes date > 1945.1.1 NOT = { has_country_flag = SOV_front_operation_running } }
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = { factor = 50 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_front_operation_tt_30
+			hidden_effect = { set_country_flag = { flag = SOV_front_operation_running days = 30 value = 1 } }
+			add_timed_idea = { idea = SOV_vistula_oder_idea days = 60 }
+
+		}
+	}
+	SOV_zhukov_takes_command = {
+		icon = generic_military
+		allowed = { original_tag = SOV }
+		visible = { date > 1945.1.1 NOT = { has_country_flag = SOV_konev_takes_command_flag } }
+		available = { has_war_with = GER date > 1945.2.1 }
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = { factor = 30 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_konev_takes_command_excluded_tt
+			hidden_effect = { set_country_flag = SOV_zhukov_takes_command_flag }
+			add_timed_idea = { idea = SOV_first_belorussian_front_idea days = 90 }
+
+		}
+	}
+	SOV_konev_takes_command = {
+		icon = generic_tank
+		allowed = { original_tag = SOV }
+		visible = { date > 1945.1.1 NOT = { has_country_flag = SOV_zhukov_takes_command_flag } }
+		available = { has_war_with = GER date > 1945.2.1 }
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = { factor = 20 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_zhukov_takes_command_excluded_tt
+			hidden_effect = { set_country_flag = SOV_konev_takes_command_flag }
+			add_timed_idea = { idea = SOV_first_ukrainian_front_idea days = 90 }
+
+		}
+	}
+	SOV_manchurian_operation = {
+		icon = generic_operation
+		allowed = { original_tag = SOV }
+		highlight_states = {
+			highlight_state_targets = {
+				state = 328
+				state = 715
+				state = 716
+				state = 761
+			}
+		}
+		visible = { date > 1945.5.1 }
+		available = { has_war_with = JAP date > 1945.8.1 }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 30 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_manchuria_tt
+			hidden_effect = {
+				328 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				715 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				716 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+				761 = { add_dynamic_modifier = { modifier = SOV_front_offensive scope = SOV days = 120 } }
+			}
+
+		}
+	}
+	SOV_the_battle_of_kursk = {
+		icon = generic_operation
+		allowed = { original_tag = SOV }
+		visible = { date > 1943.6.1 }
+		available = { has_war_with = GER NOT = { has_country_flag = SOV_front_operation_running } }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_front_operation_tt_60
+			hidden_effect = { set_country_flag = { flag = SOV_front_operation_running days = 60 value = 1 } }
+			add_timed_idea = { idea = SOV_kursk_salient_ns days = 60 }
+			custom_effect_tooltip = SOV_modify_the_red_army_ns_intro
+			add_to_variable = { SOV_the_red_army_army_armor_attack_factor = 0.05 tooltip = army_armor_attack_factor_tt }
+			add_to_variable = { SOV_the_red_army_planning_speed = 0.05 tooltip = planning_speed_tt }
+		}
+	}
+	SOV_operation_bagration_decision = {
+		icon = generic_operation
+		allowed = { original_tag = SOV }
+		visible = { date > 1944.6.1 }
+		available = { has_war_with = GER NOT = { has_country_flag = SOV_front_operation_running } }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_front_operation_tt_45
+			hidden_effect = { set_country_flag = { flag = SOV_front_operation_running days = 45 value = 1 } }
+			add_timed_idea = { idea = SOV_operation_bagration days = 45 }
+		}
+	}
+	SOV_fire_a_salute = {
+		icon = generic_speech
+		allowed = { original_tag = SOV }
+		visible = { date > 1943.8.5 }
+		available = { has_war = yes 219 = { is_controlled_by = ROOT } }
+		cost = 40
+		days_re_enable = 180
+		fire_only_once = no
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			add_war_support = 0.05
+			army_experience = 10
+		}
+	}
+	SOV_order_of_glory = {
+		icon = generic_military
+		allowed = { original_tag = SOV }
+		visible = { date > 1943.11.8 }
+		available = { has_war = yes }
+		cost = 50
+		days_re_enable = 180
+		fire_only_once = no
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			add_command_power = 40
+			army_experience = 25
+		}
+	}
+	SOV_levitan_reads_the_news = {
+		icon = generic_speech
+		allowed = { original_tag = SOV }
+		visible = { date < 1943.8.6 }
+		available = { has_war = yes }
+		cost = 40
+		days_re_enable = 180
+		fire_only_once = no
+		ai_will_do = { factor = 5 }
+		complete_effect = {
+			add_war_support = 0.05
+			add_command_power = 15
+		}
+	}
+}
+
+GER_eastern_front_category = {
+	GER_give_ground_keep_the_army = {
+		icon = generic_military
+		allowed = { original_tag = GER }
+		visible = { has_completed_focus = GER_ussr_war_goal date > 1943.1.1 NOT = { has_country_flag = GER_not_one_step_flag } }
+		available = { has_war_with = SOV date > 1943.2.1 }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 1 }
+		complete_effect = {
+			custom_effect_tooltip = GER_not_one_step_excluded_tt
+			hidden_effect = { set_country_flag = GER_give_ground_keep_the_army_flag }
+			add_timed_idea = { idea = GER_elastic_defence_idea days = 120 }
+
+		}
+	}
+	GER_not_one_step = {
+		icon = generic_fortification
+		allowed = { original_tag = GER }
+		visible = { has_completed_focus = GER_ussr_war_goal date > 1943.1.1 NOT = { has_country_flag = GER_give_ground_keep_the_army_flag } }
+		available = { has_war_with = SOV date > 1943.2.1 }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 1 }
+		complete_effect = {
+			custom_effect_tooltip = GER_give_ground_keep_the_army_excluded_tt
+			hidden_effect = { set_country_flag = GER_not_one_step_flag }
+			add_timed_idea = { idea = GER_hold_fast_idea days = 120 }
+
+		}
+	}
+	GER_operation_citadel = {
+		icon = generic_tank
+		allowed = { original_tag = GER }
+		visible = { has_completed_focus = GER_ussr_war_goal date > 1943.1.1 }
+		available = { has_war_with = SOV date > 1943.5.1 NOT = { has_idea = GER_barbarossa } NOT = { has_idea = GER_fall_blau } }
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			GER = {
+				add_timed_idea = { idea = GER_operation_citadel days = 55 }
+			}
+			hidden_effect = {
+				if = {
+					limit = { country_exists = ROM }
+					ROM = {
+						add_timed_idea = { idea = GER_operation_citadel days = 55 }
+					}
+				}
+				if = {
+					limit = { country_exists = HUN }
+					HUN = {
+						add_timed_idea = { idea = GER_operation_citadel days = 55 }
+					}
+				}
+				if = {
+					limit = { country_exists = BUL }
+					BUL = {
+						add_timed_idea = { idea = GER_operation_citadel days = 55 }
+					}
+				}
+				ITA = {
+					add_timed_idea = { idea = GER_operation_citadel days = 55 }
+				}
+				if = {
+					limit = { country_exists = SPR }
+					SPR = {
+						add_timed_idea = { idea = GER_operation_citadel days = 55 }
+					}
+				}
+				if = {
+					limit = { country_exists = CRO }
+					CRO = {
+						add_timed_idea = { idea = GER_operation_citadel days = 55 }
+					}
+				}
+			}
+			hidden_effect = {
+				news_event = { hours = 6 id = news.811 }
+			}
+
+		}
+	}
+	GER_operation_solstice = {
+		icon = generic_tank
+		allowed = { original_tag = GER }
+		visible = { has_completed_focus = GER_ussr_war_goal date > 1944.1.1 }
+		available = { has_war_with = SOV date > 1944.5.1 NOT = { has_idea = GER_barbarossa } NOT = { has_idea = GER_fall_blau } NOT = { has_idea = GER_operation_citadel } }
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = { factor = 100 }
+		complete_effect = {
+			GER = {
+				add_timed_idea = { idea = GER_operation_solstice days = 50 }
+			}
+			hidden_effect = {
+				if = {
+					limit = { country_exists = ROM }
+					ROM = {
+						add_timed_idea = { idea = GER_operation_solstice days = 50 }
+					}
+				}
+				if = {
+					limit = { country_exists = HUN }
+					HUN = {
+						add_timed_idea = { idea = GER_operation_solstice days = 50 }
+					}
+				}
+				if = {
+					limit = { country_exists = BUL }
+					BUL = {
+						add_timed_idea = { idea = GER_operation_solstice days = 50 }
+					}
+				}
+				ITA = {
+					add_timed_idea = { idea = GER_operation_solstice days = 50 }
+				}
+				if = {
+					limit = { country_exists = SPR }
+					SPR = {
+						add_timed_idea = { idea = GER_operation_solstice days = 50 }
+					}
+				}
+				if = {
+					limit = { country_exists = CRO }
+					CRO = {
+						add_timed_idea = { idea = GER_operation_solstice days = 50 }
+					}
+				}
+			}
+			hidden_effect = {
+				news_event = { hours = 6 id = news.812 }
+			}
+
+		}
+	}
+}

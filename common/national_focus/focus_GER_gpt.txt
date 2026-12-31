@@ -1,5 +1,6 @@
-# German focus tree: economy, the war, and the Wehrmacht with the Endsieg below it.
+# German focus tree. Above: the economy, the Ruhr, the Reichsbahn and the war in the West. Below, all starting on one row: army, Luftwaffe, Kriegsmarine, the East and the Endsieg. Citadel, Solstice and the defence of 1943 are decisions (gpt_eastern_front_decisions.txt).
 # The attack bonuses of the army groups are state modifiers that apply only to Germany (dynamic_modifiers_GER_tree_gpt.txt).
+# The steel board and the map table run on gpt_GER_steel_map_effects.txt and its decisions.
 focus_tree = {
 	id = german_focus
 
@@ -14,8 +15,14 @@ focus_tree = {
 
 	default = no
 	shared_focus = AXIS_cum
-	initial_show_position = { x = 17 y = 0 }
-	continuous_focus_position = { x = 2950 y = 1600 }
+	initial_show_position = { x = 14 y = 0 }
+	continuous_focus_position = { x = 50 y = 2280 }
+
+	# Who gets the steel (common/focus_inlay_windows). A column is 96 wide, a row 130 high.
+	inlay_window = {
+		id = GER_steel_panel_inlay
+		position = { x = 1090 y = 6 }
+	}
 
 	shortcut = {
 		name = GER_economic_path_shortcut
@@ -54,9 +61,10 @@ focus_tree = {
 	focus = {
 		id = GER_mefo_bill_program
 		icon = GFX_goal_saga_GER_FGB_new_reichsmark
-		x = 6
-		y = 0
-		cost = 5
+		text_icon = GER_focus_style
+		x = 14
+		y = 1
+		cost = 4
 		ai_will_do = { factor = 10 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
@@ -70,63 +78,45 @@ focus_tree = {
 			add_political_power = 50
 		}
 	}
-
 	focus = {
 		id = GER_Schact_Plan
 		icon = GFX_goal_saga_GER_FGB_completion_of_schiele_plan
 		prerequisite = { focus = GER_mefo_bill_program }
-		mutually_exclusive = { focus = GER_four_year_plan focus = GER_armament_in_depth }
-		x = 2
-		y = 1
-		cost = 5
+		mutually_exclusive = { focus = GER_four_year_plan }
+		x = 6
+		y = 2
+		cost = 4
 		ai_will_do = { factor = 1 }
 		available = { }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = Schacht_buff
 		}
 	}
-
-	focus = {
-		id = GER_armament_in_depth
-		icon = GFX_focus_generic_central_planning
-		prerequisite = { focus = GER_mefo_bill_program }
-		mutually_exclusive = { focus = GER_Schact_Plan focus = GER_four_year_plan }
-		x = 6
-		y = 1
-		cost = 5
-		ai_will_do = { factor = 1 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			GER_raise_economy_spirit = yes
-			add_to_variable = { GER_economy_production_factory_start_efficiency_factor = 0.05 tooltip = production_factory_start_efficiency_factor_tt }
-			add_to_variable = { GER_economy_production_factory_max_efficiency_factor = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
-			add_to_variable = { GER_economy_production_speed_industrial_complex_factor = -0.1 tooltip = production_speed_industrial_complex_factor_tt }
-		}
-	}
-
 	focus = {
 		id = GER_four_year_plan
 		icon = GFX_focus_GER_the_four_year_plan_historical
 		prerequisite = { focus = GER_mefo_bill_program }
-		mutually_exclusive = { focus = GER_Schact_Plan focus = GER_armament_in_depth }
-		x = 10
-		y = 1
-		cost = 5
+		mutually_exclusive = { focus = GER_Schact_Plan }
+		x = 22
+		y = 2
+		cost = 4
 		ai_will_do = { factor = 12 }
 		available = { }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = GER_war_economy3
 		}
 	}
-
 	focus = {
 		id = GER_economic_integration
 		icon = GFX_focus_GER_vereinigte_stahlwerke
 		prerequisite = { focus = GER_Schact_Plan }
 		x = 2
-		y = 2
-		cost = 5
+		y = 3
+		cost = 4
 		ai_will_do = { factor = 9 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_tech_bonus = {
 				name = GER_four_year_plan
@@ -151,6 +141,94 @@ focus_tree = {
 				technology = excavation5
 			}
 			swap_ideas = { remove_idea = GER_autarky_idea add_idea = GER_schacht_idea }
+		}
+	}
+	focus = {
+		id = GER_volkswagen_works
+		icon = GFX_goal_saga_GER_FGB_developing_the_rhineland
+		prerequisite = { focus = GER_Schact_Plan }
+		x = 6
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			59 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_Shuffle_The_Riechstg
+		icon = GFX_focus_ARG_anti_corruption_policies
+		prerequisite = { focus = GER_Schact_Plan }
+		x = 10
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = GER_Political_Reshuffle
+		}
+	}
+	focus = {
+		id = GER_bilateral_trade
+		icon = GFX_focus_GER_the_proud_eagle_and_the_rising_dragon
+		prerequisite = { focus = GER_economic_integration }
+		x = 1
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = SWE_ball_bearing_idea
+			SWE = {
+			 	give_resource_rights = { receiver = GER state = 49 }
+				give_resource_rights = { receiver = GER state = 141 }
+			}
+			SWI = {
+				give_resource_rights = { receiver = GER state = 845 }
+			}
+			AFG = {
+				give_resource_rights = { receiver = GER state = 267 }
+			}
+		}
+	}
+	focus = {
+		id = GER_grosraumwirtschaft
+		icon = GFX_focus_GER_the_four_year_plan
+		prerequisite = { focus = GER_economic_integration }
+		x = 3
+		y = 4
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = GER_grosraumwirtschaft
+			every_state = {
+				limit = {
+					OR = { is_core_of = GER is_core_of = AUS }
+				}
+				add_state_modifier = {
+					modifier = { local_building_slots_factor = 0.25 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_civilian_industry
+		icon = GFX_focus_generic_hydroelectric_energy
+		prerequisite = { focus = GER_volkswagen_works }
+		x = 6
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
 			42 = {
 				if = {
 					limit = { is_controlled_by = ROOT }
@@ -165,28 +243,16 @@ focus_tree = {
 					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
 				}
 			}
-			add_ideas = SWE_ball_bearing_idea
-			SWE = {
-				give_resource_rights = { receiver = GER state = 49 }
-				give_resource_rights = { receiver = GER state = 141 }
-			}
-			SWI = {
-				give_resource_rights = { receiver = GER state = 845 }
-			}
-			AFG = {
-				give_resource_rights = { receiver = GER state = 267 }
-			}
 		}
 	}
-
 	focus = {
 		id = GER_hh_kung
 		icon = GFX_goal_saga_GER_FGB_pabst_give_the_junkers_their_estates_back
-		prerequisite = { focus = GER_economic_integration }
+		prerequisite = { focus = GER_Shuffle_The_Riechstg }
 		mutually_exclusive = { focus = ITA_befriend_japan }
-		x = 1
-		y = 3
-		cost = 5
+		x = 9
+		y = 4
+		cost = 4
 		available = {
 			OR = {
 				NOT = {
@@ -196,7 +262,7 @@ focus_tree = {
 			}
 		}
 		ai_will_do = { factor = 12 }
-		available = { }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_offsite_building = { type = industrial_complex level = 8 }
 			606 = {
@@ -261,21 +327,14 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = ITA_befriend_japan
 		icon = GFX_focus_chi_collaboration_with_the_japanese
-		prerequisite = { focus = GER_economic_integration }
+		prerequisite = { focus = GER_Shuffle_The_Riechstg }
 		mutually_exclusive = { focus = GER_hh_kung }
-		x = 3
-		y = 3
-		cost = 5
-		available = {
-			OR = {
-				JAP = { has_completed_focus = JAP_reinforce_the_beijing_garrison }
-				date > 1937.7.1
-			}
-		}
+		x = 11
+		y = 4
+		cost = 4
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			add_offsite_building = { type = industrial_complex level = 4 }
@@ -303,24 +362,110 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
-		id = GER_machine_tool_program
-		icon = GFX_goal_saga_GER_FGB_rohm_victory_on_the_industrial_front
-		prerequisite = { focus = GER_armament_in_depth }
+		id = GER_A_Stable_Economy
+		icon = GFX_focus_GER_wirtschaftswunder
+		prerequisite = { focus = GER_civilian_industry }
 		x = 6
-		y = 2
-		cost = 5
+		y = 5
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			GER_raise_economy_spirit = yes
+			add_to_variable = { GER_economy_consumer_goods_expected_value = -0.05 tooltip = consumer_goods_expected_value_tt }
+			add_to_variable = { GER_economy_production_speed_buildings_factor = 0.1 tooltip = production_speed_buildings_factor_tt }
+		}
+	}
+	focus = {
+		id = GER_export_drive
+		icon = GFX_goal_generic_positive_trade_relations
+		prerequisite = { focus = GER_hh_kung focus = ITA_befriend_japan }
+		x = 10
+		y = 5
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			59 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				}
+			}
+			65 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				}
+			}
+			add_political_power = 100
+		}
+	}
+	focus = {
+		id = GER_guns_before_butter
+		icon = GFX_goal_generic_military_sphere
+		prerequisite = { focus = GER_four_year_plan }
+		x = 18
+		y = 3
+		cost = 4
 		ai_will_do = { factor = 10 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			51 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-				}
+			GER_economy_up = yes
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = GER_autarky
+		icon = GFX_focus_GER_autarky_achieved
+		prerequisite = { focus = GER_four_year_plan }
+		x = 22
+		y = 3
+		cost = 4
+		ai_will_do = { factor = 9 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = {
+				name = GER_four_year_plan
+				bonus = 1.0
+				uses = 2
+				technology = advanced_machine_tools
+				technology = flexible_line
+				technology = assembly_line_production
+				technology = streamlined_line
+				technology = concentrated_industry3
+				technology = concentrated_industry4
+				technology = concentrated_industry5
 			}
+			swap_ideas = { remove_idea = GER_autarky_idea add_idea = GER_autarky_idea2 }
+		}
+	}
+	focus = {
+		id = GER_ig_farben_contract
+		icon = GFX_focus_SIA_chemical_imports
+		prerequisite = { focus = GER_four_year_plan }
+		x = 26
+		y = 3
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = GER_ig_farben_contract bonus = 1.5 uses = 2 category = synth_resources }
+		}
+	}
+	focus = {
+		id = GER_Bolster_Military_Production
+		icon = GFX_focus_generic_reorient_production
+		prerequisite = { focus = GER_guns_before_butter }
+		x = 17
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
 			59 = {
 				if = {
 					limit = { is_controlled_by = ROOT }
@@ -335,89 +480,40 @@ focus_tree = {
 					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				}
 			}
-			add_tech_bonus = { name = GER_machine_tool_program bonus = 1.0 uses = 2 technology = advanced_machine_tools technology = assembly_line_production technology = streamlined_line technology = flexible_line }
+			67 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
 		}
 	}
-
 	focus = {
-		id = GER_strategic_reserves
-		icon = GFX_goal_saga_GER_FGB_rohm_enlist_new_brownshirts
-		prerequisite = { focus = GER_machine_tool_program }
-		x = 6
-		y = 3
-		cost = 5
-		ai_will_do = { factor = 10 }
+		id = GER_Flexibile_Military_Industry
+		icon = GFX_focus_generic_central_planning
+		prerequisite = { focus = GER_guns_before_butter }
+		x = 19
+		y = 4
+		cost = 4
+		ai_will_do = { factor = 5 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			GER_raise_economy_spirit = yes
-			add_to_variable = { GER_economy_production_factory_start_efficiency_factor = 0.05 tooltip = production_factory_start_efficiency_factor_tt }
-			add_to_variable = { GER_economy_production_lack_of_resource_penalty_factor = -0.25 tooltip = production_lack_of_resource_penalty_factor_tt }
-			add_to_variable = { GER_economy_production_speed_arms_factory_factor = 0.1 tooltip = production_speed_arms_factory_factor_tt }
-			add_to_variable = { GER_economy_production_speed_industrial_complex_factor = 0.1 tooltip = production_speed_industrial_complex_factor_tt }
-			42 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 3
-					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
-				}
-			}
-			65 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 3
-					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
-				}
-			}
-			add_tech_bonus = { name = GER_strategic_reserves bonus = 1.0 uses = 2 technology = excavation2 technology = excavation3 technology = excavation4 }
+			add_ideas = GER_A_Flexible_Military_Inudstry
 		}
 	}
-
-	focus = {
-		id = GER_autarky
-		icon = GFX_focus_GER_autarky_achieved
-		prerequisite = { focus = GER_four_year_plan }
-		x = 10
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 9 }
-		completion_reward = {
-			add_tech_bonus = {
-				name = GER_four_year_plan
-				bonus = 1.0
-				uses = 2
-				technology = advanced_machine_tools
-				technology = flexible_line
-				technology = assembly_line_production
-				technology = streamlined_line
-				technology = concentrated_industry3
-				technology = concentrated_industry4
-				technology = concentrated_industry5
-			}
-			add_tech_bonus = {
-				name = GER_autarky
-				bonus = 1.0
-				uses = 2
-				technology = excavation1
-				technology = excavation2
-				technology = excavation3
-				technology = excavation4
-				technology = excavation5
-			}
-			swap_ideas = { remove_idea = GER_autarky_idea add_idea = GER_autarky_idea2 }
-		}
-	}
-
 	focus = {
 		id = GER_hermann_goring_werke
 		icon = GFX_goal_saga_GER_FGB_industrialising_lower_saxony
 		prerequisite = { focus = GER_autarky }
-		x = 9
-		y = 3
-		cost = 5
+		x = 22
+		y = 4
+		cost = 4
 		dynamic = yes
 		ai_will_do = { factor = 9 }
 		available_if_capitulated = no
 		complete_tooltip = { }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			GER_economy_down = yes
 			52 = {
@@ -426,16 +522,16 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = GER_coal_liquidization
 		icon = GFX_goal_saga_GER_FGB_further_oil_exploitation
-		prerequisite = { focus = GER_autarky }
-		x = 11
-		y = 3
-		cost = 5
+		prerequisite = { focus = GER_ig_farben_contract }
+		x = 25
+		y = 4
+		cost = 4
 		ai_will_do = { factor = 4 }
 		available = { has_full_control_of_state = 65 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			custom_effect_tooltip = "Having IG Farben integrated into our economy will greatly help us."
 			if = {
@@ -466,132 +562,66 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
-		id = GER_autobahn
-		icon = GFX_focus_GER_reichsautobahn
-		prerequisite = { focus = GER_hh_kung focus = ITA_befriend_japan focus = GER_strategic_reserves focus = GER_hermann_goring_werke focus = GER_coal_liquidization }
-		x = 6
+		id = GER_buna
+		icon = GFX_focus_GER_rubber
+		prerequisite = { focus = GER_ig_farben_contract }
+		x = 27
 		y = 4
-		cost = 5
-		ai_will_do = { factor = 12 }
-		available = { }
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			every_state = {
-				limit = {
-					OR = { is_core_of = GER is_core_of = AUS }
-				}
-				add_state_modifier = {
-					modifier = { local_building_slots_factor = 0.30 }
-				}
-			}
-			64 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
-				}
-			}
-			59 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
-				}
-			}
 			60 = {
 				if = {
 					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
-				}
-			}
-			54 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
-				}
-			}
-			343 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
-				}
-			}
-			339 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
-				}
-			}
-			55 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
-				}
-			}
-			57 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = synthetic_refinery level = 4 instant_build = yes }
 				}
 			}
 		}
 	}
-
 	focus = {
-		id = GER_volkswagen_works
-		icon = GFX_goal_saga_GER_FGB_developing_the_rhineland
-		prerequisite = { focus = GER_autobahn }
-		mutually_exclusive = { focus = GER_kubelwagen_production }
-		x = 5
+		id = GER_salzgitter
+		icon = GFX_focus_generic_mineral_prospecting
+		prerequisite = { focus = GER_hermann_goring_werke }
+		x = 22
 		y = 5
-		cost = 5
-		ai_will_do = { factor = 1 }
+		cost = 3
+		ai_will_do = { factor = 5 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			59 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
-				}
-			}
-			GER_raise_economy_spirit = yes
-			add_to_variable = { GER_economy_consumer_goods_expected_value = -0.03 tooltip = consumer_goods_expected_value_tt }
-			add_to_variable = { GER_economy_production_speed_buildings_factor = 0.05 tooltip = production_speed_buildings_factor_tt }
+			add_resource = { type = steel amount = 24 state = 59 }
+			add_tech_bonus = { name = GER_salzgitter bonus = 1.0 uses = 2 technology = excavation1 technology = excavation2 technology = excavation3 technology = excavation4 technology = excavation5 }
 		}
 	}
-
 	focus = {
-		id = GER_kubelwagen_production
-		icon = GFX_focus_generic_motor_cycle
-		prerequisite = { focus = GER_autobahn }
-		mutually_exclusive = { focus = GER_volkswagen_works }
-		x = 7
-		y = 5
-		cost = 5
-		ai_will_do = { factor = 10 }
-		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		id = GER_extra_tech_slot
+		icon = GFX_goal_saga_GER_FGB_a_new_academy_of_sciences
+		prerequisite = { focus = GER_grosraumwirtschaft focus = GER_A_Stable_Economy focus = GER_export_drive focus = GER_Bolster_Military_Production focus = GER_salzgitter focus = GER_buna }
+		x = 8
+		y = 6
+		cost = 4
+		dynamic = yes
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			59 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
-				}
-			}
-			add_tech_bonus = { name = GER_kubelwagen_production bonus = 1.0 uses = 2 category = motorized_equipment category = cat_mechanized_equipment }
+			add_research_slot = 1
+			add_ideas = GER_Military_Research_Grants
 		}
 	}
-
 	focus = {
 		id = GER_german_war_economy
 		icon = GFX_goal_saga_GER_FGB_arms_industry
-		prerequisite = { focus = GER_volkswagen_works focus = GER_kubelwagen_production }
-		x = 4
+		prerequisite = { focus = GER_grosraumwirtschaft focus = GER_A_Stable_Economy focus = GER_export_drive focus = GER_Bolster_Military_Production focus = GER_salzgitter focus = GER_buna }
+		x = 20
 		y = 6
-		cost = 5
+		cost = 4
 		ai_will_do = { factor = 1 }
 		available_if_capitulated = no
 		available = { }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			custom_effect_tooltip = "Doing the focus before war with the allies will create imbalance and will greatly impact our economy."
 			if = {
@@ -648,39 +678,367 @@ focus_tree = {
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				set_state_flag = GER_german_war_economy
 			}
-			modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 }
+			GER_more_steel = yes
+		}
+	}
+	focus = {
+		id = GER_kaiser_wilhelm_institutes
+		icon = GFX_focus_generic_university_2
+		prerequisite = { focus = GER_extra_tech_slot }
+		x = 8
+		y = 7
+		cost = 4
+		ai_will_do = { factor = 50 }
+		available = { date > 1939.1.1 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	focus = {
+		id = GER_france_taken
+		icon = GFX_goal_saga_GER_FGB_rohm_occupy_eastern_france
+		prerequisite = { focus = GER_german_war_economy }
+		mutually_exclusive = { focus = GER_exploit_foreign_workers }
+		x = 15
+		y = 7
+		cost = 4
+		available = {
+			has_full_control_of_state = 8
+			has_full_control_of_state = 28
+			FRA = { has_capitulated = yes }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			hidden_effect = {
+				set_variable = { GER_france_conquered_production_cap = 0 }
+				set_variable = { GER_france_conquered_percent = 0 }
+			}
+			add_dynamic_modifier = { modifier = GER_france_conquered }
+			28 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
+			}
+			GER_more_steel = yes
+		}
+	}
+	focus = {
+		id = GER_exploit_foreign_workers
+		icon = GFX_goal_saga_GER_FGB_rohm_ruin_the_french_economy
+		prerequisite = { focus = GER_german_war_economy }
+		mutually_exclusive = { focus = GER_france_taken }
+		x = 17
+		y = 7
+		cost = 4
+		ai_will_do = { factor = 1 }
+		available = {
+			has_war_with = ENG
+			has_full_control_of_state = 16
+			has_full_control_of_state = 19
+			has_full_control_of_state = 14
+			has_full_control_of_state = 16
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = "Will relocate every mil/civ from France/Benelux to Germany"
+			activate_mission = GER_relocate_industry_civ
+			activate_mission = GER_relocate_industry_mil
+			GER_more_steel = yes
+		}
+	}
+	focus = {
+		id = GER_standardized_production
+		icon = GFX_focus_GER_ascension_of_speer
+		prerequisite = { focus = GER_german_war_economy }
+		x = 21
+		y = 7
+		cost = 3
+		ai_will_do = { factor = 10 }
+		available = { date > 1941.12.3 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			GER_raise_economy_spirit = yes
+			add_to_variable = { GER_economy_industrial_capacity_factory = 0.1 tooltip = industrial_capacity_factory_tt }
+			GER_more_steel = yes
+		}
+	}
+	focus = {
+		id = GER_synthetic_rubber
+		icon = GFX_focus_GER_subsidize_hoesch_benzin
+		prerequisite = { focus = GER_german_war_economy }
+		x = 25
+		y = 7
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			modify_building_resources = {
+        	   building = synthetic_refinery
+        	   resource = rubber
+        	   amount = 1
+			}
 			ITA = {
-				modify_building_resources = { building = synthetic_refinery resource = rubber amount = 1 }
+				modify_building_resources = {
+					building = synthetic_refinery
+					resource = rubber
+					amount = 1
+				 }
 			}
 		}
 	}
-
 	focus = {
-		id = GER_extra_tech_slot
-		icon = GFX_goal_saga_GER_FGB_a_new_academy_of_sciences
-		prerequisite = { focus = GER_volkswagen_works focus = GER_kubelwagen_production }
-		x = 6
-		y = 6
-		cost = 5
-		dynamic = yes
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
+		id = GER_committees_and_rings
+		icon = GFX_focus_GER_germanwareconomy
+		prerequisite = { focus = GER_standardized_production }
+		x = 21
+		y = 8
+		cost = 3
+		available = { has_war = yes }
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			add_research_slot = 1
-			add_ideas = GER_Military_Research_Grants
+			GER_raise_economy_spirit = yes
+			add_to_variable = { GER_economy_production_factory_max_efficiency_factor = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+			add_to_variable = { GER_economy_consumer_goods_expected_value = -0.05 tooltip = consumer_goods_expected_value_tt }
+		}
+	}
+	focus = {
+		id = GER_armament_miracle
+		icon = GFX_goal_generic_mils
+		prerequisite = { focus = GER_committees_and_rings }
+		x = 21
+		y = 9
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = no
+		available = { date > 1941.12.1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			every_country = {
+				limit = {
+					OR = { the_axis = yes original_tag = CZE original_tag = CRO original_tag = HUN }
+				}
+				add_ideas = GER_armaments_miracle
+			}
+			add_ideas = tot_economic_mobilisation
+			hidden_effect = {
+				set_temp_variable = { tz_gdu_super_card = 2 }
+				tz_gdu_super_announce = yes
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+					is_core_of = GER
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+					is_core_of = GER
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+					is_core_of = GER
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+					is_core_of = GER
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = GER_total_war
+		icon = GFX_GER_total_war
+		prerequisite = { focus = GER_committees_and_rings }
+		x = 23
+		y = 9
+		cost = 1
+		bypass = { has_global_flag = total_war }
+		complete_tooltip = { add_ideas = the_great_turn }
+		available = {
+			always = no
+			OR = {
+				date > 1943.3.1
+				AND = { surrender_progress > 0.01 has_war_with = SOV }
+				has_global_flag = GDU_dday_started
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = "This focus is just here so you can see the effect of Total War
+			"
+			add_ideas = the_great_turn
 		}
 	}
 
+	### The Ruhr and the factories of Europe
+
+	focus = {
+		id = GER_ruhr
+		icon = GFX_focus_GER_factories_for_resources
+		text_icon = GER_focus_style
+		x = 35
+		y = 0
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			57 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			51 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			GER_more_steel = yes
+		}
+	}
+	focus = {
+		id = GER_krupp
+		icon = GFX_focus_GER_krupp
+		prerequisite = { focus = GER_ruhr }
+		x = 32
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			57 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 6
+					add_building_construction = { type = arms_factory level = 6 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_siemens
+		icon = GFX_focus_generic_electrification
+		prerequisite = { focus = GER_ruhr }
+		x = 38
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			64 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			64 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_skoda
+		icon = GFX_focus_CZE_skoda_menace
+		prerequisite = { focus = GER_krupp }
+		x = 31
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 5 }
+		available = { 9 = { is_controlled_by = ROOT } }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			9 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 6
+					add_building_construction = { type = arms_factory level = 6 instant_build = yes }
+				}
+			}
+			add_equipment_bonus = { name = GER_skoda bonus = { light_tank_chassis = { build_cost_ic = -0.15 instant = yes } } }
+		}
+	}
+	focus = {
+		id = GER_rheinmetall
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = GER_krupp }
+		x = 33
+		y = 2
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = GER_rheinmetall bonus = 1.0 uses = 2 category = artillery }
+		}
+	}
+	focus = {
+		id = GER_opel_blitz
+		icon = GFX_focus_GER_kdf_wagen
+		prerequisite = { focus = GER_siemens }
+		x = 37
+		y = 2
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			64 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
+			}
+			add_equipment_bonus = { name = GER_opel_blitz bonus = { motorized_equipment = { build_cost_ic = -0.2 instant = yes } } }
+			add_tech_bonus = { name = GER_opel_blitz bonus = 1.5 uses = 1 category = motorized_equipment }
+			add_tech_bonus = { name = GER_opel_blitz bonus = 1.0 uses = 1 technology = armored_car2 }
+		}
+	}
+	focus = {
+		id = GER_zeiss
+		icon = GFX_focus_NORDIC_dem_selector_research
+		prerequisite = { focus = GER_siemens }
+		x = 39
+		y = 2
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = GER_zeiss bonus = 1.5 uses = 2 category = electronics }
+		}
+	}
 	focus = {
 		id = GER_integrate_war_economies
 		icon = GFX_goal_saga_GER_FGB_rohm_seize_the_means_of_production
-		prerequisite = { focus = GER_volkswagen_works focus = GER_kubelwagen_production }
-		x = 8
-		y = 6
-		cost = 5
+		prerequisite = { focus = GER_skoda focus = GER_rheinmetall focus = GER_opel_blitz focus = GER_zeiss }
+		x = 35
+		y = 3
+		cost = 4
 		available = { }
 		ai_will_do = { factor = 1 }
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			GER_economy_down = yes
 			60 = {
@@ -715,6 +1073,46 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 4
 				add_building_construction = { type = arms_factory level = 4 instant_build = yes }
 			}
+			41 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			43 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			46 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			48 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			70 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			109 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			2 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = GER_establish_the_Einheitspakt
+		icon = GFX_focus_NORDIC_com_capstone_civilian
+		prerequisite = { focus = GER_integrate_war_economies }
+		x = 31
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
 			hidden_effect = {
 				if = {
 					limit = {
@@ -814,256 +1212,303 @@ focus_tree = {
 				add_ideas = GER_Einheitspakt_Member
 			}
 			CZE = { add_ideas = GER_Einheitspakt_Member }
-			41 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-			43 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-			46 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-			48 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-			70 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-			109 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
-			2 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
+		}
+	}
+	focus = {
+		id = GER_captured_arsenals
+		icon = GFX_goal_generic_production2
+		prerequisite = { focus = GER_integrate_war_economies }
+		x = 33
+		y = 4
+		cost = 4
+		ai_will_do = { factor = 5 }
+		available = { FRA = { has_capitulated = yes } }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			GER_raise_army_spirit = yes
+			add_to_variable = { GER_military_equipment_capture = 0.1 tooltip = equipment_capture_tt }
+			add_equipment_bonus = { name = GER_captured_arsenals bonus = { motorized_equipment = { build_cost_ic = -0.1 instant = yes } artillery_equipment = { build_cost_ic = -0.1 instant = yes } } }
+		}
+	}
+	focus = {
+		id = GER_norwegian_ore
+		icon = GFX_focus_generic_mining_industry
+		prerequisite = { focus = GER_integrate_war_economies }
+		x = 35
+		y = 4
+		cost = 4
+		ai_will_do = { factor = 5 }
+		available = { 110 = { is_controlled_by = ROOT } }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_resource = { type = aluminium amount = 40 state = 110 }
+			add_resource = { type = steel amount = 40 state = 110 }
+			GER_more_steel = yes
+		}
+	}
+	focus = {
+		id = GER_pressure_sweden
+		icon = GFX_focus_generic_invade_sweden
+		prerequisite = { focus = GER_integrate_war_economies }
+		x = 37
+		y = 4
+		cost = 4
+		available = { NOR = { has_capitulated = yes } }
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			GER_economy_up = yes
+			add_war_support = 0.05
+			SWE = { give_resource_rights = { receiver = GER state = 666 } }
+		}
+	}
+	focus = {
+		id = GER_krivoi_rog
+		icon = GFX_focus_generic_steel_mill
+		prerequisite = { focus = GER_integrate_war_economies }
+		x = 39
+		y = 4
+		cost = 4
+		ai_will_do = { factor = 5 }
+		available = { 226 = { is_controlled_by = ROOT } }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_resource = { type = steel amount = 80 state = 226 }
+			GER_more_steel = yes
 		}
 	}
 
+	### The Reichsbahn and the Todt Organization
+
 	focus = {
-		id = GER_short_war_economy
-		icon = GFX_goal_saga_GER_FGB_bolster_the_reichsmark
-		prerequisite = { focus = GER_german_war_economy }
-		mutually_exclusive = { focus = GER_long_war_economy }
-		x = 5
+		id = GER_reichsbahn
+		icon = GFX_focus_generic_railroad
+		text_icon = GER_focus_style
+		x = 35
+		y = 6
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = GER_reichsbahn bonus = 1.0 uses = 1 category = train_tech }
+			GER_raise_army_spirit = yes
+			add_to_variable = { GER_military_production_speed_rail_way_factor = 0.25 tooltip = production_speed_rail_way_factor_tt }
+			custom_effect_tooltip = GER_free_rail_steel_tt
+			hidden_effect = {
+				add_to_variable = { GER_st_cap = 1 }
+				GER_rail_level_up = yes
+			}
+		}
+	}
+	focus = {
+		id = GER_todt_organization
+		icon = GFX_focus_GER_form_organization_todt
+		prerequisite = { focus = GER_reichsbahn }
+		x = 32
 		y = 7
-		cost = 3
-		ai_will_do = { factor = 10 }
-		available = { has_war_with = ENG }
+		cost = 4
+		ai_will_do = { factor = 5 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			GER_raise_economy_spirit = yes
-			add_to_variable = { GER_economy_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { GER_economy_consumer_goods_expected_value = -0.05 tooltip = consumer_goods_expected_value_tt }
-			add_to_variable = { GER_economy_production_speed_arms_factory_factor = -0.1 tooltip = production_speed_arms_factory_factor_tt }
+			add_to_variable = { GER_economy_production_speed_buildings_factor = 0.15 tooltip = production_speed_buildings_factor_tt }
+			52 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
 		}
 	}
-
 	focus = {
-		id = GER_long_war_economy
-		icon = GFX_focus_GER_ascension_of_todt
-		prerequisite = { focus = GER_german_war_economy }
-		mutually_exclusive = { focus = GER_short_war_economy }
-		x = 7
+		id = GER_rolling_stock
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		prerequisite = { focus = GER_reichsbahn }
+		x = 38
 		y = 7
-		cost = 3
-		ai_will_do = { factor = 10 }
-		available = { has_war_with = ENG }
+		cost = 4
+		ai_will_do = { factor = 5 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			GER_raise_economy_spirit = yes
-			add_to_variable = { GER_economy_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { GER_economy_production_speed_arms_factory_factor = 0.2 tooltip = production_speed_arms_factory_factor_tt }
-			add_to_variable = { GER_economy_consumer_goods_expected_value = 0.05 tooltip = consumer_goods_expected_value_tt }
+			65 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				}
+			}
+			add_equipment_bonus = { name = GER_rolling_stock bonus = { train_equipment = { build_cost_ic = -0.25 instant = yes } } }
 		}
 	}
-
 	focus = {
-		id = GER_france_taken
-		icon = GFX_goal_saga_GER_FGB_rohm_occupy_eastern_france
-		prerequisite = { focus = GER_german_war_economy }
-		mutually_exclusive = { focus = GER_exploit_foreign_workers }
-		x = 1
+		id = GER_autobahn
+		icon = GFX_focus_GER_reichsautobahn
+		prerequisite = { focus = GER_todt_organization }
+		x = 30
 		y = 8
-		cost = 5
-		available = {
-			has_full_control_of_state = 8
-			has_full_control_of_state = 28
-			FRA = { has_capitulated = yes }
+		cost = 4
+		ai_will_do = { factor = 12 }
+		available = { }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_state = {
+				limit = {
+					OR = { is_core_of = GER is_core_of = AUS }
+				}
+				add_state_modifier = {
+					modifier = { local_building_slots_factor = 0.30 }
+				}
+			}
+			64 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
+				}
+			}
+			59 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
+				}
+			}
+			60 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
+				}
+			}
+			54 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
+				}
+			}
+			343 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
+				}
+			}
+			339 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
+				}
+			}
+			55 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
+				}
+			}
+			57 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 10 instant_build = yes }
+				}
+			}
 		}
+	}
+	focus = {
+		id = GER_west_wall
+		icon = GFX_goal_saga_GER_FGB_defensive_tactics
+		prerequisite = { focus = GER_todt_organization }
+		x = 32
+		y = 8
+		cost = 4
+		ai_will_do = { factor = 8 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = todt
+			50 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					custom_effect_tooltip = GER_west_wall_forts
+					hidden_effect = {
+						add_building_construction = { type = bunker level = 3 province = 11640 instant_build = yes }
+						add_building_construction = { type = bunker level = 3 province = 6712 instant_build = yes }
+						add_building_construction = { type = bunker level = 3 province = 6542 instant_build = yes }
+						add_building_construction = { type = bunker level = 3 province = 3530 instant_build = yes }
+					}
+				}
+			}
+			42 = { custom_effect_tooltip = GER_west_wall_forts }
+			hidden_effect = {
+				42 = {
+					if = {
+						limit = { is_controlled_by = ROOT }
+						add_building_construction = { type = bunker level = 3 province = 3558 instant_build = yes }
+						add_building_construction = { type = bunker level = 3 province = 563 instant_build = yes }
+						add_building_construction = { type = bunker level = 3 province = 11531 instant_build = yes }
+						add_building_construction = { type = bunker level = 3 province = 9575 instant_build = yes }
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_reinforced_concrete
+		icon = GFX_focus_GER_optimize_reich_labour_service
+		prerequisite = { focus = GER_todt_organization }
+		x = 34
+		y = 8
+		cost = 3
+		ai_will_do = { factor = 5 }
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			hidden_effect = {
-				set_variable = { GER_france_conquered_production_cap = 0 }
-				set_variable = { GER_france_conquered_percent = 0 }
-			}
-			add_dynamic_modifier = { modifier = GER_france_conquered }
-			28 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
-			}
+			add_tech_bonus = { name = GER_reinforced_concrete bonus = 1.0 uses = 2 category = construction_tech }
+			add_tech_bonus = { name = GER_reinforced_concrete bonus = 3.0 uses = 2 technology = construction4 technology = construction5 }
 		}
 	}
-
 	focus = {
-		id = GER_exploit_foreign_workers
-		icon = GFX_goal_saga_GER_FGB_rohm_ruin_the_french_economy
-		prerequisite = { focus = GER_german_war_economy }
-		mutually_exclusive = { focus = GER_france_taken }
-		x = 3
+		id = GER_kriegslokomotive
+		icon = GFX_focus_GER_kriegslokomotive
+		prerequisite = { focus = GER_rolling_stock }
+		x = 38
 		y = 8
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = {
-			has_war_with = ENG
-			has_full_control_of_state = 16
-			has_full_control_of_state = 19
-			has_full_control_of_state = 14
-			has_full_control_of_state = 16
-		}
-		available_if_capitulated = yes
+		cost = 4
+		ai_will_do = { factor = 5 }
+		available = { date > 1942.1.1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			custom_effect_tooltip = "Will relocate every mil/civ from France/Benelux to Germany"
-			activate_mission = GER_relocate_industry_civ
-			activate_mission = GER_relocate_industry_mil
+			GER_raise_army_spirit = yes
+			add_to_variable = { GER_military_supply_consumption_factor = -0.1 tooltip = supply_consumption_factor_tt }
 		}
 	}
-
 	focus = {
-		id = GER_standardized_production
-		icon = GFX_focus_GER_ascension_of_speer
-		prerequisite = { focus = GER_short_war_economy focus = GER_long_war_economy }
-		mutually_exclusive = { focus = GER_competing_designs }
-		x = 5
-		y = 8
-		cost = 3
-		ai_will_do = { factor = 10 }
-		available = { date > 1941.12.3 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			GER_raise_economy_spirit = yes
-			add_to_variable = { GER_economy_production_factory_max_efficiency_factor = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
-			add_to_variable = { GER_economy_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
-			add_to_variable = { GER_economy_line_change_production_efficiency_factor = -0.2 tooltip = line_change_production_efficiency_factor_tt }
-		}
-	}
-
-	focus = {
-		id = GER_competing_designs
-		icon = GFX_focus_GER_rally_the_industrialists
-		prerequisite = { focus = GER_short_war_economy focus = GER_long_war_economy }
-		mutually_exclusive = { focus = GER_standardized_production }
-		x = 7
-		y = 8
-		cost = 3
-		ai_will_do = { factor = 1 }
-		available = { date > 1941.12.3 }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			GER_raise_economy_spirit = yes
-			add_to_variable = { GER_economy_line_change_production_efficiency_factor = 0.25 tooltip = line_change_production_efficiency_factor_tt }
-			add_to_variable = { GER_economy_production_factory_start_efficiency_factor = 0.1 tooltip = production_factory_start_efficiency_factor_tt }
-			add_to_variable = { GER_economy_research_speed_factor = 0.05 tooltip = research_speed_factor_tt }
-		}
-	}
-
-	focus = {
-		id = GER_armament_miracle
-		icon = GFX_goal_generic_mils
-		prerequisite = { focus = GER_standardized_production focus = GER_competing_designs }
-		x = 6
+		id = GER_flak_36
+		icon = GFX_focus_generic_air_defense
+		prerequisite = { focus = GER_west_wall }
+		x = 32
 		y = 9
-		cost = 3
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = no
-		available = { date > 1941.12.1 }
+		cost = 2
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
-			every_country = {
+			every_state = {
 				limit = {
-					OR = { the_axis = yes original_tag = CZE original_tag = CRO original_tag = HUN }
+					OR = { is_core_of = GER is_core_of = AUS is_core_of = CZE }
 				}
-				add_ideas = GER_armaments_miracle
-			}
-			add_ideas = tot_economic_mobilisation
-			hidden_effect = {
-				set_temp_variable = { tz_gdu_super_card = 2 }
-				tz_gdu_super_announce = yes
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
-					is_core_of = GER
-				}
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
-					is_core_of = GER
-				}
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
-					is_core_of = GER
-				}
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = { building = arms_factory size > 1 include_locked = yes }
-					is_core_of = GER
-				}
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
 			}
 		}
 	}
 
-	focus = {
-		id = GER_total_war
-		icon = GFX_GER_total_war
-		prerequisite = { focus = GER_armament_miracle }
-		x = 6
-		y = 10
-		cost = 1
-		bypass = { has_global_flag = total_war }
-		complete_tooltip = { add_ideas = the_great_turn }
-		available = {
-			always = no
-			OR = {
-				date > 1943.3.1
-				AND = { surrender_progress > 0.01 has_war_with = SOV }
-				has_global_flag = GDU_dday_started
-			}
-		}
-		completion_reward = {
-			custom_effect_tooltip = "This focus is just here so you can see the effect of Total War
-			"
-			add_ideas = the_great_turn
-		}
-	}
-
-	### Diplomacy, the war in the West and Africa
+	### Foreign policy and the war in the West
 
 	focus = {
 		id = GER_rhineland
 		icon = GFX_goal_saga_GER_FGB_hitlers_coup
-		x = 19
+		text_icon = GER_focus_style
+		x = 52
 		y = 0
 		cost = 10
 		available = { }
 		bypass = { }
 		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
 			42 = { set_demilitarized_zone = no }
 			51 = { set_demilitarized_zone = no }
@@ -1072,7 +1517,6 @@ focus_tree = {
 			899 = { set_demilitarized_zone = no }
 			add_political_power = 120
 			add_war_support = 0.1
-			army_experience = 25
 			add_named_threat = {
 				threat = 5
 				name = GER_rhineland
@@ -1082,19 +1526,34 @@ focus_tree = {
 			}
 		}
 	}
-
+	focus = {
+		id = GER_condor_legion
+		icon = GFX_focus_GER_airforce
+		prerequisite = { focus = GER_rhineland }
+		x = 48
+		y = 1
+		cost = 4
+		ai_will_do = { factor = 5 }
+		available = { date > 1936.7.25 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			air_experience = 100
+			add_tech_bonus = { name = GER_condor_legion bonus = 1.5 uses = 2 category = cas_bomber }
+			add_tech_bonus = { name = GER_condor_legion bonus = 1.0 uses = 2 category = cat_anti_air }
+		}
+	}
 	focus = {
 		id = GER_anschluss
 		icon = GFX_goal_saga_GER_FGB_rohm_march_into_the_osterreich
 		prerequisite = { focus = GER_rhineland }
-		x = 19
+		x = 52
 		y = 1
 		cost = 10
 		available = { date > 1936.8.1 }
 		cancel_if_invalid = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
 		completion_reward = {
 			GER_economy_up = yes
-			army_experience = 25
 			add_political_power = 75
 			add_war_support = 0.1
 			add_stability = 0.05
@@ -1172,20 +1631,21 @@ focus_tree = {
 				tz_gdu_super_announce = yes
 				AUS = { remove_state_core = 152 remove_state_core = 153 remove_state_core = 4 remove_state_core = 347 }
 			}
+			GER_more_steel = yes
 		}
 	}
-
 	focus = {
 		id = GER_demand_sudetenland
 		icon = GFX_goal_saga_GER_FGB_rohm_reclaim_silesia
 		prerequisite = { focus = GER_anschluss }
-		x = 17
+		x = 50
 		y = 2
 		cost = 10
 		will_lead_to_war_with = FRA
 		available = { }
 		bypass = { }
 		cancel_if_invalid = yes
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			GER = {
 				if = {
@@ -1241,50 +1701,15 @@ focus_tree = {
 			}
 		}
 	}
-
-	focus = {
-		id = GER_demand_memel
-		icon = GFX_goal_saga_GER_FGB_rohm_integrate_the_frontier_areas
-		prerequisite = { focus = GER_anschluss }
-		x = 21
-		y = 2
-		cost = 5
-		bypass = { }
-		completion_reward = {
-			188 = { add_claim_by = GER }
-			85 = { add_claim_by = GER }
-			86 = { add_claim_by = GER }
-			762 = { add_claim_by = GER }
-			GER = {
-				add_state_core = 188
-				transfer_state = 188
-			}
-			add_named_threat = { threat = 3 name = GER_demand_memel_threat }
-			hidden_effect = {
-				if = {
-					limit = {
-						GER = { is_ai = no }
-					}
-					POL = { load_oob = "POL_spawn" }
-				}
-				if = {
-					limit = {
-						GER = { is_ai = no }
-					}
-					POL = { load_oob = "POL_1939_naval_mtg" }
-				}
-			}
-		}
-	}
-
 	focus = {
 		id = GER_soviet_treaty
 		icon = GFX_goal_saga_GER_FGB_rohm_cooperate_with_the_dnbap
 		prerequisite = { focus = GER_anschluss }
-		x = 24
+		x = 52
 		y = 2
 		cost = 10
 		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			SOV = {
 				country_event = { id = germany.75 days = 1 }
@@ -1319,17 +1744,52 @@ focus_tree = {
 			}
 		}
 	}
-
+	focus = {
+		id = GER_demand_memel
+		icon = GFX_goal_saga_GER_FGB_rohm_integrate_the_frontier_areas
+		prerequisite = { focus = GER_anschluss }
+		x = 54
+		y = 2
+		cost = 5
+		bypass = { }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			188 = { add_claim_by = GER }
+			85 = { add_claim_by = GER }
+			86 = { add_claim_by = GER }
+			762 = { add_claim_by = GER }
+			GER = {
+				add_state_core = 188
+				transfer_state = 188
+			}
+			add_named_threat = { threat = 3 name = GER_demand_memel_threat }
+			hidden_effect = {
+				if = {
+					limit = {
+						GER = { is_ai = no }
+					}
+					POL = { load_oob = "POL_spawn" }
+				}
+				if = {
+					limit = {
+						GER = { is_ai = no }
+					}
+					POL = { load_oob = "POL_1939_naval_mtg" }
+				}
+			}
+		}
+	}
 	focus = {
 		id = GER_end_of_czechoslovakia
 		icon = GFX_focus_GER_fate_of_czechoslovakia
 		prerequisite = { focus = GER_demand_sudetenland }
-		x = 17
+		x = 50
 		y = 3
 		cost = 10
 		available = { }
 		bypass = { }
 		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			GER_economy_up = yes
 			add_timed_idea = { idea = German_tank_bonus days = 365 }
@@ -1423,19 +1883,20 @@ focus_tree = {
 					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 				}
 			}
+			GER_more_steel = yes
 		}
 	}
-
 	focus = {
 		id = GER_mol_rib_pact
 		icon = GFX_focus_GER_molotov_ribbentrop_pact
 		prerequisite = { focus = GER_demand_memel }
-		x = 21
+		x = 54
 		y = 3
 		cost = 1
 		available = { date > 1939.8.20 has_completed_focus = GER_demand_memel }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP FOCUS_FILTER_AIR_XP }
 		completion_reward = {
 			881 = {
 				add_extra_state_shared_building_slots = 10
@@ -1483,13 +1944,13 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = GER_danzig_or_war
 		icon = GFX_focus_GER_fall_weis
 		prerequisite = { focus = GER_end_of_czechoslovakia }
 		prerequisite = { focus = GER_mol_rib_pact }
-		x = 19
+		text_icon = GER_focus_style
+		x = 52
 		y = 4
 		cost = 0.2
 		will_lead_to_war_with = POL
@@ -1497,6 +1958,7 @@ focus_tree = {
 		bypass = { }
 		cancel_if_invalid = no
 		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
 			hidden_effect = {
 				FRA = { activate_mission = FRA_TZAR_RELOCATION_CIV activate_mission = FRA_TZAR_RELOCATION_MIL activate_mission = FRA_held }
@@ -1571,10 +2033,7 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					OR = {
-						has_completed_focus = GER_Schact_Plan
-						has_completed_focus = GER_armament_in_depth
-					}
+					has_completed_focus = GER_Schact_Plan
 				}
 				custom_effect_tooltip = GER_ready_for_war_tt
 				42 = {
@@ -1587,18 +2046,18 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = GER_weserubung
 		icon = GFX_focus_GER_operation_wesserubung
 		prerequisite = { focus = GER_danzig_or_war }
-		x = 17
+		x = 45
 		y = 5
 		cost = 1
 		will_lead_to_war_with = NOR
 		available = { has_war_with = ENG }
 		bypass = { }
 		ai_will_do = { factor = 1000 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			hidden_effect = {
 				if = {
@@ -1649,12 +2108,11 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = GER_fall_gelb
 		icon = GFX_goal_saga_GER_FGB_rohm_prepare_for_a_strike_against_the_lion
 		prerequisite = { focus = GER_danzig_or_war }
-		x = 19
+		x = 52
 		y = 5
 		cost = 1
 		available = {
@@ -1671,6 +2129,7 @@ focus_tree = {
 		will_lead_to_war_with = HOL
 		will_lead_to_war_with = FRA
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			FRA = { }
 			every_country = {
@@ -1724,14 +2183,14 @@ focus_tree = {
 					}
 				}
 			}
+			GER_hq_small = yes
 		}
 	}
-
 	focus = {
 		id = GER_afrikakorps
 		icon = GFX_goal_saga_GER_FGB_noske_plan_blau
 		prerequisite = { focus = GER_danzig_or_war }
-		x = 28
+		x = 61
 		y = 5
 		cost = 2
 		ai_will_do = { factor = 10 }
@@ -1742,6 +2201,7 @@ focus_tree = {
 			date > 1941.08.01
 		}
 		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			load_oob = "ITA_AfrikaKorps"
 			GER_raise_army_spirit = yes
@@ -1749,147 +2209,16 @@ focus_tree = {
 			add_to_variable = { GER_military_heat_attrition_factor = -0.1 tooltip = heat_attrition_factor_tt }
 		}
 	}
-
-	focus = {
-		id = GER_Goring5
-		icon = GFX_focus_SWI_abandon_neutrality
-		prerequisite = { focus = GER_fall_gelb focus = GER_weserubung }
-		x = 10
-		y = 6
-		cost = 5
-		available = { date > 1941.10.1 has_full_control_of_state = 19 has_full_control_of_state = 14 has_full_control_of_state = 16 }
-		ai_will_do = { factor = 12 }
-		completion_reward = {
-			SWI = {
-				SWI = {
-					division_template = {
-						name = "Strelkoviy Batal'on"
-						priority = 0
-						regiments = {
-							infantry = { x = 0 y = 0 }
-							infantry = { x = 0 y = 1 }
-							infantry = { x = 0 y = 2 }
-							infantry = { x = 0 y = 3 }
-							infantry = { x = 0 y = 4 }
-							infantry = { x = 1 y = 0 }
-							infantry = { x = 1 y = 1 }
-							infantry = { x = 1 y = 2 }
-							infantry = { x = 1 y = 3 }
-							infantry = { x = 1 y = 4 }
-							infantry = { x = 2 y = 0 }
-							infantry = { x = 2 y = 1 }
-							infantry = { x = 2 y = 2 }
-							infantry = { x = 2 y = 3 }
-							anti_air_brigade = { x = 2 y = 4 }
-							artillery_brigade = { x = 3 y = 0 }
-							anti_tank_brigade = { x = 3 y = 1 }
-							artillery_brigade = { x = 3 y = 2 }
-							artillery_brigade = { x = 3 y = 3 }
-						}
-						support = {
-							engineer = { x = 0 y = 0 }
-							recon = { x = 0 y = 1 }
-							logistics_company = { x = 0 y = 2 }
-						}
-					}
-					every_state = {
-						limit = {
-							AND = { is_controlled_by = SWI }
-						}
-						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
-						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
-						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
-						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
-						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
-						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
-					}
-				}
-			}
-			every_country = {
-				limit = {
-					OR = { is_in_faction_with = GER tag = GER }
-				}
-				declare_war_on = { target = SWI type = annex_everything }
-			}
-			ENG = { add_to_faction = SWI }
-		}
-	}
-
-	focus = {
-		id = GER_improve_national_spirit
-		icon = GFX_goal_saga_GER_FGB_rohm_march_to_the_brandenburg_gates
-		prerequisite = { focus = GER_fall_gelb focus = GER_weserubung }
-		x = 12
-		y = 6
-		cost = 10
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = GER_improve_national_spirit_tooltip
-				OR = {
-					GER = { controls_state = 126 }
-					any_other_country = { is_in_faction_with = GER controls_state = 126 }
-				}
-				OR = {
-					GER = { controls_state = 16 }
-					any_other_country = { is_in_faction_with = GER controls_state = 16 }
-				}
-			}
-		}
-		cancel = {
-			AND = {
-				has_war = no
-				126 = {
-					owner = {
-						NOT = { tag = GER }
-						NOT = { is_in_faction_with = GER }
-					}
-				}
-				16 = {
-					owner = {
-						NOT = { tag = GER }
-						NOT = { is_in_faction_with = GER }
-					}
-				}
-			}
-		}
-		cancel_if_invalid = no
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			remove_ideas = sour_loser
-			add_ideas = triumphant_will
-		}
-	}
-
-	focus = {
-		id = GER_sealion
-		icon = GFX_focus_attack_britain
-		prerequisite = { focus = GER_fall_gelb focus = GER_weserubung }
-		x = 16
-		y = 6
-		cost = 5
-		available = {
-			ENG = {
-				NOT = { controls_state = 118 }
-			}
-		}
-		ai_will_do = { factor = 1000 }
-		completion_reward = {
-			every_state = {
-				limit = { is_core_of = ENG }
-				remove_dynamic_modifier = { modifier = ENG_isles_defence }
-			}
-		}
-	}
-
 	focus = {
 		id = GER_atlantikwall
 		icon = GFX_focus_generic_coastal_fort
-		prerequisite = { focus = GER_fall_gelb focus = GER_weserubung }
-		x = 25
+		prerequisite = { focus = GER_weserubung focus = GER_fall_gelb }
+		x = 45
 		y = 6
 		cost = 5
 		ai_will_do = { factor = 1 }
 		available = { has_full_control_of_state = 19 has_full_control_of_state = 14 has_full_control_of_state = 16 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			load_oob = "GER_dday_inf"
 			99 = {
@@ -2119,13 +2448,12 @@ focus_tree = {
 			910 = { gpt_coast_forts = yes }
 		}
 	}
-
 	focus = {
 		id = GER_defend_the_beaches
 		icon = GFX_goal_saga_GER_FGB_analyze_past_mistakes
 		prerequisite = { focus = GER_atlantikwall }
 		mutually_exclusive = { focus = GER_armored_reserve }
-		x = 24
+		x = 44
 		y = 7
 		cost = 2
 		ai_will_do = { factor = 10 }
@@ -2137,13 +2465,12 @@ focus_tree = {
 			add_to_variable = { GER_military_max_dig_in_factor = 0.1 tooltip = max_dig_in_factor_tt }
 		}
 	}
-
 	focus = {
 		id = GER_armored_reserve
 		icon = GFX_goal_generic_army_tanks
 		prerequisite = { focus = GER_atlantikwall }
 		mutually_exclusive = { focus = GER_defend_the_beaches }
-		x = 26
+		x = 46
 		y = 7
 		cost = 2
 		ai_will_do = { factor = 10 }
@@ -2155,17 +2482,17 @@ focus_tree = {
 			add_to_variable = { GER_military_land_reinforce_rate = 0.05 tooltip = land_reinforce_rate_tt }
 		}
 	}
-
 	focus = {
 		id = GER_ardennenoffensive
 		icon = GFX_focus_generic_forest_brothers
 		prerequisite = { focus = GER_defend_the_beaches focus = GER_armored_reserve }
-		x = 25
+		x = 45
 		y = 8
 		cost = 1
 		available = { Date > 1941.1.1 has_global_flag = GDU_dday_started has_completed_focus = GER_ussr_war_goal }
 		ai_will_do = { factor = 1000 }
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			GER = {
 				add_timed_idea = { idea = GER_ardennenoffensive days = 45 }
@@ -2207,27 +2534,27 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = GER_Recruit_The_SS
 		icon = GFX_goal_saga_GER_FGB_rohm_offer_the_ss_integration
-		prerequisite = { focus = GER_fall_gelb focus = GER_weserubung }
-		x = 14
+		prerequisite = { focus = GER_weserubung focus = GER_fall_gelb }
+		x = 48
 		y = 6
 		cost = 5
 		ai_will_do = { factor = 10 }
 		available = { }
 		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			load_oob = "Waffen"
+			GER_hq_small = yes
 		}
 	}
-
 	focus = {
 		id = GER_ss_panzer_corps
 		icon = GFX_focus_GER_expand_ss_security_duties
 		prerequisite = { focus = GER_Recruit_The_SS }
-		x = 14
+		x = 48
 		y = 7
 		cost = 3
 		ai_will_do = { factor = 10 }
@@ -2243,16 +2570,302 @@ focus_tree = {
 					mechanized_equipment = { build_cost_ic = -0.05 instant = yes }
 				}
 			}
-			army_experience = 25
 		}
 	}
-
+	focus = {
+		id = GER_Goring5
+		icon = GFX_focus_SWI_abandon_neutrality
+		prerequisite = { focus = GER_weserubung focus = GER_fall_gelb }
+		x = 50
+		y = 6
+		cost = 5
+		available = { date > 1941.10.1 has_full_control_of_state = 19 has_full_control_of_state = 14 has_full_control_of_state = 16 }
+		ai_will_do = { factor = 12 }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			SWI = {
+				SWI = {
+					division_template = {
+						name = "Strelkoviy Batal'on"
+						priority = 0
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+							infantry = { x = 0 y = 4 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 1 y = 3 }
+							infantry = { x = 1 y = 4 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							infantry = { x = 2 y = 3 }
+							anti_air_brigade = { x = 2 y = 4 }
+							artillery_brigade = { x = 3 y = 0 }
+							anti_tank_brigade = { x = 3 y = 1 }
+							artillery_brigade = { x = 3 y = 2 }
+							artillery_brigade = { x = 3 y = 3 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							recon = { x = 0 y = 1 }
+							logistics_company = { x = 0 y = 2 }
+						}
+					}
+					every_state = {
+						limit = {
+							AND = { is_controlled_by = SWI }
+						}
+						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
+						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
+						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
+						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
+						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
+						create_unit = { division = "division_template = \"Strelkoviy Batal'on\" start_experience_factor = 1 start_equipment_factor = 1.0" owner = SWI }
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					OR = { is_in_faction_with = GER tag = GER }
+				}
+				declare_war_on = { target = SWI type = annex_everything }
+			}
+			ENG = { add_to_faction = SWI }
+		}
+	}
+	focus = {
+		id = GER_seized_gold
+		icon = GFX_focus_GER_the_swiss_gold
+		prerequisite = { focus = GER_Goring5 }
+		x = 50
+		y = 7
+		cost = 4
+		available = { has_full_control_of_state = 3 }
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			GER_economy_up = yes
+			every_state = {
+				limit = {
+					is_core_of = SWI
+				}
+				add_compliance = 60
+			}
+			845 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			3 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			151 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			845 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			3 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			151 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_reintegrate_luxemburg_and_alsace_lorraine
+		icon = GFX_focus_peopletroll
+		prerequisite = { focus = GER_fall_gelb }
+		x = 52
+		y = 6
+		cost = 4
+		available = { has_full_control_of_state = 8 has_full_control_of_state = 28 has_full_control_of_state = 19 has_full_control_of_state = 14 has_full_control_of_state = 16 }
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			GER_economy_up = yes
+			add_state_core = 8
+			add_state_core = 28
+			add_war_support = 0.05
+			if = {
+				limit = {
+					NOT = { owns_state = 28 }
+				}
+				transfer_state = 28
+			}
+			28 = { set_state_name = "Elsass-Lothringen" }
+			set_province_name = { id = 9503 name = "Strassburg" }
+			set_province_name = { id = 678 name = "Mulhausen" }
+			FRA = {
+				country_event = { id = wtt_germany.63 }
+			}
+		}
+	}
+	focus = {
+		id = GER_improve_national_spirit
+		icon = GFX_goal_saga_GER_FGB_rohm_march_to_the_brandenburg_gates
+		prerequisite = { focus = GER_weserubung focus = GER_fall_gelb }
+		x = 54
+		y = 6
+		cost = 10
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_improve_national_spirit_tooltip
+				OR = {
+					GER = { controls_state = 126 }
+					any_other_country = { is_in_faction_with = GER controls_state = 126 }
+				}
+				OR = {
+					GER = { controls_state = 16 }
+					any_other_country = { is_in_faction_with = GER controls_state = 16 }
+				}
+			}
+		}
+		cancel = {
+			AND = {
+				has_war = no
+				126 = {
+					owner = {
+						NOT = { tag = GER }
+						NOT = { is_in_faction_with = GER }
+					}
+				}
+				16 = {
+					owner = {
+						NOT = { tag = GER }
+						NOT = { is_in_faction_with = GER }
+					}
+				}
+			}
+		}
+		cancel_if_invalid = no
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			remove_ideas = sour_loser
+			add_ideas = triumphant_will
+			GER_hq_medium = yes
+		}
+	}
+	focus = {
+		id = GER_Bomb_Britain
+		icon = GFX_focus_GER_bomber
+		prerequisite = { focus = GER_weserubung focus = GER_fall_gelb }
+		x = 57
+		y = 6
+		cost = 2
+		available = { has_war_with = ENG }
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_timed_idea = { idea = GER_Battle_of_Britain days = 90 }
+		}
+	}
+	focus = {
+		id = GER_bomb_airfields
+		icon = GFX_focus_generic_daytime_bombing
+		prerequisite = { focus = GER_Bomb_Britain }
+		mutually_exclusive = { focus = GER_bomb_london }
+		x = 56
+		y = 7
+		cost = 3
+		available = { has_war_with = ENG }
+		ai_will_do = { factor = 10 }
+		cancel_if_invalid = yes
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			air_experience = 50
+			every_state = {
+				limit = { is_core_of = ENG is_controlled_by = ENG air_base > 0 }
+				damage_building = { type = air_base damage = 3 }
+			}
+		}
+	}
+	focus = {
+		id = GER_bomb_london
+		icon = GFX_focus_generic_nighttime_bombing
+		prerequisite = { focus = GER_Bomb_Britain }
+		mutually_exclusive = { focus = GER_bomb_airfields }
+		x = 58
+		y = 7
+		cost = 3
+		available = { has_war_with = ENG }
+		ai_will_do = { factor = 5 }
+		cancel_if_invalid = yes
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_war_support = 0.05
+			126 = {
+				if = {
+					limit = { is_controlled_by = ENG }
+					damage_building = { type = industrial_complex damage = 4 }
+					damage_building = { type = arms_factory damage = 4 }
+					damage_building = { type = dockyard damage = 2 }
+				}
+			}
+			ENG = { add_war_support = 0.05 }
+		}
+	}
+	focus = {
+		id = GER_sealion
+		icon = GFX_focus_attack_britain
+		prerequisite = { focus = GER_bomb_airfields focus = GER_bomb_london }
+		x = 57
+		y = 8
+		cost = 5
+		available = {
+			ENG = {
+				NOT = { controls_state = 118 }
+			}
+		}
+		ai_will_do = { factor = 1000 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			every_state = {
+				limit = { is_core_of = ENG }
+				remove_dynamic_modifier = { modifier = ENG_isles_defence }
+			}
+		}
+	}
 	focus = {
 		id = GER_besiege_tobruk
 		icon = GFX_goal_saga_GER_FGB_rohm_improve_supply_in_lusatia
 		prerequisite = { focus = GER_afrikakorps }
 		mutually_exclusive = { focus = GER_neutralize_malta }
-		x = 27
+		x = 60
 		y = 6
 		cost = 2
 		ai_will_do = { factor = 10 }
@@ -2267,13 +2880,12 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = GER_neutralize_malta
 		icon = GFX_focus_fra_regiment_normandie
 		prerequisite = { focus = GER_afrikakorps }
 		mutually_exclusive = { focus = GER_besiege_tobruk }
-		x = 29
+		x = 62
 		y = 6
 		cost = 2
 		ai_will_do = { factor = 10 }
@@ -2285,12 +2897,11 @@ focus_tree = {
 			add_to_variable = { GER_military_supply_consumption_factor = -0.05 tooltip = supply_consumption_factor_tt }
 		}
 	}
-
 	focus = {
 		id = GER_advance_on_suez
 		icon = GFX_focus_ITA_mare_nostrum
 		prerequisite = { focus = GER_besiege_tobruk focus = GER_neutralize_malta }
-		x = 28
+		x = 61
 		y = 7
 		cost = 2
 		ai_will_do = { factor = 10 }
@@ -2305,12 +2916,47 @@ focus_tree = {
 			add_fuel = 20000
 		}
 	}
-
+	focus = {
+		id = GER_africa_taken
+		icon = GFX_focus_generic_africa_production
+		prerequisite = { focus = GER_advance_on_suez }
+		x = 60
+		y = 8
+		cost = 5
+		available = { 679 = { is_controlled_by_ROOT_or_ally = yes } 447 = { is_controlled_by_ROOT_or_ally = yes } }
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = GER_africa_conquered
+			899 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = dam
+					level = 1
+					instant_build = yes
+					province = {
+						id = 6469
+					}
+				}
+			}
+			51 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = dam
+					level = 1
+					instant_build = yes
+					province = {
+						id = 6488
+					}
+				}
+			}
+		}
+	}
 	focus = {
 		id = GER_defense_of_italy
 		icon = GFX_focus_generic_energy
 		prerequisite = { focus = GER_advance_on_suez }
-		x = 28
+		x = 62
 		y = 8
 		cost = 2
 		ai_will_do = { factor = 10 }
@@ -2324,19 +2970,1100 @@ focus_tree = {
 		}
 	}
 
+	### The army
+
+	focus = {
+		id = GER_army_innovation
+		icon = GFX_goal_saga_GER_FGB_hitler_form_the_wehrmacht
+		text_icon = GER_focus_style
+		x = 9
+		y = 11
+		cost = 4
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = improved_infantry_weapons }
+			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = artillery1 }
+			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = antitank2 }
+			GER_staff_small = yes
+		}
+	}
+	focus = {
+		id = GER_army_innovation_2
+		icon = GFX_goal_saga_GER_FGB_swift
+		prerequisite = { focus = GER_army_innovation }
+		x = 3
+		y = 12
+		cost = 4
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_breakthrough_points = { specialization = specialization_land value = 2 }
+			add_tech_bonus = { bonus = 1.5 uses = 1 category = cat_mechanized_equipment }
+		}
+	}
+	focus = {
+		id = GER_weapons_office
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = GER_army_innovation }
+		x = 9
+		y = 12
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			GER_raise_economy_spirit = yes
+			add_to_variable = { GER_economy_line_change_production_efficiency_factor = 0.15 tooltip = line_change_production_efficiency_factor_tt }
+			add_tech_bonus = { name = GER_weapons_office bonus = 1.0 uses = 2 category = infantry_weapons }
+		}
+	}
+	focus = {
+		id = GER_tank_designer
+		icon = GFX_goal_saga_GER_FGB_armor
+		prerequisite = { focus = GER_army_innovation }
+		x = 15
+		y = 12
+		cost = 2
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_breakthrough_points = { specialization = specialization_land value = 2 }
+			add_tech_bonus = { name = GER_tank_designer bonus = 1.0 uses = 1 category = armor }
+			add_equipment_bonus = { name = GER_tank_designer bonus = { light_tank_chassis = { build_cost_ic = -0.05 instant = yes } } }
+		}
+	}
+	focus = {
+		id = GER_aircraft_program
+		icon = GFX_goal_generic_air_production
+		prerequisite = { focus = GER_army_innovation_2 }
+		mutually_exclusive = { focus = GER_adopt_new_panzer_doctrine }
+		x = 2
+		y = 13
+		cost = 4
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = GER_aircraft_program cost_reduction = 0.5 uses = 1 category = air_doctrine }
+			GER_raise_air_spirit = yes
+			add_to_variable = { GER_military_air_fuel_consumption_factor = -0.05 tooltip = air_fuel_consumption_factor_tt }
+			add_equipment_bonus = {
+				name = GER_aircraft_program
+				bonus = {
+					small_plane_airframe = { build_cost_ic = -0.1 instant = yes }
+					small_plane_cas_airframe = { build_cost_ic = -0.1 instant = yes }
+					medium_plane_airframe = { build_cost_ic = -0.1 instant = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_adopt_new_panzer_doctrine
+		icon = GFX_focus_GER_adopt_new_panzer_doctrine_historical
+		prerequisite = { focus = GER_army_innovation_2 }
+		mutually_exclusive = { focus = GER_aircraft_program }
+		x = 4
+		y = 13
+		cost = 4
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = GER_adopt_new_panzer_doctrine cost_reduction = 0.5 uses = 1 category = land_doctrine }
+			GER_raise_army_spirit = yes
+			add_to_variable = { GER_military_army_armor_speed_factor = 0.05 tooltip = army_armor_speed_factor_tt }
+			add_equipment_bonus = {
+				name = GER_panzer_program_idea
+				bonus = {
+					medium_tank_chassis = { build_cost_ic = -0.1 instant = yes }
+					mechanized_equipment = { build_cost_ic = -0.1 instant = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_mg42
+		icon = GFX_focus_generic_arms_trade
+		prerequisite = { focus = GER_weapons_office }
+		x = 6
+		y = 13
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_bonus = { name = GER_mg42 bonus = { infantry_equipment = { build_cost_ic = -0.1 instant = yes } } }
+		}
+	}
+	focus = {
+		id = GER_the_prussian_legacy
+		icon = GFX_goal_saga_GER_FGB_train_our_soldiers
+		prerequisite = { focus = GER_weapons_office }
+		x = 8
+		y = 13
+		cost = 4
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_equipment_bonus = {
+				name = GER_the_prussian_legacy
+				bonus = {
+					artillery_equipment = { build_cost_ic = -0.1 instant = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_engineers_and_signals
+		icon = GFX_focus_generic_radio_communication
+		prerequisite = { focus = GER_weapons_office }
+		x = 10
+		y = 13
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = tech_engineers2 }
+			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = tech_recon2 }
+			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = tech_signal_company2 }
+			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = tech_field_hospital2 }
+		}
+	}
+	focus = {
+		id = GER_flak_88
+		icon = GFX_goal_generic_anti_tank
+		prerequisite = { focus = GER_weapons_office }
+		x = 12
+		y = 13
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_bonus = { name = GER_flak_88 bonus = { anti_air_equipment = { build_cost_ic = -0.2 instant = yes } } }
+			add_tech_bonus = { name = GER_flak_88 bonus = 1.5 uses = 2 category = cat_anti_tank }
+		}
+	}
+	focus = {
+		id = GER_tank_designer_MAN
+		icon = GFX_focus_GER_porsche
+		prerequisite = { focus = GER_tank_designer }
+		mutually_exclusive = { focus = GER_tank_designer_HEN }
+		x = 14
+		y = 13
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_equipment_bonus = {
+				name = GER_tank_designer_MAN
+				bonus = {
+					medium_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				}
+			}
+			add_tech_bonus = { name = GER_tank_designer_MAN bonus = 1.0 uses = 1 category = cat_medium_armor }
+			custom_effect_tooltip = "Unlocks an upgrade for Man MIO"
+			custom_effect_tooltip = ger_man_tt
+		}
+	}
+	focus = {
+		id = GER_tank_designer_HEN
+		icon = GFX_focus_generic_heavy_tank
+		prerequisite = { focus = GER_tank_designer }
+		mutually_exclusive = { focus = GER_tank_designer_MAN }
+		x = 16
+		y = 13
+		cost = 3
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_equipment_bonus = {
+				name = GER_tank_designer_HEN
+				bonus = {
+					heavy_tank_chassis = { build_cost_ic = -0.1 instant = yes }
+				}
+			}
+			add_tech_bonus = { name = GER_tank_designer_HEN bonus = 1.0 uses = 1 category = cat_heavy_armor }
+			custom_effect_tooltip = "Unlocks an upgrade for Henschel MIO"
+			custom_effect_tooltip = ger_hen_tt
+		}
+	}
+	focus = {
+		id = GER_instill_auftragstaktik
+		icon = GFX_goal_saga_GER_FGB_rohm_guerilla_against_the_vdw
+		prerequisite = { focus = GER_aircraft_program focus = GER_adopt_new_panzer_doctrine }
+		x = 3
+		y = 14
+		cost = 4
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			GER_raise_army_spirit = yes
+			add_to_variable = { GER_military_initiative_factor = 0.1 tooltip = initiative_factor_tt }
+			custom_effect_tooltip = available_chief_of_army
+			show_ideas_tooltip = franz_halder
+			GER_staff_small = yes
+		}
+	}
+	focus = {
+		id = GER_sturmgeschutz
+		icon = GFX_focus_generic_tank_assault
+		prerequisite = { focus = GER_mg42 }
+		x = 6
+		y = 14
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_bonus = { name = GER_sturmgeschutz bonus = { medium_tank_artillery_chassis = { build_cost_ic = -0.2 instant = yes } medium_tank_destroyer_chassis = { build_cost_ic = -0.2 instant = yes } } }
+		}
+	}
+	focus = {
+		id = GER_mountain_divisions
+		icon = GFX_focus_GER_gebirgsjager
+		prerequisite = { focus = GER_engineers_and_signals }
+		x = 10
+		y = 14
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = GER_mountain_divisions bonus = 1.5 uses = 2 technology = tech_mountaineers technology = tech_mountaineers2 }
+			GER_raise_army_spirit = yes
+			add_to_variable = { GER_military_acclimatization_cold_climate_gain_factor = 0.25 tooltip = acclimatization_cold_climate_gain_factor_tt }
+		}
+	}
+	focus = {
+		id = GER_nebelwerfer
+		icon = GFX_goal_generic_arms_artillery_grenades
+		prerequisite = { focus = GER_flak_88 }
+		x = 12
+		y = 14
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_bonus = { name = GER_nebelwerfer bonus = { rocket_artillery_equipment = { build_cost_ic = -0.25 instant = yes } } }
+			add_tech_bonus = { name = GER_nebelwerfer bonus = 1.5 uses = 2 category = rocketry }
+		}
+	}
+	focus = {
+		id = GER_panzer_workshops
+		icon = GFX_focus_generic_tank_assembly
+		prerequisite = { focus = GER_tank_designer_MAN focus = GER_tank_designer_HEN }
+		x = 15
+		y = 14
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = GER_panzer_workshops bonus = 1.5 uses = 2 ahead_reduction = 1 category = maintenance_company_tech }
+			GER_raise_army_spirit = yes
+			add_to_variable = { GER_military_equipment_capture = 0.1 tooltip = equipment_capture_tt }
+		}
+	}
+	focus = {
+		id = GER_army_indoctrination
+		icon = GFX_focus_GER_subdue_the_wehrmacht
+		prerequisite = { focus = GER_instill_auftragstaktik }
+		mutually_exclusive = { focus = GER_autonomy_in_the_kriegsschulen }
+		x = 2
+		y = 15
+		cost = 4
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_political_power = 75
+			add_manpower = 200000
+			GER_raise_army_spirit = yes
+			add_to_variable = { GER_military_mobilization_speed = 0.25 tooltip = mobilization_speed_tt }
+			GER_hq_medium = yes
+		}
+	}
+	focus = {
+		id = GER_autonomy_in_the_kriegsschulen
+		icon = GFX_goal_saga_GER_FGB_recruitment
+		prerequisite = { focus = GER_instill_auftragstaktik }
+		mutually_exclusive = { focus = GER_army_indoctrination }
+		x = 4
+		y = 15
+		cost = 4
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			GER_raise_army_spirit = yes
+			add_to_variable = { GER_military_experience_gain_army_factor = 0.15 tooltip = experience_gain_army_factor_tt }
+			GER_staff_medium = yes
+		}
+	}
+	focus = {
+		id = GER_tank_school
+		icon = GFX_goal_panzerwaffe
+		prerequisite = { focus = GER_panzer_workshops }
+		x = 15
+		y = 15
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			GER_raise_army_spirit = yes
+			add_to_variable = { GER_military_experience_gain_army_factor = 0.1 tooltip = experience_gain_army_factor_tt }
+		}
+	}
+	focus = {
+		id = GER_improve_the_logistics_system
+		icon = GFX_goal_saga_GER_FGB_rohm_not_one_house_left_unturned
+		prerequisite = { focus = GER_army_indoctrination focus = GER_autonomy_in_the_kriegsschulen }
+		x = 3
+		y = 16
+		cost = 4
+		available = { has_war = yes }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			GER_raise_army_spirit = yes
+			add_to_variable = { GER_military_army_fuel_consumption_factor = -0.1 tooltip = army_fuel_consumption_factor_tt }
+			add_to_variable = { GER_military_supply_consumption_factor = -0.05 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { GER_military_supply_node_range = 0.1 tooltip = supply_node_range_tt }
+		}
+	}
+
+	### The Luftwaffe
+
+	focus = {
+		id = GER_air_innovation
+		icon = GFX_goal_saga_GER_FGB_found_a_new_militarluft
+		text_icon = GER_focus_style
+		x = 25
+		y = 11
+		cost = 4
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			air_experience = 50
+			add_tech_bonus = { name = fighter_bonus bonus = 0.75 uses = 1 technology = improved_small_airframe }
+			add_tech_bonus = { technology = aa_cannon_1 uses = 1 bonus = 0.35 }
+			42 = {
+				set_building_level = { type = air_base level = 10 instant_build = yes }
+			}
+			51 = {
+				set_building_level = { type = air_base level = 10 instant_build = yes }
+			}
+			50 = {
+				set_building_level = { type = air_base level = 10 instant_build = yes }
+			}
+			custom_effect_tooltip = available_chief_of_airforce
+			show_ideas_tooltip = ritter_von_greim
+		}
+	}
+	focus = {
+		id = GER_form_the_jagdwaffe
+		icon = GFX_goal_saga_GER_FGB_eye_in_the_sky
+		prerequisite = { focus = GER_air_innovation }
+		x = 22
+		y = 12
+		cost = 4
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = GER_form_the_jagdwaffe cost_reduction = 0.5 uses = 1 category = air_doctrine }
+			GER_raise_air_spirit = yes
+			add_to_variable = { GER_military_air_ace_generation_chance_factor = 0.25 tooltip = air_ace_generation_chance_factor_tt }
+			add_equipment_bonus = {
+				name = GER_fighter_program_idea
+				bonus = {
+					small_plane_airframe = { build_cost_ic = -0.05 instant = yes }
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_air_innovation_2
+		icon = GFX_focus_generic_air_research_boost
+		prerequisite = { focus = GER_air_innovation }
+		x = 27
+		y = 12
+		cost = 4
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_breakthrough_points = { specialization = specialization_air value = 2 }
+			air_experience = 50
+			add_ideas = GER_air_innovations_2_idea
+			add_tech_bonus = { name = radar_tech_bonus bonus = 1.0 uses = 1 category = radar_tech }
+			add_tech_bonus = { technology = aa_cannon_2 uses = 1 bonus = 0.5 }
+			if = {
+				limit = {
+					NOT = { has_war_with = SOV }
+				}
+				SOV = {
+					country_event = { id = germany.78 days = 1 }
+					add_ideas = GER_air_innovations_2_idea
+					add_tech_bonus = { name = radar_tech_bonus bonus = 1.5 uses = 3 category = radar_tech }
+				}
+			}
+			56 = {
+				set_building_level = { type = air_base level = 10 instant_build = yes }
+			}
+			59 = {
+				set_building_level = { type = air_base level = 10 instant_build = yes }
+			}
+			57 = {
+				set_building_level = { type = air_base level = 10 instant_build = yes }
+			}
+			55 = {
+				set_building_level = { type = air_base level = 10 instant_build = yes }
+			}
+			add_tech_bonus = { name = GER_fighter_3 bonus = 1.0 uses = 1 ahead_reduction = 0.2 technology = advanced_small_airframe }
+		}
+	}
+	focus = {
+		id = GER_paratroopers
+		icon = GFX_focus_generic_paratrooper
+		prerequisite = { focus = GER_air_innovation }
+		x = 30
+		y = 12
+		cost = 4
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			add_tech_bonus = { name = GER_paratroopers bonus = 1.5 uses = 2 ahead_reduction = 1 category = para_tech }
+			army_experience = 50
+		}
+	}
+	focus = {
+		id = GER_dive_bombers
+		icon = GFX_focus_generic_cas_aircraft
+		prerequisite = { focus = GER_form_the_jagdwaffe }
+		mutually_exclusive = { focus = GER_tactical_bombers focus = GER_uralbomber_program }
+		x = 20
+		y = 13
+		cost = 4
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = GER_dive_bombers cost_reduction = 0.25 uses = 2 category = air_doctrine }
+			add_tech_bonus = { name = GER_dive_bombers bonus = 0.5 uses = 1 category = light_air }
+		}
+	}
+	focus = {
+		id = GER_tactical_bombers
+		icon = GFX_goal_generic_air_bomber
+		prerequisite = { focus = GER_form_the_jagdwaffe }
+		mutually_exclusive = { focus = GER_dive_bombers focus = GER_uralbomber_program }
+		x = 22
+		y = 13
+		cost = 4
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = GER_tactical_bombers cost_reduction = 0.25 uses = 2 category = air_doctrine }
+			add_tech_bonus = { name = GER_tactical_bombers bonus = 0.5 uses = 1 category = medium_air }
+		}
+	}
+	focus = {
+		id = GER_uralbomber_program
+		icon = GFX_focus_generic_long_range_aircraft
+		prerequisite = { focus = GER_form_the_jagdwaffe }
+		mutually_exclusive = { focus = GER_dive_bombers focus = GER_tactical_bombers }
+		x = 24
+		y = 13
+		cost = 4
+		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_doctrine_cost_reduction = { name = GER_uralbomber_program cost_reduction = 0.25 uses = 2 category = air_doctrine }
+			add_tech_bonus = { name = GER_uralbomber_program bonus = 0.5 uses = 1 category = heavy_air }
+		}
+	}
+	focus = {
+		id = GER_wunderwaffe3
+		icon = GFX_focus_wonderweapons
+		prerequisite = { focus = GER_air_innovation_2 }
+		x = 26
+		y = 13
+		cost = 4
+		ai_will_do = { factor = 1 }
+		available = { date > 1940.3.1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			custom_effect_tooltip = wunderwaffe_tt
+			add_breakthrough_progress = { specialization = specialization_nuclear value = 1 }
+		}
+	}
+	focus = {
+		id = GER_rocketry_focus
+		icon = GFX_focus_rocketry
+		prerequisite = { focus = GER_air_innovation_2 }
+		x = 28
+		y = 13
+		cost = 4
+		available = { date > 1940.3.1 }
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = GER_rocketry_focus bonus = 1.0 uses = 2 category = rocketry }
+			GER_raise_economy_spirit = yes
+			add_to_variable = { GER_economy_production_speed_rocket_site_factor = 0.3 tooltip = production_speed_rocket_site_factor_tt }
+		}
+	}
+	focus = {
+		id = GER_defense_of_the_reich
+		icon = GFX_goal_generic_CAS
+		prerequisite = { focus = GER_dive_bombers focus = GER_tactical_bombers focus = GER_uralbomber_program }
+		x = 22
+		y = 14
+		cost = 4
+		available = { has_war_with_major = yes }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			add_timed_idea = { idea = GER_defense_of_the_reich_ns days = 730 }
+			GER_raise_air_spirit = yes
+			add_to_variable = { GER_military_air_intercept_efficiency = 0.05 tooltip = air_intercept_efficiency_tt }
+			add_to_variable = { GER_military_air_night_penalty = -0.1 tooltip = air_night_penalty_tt }
+		}
+	}
+	focus = {
+		id = GER_jet_focus
+		icon = GFX_focus_generic_jet_planes
+		prerequisite = { focus = GER_wunderwaffe3 focus = GER_rocketry_focus }
+		x = 27
+		y = 14
+		cost = 4
+		available = { date > 1942.6.1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = {
+				name = "The Me-262"
+				ahead_reduction = 3
+				bonus = 1.0
+				uses = 1
+				technology = modern_small_airframe
+			}
+			add_tech_bonus = {
+				name = "The Me-262"
+				ahead_reduction = 3
+				bonus = 0.00
+				uses = 1
+				technology = modern_small_airframe
+			}
+		}
+	}
+	focus = {
+		id = GER_kammhuber_line
+		icon = GFX_goal_generic_radar
+		prerequisite = { focus = GER_defense_of_the_reich }
+		x = 21
+		y = 15
+		cost = 4
+		ai_will_do = { factor = 5 }
+		available = { has_war_with = ENG }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			GER_raise_air_spirit = yes
+			add_to_variable = { GER_military_air_night_penalty = -0.2 tooltip = air_night_penalty_tt }
+			add_to_variable = { GER_military_air_intercept_efficiency = 0.1 tooltip = air_intercept_efficiency_tt }
+			add_tech_bonus = { name = GER_kammhuber_line bonus = 1.0 uses = 1 category = radar_tech }
+		}
+	}
+	focus = {
+		id = GER_air_innovation_3
+		icon = GFX_goal_generic_air_fighter2
+		prerequisite = { focus = GER_defense_of_the_reich }
+		x = 23
+		y = 15
+		cost = 4
+		available = { has_war_with = SOV }
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			air_experience = 50
+						add_tech_bonus = {
+							name = GER_fighter_3
+							bonus = 1.00
+							uses = 1
+							ahead_reduction = 0.2
+							technology = advanced_small_airframe
+						}
+		}
+	}
+
+	### The Kriegsmarine
+
+	focus = {
+		id = GER_naval_rearmament
+		icon = GFX_goal_saga_GER_FGB_imperial_stockpiles
+		mutually_exclusive = { focus = GER_accept_british_naval_dominance }
+		text_icon = GER_focus_style
+		x = 38
+		y = 11
+		cost = 1
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		bypass = { }
+		complete_tooltip = {
+			every_state = {
+				limit = { has_state_flag = GER_naval_rearmament_2dockyards }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			every_state = {
+				limit = { has_state_flag = GER_naval_rearmament_1dockyard }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+		}
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_breakthrough_points = { specialization = specialization_naval value = 1 }
+			random_owned_controlled_state = {
+				limit = {
+					dockyard > 0
+					free_building_slots = { building = dockyard size > 1 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				set_state_flag = GER_naval_rearmament_2dockyards
+			}
+			random_owned_controlled_state = {
+				limit = {
+					dockyard > 0
+					free_building_slots = { building = dockyard size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				set_state_flag = GER_naval_rearmament_1dockyard
+			}
+		}
+	}
+	focus = {
+		id = GER_accept_british_naval_dominance
+		icon = GFX_focus_ger_accept_british_naval_dominance
+		mutually_exclusive = { focus = GER_naval_rearmament }
+		x = 42
+		y = 11
+		cost = 4
+		available = {
+			NOT = { has_war_with = ENG }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_breakthrough_points = { specialization = specialization_naval value = 1 }
+			GER_economy_up = yes
+			add_ideas = GER_redirecting_naval_production
+		}
+	}
+	focus = {
+		id = GER_challenge_british_naval_dominance
+		icon = GFX_focus_generic_navy_battleship2
+		prerequisite = { focus = GER_naval_rearmament }
+		mutually_exclusive = { focus = GER_u_boat_effort }
+		x = 35
+		y = 12
+		cost = 1
+		available = {
+			NOT = { has_war_with = ENG }
+		}
+		cancel_if_invalid = yes
+		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = USA_ships_for_victory_idea_v2
+		}
+	}
+	focus = {
+		id = GER_u_boat_effort
+		icon = GFX_goal_generic_navy_submarine
+		prerequisite = { focus = GER_naval_rearmament }
+		mutually_exclusive = { focus = GER_challenge_british_naval_dominance }
+		x = 41
+		y = 12
+		cost = 1
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		complete_tooltip = {
+			navy_experience = 50
+			every_state = {
+				limit = { has_state_flag = GER_u_boat_effort_2dockyards }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			add_tech_bonus = { name = GER_u_boat_effort bonus = 1.0 uses = 1 category = ss_tech }
+			if = {
+				limit = { has_dlc = "Man the Guns" }
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 50
+			random_owned_controlled_state = {
+				limit = {
+					dockyard > 0
+					free_building_slots = { building = dockyard size > 1 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				set_state_flag = GER_u_boat_effort_2dockyards
+			}
+			add_tech_bonus = { name = GER_u_boat_effort bonus = 1.0 uses = 1 category = ss_tech }
+		}
+	}
+	focus = {
+		id = GER_naval_effort3
+		icon = GFX_focus_GER_naval_rearm
+		prerequisite = { focus = GER_challenge_british_naval_dominance }
+		x = 34
+		y = 13
+		cost = 5
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 200
+			every_state = { limit = { is_coastal = yes is_core_of = GER   }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			set_technology = {
+				smoke_generator = 1
+				fire_control_methods_2 = 1
+				damage_control_2 = 1
+				improved_depth_charges = 1
+				improved_sonar = 1
+				basic_cruiser_armor_scheme = 1
+				magnetic_detonator = 1
+				basic_light_shell = 1
+				basic_medium_shell = 1
+				basic_heavy_shell = 1
+				damage_control_1 = 1
+				fire_control_methods_1 = 1
+				early_ship_hull_carrier = 1
+				basic_heavy_armor_scheme = 1
+				popup = no
+			}
+		}
+	}
+	focus = {
+		id = GER_plan_z
+		icon = GFX_focus_GER_plan_z
+		prerequisite = { focus = GER_challenge_british_naval_dominance }
+		x = 36
+		y = 13
+		cost = 1
+		ai_will_do = { factor = 0.25 }
+		available_if_capitulated = yes
+		complete_tooltip = { }
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 50
+			random_owned_controlled_state = {
+				limit = {
+					dockyard > 0
+					free_building_slots = { building = dockyard size > 1 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				set_state_flag = GER_plan_z_dockyards
+			}
+			add_tech_bonus = { name = bc_bonus bonus = 1.0 uses = 1 category = bc_tech }
+			add_tech_bonus = {
+				name = bb_bonus
+				bonus = 2.0
+				uses = 1
+				category = bb_tech
+				category = shbb_tech
+			}
+			add_tech_bonus = { name = cv_bonus bonus = 1.0 uses = 1 category = cv_tech }
+			add_tech_bonus = { name = GER_plan_z bonus = 1.0 uses = 1 technology = engine_tech_3 }
+		}
+	}
+	focus = {
+		id = GER_modular_construction
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = GER_u_boat_effort }
+		x = 40
+		y = 13
+		cost = 1
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = GER_modular_construction
+		}
+	}
+	focus = {
+		id = GER_trade_interdiction
+		icon = GFX_focus_generic_trade_interdiction
+		prerequisite = { focus = GER_u_boat_effort }
+		x = 43
+		y = 13
+		cost = 3
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			navy_experience = 300
+		}
+	}
+	focus = {
+		id = GER_bismarck
+		icon = GFX_focus_GER_bismarck
+		prerequisite = { focus = GER_plan_z }
+		x = 35
+		y = 14
+		cost = 1
+		available = { has_tech = improved_ship_hull_heavy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = "Adds construction of a Battleship 3 at 75% completion"
+			create_equipment_variant = {
+				name = "Bismarck Class"
+				type = ship_hull_heavy_3
+				name_group = GER_BB_HISTORICAL
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_heavy_battery_1
+					fixed_ship_anti_air_slot = ship_anti_air_2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = heavy_ship_engine_3
+					fixed_ship_secondaries_slot = ship_secondaries_2
+					fixed_ship_armor_slot = ship_armor_bb_3
+					front_1_custom_slot = ship_heavy_battery_1
+					mid_1_custom_slot = ship_secondaries_2
+					mid_2_custom_slot = ship_heavy_battery_1
+					mid_3_custom_slot = ship_airplane_launcher_1
+					rear_1_custom_slot = ship_secondaries_2
+				}
+			}
+			hidden_effect = {
+				add_equipment_production = {
+					equipment = { type = ship_hull_heavy_3 creator = "GER" version_name = "Bismarck Class" }
+					name = "Bismarck"
+					requested_factories = 1
+					progress = 0.75
+					amount = 1
+				}
+			}
+			create_equipment_variant = {
+				name = "Bismarck Class"
+				type = ship_hull_heavy_3
+				name_group = GER_BB_HISTORICAL
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_heavy_battery_1
+					fixed_ship_anti_air_slot = ship_anti_air_2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = heavy_ship_engine_3
+					fixed_ship_secondaries_slot = ship_secondaries_2
+					fixed_ship_armor_slot = ship_armor_bb_3
+					front_1_custom_slot = ship_heavy_battery_1
+					mid_1_custom_slot = ship_secondaries_2
+					mid_2_custom_slot = ship_heavy_battery_1
+					mid_3_custom_slot = ship_airplane_launcher_1
+					rear_1_custom_slot = ship_secondaries_2
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_Carrier_Effort
+		icon = GFX_focus_GER_graf_zeppelin
+		prerequisite = { focus = GER_plan_z }
+		x = 37
+		y = 14
+		cost = 1
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = USA_carrier_primacy bonus = 3.0 uses = 2 category = cv_tech }
+			random_owned_controlled_state = {
+				limit = {
+					dockyard > 0
+					free_building_slots = { building = dockyard size > 1 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+				set_state_flag = GER_plan_z_dockyards
+			}
+		}
+	}
+	focus = {
+		id = GER_u_boat_pens
+		icon = GFX_focus_generic_atlantic_coast
+		prerequisite = { focus = GER_modular_construction }
+		x = 39
+		y = 14
+		cost = 1
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		available = { has_full_control_of_state = 19 has_full_control_of_state = 14 has_full_control_of_state = 16 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			14 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
+			19 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = dockyard level = 3 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = GER_norge_bases
+		icon = GFX_goal_generic_wolf_pack
+		prerequisite = { focus = GER_modular_construction }
+		x = 41
+		y = 14
+		cost = 3
+		available = { NOR = { has_capitulated = yes } }
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			142 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			143 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			144 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_happy_time1
+		icon = GFX_focus_generic_cruiser_submarines
+		prerequisite = { focus = GER_trade_interdiction }
+		x = 43
+		y = 14
+		cost = 2
+		available = { has_full_control_of_state = 19 has_full_control_of_state = 14 has_full_control_of_state = 16 }
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_timed_idea = { idea = GER_happytime days = 155 }
+		}
+	}
+	focus = {
+		id = GER_tirpitz
+		icon = GFX_goal_generic_navy_battleship
+		prerequisite = { focus = GER_bismarck }
+		x = 35
+		y = 15
+		cost = 4
+		available = { has_tech = improved_ship_hull_heavy }
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			custom_effect_tooltip = "Adds construction of a Battleship 3 at 75% completion"
+			create_equipment_variant = {
+				name = "Bismarck Class"
+				type = ship_hull_heavy_3
+				name_group = GER_BB_HISTORICAL
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_heavy_battery_1
+					fixed_ship_anti_air_slot = ship_anti_air_2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = heavy_ship_engine_3
+					fixed_ship_secondaries_slot = ship_secondaries_2
+					fixed_ship_armor_slot = ship_armor_bb_3
+					front_1_custom_slot = ship_heavy_battery_1
+					mid_1_custom_slot = ship_secondaries_2
+					mid_2_custom_slot = ship_heavy_battery_1
+					mid_3_custom_slot = ship_airplane_launcher_1
+					rear_1_custom_slot = ship_secondaries_2
+				}
+			}
+			hidden_effect = {
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_heavy_3
+						creator = "GER"
+						version_name = "Bismarck Class"
+					}
+					name = "Tirpitz"
+					requested_factories = 1
+					progress = 0.75
+					amount = 1
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_battle_of_the_Atlantic
+		icon = GFX_focus_generic_north_atlantic_fleet
+		prerequisite = { focus = GER_u_boat_pens focus = GER_norge_bases focus = GER_happy_time1 }
+		x = 41
+		y = 15
+		cost = 1
+		ai_will_do = { factor = 0.25 }
+		available = { has_war_with = ENG }
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_timed_idea = { idea = GER_Battle_of_the_Atlantic days = 90 }
+		}
+	}
+
 	### The war in the East
 
 	focus = {
 		id = GER_anti_comitern_pact
 		icon = GFX_goal_saga_GER_FGB_hitler_berlin_axis
-		prerequisite = { focus = GER_fall_gelb focus = GER_weserubung }
-		x = 19
-		y = 7
+		text_icon = GER_focus_style
+		x = 54
+		y = 11
 		cost = 1
 		cancel = {
 			NOT = { country_exists = SOV }
 		}
-		available = { date > 1940.11.1 }
+		available = {
+			OR = {
+				has_completed_focus = GER_weserubung
+				has_completed_focus = GER_fall_gelb
+			} date > 1940.11.1 }
 		ai_will_do = { factor = 1 }
 		select_effect = {
 			country_event = { id = srevents.11 days = 1 }
@@ -2344,91 +4071,38 @@ focus_tree = {
 				country_event = { id = srevents.11 days = 1 }
 			}
 		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
 		completion_reward = {
 			add_war_support = 0.05
 			SOV = {
 				add_opinion_modifier = { target = ROOT modifier = pact_against_us }
 			}
+			add_political_power = 75
 		}
 	}
-
 	focus = {
-		id = GER_prepare_railways
-		icon = GFX_focus_generic_railroad
+		id = GER_directive_21
+		icon = GFX_goal_generic_war_plan
 		prerequisite = { focus = GER_anti_comitern_pact }
-		x = 17
-		y = 8
-		cost = 3.6
-		cancel = {
-			NOT = { country_exists = SOV }
-		}
-		ai_will_do = { factor = 1 }
-		select_effect = {
-			add_timed_idea = { idea = preparing_ger days = 25 }
-		}
+		x = 54
+		y = 12
+		cost = 2
+		ai_will_do = { factor = 100 }
+		available = { date > 1940.7.31 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
-			build_railway = { level = 4 start_province = 11853 target_province = 6332 }
-			build_railway = { level = 4 start_province = 11853 target_province = 3544 }
-			build_railway = { level = 4 start_province = 362 target_province = 6580 }
+			unlock_decision_category_tooltip = GER_map_table_category
+			hidden_effect = { set_country_flag = GER_map_table_open }
+			add_command_power = 40
 		}
 	}
-
-	focus = {
-		id = GER_prepare_army
-		icon = GFX_goal_saga_GER_FGB_rohm_under_henleins_nose
-		prerequisite = { focus = GER_anti_comitern_pact }
-		x = 19
-		y = 8
-		cost = 3.6
-		available = { date < 1941.6.1 }
-		cancel = {
-			NOT = { country_exists = SOV }
-		}
-		ai_will_do = { factor = 1 }
-		select_effect = {
-			add_timed_idea = { idea = preparing_ger days = 25 }
-		}
-		completion_reward = {
-			add_timed_idea = { idea = preparing_army_ger days = 100 }
-		}
-	}
-
-	focus = {
-		id = GER_prepare_airbases
-		icon = GFX_goal_saga_GER_FGB_repurpose_airfields
-		prerequisite = { focus = GER_anti_comitern_pact }
-		x = 21
-		y = 8
-		cost = 3.6
-		available = { }
-		ai_will_do = { factor = 1 }
-		select_effect = {
-			add_timed_idea = { idea = preparing_ger days = 25 }
-		}
-		completion_reward = {
-			763 = {
-				add_building_construction = { type = air_base level = 10 instant_build = yes }
-			}
-			10 = {
-				add_building_construction = { type = air_base level = 10 instant_build = yes }
-			}
-			79 = {
-				add_building_construction = { type = air_base level = 10 instant_build = yes }
-			}
-			5 = {
-				add_building_construction = { type = air_base level = 10 instant_build = yes }
-			}
-		}
-	}
-
 	focus = {
 		id = GER_ussr_war_goal
 		icon = GFX_focus_barb
-		prerequisite = { focus = GER_prepare_railways }
-		prerequisite = { focus = GER_prepare_army }
-		prerequisite = { focus = GER_prepare_airbases }
-		x = 19
-		y = 9
+		prerequisite = { focus = GER_directive_21 }
+		text_icon = GER_focus_style
+		x = 54
+		y = 13
 		cost = 2
 		will_lead_to_war_with = SOV
 		cancel = {
@@ -2440,6 +4114,7 @@ focus_tree = {
 				country_event = { id = soviet.301 days = 1 }
 			}
 		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
 		completion_reward = {
 			every_country = {
 				limit = {
@@ -2455,7 +4130,11 @@ focus_tree = {
 					country_event = { id = sov_hidden_branch.1 days = 1 }
 				}
 				SOV = {
-					add_dynamic_modifier = { modifier = SOV_barb_debuff_dynamic_modifier }
+					
+					if = {
+						limit = { NOT = { has_dynamic_modifier = { modifier = SOV_barb_debuff_dynamic_modifier } } }
+						add_dynamic_modifier = { modifier = SOV_barb_debuff_dynamic_modifier }
+					}
 					add_timed_idea = { idea = Soviet_Planning days = 21 }
 				}
 			}
@@ -2512,16 +4191,16 @@ focus_tree = {
 					}
 				}
 			}
+			GER_open_the_campaign = yes
 		}
 	}
-
 	focus = {
 		id = GER_the_road_to_leningrad
 		icon = GFX_focus_generic_railway_gun
 		prerequisite = { focus = GER_ussr_war_goal }
 		mutually_exclusive = { focus = GER_moscow_before_the_snow focus = GER_turn_the_panzers_south }
-		x = 17
-		y = 10
+		x = 47
+		y = 14
 		cost = 2
 		available = { has_war_with = SOV has_idea = GER_barbarossa }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -2551,14 +4230,13 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = GER_moscow_before_the_snow
 		icon = GFX_focus_SOV_the_defense_of_moscow
 		prerequisite = { focus = GER_ussr_war_goal }
 		mutually_exclusive = { focus = GER_the_road_to_leningrad focus = GER_turn_the_panzers_south }
-		x = 19
-		y = 10
+		x = 49
+		y = 14
 		cost = 2
 		available = { has_war_with = SOV has_idea = GER_barbarossa }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -2583,16 +4261,16 @@ focus_tree = {
 				247 = { GER_chosen_front_effect = yes }
 				222 = { GER_chosen_front_effect = yes }
 			}
+			GER_staff_small = yes
 		}
 	}
-
 	focus = {
 		id = GER_turn_the_panzers_south
 		icon = GFX_focus_GER_attack_FRA
 		prerequisite = { focus = GER_ussr_war_goal }
 		mutually_exclusive = { focus = GER_the_road_to_leningrad focus = GER_moscow_before_the_snow }
-		x = 21
-		y = 10
+		x = 51
+		y = 14
 		cost = 2
 		available = { has_war_with = SOV has_idea = GER_barbarossa }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -2622,19 +4300,20 @@ focus_tree = {
 				225 = { GER_chosen_front_effect = yes }
 				218 = { GER_chosen_front_effect = yes }
 			}
+			GER_hq_small = yes
 		}
 	}
-
 	focus = {
 		id = GER_battle_russia
 		icon = GFX_focus_generic_total_war
-		prerequisite = { focus = GER_the_road_to_leningrad focus = GER_moscow_before_the_snow focus = GER_turn_the_panzers_south }
-		x = 19
-		y = 11
+		prerequisite = { focus = GER_ussr_war_goal }
+		x = 54
+		y = 14
 		cost = 4
 		ai_will_do = { factor = 1 }
 		available = { has_war_with = SOV }
 		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			add_tech_bonus = { name = "The Vampire" bonus = 1.0 uses = 1 technology = night_vision }
 			army_experience = 100
@@ -2661,75 +4340,43 @@ focus_tree = {
 			add_tech_bonus = { name = at_bonus bonus = 0.5 uses = 2 category = cat_anti_tank }
 		}
 	}
-
 	focus = {
-		id = GER_change_every_rail
-		icon = GFX_goal_saga_GER_FGB_rohm_connect_up_the_north
-		prerequisite = { focus = GER_battle_russia }
-		mutually_exclusive = { focus = GER_the_fur_coat_appeal focus = GER_shells_not_coats }
-		x = 17
-		y = 12
+		id = GER_collaborators
+		icon = GFX_focus_generic_fascist_troops
+		prerequisite = { focus = GER_ussr_war_goal }
+		x = 56
+		y = 14
 		cost = 3
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
+		available = { has_war_with = SOV }
+		ai_will_do = { factor = 5 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			GER_raise_army_spirit = yes
-			add_to_variable = { GER_military_supply_node_range = 0.1 tooltip = supply_node_range_tt }
-			add_to_variable = { GER_military_production_speed_rail_way_factor = 0.25 tooltip = production_speed_rail_way_factor_tt }
-			add_to_variable = { GER_military_production_speed_supply_node_factor = 0.25 tooltip = production_speed_supply_node_factor_tt }
+			add_to_variable = { GER_military_non_core_manpower = 0.01 tooltip = non_core_manpower_tt }
+			add_manpower = 50000
 		}
-		available = { has_war_with = SOV date > 1941.10.1 }
 	}
-
 	focus = {
-		id = GER_the_fur_coat_appeal
-		icon = GFX_goal_saga_GER_FGB_repair_damaged_factories
-		prerequisite = { focus = GER_battle_russia }
-		mutually_exclusive = { focus = GER_change_every_rail focus = GER_shells_not_coats }
-		x = 19
-		y = 12
+		id = GER_winter_clothes
+		icon = GFX_focus_generic_mountain_training
+		prerequisite = { focus = GER_ussr_war_goal }
+		x = 58
+		y = 14
 		cost = 3
-		available = { has_war_with = SOV date > 1941.10.1 }
+		available = { has_war_with = SOV date > 1941.11.1 }
+		ai_will_do = { factor = 8 }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
 		completion_reward = {
 			GER_raise_army_spirit = yes
-			add_to_variable = { GER_military_winter_attrition_factor = -0.25 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { GER_military_winter_attrition_factor = -0.15 tooltip = winter_attrition_factor_tt }
 		}
 	}
-
-	focus = {
-		id = GER_shells_not_coats
-		icon = GFX_goal_generic_arms_artillery_grenades
-		prerequisite = { focus = GER_battle_russia }
-		mutually_exclusive = { focus = GER_change_every_rail focus = GER_the_fur_coat_appeal }
-		x = 21
-		y = 12
-		cost = 3
-		available = { has_war_with = SOV date > 1941.10.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_equipment_bonus = {
-				name = GER_shells_not_coats_idea
-				bonus = {
-					artillery_equipment = { build_cost_ic = -0.1 instant = yes }
-					anti_air_equipment = { build_cost_ic = -0.1 instant = yes }
-					support_equipment = { build_cost_ic = -0.1 instant = yes }
-				}
-			}
-		}
-	}
-
 	focus = {
 		id = GER_fall_blau
 		icon = GFX_focus_blau
-		prerequisite = { focus = GER_change_every_rail focus = GER_the_fur_coat_appeal focus = GER_shells_not_coats }
-		x = 19
-		y = 13
+		prerequisite = { focus = GER_ussr_war_goal }
+		x = 61
+		y = 14
 		cost = 1
 		available = {
 			Date > 1942.5.1
@@ -2738,6 +4385,7 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 1 }
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			activate_mission = GER_barbarossa_mission_Stalingrad
 			activate_mission = GER_barbarossa_mission_Rostov
@@ -2800,29 +4448,60 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
-		id = GER_collaborators
-		icon = GFX_focus_generic_fascist_troops
-		prerequisite = { focus = GER_fall_blau }
-		x = 19
-		y = 14
-		cost = 3
-		ai_will_do = { factor = 12 }
-		available = { }
+		id = GER_demyansk
+		icon = GFX_focus_generic_winter_warfare
+		prerequisite = { focus = GER_the_road_to_leningrad focus = GER_moscow_before_the_snow focus = GER_turn_the_panzers_south }
+		x = 48
+		y = 15
+		cost = 4
+		ai_will_do = { factor = 5 }
+		available = { has_war_with = SOV date > 1942.2.8 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			GER_raise_army_spirit = yes
-			add_to_variable = { GER_military_non_core_manpower = 0.005 tooltip = non_core_manpower_tt }
+			add_to_variable = { GER_military_winter_attrition_factor = -0.25 tooltip = winter_attrition_factor_tt }
+			add_to_variable = { GER_military_max_dig_in_factor = 0.15 tooltip = max_dig_in_factor_tt }
 		}
 	}
-
+	focus = {
+		id = GER_sevastopol
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = { focus = GER_the_road_to_leningrad focus = GER_moscow_before_the_snow focus = GER_turn_the_panzers_south }
+		x = 50
+		y = 15
+		cost = 3
+		ai_will_do = { factor = 5 }
+		available = { has_war_with = SOV date > 1942.4.15 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = GER_sevastopol_tt
+			hidden_effect = { 137 = { GER_chosen_front_effect = yes } }
+			add_equipment_bonus = { name = GER_sevastopol bonus = { artillery_equipment = { build_cost_ic = -0.05 instant = yes } } }
+		}
+	}
+	focus = {
+		id = GER_heavy_battalions
+		icon = GFX_goal_generic_build_tank
+		prerequisite = { focus = GER_battle_russia }
+		x = 54
+		y = 15
+		cost = 4
+		ai_will_do = { factor = 5 }
+		available = { has_war_with = SOV date > 1942.7.1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_tech_bonus = { name = GER_heavy_battalions bonus = 1.5 uses = 2 ahead_reduction = 1 category = cat_heavy_armor }
+			add_equipment_bonus = { name = GER_heavy_battalions bonus = { heavy_tank_chassis = { build_cost_ic = -0.1 instant = yes } } }
+		}
+	}
 	focus = {
 		id = GER_second_moscow_offensive
 		icon = GFX_focus_generic_army_tanks2
 		prerequisite = { focus = GER_fall_blau }
 		mutually_exclusive = { focus = GER_the_city_on_the_volga }
-		x = 17
-		y = 14
+		x = 60
+		y = 15
 		cost = 2
 		ai_will_do = { factor = 2 }
 		available = { has_war_with = SOV }
@@ -2841,41 +4520,21 @@ focus_tree = {
 			army_experience = 50
 		}
 	}
-
 	focus = {
 		id = GER_the_city_on_the_volga
 		icon = GFX_goal_saga_GER_FGB_rohm_level_munich_to_the_ground
 		prerequisite = { focus = GER_fall_blau }
 		mutually_exclusive = { focus = GER_second_moscow_offensive }
-		x = 21
-		y = 14
+		x = 62
+		y = 15
 		cost = 2
 		available = { has_war_with = SOV }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 10 }
 		available_if_capitulated = yes
 		completion_reward = {
-			add_tech_bonus = {
-				name = GER_the_city_on_the_volga
-				bonus = 0.5
-				uses = 1
-				technology = fuel_refining4
-				technology = fuel_refining5
-			}
 			add_fuel = 20000
-			if = {
-				limit = {
-					234 = { is_controlled_by = ROOT }
-				}
-				234 = {
-					add_resource = { type = oil amount = 6 }
-				}
-			}
-			else = {
-				custom_effect_tooltip = GER_maikop_tt
-			}
 			army_experience = 50
-			add_command_power = 25
 			custom_effect_tooltip = GER_stalingrad_front_tt
 			hidden_effect = {
 				217 = { GER_chosen_front_effect = yes }
@@ -2889,106 +4548,12 @@ focus_tree = {
 			}
 		}
 	}
-
-	focus = {
-		id = GER_give_ground_keep_the_army
-		icon = GFX_goal_saga_GER_FGB_noske_to_the_west
-		prerequisite = { focus = GER_second_moscow_offensive focus = GER_collaborators focus = GER_the_city_on_the_volga }
-		mutually_exclusive = { focus = GER_not_one_step }
-		x = 18
-		y = 15
-		cost = 2
-		available = { has_war_with = SOV date > 1943.2.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_timed_idea = { idea = GER_elastic_defence_idea days = 120 }
-		}
-	}
-
-	focus = {
-		id = GER_not_one_step
-		icon = GFX_goal_saga_GER_FGB_rohm_welcome_in_the_freikorps_rossbach
-		prerequisite = { focus = GER_second_moscow_offensive focus = GER_collaborators focus = GER_the_city_on_the_volga }
-		mutually_exclusive = { focus = GER_give_ground_keep_the_army }
-		x = 20
-		y = 15
-		cost = 2
-		available = { has_war_with = SOV date > 1943.2.1 }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_timed_idea = { idea = GER_hold_fast_idea days = 120 }
-		}
-	}
-
-	focus = {
-		id = GER_operation_citadel
-		icon = GFX_focus_citadel
-		prerequisite = { focus = GER_give_ground_keep_the_army focus = GER_not_one_step }
-		x = 19
-		y = 16
-		cost = 1
-		available = {
-			Date > 1943.5.1
-			NOT = { has_idea = GER_barbarossa }
-			NOT = { has_idea = GER_fall_blau }
-		}
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = no
-		completion_reward = {
-			GER = {
-				add_timed_idea = { idea = GER_operation_citadel days = 55 }
-			}
-			hidden_effect = {
-				if = {
-					limit = { country_exists = ROM }
-					ROM = {
-						add_timed_idea = { idea = GER_operation_citadel days = 55 }
-					}
-				}
-				if = {
-					limit = { country_exists = HUN }
-					HUN = {
-						add_timed_idea = { idea = GER_operation_citadel days = 55 }
-					}
-				}
-				if = {
-					limit = { country_exists = BUL }
-					BUL = {
-						add_timed_idea = { idea = GER_operation_citadel days = 55 }
-					}
-				}
-				ITA = {
-					add_timed_idea = { idea = GER_operation_citadel days = 55 }
-				}
-				if = {
-					limit = { country_exists = SPR }
-					SPR = {
-						add_timed_idea = { idea = GER_operation_citadel days = 55 }
-					}
-				}
-				if = {
-					limit = { country_exists = CRO }
-					CRO = {
-						add_timed_idea = { idea = GER_operation_citadel days = 55 }
-					}
-				}
-			}
-			hidden_effect = {
-				news_event = { hours = 6 id = news.811 }
-			}
-		}
-	}
-
 	focus = {
 		id = GER_ostwall
 		icon = GFX_goal_saga_GER_FGB_fortify_the_north
-		prerequisite = { focus = GER_operation_citadel }
-		x = 18
-		y = 17
+		prerequisite = { focus = GER_second_moscow_offensive focus = GER_the_city_on_the_volga }
+		x = 61
+		y = 16
 		cost = 5
 		available = {
 			any_country = {
@@ -3009,6 +4574,7 @@ focus_tree = {
 			}
 		}
 		ai_will_do = { factor = 1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			GER_raise_army_spirit = yes
 			add_to_variable = { GER_military_production_speed_bunker_factor = 0.2 tooltip = production_speed_bunker_factor_tt }
@@ -3177,72 +4743,46 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
-		id = GER_operation_solstice
-		icon = GFX_focus_last_offensive
-		prerequisite = { focus = GER_operation_citadel }
-		x = 20
-		y = 17
-		cost = 1
-		available = {
-			Date > 1944.5.1
-			NOT = { has_idea = GER_barbarossa }
-			NOT = { has_idea = GER_fall_blau }
-			NOT = { has_idea = GER_operation_citadel }
-		}
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = no
+		id = GER_oil_brigade
+		icon = GFX_focus_GER_oil
+		prerequisite = { focus = GER_the_city_on_the_volga }
+		x = 63
+		y = 16
+		cost = 3
+		available = { has_war_with = SOV }
+		ai_will_do = { factor = 10 }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			GER = {
-				add_timed_idea = { idea = GER_operation_solstice days = 50 }
+			add_tech_bonus = {
+				name = GER_the_city_on_the_volga
+				bonus = 0.5
+				uses = 1
+				technology = fuel_refining4
+				technology = fuel_refining5
 			}
-			hidden_effect = {
-				if = {
-					limit = { country_exists = ROM }
-					ROM = {
-						add_timed_idea = { idea = GER_operation_solstice days = 50 }
-					}
+			if = {
+				limit = {
+					234 = { is_controlled_by = ROOT }
 				}
-				if = {
-					limit = { country_exists = HUN }
-					HUN = {
-						add_timed_idea = { idea = GER_operation_solstice days = 50 }
-					}
-				}
-				if = {
-					limit = { country_exists = BUL }
-					BUL = {
-						add_timed_idea = { idea = GER_operation_solstice days = 50 }
-					}
-				}
-				ITA = {
-					add_timed_idea = { idea = GER_operation_solstice days = 50 }
-				}
-				if = {
-					limit = { country_exists = SPR }
-					SPR = {
-						add_timed_idea = { idea = GER_operation_solstice days = 50 }
-					}
-				}
-				if = {
-					limit = { country_exists = CRO }
-					CRO = {
-						add_timed_idea = { idea = GER_operation_solstice days = 50 }
-					}
+				234 = {
+					add_resource = { type = oil amount = 6 }
 				}
 			}
-			hidden_effect = {
-				news_event = { hours = 6 id = news.812 }
+			else = {
+				custom_effect_tooltip = GER_maikop_tt
 			}
 		}
 	}
 
+	### The Second Eastern War
+
 	focus = {
 		id = GER_the_east_is_not_quiet
 		icon = GFX_goal_saga_GER_the_east_is_not_quiet
-		x = 25
-		y = 11
+		text_icon = GER_focus_style
+		x = 69
+		y = 5
 		cost = 1
 		allow_branch = { has_global_flag = gpt_operation_suvorov }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -3253,13 +4793,12 @@ focus_tree = {
 			add_war_support = 0.05
 		}
 	}
-
 	focus = {
 		id = GER_fortify_the_moskowien_line
 		icon = GFX_goal_saga_GER_fortify_the_moskowien_line
 		prerequisite = { focus = GER_the_east_is_not_quiet }
-		x = 25
-		y = 12
+		x = 69
+		y = 6
 		cost = 1
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = { factor = 200 }
@@ -3271,13 +4810,12 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = GER_the_second_war_in_the_east
 		icon = GFX_goal_saga_GER_the_second_war_in_the_east
 		prerequisite = { focus = GER_fortify_the_moskowien_line }
-		x = 25
-		y = 13
+		x = 69
+		y = 7
 		cost = 1
 		available = { has_war_with = SOV }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
@@ -3288,841 +4826,80 @@ focus_tree = {
 		}
 	}
 
-	### Army, air force and navy
-
-	focus = {
-		id = GER_army_innovation
-		icon = GFX_goal_saga_GER_FGB_hitler_form_the_wehrmacht
-		x = 35
-		y = 0
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			army_experience = 25
-			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = improved_infantry_weapons }
-			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = artillery1 }
-			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = antitank2 }
-			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = tech_engineers2 }
-			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = tech_recon2 }
-			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = tech_signal_company2 }
-			add_tech_bonus = { name = land_doc_bonus bonus = 1.00 uses = 1 technology = tech_field_hospital2 }
-		}
-	}
-
-	focus = {
-		id = GER_west_wall
-		icon = GFX_goal_saga_GER_FGB_defensive_tactics
-		prerequisite = { focus = GER_army_innovation }
-		x = 28
-		y = 1
-		cost = 5
-		ai_will_do = { factor = 8 }
-		completion_reward = {
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = todt
-			50 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					custom_effect_tooltip = GER_west_wall_forts
-					hidden_effect = {
-						add_building_construction = { type = bunker level = 3 province = 11640 instant_build = yes }
-						add_building_construction = { type = bunker level = 3 province = 6712 instant_build = yes }
-						add_building_construction = { type = bunker level = 3 province = 6542 instant_build = yes }
-						add_building_construction = { type = bunker level = 3 province = 3530 instant_build = yes }
-					}
-				}
-			}
-			42 = { custom_effect_tooltip = GER_west_wall_forts }
-			hidden_effect = {
-				42 = {
-					if = {
-						limit = { is_controlled_by = ROOT }
-						add_building_construction = { type = bunker level = 3 province = 3558 instant_build = yes }
-						add_building_construction = { type = bunker level = 3 province = 563 instant_build = yes }
-						add_building_construction = { type = bunker level = 3 province = 11531 instant_build = yes }
-						add_building_construction = { type = bunker level = 3 province = 9575 instant_build = yes }
-					}
-				}
-			}
-			army_experience = 15
-			every_state = {
-				limit = {
-					OR = { is_core_of = GER is_core_of = AUS is_core_of = CZE }
-				}
-				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = GER_army_innovation_2
-		icon = GFX_goal_saga_GER_FGB_swift
-		prerequisite = { focus = GER_army_innovation }
-		x = 30
-		y = 1
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_breakthrough_points = { specialization = specialization_land value = 2 }
-			army_experience = 25
-			add_tech_bonus = { bonus = 1.5 uses = 1 category = cat_mechanized_equipment }
-		}
-	}
-
-	focus = {
-		id = GER_tank_designer
-		icon = GFX_goal_saga_GER_FGB_armor
-		prerequisite = { focus = GER_army_innovation }
-		x = 34
-		y = 1
-		cost = 2
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_breakthrough_points = { specialization = specialization_land value = 2 }
-			army_experience = 25
-			add_political_power = 10
-		}
-	}
-
-	focus = {
-		id = GER_the_prussian_legacy
-		icon = GFX_goal_saga_GER_FGB_train_our_soldiers
-		prerequisite = { focus = GER_army_innovation_2 }
-		mutually_exclusive = { focus = GER_adopt_new_panzer_doctrine }
-		x = 29
-		y = 2
-		cost = 5
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			army_experience = 15
-			add_command_power = 25
-			add_doctrine_cost_reduction = { name = GER_the_prussian_legacy cost_reduction = 0.25 uses = 2 category = land_doctrine }
-			GER_raise_army_spirit = yes
-			add_to_variable = { GER_military_army_morale_factor = 0.05 tooltip = army_morale_factor_tt }
-			add_equipment_bonus = {
-				name = GER_artillery_program_idea
-				bonus = {
-					artillery_equipment = { build_cost_ic = -0.1 instant = yes }
-					anti_air_equipment = { build_cost_ic = -0.1 instant = yes }
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = GER_adopt_new_panzer_doctrine
-		icon = GFX_focus_GER_adopt_new_panzer_doctrine_historical
-		prerequisite = { focus = GER_army_innovation_2 }
-		mutually_exclusive = { focus = GER_the_prussian_legacy }
-		x = 31
-		y = 2
-		cost = 5
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			army_experience = 15
-			add_doctrine_cost_reduction = { name = GER_adopt_new_panzer_doctrine cost_reduction = 0.5 uses = 1 category = land_doctrine }
-			GER_raise_army_spirit = yes
-			add_to_variable = { GER_military_army_armor_speed_factor = 0.05 tooltip = army_armor_speed_factor_tt }
-			add_equipment_bonus = {
-				name = GER_panzer_program_idea
-				bonus = {
-					medium_tank_chassis = { build_cost_ic = -0.05 instant = yes }
-					mechanized_equipment = { build_cost_ic = -0.05 instant = yes }
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = GER_tank_designer_MAN
-		icon = GFX_focus_GER_porsche
-		prerequisite = { focus = GER_tank_designer }
-		mutually_exclusive = { focus = GER_tank_designer_HEN }
-		x = 33
-		y = 2
-		cost = 3
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_equipment_bonus = {
-				name = GER_tank_designer_MAN
-				bonus = {
-					medium_tank_chassis = { build_cost_ic = -0.05 instant = yes }
-				}
-			}
-			add_tech_bonus = { name = GER_tank_designer_MAN bonus = 1.0 uses = 1 category = cat_medium_armor }
-			custom_effect_tooltip = "Unlocks an upgrade for Man MIO"
-			custom_effect_tooltip = ger_man_tt
-		}
-	}
-
-	focus = {
-		id = GER_tank_designer_HEN
-		icon = GFX_focus_generic_heavy_tank
-		prerequisite = { focus = GER_tank_designer }
-		mutually_exclusive = { focus = GER_tank_designer_MAN }
-		x = 35
-		y = 2
-		cost = 3
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_equipment_bonus = {
-				name = GER_tank_designer_HEN
-				bonus = {
-					heavy_tank_chassis = { build_cost_ic = -0.1 instant = yes }
-				}
-			}
-			add_tech_bonus = { name = GER_tank_designer_HEN bonus = 1.0 uses = 1 category = cat_heavy_armor }
-			custom_effect_tooltip = "Unlocks an upgrade for Henschel MIO"
-			custom_effect_tooltip = ger_hen_tt
-		}
-	}
-
-	focus = {
-		id = GER_instill_auftragstaktik
-		icon = GFX_goal_saga_GER_FGB_rohm_guerilla_against_the_vdw
-		prerequisite = { focus = GER_the_prussian_legacy focus = GER_adopt_new_panzer_doctrine }
-		prerequisite = { focus = GER_dive_bombers focus = GER_tactical_bombers focus = GER_uralbomber_program }
-		x = 34
-		y = 4
-		cost = 5
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			army_experience = 25
-			GER_raise_army_spirit = yes
-			add_to_variable = { GER_military_initiative_factor = 0.05 tooltip = initiative_factor_tt }
-			custom_effect_tooltip = available_chief_of_army
-			show_ideas_tooltip = franz_halder
-		}
-	}
-
-	focus = {
-		id = GER_army_indoctrination
-		icon = GFX_focus_GER_subdue_the_wehrmacht
-		prerequisite = { focus = GER_instill_auftragstaktik }
-		mutually_exclusive = { focus = GER_autonomy_in_the_kriegsschulen }
-		x = 33
-		y = 5
-		cost = 5
-		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_political_power = 75
-			GER_raise_army_spirit = yes
-			add_to_variable = { GER_military_mobilization_speed = 0.1 tooltip = mobilization_speed_tt }
-		}
-	}
-
-	focus = {
-		id = GER_autonomy_in_the_kriegsschulen
-		icon = GFX_goal_saga_GER_FGB_recruitment
-		prerequisite = { focus = GER_instill_auftragstaktik }
-		mutually_exclusive = { focus = GER_army_indoctrination }
-		x = 35
-		y = 5
-		cost = 5
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			army_experience = 25
-			GER_raise_army_spirit = yes
-			add_to_variable = { GER_military_experience_gain_army_factor = 0.1 tooltip = experience_gain_army_factor_tt }
-		}
-	}
-
-	focus = {
-		id = GER_improve_the_logistics_system
-		icon = GFX_goal_saga_GER_FGB_rohm_not_one_house_left_unturned
-		prerequisite = { focus = GER_army_indoctrination focus = GER_autonomy_in_the_kriegsschulen }
-		x = 34
-		y = 6
-		cost = 5
-		available = { has_war = yes }
-		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			GER_raise_army_spirit = yes
-			add_to_variable = { GER_military_army_fuel_consumption_factor = -0.05 tooltip = army_fuel_consumption_factor_tt }
-		}
-	}
-
-	focus = {
-		id = GER_air_innovation
-		icon = GFX_goal_saga_GER_FGB_found_a_new_militarluft
-		prerequisite = { focus = GER_army_innovation }
-		x = 39
-		y = 1
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			air_experience = 50
-			add_tech_bonus = { name = fighter_bonus bonus = 0.75 uses = 1 technology = improved_small_airframe }
-			add_tech_bonus = { technology = aa_cannon_1 uses = 1 bonus = 0.35 }
-			42 = {
-				set_building_level = { type = air_base level = 10 instant_build = yes }
-			}
-			51 = {
-				set_building_level = { type = air_base level = 10 instant_build = yes }
-			}
-			50 = {
-				set_building_level = { type = air_base level = 10 instant_build = yes }
-			}
-			custom_effect_tooltip = available_chief_of_airforce
-			show_ideas_tooltip = ritter_von_greim
-		}
-	}
-
-	focus = {
-		id = GER_form_the_jagdwaffe
-		icon = GFX_goal_saga_GER_FGB_eye_in_the_sky
-		prerequisite = { focus = GER_air_innovation }
-		x = 38
-		y = 2
-		cost = 5
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			air_experience = 25
-			add_doctrine_cost_reduction = { name = GER_form_the_jagdwaffe cost_reduction = 0.5 uses = 1 category = air_doctrine }
-			GER_raise_air_spirit = yes
-			add_to_variable = { GER_military_air_ace_generation_chance_factor = 0.25 tooltip = air_ace_generation_chance_factor_tt }
-			add_equipment_bonus = {
-				name = GER_fighter_program_idea
-				bonus = {
-					small_plane_airframe = { build_cost_ic = -0.05 instant = yes }
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = GER_air_innovation_2
-		icon = GFX_focus_generic_air_research_boost
-		prerequisite = { focus = GER_air_innovation }
-		x = 41
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_breakthrough_points = { specialization = specialization_air value = 2 }
-			air_experience = 50
-			add_ideas = GER_air_innovations_2_idea
-			add_tech_bonus = { name = radar_tech_bonus bonus = 1.0 uses = 1 category = radar_tech }
-			add_tech_bonus = { technology = aa_cannon_2 uses = 1 bonus = 0.5 }
-			if = {
-				limit = {
-					NOT = { has_war_with = SOV }
-				}
-				SOV = {
-					country_event = { id = germany.78 days = 1 }
-					add_ideas = GER_air_innovations_2_idea
-					add_tech_bonus = { name = radar_tech_bonus bonus = 1.5 uses = 3 category = radar_tech }
-				}
-			}
-			56 = {
-				set_building_level = { type = air_base level = 10 instant_build = yes }
-			}
-			59 = {
-				set_building_level = { type = air_base level = 10 instant_build = yes }
-			}
-			57 = {
-				set_building_level = { type = air_base level = 10 instant_build = yes }
-			}
-			55 = {
-				set_building_level = { type = air_base level = 10 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = GER_dive_bombers
-		icon = GFX_focus_generic_cas_aircraft
-		prerequisite = { focus = GER_form_the_jagdwaffe }
-		mutually_exclusive = { focus = GER_tactical_bombers focus = GER_uralbomber_program }
-		x = 36
-		y = 3
-		cost = 5
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_doctrine_cost_reduction = { name = GER_dive_bombers cost_reduction = 0.25 uses = 2 category = air_doctrine }
-			add_tech_bonus = { name = GER_dive_bombers bonus = 0.5 uses = 1 category = light_air }
-		}
-	}
-
-	focus = {
-		id = GER_tactical_bombers
-		icon = GFX_goal_generic_air_bomber
-		prerequisite = { focus = GER_form_the_jagdwaffe }
-		mutually_exclusive = { focus = GER_dive_bombers focus = GER_uralbomber_program }
-		x = 38
-		y = 3
-		cost = 5
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_doctrine_cost_reduction = { name = GER_tactical_bombers cost_reduction = 0.25 uses = 2 category = air_doctrine }
-			add_tech_bonus = { name = GER_tactical_bombers bonus = 0.5 uses = 1 category = medium_air }
-		}
-	}
-
-	focus = {
-		id = GER_uralbomber_program
-		icon = GFX_focus_generic_long_range_aircraft
-		prerequisite = { focus = GER_form_the_jagdwaffe }
-		mutually_exclusive = { focus = GER_dive_bombers focus = GER_tactical_bombers }
-		x = 40
-		y = 3
-		cost = 5
-		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_doctrine_cost_reduction = { name = GER_uralbomber_program cost_reduction = 0.25 uses = 2 category = air_doctrine }
-			add_tech_bonus = { name = GER_uralbomber_program bonus = 0.5 uses = 1 category = heavy_air }
-		}
-	}
-
-	focus = {
-		id = GER_wunderwaffe3
-		icon = GFX_focus_wonderweapons
-		prerequisite = { focus = GER_air_innovation_2 }
-		x = 42
-		y = 3
-		cost = 5
-		ai_will_do = { factor = 1 }
-		available = { date > 1940.3.1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			custom_effect_tooltip = wunderwaffe_tt
-			add_breakthrough_progress = { specialization = specialization_nuclear value = 1 }
-			GER_raise_economy_spirit = yes
-			add_to_variable = { GER_economy_production_speed_rocket_site_factor = 0.3 tooltip = production_speed_rocket_site_factor_tt }
-		}
-	}
-
-	focus = {
-		id = GER_defense_of_the_reich
-		icon = GFX_goal_generic_CAS
-		prerequisite = { focus = GER_dive_bombers focus = GER_tactical_bombers focus = GER_uralbomber_program }
-		x = 38
-		y = 4
-		cost = 5
-		available = { has_war_with_major = yes }
-		search_filters = { FOCUS_FILTER_AIR_XP }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_timed_idea = { idea = GER_defense_of_the_reich_ns days = 730 }
-			GER_raise_air_spirit = yes
-			add_to_variable = { GER_military_air_intercept_efficiency = 0.05 tooltip = air_intercept_efficiency_tt }
-			add_to_variable = { GER_military_air_night_penalty = -0.1 tooltip = air_night_penalty_tt }
-		}
-	}
-
-	focus = {
-		id = GER_jet_focus
-		icon = GFX_focus_generic_jet_planes
-		prerequisite = { focus = GER_wunderwaffe3 }
-		x = 41
-		y = 4
-		cost = 5
-		available = { date > 1942.6.1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_tech_bonus = {
-				name = "The Me-262"
-				ahead_reduction = 3
-				bonus = 1.0
-				uses = 1
-				technology = modern_small_airframe
-			}
-			add_tech_bonus = {
-				name = "The Me-262"
-				ahead_reduction = 3
-				bonus = 0.00
-				uses = 1
-				technology = modern_small_airframe
-			}
-			add_tech_bonus = {
-				name = GER_fighter_3
-				bonus = 1.00
-				uses = 1
-				ahead_reduction = 0.2
-				technology = advanced_small_airframe
-			}
-		}
-	}
-
-	focus = {
-		id = GER_naval_rearmament
-		icon = GFX_goal_saga_GER_FGB_imperial_stockpiles
-		prerequisite = { focus = GER_army_innovation }
-		mutually_exclusive = { focus = GER_accept_british_naval_dominance }
-		x = 45
-		y = 1
-		cost = 1
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		bypass = { }
-		complete_tooltip = {
-			every_state = {
-				limit = { has_state_flag = GER_naval_rearmament_2dockyards }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
-			}
-			every_state = {
-				limit = { has_state_flag = GER_naval_rearmament_1dockyard }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
-			}
-		}
-		completion_reward = {
-			add_breakthrough_points = { specialization = specialization_naval value = 1 }
-			random_owned_controlled_state = {
-				limit = {
-					dockyard > 0
-					free_building_slots = { building = dockyard size > 1 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
-				set_state_flag = GER_naval_rearmament_2dockyards
-			}
-			random_owned_controlled_state = {
-				limit = {
-					dockyard > 0
-					free_building_slots = { building = dockyard size > 0 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
-				set_state_flag = GER_naval_rearmament_1dockyard
-			}
-		}
-	}
-
-	focus = {
-		id = GER_accept_british_naval_dominance
-		icon = GFX_focus_ger_accept_british_naval_dominance
-		prerequisite = { focus = GER_army_innovation }
-		mutually_exclusive = { focus = GER_naval_rearmament }
-		x = 48
-		y = 1
-		cost = 5
-		available = {
-			NOT = { has_war_with = ENG }
-		}
-		cancel_if_invalid = yes
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			add_breakthrough_points = { specialization = specialization_naval value = 1 }
-			GER_economy_up = yes
-			add_ideas = GER_redirecting_naval_production
-		}
-	}
-
-	focus = {
-		id = GER_challenge_british_naval_dominance
-		icon = GFX_focus_generic_navy_battleship2
-		prerequisite = { focus = GER_naval_rearmament }
-		mutually_exclusive = { focus = GER_u_boat_effort }
-		x = 44
-		y = 2
-		cost = 1
-		available = {
-			NOT = { has_war_with = ENG }
-		}
-		cancel_if_invalid = yes
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			add_ideas = USA_ships_for_victory_idea_v2
-		}
-	}
-
-	focus = {
-		id = GER_u_boat_effort
-		icon = GFX_goal_generic_navy_submarine
-		prerequisite = { focus = GER_naval_rearmament }
-		mutually_exclusive = { focus = GER_challenge_british_naval_dominance }
-		x = 46
-		y = 2
-		cost = 1
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		complete_tooltip = {
-			navy_experience = 50
-			every_state = {
-				limit = { has_state_flag = GER_u_boat_effort_2dockyards }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
-			}
-			add_tech_bonus = { name = GER_u_boat_effort bonus = 1.0 uses = 1 category = ss_tech }
-			if = {
-				limit = { has_dlc = "Man the Guns" }
-			}
-		}
-		completion_reward = {
-			navy_experience = 50
-			random_owned_controlled_state = {
-				limit = {
-					dockyard > 0
-					free_building_slots = { building = dockyard size > 1 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
-				set_state_flag = GER_u_boat_effort_2dockyards
-			}
-			add_tech_bonus = { name = GER_u_boat_effort bonus = 1.0 uses = 1 category = ss_tech }
-		}
-	}
-
-	focus = {
-		id = GER_plan_z
-		icon = GFX_focus_GER_plan_z
-		prerequisite = { focus = GER_challenge_british_naval_dominance }
-		x = 44
-		y = 3
-		cost = 1
-		ai_will_do = { factor = 0.25 }
-		available_if_capitulated = yes
-		complete_tooltip = { }
-		completion_reward = {
-			navy_experience = 50
-			random_owned_controlled_state = {
-				limit = {
-					dockyard > 0
-					free_building_slots = { building = dockyard size > 1 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
-				set_state_flag = GER_plan_z_dockyards
-			}
-			add_tech_bonus = { name = bc_bonus bonus = 1.0 uses = 1 category = bc_tech }
-			add_tech_bonus = {
-				name = bb_bonus
-				bonus = 2.0
-				uses = 1
-				category = bb_tech
-				category = shbb_tech
-			}
-			add_tech_bonus = { name = cv_bonus bonus = 1.0 uses = 1 category = cv_tech }
-		}
-	}
-
-	focus = {
-		id = GER_modular_construction
-		icon = GFX_goal_generic_construct_naval_dockyard
-		prerequisite = { focus = GER_u_boat_effort }
-		x = 46
-		y = 3
-		cost = 1
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_ideas = GER_modular_construction
-		}
-	}
-
-	focus = {
-		id = GER_bismarck
-		icon = GFX_focus_GER_bismarck
-		prerequisite = { focus = GER_plan_z }
-		x = 43
-		y = 4
-		cost = 1
-		available = { has_tech = improved_ship_hull_heavy }
-		completion_reward = {
-			custom_effect_tooltip = "Adds construction of a Battleship 3 at 75% completion"
-			create_equipment_variant = {
-				name = "Bismarck Class"
-				type = ship_hull_heavy_3
-				name_group = GER_BB_HISTORICAL
-				parent_version = 0
-				modules = {
-					fixed_ship_battery_slot = ship_heavy_battery_1
-					fixed_ship_anti_air_slot = ship_anti_air_2
-					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-					fixed_ship_radar_slot = empty
-					fixed_ship_engine_slot = heavy_ship_engine_3
-					fixed_ship_secondaries_slot = ship_secondaries_2
-					fixed_ship_armor_slot = ship_armor_bb_3
-					front_1_custom_slot = ship_heavy_battery_1
-					mid_1_custom_slot = ship_secondaries_2
-					mid_2_custom_slot = ship_heavy_battery_1
-					mid_3_custom_slot = ship_airplane_launcher_1
-					rear_1_custom_slot = ship_secondaries_2
-				}
-			}
-			hidden_effect = {
-				add_equipment_production = {
-					equipment = { type = ship_hull_heavy_3 creator = "GER" version_name = "Bismarck Class" }
-					name = "Bismarck"
-					requested_factories = 1
-					progress = 0.75
-					amount = 1
-				}
-			}
-			create_equipment_variant = {
-				name = "Bismarck Class"
-				type = ship_hull_heavy_3
-				name_group = GER_BB_HISTORICAL
-				parent_version = 0
-				modules = {
-					fixed_ship_battery_slot = ship_heavy_battery_1
-					fixed_ship_anti_air_slot = ship_anti_air_2
-					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-					fixed_ship_radar_slot = empty
-					fixed_ship_engine_slot = heavy_ship_engine_3
-					fixed_ship_secondaries_slot = ship_secondaries_2
-					fixed_ship_armor_slot = ship_armor_bb_3
-					front_1_custom_slot = ship_heavy_battery_1
-					mid_1_custom_slot = ship_secondaries_2
-					mid_2_custom_slot = ship_heavy_battery_1
-					mid_3_custom_slot = ship_airplane_launcher_1
-					rear_1_custom_slot = ship_secondaries_2
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = GER_Carrier_Effort
-		icon = GFX_focus_GER_graf_zeppelin
-		prerequisite = { focus = GER_plan_z }
-		x = 45
-		y = 4
-		cost = 1
-		available_if_capitulated = yes
-		completion_reward = {
-			add_tech_bonus = { name = USA_carrier_primacy bonus = 3.0 uses = 2 category = cv_tech }
-			random_owned_controlled_state = {
-				limit = {
-					dockyard > 0
-					free_building_slots = { building = dockyard size > 1 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = dockyard level = 2 instant_build = yes }
-				set_state_flag = GER_plan_z_dockyards
-			}
-		}
-	}
-
-	focus = {
-		id = GER_u_boat_pens
-		icon = GFX_focus_generic_atlantic_coast
-		prerequisite = { focus = GER_modular_construction }
-		x = 47
-		y = 4
-		cost = 1
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		available = { has_full_control_of_state = 19 has_full_control_of_state = 14 has_full_control_of_state = 16 }
-		completion_reward = {
-			14 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = dockyard level = 3 instant_build = yes }
-			}
-			19 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = dockyard level = 3 instant_build = yes }
-			}
-		}
-	}
-
-	focus = {
-		id = GER_battle_of_the_Atlantic
-		icon = GFX_focus_generic_north_atlantic_fleet
-		prerequisite = { focus = GER_u_boat_pens }
-		x = 47
-		y = 5
-		cost = 1
-		ai_will_do = { factor = 0.25 }
-		available = { has_war_with = ENG }
-		available_if_capitulated = yes
-		completion_reward = {
-			add_timed_idea = { idea = GER_Battle_of_the_Atlantic days = 90 }
-		}
-	}
-
 	### Endsieg
 
 	focus = {
 		id = GER_endsieg_focus1
 		icon = GFX_focus_GER_flag_shield
-		x = 35
-		y = 8
+		text_icon = GER_focus_style
+		x = 75
+		y = 11
 		cost = 0
 		available = { date > 1941.1.1 surrender_progress > 0.1 }
 		ai_will_do = { factor = 1 }
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = GER_Endsieg_1
 		}
 	}
-
 	focus = {
 		id = GER_endsieg_focus6
 		icon = GFX_focus_generic_rubber
 		prerequisite = { focus = GER_endsieg_focus1 }
-		x = 31
-		y = 9
-		cost = 2
+		x = 69
+		y = 12
 		available = {
-			OR = { surrender_progress > 0.1 has_global_flag = GDU_dday_started }
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
 		}
-		ai_will_do = { factor = 1 }
+		cost = 2
+		ai_will_do = {
+			factor = 1
+		}
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = GER_Endsieg_3
 		}
 	}
-
 	focus = {
 		id = GER_endsieg_focus4
-		icon = GFX_goal_saga_GER_FGB_support_ford_motors
+		icon = GFX_goal_generic_oil_refinery
 		prerequisite = { focus = GER_endsieg_focus1 }
-		x = 33
-		y = 9
-		cost = 2
+		x = 72
+		y = 12
 		available = {
-			OR = { surrender_progress > 0.1 has_global_flag = GDU_dday_started }
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
 		}
-		ai_will_do = { factor = 1 }
+		cost = 2
+		ai_will_do = {
+			factor = 1
+		}
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = GER_no_fuel_idea
 		}
 	}
-
 	focus = {
 		id = GER_endsieg_focus5
 		icon = GFX_goal_saga_GER_FGB_hitler_der_hitlerjugend
 		prerequisite = { focus = GER_endsieg_focus1 }
-		x = 35
-		y = 9
+		x = 75
+		y = 12
 		cost = 2
 		available = {
 			OR = { surrender_progress > 0.1 has_global_flag = GDU_dday_started }
 		}
 		ai_will_do = { factor = 1 }
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			hidden_effect = {
 				set_technology = { irregular_inf = 1 popup = no }
@@ -4133,59 +4910,49 @@ focus_tree = {
 			add_to_variable = { GER_military_training_time_factor = -0.2 tooltip = training_time_factor_tt }
 		}
 	}
-
-	focus = {
-		id = GER_endsieg_briefcase
-		icon = GFX_focus_generic_conspiracy
-		prerequisite = { focus = GER_endsieg_focus1 }
-		x = 37
-		y = 9
-		cost = 2
-		available = {
-			OR = { surrender_progress > 0.1 has_global_flag = GDU_dday_started }
-			date > 1944.6.1
-		}
-		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
-		ai_will_do = { factor = 1 }
-		available_if_capitulated = yes
-		completion_reward = {
-			country_event = { id = ger_endsieg.4 days = 1 }
-		}
-	}
-
 	focus = {
 		id = GER_endsieg_focus2
-		icon = GFX_goal_saga_GER_FGB_pabst_implement_curfews
+		icon = GFX_focus_generic_women_in_military
 		prerequisite = { focus = GER_endsieg_focus1 }
-		x = 40
-		y = 9
-		cost = 2
+		x = 80
+		y = 12
 		available = {
-			OR = { surrender_progress > 0.1 has_global_flag = GDU_dday_started }
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
 		}
-		ai_will_do = { factor = 1 }
+		cost = 2
+		ai_will_do = {
+			factor = 1
+		}
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = GER_Endsieg_2
 		}
 	}
-
 	focus = {
-		id = GER_endsieg_speer
-		icon = GFX_focus_generic_improve_the_administration
+		id = GER_endsieg_mountain
+		icon = GFX_GER_weapons_of_vengeance
 		prerequisite = { focus = GER_endsieg_focus6 }
-		x = 31
-		y = 10
+		x = 69
+		y = 13
 		cost = 2
 		available = {
-			OR = { surrender_progress > 0.1 has_global_flag = GDU_dday_started }
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+			60 = { is_controlled_by = ROOT }
 		}
-		ai_will_do = { factor = 5 }
+		ai_will_do = {
+			factor = 3
+		}
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_political_power = -100
-			random_owned_controlled_state = {
-				limit = { is_core_of = ROOT }
+			60 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
@@ -4193,28 +4960,70 @@ focus_tree = {
 				limit = { is_core_of = ROOT }
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
-			random_owned_controlled_state = {
-				limit = { is_core_of = ROOT }
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 		}
 	}
-
+	focus = {
+		id = GER_endsieg_peoples_fighter
+		icon = GFX_GER_peenemunde_research_jet_engine
+		prerequisite = { focus = GER_endsieg_focus4 }
+		x = 72
+		y = 13
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_ideas = GER_endsieg_peoples_fighter_idea
+		}
+	}
+	focus = {
+		id = GER_endsieg_focus3
+		icon = GFX_focus_focus_fra_maquis
+		prerequisite = { focus = GER_endsieg_focus5 }
+		x = 75
+		y = 13
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		cost = 2
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_0
+				amount = 50000
+			}
+		}
+	}
 	focus = {
 		id = GER_endsieg_fortress
 		icon = GFX_focus_GER_endsieg
 		prerequisite = { focus = GER_endsieg_focus2 }
 		mutually_exclusive = { focus = GER_endsieg_fire_brigade focus = GER_endsieg_redoubt }
-		x = 38
-		y = 10
+		x = 78
+		y = 13
 		cost = 2
 		available = {
 			OR = { surrender_progress > 0.1 has_global_flag = GDU_dday_started }
 		}
 		ai_will_do = { factor = 2 }
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = GER_endsieg_fortress_idea
 			if = {
@@ -4251,38 +5060,38 @@ focus_tree = {
 			}
 		}
 	}
-
 	focus = {
 		id = GER_endsieg_fire_brigade
 		icon = GFX_goal_saga_GER_FGB_coordinated
 		prerequisite = { focus = GER_endsieg_focus2 }
 		mutually_exclusive = { focus = GER_endsieg_fortress focus = GER_endsieg_redoubt }
-		x = 40
-		y = 10
+		x = 80
+		y = 13
 		cost = 2
 		available = {
 			OR = { surrender_progress > 0.1 has_global_flag = GDU_dday_started }
 		}
 		ai_will_do = { factor = 3 }
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = GER_endsieg_fire_brigade_idea
 		}
 	}
-
 	focus = {
 		id = GER_endsieg_redoubt
 		icon = GFX_focus_generic_mountain_fortification
 		prerequisite = { focus = GER_endsieg_focus2 }
 		mutually_exclusive = { focus = GER_endsieg_fortress focus = GER_endsieg_fire_brigade }
-		x = 42
-		y = 10
+		x = 82
+		y = 13
 		cost = 2
 		available = {
 			OR = { surrender_progress > 0.1 has_global_flag = GDU_dday_started }
 		}
 		ai_will_do = { factor = 2 }
 		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_ideas = GER_endsieg_redoubt_idea
 			if = {
@@ -4319,20 +5128,239 @@ focus_tree = {
 			}
 		}
 	}
-
+	focus = {
+		id = GER_endsieg_speer
+		icon = GFX_focus_generic_improve_the_administration
+		prerequisite = { focus = GER_endsieg_mountain }
+		mutually_exclusive = { focus = GER_endsieg_nero }
+		x = 68
+		y = 14
+		cost = 2
+		available = {
+			OR = { surrender_progress > 0.1 has_global_flag = GDU_dday_started }
+		}
+		ai_will_do = { factor = 5 }
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = -100
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = GER_endsieg_nero
+		icon = GFX_focus_GER_fuhrerprinzip_speer
+		prerequisite = { focus = GER_endsieg_mountain }
+		mutually_exclusive = { focus = GER_endsieg_speer }
+		x = 70
+		y = 14
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = -0.10
+			add_manpower = 250000
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 2000 producer = GER }
+			custom_effect_tooltip = GER_endsieg_nero_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						is_core_of = ROOT
+						NOT = { is_controlled_by = ROOT }
+						controller = { has_war_with = ROOT }
+					}
+					damage_building = { type = infrastructure damage = 3 }
+					damage_building = { type = industrial_complex damage = 3 }
+					damage_building = { type = arms_factory damage = 3 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_endsieg_briefcase
+		icon = GFX_focus_generic_conspiracy
+		prerequisite = { focus = GER_endsieg_peoples_fighter }
+		x = 72
+		y = 14
+		cost = 2
+		available = {
+			OR = { surrender_progress > 0.1 has_global_flag = GDU_dday_started }
+			date > 1944.6.1
+		}
+		search_filters = { FOCUS_FILTER_INTERNAL_AFFAIRS }
+		ai_will_do = { factor = 1 }
+		available_if_capitulated = yes
+		completion_reward = {
+			country_event = { id = ger_endsieg.4 days = 1 }
+		}
+	}
+	focus = {
+		id = GER_endsieg_bicycles
+		icon = GFX_GER_panzerfausts_for_all
+		prerequisite = { focus = GER_endsieg_focus3 }
+		x = 74
+		y = 14
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 2
+		}
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 3000 producer = GER }
+			hidden_effect = { set_technology = { bicycle_infantry = 1 popup = no } }
+			division_template = {
+				name = "Panzerjagd-Brigade"
+				division_names_group = GER_LTINF_01
+				regiments = {
+					bicycle_battalion = { x = 0 y = 0 }
+					bicycle_battalion = { x = 0 y = 1 }
+					bicycle_battalion = { x = 0 y = 2 }
+					bicycle_battalion = { x = 0 y = 3 }
+					bicycle_battalion = { x = 0 y = 4 }
+					bicycle_battalion = { x = 1 y = 0 }
+					bicycle_battalion = { x = 1 y = 1 }
+					bicycle_battalion = { x = 1 y = 2 }
+					bicycle_battalion = { x = 1 y = 3 }
+					bicycle_battalion = { x = 1 y = 4 }
+					bicycle_battalion = { x = 2 y = 0 }
+					bicycle_battalion = { x = 2 y = 1 }
+					bicycle_battalion = { x = 2 y = 2 }
+					bicycle_battalion = { x = 2 y = 3 }
+					bicycle_battalion = { x = 2 y = 4 }
+					bicycle_battalion = { x = 3 y = 0 }
+					bicycle_battalion = { x = 3 y = 1 }
+					anti_tank_brigade = { x = 3 y = 2 }
+					anti_tank_brigade = { x = 3 y = 3 }
+					anti_tank_brigade = { x = 3 y = 4 }
+					anti_tank_brigade = { x = 4 y = 0 }
+					anti_tank_brigade = { x = 4 y = 1 }
+					anti_tank_brigade = { x = 4 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = GER_endsieg_hannibal
+		icon = GFX_focus_GER_navy
+		prerequisite = { focus = GER_endsieg_focus3 }
+		x = 76
+		y = 14
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+			OR = {
+				763 = { is_controlled_by = ROOT }
+				5 = { is_controlled_by = ROOT }
+				63 = { is_controlled_by = ROOT }
+				62 = { is_controlled_by = ROOT }
+			}
+		}
+		ai_will_do = {
+			factor = 2
+		}
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_manpower = 150000
+			add_equipment_to_stockpile = { type = convoy_1 amount = 50 producer = GER }
+		}
+	}
+	focus = {
+		id = GER_endsieg_kolberg
+		icon = GFX_focus_GER_propaganda_master
+		prerequisite = { focus = GER_endsieg_fortress focus = GER_endsieg_fire_brigade focus = GER_endsieg_redoubt }
+		x = 79
+		y = 14
+		cost = 2
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = -50
+			add_manpower = -20000
+			add_war_support = 0.10
+		}
+	}
 	focus = {
 		id = GER_battle_of_berlin
 		icon = GFX_goal_generic_fortify_city
 		prerequisite = { focus = GER_endsieg_fortress focus = GER_endsieg_fire_brigade focus = GER_endsieg_redoubt }
-		x = 40
-		y = 11
+		x = 81
+		y = 14
 		cost = 1
 		ai_will_do = { factor = 10 }
 		available = { surrender_progress > 0.4 64 = { is_controlled_by = ROOT } }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
 			add_timed_idea = { idea = GER_battle_of_berlin_idea days = 90 }
-			add_command_power = 25
+		}
+	}
+	focus = {
+		id = GER_endsieg_concert
+		icon = GFX_focus_GER_fund_the_film_department
+		prerequisite = { focus = GER_endsieg_bicycles focus = GER_endsieg_hannibal }
+		x = 75
+		y = 15
+		cost = 1
+		available = {
+			OR = {
+				surrender_progress > 0.1
+				has_global_flag = GDU_dday_started
+			}
+			surrender_progress > 0.4
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		available_if_capitulated = no
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			country_event = { id = ger_endsieg.3 }
 		}
 	}
 }

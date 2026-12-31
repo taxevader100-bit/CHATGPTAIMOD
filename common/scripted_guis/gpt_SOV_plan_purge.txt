@@ -1,0 +1,133 @@
+scripted_gui = {
+	SOV_gosplan_ui = {
+		context_type = decision_category
+		window_name = "SOV_gosplan_window"
+		triggers = {
+			plan_heavy_on_1_visible = { check_variable = { SOV_q_heavy > 0 } }
+			plan_heavy_on_2_visible = { check_variable = { SOV_q_heavy > 1 } }
+			plan_heavy_on_3_visible = { check_variable = { SOV_q_heavy > 2 } }
+			plan_heavy_lamp_visible = { OR = { has_active_mission = SOV_quota_heavy_mission } }
+			plan_arms_on_1_visible = { check_variable = { SOV_q_arms > 0 } }
+			plan_arms_on_2_visible = { check_variable = { SOV_q_arms > 1 } }
+			plan_arms_on_3_visible = { check_variable = { SOV_q_arms > 2 } }
+			plan_arms_lamp_visible = { OR = { has_active_mission = SOV_quota_arms_mission } }
+			plan_steel_on_1_visible = { check_variable = { SOV_q_steel > 0 } }
+			plan_steel_on_2_visible = { check_variable = { SOV_q_steel > 1 } }
+			plan_steel_on_3_visible = { check_variable = { SOV_q_steel > 2 } }
+			plan_steel_lamp_visible = { OR = { has_active_mission = SOV_quota_steel_mission } }
+			plan_guns_on_1_visible = { check_variable = { SOV_q_guns > 0 } }
+			plan_guns_on_2_visible = { check_variable = { SOV_q_guns > 1 } }
+			plan_guns_on_3_visible = { check_variable = { SOV_q_guns > 2 } }
+			plan_guns_lamp_visible = { OR = { has_active_mission = SOV_quota_guns_mission_1 has_active_mission = SOV_quota_guns_mission_2 has_active_mission = SOV_quota_guns_mission_3 } }
+			plan_tanks_on_1_visible = { check_variable = { SOV_q_tanks > 0 } }
+			plan_tanks_on_2_visible = { check_variable = { SOV_q_tanks > 1 } }
+			plan_tanks_on_3_visible = { check_variable = { SOV_q_tanks > 2 } }
+			plan_tanks_lamp_visible = { OR = { has_active_mission = SOV_quota_tanks_mission_1 has_active_mission = SOV_quota_tanks_mission_2 has_active_mission = SOV_quota_tanks_mission_3 } }
+		}
+	}
+	SOV_purge_ui = {
+		context_type = decision_category
+		window_name = "SOV_purge_window"
+		triggers = {
+			purge_card_1_next_visible = { check_variable = { SOV_purge_stage = 0 } }
+			purge_card_1_done_visible = { check_variable = { SOV_purge_stage > 0 } }
+			purge_card_2_next_visible = { check_variable = { SOV_purge_stage = 1 } }
+			purge_card_2_done_visible = { check_variable = { SOV_purge_stage > 1 } }
+			purge_card_3_next_visible = { check_variable = { SOV_purge_stage = 2 } }
+			purge_card_3_done_visible = { check_variable = { SOV_purge_stage > 2 } }
+			purge_card_4_next_visible = { check_variable = { SOV_purge_stage = 3 } }
+			purge_card_4_done_visible = { check_variable = { SOV_purge_stage > 3 } }
+			purge_card_5_next_visible = { check_variable = { SOV_purge_stage = 4 } }
+			purge_card_5_done_visible = { check_variable = { SOV_purge_stage > 4 } }
+			purge_card_6_next_visible = { check_variable = { SOV_purge_stage = 5 } }
+			purge_card_6_done_visible = { check_variable = { SOV_purge_stage > 5 } }
+			purge_bar_on_1_visible = { check_variable = { SOV_purge_progress > 9 } }
+			purge_bar_on_2_visible = { check_variable = { SOV_purge_progress > 19 } }
+			purge_bar_on_3_visible = { check_variable = { SOV_purge_progress > 29 } }
+			purge_bar_on_4_visible = { check_variable = { SOV_purge_progress > 39 } }
+			purge_bar_on_5_visible = { check_variable = { SOV_purge_progress > 49 } }
+			purge_bar_on_6_visible = { check_variable = { SOV_purge_progress > 59 } }
+			purge_bar_on_7_visible = { check_variable = { SOV_purge_progress > 69 } }
+			purge_bar_on_8_visible = { check_variable = { SOV_purge_progress > 79 } }
+			purge_bar_on_9_visible = { check_variable = { SOV_purge_progress > 89 } }
+			purge_bar_on_10_visible = { check_variable = { SOV_purge_progress > 99 } }
+		}
+		properties = {
+			paranoia_photo_zinovyev = {
+				frame = SOV_paranoia_photo_zinovyev
+			}
+
+			paranoia_photo_radek = {
+				frame = SOV_paranoia_photo_radek
+			}
+
+			paranoia_photo_bukharin = {
+				frame = SOV_paranoia_photo_bukharin
+			}
+
+			paranoia_photo_trotsky = {
+				frame = SOV_paranoia_photo_trotsky
+			}
+
+			paranoia_photo_tukhachevsky = {
+				frame = SOV_paranoia_photo_tukhachevsky
+			}
+
+			paranoia_photo_1 = {
+				frame = SOV_paranoia_generic_portraits_array^1
+			}
+
+			paranoia_photo_2 = {
+				frame = SOV_paranoia_generic_portraits_array^2
+			}
+
+			paranoia_photo_3 = {
+				frame = SOV_paranoia_generic_portraits_array^3
+			}
+
+			paranoia_photo_4 = {
+				frame = SOV_paranoia_generic_portraits_array^4
+			}
+
+			paranoia_photo_5 = {
+				frame = SOV_paranoia_generic_portraits_array^5
+			}
+
+			paranoia_photo_6 = {
+				frame = SOV_paranoia_generic_portraits_array^6
+			}
+
+			paranoia_photo_7 = {
+				frame = SOV_paranoia_generic_portraits_array^7
+			}
+
+			paranoia_photo_8 = {
+				frame = SOV_paranoia_generic_portraits_array^8
+			}
+
+			paranoia_photo_9 = {
+				frame = SOV_paranoia_generic_portraits_array^9
+			}
+
+			paranoia_photo_10 = {
+				frame = SOV_paranoia_generic_portraits_array^10
+			}
+
+			paranoia_photo_11 = {
+				frame = SOV_paranoia_generic_portraits_array^11
+			}
+
+			paranoia_photo_12 = {
+				frame = SOV_paranoia_generic_portraits_array^12
+			}
+
+			paranoia_main_paranoiameter = {
+				frame = SOV_paranoia_main_paranoiameter
+			}
+
+			paranoia_main_needle = {
+				frame = SOV_paranoia_main_paranoiameter
+			}
+		}
+	}
+}

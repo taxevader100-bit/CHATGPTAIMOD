@@ -1,0 +1,826 @@
+# The purge and the Five-Year Plan. One monthly tick drives all of it (gpt_SOV_on_actions.txt).
+# SOV_paranoia is the suspicion of the purge window, SOV_pm_* counts the malus steps the purge added.
+SOV_purge_progress_5 = {
+	custom_effect_tooltip = SOV_purge_progress_5_tt
+	hidden_effect = { add_to_variable = { SOV_purge_progress = 5 } }
+}
+SOV_purge_progress_15 = {
+	custom_effect_tooltip = SOV_purge_progress_15_tt
+	hidden_effect = { add_to_variable = { SOV_purge_progress = 15 } }
+}
+SOV_show_purge_damage = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = SOV_purged_army_modifier } } }
+			add_dynamic_modifier = { modifier = SOV_purged_army_modifier }
+		}
+	}
+}
+# One step of the officer malus: worse through the purge, repaired by focuses.
+SOV_hurt_org = {
+	SOV_show_purge_damage = yes
+	add_to_variable = { SOV_purged_army_org_factor = -0.05 tooltip = army_org_factor_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_org = 1 } }
+}
+SOV_repair_org = {
+	add_to_variable = { SOV_purged_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_org = -1 } }
+}
+SOV_hurt_defence = {
+	SOV_show_purge_damage = yes
+	add_to_variable = { SOV_purged_army_defence_factor = -0.05 tooltip = army_defence_factor_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_defence = 1 } }
+}
+SOV_repair_defence = {
+	add_to_variable = { SOV_purged_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_defence = -1 } }
+}
+SOV_hurt_attack = {
+	SOV_show_purge_damage = yes
+	add_to_variable = { SOV_purged_army_attack_factor = -0.05 tooltip = army_attack_factor_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_attack = 1 } }
+}
+SOV_repair_attack = {
+	add_to_variable = { SOV_purged_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_attack = -1 } }
+}
+SOV_hurt_planning = {
+	SOV_show_purge_damage = yes
+	add_to_variable = { SOV_purged_max_planning = -0.05 tooltip = SOV_max_planning_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_planning = 1 } }
+}
+SOV_repair_planning = {
+	add_to_variable = { SOV_purged_max_planning = 0.05 tooltip = SOV_max_planning_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_planning = -1 } }
+}
+SOV_hurt_regain = {
+	SOV_show_purge_damage = yes
+	add_to_variable = { SOV_purged_army_org_regain = -0.05 tooltip = army_org_regain_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_regain = 1 } }
+}
+SOV_repair_regain = {
+	add_to_variable = { SOV_purged_army_org_regain = 0.05 tooltip = army_org_regain_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_regain = -1 } }
+}
+SOV_hurt_air = {
+	SOV_show_purge_damage = yes
+	add_to_variable = { SOV_purged_air_superiority_efficiency = -0.05 tooltip = air_superiority_efficiency_tt }
+	add_to_variable = { SOV_purged_army_bonus_air_superiority_factor = -0.05 tooltip = army_bonus_air_superiority_factor_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_air = 1 } }
+}
+SOV_repair_air = {
+	add_to_variable = { SOV_purged_air_superiority_efficiency = 0.05 tooltip = air_superiority_efficiency_tt }
+	add_to_variable = { SOV_purged_army_bonus_air_superiority_factor = 0.05 tooltip = army_bonus_air_superiority_factor_tt }
+	hidden_effect = { add_to_variable = { SOV_pm_air = -1 } }
+}
+
+# Focuses give back one step each, if the purge has taken it
+SOV_recover_org = {
+	custom_effect_tooltip = SOV_recover_org_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { SOV_pm_org > 0 } }
+			SOV_repair_org = yes
+		}
+	}
+}
+SOV_recover_defence = {
+	custom_effect_tooltip = SOV_recover_defence_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { SOV_pm_defence > 0 } }
+			SOV_repair_defence = yes
+		}
+	}
+}
+SOV_recover_attack = {
+	custom_effect_tooltip = SOV_recover_attack_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { SOV_pm_attack > 0 } }
+			SOV_repair_attack = yes
+		}
+	}
+}
+SOV_recover_planning = {
+	custom_effect_tooltip = SOV_recover_planning_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { SOV_pm_planning > 0 } }
+			SOV_repair_planning = yes
+		}
+	}
+}
+SOV_recover_regain = {
+	custom_effect_tooltip = SOV_recover_regain_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { SOV_pm_regain > 0 } }
+			SOV_repair_regain = yes
+		}
+	}
+}
+SOV_recover_air = {
+	custom_effect_tooltip = SOV_recover_air_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { SOV_pm_air > 0 } }
+			SOV_repair_air = yes
+		}
+	}
+}
+# Whatever is left, in spring 1942
+SOV_recover_everything = {
+	custom_effect_tooltip = SOV_recover_everything_tt
+	hidden_effect = {
+		set_temp_variable = { steps = SOV_pm_org }
+		multiply_temp_variable = { steps = 0.05 }
+		add_to_variable = { SOV_purged_army_org_factor = steps }
+		set_variable = { SOV_pm_org = 0 }
+		set_temp_variable = { steps = SOV_pm_defence }
+		multiply_temp_variable = { steps = 0.05 }
+		add_to_variable = { SOV_purged_army_defence_factor = steps }
+		set_variable = { SOV_pm_defence = 0 }
+		set_temp_variable = { steps = SOV_pm_attack }
+		multiply_temp_variable = { steps = 0.05 }
+		add_to_variable = { SOV_purged_army_attack_factor = steps }
+		set_variable = { SOV_pm_attack = 0 }
+		set_temp_variable = { steps = SOV_pm_planning }
+		multiply_temp_variable = { steps = 0.05 }
+		add_to_variable = { SOV_purged_max_planning = steps }
+		set_variable = { SOV_pm_planning = 0 }
+		set_temp_variable = { steps = SOV_pm_regain }
+		multiply_temp_variable = { steps = 0.05 }
+		add_to_variable = { SOV_purged_army_org_regain = steps }
+		set_variable = { SOV_pm_regain = 0 }
+		set_temp_variable = { steps = SOV_pm_air }
+		multiply_temp_variable = { steps = 0.05 }
+		add_to_variable = { SOV_purged_air_superiority_efficiency = steps }
+		add_to_variable = { SOV_purged_army_bonus_air_superiority_factor = steps }
+		set_variable = { SOV_pm_air = 0 }
+		remove_dynamic_modifier = { modifier = SOV_purged_army_modifier }
+	}
+}
+
+# The purge
+SOV_purge_stage_1_effect = {
+	set_country_flag = SOV_first_moscow_trial_flag
+	custom_effect_tooltip = SOV_purge_stage_1_tt
+	hidden_effect = { add_dynamic_modifier = { modifier = SOV_terror_modifier } }
+	custom_effect_tooltip = SOV_modify_terror_tt
+	add_to_variable = { SOV_terror_stability_factor = -0.1 tooltip = stability_factor_tt }
+	add_to_variable = { SOV_terror_research_speed_factor = -0.05 tooltip = research_speed_factor_tt }
+	hidden_effect = {
+		if = {
+			limit = { has_character = SOV_grigory_zinovyev }
+			SOV_grigory_zinovyev = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		if = {
+			limit = { has_character = SOV_lev_kamenev }
+			SOV_lev_kamenev = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		if = {
+			limit = { has_character = SOV_ivan_smirnov }
+			SOV_ivan_smirnov = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		if = {
+			limit = { has_character = SOV_grigory_sokolnikov }
+			SOV_grigory_sokolnikov = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		if = {
+			limit = { has_character = SOV_aleksandr_shlyapnikov }
+			SOV_aleksandr_shlyapnikov = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		if = {
+			limit = { has_character = SOV_mikhail_tomsky }
+			SOV_mikhail_tomsky = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		set_variable = { SOV_purge_stage = 1 }
+		set_variable = { SOV_purge_progress = 0 }
+	}
+}
+SOV_purge_stage_2_effect = {
+	set_country_flag = SOV_second_moscow_trial_flag
+	custom_effect_tooltip = SOV_purge_stage_2_tt
+	if = {
+		limit = { has_idea = SOV_genrikh_yagoda }
+		remove_ideas = SOV_genrikh_yagoda
+	}
+	add_ideas = SOV_nikolay_yezhov
+	custom_effect_tooltip = SOV_modify_terror_tt
+	add_to_variable = { SOV_terror_industrial_capacity_factory = -0.1 tooltip = industrial_capacity_factory_tt }
+	hidden_effect = {
+		if = {
+			limit = { has_character = SOV_karl_radek }
+			SOV_karl_radek = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		set_variable = { SOV_purge_stage = 2 }
+		set_variable = { SOV_purge_progress = 0 }
+	}
+}
+SOV_purge_stage_3_effect = {
+	set_country_flag = SOV_trial_of_the_generals_flag
+	custom_effect_tooltip = SOV_purge_stage_3_tt
+	custom_effect_tooltip = SOV_modify_purged_army_tt
+	SOV_hurt_org = yes
+	SOV_hurt_org = yes
+	SOV_hurt_org = yes
+	SOV_hurt_org = yes
+	SOV_hurt_defence = yes
+	SOV_hurt_defence = yes
+	SOV_hurt_defence = yes
+	SOV_hurt_attack = yes
+	SOV_hurt_attack = yes
+	SOV_hurt_planning = yes
+	SOV_hurt_planning = yes
+	SOV_hurt_planning = yes
+	SOV_hurt_regain = yes
+	set_country_flag = SOV_stalinist_military_flag
+	SOV_party_medium = yes
+	hidden_effect = {
+		if = {
+			limit = { has_character = SOV_mikhail_tukhachevsky }
+			SOV_mikhail_tukhachevsky = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		if = {
+			limit = { has_character = SOV_aleksandr_yegorov }
+			SOV_aleksandr_yegorov = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		if = {
+			limit = { has_character = SOV_vasily_blyukher }
+			SOV_vasily_blyukher = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		if = {
+			limit = { has_character = SOV_vitaly_primakov }
+			SOV_vitaly_primakov = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		set_variable = { SOV_purge_stage = 3 }
+		set_variable = { SOV_purge_progress = 0 }
+	}
+}
+SOV_purge_stage_4_effect = {
+	set_country_flag = SOV_order_447_flag
+	custom_effect_tooltip = SOV_modify_terror_tt
+	add_to_variable = { SOV_terror_stability_factor = -0.05 tooltip = stability_factor_tt }
+	add_to_variable = { SOV_terror_industrial_capacity_factory = -0.05 tooltip = industrial_capacity_factory_tt }
+	custom_effect_tooltip = SOV_modify_purged_army_tt
+	SOV_hurt_air = yes
+	SOV_hurt_air = yes
+	SOV_hurt_air = yes
+	SOV_hurt_air = yes
+	SOV_hurt_org = yes
+	SOV_hurt_defence = yes
+	SOV_hurt_attack = yes
+	SOV_hurt_planning = yes
+	hidden_effect = {
+		set_variable = { SOV_purge_stage = 4 }
+		set_variable = { SOV_purge_progress = 0 }
+	}
+}
+SOV_purge_stage_5_effect = {
+	set_country_flag = SOV_third_moscow_trial_flag
+	custom_effect_tooltip = SOV_purge_stage_5_tt
+	custom_effect_tooltip = SOV_modify_terror_tt
+	add_to_variable = { SOV_terror_research_speed_factor = -0.05 tooltip = research_speed_factor_tt }
+	custom_effect_tooltip = SOV_modify_purged_army_tt
+	SOV_hurt_regain = yes
+	SOV_hurt_regain = yes
+	SOV_hurt_regain = yes
+	SOV_hurt_org = yes
+	SOV_hurt_defence = yes
+	SOV_hurt_planning = yes
+	hidden_effect = {
+		if = {
+			limit = { has_character = SOV_nikolay_bukharin }
+			SOV_nikolay_bukharin = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		if = {
+			limit = { has_character = SOV_aleksey_rykov }
+			SOV_aleksey_rykov = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		if = {
+			limit = { has_character = SOV_genrikh_yagoda }
+			SOV_genrikh_yagoda = { SOV_purge_character_effect = yes }
+			SOV_paranoia_update_portraits_ui = yes
+		}
+		set_variable = { SOV_purge_stage = 5 }
+		set_variable = { SOV_purge_progress = 0 }
+	}
+}
+SOV_purge_stage_6_effect = {
+	set_country_flag = SOV_purge_ended_flag
+	custom_effect_tooltip = SOV_purge_stage_6_tt
+	if = {
+		limit = { has_idea = SOV_nikolay_yezhov }
+		remove_ideas = SOV_nikolay_yezhov
+	}
+	if = {
+		limit = { has_idea = SOV_genrikh_yagoda }
+		remove_ideas = SOV_genrikh_yagoda
+	}
+	add_ideas = SOV_lavrenty_beriya
+	hidden_effect = {
+		remove_dynamic_modifier = { modifier = SOV_terror_modifier }
+		if = {
+			limit = { check_variable = { SOV_purge_stage > 1 } }
+			if = {
+				limit = { has_character = SOV_nikolay_yezhov }
+				SOV_nikolay_yezhov = { SOV_purge_character_effect = yes }
+				SOV_paranoia_update_portraits_ui = yes
+			}
+		}
+		set_variable = { SOV_purge_stage = 6 }
+		set_variable = { SOV_purge_progress = 0 }
+		set_variable = { SOV_paranoia = 0 }
+		SOV_paranoia_clamp_and_update_ui_effect = yes
+		clr_country_flag = SOV_paranoia_system_active_flag
+		country_event = { id = sov_terror.6 hours = 6 }
+	}
+}
+# The stage that is due, never before its historical date. Called when the lists have filled the progress to 100 without the focus.
+SOV_advance_purge = {
+	if = {
+		limit = {
+			check_variable = { SOV_purge_stage = 0 }
+			date > 1936.7.31
+		}
+		SOV_purge_stage_1_effect = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { SOV_purge_stage = 1 }
+			date > 1937.1.22
+		}
+		SOV_purge_stage_2_effect = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { SOV_purge_stage = 2 }
+			date > 1937.6.10
+		}
+		SOV_purge_stage_3_effect = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { SOV_purge_stage = 3 }
+			date > 1937.7.29
+		}
+		SOV_purge_stage_4_effect = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { SOV_purge_stage = 4 }
+			date > 1938.3.1
+		}
+		SOV_purge_stage_5_effect = yes
+	}
+	else_if = {
+		limit = {
+			check_variable = { SOV_purge_stage = 5 }
+			date > 1938.11.1
+		}
+		SOV_purge_stage_6_effect = yes
+	}
+}
+SOV_next_list = {
+	add_to_variable = { SOV_list_counter = 1 }
+	if = {
+		limit = { check_variable = { SOV_list_counter > 8 } }
+		country_event = { id = sov_terror.19 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_list_counter = 1 } }
+		country_event = { id = sov_terror.11 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_list_counter = 2 } }
+		country_event = { id = sov_terror.12 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_list_counter = 3 } }
+		country_event = { id = sov_terror.13 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_list_counter = 4 } }
+		country_event = { id = sov_terror.14 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_list_counter = 5 } }
+		country_event = { id = sov_terror.15 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_list_counter = 6 } }
+		country_event = { id = sov_terror.16 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_list_counter = 7 } }
+		country_event = { id = sov_terror.17 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_list_counter = 8 } }
+		country_event = { id = sov_terror.18 }
+	}
+}
+
+# Every month
+SOV_monthly_tick = {
+	if = {
+		limit = { has_country_flag = SOV_paranoia_system_active_flag }
+		if = {
+			# Nobody has time for lists in a war with Germany. The damage stays.
+			limit = { has_war_with = GER }
+			SOV_purge_stage_6_effect = yes
+		}
+		else = {
+			add_to_variable = { SOV_purge_progress = 8 }
+			if = {
+				limit = { SOV_purge_is_running = yes }
+				set_variable = { SOV_paranoia_weekly_modifier_ui = 4 }
+				if = {
+					limit = { has_idea = SOV_nikolay_yezhov }
+					add_to_variable = { SOV_paranoia_weekly_modifier_ui = 4 }
+				}
+				add_to_variable = { SOV_paranoia = SOV_paranoia_weekly_modifier_ui }
+				SOV_paranoia_clamp_and_update_ui_effect = yes
+				add_to_variable = { SOV_list_months = 1 }
+				if = {
+					limit = { check_variable = { SOV_list_months > 1 } }
+					set_variable = { SOV_list_months = 0 }
+					SOV_next_list = yes
+				}
+			}
+			if = {
+				limit = { check_variable = { SOV_purge_progress > 99 } }
+				SOV_advance_purge = yes
+			}
+			if = {
+				limit = { check_variable = { SOV_paranoia > 99 } }
+				country_event = { id = sov_terror.20 hours = 12 }
+			}
+		}
+	}
+}
+
+# The Five-Year Plan
+# A running quota costs 5% consumer goods until it is over.
+SOV_quota_begins = {
+	custom_effect_tooltip = SOV_modify_fyp_ns_intro
+	add_to_variable = { SOV_fyp_consumer_goods_factor = 0.05 tooltip = consumer_goods_factor_tt }
+	hidden_effect = { add_to_variable = { SOV_quotas_running = 1 } }
+}
+SOV_quota_is_over = {
+	hidden_effect = {
+		add_to_variable = { SOV_fyp_consumer_goods_factor = -0.05 }
+		add_to_variable = { SOV_quotas_running = -1 }
+	}
+}
+SOV_sector_up_heavy = {
+	if = {
+		limit = { check_variable = { SOV_q_heavy < SOV_q_cap } }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0.1 tooltip = production_speed_industrial_complex_factor_tt }
+		add_to_variable = { SOV_fyp_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
+		hidden_effect = {
+			add_to_variable = { SOV_q_heavy = 1 }
+			add_to_variable = { SOV_quotas_done = 1 }
+			SOV_plan_milestone = yes
+		}
+	}
+}
+SOV_quota_done_heavy = {
+	SOV_quota_is_over = yes
+	SOV_sector_up_heavy = yes
+	random_owned_controlled_state = {
+		limit = {
+			is_core_of = ROOT
+			industrial_complex > 0
+			free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+		}
+		add_extra_state_shared_building_slots = 2
+		add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+	}
+	add_political_power = 25
+	if = {
+		limit = { has_country_flag = SOV_shock_heavy_flag }
+		clr_country_flag = SOV_shock_heavy_flag
+		add_political_power = 75
+	}
+}
+SOV_quota_missed_heavy = {
+	SOV_quota_is_over = yes
+	custom_effect_tooltip = SOV_quota_missed_tt
+	hidden_effect = {
+		add_to_variable = { SOV_quotas_failed = 1 }
+		if = {
+			limit = { has_country_flag = SOV_shock_heavy_flag }
+			clr_country_flag = SOV_shock_heavy_flag
+			SOV_paranoia_low_increase_effect = yes
+		}
+		country_event = { id = sov_plan.11 }
+	}
+}
+SOV_sector_up_arms = {
+	if = {
+		limit = { check_variable = { SOV_q_arms < SOV_q_cap } }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_production_speed_arms_factory_factor = 0.1 tooltip = production_speed_arms_factory_factor_tt }
+		add_to_variable = { SOV_fyp_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+		hidden_effect = {
+			add_to_variable = { SOV_q_arms = 1 }
+			add_to_variable = { SOV_quotas_done = 1 }
+			SOV_plan_milestone = yes
+		}
+	}
+}
+SOV_quota_done_arms = {
+	SOV_quota_is_over = yes
+	SOV_sector_up_arms = yes
+	random_owned_controlled_state = {
+		limit = {
+			is_core_of = ROOT
+			arms_factory > 0
+			free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+		}
+		add_extra_state_shared_building_slots = 2
+		add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+	}
+	add_political_power = 25
+	if = {
+		limit = { has_country_flag = SOV_shock_arms_flag }
+		clr_country_flag = SOV_shock_arms_flag
+		add_political_power = 75
+	}
+}
+SOV_quota_missed_arms = {
+	SOV_quota_is_over = yes
+	custom_effect_tooltip = SOV_quota_missed_tt
+	hidden_effect = {
+		add_to_variable = { SOV_quotas_failed = 1 }
+		if = {
+			limit = { has_country_flag = SOV_shock_arms_flag }
+			clr_country_flag = SOV_shock_arms_flag
+			SOV_paranoia_low_increase_effect = yes
+		}
+		country_event = { id = sov_plan.12 }
+	}
+}
+SOV_sector_up_steel = {
+	if = {
+		limit = { check_variable = { SOV_q_steel < SOV_q_cap } }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_local_resources_factor = 0.05 tooltip = local_resources_factor_tt }
+		add_to_variable = { SOV_fyp_production_lack_of_resource_penalty_factor = -0.1 tooltip = production_lack_of_resource_penalty_factor_tt }
+		hidden_effect = {
+			add_to_variable = { SOV_q_steel = 1 }
+			add_to_variable = { SOV_quotas_done = 1 }
+			SOV_plan_milestone = yes
+		}
+	}
+}
+SOV_quota_done_steel = {
+	SOV_quota_is_over = yes
+	SOV_sector_up_steel = yes
+	add_political_power = 25
+	if = {
+		limit = { has_country_flag = SOV_shock_steel_flag }
+		clr_country_flag = SOV_shock_steel_flag
+		add_political_power = 75
+	}
+}
+SOV_quota_missed_steel = {
+	SOV_quota_is_over = yes
+	custom_effect_tooltip = SOV_quota_missed_tt
+	hidden_effect = {
+		add_to_variable = { SOV_quotas_failed = 1 }
+		if = {
+			limit = { has_country_flag = SOV_shock_steel_flag }
+			clr_country_flag = SOV_shock_steel_flag
+			SOV_paranoia_low_increase_effect = yes
+		}
+		country_event = { id = sov_plan.13 }
+	}
+}
+SOV_sector_up_guns = {
+	if = {
+		limit = { check_variable = { SOV_q_guns < SOV_q_cap } }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
+		add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = 0.05 tooltip = production_factory_start_efficiency_factor_tt }
+		hidden_effect = {
+			add_to_variable = { SOV_q_guns = 1 }
+			add_to_variable = { SOV_quotas_done = 1 }
+			SOV_plan_milestone = yes
+		}
+	}
+}
+SOV_quota_done_guns = {
+	SOV_quota_is_over = yes
+	SOV_sector_up_guns = yes
+	add_political_power = 25
+}
+SOV_quota_missed_guns = {
+	SOV_quota_is_over = yes
+	custom_effect_tooltip = SOV_quota_missed_tt
+	hidden_effect = {
+		add_to_variable = { SOV_quotas_failed = 1 }
+		country_event = { id = sov_plan.14 }
+	}
+}
+SOV_sector_up_tanks = {
+	if = {
+		limit = { check_variable = { SOV_q_tanks < SOV_q_cap } }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+		add_to_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.1 tooltip = line_change_production_efficiency_factor_tt }
+		hidden_effect = {
+			add_to_variable = { SOV_q_tanks = 1 }
+			add_to_variable = { SOV_quotas_done = 1 }
+			SOV_plan_milestone = yes
+		}
+	}
+}
+SOV_quota_done_tanks = {
+	SOV_quota_is_over = yes
+	SOV_sector_up_tanks = yes
+	add_political_power = 25
+}
+SOV_quota_missed_tanks = {
+	SOV_quota_is_over = yes
+	custom_effect_tooltip = SOV_quota_missed_tt
+	hidden_effect = {
+		add_to_variable = { SOV_quotas_failed = 1 }
+		country_event = { id = sov_plan.15 }
+	}
+}
+# The country takes notice of the fifth, tenth and fifteenth quota
+SOV_plan_milestone = {
+	if = {
+		limit = { check_variable = { SOV_quotas_done = 5 } }
+		country_event = { id = sov_plan.21 hours = 12 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_quotas_done = 10 } }
+		country_event = { id = sov_plan.22 hours = 12 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_quotas_done = 15 } }
+		country_event = { id = sov_plan.23 hours = 12 }
+	}
+}
+SOV_plan_gift_civ_3 = {
+	custom_effect_tooltip = SOV_plan_gift_civ_3_tt
+	hidden_effect = {
+		for_loop_effect = {
+			end = 3
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					industrial_complex > 0
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+}
+SOV_plan_gift_mil_3 = {
+	custom_effect_tooltip = SOV_plan_gift_mil_3_tt
+	hidden_effect = {
+		for_loop_effect = {
+			end = 3
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					arms_factory > 0
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+}
+SOV_plan_gift_civ_4 = {
+	custom_effect_tooltip = SOV_plan_gift_civ_4_tt
+	hidden_effect = {
+		for_loop_effect = {
+			end = 4
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					industrial_complex > 0
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+}
+SOV_plan_gift_mil_4 = {
+	custom_effect_tooltip = SOV_plan_gift_mil_4_tt
+	hidden_effect = {
+		for_loop_effect = {
+			end = 4
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					arms_factory > 0
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+}
+SOV_plan_gift_civ_5 = {
+	custom_effect_tooltip = SOV_plan_gift_civ_5_tt
+	hidden_effect = {
+		for_loop_effect = {
+			end = 5
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					industrial_complex > 0
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+}
+SOV_plan_gift_mil_5 = {
+	custom_effect_tooltip = SOV_plan_gift_mil_5_tt
+	hidden_effect = {
+		for_loop_effect = {
+			end = 5
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					arms_factory > 0
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+}
+# Storming: 45 more days for whatever is running
+SOV_storm_the_quota = {
+	custom_effect_tooltip = SOV_storm_the_quota_tt
+	hidden_effect = {
+		if = {
+			limit = { has_active_mission = SOV_quota_heavy_mission }
+			add_days_mission_timeout = { mission = SOV_quota_heavy_mission days = 45 }
+		}
+		if = {
+			limit = { has_active_mission = SOV_quota_arms_mission }
+			add_days_mission_timeout = { mission = SOV_quota_arms_mission days = 45 }
+		}
+		if = {
+			limit = { has_active_mission = SOV_quota_steel_mission }
+			add_days_mission_timeout = { mission = SOV_quota_steel_mission days = 45 }
+		}
+		if = {
+			limit = { has_active_mission = SOV_quota_guns_mission_1 }
+			add_days_mission_timeout = { mission = SOV_quota_guns_mission_1 days = 45 }
+		}
+		if = {
+			limit = { has_active_mission = SOV_quota_guns_mission_2 }
+			add_days_mission_timeout = { mission = SOV_quota_guns_mission_2 days = 45 }
+		}
+		if = {
+			limit = { has_active_mission = SOV_quota_guns_mission_3 }
+			add_days_mission_timeout = { mission = SOV_quota_guns_mission_3 days = 45 }
+		}
+		if = {
+			limit = { has_active_mission = SOV_quota_tanks_mission_1 }
+			add_days_mission_timeout = { mission = SOV_quota_tanks_mission_1 days = 45 }
+		}
+		if = {
+			limit = { has_active_mission = SOV_quota_tanks_mission_2 }
+			add_days_mission_timeout = { mission = SOV_quota_tanks_mission_2 days = 45 }
+		}
+		if = {
+			limit = { has_active_mission = SOV_quota_tanks_mission_3 }
+			add_days_mission_timeout = { mission = SOV_quota_tanks_mission_3 days = 45 }
+		}
+	}
+}

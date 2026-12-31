@@ -1,0 +1,806 @@
+# The Neutrality Acts and the five bills. USA_bill_1 to 5: 0 not sent, 1 on the floor, 2 passed but watered down, 3 passed, 4 voted down.
+# 1 the arms embargo, 2 the draft, 3 Lend-Lease, 4 the longer draft, 5 armed merchant ships.
+USA_neutrality_setup = {
+	if = {
+		limit = {
+			tag = USA
+			NOT = { has_country_flag = USA_neutrality_begun }
+		}
+		set_country_flag = USA_neutrality_begun
+		set_variable = { USA_neu_industrial_capacity_factory = -0.60 }
+		set_variable = { USA_neu_industrial_capacity_dockyard = -0.50 }
+		set_variable = { USA_neu_production_speed_arms_factory_factor = -0.40 }
+		set_variable = { USA_neu_production_speed_dockyard_factor = -0.25 }
+		set_variable = { USA_neu_training_time_factor = 0.30 }
+		add_dynamic_modifier = { modifier = USA_neutrality_dm }
+	}
+}
+# A player left the game: the AI passes what is still on the floor.
+USA_ai_takes_the_floor = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_dynamic_modifier = { modifier = USA_neutrality_dm }
+			USA_rc_any_bill = yes
+		}
+		USA_rc_pick = yes
+		USA_rc_pass_full = yes
+		set_variable = { USA_rc_live = 0 }
+		if = {
+			limit = { check_variable = { USA_mg_open = 4 } }
+			USA_mg_close = yes
+		}
+	}
+}
+# War with a major power: no Congress argues any more. Bills still on the floor pass at once.
+USA_neutrality_end = {
+	remove_dynamic_modifier = { modifier = USA_neutrality_dm }
+	if = {
+		limit = { check_variable = { USA_mg_open = 4 } }
+		USA_mg_close = yes
+	}
+	set_variable = { USA_rc_live = 0 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { USA_bill_1 = 1 }
+				check_variable = { USA_bill_1 = 4 }
+			}
+		}
+		set_variable = { USA_bill_1 = 3 }
+		USA_bill_1_full = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = { USA_bill_2 = 1 }
+				check_variable = { USA_bill_2 = 4 }
+			}
+		}
+		set_variable = { USA_bill_2 = 3 }
+		USA_bill_2_full = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = { USA_bill_3 = 1 }
+				check_variable = { USA_bill_3 = 4 }
+			}
+		}
+		set_variable = { USA_bill_3 = 3 }
+		USA_bill_3_full = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = { USA_bill_4 = 1 }
+				check_variable = { USA_bill_4 = 4 }
+			}
+		}
+		set_variable = { USA_bill_4 = 3 }
+		USA_bill_4_full = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = { USA_bill_5 = 1 }
+				check_variable = { USA_bill_5 = 4 }
+			}
+		}
+		set_variable = { USA_bill_5 = 3 }
+		USA_bill_5_full = yes
+	}
+	set_variable = { USA_neu_industrial_capacity_factory = 0 }
+	set_variable = { USA_neu_industrial_capacity_dockyard = 0 }
+	set_variable = { USA_neu_production_speed_arms_factory_factor = 0 }
+	set_variable = { USA_neu_production_speed_dockyard_factor = 0 }
+	set_variable = { USA_neu_training_time_factor = 0 }
+}
+USA_bill_1_full = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USA_neutrality_dm } }
+		custom_effect_tooltip = USA_neutrality_modify_tt
+		add_to_variable = { USA_neu_industrial_capacity_factory = 0.15 tooltip = industrial_capacity_factory_tt }
+	}
+}
+USA_bill_1_weak = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USA_neutrality_dm } }
+		custom_effect_tooltip = USA_neutrality_modify_tt
+		add_to_variable = { USA_neu_industrial_capacity_factory = 0.1 tooltip = industrial_capacity_factory_tt }
+	}
+}
+# The focus sends the bill to the House. The AI, and a country at war, need no roll call.
+USA_send_bill_1 = {
+	if = {
+		limit = {
+			is_ai = no
+			has_dynamic_modifier = { modifier = USA_neutrality_dm }
+		}
+		set_variable = { USA_bill_1 = 1 }
+	}
+	else = {
+		set_variable = { USA_bill_1 = 3 }
+		USA_bill_1_full = yes
+	}
+}
+USA_bill_2_full = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USA_neutrality_dm } }
+		custom_effect_tooltip = USA_neutrality_modify_tt
+		add_to_variable = { USA_neu_training_time_factor = -0.15 tooltip = training_time_factor_tt }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_idea = disarmed_nation
+				has_idea = volunteer_only
+			}
+		}
+		add_ideas = limited_conscription
+	}
+	else = { add_political_power = 150 }
+	if = {
+		limit = { has_war_support < 0.2 }
+		set_war_support = 0.2
+	}
+}
+USA_bill_2_weak = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USA_neutrality_dm } }
+		custom_effect_tooltip = USA_neutrality_modify_tt
+		add_to_variable = { USA_neu_training_time_factor = -0.1 tooltip = training_time_factor_tt }
+	}
+	if = {
+		limit = {
+			OR = {
+				has_idea = disarmed_nation
+				has_idea = volunteer_only
+			}
+		}
+		add_ideas = limited_conscription
+	}
+	else = { add_political_power = 150 }
+	if = {
+		limit = { has_war_support < 0.2 }
+		set_war_support = 0.2
+	}
+}
+USA_send_bill_2 = {
+	if = {
+		limit = {
+			is_ai = no
+			has_dynamic_modifier = { modifier = USA_neutrality_dm }
+		}
+		set_variable = { USA_bill_2 = 1 }
+	}
+	else = {
+		set_variable = { USA_bill_2 = 3 }
+		USA_bill_2_full = yes
+	}
+}
+USA_bill_3_full = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USA_neutrality_dm } }
+		custom_effect_tooltip = USA_neutrality_modify_tt
+		add_to_variable = { USA_neu_industrial_capacity_factory = 0.15 tooltip = industrial_capacity_factory_tt }
+	}
+	add_ideas = USA_way_lend_idea_1
+	if = {
+		limit = {
+			ENG = {
+				exists = yes
+				has_war = yes
+			}
+		}
+		ENG = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 5000
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 300
+				producer = USA
+			}
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 50
+				producer = USA
+			}
+		}
+	}
+}
+USA_bill_3_weak = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USA_neutrality_dm } }
+		custom_effect_tooltip = USA_neutrality_modify_tt
+		add_to_variable = { USA_neu_industrial_capacity_factory = 0.1 tooltip = industrial_capacity_factory_tt }
+	}
+	add_ideas = USA_way_lend_idea_1
+}
+USA_send_bill_3 = {
+	if = {
+		limit = {
+			is_ai = no
+			has_dynamic_modifier = { modifier = USA_neutrality_dm }
+		}
+		set_variable = { USA_bill_3 = 1 }
+	}
+	else = {
+		set_variable = { USA_bill_3 = 3 }
+		USA_bill_3_full = yes
+	}
+}
+USA_bill_4_full = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USA_neutrality_dm } }
+		custom_effect_tooltip = USA_neutrality_modify_tt
+		add_to_variable = { USA_neu_training_time_factor = -0.15 tooltip = training_time_factor_tt }
+	}
+	hidden_effect = { USA_armed_forces_ensure = yes }
+	custom_effect_tooltip = USA_af_modify_tt
+	add_to_variable = { USA_af_conscription = 0.01 tooltip = conscription_tt }
+	add_manpower = 100000
+}
+USA_bill_4_weak = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USA_neutrality_dm } }
+		custom_effect_tooltip = USA_neutrality_modify_tt
+		add_to_variable = { USA_neu_training_time_factor = -0.1 tooltip = training_time_factor_tt }
+	}
+	hidden_effect = { USA_armed_forces_ensure = yes }
+	custom_effect_tooltip = USA_af_modify_tt
+	add_to_variable = { USA_af_conscription = 0.01 tooltip = conscription_tt }
+}
+USA_send_bill_4 = {
+	if = {
+		limit = {
+			is_ai = no
+			has_dynamic_modifier = { modifier = USA_neutrality_dm }
+		}
+		set_variable = { USA_bill_4 = 1 }
+	}
+	else = {
+		set_variable = { USA_bill_4 = 3 }
+		USA_bill_4_full = yes
+	}
+}
+USA_bill_5_full = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USA_neutrality_dm } }
+		custom_effect_tooltip = USA_neutrality_modify_tt
+		add_to_variable = { USA_neu_industrial_capacity_factory = 0.1 tooltip = industrial_capacity_factory_tt }
+		add_to_variable = { USA_neu_industrial_capacity_dockyard = 0.05 tooltip = industrial_capacity_dockyard_tt }
+	}
+	add_equipment_to_stockpile = { type = convoy_1 amount = 100 producer = USA }
+}
+USA_bill_5_weak = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = USA_neutrality_dm } }
+		custom_effect_tooltip = USA_neutrality_modify_tt
+		add_to_variable = { USA_neu_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+	}
+}
+USA_send_bill_5 = {
+	if = {
+		limit = {
+			is_ai = no
+			has_dynamic_modifier = { modifier = USA_neutrality_dm }
+		}
+		set_variable = { USA_bill_5 = 1 }
+	}
+	else = {
+		set_variable = { USA_bill_5 = 3 }
+		USA_bill_5_full = yes
+	}
+}
+
+# The roll call. USA_rc_s1 to s5: how far each bloc is won, 0 to 4 (5 stops at 2). 1 New Dealers (30 votes a step), 2 Southern Democrats (25),
+# 3 the Farm Belt (20), 4 Eastern Republicans (18), 5 the old isolationists (15). Three votes are always there.
+# USA_rc_hours: hours left. USA_rc_target: the bloc the America First lobby visits next. USA_rc_last: the bloc we spoke to last.
+# USA_rc_over: 0 open, 1 passed, 2 voted down. USA_rc_live: 1 while a roll call is unfinished, so closing the window does not restart it.
+USA_rc_pick = {
+	set_variable = { USA_rc_bill = 0 }
+	if = {
+		limit = { USA_bill_1_can_be_called = yes }
+		set_variable = { USA_rc_bill = 1 }
+	}
+	else_if = {
+		limit = { USA_bill_2_can_be_called = yes }
+		set_variable = { USA_rc_bill = 2 }
+	}
+	else_if = {
+		limit = { USA_bill_3_can_be_called = yes }
+		set_variable = { USA_rc_bill = 3 }
+	}
+	else_if = {
+		limit = { USA_bill_4_can_be_called = yes }
+		set_variable = { USA_rc_bill = 4 }
+	}
+	else_if = {
+		limit = { USA_bill_5_can_be_called = yes }
+		set_variable = { USA_rc_bill = 5 }
+	}
+}
+USA_rc_open = {
+	if = {
+		limit = { NOT = { check_variable = { USA_rc_live = 1 } } }
+		USA_rc_setup = yes
+	}
+	set_variable = { USA_mg_open = 4 }
+}
+USA_rc_setup = {
+	USA_rc_pick = yes
+	if = {
+		limit = { check_variable = { USA_rc_bill = 1 } }
+		set_variable = { USA_rc_s1 = 2 }
+		set_variable = { USA_rc_s2 = 1 }
+		set_variable = { USA_rc_s3 = 1 }
+		set_variable = { USA_rc_s4 = 1 }
+		set_variable = { USA_rc_s5 = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 2 } }
+		set_variable = { USA_rc_s1 = 1 }
+		set_variable = { USA_rc_s2 = 2 }
+		set_variable = { USA_rc_s3 = 1 }
+		set_variable = { USA_rc_s4 = 1 }
+		set_variable = { USA_rc_s5 = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 3 } }
+		set_variable = { USA_rc_s1 = 2 }
+		set_variable = { USA_rc_s2 = 1 }
+		set_variable = { USA_rc_s3 = 1 }
+		set_variable = { USA_rc_s4 = 1 }
+		set_variable = { USA_rc_s5 = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 4 } }
+		set_variable = { USA_rc_s1 = 1 }
+		set_variable = { USA_rc_s2 = 2 }
+		set_variable = { USA_rc_s3 = 1 }
+		set_variable = { USA_rc_s4 = 0 }
+		set_variable = { USA_rc_s5 = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 5 } }
+		set_variable = { USA_rc_s1 = 2 }
+		set_variable = { USA_rc_s2 = 1 }
+		set_variable = { USA_rc_s3 = 0 }
+		set_variable = { USA_rc_s4 = 1 }
+		set_variable = { USA_rc_s5 = 0 }
+	}
+	# What we did before counts here
+	if = {
+		limit = { has_completed_focus = USA_limited_intervention }
+		add_to_variable = { USA_rc_s2 = 1 }
+	}
+	if = {
+		limit = { has_completed_focus = USA_this_is_london }
+		add_to_variable = { USA_rc_s4 = 1 }
+	}
+	if = {
+		limit = { check_variable = { representatives_support > 260 } }
+		add_to_variable = { USA_rc_s3 = 1 }
+	}
+	set_variable = { USA_rc_hours = 5 }
+	set_variable = { USA_rc_promise = 1 }
+	set_variable = { USA_rc_amended = 0 }
+	set_variable = { USA_rc_last = 0 }
+	set_variable = { USA_rc_target = 0 }
+	set_variable = { USA_rc_msg = 0 }
+	set_variable = { USA_rc_lobby = 0 }
+	set_variable = { USA_rc_over = 0 }
+	set_variable = { USA_rc_live = 1 }
+	USA_rc_new_target = yes
+	USA_rc_count = yes
+}
+USA_rc_count = {
+	set_variable = { USA_rc_votes = 3 }
+	set_variable = { USA_rc_v1 = USA_rc_s1 }
+	multiply_variable = { USA_rc_v1 = 30 }
+	add_to_variable = { USA_rc_votes = USA_rc_v1 }
+	set_variable = { USA_rc_v2 = USA_rc_s2 }
+	multiply_variable = { USA_rc_v2 = 25 }
+	add_to_variable = { USA_rc_votes = USA_rc_v2 }
+	set_variable = { USA_rc_v3 = USA_rc_s3 }
+	multiply_variable = { USA_rc_v3 = 20 }
+	add_to_variable = { USA_rc_votes = USA_rc_v3 }
+	set_variable = { USA_rc_v4 = USA_rc_s4 }
+	multiply_variable = { USA_rc_v4 = 18 }
+	add_to_variable = { USA_rc_votes = USA_rc_v4 }
+	set_variable = { USA_rc_v5 = USA_rc_s5 }
+	multiply_variable = { USA_rc_v5 = 15 }
+	add_to_variable = { USA_rc_votes = USA_rc_v5 }
+}
+# Never the same bloc twice in a row
+USA_rc_new_target = {
+	set_temp_variable = { rc_old = USA_rc_target }
+	random_list = {
+		20 = {
+			modifier = {
+				factor = 0
+				check_variable = { rc_old = 1 }
+			}
+			set_variable = { USA_rc_target = 1 }
+		}
+		20 = {
+			modifier = {
+				factor = 0
+				check_variable = { rc_old = 2 }
+			}
+			set_variable = { USA_rc_target = 2 }
+		}
+		20 = {
+			modifier = {
+				factor = 0
+				check_variable = { rc_old = 3 }
+			}
+			set_variable = { USA_rc_target = 3 }
+		}
+		20 = {
+			modifier = {
+				factor = 0
+				check_variable = { rc_old = 4 }
+			}
+			set_variable = { USA_rc_target = 4 }
+		}
+		20 = {
+			modifier = {
+				factor = 0
+				check_variable = { rc_old = 5 }
+			}
+			set_variable = { USA_rc_target = 5 }
+		}
+	}
+}
+# After everything we do: the lobby takes two steps from its bloc, unless we were in the room.
+USA_rc_after = {
+	set_variable = { USA_rc_lobby = USA_rc_target }
+	if = {
+		limit = { check_variable = { USA_rc_target = USA_rc_last } }
+		set_variable = { USA_rc_lobby = 9 }
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_target = 1 } }
+		add_to_variable = { USA_rc_s1 = -2 }
+		if = {
+			limit = { check_variable = { USA_rc_s1 < 0 } }
+			set_variable = { USA_rc_s1 = 0 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_target = 2 } }
+		add_to_variable = { USA_rc_s2 = -2 }
+		if = {
+			limit = { check_variable = { USA_rc_s2 < 0 } }
+			set_variable = { USA_rc_s2 = 0 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_target = 3 } }
+		add_to_variable = { USA_rc_s3 = -2 }
+		if = {
+			limit = { check_variable = { USA_rc_s3 < 0 } }
+			set_variable = { USA_rc_s3 = 0 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_target = 4 } }
+		add_to_variable = { USA_rc_s4 = -2 }
+		if = {
+			limit = { check_variable = { USA_rc_s4 < 0 } }
+			set_variable = { USA_rc_s4 = 0 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_target = 5 } }
+		add_to_variable = { USA_rc_s5 = -2 }
+		if = {
+			limit = { check_variable = { USA_rc_s5 < 0 } }
+			set_variable = { USA_rc_s5 = 0 }
+		}
+	}
+	add_to_variable = { USA_rc_hours = -1 }
+	USA_rc_new_target = yes
+	USA_rc_count = yes
+}
+USA_rc_talk_1 = {
+	if = {
+		limit = { USA_rc_can_talk_1 = yes }
+		set_variable = { USA_rc_last = 1 }
+		random_list = {
+			60 = {
+				add_to_variable = { USA_rc_s1 = 1 }
+				set_variable = { USA_rc_msg = 1 }
+			}
+			40 = { set_variable = { USA_rc_msg = 2 } }
+		}
+		USA_rc_after = yes
+	}
+}
+USA_rc_promise_1 = {
+	if = {
+		limit = { USA_rc_can_promise_1 = yes }
+		add_political_power = -25
+		set_variable = { USA_rc_promise = 0 }
+		set_variable = { USA_rc_last = 1 }
+		set_variable = { USA_rc_msg = 3 }
+		add_to_variable = { USA_rc_s1 = 2 }
+		if = {
+			limit = { check_variable = { USA_rc_s1 > 4 } }
+			set_variable = { USA_rc_s1 = 4 }
+		}
+		USA_rc_after = yes
+	}
+}
+USA_rc_talk_2 = {
+	if = {
+		limit = { USA_rc_can_talk_2 = yes }
+		set_variable = { USA_rc_last = 2 }
+		random_list = {
+			60 = {
+				add_to_variable = { USA_rc_s2 = 1 }
+				set_variable = { USA_rc_msg = 1 }
+			}
+			40 = { set_variable = { USA_rc_msg = 2 } }
+		}
+		USA_rc_after = yes
+	}
+}
+USA_rc_promise_2 = {
+	if = {
+		limit = { USA_rc_can_promise_2 = yes }
+		add_political_power = -25
+		set_variable = { USA_rc_promise = 0 }
+		set_variable = { USA_rc_last = 2 }
+		set_variable = { USA_rc_msg = 3 }
+		add_to_variable = { USA_rc_s2 = 2 }
+		if = {
+			limit = { check_variable = { USA_rc_s2 > 4 } }
+			set_variable = { USA_rc_s2 = 4 }
+		}
+		USA_rc_after = yes
+	}
+}
+USA_rc_talk_3 = {
+	if = {
+		limit = { USA_rc_can_talk_3 = yes }
+		set_variable = { USA_rc_last = 3 }
+		random_list = {
+			60 = {
+				add_to_variable = { USA_rc_s3 = 1 }
+				set_variable = { USA_rc_msg = 1 }
+			}
+			40 = { set_variable = { USA_rc_msg = 2 } }
+		}
+		USA_rc_after = yes
+	}
+}
+USA_rc_promise_3 = {
+	if = {
+		limit = { USA_rc_can_promise_3 = yes }
+		add_political_power = -25
+		set_variable = { USA_rc_promise = 0 }
+		set_variable = { USA_rc_last = 3 }
+		set_variable = { USA_rc_msg = 3 }
+		add_to_variable = { USA_rc_s3 = 2 }
+		if = {
+			limit = { check_variable = { USA_rc_s3 > 4 } }
+			set_variable = { USA_rc_s3 = 4 }
+		}
+		USA_rc_after = yes
+	}
+}
+USA_rc_talk_4 = {
+	if = {
+		limit = { USA_rc_can_talk_4 = yes }
+		set_variable = { USA_rc_last = 4 }
+		random_list = {
+			60 = {
+				add_to_variable = { USA_rc_s4 = 1 }
+				set_variable = { USA_rc_msg = 1 }
+			}
+			40 = { set_variable = { USA_rc_msg = 2 } }
+		}
+		USA_rc_after = yes
+	}
+}
+USA_rc_promise_4 = {
+	if = {
+		limit = { USA_rc_can_promise_4 = yes }
+		add_political_power = -25
+		set_variable = { USA_rc_promise = 0 }
+		set_variable = { USA_rc_last = 4 }
+		set_variable = { USA_rc_msg = 3 }
+		add_to_variable = { USA_rc_s4 = 2 }
+		if = {
+			limit = { check_variable = { USA_rc_s4 > 4 } }
+			set_variable = { USA_rc_s4 = 4 }
+		}
+		USA_rc_after = yes
+	}
+}
+USA_rc_talk_5 = {
+	if = {
+		limit = { USA_rc_can_talk_5 = yes }
+		set_variable = { USA_rc_last = 5 }
+		random_list = {
+			60 = {
+				add_to_variable = { USA_rc_s5 = 1 }
+				set_variable = { USA_rc_msg = 1 }
+			}
+			40 = { set_variable = { USA_rc_msg = 2 } }
+		}
+		USA_rc_after = yes
+	}
+}
+USA_rc_promise_5 = {
+	if = {
+		limit = { USA_rc_can_promise_5 = yes }
+		add_political_power = -25
+		set_variable = { USA_rc_promise = 0 }
+		set_variable = { USA_rc_last = 5 }
+		set_variable = { USA_rc_msg = 3 }
+		add_to_variable = { USA_rc_s5 = 2 }
+		if = {
+			limit = { check_variable = { USA_rc_s5 > 2 } }
+			set_variable = { USA_rc_s5 = 2 }
+		}
+		USA_rc_after = yes
+	}
+}
+# One step more from everybody, for half of the law
+USA_rc_amend = {
+	if = {
+		limit = { USA_rc_can_amend = yes }
+		set_variable = { USA_rc_amended = 1 }
+		set_variable = { USA_rc_last = 0 }
+		set_variable = { USA_rc_msg = 4 }
+		if = {
+			limit = { check_variable = { USA_rc_s1 < 4 } }
+			add_to_variable = { USA_rc_s1 = 1 }
+		}
+		if = {
+			limit = { check_variable = { USA_rc_s2 < 4 } }
+			add_to_variable = { USA_rc_s2 = 1 }
+		}
+		if = {
+			limit = { check_variable = { USA_rc_s3 < 4 } }
+			add_to_variable = { USA_rc_s3 = 1 }
+		}
+		if = {
+			limit = { check_variable = { USA_rc_s4 < 4 } }
+			add_to_variable = { USA_rc_s4 = 1 }
+		}
+		if = {
+			limit = { check_variable = { USA_rc_s5 < 2 } }
+			add_to_variable = { USA_rc_s5 = 1 }
+		}
+		USA_rc_after = yes
+	}
+}
+# Up to eight members change their minds in the corridor. 218 of 435 pass the bill.
+USA_rc_vote = {
+	if = {
+		limit = {
+			check_variable = { USA_rc_live = 1 }
+			check_variable = { USA_rc_over = 0 }
+		}
+		random_list = {
+			20 = { add_to_variable = { USA_rc_votes = -8 } }
+			20 = { add_to_variable = { USA_rc_votes = -4 } }
+			20 = { add_to_variable = { USA_rc_votes = 0 } }
+			20 = { add_to_variable = { USA_rc_votes = 4 } }
+			20 = { add_to_variable = { USA_rc_votes = 8 } }
+		}
+		set_variable = { USA_rc_nays = 435 }
+		subtract_from_variable = { USA_rc_nays = USA_rc_votes }
+		set_variable = { USA_rc_live = 0 }
+		set_variable = { USA_rc_target = 0 }
+		if = {
+			limit = { check_variable = { USA_rc_votes > 217 } }
+			set_variable = { USA_rc_over = 1 }
+			if = {
+				limit = { check_variable = { USA_rc_amended = 1 } }
+				USA_rc_pass_weak = yes
+			}
+			else = { USA_rc_pass_full = yes }
+		}
+		else = {
+			set_variable = { USA_rc_over = 2 }
+			USA_rc_fail = yes
+		}
+	}
+}
+USA_rc_pass_full = {
+	if = {
+		limit = { check_variable = { USA_rc_bill = 1 } }
+		set_variable = { USA_bill_1 = 3 }
+		USA_bill_1_full = yes
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 2 } }
+		set_variable = { USA_bill_2 = 3 }
+		USA_bill_2_full = yes
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 3 } }
+		set_variable = { USA_bill_3 = 3 }
+		USA_bill_3_full = yes
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 4 } }
+		set_variable = { USA_bill_4 = 3 }
+		USA_bill_4_full = yes
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 5 } }
+		set_variable = { USA_bill_5 = 3 }
+		USA_bill_5_full = yes
+	}
+}
+USA_rc_pass_weak = {
+	if = {
+		limit = { check_variable = { USA_rc_bill = 1 } }
+		set_variable = { USA_bill_1 = 2 }
+		USA_bill_1_weak = yes
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 2 } }
+		set_variable = { USA_bill_2 = 2 }
+		USA_bill_2_weak = yes
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 3 } }
+		set_variable = { USA_bill_3 = 2 }
+		USA_bill_3_weak = yes
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 4 } }
+		set_variable = { USA_bill_4 = 2 }
+		USA_bill_4_weak = yes
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 5 } }
+		set_variable = { USA_bill_5 = 2 }
+		USA_bill_5_weak = yes
+	}
+}
+USA_rc_fail = {
+	if = {
+		limit = { check_variable = { USA_rc_bill = 1 } }
+		set_variable = { USA_bill_1 = 4 }
+		set_country_flag = { flag = USA_bill_1_wait value = 1 days = 90 }
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 2 } }
+		set_variable = { USA_bill_2 = 4 }
+		set_country_flag = { flag = USA_bill_2_wait value = 1 days = 90 }
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 3 } }
+		set_variable = { USA_bill_3 = 4 }
+		set_country_flag = { flag = USA_bill_3_wait value = 1 days = 90 }
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 4 } }
+		set_variable = { USA_bill_4 = 4 }
+		set_country_flag = { flag = USA_bill_4_wait value = 1 days = 90 }
+	}
+	else_if = {
+		limit = { check_variable = { USA_rc_bill = 5 } }
+		set_variable = { USA_bill_5 = 4 }
+		set_country_flag = { flag = USA_bill_5_wait value = 1 days = 90 }
+	}
+	USA_congress_small_oppositiona = yes
+}
+# The Speaker does it without us: always works, always watered down
+USA_rc_speaker = {
+	USA_rc_pick = yes
+	USA_rc_pass_weak = yes
+	set_variable = { USA_rc_live = 0 }
+}

@@ -1,0 +1,68 @@
+scripted_gui = {
+	GER_steel_ui = {
+		context_type = decision_category
+		window_name = "GER_steel_window"
+		ai_enabled = { always = no }
+		triggers = {
+			steel_army_on_1_visible = { check_variable = { GER_st_army > 0 } }
+			steel_army_on_2_visible = { check_variable = { GER_st_army > 1 } }
+			steel_army_on_3_visible = { check_variable = { GER_st_army > 2 } }
+			steel_army_minus_click_enabled = { check_variable = { GER_st_army > 0 } }
+			steel_army_plus_click_enabled = { check_variable = { GER_st_army < 3 } check_variable = { GER_st_over < 2 } has_political_power > 9 }
+			steel_air_on_1_visible = { check_variable = { GER_st_air > 0 } }
+			steel_air_on_2_visible = { check_variable = { GER_st_air > 1 } }
+			steel_air_on_3_visible = { check_variable = { GER_st_air > 2 } }
+			steel_air_minus_click_enabled = { check_variable = { GER_st_air > 0 } }
+			steel_air_plus_click_enabled = { check_variable = { GER_st_air < 3 } check_variable = { GER_st_over < 2 } has_political_power > 9 }
+			steel_navy_on_1_visible = { check_variable = { GER_st_navy > 0 } }
+			steel_navy_on_2_visible = { check_variable = { GER_st_navy > 1 } }
+			steel_navy_on_3_visible = { check_variable = { GER_st_navy > 2 } }
+			steel_navy_minus_click_enabled = { check_variable = { GER_st_navy > 0 } }
+			steel_navy_plus_click_enabled = { check_variable = { GER_st_navy < 3 } check_variable = { GER_st_over < 2 } has_political_power > 9 }
+			steel_rail_on_1_visible = { check_variable = { GER_st_rail > 0 } }
+			steel_rail_on_2_visible = { check_variable = { GER_st_rail > 1 } }
+			steel_rail_on_3_visible = { check_variable = { GER_st_rail > 2 } }
+			steel_rail_minus_click_enabled = { check_variable = { GER_st_rail > 0 } }
+			steel_rail_plus_click_enabled = { check_variable = { GER_st_rail < 3 } check_variable = { GER_st_over < 2 } has_political_power > 9 }
+			steel_civ_on_1_visible = { check_variable = { GER_st_civ > 0 } }
+			steel_civ_on_2_visible = { check_variable = { GER_st_civ > 1 } }
+			steel_civ_on_3_visible = { check_variable = { GER_st_civ > 2 } }
+			steel_civ_minus_click_enabled = { check_variable = { GER_st_civ > 0 } }
+			steel_civ_plus_click_enabled = { check_variable = { GER_st_civ < 3 } check_variable = { GER_st_over < 2 } has_political_power > 9 }
+		}
+		effects = {
+			steel_army_minus_click = { GER_army_level_down = yes }
+			steel_army_plus_click = { add_political_power = -10 GER_army_level_up = yes }
+			steel_air_minus_click = { GER_air_level_down = yes }
+			steel_air_plus_click = { add_political_power = -10 GER_air_level_up = yes }
+			steel_navy_minus_click = { GER_navy_level_down = yes }
+			steel_navy_plus_click = { add_political_power = -10 GER_navy_level_up = yes }
+			steel_rail_minus_click = { GER_rail_level_down = yes }
+			steel_rail_plus_click = { add_political_power = -10 GER_rail_level_up = yes }
+			steel_civ_minus_click = { GER_civ_level_down = yes }
+			steel_civ_plus_click = { add_political_power = -10 GER_civ_level_up = yes }
+		}
+	}
+	GER_map_table_ui = {
+		context_type = decision_category
+		window_name = "GER_map_table_window"
+		triggers = {
+			prep_rails_running_visible = { has_decision = GER_prepare_rails }
+			prep_rails_done_visible = { has_country_flag = GER_prep_rails }
+			prep_airfields_running_visible = { has_decision = GER_prepare_airfields }
+			prep_airfields_done_visible = { has_country_flag = GER_prep_airfields }
+			prep_coats_running_visible = { has_decision = GER_prepare_coats }
+			prep_coats_done_visible = { has_country_flag = GER_prep_coats }
+			prep_fuel_running_visible = { has_decision = GER_prepare_fuel }
+			prep_fuel_done_visible = { has_country_flag = GER_prep_fuel }
+			prep_trucks_running_visible = { has_decision = GER_prepare_trucks }
+			prep_trucks_done_visible = { has_country_flag = GER_prep_trucks }
+			prep_maps_running_visible = { has_decision = GER_prepare_maps }
+			prep_maps_done_visible = { has_country_flag = GER_prep_maps }
+			prep_bridges_running_visible = { has_decision = GER_prepare_bridges }
+			prep_bridges_done_visible = { has_country_flag = GER_prep_bridges }
+			prep_workshops_running_visible = { has_decision = GER_prepare_workshops }
+			prep_workshops_done_visible = { has_country_flag = GER_prep_workshops }
+		}
+	}
+}

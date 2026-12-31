@@ -1,0 +1,359 @@
+# The steel board and the map table of Germany.
+# Steel: every recipient has a level from 0 to 3 (GER_st_*). GER_st_cap is what we really have, GER_st_used what we have promised.
+# Promising more than we have is allowed, up to 2, and costs output and stability (paper steel).
+
+GER_steel_update = {
+	hidden_effect = {
+		set_variable = { GER_st_used = 0 }
+		add_to_variable = { GER_st_used = GER_st_army }
+		add_to_variable = { GER_st_used = GER_st_air }
+		add_to_variable = { GER_st_used = GER_st_navy }
+		add_to_variable = { GER_st_used = GER_st_rail }
+		add_to_variable = { GER_st_used = GER_st_civ }
+		set_variable = { GER_st_over = GER_st_used }
+		subtract_from_variable = { GER_st_over = GER_st_cap }
+		clamp_variable = { var = GER_st_over min = 0 max = 5 }
+		set_variable = { GER_st_free = GER_st_cap }
+		subtract_from_variable = { GER_st_free = GER_st_used }
+		set_variable = { GER_steel_industrial_capacity_factory = GER_st_army }
+		multiply_variable = { GER_steel_industrial_capacity_factory = 0.05 }
+		set_variable = { GER_steel_air_mission_efficiency = GER_st_air }
+		multiply_variable = { GER_steel_air_mission_efficiency = 0.05 }
+		set_variable = { GER_steel_air_accidents_factor = GER_st_air }
+		multiply_variable = { GER_steel_air_accidents_factor = -0.1 }
+		set_variable = { GER_steel_industrial_capacity_dockyard = GER_st_navy }
+		multiply_variable = { GER_steel_industrial_capacity_dockyard = 0.1 }
+		set_variable = { GER_steel_supply_consumption_factor = GER_st_rail }
+		multiply_variable = { GER_steel_supply_consumption_factor = -0.05 }
+		set_variable = { GER_steel_supply_node_range = GER_st_rail }
+		multiply_variable = { GER_steel_supply_node_range = 0.05 }
+		set_variable = { GER_steel_consumer_goods_expected_value = GER_st_civ }
+		multiply_variable = { GER_steel_consumer_goods_expected_value = -0.05 }
+		set_variable = { GER_steel_political_power_factor = GER_st_civ }
+		multiply_variable = { GER_steel_political_power_factor = 0.05 }
+		set_temp_variable = { paper = GER_st_over }
+		multiply_temp_variable = { paper = -0.1 }
+		add_to_variable = { GER_steel_industrial_capacity_factory = paper }
+		set_variable = { GER_steel_stability_factor = GER_st_over }
+		multiply_variable = { GER_steel_stability_factor = -0.05 }
+	}
+}
+GER_more_steel = {
+	custom_effect_tooltip = GER_more_steel_tt
+	hidden_effect = {
+		add_to_variable = { GER_st_cap = 1 }
+		GER_steel_update = yes
+	}
+}
+GER_army_level_up = {
+	if = {
+		limit = { check_variable = { GER_st_army < 3 } }
+		add_to_variable = { GER_st_army = 1 }
+	}
+	GER_steel_update = yes
+}
+GER_army_level_down = {
+	if = {
+		limit = { check_variable = { GER_st_army > 0 } }
+		add_to_variable = { GER_st_army = -1 }
+	}
+	GER_steel_update = yes
+}
+GER_air_level_up = {
+	if = {
+		limit = { check_variable = { GER_st_air < 3 } }
+		add_to_variable = { GER_st_air = 1 }
+	}
+	GER_steel_update = yes
+}
+GER_air_level_down = {
+	if = {
+		limit = { check_variable = { GER_st_air > 0 } }
+		add_to_variable = { GER_st_air = -1 }
+	}
+	GER_steel_update = yes
+}
+GER_navy_level_up = {
+	if = {
+		limit = { check_variable = { GER_st_navy < 3 } }
+		add_to_variable = { GER_st_navy = 1 }
+	}
+	GER_steel_update = yes
+}
+GER_navy_level_down = {
+	if = {
+		limit = { check_variable = { GER_st_navy > 0 } }
+		add_to_variable = { GER_st_navy = -1 }
+	}
+	GER_steel_update = yes
+}
+# Also used by the focus The Reichsbahn, which brings its own steel
+GER_rail_level_up = {
+	if = {
+		limit = { check_variable = { GER_st_rail < 3 } }
+		add_to_variable = { GER_st_rail = 1 }
+	}
+	GER_steel_update = yes
+}
+GER_rail_level_down = {
+	if = {
+		limit = { check_variable = { GER_st_rail > 0 } }
+		add_to_variable = { GER_st_rail = -1 }
+	}
+	GER_steel_update = yes
+}
+GER_civ_level_up = {
+	if = {
+		limit = { check_variable = { GER_st_civ < 3 } }
+		add_to_variable = { GER_st_civ = 1 }
+	}
+	GER_steel_update = yes
+}
+GER_civ_level_down = {
+	if = {
+		limit = { check_variable = { GER_st_civ > 0 } }
+		add_to_variable = { GER_st_civ = -1 }
+	}
+	GER_steel_update = yes
+}
+
+# The map table. A finished preparation sets GER_prep_*, which decides what the spirit of the first months gives and what the events of 1941 cost.
+GER_prep_done_rails = {
+	custom_effect_tooltip = GER_prep_rails_tt
+	hidden_effect = {
+		set_country_flag = GER_prep_rails
+		add_to_variable = { GER_preps_done = 1 }
+		add_to_variable = { GER_preps_running = -1 }
+		if = {
+			limit = { has_country_flag = GER_campaign_running }
+			GER_apply_preparations = yes
+		}
+	}
+}
+GER_prep_done_airfields = {
+	custom_effect_tooltip = GER_prep_airfields_tt
+	hidden_effect = {
+		set_country_flag = GER_prep_airfields
+		add_to_variable = { GER_preps_done = 1 }
+		add_to_variable = { GER_preps_running = -1 }
+		if = {
+			limit = { has_country_flag = GER_campaign_running }
+			GER_apply_preparations = yes
+		}
+	}
+}
+GER_prep_done_coats = {
+	custom_effect_tooltip = GER_prep_coats_tt
+	hidden_effect = {
+		set_country_flag = GER_prep_coats
+		add_to_variable = { GER_preps_done = 1 }
+		add_to_variable = { GER_preps_running = -1 }
+		if = {
+			limit = { has_country_flag = GER_campaign_running }
+			GER_apply_preparations = yes
+		}
+	}
+}
+GER_prep_done_fuel = {
+	custom_effect_tooltip = GER_prep_fuel_tt
+	hidden_effect = {
+		set_country_flag = GER_prep_fuel
+		add_to_variable = { GER_preps_done = 1 }
+		add_to_variable = { GER_preps_running = -1 }
+		if = {
+			limit = { has_country_flag = GER_campaign_running }
+			GER_apply_preparations = yes
+		}
+	}
+}
+GER_prep_done_trucks = {
+	custom_effect_tooltip = GER_prep_trucks_tt
+	hidden_effect = {
+		set_country_flag = GER_prep_trucks
+		add_to_variable = { GER_preps_done = 1 }
+		add_to_variable = { GER_preps_running = -1 }
+		if = {
+			limit = { has_country_flag = GER_campaign_running }
+			GER_apply_preparations = yes
+		}
+	}
+}
+GER_prep_done_maps = {
+	custom_effect_tooltip = GER_prep_maps_tt
+	hidden_effect = {
+		set_country_flag = GER_prep_maps
+		add_to_variable = { GER_preps_done = 1 }
+		add_to_variable = { GER_preps_running = -1 }
+		if = {
+			limit = { has_country_flag = GER_campaign_running }
+			GER_apply_preparations = yes
+		}
+	}
+}
+GER_prep_done_bridges = {
+	custom_effect_tooltip = GER_prep_bridges_tt
+	hidden_effect = {
+		set_country_flag = GER_prep_bridges
+		add_to_variable = { GER_preps_done = 1 }
+		add_to_variable = { GER_preps_running = -1 }
+		if = {
+			limit = { has_country_flag = GER_campaign_running }
+			GER_apply_preparations = yes
+		}
+	}
+}
+GER_prep_done_workshops = {
+	custom_effect_tooltip = GER_prep_workshops_tt
+	hidden_effect = {
+		set_country_flag = GER_prep_workshops
+		add_to_variable = { GER_preps_done = 1 }
+		add_to_variable = { GER_preps_running = -1 }
+		if = {
+			limit = { has_country_flag = GER_campaign_running }
+			GER_apply_preparations = yes
+		}
+	}
+}
+# What is ready goes into the spirit of the first months. Also called by a preparation that is finished during the campaign.
+GER_apply_preparations = {
+	if = {
+		limit = { has_country_flag = GER_prep_fuel }
+		set_variable = { GER_prepared_army_fuel_consumption_factor = -0.15 }
+	}
+	if = {
+		limit = { has_country_flag = GER_prep_trucks }
+		set_variable = { GER_prepared_supply_consumption_factor = -0.05 }
+	}
+	if = {
+		limit = { has_country_flag = GER_prep_maps }
+		set_variable = { GER_prepared_max_planning = 0.05 }
+	}
+	if = {
+		limit = { has_country_flag = GER_prep_bridges }
+		set_variable = { GER_prepared_river_crossing_factor = -0.15 }
+	}
+	if = {
+		limit = { has_country_flag = GER_prep_workshops }
+		set_variable = { GER_prepared_attrition = -0.1 }
+	}
+	if = {
+		limit = { has_country_flag = GER_prep_coats }
+		set_variable = { GER_prepared_winter_attrition_factor = -0.15 }
+	}
+	if = {
+		limit = { has_country_flag = GER_prep_rails }
+		set_variable = { GER_prepared_supply_node_range = 0.1 }
+	}
+	if = {
+		limit = { has_country_flag = GER_prep_airfields }
+		set_variable = { GER_prepared_air_mission_efficiency = 0.05 }
+	}
+	if = {
+		limit = {
+			check_variable = { GER_preps_done > 0 }
+			check_variable = { GER_campaign_month < 5 }
+			NOT = { has_dynamic_modifier = { modifier = GER_prepared_modifier } }
+		}
+		add_dynamic_modifier = { modifier = GER_prepared_modifier days = 160 }
+	}
+}
+# Called when Barbarossa begins
+GER_open_the_campaign = {
+	custom_effect_tooltip = GER_open_the_campaign_tt
+	hidden_effect = {
+		set_country_flag = GER_campaign_running
+		set_variable = { GER_campaign_month = 0 }
+		GER_apply_preparations = yes
+	}
+}
+
+# Every month
+GER_monthly_tick = {
+	add_to_variable = { GER_conference_months = 1 }
+	if = {
+		limit = {
+			has_completed_focus = GER_mefo_bill_program
+			check_variable = { GER_conference_months > 3 }
+			NOT = { has_capitulated = yes }
+		}
+		set_variable = { GER_conference_months = 0 }
+		GER_next_conference = yes
+	}
+	if = {
+		limit = {
+			has_country_flag = GER_campaign_running
+			has_war_with = SOV
+		}
+		add_to_variable = { GER_campaign_month = 1 }
+		# Every crisis belongs to its season of 1941. A later campaign does not meet it.
+		if = {
+			limit = {
+				date > 1941.7.31
+				date < 1941.9.20
+				NOT = { has_country_flag = GER_crisis_1 }
+			}
+			set_country_flag = GER_crisis_1
+			country_event = { id = ger_map.1 days = 3 random_days = 7 }
+		}
+		else_if = {
+			limit = {
+				date > 1941.8.31
+				date < 1941.10.20
+				NOT = { has_country_flag = GER_crisis_2 }
+			}
+			set_country_flag = GER_crisis_2
+			country_event = { id = ger_map.2 days = 3 random_days = 7 }
+		}
+		else_if = {
+			limit = {
+				date > 1941.9.30
+				date < 1941.12.5
+				NOT = { has_country_flag = GER_crisis_3 }
+			}
+			set_country_flag = GER_crisis_3
+			country_event = { id = ger_map.3 days = 3 random_days = 7 }
+		}
+		else_if = {
+			limit = {
+				date > 1941.11.25
+				date < 1942.2.10
+				NOT = { has_country_flag = GER_crisis_4 }
+			}
+			set_country_flag = GER_crisis_4
+			country_event = { id = ger_map.4 days = 3 random_days = 7 }
+		}
+	}
+	# The Soviet Union is gone: close the map table, so that a second war in the East does not go on with 1941
+	else_if = {
+		limit = { has_country_flag = GER_campaign_running }
+		set_variable = { GER_campaign_month = 8 }
+	}
+}
+# One office after the other asks for steel, and after the fifth the round begins again
+GER_next_conference = {
+	add_to_variable = { GER_conference = 1 }
+	if = {
+		limit = { check_variable = { GER_conference > 5 } }
+		set_variable = { GER_conference = 1 }
+	}
+	if = {
+		limit = { check_variable = { GER_conference = 1 } }
+		country_event = { id = ger_steel.1 }
+	}
+	else_if = {
+		limit = { check_variable = { GER_conference = 2 } }
+		country_event = { id = ger_steel.2 }
+	}
+	else_if = {
+		limit = { check_variable = { GER_conference = 3 } }
+		country_event = { id = ger_steel.3 }
+	}
+	else_if = {
+		limit = { check_variable = { GER_conference = 4 } }
+		country_event = { id = ger_steel.4 }
+	}
+	else_if = {
+		limit = { check_variable = { GER_conference = 5 } }
+		country_event = { id = ger_steel.5 }
+	}
+}

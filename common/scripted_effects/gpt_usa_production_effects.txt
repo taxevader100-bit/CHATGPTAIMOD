@@ -1,8 +1,8 @@
-# Weak output in peace. It climbs in steps once America fights a major power.
+# The Neutrality Acts hold output down in peace (gpt_USA_neutrality_effects.txt). It climbs in steps once America fights a major power.
 USA_update_war_production = {
 	if = {
 		limit = {
-			has_idea = USA_peacetime_production
+			has_dynamic_modifier = { modifier = USA_neutrality_dm }
 			OR = {
 				has_war_with = GER
 				has_war_with = JAP
@@ -10,7 +10,7 @@ USA_update_war_production = {
 				has_war_with = SOV
 			}
 		}
-		remove_ideas = USA_peacetime_production
+		USA_neutrality_end = yes
 		add_ideas = USA_war_production_1
 		set_country_flag = USA_war_production_stage_1
 	}

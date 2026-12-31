@@ -1,0 +1,22 @@
+# The mud of October 1941: railway troops, trucks and steel for the Reichsbahn. Two of three are enough, none is a disaster.
+GER_mud_ready = {
+	OR = {
+		AND = {
+			has_country_flag = GER_prep_rails
+			has_country_flag = GER_prep_trucks
+		}
+		AND = {
+			has_country_flag = GER_prep_rails
+			check_variable = { GER_st_rail > 1 }
+		}
+		AND = {
+			has_country_flag = GER_prep_trucks
+			check_variable = { GER_st_rail > 1 }
+		}
+	}
+}
+GER_mud_hopeless = {
+	NOT = { has_country_flag = GER_prep_rails }
+	NOT = { has_country_flag = GER_prep_trucks }
+	check_variable = { GER_st_rail < 2 }
+}

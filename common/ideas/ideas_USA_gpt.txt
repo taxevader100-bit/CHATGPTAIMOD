@@ -145,24 +145,13 @@ ideas = {
 			}
 		}
 		### The American Saga: focus tree spirits
-		USA_social_security_idea = {
-			allowed = { always = no }
-			allowed_civil_war = { always = yes }
-			removal_cost = -1
-			picture = saga_USA_social_security_idea
-			modifier = {
-				conscription_factor = 0.05
-				production_factory_efficiency_gain_factor = 0.05
-				consumer_goods_factor = 0.05
-			}
-		}
 		USA_deficit_spending_idea = {
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			picture = saga_USA_deficit_spending_idea
 			modifier = {
-				production_speed_buildings_factor = 0.10
+				production_speed_buildings_factor = 0.15
 				consumer_goods_factor = 0.05
 			}
 		}
@@ -175,26 +164,6 @@ ideas = {
 				production_speed_buildings_factor = -0.05
 			}
 		}
-		USA_solidarity_forever_idea = {
-			allowed = { always = no }
-			allowed_civil_war = { always = yes }
-			removal_cost = -1
-			picture = saga_USA_solidarity_forever_idea
-			modifier = {
-				consumer_goods_factor = -0.05
-				industrial_capacity_factory = -0.05
-			}
-		}
-		USA_business_of_america_idea = {
-			allowed = { always = no }
-			allowed_civil_war = { always = yes }
-			removal_cost = -1
-			picture = saga_USA_business_of_america_idea
-			modifier = {
-				industrial_capacity_factory = 0.05
-				consumer_goods_factor = 0.05
-			}
-		}
 		USA_hollywood_idea = {
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -203,25 +172,6 @@ ideas = {
 			modifier = {
 				war_support_factor = 0.05
 				conscription_factor = 0.05
-			}
-		}
-		USA_war_on_waste_idea = {
-			allowed = { always = no }
-			allowed_civil_war = { always = yes }
-			removal_cost = -1
-			picture = saga_USA_war_on_waste_idea
-			modifier = {
-				political_power_factor = 0.10
-				production_speed_buildings_factor = -0.05
-			}
-		}
-		USA_mom_and_pop_idea = {
-			allowed = { always = no }
-			allowed_civil_war = { always = yes }
-			removal_cost = -1
-			picture = saga_USA_mom_and_pop_idea
-			modifier = {
-				political_power_factor = -0.10
 			}
 		}
 		USA_limited_intervention_idea = {
@@ -291,13 +241,6 @@ ideas = {
 				conscription = 0.01
 			}
 		}
-		USA_victory_gardens_idea = {
-			allowed = { always = no }
-			allowed_civil_war = { always = yes }
-			removal_cost = -1
-			picture = saga_USA_victory_gardens_idea
-			modifier = { consumer_goods_factor = -0.05 }
-		}
 		USA_rationalize_procurement_idea = {
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -326,16 +269,6 @@ ideas = {
 			picture = saga_USA_allied_mobilization_idea
 			modifier = {
 				industrial_capacity_factory = 0.05
-			}
-		}
-		USA_double_v_idea = {
-			allowed = { always = no }
-			allowed_civil_war = { always = yes }
-			removal_cost = -1
-			picture = saga_USA_double_v_idea
-			modifier = {
-				conscription = 0.01
-				production_factory_efficiency_gain_factor = 0.05
 			}
 		}
 		USA_midway_idea = {
@@ -991,6 +924,31 @@ ideas = {
 				conversion_cost_civ_to_mil_factor = 0.10
 			}
 		}
+		new_building_proceses = {
+            picture = saga_USA_prefab_nation
+            modifier = {
+                
+                production_cost_infrastructure_factor = -0.1
+				production_cost_industrial_complex_factor = -0.1
+				production_cost_dockyard_factor = -0.1
+			}
+        }
+		office_of_strategic_services_lar = {
+			picture = saga_USA_office_of_strategic_services
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			removal_cost = -1			
+
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
 		victory_programs = {
 			
 			allowed = {
@@ -1009,7 +967,7 @@ ideas = {
 			
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.10
-				industrial_capacity_factory = 0.05
+				industrial_capacity_factory = 0.25
 				industrial_capacity_dockyard = 0.05
 				war_support_factor = 0.10
 				civilian_factory_use = 10
@@ -1058,28 +1016,6 @@ ideas = {
 				industrial_capacity_factory = 0.15
 			}
 		}
-		streets_to_factories_program = {
-			
-			allowed = {
-				always = no
-			}
-			
-			allowed_civil_war = {
-				NOT = {
-					has_government = communism
-				}
-			} 
-
-			removal_cost = -1
-
-			picture = saga_USA_streets_to_factories
-			
-			modifier = {
-				production_speed_arms_factory_factor = 0.1
-				civilian_factory_use = 5
-			}
-		}
-
 		Overnight_conversion_Spirit = {
 			
 			allowed = {
@@ -1306,48 +1242,6 @@ ideas = {
 				industrial_capacity_dockyard = -0.5
 			}
 		}
-		prepare_joining_the_allies = {
-			
-			allowed = {
-				always = no
-			}
-			
-			allowed_civil_war = {
-				NOT = {
-					has_government = communism
-				}
-			}
-
-			removal_cost = -1
-
-			picture = isolation
-			
-			modifier = {
-				industrial_capacity_factory = -0.3
-				industrial_capacity_dockyard = -0.15
-			}
-		}
-		defence_budget = {
-			
-			allowed = {
-				always = no
-			}
-			
-			allowed_civil_war = {
-				NOT = {
-					has_government = communism
-				}
-			}
-
-			removal_cost = -1
-
-			picture = saga_USA_increase_defence_budget
-			
-			modifier = {
-				industrial_capacity_factory = 0.2
-				political_power_gain = -0.1
-			}
-		}	
 		true_american_capitalism = {
 			
 			allowed = {
@@ -1548,15 +1442,6 @@ ideas = {
 				industrial_capacity_dockyard = 0.1
 			}
 		}
-		new_building_proceses = {
-            picture = saga_USA_prefab_nation
-            modifier = {
-                
-                production_cost_infrastructure_factor = -0.1
-				production_cost_industrial_complex_factor = -0.1
-				production_cost_dockyard_factor = -0.1
-			}
-        }
 		national_labour_realition_act = {
 			
 			
@@ -1618,23 +1503,6 @@ ideas = {
 		
 	
 			
-
-		office_of_strategic_services_lar = {
-			picture = saga_USA_office_of_strategic_services
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				has_government = democratic
-			}
-
-			removal_cost = -1			
-
-			modifier = {
-				research_speed_factor = 0.05
-			}
-		}
 
 		USA_black_chamber = {
 

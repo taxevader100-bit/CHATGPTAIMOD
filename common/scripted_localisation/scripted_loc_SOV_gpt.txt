@@ -650,37 +650,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetLeaderTrait
-	text = {
-		trigger = {
-			has_country_leader_with_trait = stalin_political_paranoia
-		}
-		localization_key = SOV_paranoia_tooltip_stalin_default
-	}
-	text = {
-		trigger = {
-			has_country_leader_with_trait = stalin_political_paranoia_advanced
-		}
-		localization_key = SOV_paranoia_tooltip_stalin_advanced
-	}
-	text = {
-		trigger = {
-			has_country_leader_with_trait = stalin_authority_undermined
-		}
-		localization_key = SOV_paranoia_tooltip_stalin_undermined
-	}
-	#text = { # -> Only if Beriya cannot be both NKVD chief and country leader at the same time, and we add the country leader trait (Create country leader trait and uncomment this and string in decision loc)
-	#	trigger = {
-	#		#has_country_leader_with_trait = beriya_political_paranoia
-	#	}
-	#	localization_key = SOV_paranoia_tooltip_beriya
-	#}
-	text = {
-		localization_key = SOV_paranoia_tooltip_null
-	}
-}
-
-defined_text = {
 	name = GetNKVDTrait
 	text = {
 		trigger = {
@@ -712,25 +681,6 @@ defined_text = { #Yes this is nonsense but atm gui loc needs to pass through scr
 	name = GetAppropriateLastPurgeFocusName
 	text = {
 		localization_key = SOV_last_purge_focus_name
-	}
-}
-
-defined_text = {
-	name = GetMoscowTrialIndex
-	text = {
-		trigger = {
-			check_variable = { SOV_moscow_trial_index = 3 compare = equals }
-		}
-		localization_key = SOV_moscow_trial_index_3
-	}
-	text = {
-		trigger = {
-			check_variable = { SOV_moscow_trial_index = 2 compare = equals }
-		}
-		localization_key = SOV_moscow_trial_index_2
-	}
-	text = {
-		localization_key = SOV_moscow_trial_index_1
 	}
 }
 
@@ -1727,5 +1677,187 @@ defined_text = {
 	}
 	text = {
 		localization_key = TUR_victory_or_death_against_communism_generic_desc
+	}
+}
+
+# Texts of the Gosplan board and the NKVD file (interface/gpt_SOV_plan_purge.gui)
+defined_text = {
+	name = GetSOVPlanHeavy
+	text = {
+		trigger = { OR = { has_active_mission = SOV_quota_heavy_mission } }
+		localization_key = SOV_plan_running_heavy
+	}
+	text = {
+		trigger = { check_variable = { SOV_q_heavy > 2 } }
+		localization_key = SOV_plan_state_done
+	}
+	text = {
+		trigger = { check_variable = { SOV_q_heavy < SOV_q_cap } }
+		localization_key = SOV_plan_state_ready
+	}
+	text = {
+		localization_key = SOV_plan_state_wait
+	}
+}
+defined_text = {
+	name = GetSOVPlanArms
+	text = {
+		trigger = { OR = { has_active_mission = SOV_quota_arms_mission } }
+		localization_key = SOV_plan_running_arms
+	}
+	text = {
+		trigger = { check_variable = { SOV_q_arms > 2 } }
+		localization_key = SOV_plan_state_done
+	}
+	text = {
+		trigger = { check_variable = { SOV_q_arms < SOV_q_cap } }
+		localization_key = SOV_plan_state_ready
+	}
+	text = {
+		localization_key = SOV_plan_state_wait
+	}
+}
+defined_text = {
+	name = GetSOVPlanSteel
+	text = {
+		trigger = { OR = { has_active_mission = SOV_quota_steel_mission } }
+		localization_key = SOV_plan_running_steel
+	}
+	text = {
+		trigger = { check_variable = { SOV_q_steel > 2 } }
+		localization_key = SOV_plan_state_done
+	}
+	text = {
+		trigger = { check_variable = { SOV_q_steel < SOV_q_cap } }
+		localization_key = SOV_plan_state_ready
+	}
+	text = {
+		localization_key = SOV_plan_state_wait
+	}
+}
+defined_text = {
+	name = GetSOVPlanGuns
+	text = {
+		trigger = { OR = { has_active_mission = SOV_quota_guns_mission_1 has_active_mission = SOV_quota_guns_mission_2 has_active_mission = SOV_quota_guns_mission_3 } }
+		localization_key = SOV_plan_running_guns
+	}
+	text = {
+		trigger = { check_variable = { SOV_q_guns > 2 } }
+		localization_key = SOV_plan_state_done
+	}
+	text = {
+		trigger = { check_variable = { SOV_q_guns < SOV_q_cap } }
+		localization_key = SOV_plan_state_ready
+	}
+	text = {
+		localization_key = SOV_plan_state_wait
+	}
+}
+defined_text = {
+	name = GetSOVPlanTanks
+	text = {
+		trigger = { OR = { has_active_mission = SOV_quota_tanks_mission_1 has_active_mission = SOV_quota_tanks_mission_2 has_active_mission = SOV_quota_tanks_mission_3 } }
+		localization_key = SOV_plan_running_tanks
+	}
+	text = {
+		trigger = { check_variable = { SOV_q_tanks > 2 } }
+		localization_key = SOV_plan_state_done
+	}
+	text = {
+		trigger = { check_variable = { SOV_q_tanks < SOV_q_cap } }
+		localization_key = SOV_plan_state_ready
+	}
+	text = {
+		localization_key = SOV_plan_state_wait
+	}
+}
+defined_text = {
+	name = GetSOVPlanChairman
+	text = {
+		trigger = { date > 1942.12.8 }
+		localization_key = SOV_plan_chairman_0
+	}
+	text = {
+		trigger = { date > 1941.3.10 }
+		localization_key = SOV_plan_chairman_1
+	}
+	text = {
+		trigger = { date > 1938.1.19 }
+		localization_key = SOV_plan_chairman_2
+	}
+	text = {
+		trigger = { date > 1937.10.17 }
+		localization_key = SOV_plan_chairman_3
+	}
+	text = {
+		trigger = { date > 1937.2.25 }
+		localization_key = SOV_plan_chairman_4
+	}
+	text = {
+		localization_key = SOV_plan_chairman_5
+	}
+}
+defined_text = {
+	name = GetSOVPlanSlogan
+	text = {
+		trigger = { has_country_flag = SOV_promise_flag }
+		localization_key = SOV_plan_slogan_0
+	}
+	text = {
+		trigger = { check_variable = { SOV_quotas_failed > 2 } }
+		localization_key = SOV_plan_slogan_1
+	}
+	text = {
+		trigger = { check_variable = { SOV_quotas_running > 1 } }
+		localization_key = SOV_plan_slogan_2
+	}
+	text = {
+		trigger = { has_war_with = GER }
+		localization_key = SOV_plan_slogan_3
+	}
+	text = {
+		trigger = { check_variable = { SOV_quotas_done > 8 } }
+		localization_key = SOV_plan_slogan_4
+	}
+	text = {
+		trigger = { check_variable = { SOV_quotas_done > 4 } }
+		localization_key = SOV_plan_slogan_5
+	}
+	text = {
+		trigger = { check_variable = { SOV_quotas_done > 1 } }
+		localization_key = SOV_plan_slogan_6
+	}
+	text = {
+		localization_key = SOV_plan_slogan_7
+	}
+}
+defined_text = {
+	name = GetSOVPurgeNote
+	text = {
+		trigger = { check_variable = { SOV_paranoia > 79 } }
+		localization_key = SOV_purge_note_0
+	}
+	text = {
+		trigger = { check_variable = { SOV_purge_stage = 5 } }
+		localization_key = SOV_purge_note_1
+	}
+	text = {
+		trigger = { check_variable = { SOV_purge_stage = 4 } }
+		localization_key = SOV_purge_note_2
+	}
+	text = {
+		trigger = { check_variable = { SOV_purge_stage = 3 } }
+		localization_key = SOV_purge_note_3
+	}
+	text = {
+		trigger = { check_variable = { SOV_purge_stage = 2 } }
+		localization_key = SOV_purge_note_4
+	}
+	text = {
+		trigger = { check_variable = { SOV_purge_stage = 1 } }
+		localization_key = SOV_purge_note_5
+	}
+	text = {
+		localization_key = SOV_purge_note_6
 	}
 }
