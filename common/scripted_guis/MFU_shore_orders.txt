@@ -1,0 +1,142 @@
+scripted_gui = {
+	mfu_sb_orders = {
+		context_type = player_context
+		window_name = "mfu_sb_orders"
+		parent_window_name = "action_bar_window"
+		visible = { is_ai = no }
+		ai_enabled = { always = no }
+		effects = {
+			mfu_sb_toolbar_click = {
+				if = {
+					limit = { has_country_flag = mfu_sb_orders_open }
+					mfu_sb_close_orders = yes
+				}
+				else = {
+					set_variable = { mfu_sb_offset = 0 }
+					set_country_flag = mfu_sb_orders_open
+					mfu_sb_open_map = yes
+					mfu_sb_refresh_orders = yes
+				}
+			}
+		}
+	}
+	mfu_sb_panel = {
+		context_type = player_context
+		window_name = "mfu_sb_panel"
+		visible = { is_ai = no has_country_flag = mfu_sb_orders_open }
+		ai_enabled = { always = no }
+		triggers = {
+			mfu_sb_prev_click_enabled = { check_variable = { mfu_sb_offset > 0 } }
+			mfu_sb_next_click_enabled = { check_variable = { mfu_sb_last < mfu_sb_count_orders } }
+			mfu_sb_range_visible = { check_variable = { mfu_sb_count_orders > 0 } }
+			mfu_sb_empty_visible = { NOT = { check_variable = { mfu_sb_count_orders > 0 } } }
+			mfu_sb_locate_1_visible = { check_variable = { mfu_sb_slot_1 > 0 } }
+			mfu_sb_allowed_1_visible = {
+				check_variable = { mfu_sb_slot_1 > 0 }
+				NOT = { is_in_array = { mfu_sb_zone_holds = mfu_sb_slot_1 } }
+			}
+			mfu_sb_held_1_visible = {
+				check_variable = { mfu_sb_slot_1 > 0 }
+				is_in_array = { mfu_sb_zone_holds = mfu_sb_slot_1 }
+			}
+			mfu_sb_locate_2_visible = { check_variable = { mfu_sb_slot_2 > 0 } }
+			mfu_sb_allowed_2_visible = {
+				check_variable = { mfu_sb_slot_2 > 0 }
+				NOT = { is_in_array = { mfu_sb_zone_holds = mfu_sb_slot_2 } }
+			}
+			mfu_sb_held_2_visible = {
+				check_variable = { mfu_sb_slot_2 > 0 }
+				is_in_array = { mfu_sb_zone_holds = mfu_sb_slot_2 }
+			}
+			mfu_sb_locate_3_visible = { check_variable = { mfu_sb_slot_3 > 0 } }
+			mfu_sb_allowed_3_visible = {
+				check_variable = { mfu_sb_slot_3 > 0 }
+				NOT = { is_in_array = { mfu_sb_zone_holds = mfu_sb_slot_3 } }
+			}
+			mfu_sb_held_3_visible = {
+				check_variable = { mfu_sb_slot_3 > 0 }
+				is_in_array = { mfu_sb_zone_holds = mfu_sb_slot_3 }
+			}
+			mfu_sb_locate_4_visible = { check_variable = { mfu_sb_slot_4 > 0 } }
+			mfu_sb_allowed_4_visible = {
+				check_variable = { mfu_sb_slot_4 > 0 }
+				NOT = { is_in_array = { mfu_sb_zone_holds = mfu_sb_slot_4 } }
+			}
+			mfu_sb_held_4_visible = {
+				check_variable = { mfu_sb_slot_4 > 0 }
+				is_in_array = { mfu_sb_zone_holds = mfu_sb_slot_4 }
+			}
+		}
+		effects = {
+			mfu_sb_close_click = { mfu_sb_close_orders = yes }
+			mfu_sb_refresh_click = { mfu_sb_refresh_orders = yes }
+			mfu_sb_prev_click = {
+				if = {
+					limit = { check_variable = { mfu_sb_offset > 0 } }
+					subtract_from_variable = { mfu_sb_offset = 4 }
+					mfu_sb_orders_page = yes
+				}
+			}
+			mfu_sb_next_click = {
+				if = {
+					limit = { check_variable = { mfu_sb_last < mfu_sb_count_orders } }
+					add_to_variable = { mfu_sb_offset = 4 }
+					mfu_sb_orders_page = yes
+				}
+			}
+			mfu_sb_locate_1_click = { goto_province = var:mfu_sb_place_1 }
+			mfu_sb_allowed_1_click = {
+				set_temp_variable = { mfu_sb_choice = mfu_sb_slot_1 }
+				mfu_sb_toggle_order = yes
+			}
+			mfu_sb_held_1_click = {
+				set_temp_variable = { mfu_sb_choice = mfu_sb_slot_1 }
+				mfu_sb_toggle_order = yes
+			}
+			mfu_sb_locate_2_click = { goto_province = var:mfu_sb_place_2 }
+			mfu_sb_allowed_2_click = {
+				set_temp_variable = { mfu_sb_choice = mfu_sb_slot_2 }
+				mfu_sb_toggle_order = yes
+			}
+			mfu_sb_held_2_click = {
+				set_temp_variable = { mfu_sb_choice = mfu_sb_slot_2 }
+				mfu_sb_toggle_order = yes
+			}
+			mfu_sb_locate_3_click = { goto_province = var:mfu_sb_place_3 }
+			mfu_sb_allowed_3_click = {
+				set_temp_variable = { mfu_sb_choice = mfu_sb_slot_3 }
+				mfu_sb_toggle_order = yes
+			}
+			mfu_sb_held_3_click = {
+				set_temp_variable = { mfu_sb_choice = mfu_sb_slot_3 }
+				mfu_sb_toggle_order = yes
+			}
+			mfu_sb_locate_4_click = { goto_province = var:mfu_sb_place_4 }
+			mfu_sb_allowed_4_click = {
+				set_temp_variable = { mfu_sb_choice = mfu_sb_slot_4 }
+				mfu_sb_toggle_order = yes
+			}
+			mfu_sb_held_4_click = {
+				set_temp_variable = { mfu_sb_choice = mfu_sb_slot_4 }
+				mfu_sb_toggle_order = yes
+			}
+		}
+	}
+	mfu_sb_map = {
+		context_type = state_mapicon
+		window_name = "mfu_sb_map"
+		# Only the player who opens the panel has targets. HOI4 checks
+		# visible in country scope and again in state scope on a click.
+		mapicon_targets = { target_array = mfu_sb_anchors }
+		visible = { always = yes }
+		ai_enabled = { always = no }
+		triggers = {
+			mfu_sb_zone_on_visible = { NOT = { is_in_array = { ROOT.mfu_sb_zone_holds = mfu_sb_anchor_zone } } }
+			mfu_sb_zone_off_visible = { is_in_array = { ROOT.mfu_sb_zone_holds = mfu_sb_anchor_zone } }
+		}
+		effects = {
+			mfu_sb_zone_on_click = { mfu_sb_click_zone = yes }
+			mfu_sb_zone_off_click = { mfu_sb_click_zone = yes }
+		}
+	}
+}

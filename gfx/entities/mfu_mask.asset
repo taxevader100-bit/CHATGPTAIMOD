@@ -1,0 +1,68 @@
+# Use the smallest light covering the formation to limit competing lights.
+light = {
+ name = "mfu_beacon_dim_16"
+ color = { r = { 0.05 } g = { 0.48 } b = { 1.0 } }
+ intensity = 0.001, hold
+ radius = 16.25
+ falloff = 13
+ position = { x = 0 y = 0 z = 0 }
+ animation = { name = "hold" start = 0 duration = 1.09 repeat = no op = "MUL" minValue = 0 maxValue = 1 curve = { 0 1 0.999 1 1 0 } }
+}
+entity = {
+ name = "mfu_marker_dim_16" default_state = "beacon"
+ locator = { name = "source" position = { 0 0 0 } }
+ state = { name = "beacon" state_time = 1.00 looping = yes
+  event = { time = 0 node = "source" light = "mfu_beacon_dim_16" }
+ }
+}
+
+light = {
+ name = "mfu_beacon_dim_24"
+ color = { r = { 0.05 } g = { 0.48 } b = { 1.0 } }
+ intensity = 0.001, hold
+ radius = 24.25
+ falloff = 13
+ position = { x = 0 y = 0 z = 0 }
+ animation = { name = "hold" start = 0 duration = 1.09 repeat = no op = "MUL" minValue = 0 maxValue = 1 curve = { 0 1 0.999 1 1 0 } }
+}
+entity = {
+ name = "mfu_marker_dim_24" default_state = "beacon"
+ locator = { name = "source" position = { 0 0 0 } }
+ state = { name = "beacon" state_time = 1.00 looping = yes
+  event = { time = 0 node = "source" light = "mfu_beacon_dim_24" }
+ }
+}
+
+light = {
+ name = "mfu_beacon_dim_32"
+ color = { r = { 0.05 } g = { 0.48 } b = { 1.0 } }
+ intensity = 0.001, hold
+ radius = 32.25
+ falloff = 13
+ position = { x = 0 y = 0 z = 0 }
+ animation = { name = "hold" start = 0 duration = 1.09 repeat = no op = "MUL" minValue = 0 maxValue = 1 curve = { 0 1 0.999 1 1 0 } }
+}
+entity = {
+ name = "mfu_marker_dim_32" default_state = "beacon"
+ locator = { name = "source" position = { 0 0 0 } }
+ state = { name = "beacon" state_time = 1.00 looping = yes
+  event = { time = 0 node = "source" light = "mfu_beacon_dim_32" }
+ }
+}
+
+light = {
+ name = "mfu_beacon_dim_40"
+ color = { r = { 0.05 } g = { 0.48 } b = { 1.0 } }
+ intensity = 0.001, hold
+ radius = 40.25
+ falloff = 13
+ position = { x = 0 y = 0 z = 0 }
+ animation = { name = "hold" start = 0 duration = 1.09 repeat = no op = "MUL" minValue = 0 maxValue = 1 curve = { 0 1 0.999 1 1 0 } }
+}
+entity = {
+ name = "mfu_marker_dim_40" default_state = "beacon"
+ locator = { name = "source" position = { 0 0 0 } }
+ state = { name = "beacon" state_time = 1.00 looping = yes
+  event = { time = 0 node = "source" light = "mfu_beacon_dim_40" }
+ }
+}

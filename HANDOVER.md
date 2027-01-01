@@ -222,3 +222,12 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 - Do Mexico and the reworked Britain fit the balance targets in section 3?
 - The commits merged on 27 December change plane, tank and marine commando statistics, against the rule in section 2. Keep them and change the rule, or take them back?
 - About 45 events are called but do not exist, mostly news pop-ups. They are harmless. Restore or remove them?
+
+### Shore bombardment and Map Immersion Overhaul (January 2027)
+
+- **Shore bombardment** from Hearts of Oak 2. Once a day gunships shell enemy divisions, coastal forts, ports, infrastructure and anti-air on neighbouring land tiles, and working coastal forts fire back. Orders per naval zone with the button on the naval mission bar. Values in `effects.in`, `batteries.in` and `MFU_coastal_batteries.txt`.
+- **After any change to provinces, strategic regions, the provinces of a state or unit stacks** run `python -B tools/shore_fire/generate.py` from the mod folder. It rewrites `MFU_shore_map_1` and `_2`, `MFU_coastal_fort_sync`, `MFU_coastal_readouts` and the fort files. Do not edit those by hand.
+- `coastal_bunker` is what players build. Its working levels live in the hidden buildings `mfu_coast_N`, so `naval_fort` moved there. The ship types carry extra tags (battleship and battle cruiser `artillery`, heavy cruiser `anti_air`, light cruiser `mechanized`) because the scripts can only filter by these.
+- Fixed here: Hearts of Oak defines `mfu_cb_display` twice. The one of the fleet warning is `mfu_cb_display_alert` now. Left out: the super-heavy battleship class, the resized ships and the Atlantic Ridge button.
+- **Map Immersion Overhaul:** our map won over its map wherever the two differ. The red tint of the deep desert is painted over its colours. Its defines (`zz_mio_*.lua`) load after `gpt_defines.lua` and raise the number of planes shown.
+

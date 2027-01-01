@@ -1,0 +1,104 @@
+guiTypes = {
+	containerWindowType = {
+		name = "mfu_sb_warning"
+		# Keep the scripted root stationary. With no background it leaves
+		# the map interactive outside the movable warning.
+		orientation = UPPER_RIGHT
+		position = { x = -523 y = 86 }
+		size = { width = 100%% height = 100%% }
+		clipping = no
+	}
+	containerWindowType = {
+		name = "mfu_sb_warning_1"
+		orientation = UPPER_LEFT
+		position = { x = 16 y = 86 }
+		size = { width = 100%% height = 100%% }
+		clipping = no
+	}
+	containerWindowType = {
+		name = "mfu_sb_warning_2"
+		orientation = LOWER_LEFT
+		position = { x = 16 y = -210 }
+		size = { width = 100%% height = 100%% }
+		clipping = no
+	}
+	containerWindowType = {
+		name = "mfu_sb_warning_3"
+		orientation = LOWER_RIGHT
+		position = { x = -523 y = -210 }
+		size = { width = 100%% height = 100%% }
+		clipping = no
+	}
+	containerWindowType = {
+		name = "mfu_sb_warning_body"
+		position = { x = 0 y = 0 }
+		size = { width = 100%% height = 100%% }
+		clipping = no
+		containerWindowType = {
+			name = "mfu_sb_warning_panel"
+			position = { x = 0 y = 0 }
+			size = { width = 426 height = 46 }
+			moveable = yes
+			click_to_front = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_small_small" }
+			iconType = {
+				name = "salvo"
+				spriteType = "GFX_doctrine_naval_gunfire_support_medium"
+				position = { x = 10 y = 3 }
+				scale = 0.63
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "warning_glow"
+				spriteType = "GFX_red_alert_glow"
+				position = { x = 7 y = 2 }
+				alwaystransparent = yes
+			}
+			instantTextBoxType = {
+				name = "heading"
+				position = { x = 60 y = 3 }
+				font = "hoi_18mbs"
+				text = "mfu_sb_alert_title"
+				maxWidth = 142
+				maxHeight = 22
+				format = left
+				alwaystransparent = yes
+			}
+			instantTextBoxType = {
+				name = "target"
+				position = { x = 60 y = 24 }
+				font = "hoi_16mbs"
+				text = "mfu_sb_alert_location"
+				maxWidth = 142
+				maxHeight = 20
+				format = left
+				alwaystransparent = yes
+			}
+			buttonType = {
+				name = "mfu_sb_show_hit"
+				position = { x = 202 y = 8 }
+				quadTextureSprite = "GFX_button_94x31"
+				buttonText = "mfu_sb_alert_show"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "mfu_sb_alert_tooltip"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "mfu_sb_show_fleet"
+				position = { x = 300 y = 8 }
+				quadTextureSprite = "GFX_button_94x31"
+				buttonText = "mfu_sb_alert_fleet"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "mfu_sb_alert_fleet_tip"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "mfu_sb_dismiss"
+				position = { x = 400 y = 8 }
+				quadTextureSprite = "GFX_closebutton_16"
+				pdx_tooltip = "mfu_sb_alert_close"
+				clicksound = click_default
+			}
+		}
+	}
+}

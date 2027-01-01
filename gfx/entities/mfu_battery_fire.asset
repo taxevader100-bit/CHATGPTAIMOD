@@ -1,0 +1,26 @@
+# The gun position faces the targeted water. Three staggered shots finish
+# on their own, even while the game is paused or the fleet is moving away.
+entity = {
+	name = "mfu_cb_gunfire"
+	default_state = "fire"
+	locator = { name = "left" position = { -0.55 0.18 0.45 } }
+	locator = { name = "right" position = { 0.55 0.18 0.45 } }
+	state = { name = "fire" state_time = 3.8 looping = no
+		event = { time = 0.12 node = "left" particle = "ship_fire_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 0.54 node = "right" particle = "ship_fire_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1.24 node = "left" particle = "ship_fire_particle" keep_particle = yes trigger_once = yes }
+	}
+}
+
+entity = {
+	name = "mfu_cb_splashes"
+	default_state = "arrive"
+	locator = { name = "short" position = { -5.8 0 2.4 } }
+	locator = { name = "long" position = { 5.2 0 -2.1 } }
+	locator = { name = "hit" position = { 1.4 0.1 0.7 } }
+	state = { name = "arrive" state_time = 3.8 looping = no
+		event = { time = 0.98 node = "short" particle = "water_impact_small_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 1.40 node = "long" particle = "water_impact_small_particle" keep_particle = yes trigger_once = yes }
+		event = { time = 2.10 node = "hit" particle = "ship_medium_explosion_particle" keep_particle = yes trigger_once = yes }
+	}
+}

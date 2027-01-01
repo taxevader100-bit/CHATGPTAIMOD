@@ -1,0 +1,132 @@
+# One entry per firing sea province per player. ROOT is the firing country.
+# Keep one actual impact for the camera and its state for the location label.
+mfu_sb_report_hit = {
+	# Record every firing tile once, including AI attacks with no human observer.
+	if = {
+		limit = { NOT = { is_in_array = { mfu_sb_firing_waters = mfu_sb_source } } }
+		add_to_array = { mfu_sb_firing_waters = mfu_sb_source }
+	}
+	for_each_scope_loop = {
+		array = mfu_sb_struck
+		if = {
+			limit = { is_ai = no has_war_with = ROOT }
+			if = {
+				limit = {
+					OR = {
+						NOT = { check_variable = { mfu_sb_alert_day = mfu_sb_day } }
+						NOT = { has_variable = mfu_sb_alert_water }
+					}
+				}
+				clear_array = mfu_sb_previous_waters
+				set_variable = { mfu_sb_keep_water = 0 }
+				if = {
+					limit = {
+						has_variable = mfu_sb_alert_water
+						check_variable = { mfu_sb_alert_day = global.num_days }
+					}
+					set_variable = { mfu_sb_keep_water = mfu_sb_alert_water }
+					for_each_loop = {
+						array = mfu_sb_alert_waters
+						value = mfu_sb_old_water
+						index = mfu_sb_old_i
+						add_to_array = { mfu_sb_previous_waters = mfu_sb_old_water }
+					}
+				}
+				# Discard the old land-keyed history when loading a previous build.
+				clear_array = mfu_sb_previous_tiles
+				clear_variable = mfu_sb_keep_tile
+				clear_array = mfu_sb_alert_waters
+				clear_array = mfu_sb_alert_tiles
+				clear_array = mfu_sb_alert_states
+				clr_country_flag = mfu_sb_alert_sounded
+				set_variable = { mfu_sb_alert_day = mfu_sb_day }
+				set_variable = { mfu_sb_alert_index = 0 }
+				# Allow the next day's complete firing pass before expiring.
+				country_event = { id = mfu_shore.3 hours = 25 }
+			}
+			if = {
+				limit = { NOT = { is_in_array = { mfu_sb_alert_waters = mfu_sb_source } } }
+				add_to_array = { mfu_sb_alert_waters = mfu_sb_source }
+				add_to_array = { mfu_sb_alert_tiles = mfu_sb_impact }
+				add_to_array = { mfu_sb_alert_states = mfu_sb_impact_state }
+				set_variable = { mfu_sb_alert_count = mfu_sb_alert_waters^num }
+				# New firing positions take priority. Changes to the beaches
+				# hit from a continuing position do not reopen the panel.
+				if = {
+					limit = {
+						NOT = { has_country_flag = mfu_sb_alert_sounded }
+						NOT = { is_in_array = { mfu_sb_previous_waters = mfu_sb_source } }
+					}
+					set_country_flag = mfu_sb_alert_sounded
+					set_country_flag = mfu_sb_alert_open
+					set_variable = { mfu_sb_alert_index = mfu_sb_alert_count }
+					subtract_from_variable = { mfu_sb_alert_index = 1 }
+					scoped_sound_effect = "alert_dangerous_naval_invasion_sound"
+					if = {
+						limit = { has_global_flag = mfu_sb_debug }
+						log = "MFUSB alarm [THIS.GetTag] water=[?mfu_sb_source] tile=[?mfu_sb_impact] day=[?mfu_sb_alert_day]"
+					}
+				}
+				else_if = {
+					# Preserve the next location through a daily refresh,
+					# even if the order of the attacking countries changes.
+					limit = {
+						NOT = { has_country_flag = mfu_sb_alert_sounded }
+						check_variable = { mfu_sb_keep_water = mfu_sb_source }
+					}
+					set_variable = { mfu_sb_alert_index = mfu_sb_alert_count }
+					subtract_from_variable = { mfu_sb_alert_index = 1 }
+				}
+				mfu_sb_display_hit = yes
+				if = {
+					limit = { has_global_flag = mfu_sb_debug }
+					log = "MFUSB report [THIS.GetTag] water=[?mfu_sb_source] tile=[?mfu_sb_impact] count=[?mfu_sb_alert_count] selected=[?mfu_sb_alert_tile] state=[?mfu_sb_alert_state.GetName]"
+				}
+			}
+		}
+	}
+}
+
+mfu_sb_next_report = {
+	add_to_variable = { mfu_sb_alert_index = 1 }
+	if = {
+		limit = { NOT = { check_variable = { mfu_sb_alert_index < mfu_sb_alert_count } } }
+		set_variable = { mfu_sb_alert_index = 0 }
+	}
+	mfu_sb_display_hit = yes
+}
+
+mfu_sb_display_hit = {
+	# A saved panel from an older build can still be clicked before the next strike.
+	if = {
+		limit = { check_variable = { mfu_sb_alert_waters^num > 0 } }
+		set_variable = { mfu_sb_alert_water = mfu_sb_alert_waters^mfu_sb_alert_index }
+	}
+	set_variable = { mfu_sb_alert_tile = mfu_sb_alert_tiles^mfu_sb_alert_index }
+	set_variable = { mfu_sb_alert_state = mfu_sb_alert_states^mfu_sb_alert_index }
+	set_variable = { mfu_sb_alert_number = mfu_sb_alert_index }
+	add_to_variable = { mfu_sb_alert_number = 1 }
+}
+
+mfu_sb_clear_warning = {
+	clr_country_flag = mfu_sb_alert_open
+	clr_country_flag = mfu_sb_alert_sounded
+	clear_array = mfu_sb_alert_waters
+	clear_array = mfu_sb_previous_waters
+	clear_variable = mfu_sb_alert_water
+	clear_variable = mfu_sb_keep_water
+	clear_array = mfu_sb_alert_tiles
+	clear_array = mfu_sb_alert_states
+	clear_array = mfu_sb_previous_tiles
+	clear_variable = mfu_sb_alert_day
+	clear_variable = mfu_sb_alert_index
+	clear_variable = mfu_sb_alert_number
+	clear_variable = mfu_sb_alert_count
+	clear_variable = mfu_sb_alert_tile
+	clear_variable = mfu_sb_alert_state
+	clear_variable = mfu_sb_keep_tile
+	if = {
+		limit = { has_global_flag = mfu_sb_debug }
+		log = "MFUSB expired [THIS.GetTag]"
+	}
+}

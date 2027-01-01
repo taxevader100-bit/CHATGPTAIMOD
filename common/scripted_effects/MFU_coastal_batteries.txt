@@ -1,0 +1,179 @@
+# Country scope. One uniform draw per eligible position, once per day.
+mfu_cb_draw = {
+	randomize_temp_variable = { var = mfu_cb_roll distribution = uniform min = 0 max = 400 }
+}
+
+mfu_cb_salvo = {
+	set_temp_variable = { mfu_cb_critical = 0 }
+	set_temp_variable = { mfu_cb_try_sink = 0 }
+	set_temp_variable = { mfu_cb_sunk = 0 }
+	set_temp_variable = { mfu_cb_roll = -1 }
+	# Calculate the flat component before the heavy-coast adjustment.
+	set_temp_variable = { mfu_cb_flat = mfu_cb_levels }
+	multiply_temp_variable = { mfu_cb_flat = 5 }
+	divide_temp_variable = { mfu_cb_flat = mfu_cb_ships }
+	# Mixed groups already counted their surface ships separately.
+	if = {
+		limit = { NOT = { check_variable = { mfu_cb_group = 4 } } }
+		set_temp_variable = { mfu_cb_surface = mfu_cb_ships }
+	}
+	# At one confirmed surface position, more ships mean more exposed
+	# targets. Never let a distant fleet inflate the local critical roll.
+	set_temp_variable = { mfu_cb_cutoff = mfu_cb_levels }
+	if = {
+		limit = { check_variable = { mfu_sb_count = 1 } OR = {
+			check_variable = { mfu_cb_group = 3 }
+			check_variable = { mfu_cb_group = 4 }
+		} }
+		set_temp_variable = { mfu_cb_density = mfu_cb_surface }
+		clamp_temp_variable = { var = mfu_cb_density min = 1 max = 100 }
+		subtract_from_temp_variable = { mfu_cb_density = 1 }
+		divide_temp_variable = { mfu_cb_density = 10 }
+		add_to_temp_variable = { mfu_cb_density = 1 }
+		multiply_temp_variable = { mfu_cb_cutoff = mfu_cb_density }
+	}
+	# A stray DD offshore must not erase the damage floor. When subs
+	# could be alone in the target water, keep the full ship divisor.
+	if = {
+		limit = { OR = {
+			check_variable = { mfu_cb_group = 3 }
+			AND = { check_variable = { mfu_cb_group = 4 } check_variable = { mfu_cb_surface > 12 } }
+		} }
+		set_temp_variable = { mfu_cb_pressure = mfu_cb_levels }
+		multiply_temp_variable = { mfu_cb_pressure = 0.4 }
+		if = {
+			limit = { check_variable = { mfu_cb_flat < mfu_cb_pressure } }
+			set_temp_variable = { mfu_cb_flat = mfu_cb_pressure }
+		}
+	}
+	clamp_temp_variable = { var = mfu_cb_cutoff min = 0 max = 200 }
+	if = {
+		limit = { check_variable = { mfu_cb_group > 0 } }
+		mfu_cb_draw = yes
+		if = {
+			limit = {
+				NOT = { check_variable = { mfu_cb_roll < 0 } }
+				check_variable = { mfu_cb_roll < mfu_cb_cutoff }
+			}
+			# Up to 12 surface ships: split a fixed hull hit over all ships
+			# exposed to local damage, including any submarines present.
+			if = {
+				limit = { check_variable = { mfu_cb_surface < 13 } }
+				set_temp_variable = { mfu_cb_critical = 120 }
+				divide_temp_variable = { mfu_cb_critical = mfu_cb_ships }
+			}
+			else = {
+				# Large groups keep local damage unless a safe single removal succeeds.
+				add_to_temp_variable = { mfu_cb_flat = 5.25 }
+				if = {
+					limit = { check_variable = { mfu_sb_count = 1 } }
+					set_temp_variable = { mfu_cb_try_sink = 1 }
+				}
+			}
+		}
+	}
+	# Legacy destroyer hulls start at 25 HP. Scale ordinary and fallback
+	# fire down while keeping the existing small-group critical pool.
+	if = {
+		limit = { NOT = { has_dlc = "Man the Guns" } }
+		multiply_temp_variable = { mfu_cb_flat = 0.25 }
+	}
+	# A critical should never reduce damage at a heavily fortified coast.
+	if = {
+		limit = { check_variable = { mfu_cb_critical > mfu_cb_flat } }
+		set_temp_variable = { mfu_cb_flat = mfu_cb_critical }
+	}
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		clamp_temp_variable = { var = mfu_cb_flat min = 0 max = 60 }
+	}
+	else = { clamp_temp_variable = { var = mfu_cb_flat min = 0 max = 15 } }
+}
+
+# Extra hull fraction during sustained fire from a heavily fortified coast.
+# Use the surface count only if it belongs to a single occupied water.
+# Scale before dividing so the small per-ship increment survives fixed-point math.
+mfu_cb_heavy_fire = {
+	# Shift damage away from fragile screens and onto all hulls. Keep
+	# the flat hit intact for one or two ships, taper to 45% at 13.
+	set_temp_variable = { mfu_cb_exposure = mfu_cb_surface }
+	clamp_temp_variable = { var = mfu_cb_exposure min = 2 max = 13 }
+	multiply_temp_variable = { mfu_cb_exposure = -0.05 }
+	add_to_temp_variable = { mfu_cb_exposure = 1.1 }
+	multiply_temp_variable = { mfu_cb_flat = mfu_cb_exposure }
+	if = {
+		limit = {
+			check_variable = { mfu_sb_count = 1 }
+			check_variable = { mfu_sb_offshore = 0 }
+			check_variable = { mfu_cb_group > 0 }
+		}
+		set_temp_variable = { mfu_cb_extra = mfu_cb_surface }
+		clamp_temp_variable = { var = mfu_cb_extra min = 0 max = 100 }
+		multiply_temp_variable = { mfu_cb_extra = 0.07 }
+	}
+	add_to_temp_variable = { mfu_cb_extra = 34 }
+	divide_temp_variable = { mfu_cb_extra = 100 }
+	multiply_temp_variable = { mfu_cb_extra = mfu_cb_levels }
+	# During continuous fire the separate percentage falls gradually
+	# as batteries are lost. Zero working levels still stop all fire.
+	if = {
+		limit = { check_variable = { mfu_cb_levels < 12 } }
+		set_temp_variable = { mfu_cb_weight = 24 }
+		subtract_from_temp_variable = { mfu_cb_weight = mfu_cb_levels }
+		multiply_temp_variable = { mfu_cb_extra = mfu_cb_weight }
+		divide_temp_variable = { mfu_cb_extra = 12 }
+	}
+	divide_temp_variable = { mfu_cb_extra = 100 }
+	clamp_temp_variable = { var = mfu_cb_extra min = 0 max = 0.055 }
+	if = {
+		limit = { has_global_flag = mfu_sb_debug }
+		log = "MFUCB heavy levels=[?mfu_cb_levels] surface=[?mfu_cb_surface] extra=[?mfu_cb_extra]"
+	}
+}
+
+# The engine's one-ship effect searches the entire country. Use it only
+# when every ship in that equipment family is accounted for on this tile.
+# Prefer a destroyer, then a cruiser, then a heavy hull. Carriers and
+# submarines are never selected. Failed removals retain the local hit.
+mfu_cb_one_hull = {
+	if = {
+		limit = {
+			check_variable = { mfu_cb_try_sink = 1 }
+			check_variable = { mfu_cb_surface > 12 }
+			check_variable = { mfu_sb_count = 1 }
+			check_variable = { mfu_sb_offshore = 0 }
+			OR = { check_variable = { mfu_cb_group = 3 } check_variable = { mfu_cb_group = 4 } }
+		}
+		set_temp_variable = { mfu_cb_before = num_ships }
+		set_temp_variable = { mfu_cb_all_cruisers = num_ships_with_type@light_cruiser }
+		add_to_temp_variable = { mfu_cb_all_cruisers = num_ships_with_type@heavy_cruiser }
+		set_temp_variable = { mfu_cb_all_heavies = num_ships_with_type@battleship }
+		add_to_temp_variable = { mfu_cb_all_heavies = num_ships_with_type@battle_cruiser }
+		if = {
+			limit = {
+				check_variable = { mfu_cb_destroyers > 0 }
+				check_variable = { mfu_cb_destroyers = num_ships_with_type@destroyer }
+			}
+			destroy_ships = { type = ship_hull_light count = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { mfu_cb_cruisers > 0 }
+				check_variable = { mfu_cb_cruisers = mfu_cb_all_cruisers }
+			}
+			destroy_ships = { type = ship_hull_cruiser count = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { mfu_cb_heavies > 0 }
+				check_variable = { mfu_cb_heavies = mfu_cb_all_heavies }
+			}
+			destroy_ships = { type = ship_hull_heavy count = 1 }
+		}
+		if = {
+			limit = { check_variable = { num_ships < mfu_cb_before } }
+			set_temp_variable = { mfu_cb_sunk = 1 }
+			set_temp_variable = { mfu_cb_flat = 0 }
+		}
+	}
+}

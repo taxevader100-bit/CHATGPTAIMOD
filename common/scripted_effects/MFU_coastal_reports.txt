@@ -1,0 +1,161 @@
+# ROOT owns the ships. These readings bracket just one local salvo.
+mfu_cb_snapshot = {
+	set_temp_variable = { mfu_cr_lost = num_ships }
+	set_temp_variable = { mfu_cr_dd = num_ships_with_type@destroyer }
+	set_temp_variable = { mfu_cr_cl = num_ships_with_type@light_cruiser }
+	set_temp_variable = { mfu_cr_ca = num_ships_with_type@heavy_cruiser }
+	set_temp_variable = { mfu_cr_bc = num_ships_with_type@battle_cruiser }
+	set_temp_variable = { mfu_cr_bb = num_ships_with_type@battleship }
+	set_temp_variable = { mfu_cr_sh = 0 } # no super-heavy class in this mod
+	set_temp_variable = { mfu_cr_cv = num_ships_with_type@carrier }
+	set_temp_variable = { mfu_cr_ss = num_ships_with_type@submarine }
+}
+
+mfu_cb_record_losses = {
+	subtract_from_temp_variable = { mfu_cr_lost = num_ships }
+	if = {
+		limit = { check_variable = { mfu_cr_lost > 0 } }
+		set_temp_variable = { mfu_cr_other = mfu_cr_lost }
+		subtract_from_temp_variable = { mfu_cr_dd = num_ships_with_type@destroyer }
+		subtract_from_temp_variable = { mfu_cr_other = mfu_cr_dd }
+		subtract_from_temp_variable = { mfu_cr_cl = num_ships_with_type@light_cruiser }
+		subtract_from_temp_variable = { mfu_cr_other = mfu_cr_cl }
+		subtract_from_temp_variable = { mfu_cr_ca = num_ships_with_type@heavy_cruiser }
+		subtract_from_temp_variable = { mfu_cr_other = mfu_cr_ca }
+		subtract_from_temp_variable = { mfu_cr_bc = num_ships_with_type@battle_cruiser }
+		subtract_from_temp_variable = { mfu_cr_other = mfu_cr_bc }
+		subtract_from_temp_variable = { mfu_cr_bb = num_ships_with_type@battleship }
+		subtract_from_temp_variable = { mfu_cr_other = mfu_cr_bb }
+		subtract_from_temp_variable = { mfu_cr_other = mfu_cr_sh }
+		subtract_from_temp_variable = { mfu_cr_cv = num_ships_with_type@carrier }
+		subtract_from_temp_variable = { mfu_cr_other = mfu_cr_cv }
+		subtract_from_temp_variable = { mfu_cr_ss = num_ships_with_type@submarine }
+		subtract_from_temp_variable = { mfu_cr_other = mfu_cr_ss }
+		set_temp_variable = { mfu_cr_date = global.num_days }
+		set_temp_variable = { mfu_cr_nation = ROOT }
+		set_temp_variable = { mfu_cr_water = mfu_cb_water }
+		set_temp_variable = { mfu_cr_state = mfu_cb_state }
+		clear_temp_array = mfu_cr_readers
+		add_to_temp_array = { mfu_cr_readers = mfu_cr_nation }
+		for_each_loop = {
+			array = mfu_cb_forts value = mfu_cr_fort index = mfu_cr_j
+			set_temp_variable = { mfu_cr_owner = global.province_controllers^mfu_cr_fort }
+			if = {
+				limit = { NOT = { is_in_array = { mfu_cr_readers = mfu_cr_owner } } }
+				add_to_temp_array = { mfu_cr_readers = mfu_cr_owner }
+			}
+		}
+		for_each_scope_loop = {
+			array = mfu_cr_readers
+			if = {
+				limit = { OR = { is_ai = no has_global_flag = mfu_sb_debug } }
+				mfu_cr_add = yes
+			}
+		}
+	}
+}
+
+# Keep the latest 20 salvos with confirmed losses per player. Each
+# firing state has one map pin even if it has several unread reports.
+mfu_cr_add = {
+	if = {
+		limit = { check_variable = { mfu_cr_log_water^num > 19 } }
+		set_temp_variable = { mfu_cr_remove = 0 }
+		mfu_cr_erase = yes
+		if = {
+			limit = { check_variable = { mfu_cr_pick > 0 } }
+			subtract_from_variable = { mfu_cr_pick = 1 }
+		}
+		else = { clr_country_flag = mfu_cr_open }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { mfu_cr_pins = mfu_cr_state } } }
+		add_to_array = { mfu_cr_pins = mfu_cr_state }
+	}
+	add_to_array = { mfu_cr_log_state = mfu_cr_state }
+	add_to_array = { mfu_cr_log_water = mfu_cr_water }
+	add_to_array = { mfu_cr_log_nation = mfu_cr_nation }
+	add_to_array = { mfu_cr_log_date = mfu_cr_date }
+	add_to_array = { mfu_cr_log_lost = mfu_cr_lost }
+	add_to_array = { mfu_cr_log_dd = mfu_cr_dd }
+	add_to_array = { mfu_cr_log_cl = mfu_cr_cl }
+	add_to_array = { mfu_cr_log_ca = mfu_cr_ca }
+	add_to_array = { mfu_cr_log_bc = mfu_cr_bc }
+	add_to_array = { mfu_cr_log_bb = mfu_cr_bb }
+	add_to_array = { mfu_cr_log_sh = mfu_cr_sh }
+	add_to_array = { mfu_cr_log_cv = mfu_cr_cv }
+	add_to_array = { mfu_cr_log_ss = mfu_cr_ss }
+	add_to_array = { mfu_cr_log_other = mfu_cr_other }
+	set_variable = { mfu_cr_count = mfu_cr_log_water^num }
+	if = {
+		limit = { has_global_flag = mfu_sb_debug }
+		log = "MFUCB report [THIS.GetTag] owner=[?mfu_cr_nation.GetTag] state=[?mfu_cr_state.GetName] water=[?mfu_cr_water] lost=[?mfu_cr_lost] DD=[?mfu_cr_dd] BB=[?mfu_cr_bb] other=[?mfu_cr_other] count=[?mfu_cr_count]"
+	}
+}
+
+mfu_cr_erase = {
+	set_temp_variable = { mfu_cr_removed = mfu_cr_log_state^mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_state index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_water index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_nation index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_date index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_lost index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_dd index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_cl index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_ca index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_bc index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_bb index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_sh index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_cv index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_ss index = mfu_cr_remove }
+	remove_from_array = { array = mfu_cr_log_other index = mfu_cr_remove }
+	if = {
+		limit = { NOT = { is_in_array = { mfu_cr_log_state = mfu_cr_removed } } }
+		remove_from_array = { mfu_cr_pins = mfu_cr_removed }
+	}
+	set_variable = { mfu_cr_count = mfu_cr_log_water^num }
+}
+
+mfu_cr_read = {
+	if = {
+		limit = { check_variable = { mfu_cr_count > 0 } }
+		set_variable = { mfu_cr_show_state = mfu_cr_log_state^mfu_cr_pick }
+		set_variable = { mfu_cr_show_water = mfu_cr_log_water^mfu_cr_pick }
+		set_variable = { mfu_cr_show_nation = mfu_cr_log_nation^mfu_cr_pick }
+		set_variable = { mfu_cr_show_date = mfu_cr_log_date^mfu_cr_pick }
+		set_variable = { mfu_cr_show_lost = mfu_cr_log_lost^mfu_cr_pick }
+		set_variable = { mfu_cr_show_dd = mfu_cr_log_dd^mfu_cr_pick }
+		set_variable = { mfu_cr_show_cl = mfu_cr_log_cl^mfu_cr_pick }
+		set_variable = { mfu_cr_show_ca = mfu_cr_log_ca^mfu_cr_pick }
+		set_variable = { mfu_cr_show_bc = mfu_cr_log_bc^mfu_cr_pick }
+		set_variable = { mfu_cr_show_bb = mfu_cr_log_bb^mfu_cr_pick }
+		set_variable = { mfu_cr_show_sh = mfu_cr_log_sh^mfu_cr_pick }
+		set_variable = { mfu_cr_show_cv = mfu_cr_log_cv^mfu_cr_pick }
+		set_variable = { mfu_cr_show_ss = mfu_cr_log_ss^mfu_cr_pick }
+		set_variable = { mfu_cr_show_other = mfu_cr_log_other^mfu_cr_pick }
+		set_variable = { mfu_cr_number = mfu_cr_pick }
+		add_to_variable = { mfu_cr_number = 1 }
+		set_variable = { mfu_cr_age = global.num_days }
+		subtract_from_variable = { mfu_cr_age = mfu_cr_show_date }
+		set_country_flag = mfu_cr_open
+		goto_province = var:mfu_cr_show_water
+		if = {
+			limit = { has_global_flag = mfu_sb_debug }
+			log = "MFUCB opened [THIS.GetTag] water=[?mfu_cr_show_water] lost=[?mfu_cr_show_lost] DD=[?mfu_cr_show_dd] BB=[?mfu_cr_show_bb] index=[?mfu_cr_number]"
+		}
+	}
+}
+
+mfu_cr_latest = {
+	set_variable = { mfu_cr_pick = mfu_cr_count }
+	mfu_cr_previous = yes
+}
+
+mfu_cr_previous = {
+	if = {
+		limit = { check_variable = { mfu_cr_count > 0 } }
+		if = { limit = { check_variable = { mfu_cr_pick < 1 } } set_variable = { mfu_cr_pick = mfu_cr_count } }
+		subtract_from_variable = { mfu_cr_pick = 1 }
+		mfu_cr_read = yes
+	}
+}

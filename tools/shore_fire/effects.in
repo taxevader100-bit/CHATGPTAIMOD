@@ -1,0 +1,688 @@
+# ships_in_area needs an integer literal. For fleets larger than one, build
+# that literal at run time, doubling the step then searching back down.
+# Only called after an occupied enemy beach has been found.
+mfu_sb_count_class = {
+	set_temp_variable = { mfu_sb_n = 0 }
+	if = {
+		limit = { ships_in_area = { area = $R$ type = $CLASS$ size > 0 } }
+		set_temp_variable = { mfu_sb_n = 1 }
+		if = {
+			limit = { ships_in_area = { area = $R$ type = $CLASS$ size > 1 } }
+			set_temp_variable = { mfu_sb_n = 2 }
+			set_temp_variable = { mfu_sb_step = 2 }
+			while_loop_effect = {
+				limit = {
+					check_variable = { mfu_sb_step < 32768 }
+					meta_trigger = {
+						text = { ships_in_area = { area = $R$ type = $CLASS$ size > [N] } }
+						N = "[?mfu_sb_step]"
+					}
+				}
+				multiply_temp_variable = { mfu_sb_step = 2 }
+			}
+			while_loop_effect = {
+				limit = { check_variable = { mfu_sb_step > 1 } }
+				divide_temp_variable = { mfu_sb_step = 2 }
+				set_temp_variable = { mfu_sb_try = mfu_sb_n }
+				add_to_temp_variable = { mfu_sb_try = mfu_sb_step }
+				subtract_from_temp_variable = { mfu_sb_try = 1 }
+				if = {
+					limit = {
+						meta_trigger = {
+							text = { ships_in_area = { area = $R$ type = $CLASS$ size > [N] } }
+							N = "[?mfu_sb_try]"
+						}
+					}
+					add_to_temp_variable = { mfu_sb_n = mfu_sb_step }
+				}
+			}
+		}
+	}
+}
+
+# Keep small contributions in units of 1/100000 until the final division.
+# When any occupied water lacks a target, ship counts cannot be assigned
+# to the firing waters. Visit classes strongest first and overwrite with
+# ONE ship of the weakest present class. Each firing water has at least
+# that much firepower. Carriers and subs are excluded before this step.
+mfu_sb_add_guns = {
+	if = {
+		limit = { check_variable = { mfu_sb_limited > 0 } check_variable = { mfu_sb_n > 0 } }
+		set_temp_variable = { mfu_sb_pool_str = 0 }
+		set_temp_variable = { mfu_sb_pool_org = 0 }
+		set_temp_variable = { mfu_sb_model = $MODEL$ }
+		set_temp_variable = { mfu_sb_n = 1 }
+	}
+	set_temp_variable = { mfu_sb_part = mfu_sb_n }
+	multiply_temp_variable = { mfu_sb_part = $STR$ }
+	add_to_temp_variable = { mfu_sb_pool_str = mfu_sb_part }
+	set_temp_variable = { mfu_sb_part = mfu_sb_n }
+	multiply_temp_variable = { mfu_sb_part = $ORG$ }
+	add_to_temp_variable = { mfu_sb_pool_org = mfu_sb_part }
+}
+
+mfu_sb_budget = {
+	set_temp_variable = { mfu_sb_pool_str = 0 }
+	set_temp_variable = { mfu_sb_pool_org = 0 }
+	mfu_sb_count_class = { R = $R$ CLASS = anti_tank }
+	mfu_sb_add_guns = { STR = 300 ORG = 10000 MODEL = 2 }
+	mfu_sb_count_class = { R = $R$ CLASS = artillery }
+	mfu_sb_add_guns = { STR = 100 ORG = 5000 MODEL = 1 }
+	mfu_sb_count_class = { R = $R$ CLASS = anti_air }
+	mfu_sb_add_guns = { STR = 50 ORG = 2000 MODEL = 3 }
+	mfu_sb_count_class = { R = $R$ CLASS = mechanized }
+	set_temp_variable = { mfu_sb_cruisers = mfu_sb_n }
+	mfu_sb_add_guns = { STR = 5 ORG = 200 MODEL = 4 }
+	mfu_sb_count_class = { R = $R$ CLASS = screen_ship }
+	subtract_from_temp_variable = { mfu_sb_n = mfu_sb_cruisers }
+	mfu_sb_add_guns = { STR = 1 ORG = 50 MODEL = 5 }
+	if = {
+		limit = { check_variable = { mfu_sb_limited = 0 } }
+		divide_temp_variable = { mfu_sb_pool_str = mfu_sb_count }
+		divide_temp_variable = { mfu_sb_pool_org = mfu_sb_count }
+	}
+	# One firing water can bring about six BBs and their escorts to
+	# bear on buildings. Cap before splitting to protect crowded beaches.
+	set_temp_variable = { mfu_sb_pool_site = mfu_sb_pool_str }
+	clamp_temp_variable = { var = mfu_sb_pool_site min = 0 max = 720 }
+}
+
+# A province pulse identifies only the divisions on the selected beach.
+# Reverse it immediately, allowing for fixed-point rounding. Do not spend
+# the probe as damage. No hours, battles or movement occur between passes.
+mfu_sb_mark = {
+	clear_temp_array = mfu_sb_original_$P$
+	set_temp_variable = { mfu_sb_idx = 0 }
+	set_temp_variable = { mfu_sb_found = 0 }
+	damage_units = {
+		province = $P$ army = yes navy = no str_damage = 0 org_damage = 0.0002 ratio = yes
+		limit = { has_war_with = ROOT }
+	}
+	$S$ = {
+		every_state_division = {
+			limit = { OWNER = { has_war_with = ROOT } }
+			set_temp_variable = { mfu_sb_saved = mfu_sb_before^mfu_sb_idx }
+			set_temp_variable = { mfu_sb_cut = mfu_sb_saved }
+			subtract_from_temp_variable = { mfu_sb_cut = 0.00002 }
+			if = {
+				limit = {
+					check_variable = { mfu_sb_cut > 0 }
+					unit_organization < var:mfu_sb_cut
+					NOT = { is_in_array = { mfu_sb_claimed = mfu_sb_idx } }
+				}
+				add_to_temp_array = { mfu_sb_claimed = mfu_sb_idx }
+				add_to_temp_array = { mfu_sb_original_$P$ = mfu_sb_saved }
+				add_to_temp_variable = { mfu_sb_found = 1 }
+			}
+			else = { add_to_temp_array = { mfu_sb_original_$P$ = 0 } }
+			add_to_temp_variable = { mfu_sb_idx = 1 }
+		}
+	}
+	damage_units = {
+		province = $P$ army = yes navy = no str_damage = 0 org_damage = -0.00024 ratio = yes
+		limit = { has_war_with = ROOT }
+	}
+	# At zero org the pulse cannot identify a unit. Retain at most the
+	# prior consecutive day's count, bounded by possible exhausted units.
+	set_temp_variable = { mfu_sb_load_$P$ = mfu_sb_found }
+	if = {
+		limit = {
+			check_variable = { mfu_sb_zeros > 0 }
+			check_variable = { global.mfu_sb_day_$P$ = global.num_days }
+			check_variable = { global.mfu_sb_last_$P$ > mfu_sb_found }
+		}
+		set_temp_variable = { mfu_sb_missing = global.mfu_sb_last_$P$ }
+		subtract_from_temp_variable = { mfu_sb_missing = mfu_sb_found }
+		clamp_temp_variable = { var = mfu_sb_missing min = 0 max = mfu_sb_zeros }
+		add_to_temp_variable = { mfu_sb_load_$P$ = mfu_sb_missing }
+		subtract_from_temp_variable = { mfu_sb_zeros = mfu_sb_missing }
+	}
+	if = {
+		limit = { check_variable = { mfu_sb_load_$P$ < mfu_sb_enemies } }
+		set_temp_variable = { mfu_sb_load_$P$ = mfu_sb_enemies }
+	}
+}
+
+mfu_sb_assign_org = {
+	set_temp_variable = { mfu_sb_idx = 0 }
+	every_state_division = {
+		limit = { OWNER = { has_war_with = ROOT } }
+		set_temp_variable = { mfu_sb_saved = mfu_sb_original_$P$^mfu_sb_idx }
+		if = {
+			limit = { check_variable = { mfu_sb_saved > 0 } }
+			mfu_sb_limit_org = yes
+		}
+		add_to_temp_variable = { mfu_sb_idx = 1 }
+	}
+}
+
+# Input for generate.py. HOI4 requires the area and province IDs as literals.
+mfu_sb_select_model = {
+	set_temp_variable = { mfu_sb_model = 5 }
+	if = {
+		limit = { ships_in_area = { area = $R$ type = anti_tank size > 0 } }
+		set_temp_variable = { mfu_sb_model = 2 }
+	}
+	else_if = {
+		limit = { ships_in_area = { area = $R$ type = artillery size > 0 } }
+		set_temp_variable = { mfu_sb_model = 1 }
+	}
+	else_if = {
+		limit = { ships_in_area = { area = $R$ type = anti_air size > 0 } }
+		set_temp_variable = { mfu_sb_model = 3 }
+	}
+	else_if = {
+		limit = { ships_in_area = { area = $R$ type = capital_ship size > 0 } }
+		set_temp_variable = { mfu_sb_model = 1 }
+	}
+	else_if = {
+		limit = { ships_in_area = { area = $R$ type = mechanized size > 0 } }
+		set_temp_variable = { mfu_sb_model = 4 }
+	}
+}
+
+# First identify hostile beaches without touching organisation. Decide
+# whether the region has a usable budget before measuring any divisions.
+mfu_sb_probe = {
+	set_temp_variable = { mfu_sb_seen_$P$ = 0 }
+	set_temp_variable = { mfu_sb_site_$P$ = 0 }
+	set_temp_variable = { mfu_sb_road_only_$P$ = 0 }
+	set_temp_variable = { mfu_cb_level_$P$ = 0 }
+	# Read operational levels before exchanging fire. Batteries still
+	# defend against another country after the beach spent its daily cap.
+	if = {
+		limit = {
+			check_variable = { mfu_cb_covered_$R$_$P$ > 0 }
+			var:global.province_controllers^$P$ = { has_war_with = ROOT }
+		}
+		$S$ = {
+			if = {
+				limit = { any_province_building_level = { province = { id = $P$ } building = coastal_bunker level > 0 } }
+				if = {
+					limit = { NOT = { check_variable = { mfu_cb_fresh_$S$ > 0 } } }
+					force_update_dynamic_modifier = yes
+					set_temp_variable = { mfu_cb_fresh_$S$ = 1 }
+				}
+				set_temp_variable = { mfu_cb_level_$P$ = modifier@mfu_cb_working_$FORT$ }
+			}
+		}
+	}
+	if = {
+		limit = {
+			mfu_sb_in_range = { R = $R$ P = $P$ }
+			NOT = { check_variable = { global.mfu_sb_day_$P$ = mfu_sb_day } }
+		}
+		if = {
+			limit = { check_variable = { mfu_sb_cached_$P$ > 0 } }
+			set_temp_variable = { mfu_sb_seen_$P$ = 1 }
+		}
+		else = {
+			damage_units = {
+				province = $P$ army = yes navy = no str_damage = 0 org_damage = 0 ratio = yes
+				limit = {
+					has_war_with = ROOT
+					add_to_temp_variable = { mfu_sb_seen_$P$ = 1 }
+					check_variable = { mfu_sb_seen_$P$ < 0 }
+				}
+			}
+		}
+		set_temp_variable = { mfu_sb_troops_$P$ = mfu_sb_seen_$P$ }
+		if = {
+			limit = { check_variable = { mfu_cb_level_$P$ > 0 } }
+			set_temp_variable = { mfu_sb_site_$P$ = 1 }
+		}
+		else_if = {
+			limit = {
+				var:global.province_controllers^$P$ = { has_war_with = ROOT }
+				$S$ = { any_province_building_level = { province = { id = $P$ } building = naval_base level > 0 } }
+			}
+			set_temp_variable = { mfu_sb_site_$P$ = 2 }
+		}
+		# A silenced battery with no port can still be shelled for
+		# infrastructure. Never turn every empty coast into a target.
+		else_if = {
+			limit = {
+				var:global.province_controllers^$P$ = { has_war_with = ROOT }
+				$S$ = {
+					CONTROLLER = { has_war_with = ROOT }
+					any_province_building_level = { province = { id = $P$ } building = coastal_bunker level > 0 }
+					check_variable = { non_damaged_building_level@infrastructure > 0 }
+				}
+			}
+			set_temp_variable = { mfu_sb_site_$P$ = 2 }
+			set_temp_variable = { mfu_sb_road_only_$P$ = 1 }
+		}
+		if = {
+			limit = { check_variable = { mfu_sb_site_$P$ > 0 } }
+			set_temp_variable = { mfu_sb_seen_$P$ = 1 }
+		}
+		if = {
+			limit = { check_variable = { mfu_sb_seen_$P$ > 0 } }
+			set_temp_variable = { mfu_sb_any = 1 }
+		}
+	}
+}
+
+# Only read divisions after accepting the budget. Reuse the first
+# region's measurement, original fractions and source list on a boundary.
+mfu_sb_measure = {
+	set_temp_variable = { mfu_sb_load_$P$ = 0 }
+	set_temp_variable = { mfu_sb_weight_$P$ = 0 }
+	set_temp_variable = { mfu_sb_work_$P$ = 0 }
+	if = {
+		limit = { check_variable = { mfu_sb_seen_$P$ > 0 } }
+		if = {
+			limit = { NOT = { check_variable = { mfu_sb_lead_$P$ > 0 } } }
+			clear_temp_array = mfu_sb_sources_$P$
+		}
+		if = {
+			limit = { check_variable = { mfu_sb_cached_$P$ > 0 } }
+			set_temp_variable = { mfu_sb_load_$P$ = mfu_sb_cached_$P$ }
+		}
+		else_if = {
+			limit = { check_variable = { mfu_sb_troops_$P$ > 0 } }
+			set_temp_variable = { mfu_sb_enemies = mfu_sb_troops_$P$ }
+			if = {
+				limit = { NOT = { check_variable = { mfu_sb_last_state = $S$ } } }
+				set_temp_variable = { mfu_sb_last_state = $S$ }
+				$S$ = { mfu_sb_snapshot = yes }
+			}
+			mfu_sb_mark = { P = $P$ S = $S$ }
+		}
+	}
+}
+
+# Sum each region's own divided share in fixed-point units. Exactly one
+# region resolves the beach. Other participants still show their ships.
+mfu_sb_collect = {
+	if = {
+		limit = {
+			check_variable = { mfu_sb_pool_str > 0 }
+			OR = { check_variable = { mfu_sb_weight_$P$ > 0 } check_variable = { mfu_sb_work_$P$ > 0 } }
+		}
+		if = {
+			limit = { NOT = { check_variable = { mfu_sb_lead_$P$ > 0 } } }
+			set_temp_variable = { mfu_sb_lead_$P$ = $R$ }
+			set_temp_variable = { mfu_sb_cached_$P$ = mfu_sb_load_$P$ }
+			set_temp_variable = { mfu_sb_sum_org_$P$ = 0 }
+			set_temp_variable = { mfu_sb_sum_str_$P$ = 0 }
+			set_temp_variable = { mfu_sb_sum_site_$P$ = 0 }
+			set_temp_variable = { mfu_sb_guns_$P$ = 0 }
+		}
+		set_temp_variable = { mfu_sb_part = mfu_sb_pool_org }
+		multiply_temp_variable = { mfu_sb_part = mfu_sb_weight_$P$ }
+		add_to_temp_variable = { mfu_sb_sum_org_$P$ = mfu_sb_part }
+		set_temp_variable = { mfu_sb_part = mfu_sb_pool_str }
+		multiply_temp_variable = { mfu_sb_part = mfu_sb_weight_$P$ }
+		add_to_temp_variable = { mfu_sb_sum_str_$P$ = mfu_sb_part }
+		set_temp_variable = { mfu_sb_part = mfu_sb_pool_site }
+		multiply_temp_variable = { mfu_sb_part = mfu_sb_work_$P$ }
+		add_to_temp_variable = { mfu_sb_sum_site_$P$ = mfu_sb_part }
+		if = {
+			limit = { check_variable = { mfu_sb_work_$P$ > 0 } }
+			set_temp_variable = { mfu_sb_object_$P$ = mfu_sb_site_$P$ }
+		}
+		if = {
+			limit = { check_variable = { mfu_sb_model < 4 } }
+			set_temp_variable = { mfu_sb_guns_$P$ = 1 }
+		}
+		set_temp_variable = { mfu_sb_link_$R$_$P$ = 1 }
+	}
+}
+
+# Apply org to every marked unit before any strength hit can remove a
+# division and change the order of the state iterator.
+mfu_sb_assign = {
+	if = {
+		limit = { check_variable = { mfu_sb_lead_$P$ = $R$ } }
+		set_temp_variable = { mfu_sb_org = mfu_sb_sum_org_$P$ }
+		divide_temp_variable = { mfu_sb_org = 100000 }
+		set_temp_variable = { mfu_sb_org_$P$ = mfu_sb_org }
+		if = {
+			limit = { check_variable = { mfu_sb_cached_$P$ > 0 } }
+			$S$ = { mfu_sb_assign_org = { P = $P$ } }
+		}
+	}
+}
+
+# State scope. One point of structural damage knocks a level offline.
+# Accumulate first because HOI4 rounds even a tiny hit up to one disabled
+# level. A gap, different target or change of controller breaks ranging.
+mfu_sb_shell_site = {
+	set_temp_variable = { mfu_sb_shells = mfu_sb_sum_site_$P$ }
+	if = {
+		limit = { check_variable = { mfu_sb_object_$P$ = 1 } }
+		divide_temp_variable = { mfu_sb_shells = 1800 }
+		clamp_temp_variable = { var = mfu_sb_shells min = 0 max = 0.20 }
+	}
+	else = {
+		# Five BBs firing on one exposed port reach the four-day cap.
+		divide_temp_variable = { mfu_sb_shells = 2000 }
+		clamp_temp_variable = { var = mfu_sb_shells min = 0 max = 0.25 }
+	}
+	if = {
+		limit = { NOT = { AND = {
+			check_variable = { mfu_sb_site_day_$P$ = global.num_days }
+			check_variable = { mfu_sb_site_type_$P$ = mfu_sb_object_$P$ }
+			check_variable = { mfu_sb_site_owner_$P$ = global.province_controllers^$P$ }
+		} } }
+		set_variable = { mfu_sb_progress_$P$ = 0 }
+	}
+	set_variable = { mfu_sb_site_day_$P$ = mfu_sb_day }
+	set_variable = { mfu_sb_site_owner_$P$ = global.province_controllers^$P$ }
+	set_variable = { mfu_sb_site_type_$P$ = mfu_sb_object_$P$ }
+	add_to_variable = { mfu_sb_progress_$P$ = mfu_sb_shells }
+	set_temp_variable = { mfu_sb_disabled = 0 }
+	if = {
+		limit = { check_variable = { mfu_sb_progress_$P$ > 0.99999 } }
+		subtract_from_variable = { mfu_sb_progress_$P$ = 1 }
+		if = {
+			limit = { check_variable = { mfu_sb_object_$P$ = 1 } }
+			damage_building = { type = mfu_coast_$FORT$ province = $P$ damage = 1 }
+			if = {
+				limit = { CONTROLLER = { is_ai = no } }
+				force_update_dynamic_modifier = yes
+				mfu_cb_status_$S$ = yes
+			}
+		}
+		else = { damage_building = { type = naval_base province = $P$ damage = 1 repair_speed_modifier = -3 } }
+		set_temp_variable = { mfu_sb_disabled = 1 }
+	}
+	if = {
+		limit = { check_variable = { mfu_sb_object_$P$ = 2 } }
+		set_temp_variable = { mfu_sb_dock = $P$ }
+		mfu_sb_track_port = yes
+	}
+	# Keep the battery disabled while the same beach is being shelled,
+	# including when the ships have switched to its newly exposed port.
+	if = {
+		limit = { any_province_building_level = { province = { id = $P$ } building = coastal_bunker level > 0 } }
+		add_dynamic_modifier = { modifier = mfu_sb_fort_fire_$FORT$ days = 2 }
+	}
+}
+
+mfu_sb_hit = {
+	if = {
+		limit = { check_variable = { mfu_sb_lead_$P$ = $R$ } }
+		set_temp_variable = { mfu_sb_org = mfu_sb_org_$P$ }
+		set_temp_variable = { mfu_sb_strength = mfu_sb_sum_str_$P$ }
+		# A DD split over two divisions is smaller than one fixed-point
+		# step. Carry the remainder only on consecutive days of fire.
+		if = {
+			limit = { check_variable = { global.mfu_sb_day_$P$ = global.num_days } }
+			add_to_temp_variable = { mfu_sb_strength = global.mfu_sb_dust_$P$ }
+		}
+		mfu_sb_limit_strength = yes
+		set_temp_variable = { mfu_sb_owners = 0 }
+		set_temp_variable = { mfu_sb_enemies = 0 }
+		clear_temp_array = mfu_sb_struck
+		if = {
+			limit = { check_variable = { mfu_sb_cached_$P$ > 0 } }
+			damage_units = {
+				province = $P$ army = yes navy = no ratio = yes
+				str_damage = var:mfu_sb_strength org_damage = 0
+				limit = {
+					add_to_temp_variable = { mfu_sb_owners = 1 }
+					has_war_with = ROOT
+					add_to_temp_variable = { mfu_sb_enemies = 1 }
+					add_to_temp_array = { array = mfu_sb_struck }
+				}
+			}
+		}
+		if = {
+			limit = { check_variable = { mfu_sb_sum_site_$P$ > 0 } }
+			$S$ = {
+				if = {
+					limit = { check_variable = { mfu_sb_road_only_$P$ = 1 } }
+					add_dynamic_modifier = { modifier = mfu_sb_fort_fire_$FORT$ days = 2 }
+				}
+				else = { mfu_sb_shell_site = { P = $P$ S = $S$ } }
+			}
+		}
+		if = {
+			limit = { OR = { check_variable = { mfu_sb_enemies > 0 } check_variable = { mfu_sb_sum_site_$P$ > 0 } } }
+			set_variable = { global.mfu_sb_day_$P$ = mfu_sb_day }
+			set_variable = { global.mfu_sb_last_$P$ = mfu_sb_cached_$P$ }
+			set_variable = { global.mfu_sb_dust_$P$ = mfu_sb_unspent }
+			set_country_flag = mfu_sb_hit_$R$_$P$
+			set_country_flag = mfu_sb_fx_$R$_$P$
+			set_temp_variable = { mfu_sb_impact = $P$ }
+			$S$ = {
+				set_temp_variable = { mfu_sb_impact_state = THIS }
+				if = {
+					limit = {
+						CONTROLLER = { has_war_with = ROOT }
+						var:global.province_controllers^$P$ = { has_war_with = ROOT }
+					}
+					# Reconstruct only the part of the shared salvo that landed here.
+					set_temp_variable = { mfu_sb_aa_fire = mfu_sb_sum_str_$P$ }
+					multiply_temp_variable = { mfu_sb_aa_fire = mfu_sb_cached_$P$ }
+					add_to_temp_variable = { mfu_sb_aa_fire = mfu_sb_sum_site_$P$ }
+					if = {
+						limit = {
+							check_variable = { mfu_cb_level_$P$ = 0 }
+							check_variable = { building_level@infrastructure > 0 }
+						}
+						set_temp_variable = { mfu_sb_road_fire = mfu_sb_aa_fire }
+						mfu_sb_infrastructure = yes
+					}
+					if = {
+						limit = { check_variable = { building_level@anti_air_building > 0 } }
+						mfu_sb_air_defence = yes
+					}
+				}
+			}
+			add_to_temp_array = { mfu_sb_struck = global.province_controllers^$P$ }
+			for_each_loop = {
+				array = mfu_sb_sources_$P$
+				value = mfu_sb_source
+				index = mfu_sb_source_i
+				mfu_sb_report_hit = yes
+			}
+			create_entity = { entity = "mfu_shell_impact" id = $ID$ province = $P$ scale = 1.35 z = 0.8 min_zoom = 240 }
+			if = {
+				limit = { check_variable = { mfu_sb_enemies > 0 } check_variable = { mfu_sb_guns_$P$ > 0 } check_variable = { mfu_sb_owners = mfu_sb_enemies } }
+				$S$ = { add_province_modifier = { province = $P$ static_modifiers = { mfu_sb_suppression } days = 2 } }
+				set_country_flag = mfu_sb_pause_$P$
+			}
+			if = {
+				limit = { check_variable = { mfu_sb_target = 0 } }
+				set_temp_variable = { mfu_sb_target = $P$ }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { mfu_sb_link_$R$_$P$ > 0 }
+			check_variable = { global.mfu_sb_day_$P$ = mfu_sb_day }
+		}
+		set_country_flag = mfu_sb_hit_$R$_$P$
+		set_country_flag = mfu_sb_fx_$R$_$P$
+		set_temp_variable = { mfu_sb_target = $P$ }
+	}
+}
+
+mfu_sb_resume = {
+	if = {
+		limit = { has_country_flag = mfu_sb_pause_$P$ }
+		$S$ = { remove_province_modifier = { province = $P$ static_modifiers = { mfu_sb_suppression } } }
+		clr_country_flag = mfu_sb_pause_$P$
+	}
+}
+
+mfu_sb_clear_beach = {
+	clr_country_flag = mfu_sb_hit_$R$_$P$
+	if = {
+		limit = { has_country_flag = mfu_sb_fx_$R$_$P$ }
+		if = {
+			limit = { $LAST$ }
+			destroy_entity = $ID$
+			mfu_sb_resume = { P = $P$ S = $S$ }
+		}
+		clr_country_flag = mfu_sb_fx_$R$_$P$
+	}
+}
+
+# Province modifiers affect every division on the tile, so lift suppression
+# if any non-enemy arrives. A later daily strike can apply it again.
+mfu_sb_check_beach = {
+	set_temp_variable = { mfu_sb_owners = 0 }
+	set_temp_variable = { mfu_sb_enemies = 0 }
+	set_temp_variable = { mfu_sb_keep_site = 0 }
+	if = {
+		limit = { OR = {
+			AND = { has_country_flag = mfu_sb_fx_$R$_$P$ mfu_sb_in_range = { R = $R$ P = $P$ } }
+			AND = { NOT = { has_country_flag = mfu_sb_fx_$R$_$P$ } check_variable = { mfu_sb_adj_$R$_$P$ > 0 } }
+		} }
+		if = {
+			limit = {
+				var:global.province_controllers^$P$ = { has_war_with = ROOT }
+				$S$ = { OR = {
+					any_province_building_level = { province = { id = $P$ } building = naval_base level > 0 }
+					check_variable = { modifier@mfu_cb_working_$FORT$ > 0 }
+				} }
+			}
+			set_temp_variable = { mfu_sb_keep_site = 1 }
+		}
+		damage_units = {
+			province = $P$ army = yes navy = no ratio = yes str_damage = 0 org_damage = 0
+			limit = {
+				add_to_temp_variable = { mfu_sb_owners = 1 }
+				has_war_with = ROOT
+				add_to_temp_variable = { mfu_sb_enemies = 1 }
+				check_variable = { mfu_sb_enemies < 0 }
+			}
+		}
+	}
+	if = {
+		limit = { OR = { check_variable = { mfu_sb_enemies > 0 } check_variable = { mfu_sb_keep_site > 0 } } }
+		if = {
+			limit = { OR = { check_variable = { mfu_sb_enemies = 0 } NOT = { check_variable = { mfu_sb_owners = mfu_sb_enemies } } } }
+			mfu_sb_resume = { P = $P$ S = $S$ }
+		}
+		if = {
+			limit = { check_variable = { mfu_sb_target = 0 } }
+			set_temp_variable = { mfu_sb_target = $P$ }
+		}
+	}
+	else = { mfu_sb_clear_beach = { R = $R$ P = $P$ S = $S$ ID = $ID$ } }
+}
+
+# A new neighbouring fleet can change the best aim point before tomorrow's
+# strike. Turning the existing model neither spawns a second hull nor hits again.
+mfu_sb_move = {
+	set_entity_movement = {
+		id = $SHIP$
+		start = { province = $W$ x = $X$ y = $Y$ z = 0.24 }
+		target = { province = var:mfu_sb_aim }
+		ratio = 0 rotation = 0
+	}
+	set_entity_animation = { id = $SHIP$ animation = "defend" }
+}
+
+mfu_sb_point = {
+	mfu_sb_move = { W = $W$ SHIP = $SHIP$ SLOT = 0 }
+	mfu_sb_move = { W = $W$ SHIP = $WING$ SLOT = 1 }
+	set_variable = { mfu_sb_aim_$W$ = mfu_sb_aim }
+}
+
+# Use the existing combat states, keeping the ships independent of damage.
+mfu_sb_spawn = {
+	if = {
+		limit = { check_variable = { mfu_sb_model = 2 } }
+		create_entity = { entity = "mfu_salvo_super_heavy_battleship_entity" id = $SHIP$ province = $W$ x = $X$ y = $Y$ z = 0.24 scale = $SH$ min_zoom = 240 }
+	}
+	else_if = {
+		limit = { check_variable = { mfu_sb_model = 3 } }
+		create_entity = { entity = "mfu_salvo_heavy_cruiser_entity" id = $SHIP$ province = $W$ x = $X$ y = $Y$ z = 0.24 scale = $CA$ min_zoom = 240 }
+	}
+	else_if = {
+		limit = { check_variable = { mfu_sb_model = 4 } }
+		create_entity = { entity = "mfu_salvo_light_cruiser_entity" id = $SHIP$ province = $W$ x = $X$ y = $Y$ z = 0.24 scale = $CL$ min_zoom = 240 }
+	}
+	else_if = {
+		limit = { check_variable = { mfu_sb_model = 5 } }
+		create_entity = { entity = "mfu_salvo_destroyer_entity" id = $SHIP$ province = $W$ x = $X$ y = $Y$ z = 0.24 scale = $DD$ min_zoom = 240 }
+	}
+	else = {
+		create_entity = { entity = "mfu_salvo_battleship_entity" id = $SHIP$ province = $W$ x = $X$ y = $Y$ z = 0.24 scale = $BB$ min_zoom = 240 }
+	}
+}
+
+# Show one representative pair per firing sea province. Never replace
+# a hull where two countries share a position.
+mfu_sb_show = {
+	if = {
+		limit = { check_variable = { mfu_sb_aim > 0 } }
+		create_entity = { entity = "mfu_marker_dim_$RADIUS$" id = $MARK$ province = $W$ x = $MX$ y = $MY$ z = $HEIGHT$ min_zoom = 240 }
+		mfu_sb_spawn = { W = $W$ SHIP = $SHIP$ SLOT = 0 }
+		mfu_sb_spawn = { W = $W$ SHIP = $WING$ SLOT = 1 }
+		mfu_sb_point = { W = $W$ SHIP = $SHIP$ }
+		set_variable = { mfu_sb_kind_$W$ = mfu_sb_model }
+		set_country_flag = mfu_sb_ship_$W$
+	}
+}
+
+mfu_sb_hide = {
+	destroy_entity = $SHIP$
+	$REMOVEWING$
+	destroy_entity = $MARK$
+	clr_country_flag = mfu_sb_ship_$W$
+	clear_variable = mfu_sb_aim_$W$
+	clear_variable = mfu_sb_layout_$W$
+	clear_variable = mfu_sb_kind_$W$
+}
+
+# ROOT is the firing country. Match the same two countries on the same
+# water in consecutive observations. Losses can arrive in different hours
+# of one strike interval. Each pair starts fresh after separation or a strike.
+# The counters are national, so losses elsewhere can still be misattributed.
+mfu_sb_assess_contact = {
+	set_temp_variable = { mfu_sb_hostile_$W$ = 0 }
+	if = {
+		limit = { check_variable = { mfu_sb_here_$W$ > 0 } check_variable = { mfu_sb_foes^num > 0 } }
+		mfu_sb_sample_navy = yes
+		set_temp_variable = { mfu_sb_own_losses = mfu_sb_losses }
+		set_temp_variable = { mfu_sb_previous_visit = mfu_sb_visit_$W$ }
+		if = {
+			limit = { check_variable = { mfu_sb_until_$W$ < global.num_days } }
+			set_temp_variable = { mfu_sb_previous_visit = 0 }
+		}
+		add_to_variable = { mfu_sb_visit_serial = 1 }
+		set_temp_variable = { mfu_sb_visit = mfu_sb_visit_serial }
+		set_variable = { mfu_sb_visit_$W$ = mfu_sb_visit }
+		set_variable = { mfu_sb_until_$W$ = global.num_days }
+		add_to_variable = { mfu_sb_until_$W$ = 1 }
+		for_each_scope_loop = {
+			array = mfu_sb_foes
+			mfu_sb_sample_navy = yes
+			# The new visit key also discards old saves' combined loss totals.
+			set_temp_variable = { mfu_sb_refresh_pair = mfu_sb_daily_check }
+			if = {
+				limit = {
+					check_variable = { mfu_sb_previous_visit > 0 }
+					check_variable = { mfu_sb_pair_visit_$W$_@ROOT = mfu_sb_previous_visit }
+				}
+				if = {
+					limit = {
+						check_variable = { mfu_sb_own_losses > mfu_sb_own_base_$W$_@ROOT }
+						check_variable = { mfu_sb_losses > mfu_sb_foe_base_$W$_@ROOT }
+					}
+					set_temp_variable = { mfu_sb_hostile_$W$ = 1 }
+				}
+			}
+			else = { set_temp_variable = { mfu_sb_refresh_pair = 1 } }
+			if = {
+				limit = { check_variable = { mfu_sb_refresh_pair = 1 } }
+				set_variable = { mfu_sb_own_base_$W$_@ROOT = mfu_sb_own_losses }
+				set_variable = { mfu_sb_foe_base_$W$_@ROOT = mfu_sb_losses }
+			}
+			set_variable = { mfu_sb_pair_visit_$W$_@ROOT = mfu_sb_visit }
+		}
+	}
+	else_if = {
+		limit = { has_variable = mfu_sb_visit_$W$ }
+		clear_variable = mfu_sb_visit_$W$
+		clear_variable = mfu_sb_until_$W$
+	}
+}

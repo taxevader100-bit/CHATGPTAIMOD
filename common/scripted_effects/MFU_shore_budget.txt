@@ -1,0 +1,83 @@
+# The only division-level org read is a comparison. Fast paths cover full
+# defenders and exhausted units, including reserves elsewhere in the state.
+mfu_sb_read_org = {
+	if = {
+		limit = { unit_organization > 0.99999 }
+		set_temp_variable = { mfu_sb_hi = 1 }
+	}
+	else_if = {
+		limit = { NOT = { unit_organization > 0 } }
+		set_temp_variable = { mfu_sb_hi = 0 }
+	}
+	else = {
+		set_temp_variable = { mfu_sb_lo = 0 }
+		set_temp_variable = { mfu_sb_hi = 1 }
+		for_loop_effect = {
+			start = 0 end = 17 value = mfu_sb_bit
+			set_temp_variable = { mfu_sb_mid = mfu_sb_lo }
+			add_to_temp_variable = { mfu_sb_mid = mfu_sb_hi }
+			divide_temp_variable = { mfu_sb_mid = 2 }
+			if = {
+				limit = { unit_organization > var:mfu_sb_mid }
+				set_temp_variable = { mfu_sb_lo = mfu_sb_mid }
+			}
+			else = { set_temp_variable = { mfu_sb_hi = mfu_sb_mid } }
+		}
+	}
+}
+
+# State scope. Beaches are processed in state order. The index is used
+# only during this synchronous strike, before any strength loss or movement.
+mfu_sb_snapshot = {
+	clear_temp_array = mfu_sb_before
+	clear_temp_array = mfu_sb_claimed
+	set_temp_variable = { mfu_sb_zeros = 0 }
+	every_state_division = {
+		limit = { OWNER = { has_war_with = ROOT } }
+		mfu_sb_read_org = yes
+		add_to_temp_array = { mfu_sb_before = mfu_sb_hi }
+		if = {
+			limit = { check_variable = { mfu_sb_hi = 0 } }
+			add_to_temp_variable = { mfu_sb_zeros = 1 }
+		}
+	}
+}
+
+# Work from each division's pre-probe fraction. A small margin keeps
+# conversion back to absolute org above the 30% boundary after truncation.
+mfu_sb_limit_org = {
+	set_temp_variable = { mfu_sb_goal = mfu_sb_saved }
+	if = {
+		limit = { check_variable = { mfu_sb_saved > 0.3001 } }
+		subtract_from_temp_variable = { mfu_sb_goal = mfu_sb_org }
+		clamp_temp_variable = { var = mfu_sb_goal min = 0.3001 max = 1 }
+		# No strength changes or game ticks since the first read. The
+		# compensated pulse leaves 0.00004, subject to engine rounding.
+		# Avoid repeating the 17 comparisons for every targeted division.
+		set_temp_variable = { mfu_sb_hi = mfu_sb_saved }
+		add_to_temp_variable = { mfu_sb_hi = 0.00004 }
+	}
+	else = {
+		# Keep the existing fraction for a unit already weakened by combat.
+		# Measure the actual refund here to avoid accumulating rounding loss.
+		mfu_sb_read_org = yes
+		add_to_temp_variable = { mfu_sb_goal = 0.00003 }
+	}
+	if = {
+		limit = { check_variable = { mfu_sb_hi > mfu_sb_goal } }
+		divide_temp_variable = { mfu_sb_goal = mfu_sb_hi }
+		set_unit_organization = var:mfu_sb_goal
+	}
+}
+
+# One per-division share, after all sea regions and prior rounding dust.
+# 100000 units = 100% strength. Discard excess before taking the remainder
+# so a big fleet cannot bank extra daily hits after the ships move away.
+mfu_sb_limit_strength = {
+	clamp_temp_variable = { var = mfu_sb_strength min = 0 max = 2000 }
+	set_temp_variable = { mfu_sb_unspent = mfu_sb_strength }
+	divide_temp_variable = { mfu_sb_strength = 100000 }
+	set_temp_variable = { mfu_sb_spent = mfu_sb_strength }
+	multiply_temp_variable = { mfu_sb_spent = 100000 }
+	subtract_from_temp_variable = { mfu_sb_unspent = mfu_sb_spent }
+}

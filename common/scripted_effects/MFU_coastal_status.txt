@@ -1,0 +1,17 @@
+# This is a per-state readout. Selecting a beach only changes the
+# cursor for that state, never the number of working levels.
+mfu_cb_display = {
+	set_variable = { mfu_cb_total_sites = mfu_cb_beaches^num }
+	if = {
+		limit = { check_variable = { mfu_cb_total_sites > 0 } }
+		if = {
+			limit = { NOT = { check_variable = { mfu_cb_view < mfu_cb_total_sites } } }
+			set_variable = { mfu_cb_view = 0 }
+		}
+		set_variable = { mfu_cb_beach = mfu_cb_beaches^mfu_cb_view }
+		set_variable = { mfu_cb_available = mfu_cb_online^mfu_cb_view }
+		set_variable = { mfu_cb_capacity = mfu_cb_design^mfu_cb_view }
+		set_variable = { mfu_cb_idx = mfu_cb_view }
+		add_to_variable = { mfu_cb_idx = 1 }
+	}
+}

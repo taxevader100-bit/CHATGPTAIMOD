@@ -1,0 +1,167 @@
+# ROOT owns the ships. Read the actual controller of each neighbouring tile.
+# Only a hostile fort on this edge can start or maintain a firing solution.
+mfu_sb_fort = {
+	if = {
+		limit = {
+			check_variable = { mfu_cb_level_$P$ > 0 }
+			var:global.province_controllers^$P$ = { has_war_with = ROOT }
+		}
+		if = {
+			limit = { check_variable = { mfu_cb_levels = 0 } }
+			set_temp_variable = { mfu_cb_source = $P$ }
+			$S$ = { set_temp_variable = { mfu_cb_state = THIS } }
+		}
+		add_to_temp_variable = { mfu_cb_levels = mfu_cb_level_$P$ }
+		add_to_temp_array = { mfu_cb_forts = $P$ }
+	}
+}
+
+# Groups 1 and 2 keep their base critical chance. The common salvo effect
+# selects flat damage or a possible direct removal by surface count.
+mfu_sb_critical_group = {
+	set_temp_variable = { mfu_cb_ships = mfu_sb_n }
+	set_temp_variable = { mfu_cb_group = 0 }
+	if = {
+		limit = {
+			NOT = { ships_in_area = { area = $R$ type = submarine size > 0 } }
+		}
+		set_temp_variable = { mfu_cb_group = 3 }
+		if = {
+			limit = { check_variable = { mfu_sb_count = 1 } check_variable = { mfu_cb_ships = 1 } ships_in_area = { area = $R$ size = 1 } }
+			set_temp_variable = { mfu_cb_group = 1 }
+		}
+		else_if = {
+			limit = {
+				check_variable = { mfu_sb_count = 1 }
+				check_variable = { mfu_cb_ships = 2 }
+				ships_in_area = { area = $R$ size = 2 }
+				ships_in_area = { area = $R$ type = screen_ship size = 1 }
+				OR = {
+					ships_in_area = { area = $R$ type = artillery size = 1 }
+					ships_in_area = { area = $R$ type = anti_tank size = 1 }
+				}
+			}
+			set_temp_variable = { mfu_cb_group = 2 }
+		}
+	}
+	else_if = {
+		# A submarine in a concentrated fleet must not screen its surface
+		# ships from a confirmed kill. Exclude subs from the density bonus.
+		limit = {
+			check_variable = { mfu_sb_count = 1 }
+			OR = {
+				ships_in_area = { area = $R$ type = screen_ship size > 0 }
+				ships_in_area = { area = $R$ type = capital_ship size > 0 }
+			}
+		}
+		set_temp_variable = { mfu_cb_group = 4 }
+		mfu_sb_count_class = { R = $R$ CLASS = submarine }
+		set_temp_variable = { mfu_cb_surface = mfu_cb_ships }
+		subtract_from_temp_variable = { mfu_cb_surface = mfu_sb_n }
+	}
+}
+
+# Called only on a successful group 3 or 4 roll with a single occupied water.
+# Counts must cover the whole hull family used by destroy_ships. In
+# particular, light and heavy cruisers share one equipment archetype.
+mfu_sb_critical_counts = {
+	mfu_sb_count_class = { R = $R$ CLASS = mechanized }
+	set_temp_variable = { mfu_cb_cruisers = mfu_sb_n }
+	mfu_sb_count_class = { R = $R$ CLASS = screen_ship }
+	set_temp_variable = { mfu_cb_destroyers = mfu_sb_n }
+	subtract_from_temp_variable = { mfu_cb_destroyers = mfu_cb_cruisers }
+	mfu_sb_count_class = { R = $R$ CLASS = anti_air }
+	add_to_temp_variable = { mfu_cb_cruisers = mfu_sb_n }
+	mfu_sb_count_class = { R = $R$ CLASS = artillery }
+	set_temp_variable = { mfu_cb_heavies = mfu_sb_n }
+	mfu_sb_count_class = { R = $R$ CLASS = anti_tank }
+	add_to_temp_variable = { mfu_cb_heavies = mfu_sb_n }
+	mfu_cb_one_hull = yes
+}
+
+# Return fire on the first enabled daily exchange. A contested
+# water uses the very same gate as the ship's target allocation.
+mfu_sb_battery = {
+	if = {
+		limit = {
+			check_variable = { mfu_cb_levels > 0 }
+			check_variable = { mfu_sb_hostile_$W$ = 0 }
+		}
+		if = { limit = { check_variable = { mfu_cb_ships = 0 } } mfu_cb_size_$R$ = yes }
+		if = {
+			limit = { check_variable = { mfu_cb_ships > 0 } }
+			# Preserve any real losses before this shot, then skip the
+			# crew and hull losses caused by the battery itself.
+			if = { limit = { has_variable = mfu_sb_last_crew } mfu_sb_sample_navy = yes }
+			mfu_cb_snapshot = yes
+			mfu_cb_salvo = yes
+			# Remember a continuous exchange separately for this country and water.
+			# The strike day is tomorrow's global.num_days. A missed day breaks it.
+			set_temp_variable = { mfu_cb_extra = 0 }
+			if = {
+				limit = { OR = {
+					check_variable = { mfu_cb_levels > 11 }
+					check_variable = { mfu_cb_engaged_$W$ = global.num_days }
+				} }
+				set_variable = { mfu_cb_engaged_$W$ = mfu_sb_day }
+				mfu_cb_heavy_fire = yes
+			}
+			if = {
+				limit = { check_variable = { mfu_cb_try_sink = 1 } }
+				mfu_cb_identify_$R$ = yes
+			}
+			if = {
+				limit = { check_variable = { mfu_cb_sunk = 0 } }
+				damage_units = {
+					province = $W$ army = no navy = yes str_damage = var:mfu_cb_flat org_damage = 0 ratio = no
+					limit = { tag = ROOT }
+				}
+			}
+			# A critical replaces only the ordinary flat hit. One direct loss
+			# must never spare an entire concentrated fleet the sustained fire.
+			if = {
+				limit = { check_variable = { mfu_cb_extra > 0 } }
+				damage_units = {
+					province = $W$ army = no navy = yes str_damage = var:mfu_cb_extra org_damage = 0 ratio = yes
+					limit = { tag = ROOT }
+				}
+			}
+			if = { limit = { has_variable = mfu_sb_last_crew } mfu_sb_save_navy = yes }
+			set_temp_variable = { mfu_cb_water = $W$ }
+			mfu_cb_record_losses = yes
+			mfu_cb_visual_$W$ = yes
+			if = { limit = { is_ai = no } mfu_cb_report = yes }
+		}
+	}
+}
+
+# One muzzle salvo per contributing province, even across several waters.
+# The active fort list comes from the same operational-level pass that computed damage.
+mfu_sb_flash = {
+	if = {
+		limit = {
+			is_in_array = { mfu_cb_forts = $P$ }
+			NOT = { check_variable = { global.mfu_cb_fx_$P$ = mfu_sb_day } }
+		}
+		set_variable = { global.mfu_cb_fx_$P$ = mfu_sb_day }
+		create_entity = { entity = "mfu_cb_gunfire" id = $ID$ $ORIGIN$ z = 0.85 scale = 1.15 min_zoom = 240 }
+		set_entity_movement = {
+			id = $ID$
+			start = { $ORIGIN$ z = 0.85 }
+			target = { province = var:mfu_cb_water }
+			ratio = 0 rotation = 0
+		}
+		add_to_array = { mfu_cb_fx_ids = $ID$ }
+	}
+}
+
+# Centre the splash pattern near the two firing stations. A fleet on an
+# empty coast can be hit too, so no ship model or suppression is required.
+mfu_sb_splashes = {
+	if = {
+		limit = { NOT = { check_variable = { global.mfu_cb_fx_$W$ = mfu_sb_day } } }
+		set_variable = { global.mfu_cb_fx_$W$ = mfu_sb_day }
+		create_entity = { entity = "mfu_cb_splashes" id = $ID$ province = $W$ x = $MX$ y = $MY$ z = 0.15 scale = $SPRAY$ min_zoom = 240 }
+		add_to_array = { mfu_cb_fx_ids = $ID$ }
+	}
+}
