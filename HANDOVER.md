@@ -224,6 +224,7 @@ Watch in the test: whether the Soviets hold in 1941 when the Allies do nothing. 
 
 ### Soviet Union: what is there
 
+- **Start (1 January 2027, at the owner's request):** 70 civilian and 53 military factories instead of 90 and 63, cut in `history/states`, no state to zero. The focus lengths stay as they were: 35 days for all was tried and taken back the same day.
 - **The armed forces are one tree** since 31 December, at the owner's request: Reform the Red Army leads to Spain, the mechanized corps, the arms industry, the aircraft industry and the fleet. The Great Patriotic War stays a tree of its own.
 - 148 focuses, 70 columns and 16 rows. **Shape** (both trees, after the newest vanilla ones, at the owner's request): every topic is its own pyramid with one root, forks, and lines that come back together. No long row of equal columns under one header.
 - **The three levels of the plan are three branches:** build (`SOV_heavy_industry`), arm (`SOV_third_five_year_plan`) and war (`SOV_war_plan`, from June 1940 with six quotas met, or at war with Germany). The second and third change the economy law (`planned_economy_armament`, `planned_economy_total` in `_economic.txt`). The panel over each branch is a focus inlay window (`common/focus_inlay_windows/gpt_SOV_plan_levels.txt`, `interface/gpt_SOV_plan_levels.gui`). If a branch moves, move its `inlay_window` position too: x = 96 * column + 66 - 320.
