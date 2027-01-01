@@ -131,7 +131,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 | Fleet stories | `gpt_navy` events, players only. Each country hears each story once |
 | Endsieg (Germany) | 17 focuses for a losing Germany. Events in `events_GER_endsieg_gpt.txt` |
 | No Asia | Test with `gpt_no_asia = yes`. A focus that waits for war with Japan needs a way out. Check `country_exists = JAP` before giving Japan land |
-| Paratroopers | Removed. The techs, doctrines, raids and airdrop projects are switched off, not deleted. Do not hand them out |
+| Paratroopers | Back in since 1 January 2027. Need `paratrooper_equipment`, unlocked by Paratroopers I. Transport planes are available from the start |
 | Submarines | Back in, all four hulls and both snorkels. Submarine focuses use `ss_tech`, not `dd_tech` |
 | Pacific map | USA and Japan only |
 | Tank guns and turrets | Changed on 27 December at the owner's request, so do not undo them. Tank howitzers lost 20% soft attack (51.2, 56.8 and 68). The heavy howitzer unlocks with Improved Medium Cannons (`medium_guns2`), halves the hard attack of the whole design and does not fit the light one-man turret. That turret refuses heavy cannons too, because the game blocks whole gun categories. All three fixed superstructures now have -70% breakthrough, -20% soft attack and -20% hard attack, and the heavy one costs 4. A buff to towed anti-tank guns was tried and taken back |
@@ -223,11 +223,11 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 - The commits merged on 27 December change plane, tank and marine commando statistics, against the rule in section 2. Keep them and change the rule, or take them back?
 - About 45 events are called but do not exist, mostly news pop-ups. They are harmless. Restore or remove them?
 
-### Shore bombardment and Map Immersion Overhaul (January 2027)
+### Shore bombardment (January 2027)
 
 - **Shore bombardment** from Hearts of Oak 2. Once a day gunships shell enemy divisions, coastal forts, ports, infrastructure and anti-air on neighbouring land tiles, and working coastal forts fire back. Orders per naval zone with the button on the naval mission bar. Values in `effects.in`, `batteries.in` and `MFU_coastal_batteries.txt`.
 - **After any change to provinces, strategic regions, the provinces of a state or unit stacks** run `python -B tools/shore_fire/generate.py` from the mod folder. It rewrites `MFU_shore_map_1` and `_2`, `MFU_coastal_fort_sync`, `MFU_coastal_readouts` and the fort files. Do not edit those by hand.
 - `coastal_bunker` is what players build. Its working levels live in the hidden buildings `mfu_coast_N`, so `naval_fort` moved there. The ship types carry extra tags (battleship and battle cruiser `artillery`, heavy cruiser `anti_air`, light cruiser `mechanized`) because the scripts can only filter by these.
 - Fixed here: Hearts of Oak defines `mfu_cb_display` twice. The one of the fleet warning is `mfu_cb_display_alert` now. Left out: the super-heavy battleship class, the resized ships and the Atlantic Ridge button.
-- **Map Immersion Overhaul:** our map won over its map wherever the two differ. The red tint of the deep desert is painted over its colours. Its defines (`zz_mio_*.lua`) load after `gpt_defines.lua` and raise the number of planes shown.
+- **Map Immersion Overhaul** was in for a day and was taken out again on 1 January 2027, because the game ran out of memory on a PC with 8 GB.
 
