@@ -87,7 +87,6 @@ focus_tree = {
 		x = -2
 		y = 1
 		cost = 5
-		mutually_exclusive = { focus = BUL_invigorate_national_industry }
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL}
 		ai_will_do = { factor = 10 }
 		available_if_capitulated = yes
@@ -128,7 +127,6 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 5
-		mutually_exclusive = { focus = BUL_attract_foreign_capitals }
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 		ai_will_do = { factor = 10 }
 		available_if_capitulated = yes
@@ -238,7 +236,6 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 5
-		mutually_exclusive = { focus = BUL_utmost_optimization }
 		available = {
 			NOT = { has_government = democratic }
 			NOT = { has_idea = BUL_second_national_catastrophe }
@@ -328,13 +325,12 @@ focus_tree = {
 
 	focus = {
 		id = BUL_utmost_optimization
-		prerequisite = { focus = BUL_increase_industry_investments focus = BUL_expand_the_tobacco_industry }
+		prerequisite = { focus = BUL_increase_industry_investments }
 		icon = GFX_focus_generic_industry_3
 		relative_position_id = BUL_increase_industry_investments
 		x = 0
 		y = 2
 		cost = 5
-		mutually_exclusive = { focus = BUL_nationalization }
 		available = {
 			NOT = { has_idea = BUL_second_national_catastrophe }
 			num_of_factories > 29
@@ -343,23 +339,15 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		available_if_capitulated = yes
 		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_national_industry_03
+				add_idea = BUL_national_industry_04
+			}
 			if = {
-				limit = { has_completed_focus = BUL_attract_foreign_capitals }
+				limit = { has_dynamic_modifier = { modifier = BUL_foreign_industry_dynamic_modifier } }
 				subtract_from_variable = { BUL_foreign_industry_construction_speed_modifier = -0.05 }
 				subtract_from_variable = { BUL_foreign_industry_production_efficiency_modifier = -0.03 }
 				custom_effect_tooltip = BUL_utmost_optimization_dynamic_modifier_tt
-			}
-			else = {
-				swap_ideas = {
-					remove_idea = BUL_national_industry_03
-					add_idea = BUL_national_industry_04
-				}
-				if = {
-					limit = {
-						NOT = { has_completed_focus = BUL_invigorate_national_industry }
-					}
-					custom_effect_tooltip = BUL_utmost_optimization_tt
-				}
 			}
 			BUL_replace_national_industrial_designer = yes
 		}
@@ -430,7 +418,6 @@ focus_tree = {
 		prerequisite = { focus = BUL_national_railway_lines }
 		icon = GFX_focus_usa_reestablish_the_gold_standard
 		relative_position_id = BUL_national_railway_lines
-		mutually_exclusive = { focus = BUL_light_metal_exploitation }
 		x = -1
 		y = 1
 		cost = 5
@@ -458,7 +445,6 @@ focus_tree = {
 		prerequisite = { focus = BUL_national_railway_lines }
 		icon = GFX_goal_generic_construct_civilian
 		relative_position_id = BUL_national_railway_lines
-		mutually_exclusive = { focus = BUL_all_that_glitters }
 		x = 1
 		y = 1
 		cost = 5
