@@ -5272,6 +5272,8 @@ focus_tree = {
 				name = special_bonus
 				bonus = 1.0
 				uses = 1
+				technology = paratroopers
+				technology = paratroopers2
 				technology = tech_mountaineers
 				technology = tech_mountaineers2
 				technology = tech_engineers
@@ -5335,7 +5337,7 @@ focus_tree = {
 
 	focus = {
 		id = USA_airborne_divisions
-		icon = GFX_focus_PER_wether_the_storm
+		icon = GFX_goal_saga_USA_airborne_divisions
 		x = 72
 		y = 3
 		cost = 4
@@ -5348,8 +5350,8 @@ focus_tree = {
 			hidden_effect = { USA_armed_forces_ensure = yes }
 			custom_effect_tooltip = USA_af_modify_tt
 			add_to_variable = { USA_af_special_forces_training_time_factor = -0.25 tooltip = special_forces_training_time_factor_tt }
+			add_to_variable = { USA_af_modifier_army_sub_unit_paratrooper_defence_factor = 0.10 tooltip = modifier_army_sub_unit_paratrooper_defence_factor_tt }
 			custom_effect_tooltip = generic_skip_one_line_tt
-			add_tech_bonus = { name = USA_airborne_divisions bonus = 1.0 uses = 2 category = marine_tech }
 		}
 	}
 
