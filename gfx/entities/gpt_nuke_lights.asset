@@ -1,0 +1,46 @@
+# Lights of the nuclear explosion (gfx/entities/nuke.asset)
+light = {
+	name = "gpt_nuke_flash"
+	color = {
+		r = { 1.0 }
+		g = { 0.95 }
+		b = { 0.85 }
+	}
+	intensity = 110,fade
+	radius = 90
+	falloff = 70
+	position = { x = 0 y = 0 z = 0 }
+	animation = {
+		name = "fade"
+		start = 0
+		duration = 2.5
+		repeat = no
+		op = "MUL"
+		minValue = 0
+		maxValue = 1
+		curve = { 0 0 0.04 1 0.3 0.8 1 0 }
+	}
+}
+
+light = {
+	name = "gpt_nuke_fire"
+	color = {
+		r = { 1.0 }
+		g = { 0.35 }
+		b = { 0.1 }
+	}
+	intensity = 45,fade
+	radius = 80
+	falloff = 60
+	position = { x = 0 y = 0 z = 0 }
+	animation = {
+		name = "fade"
+		start = 0
+		duration = 18
+		repeat = no
+		op = "MUL"
+		minValue = 0
+		maxValue = 1
+		curve = { 0 0 0.05 1 0.5 0.7 1 0 }
+	}
+}

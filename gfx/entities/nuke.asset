@@ -1,0 +1,26 @@
+# Stronger than vanilla: bigger, a white flash first, a longer fire light, and the deep rumble for both bombs.
+entity = {
+	name = "nuke_entity"
+	pdxmesh = "nuke_mesh"
+
+	state = { name = "attack" animation = attack looping = no
+		event = { time = 0.35 light = gpt_nuke_flash sound = { soundeffect = "nuke_big_light_flash" } }
+		event = { time = 0.5 particle = "nuke_particle" keep_particle = yes sound = { soundeffect = "nuke" } }
+		event = { time = 0.5 light = gpt_nuke_fire sound = { soundeffect = "nuke_big_explosion_and_fire" } }
+		event = { node = nuke time = 0.5 particle = "nuke_top_particle" keep_particle = yes light = nuke_light }
+	}
+	scale = 0.75
+}
+
+entity = {
+	name = "nuke_big_entity"
+	pdxmesh = "nuke_big_mesh"
+
+	state = { name = "attack" animation = attack looping = no
+		event = { time = 0 light = nuke_big_light sound = { soundeffect = "nuke_big_light_flash" } }
+		event = { time = 0.35 light = gpt_nuke_flash }
+		event = { time = 0.5 particle = "nuke_big_particle" keep_particle = yes sound = { soundeffect = "nuke_big_explosion_and_fire" } }
+		event = { node = nuke time = 0.5 particle = "nuke_big_top_particle" keep_particle = yes light = gpt_nuke_fire }
+	}
+	scale = 1.0
+}
