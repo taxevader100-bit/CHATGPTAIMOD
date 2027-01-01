@@ -1,0 +1,26 @@
+# Vanilla Bulgarian content (Battle for the Bosporus), carried over for the vanilla focus tree.
+
+on_actions = {
+	on_weekly_BUL = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = BUL_germany_recognizes_bulgarian_claims_flag
+					is_in_faction_with = GER
+					any_state = {
+						has_state_flag = BUL_bulgarian_claim_warranted_flag
+						OR = {
+							is_controlled_by = GER
+							controller = {
+								is_in_faction_with = GER
+								NOT = { tag = BUL }
+								NOT = { owns_state = PREV }
+							}
+						}
+					}
+				}
+				country_event = bftb_bulgarian_claims.4
+			}
+		}
+	}
+}

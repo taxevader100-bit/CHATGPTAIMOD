@@ -1,0 +1,40 @@
+# Vanilla Bulgarian content (Battle for the Bosporus), carried over for the vanilla focus tree.
+
+BUL_replace_national_industrial_designer = {
+	if = {
+		limit = {
+			has_idea =  BUL_petrol_ad
+		}
+		swap_ideas = {
+			remove_idea = BUL_petrol_ad
+			add_idea = BUL_petrol_ad_improved
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = BUL_ira
+		}
+		swap_ideas = {
+			remove_idea = BUL_ira
+			add_idea = BUL_ira_improved
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = BUL_pirin
+		}
+		swap_ideas = {
+			remove_idea = BUL_pirin
+			add_idea = BUL_pirin_improved
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = BUL_vulkan_cement
+		}
+		swap_ideas = {
+			remove_idea = BUL_vulkan_cement
+			add_idea = BUL_vulkan_cement_improved
+		}
+	}
+}

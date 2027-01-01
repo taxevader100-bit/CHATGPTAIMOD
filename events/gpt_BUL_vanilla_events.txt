@@ -1,0 +1,1170 @@
+add_namespace = bftb_bulgaria_equipment_purchases
+add_namespace = bftb_bulgaria_nationalization
+add_namespace = bftb_bulgarian_claims
+
+country_event = {
+	id = bftb_bulgarian_claims.4
+	title = bftb_bulgarian_claims.4.t
+	desc = bftb_bulgarian_claims.4.desc
+	picture = GFX_report_event_bul_imro_chieftain
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			GER = { country_event = bftb_bulgarian_claims.5 }
+			if = {
+				limit = {
+					any_state = {
+						OR = {
+							is_controlled_by = GER
+							controller = {
+								is_in_faction_with = GER
+								NOT = { original_tag = BUL }
+								NOT = { owns_state = PREV }
+								NOT = { PREV = { is_core_of = controller } }
+							}
+						}
+					}
+				}
+				every_state = {
+					limit = {
+						has_state_flag = BUL_bulgarian_claim_warranted_flag
+						OR = {
+							is_controlled_by = GER
+							controller = {
+								is_in_faction_with = GER
+								NOT = { original_tag = BUL }
+								NOT = { owns_state = PREV }
+							}
+						}
+					}
+					controller = { country_event = bftb_bulgarian_claims.6 }
+					remove_dynamic_modifier = { modifier = bulgarian_territorial_expansion_arranged }
+				}
+			}
+		}
+	}
+	option = {
+		name = bftb_bulgarian_claims.4.a
+		add_opinion_modifier = {
+			target = GER
+			modifier = BUL_honored_bulgarian_claims
+		}
+		custom_effect_tooltip = if_they_accept_tt
+		effect_tooltip = {
+			every_state = {
+				limit = {
+					has_state_flag = BUL_bulgarian_claim_warranted_flag
+					OR = {
+						is_controlled_by = GER
+						controller = {
+							is_in_faction_with = GER
+							NOT = { original_tag = BUL }
+						}
+					}
+					NOT = { is_core_of = controller }
+				}
+				BUL = {
+					transfer_state = PREV
+					hidden_effect = {
+						set_state_controller = PREV
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = bftb_bulgarian_claims.5
+	title = bftb_bulgarian_claims.5.t
+	desc = bftb_bulgarian_claims.5.desc
+	picture = GFX_report_event_bul_troops_dobrudja
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = bftb_bulgarian_claims.5.a
+		custom_effect_tooltip = if_they_accept_tt
+		effect_tooltip = {
+			BUL = {
+				add_opinion_modifier = {
+					target = GER
+					modifier = BUL_honored_bulgarian_claims
+				}
+			}
+			every_state = {
+				limit = {
+					has_state_flag = BUL_bulgarian_claim_warranted_flag
+					OR = {
+						is_controlled_by = GER
+						controller = {
+							is_in_faction_with = GER
+						}
+					}
+				}
+				BUL = { set_state_controller = PREV }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = bftb_bulgarian_claims.6
+	title = bftb_bulgarian_claims.6.t
+	desc = bftb_bulgarian_claims.6.desc
+	picture = GFX_report_event_bul_troops_dobrudja
+	is_triggered_only = yes
+	option = {
+		name = bftb_bulgarian_claims.6.a
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 1.5
+				is_historical_focus_on = yes
+			}
+		}
+		every_state = {
+			limit = {
+				has_state_flag = BUL_bulgarian_claim_warranted_flag
+				is_controlled_by = ROOT
+				NOT = {
+					is_core_of = ROOT
+				}
+			}
+			BUL = {
+				transfer_state = PREV
+				hidden_effect = {
+					set_state_controller = PREV
+				}
+			}
+		}
+	}
+	option = {
+		name = bftb_bulgarian_claims.6.b
+		ai_chance = {
+			base = 0
+		}
+		BUL = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = BUL_hindered_planned_expansion
+			}
+		}
+		GER = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = BUL_hindered_planned_expansion
+			}
+		}
+		hidden_effect = {
+			every_state = {
+				limit = {
+					has_state_flag = BUL_bulgarian_claim_warranted_flag
+					OR = {
+						is_controlled_by = GER
+						controller = {
+							is_in_faction_with = GER
+						}
+					}
+				}
+				clr_state_flag = BUL_bulgarian_claim_warranted_flag
+			}
+		}
+	}
+}
+
+country_event = {
+	id = bftb_bulgarian_claims.7
+	title = bftb_bulgarian_claims.7.t
+	desc = bftb_bulgarian_claims.7.desc
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = {
+		name = bftb_bulgarian_claims.7.a
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 1.5
+				is_historical_focus_on = yes
+			}
+			modifier = {
+				factor = 2
+				has_war = yes
+			}
+			modifier = {
+				factor = 2
+				is_major = no
+			}
+			modifier = {
+				factor = 2
+				has_manpower < 49999
+			}
+			modifier = {
+				factor = 5
+				has_manpower < 9999
+			}
+			modifier = {
+				factor = 2
+				has_equipment = {
+					infantry_equipment < 99
+				}
+			}
+			modifier = {
+				factor = 2
+				has_opinion	= {
+					target = FROM
+					value > 49
+				}
+			}
+			modifier = {
+				factor = 5
+				AND = {
+					tag = GER
+					is_historical_focus_on = yes
+					FROM.FROM = { is_core_of = YUG }
+				}
+			}
+			modifier = {
+				factor = 5
+				FROM.FROM = { is_claimed_by = BUL }
+			}
+			modifier = {
+				factor = 100
+				FROM.FROM = {
+					OR = {
+						is_core_of = BUL
+						has_state_flag = BUL_initial_bulgarian_state_flag
+						has_state_flag = BUL_historical_bulgarian_claim_flag
+					}
+				}
+			}
+			modifier = {
+				factor = 5
+				AND = {
+					tag = GER
+					BUL_has_some_sort_of_bogdan_filov = yes
+				}
+			}
+		}
+		add_political_power = 25
+		FROM = {
+			transfer_state = FROM.FROM
+			set_state_controller = FROM.FROM
+			country_event = bftb_bulgarian_claims.8
+		}
+	}
+	option = {
+		name = bftb_bulgarian_claims.7.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 2
+				is_major = yes
+			}
+			modifier = {
+				factor = 1.5
+				BUL = { is_ai = yes }
+			}
+			modifier = {
+				factor = 2
+				has_manpower > 99999
+			}
+			modifier = {
+				factor = 5
+				has_manpower > 199999
+			}
+			modifier = {
+				factor = 2
+				has_opinion	= {
+					target = FROM
+					value < 0
+				}
+			}
+			modifier = {
+				factor = 5
+				has_opinion	= {
+					target = FROM
+					value < -49
+				}
+			}
+		}
+		FROM = { country_event = bftb_bulgarian_claims.9 }
+	}
+}
+
+country_event = {
+	id = bftb_bulgarian_claims.8
+	title = bftb_bulgarian_claims.8.t
+	desc = bftb_bulgarian_claims.8.desc
+	picture = GFX_report_event_bul_troops_dobrudja
+	is_triggered_only = yes
+	option = {
+		name = bftb_bulgarian_claims.8.a
+		effect_tooltip = {
+			transfer_state = FROM.FROM
+			set_state_controller = FROM.FROM
+		}
+	}
+}
+
+country_event = {
+	id = bftb_bulgarian_claims.9
+	title = bftb_bulgarian_claims.9.t
+	desc = bftb_bulgarian_claims.9.desc
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = bftb_bulgarian_claims.9.a
+	}
+}
+
+country_event = {
+	id = bftb_bulgarian_claims.1
+	title = bftb_bulgarian_claims.1.t
+	desc = bftb_bulgarian_claims.1.desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = bftb_bulgarian_claims.1.a
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 5
+				is_historical_focus_on = yes
+			}
+			modifier = {
+				factor = 2
+				BUL = {
+					is_in_faction = no
+				}
+			}
+			modifier = {
+				factor = 20
+				BUL = {
+					is_in_faction_with = ROOT
+				}
+			}
+			modifier = {
+				factor = 100
+				BUL = {
+					has_country_flag = { flag = BUL_german_influence_flag value > 3 }
+				}
+			}
+			modifier = {
+				factor = 0.5
+				ENG = {
+					has_opinion = {
+						target = BUL
+						value > 50
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				BUL = {
+					is_in_faction = yes
+					NOT = { is_in_faction_with = ROOT }
+				}
+			}
+			modifier = {
+				factor = 5
+				BUL_has_some_sort_of_bogdan_filov = yes
+			}
+		}
+		every_state = {
+			limit = {
+				has_state_flag = BUL_historical_bulgarian_claim_flag
+				controller = {
+					OR = {
+						tag = GER
+						AND = {
+							NOT = { is_in_faction_with = GER }
+							NOT = { tag = BUL }
+						}
+					}
+				}
+			}
+			set_state_flag = BUL_bulgarian_claim_warranted_flag
+			add_dynamic_modifier = { modifier = bulgarian_territorial_expansion_arranged }
+		}
+		effect_tooltip = {
+			BUL = {
+				add_opinion_modifier = {
+					target = GER
+					modifier = BUL_bulgarian_claims_recognized
+				}
+			}
+		}
+		BUL = { country_event = { id = bftb_bulgarian_claims.2 hours = 16 random_hours = 8 } }
+		set_global_flag = BUL_germany_recognizes_bulgarian_claims_flag
+		custom_effect_tooltip = bftb_bulgarian_claims.1.a_tt
+	}
+	option = {
+		name = bftb_bulgarian_claims.1.b
+		ai_chance = {
+			base = 10
+		}
+		effect_tooltip = {
+			BUL = {
+				add_opinion_modifier = {
+					target = GER
+					modifier = BUL_bulgarian_claims_not_recognized
+				}
+			}
+		}
+		BUL = { country_event = { id = bftb_bulgarian_claims.3 hours = 16 random_hours = 8 } }
+	}
+}
+
+country_event = {
+	id = bftb_bulgarian_claims.2
+	title = bftb_bulgarian_claims.2.t
+	desc = bftb_bulgarian_claims.2.desc
+	picture = GFX_report_event_bul_boris_with_hitler
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = bftb_bulgarian_claims.2.a
+		add_opinion_modifier = {
+			target = GER
+			modifier = BUL_bulgarian_claims_recognized
+		}
+		effect_tooltip = {
+			every_state = {
+				limit = {
+					has_state_flag = BUL_historical_bulgarian_claim_flag
+					controller = {
+						OR = {
+							tag = GER
+							AND = {
+								NOT = { is_in_faction_with = GER }
+								NOT = { tag = BUL }
+							}
+						}
+					}
+				}
+				add_dynamic_modifier = { modifier = bulgarian_territorial_expansion_arranged }
+				custom_effect_tooltip = BUL_germany_recognizes_our_claim_tt
+			}
+		}
+		if = {
+			limit = {
+				has_country_flag = BUL_german_influence_flag
+			}
+			modify_country_flag = { flag = BUL_german_influence_flag value = 1 }
+		}
+		else = {
+			set_country_flag = { flag = BUL_german_influence_flag value = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = bftb_bulgarian_claims.3
+	title = bftb_bulgarian_claims.3.t
+	desc = bftb_bulgarian_claims.3.desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = bftb_bulgarian_claims.3.a
+		add_opinion_modifier = {
+			target = GER
+			modifier = BUL_bulgarian_claims_not_recognized
+		}
+	}
+}
+
+country_event = {
+	id = bftb_bulgaria_equipment_purchases.4
+	title = bftb_bulgaria_equipment_purchases.4.t
+	desc = bftb_bulgaria_equipment_purchases.4.desc
+	picture = GFX_report_event_bul_aircraft_repairs
+	is_triggered_only = yes
+	option = {
+		name = bftb_bulgaria_equipment_purchases.4.a
+		ai_chance = {
+			base = 15
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = small_plane_airframe
+					ratio < 0.76
+				}
+			}
+		}
+		set_variable = { BUL_aircraft_type = token:small_plane_airframe }
+		var:BUL_aircraft_seller = { set_country_flag = BUL_producing_fighters_for_bulgaria_flag }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.4.a_tt
+	}
+	option = {
+		name = bftb_bulgaria_equipment_purchases.4.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = small_plane_naval_bomber_airframe
+					ratio < 0.76
+				}
+			}
+		}
+		trigger = {
+			var:BUL_aircraft_seller = {
+				has_tech = iw_small_airframe
+			}
+		}
+		set_variable = { BUL_aircraft_type = token:small_plane_naval_bomber_airframe }
+		var:BUL_aircraft_seller = { set_country_flag = BUL_producing_naval_bombers_for_bulgaria_flag }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.4.b_tt
+	}
+	option = {
+		name = bftb_bulgaria_equipment_purchases.4.c
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = medium_plane_airframe
+					ratio < 0.76
+				}
+			}
+		}
+		trigger = {
+			var:BUL_aircraft_seller = {
+				OR = {
+					has_tech = iw_medium_airframe
+				}
+			}
+		}
+		set_variable = { BUL_aircraft_type = token:medium_plane_airframe }
+		var:BUL_aircraft_seller = { set_country_flag = BUL_producing_tactical_bombers_for_bulgaria_flag }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.4.c_tt
+	}
+}
+
+country_event = {
+	id = bftb_bulgaria_equipment_purchases.3
+	title = bftb_bulgaria_equipment_purchases.3.t
+	desc = bftb_bulgaria_equipment_purchases.3.desc
+	picture = GFX_report_event_tank_factory
+	is_triggered_only = yes
+	option = {
+		name = bftb_bulgaria_equipment_purchases.3.a
+		ai_chance = {
+			base = 15
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = light_tank_chassis
+					ratio < 0.76
+				}
+			}
+		}
+		set_variable = { BUL_armor_type = token:light_tank_chassis }
+		var:BUL_armor_seller = { set_country_flag = BUL_producing_light_armor_for_bulgaria_flag }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.3.a_tt
+	}
+	option = {
+		name = bftb_bulgaria_equipment_purchases.3.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = medium_tank_chassis
+					ratio < 0.76
+				}
+			}
+		}
+		trigger = {
+			var:BUL_armor_seller = {
+				OR = {
+					has_tech = basic_medium_tank
+					has_tech = basic_medium_tank_chassis
+				}
+			}
+		}
+		set_variable = { BUL_armor_type = token:medium_tank_chassis }
+		var:BUL_armor_seller = { set_country_flag = BUL_producing_medium_armor_for_bulgaria_flag }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.3.b_tt
+	}
+	option = {
+		name = bftb_bulgaria_equipment_purchases.3.c
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = heavy_tank_chassis
+					ratio < 0.76
+				}
+			}
+		}
+		trigger = {
+			var:BUL_armor_seller = {
+				has_tech = basic_heavy_tank
+			}
+		}
+		set_variable = { BUL_armor_type = token:heavy_tank_chassis }
+		var:BUL_armor_seller = { set_country_flag = BUL_producing_heavy_armor_for_bulgaria_flag }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.3.c_tt
+	}
+}
+
+country_event = {
+	id = bftb_bulgaria_equipment_purchases.2
+	title = bftb_bulgaria_equipment_purchases.2.t
+	desc = bftb_bulgaria_equipment_purchases.2.desc
+	picture = GFX_report_event_generic_truck
+	is_triggered_only = yes
+	option = {
+		name = bftb_bulgaria_equipment_purchases.2.a
+		ai_chance = {
+			base = 15
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = motorized_equipment
+					ratio < 0.76
+				}
+			}
+		}
+		set_variable = { BUL_vehicle_type = token:motorized_equipment }
+		var:BUL_military_vehicles_seller = { set_country_flag = BUL_producing_motorized_for_bulgaria_flag }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.2.a_tt
+	}
+	option = {
+		name = bftb_bulgaria_equipment_purchases.2.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = mechanized_equipment
+					ratio < 0.76
+				}
+			}
+		}
+		trigger = {
+			var:BUL_military_vehicles_seller = {
+				has_tech = mechanised_infantry
+			}
+		}
+		set_variable = { BUL_vehicle_type = token:mechanized_equipment }
+		var:BUL_military_vehicles_seller = { set_country_flag = BUL_producing_mechanized_for_bulgaria_flag }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.2.b_tt
+	}
+	option = {
+		name = bftb_bulgaria_equipment_purchases.2.c
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = armored_car_equipment
+					ratio < 0.76
+				}
+			}
+		}
+		trigger = {
+			var:BUL_military_vehicles_seller = {
+				has_tech = armored_car1
+			}
+		}
+		set_variable = { BUL_vehicle_type = token:armored_car_equipment }
+		var:BUL_military_vehicles_seller = { set_country_flag = BUL_producing_armored_car_for_bulgaria_flag }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.2.c_tt
+	}
+}
+
+country_event = {
+	id = bftb_bulgaria_equipment_purchases.1
+	title = bftb_bulgaria_equipment_purchases.1.t
+	desc = bftb_bulgaria_equipment_purchases.1.desc
+	picture = GFX_report_event_bul_artillery
+	is_triggered_only = yes
+	option = {
+		name = bftb_bulgaria_equipment_purchases.1.a
+		ai_chance = {
+			base = 15
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = artillery_equipment
+					ratio < 0.76
+				}
+			}
+		}
+		set_variable = { BUL_artillery_type = token:artillery_equipment }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.1.a_tt
+	}
+	option = {
+		name = bftb_bulgaria_equipment_purchases.1.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = anti_air_equipment
+					ratio < 0.76
+				}
+			}
+		}
+		trigger = {
+			var:BUL_artillery_seller = {
+				has_tech = interwar_antiair
+			}
+		}
+		set_variable = { BUL_artillery_type = token:anti_air_equipment }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.1.b_tt
+	}
+	option = {
+		name = bftb_bulgaria_equipment_purchases.1.c
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 2
+				stockpile_ratio = {
+					archetype = anti_tank_equipment
+					ratio < 0.76
+				}
+			}
+		}
+		trigger = {
+			var:BUL_artillery_seller = {
+				has_tech = interwar_antitank
+			}
+		}
+		set_variable = { BUL_artillery_type = token:anti_tank_equipment }
+		custom_effect_tooltip = bftb_bulgaria_equipment_purchases.1.c_tt
+	}
+}
+
+country_event = {
+	id = bftb_bulgaria_nationalization.1
+	title = bftb_bulgaria_nationalization.1.t
+	desc = bftb_bulgaria_nationalization.1.desc
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = bftb_bulgaria_nationalization.1.a
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0.5
+				OR = {
+					has_government = fascism
+					has_government = democratic
+				}
+			}
+			modifier = {
+				factor = 10
+				FROM = {
+					has_government = ROOT
+				}
+			}
+			modifier = {
+				factor = 2
+				surrender_progress > 0.5
+			}
+			modifier = {
+				factor = 0.1
+				FROM = {
+					is_enemy_ideology = yes
+				}
+			}
+		}
+		add_opinion_modifier = {
+			target = FROM
+			modifier = BUL_seized_our_bulgarian_subsidiaries
+		}
+		log = "[ROOT.GetNameDef] does NOTHING"
+	}
+	option = {
+		name = bftb_bulgaria_nationalization.1.b
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 0.5
+				has_war = yes
+			}
+			modifier = {
+				factor = 0
+				has_government = communism
+				FROM = {
+					has_government = communism
+				}
+			}
+			modifier = {
+				add = 10
+				strength_ratio = {
+					tag = FROM
+					ratio > 2
+				}
+			}
+			modifier = {
+				add = 30
+				OR = {
+					AND = {
+						tag = GER
+						check_variable = { FROM.BUL_german_industrial_investments > 2 }
+					}
+					AND = {
+						tag = ENG
+						check_variable = { FROM.BUL_british_industrial_investments > 2 }
+					}
+					AND = {
+						tag = SOV
+						check_variable = { FROM.BUL_soviet_industrial_investments > 2 }
+					}
+				}
+			}
+			modifier = {
+				add = 20
+				OR = {
+					AND = {
+						tag = GER
+						check_variable = { FROM.BUL_german_industrial_investments > 5 }
+					}
+					AND = {
+						tag = ENG
+						check_variable = { FROM.BUL_british_industrial_investments > 5 }
+					}
+					AND = {
+						tag = SOV
+						check_variable = { FROM.BUL_soviet_industrial_investments > 5 }
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				AND = {
+					tag = ENG
+					BUL_has_some_sort_of_bogdan_filov = yes
+				}
+			}
+			modifier = {
+				factor = 0.5
+				AND = {
+					tag = GER
+					BUL_has_some_sort_of_bogdan_filov = yes
+				}
+			}
+		}
+		set_country_flag = BUL_country_has_embargoed_bulgaria_flag
+		add_opinion_modifier = {
+			target = FROM
+			modifier = BUL_seized_our_bulgarian_subsidiaries
+		}
+		if = {
+			limit = {
+				is_faction_leader = yes
+			}
+			every_country = {
+				limit = {
+					OR = {
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+					NOT = { tag = FROM }
+					NOT = { has_country_flag = BUL_industrial_investments_in_bulgaria_flag }
+				}
+				add_opinion_modifier = {
+					target = FROM
+					modifier = embargo
+				}
+				FROM = {
+					add_opinion_modifier = {
+						target = PREV
+						modifier = embargo
+					}
+				}
+			}
+		}
+		else = {
+			add_opinion_modifier = {
+				target = FROM
+				modifier = embargo
+			}
+			FROM = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = embargo
+				}
+			}
+		}
+		FROM = {
+			country_event = { id = bftb_bulgaria_nationalization.2 hours = 12 random_hours = 12 }
+		}
+		log = "[ROOT.GetNameDef] does EMBARGO"
+	}
+	option = {
+		name = bftb_bulgaria_nationalization.1.c
+		trigger = {
+			NOT = { is_in_faction_with = FROM }
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 5
+				strength_ratio = {
+					tag = FROM
+					ratio > 2
+				}
+			}
+			modifier = {
+				factor = 10
+				strength_ratio = {
+					tag = FROM
+					ratio > 3
+				}
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_war = yes
+					has_stability < 0.4
+					has_war_support < 0.4
+				}
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					AND = {
+						tag = GER
+						check_variable = { FROM.BUL_german_industrial_investments < 3 }
+					}
+					AND = {
+						tag = ENG
+						check_variable = { FROM.BUL_british_industrial_investments < 3 }
+					}
+					AND = {
+						tag = SOV
+						check_variable = { FROM.BUL_soviet_industrial_investments < 3 }
+					}
+				}
+			}
+			modifier = {
+				factor = 5
+				OR = {
+					AND = {
+						tag = GER
+						check_variable = { FROM.BUL_german_industrial_investments > 5 }
+					}
+					AND = {
+						tag = ENG
+						check_variable = { FROM.BUL_british_industrial_investments > 5 }
+					}
+					AND = {
+						tag = SOV
+						check_variable = { FROM.BUL_soviet_industrial_investments > 5 }
+					}
+				}
+			}
+			modifier = {
+				factor = 2.5
+				AND = {
+					tag = ENG
+					BUL_has_some_sort_of_bogdan_filov = yes
+				}
+			}
+			modifier = {
+				factor = 0.25
+				AND = {
+					tag = GER
+					BUL_has_some_sort_of_bogdan_filov = yes
+				}
+			}
+		}
+		set_country_flag = BUL_country_has_embargoed_bulgaria_flag
+		add_stability = -0.1
+		add_war_support = -0.1
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FROM
+		}
+		add_opinion_modifier = {
+			target = FROM
+			modifier = BUL_seized_our_bulgarian_subsidiaries
+		}
+		if = {
+			limit = {
+				is_faction_leader = yes
+			}
+			every_country = {
+				limit = {
+					OR = {
+						is_in_faction_with = ROOT
+						is_subject_of = ROOT
+					}
+					NOT = { tag = FROM }
+					NOT = { has_country_flag = BUL_industrial_investments_in_bulgaria_flag }
+				}
+				add_opinion_modifier = {
+					target = FROM
+					modifier = embargo
+				}
+				FROM = {
+					add_opinion_modifier = {
+						target = PREV
+						modifier = embargo
+					}
+				}
+			}
+		}
+		else = {
+			add_opinion_modifier = {
+				target = FROM
+				modifier = embargo
+			}
+			FROM = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = embargo
+				}
+			}
+		}
+		FROM = {
+			country_event = { id = bftb_bulgaria_nationalization.2 hours = 12 random_hours = 12 }
+		}
+	}
+	option = {
+		name = bftb_bulgaria_nationalization.1.d
+		trigger = {
+			is_in_faction_with = FROM
+			is_faction_leader = yes
+		}
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 0.5
+				has_war_together_with = FROM
+			}
+			modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM
+					value < 0
+				}
+			}
+			modifier = {
+				factor = 0
+				surrender_progress > 0.7
+			}
+			modifier = {
+				add = 30
+				OR = {
+					AND = {
+						tag = GER
+						check_variable = { FROM.BUL_german_industrial_investments > 2 }
+					}
+					AND = {
+						tag = ENG
+						check_variable = { FROM.BUL_british_industrial_investments > 2 }
+					}
+					AND = {
+						tag = SOV
+						check_variable = { FROM.BUL_soviet_industrial_investments > 2 }
+					}
+				}
+			}
+			modifier = {
+				add = 20
+				OR = {
+					AND = {
+						tag = GER
+						check_variable = { FROM.BUL_german_industrial_investments > 5 }
+					}
+					AND = {
+						tag = ENG
+						check_variable = { FROM.BUL_british_industrial_investments > 5 }
+					}
+					AND = {
+						tag = SOV
+						check_variable = { FROM.BUL_soviet_industrial_investments > 5 }
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				AND = {
+					tag = ENG
+					BUL_has_some_sort_of_bogdan_filov = yes
+				}
+			}
+			modifier = {
+				factor = 0.5
+				AND = {
+					tag = GER
+					BUL_has_some_sort_of_bogdan_filov = yes
+				}
+			}
+		}
+		set_country_flag = BUL_country_has_embargoed_bulgaria_flag
+		add_opinion_modifier = {
+			target = FROM
+			modifier = BUL_seized_our_bulgarian_subsidiaries
+		}
+		every_country = {
+			limit = {
+				OR = {
+					is_in_faction_with = ROOT
+					is_subject_of = ROOT
+				}
+				NOT = { tag = FROM }
+				NOT = { has_country_flag = BUL_industrial_investments_in_bulgaria_flag }
+			}
+			add_opinion_modifier = {
+				target = FROM
+				modifier = embargo
+			}
+			FROM = {
+				add_opinion_modifier = {
+					target = PREV
+					modifier = embargo
+				}
+			}
+		}
+		remove_from_faction = FROM
+		FROM = {
+			country_event = { id = bftb_bulgaria_nationalization.3 hours = 12 random_hours = 12 }
+		}
+		log = "[ROOT.GetNameDef] does KICK"
+	}
+}
+
+country_event = {
+	id = bftb_bulgaria_nationalization.2
+	title = bftb_bulgaria_nationalization.2.t
+	desc = bftb_bulgaria_nationalization.2.desc
+	picture = GFX_report_event_merchant_ship_01
+	is_triggered_only = yes
+	option = {
+		name = bftb_bulgaria_nationalization.2.a
+		if = {
+			limit = {
+				NOT = { has_country_flag = BUL_stability_hit_by_embargo_flag }
+			}
+			add_stability = -0.05
+			set_country_flag = BUL_stability_hit_by_embargo_flag
+		}
+	}
+}
+
+country_event = {
+	id = bftb_bulgaria_nationalization.3
+	title = bftb_bulgaria_nationalization.3.t
+	desc = bftb_bulgaria_nationalization.3.desc
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = bftb_bulgaria_nationalization.3.a
+		if = {
+			limit = {
+				NOT = { has_country_flag = BUL_stability_hit_by_embargo_flag }
+			}
+			add_stability = -0.05
+		}
+	}
+}

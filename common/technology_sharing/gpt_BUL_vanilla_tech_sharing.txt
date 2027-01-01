@@ -1,0 +1,23 @@
+# Vanilla Bulgarian content (Battle for the Bosporus), carried over for the vanilla focus tree.
+
+technology_sharing_group = {
+	id = BUL_axis_research
+	name = BUL_axis_research_name
+	desc = BUL_axis_research_desc
+	picture = GFX_technology_sharing_default
+	research_sharing_per_country_bonus = 0.1
+	categories = { armor jet_technology rocketry nuclear radar_tech computing_tech }
+	available = {
+		AND = {
+			OR = {
+				original_tag = GER
+				original_tag = BUL
+			}
+			OR = {
+				has_government = fascism
+				has_government = neutrality
+			}
+			is_in_faction_with = GER
+		}
+	}
+}
