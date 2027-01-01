@@ -92,13 +92,16 @@ anti_tank_frontline = {
 
     # EFFECTS
     anti_tank_brigade = {
-        defense = 0.1
+        defense = -0.1
     }
     mot_anti_tank_brigade = {
-        defense = 0.1
+        defense = -0.1
     }
     heavy_anti_tank_brigade = {
-        defense = 0.1
+        defense = -0.1
+    }
+    mech_at = {
+        defense = -0.1
     }
 
     rewards = {
@@ -112,6 +115,9 @@ anti_tank_frontline = {
             heavy_anti_tank_brigade = {
                 max_organisation = 5
             }
+            mech_at = {
+                max_organisation = 5
+            }
         }
         deep_operations = {
             anti_tank_brigade = {
@@ -121,6 +127,9 @@ anti_tank_frontline = {
                 hard_attack = 0.1
             }
             heavy_anti_tank_brigade = {
+                hard_attack = 0.1
+            }
+            mech_at = {
                 hard_attack = 0.1
             }
         }
@@ -134,19 +143,26 @@ anti_tank_frontline = {
             heavy_anti_tank_brigade = {
                 default_morale = 0.15
             }
+            mech_at = {
+                default_morale = 0.15
+            }
         }
         intergrated_support = {
             anti_tank_brigade = {
                 hard_attack = 0.1
-                defense = 0.1
+                defense = -0.1
             }
             mot_anti_tank_brigade = {
                 hard_attack = 0.1
-                defense = 0.1
+                defense = -0.1
             }
             heavy_anti_tank_brigade = {
                 hard_attack = 0.1
-                defense = 0.1
+                defense = -0.1
+            }
+            mech_at = {
+                hard_attack = 0.1
+                defense = -0.1
             }
         }
         mobile_defence_2 = {
@@ -159,6 +175,10 @@ anti_tank_frontline = {
                 max_organisation = 5
             }
             heavy_anti_tank_brigade = {
+                hard_attack = 0.15
+                max_organisation = 5
+            }
+            mech_at = {
                 hard_attack = 0.15
                 max_organisation = 5
             }
@@ -202,6 +222,12 @@ flying_batteries = {
     motorized_rocket_brigade = {
         maximum_speed = 0.1
     }
+    mech_arty = {
+        maximum_speed = 0.1
+    }
+    mech_rarty = {
+        maximum_speed = 0.1
+    }
     effect = {
         add_tech_bonus = {
             bonus = 0.5
@@ -222,6 +248,12 @@ flying_batteries = {
             motorized_rocket_brigade = {
                 default_morale = 0.1
             }
+            mech_arty = {
+                default_morale = 0.1
+            }
+            mech_rarty = {
+                default_morale = 0.1
+            }
         }
         mass_motorization = {
             mot_artillery_brigade = {
@@ -231,6 +263,12 @@ flying_batteries = {
                 max_organisation = 5
             }
             motorized_rocket_brigade = {
+                max_organisation = 5
+            }
+            mech_arty = {
+                max_organisation = 5
+            }
+            mech_rarty = {
                 max_organisation = 5
             }
         }
@@ -244,6 +282,14 @@ flying_batteries = {
                 breakthrough = 0.1
             }
             motorized_rocket_brigade = {
+                soft_attack = 0.05
+                breakthrough = 0.1
+            }
+            mech_arty = {
+                soft_attack = 0.05
+                breakthrough = 0.1
+            }
+            mech_rarty = {
                 soft_attack = 0.05
                 breakthrough = 0.1
             }
@@ -261,6 +307,14 @@ flying_batteries = {
                 maximum_speed = 0.1
                 default_morale = 0.1
             }
+            mech_arty = {
+                maximum_speed = 0.1
+                default_morale = 0.1
+            }
+            mech_rarty = {
+                maximum_speed = 0.1
+                default_morale = 0.1
+            }
         }
         mechanised_offensive_2 = {
             mot_artillery_brigade = {
@@ -272,6 +326,14 @@ flying_batteries = {
                 max_organisation = 5
             }
             motorized_rocket_brigade = {
+                soft_attack = 0.15
+                max_organisation = 5
+            }
+            mech_arty = {
+                soft_attack = 0.15
+                max_organisation = 5
+            }
+            mech_rarty = {
                 soft_attack = 0.15
                 max_organisation = 5
             }
