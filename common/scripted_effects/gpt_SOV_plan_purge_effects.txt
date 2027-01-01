@@ -19,58 +19,58 @@ SOV_show_purge_damage = {
 # One step of the officer malus: worse through the purge, repaired by focuses.
 SOV_hurt_org = {
 	SOV_show_purge_damage = yes
-	add_to_variable = { SOV_purged_army_org_factor = -0.05 tooltip = army_org_factor_tt }
+	add_to_variable = { SOV_purged_army_org_factor = -0.025 tooltip = army_org_factor_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_org = 1 } }
 }
 SOV_repair_org = {
-	add_to_variable = { SOV_purged_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+	add_to_variable = { SOV_purged_army_org_factor = 0.025 tooltip = army_org_factor_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_org = -1 } }
 }
 SOV_hurt_defence = {
 	SOV_show_purge_damage = yes
-	add_to_variable = { SOV_purged_army_defence_factor = -0.05 tooltip = army_defence_factor_tt }
+	add_to_variable = { SOV_purged_army_defence_factor = -0.025 tooltip = army_defence_factor_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_defence = 1 } }
 }
 SOV_repair_defence = {
-	add_to_variable = { SOV_purged_army_defence_factor = 0.05 tooltip = army_defence_factor_tt }
+	add_to_variable = { SOV_purged_army_defence_factor = 0.025 tooltip = army_defence_factor_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_defence = -1 } }
 }
 SOV_hurt_attack = {
 	SOV_show_purge_damage = yes
-	add_to_variable = { SOV_purged_army_attack_factor = -0.05 tooltip = army_attack_factor_tt }
+	add_to_variable = { SOV_purged_army_attack_factor = -0.025 tooltip = army_attack_factor_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_attack = 1 } }
 }
 SOV_repair_attack = {
-	add_to_variable = { SOV_purged_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
+	add_to_variable = { SOV_purged_army_attack_factor = 0.025 tooltip = army_attack_factor_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_attack = -1 } }
 }
 SOV_hurt_planning = {
 	SOV_show_purge_damage = yes
-	add_to_variable = { SOV_purged_max_planning = -0.05 tooltip = SOV_max_planning_tt }
+	add_to_variable = { SOV_purged_max_planning = -0.025 tooltip = SOV_max_planning_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_planning = 1 } }
 }
 SOV_repair_planning = {
-	add_to_variable = { SOV_purged_max_planning = 0.05 tooltip = SOV_max_planning_tt }
+	add_to_variable = { SOV_purged_max_planning = 0.025 tooltip = SOV_max_planning_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_planning = -1 } }
 }
 SOV_hurt_regain = {
 	SOV_show_purge_damage = yes
-	add_to_variable = { SOV_purged_army_org_regain = -0.05 tooltip = army_org_regain_tt }
+	add_to_variable = { SOV_purged_army_org_regain = -0.025 tooltip = army_org_regain_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_regain = 1 } }
 }
 SOV_repair_regain = {
-	add_to_variable = { SOV_purged_army_org_regain = 0.05 tooltip = army_org_regain_tt }
+	add_to_variable = { SOV_purged_army_org_regain = 0.025 tooltip = army_org_regain_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_regain = -1 } }
 }
 SOV_hurt_air = {
 	SOV_show_purge_damage = yes
-	add_to_variable = { SOV_purged_air_superiority_efficiency = -0.05 tooltip = air_superiority_efficiency_tt }
-	add_to_variable = { SOV_purged_army_bonus_air_superiority_factor = -0.05 tooltip = army_bonus_air_superiority_factor_tt }
+	add_to_variable = { SOV_purged_air_superiority_efficiency = -0.025 tooltip = air_superiority_efficiency_tt }
+	add_to_variable = { SOV_purged_army_bonus_air_superiority_factor = -0.025 tooltip = army_bonus_air_superiority_factor_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_air = 1 } }
 }
 SOV_repair_air = {
-	add_to_variable = { SOV_purged_air_superiority_efficiency = 0.05 tooltip = air_superiority_efficiency_tt }
-	add_to_variable = { SOV_purged_army_bonus_air_superiority_factor = 0.05 tooltip = army_bonus_air_superiority_factor_tt }
+	add_to_variable = { SOV_purged_air_superiority_efficiency = 0.025 tooltip = air_superiority_efficiency_tt }
+	add_to_variable = { SOV_purged_army_bonus_air_superiority_factor = 0.025 tooltip = army_bonus_air_superiority_factor_tt }
 	hidden_effect = { add_to_variable = { SOV_pm_air = -1 } }
 }
 
@@ -134,27 +134,27 @@ SOV_recover_everything = {
 	custom_effect_tooltip = SOV_recover_everything_tt
 	hidden_effect = {
 		set_temp_variable = { steps = SOV_pm_org }
-		multiply_temp_variable = { steps = 0.05 }
+		multiply_temp_variable = { steps = 0.025 }
 		add_to_variable = { SOV_purged_army_org_factor = steps }
 		set_variable = { SOV_pm_org = 0 }
 		set_temp_variable = { steps = SOV_pm_defence }
-		multiply_temp_variable = { steps = 0.05 }
+		multiply_temp_variable = { steps = 0.025 }
 		add_to_variable = { SOV_purged_army_defence_factor = steps }
 		set_variable = { SOV_pm_defence = 0 }
 		set_temp_variable = { steps = SOV_pm_attack }
-		multiply_temp_variable = { steps = 0.05 }
+		multiply_temp_variable = { steps = 0.025 }
 		add_to_variable = { SOV_purged_army_attack_factor = steps }
 		set_variable = { SOV_pm_attack = 0 }
 		set_temp_variable = { steps = SOV_pm_planning }
-		multiply_temp_variable = { steps = 0.05 }
+		multiply_temp_variable = { steps = 0.025 }
 		add_to_variable = { SOV_purged_max_planning = steps }
 		set_variable = { SOV_pm_planning = 0 }
 		set_temp_variable = { steps = SOV_pm_regain }
-		multiply_temp_variable = { steps = 0.05 }
+		multiply_temp_variable = { steps = 0.025 }
 		add_to_variable = { SOV_purged_army_org_regain = steps }
 		set_variable = { SOV_pm_regain = 0 }
 		set_temp_variable = { steps = SOV_pm_air }
-		multiply_temp_variable = { steps = 0.05 }
+		multiply_temp_variable = { steps = 0.025 }
 		add_to_variable = { SOV_purged_air_superiority_efficiency = steps }
 		add_to_variable = { SOV_purged_army_bonus_air_superiority_factor = steps }
 		set_variable = { SOV_pm_air = 0 }
