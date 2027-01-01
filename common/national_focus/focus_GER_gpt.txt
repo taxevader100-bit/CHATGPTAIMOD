@@ -4518,7 +4518,10 @@ focus_tree = {
 							}
 						}
 												SOV = {
-				add_dynamic_modifier = { modifier = SOV_barb_debuff_dynamic_modifier }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = SOV_barb_debuff_dynamic_modifier } } }
+					add_dynamic_modifier = { modifier = SOV_barb_debuff_dynamic_modifier }
+				}
 				add_timed_idea = { idea = Soviet_Planning days = 21 }
 			}
 					}	

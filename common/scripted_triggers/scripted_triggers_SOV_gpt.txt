@@ -23,40 +23,6 @@ SOV_propaganda_poster_slot_available = {
 		}
 	}
 }
-
-
-SOV_paranoia_is_medium_level = {
-	custom_trigger_tooltip = {
-		tooltip = SOV_paranoia_is_medium_level_tt
-		AND = {
-			check_variable = { SOV_paranoia = SOV_paranoia_lower_threshold compare = greater_than_or_equals }
-			check_variable = { SOV_paranoia = SOV_paranoia_higher_threshold compare = less_than }
-		}
-	}
-}
-
-SOV_paranoia_is_high_level = {
-	custom_trigger_tooltip = {
-		tooltip = SOV_paranoia_is_high_level_tt
-		check_variable = { SOV_paranoia = SOV_paranoia_higher_threshold compare = greater_than_or_equals }
-	}
-}
-
-SOV_character_can_be_purged = {
-	NOT = { has_character_flag = SOV_safe_from_purge_flag }
-	NOT = { has_character_flag = SOV_exiled_flag }
-	NOT = { has_character_flag = SOV_character_purged_flag }
-}
-
-
-SOV_third_five_year_plan_available = {
-	custom_trigger_tooltip = {
-		tooltip = SOV_third_five_year_plan_available_tt
-		NOT = { has_country_flag = SOV_third_five_year_plan_locked_flag }
-	}
-}
-
-
 SOV_propaganda_victory_at_hand_available = { #Basically Great Patriotic War is ongoing
 	custom_trigger_tooltip = {
 		tooltip = SOV_propaganda_victory_at_hand_available_tt
@@ -344,40 +310,6 @@ SOV_is_threated_by_japan = {
 		is_subject_of = JAP
 	}
 }
-
-SOV_paranoia_is_finishing_purge_focus = {
-	OR = {
-		AND = {
-			NOT = { has_completed_focus = SOV_the_zinovyevite_terrorist_center }
-			focus_progress = {
-				focus = SOV_the_zinovyevite_terrorist_center
-				progress > 0.5
-			}
-		}
-		AND = {
-			NOT = { has_completed_focus = SOV_the_anti_soviet_trotskyist_center }
-			focus_progress = {
-				focus = SOV_the_anti_soviet_trotskyist_center
-				progress > 0.5
-			}
-		}
-		AND = {
-			NOT = { has_completed_focus = SOV_the_military_conspiracy }
-			focus_progress = {
-				focus = SOV_the_military_conspiracy
-				progress > 0.5
-			}
-		}
-		AND = {
-			NOT = { has_completed_focus = SOV_the_bloc_of_rights_and_trotskyites }
-			focus_progress = {
-				focus = SOV_the_bloc_of_rights_and_trotskyites
-				progress > 0.5
-			}
-		}
-	}
-}
-
 SOV_is_going_historical_stalinist = { # Add/Change stuff here instead of doing it in 2243987238472854294 places, tack så mycket
 	has_completed_focus = SOV_the_centre	
 }
@@ -403,90 +335,18 @@ SOV_soviet_civil_war_not_started = {
 	}
 }
 
-SOV_is_opposition_state = {
-	custom_trigger_tooltip = {
-		tooltip = SOV_is_opposition_state_tt
-		OR = {
-			AND = {
-				has_state_flag = SOV_left_opposition_state
-				SOV = { SOV_is_left_opposition = yes }
-			}
-			AND = {
-				has_state_flag = SOV_right_opposition_state
-				SOV = { SOV_is_right_opposition = yes }
-			}
-			AND = {
-				has_state_flag = SOV_exiles_state
-				SOV = { SOV_is_exiles = yes }
-			}
-		}
-	}
-}
 
-
-SOV_is_unaligned_state = {
-	custom_trigger_tooltip = {
-		tooltip = SOV_is_unaligned_state_tt
-		NOT = {	has_state_flag = SOV_left_opposition_state }
-		NOT = { has_state_flag = SOV_right_opposition_state } 
-		NOT = { has_state_flag = SOV_stalinist_state } 
-		NOT = { has_state_flag = SOV_exiles_state } 
-
-		NOT = { has_state_flag = SOV_is_aligning_left }
-		NOT = { has_state_flag = SOV_is_aligning_right }
-		NOT = { has_state_flag = SOV_is_aligning_exiles }
-	}
-}
-
+# The Trotsky, Bukharin and exile paths are gone. Mexican and news scripts still ask for them.
 SOV_is_left_opposition = {
-	#custom_trigger_tooltip = {
-		#tooltip = SOV_is_left_opposition_tt
-		SOV = { has_completed_focus = SOV_the_left_opposition }
-	#}
-}
-
-SOV_advisor_is_aligned_left = {
-	SOV_is_left_opposition = yes 
-	has_completed_focus = SOV_gain_support_from_party_members
-	tag = SOV
-}
-SOV_advisor_is_aligned_right = {
-	SOV_is_right_opposition = yes 
-	has_completed_focus = SOV_gain_support_from_party_members
-	tag = SOV
-}
-SOV_advisor_is_aligned_centre = {
-	original_tag = SOV
-	NOT = { tag = SOV }
-	any_country = {
-		original_tag = SOV 
-		NOT = { has_completed_focus = SOV_gain_support_from_party_members } 
-	}
+	always = no
 }
 
 SOV_is_right_opposition = {
-	#custom_trigger_tooltip = {
-		#tooltip = SOV_is_right_opposition_tt
-		SOV = { has_completed_focus = SOV_the_right_opposition }
-	#}
+	always = no
 }
 
 SOV_is_exiles = {
-	#custom_trigger_tooltip = {
-		#tooltip = SOV_is_exiles_tt
-		SOV = { always = no }
-	#}
-}
-
-SOV_is_opposition = {
-	custom_trigger_tooltip = {
-		tooltip = SOV_is_opposition_tt
-		OR = {
-			SOV_is_left_opposition = yes 
-			SOV_is_right_opposition = yes 
-			SOV_is_exiles = yes 
-		}
-	}
+	always = no
 }
 
 

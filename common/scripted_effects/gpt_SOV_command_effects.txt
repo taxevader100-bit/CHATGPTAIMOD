@@ -1,0 +1,73 @@
+# The Party against the Red Army. Focuses, decisions and events call the push effects, never raw values.
+SOV_command_setup = {
+	if = {
+		limit = { NOT = { has_power_balance = { id = SOV_command_balance } } }
+		hidden_effect = {
+			set_power_balance = { id = SOV_command_balance set_default = yes }
+		}
+	}
+}
+SOV_party_small = {
+	SOV_command_setup = yes
+	add_power_balance_value = {
+		id = SOV_command_balance
+		value = -0.05
+		tooltip_side = SOV_command_party_side
+	}
+}
+SOV_party_medium = {
+	SOV_command_setup = yes
+	add_power_balance_value = {
+		id = SOV_command_balance
+		value = -0.12
+		tooltip_side = SOV_command_party_side
+	}
+}
+SOV_army_small = {
+	SOV_command_setup = yes
+	add_power_balance_value = {
+		id = SOV_command_balance
+		value = 0.05
+		tooltip_side = SOV_command_army_side
+	}
+}
+SOV_army_medium = {
+	SOV_command_setup = yes
+	add_power_balance_value = {
+		id = SOV_command_balance
+		value = 0.12
+		tooltip_side = SOV_command_army_side
+	}
+}
+# Six sessions in turn, so none repeats before the others have been held.
+SOV_next_stavka_session = {
+	add_to_variable = { SOV_stavka_session = 1 }
+	if = {
+		limit = { check_variable = { SOV_stavka_session > 6 } }
+		set_variable = { SOV_stavka_session = 1 }
+	}
+	if = {
+		limit = { check_variable = { SOV_stavka_session = 1 } }
+		country_event = { id = sov_stavka.1 hours = 6 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_stavka_session = 2 } }
+		country_event = { id = sov_stavka.2 hours = 6 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_stavka_session = 3 } }
+		country_event = { id = sov_stavka.3 hours = 6 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_stavka_session = 4 } }
+		country_event = { id = sov_stavka.4 hours = 6 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_stavka_session = 5 } }
+		country_event = { id = sov_stavka.5 hours = 6 }
+	}
+	else_if = {
+		limit = { check_variable = { SOV_stavka_session = 6 } }
+		country_event = { id = sov_stavka.6 hours = 6 }
+	}
+}

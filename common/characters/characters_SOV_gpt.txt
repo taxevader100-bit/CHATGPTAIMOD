@@ -1301,7 +1301,7 @@ SOV_maksim_purkayev={
 			legacy_id = 0
 			visible = {
 				NOT = { has_character_flag = SOV_exiled_flag }
-				has_completed_focus = SOV_restore_cossack_units
+				has_completed_focus = SOV_lessons_of_spain
 			}
 		}
 	}
@@ -1506,14 +1506,7 @@ SOV_maksim_purkayev={
 				small = "GFX_idea_mikhail_kalinin"
 			}
 		}
-		allowed_civil_war = {
-			OR = {
-				SOV_advisor_is_aligned_left = yes 
-				SOV_advisor_is_aligned_right = yes 
-				SOV_advisor_is_aligned_centre = yes 
-			}
-			has_government = communism
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -1548,14 +1541,7 @@ SOV_maksim_purkayev={
 				small = "GFX_idea_nikita_khrushchev"
 			}
 		}
-		allowed_civil_war = {
-			OR = {
-				SOV_advisor_is_aligned_left = yes 
-				SOV_advisor_is_aligned_right = yes 
-				SOV_advisor_is_aligned_centre = yes 
-			}
-			has_government = communism
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -1690,7 +1676,7 @@ SOV_maksim_purkayev={
 				}
 			}
 			traits = {
-				head_of_the_nkvd_yagoda_initial
+				head_of_the_nkvd_yagoda
 			}
 		}
 	}
@@ -1732,15 +1718,7 @@ SOV_maksim_purkayev={
 				NOT = { has_idea = SOV_lavrenty_beriya }
 			}
 			traits = {
-				head_of_the_nkvd_yezhov_initial 
-			}
-			on_add = {
-				ROOT = { add_to_variable = { SOV_paranoia_weekly_modifiers_amount = 2 } }
-				SOV_paranoia_modifier_update_gui_tooltip = yes
-			}
-			on_remove = {
-				ROOT = { subtract_from_variable = { SOV_paranoia_weekly_modifiers_amount = 2 } }
-				SOV_paranoia_modifier_update_gui_tooltip = yes
+				head_of_the_nkvd_yezhov 
 			}
 		}
 	}
@@ -1782,19 +1760,12 @@ SOV_maksim_purkayev={
 				available = {
 					NOT = { has_idea = SOV_nikolay_yezhov }
 					NOT = { has_idea = SOV_genrikh_yagoda }
+					has_country_flag = SOV_purge_ended_flag
 					NOT = { is_country_leader = yes }
 				}
 
 				traits = {
-					head_of_the_nkvd_beriya_initial
-				}
-				on_add = {
-					ROOT = { add_to_variable = { SOV_paranoia_weekly_modifiers_amount = 2 } }
-					SOV_paranoia_modifier_update_gui_tooltip = yes
-				}
-				on_remove = {
-					ROOT = { subtract_from_variable = { SOV_paranoia_weekly_modifiers_amount = 2 } }
-					SOV_paranoia_modifier_update_gui_tooltip = yes
+					head_of_the_nkvd_beriya
 				}
 			}
 		}
@@ -1833,18 +1804,11 @@ SOV_maksim_purkayev={
 				available = {
 					NOT = { has_idea = SOV_nikolay_yezhov }
 					NOT = { has_idea = SOV_genrikh_yagoda }
+					has_country_flag = SOV_purge_ended_flag
 				}
 
 				traits = {
-					head_of_the_nkvd_beriya_initial
-				}
-				on_add = {
-					ROOT = { add_to_variable = { SOV_paranoia_weekly_modifiers_amount = 3 } }
-					SOV_paranoia_modifier_update_gui_tooltip = yes
-				}
-				on_remove = {
-					ROOT = { subtract_from_variable = { SOV_paranoia_weekly_modifiers_amount = 3 } }
-					SOV_paranoia_modifier_update_gui_tooltip = yes
+					head_of_the_nkvd_beriya
 				}
 			}
 		}
@@ -1857,14 +1821,7 @@ SOV_maksim_purkayev={
 				small = "GFX_idea_soviet_vsevolod_merkulov"
 			}
 		}
-		allowed_civil_war = {
-			OR = {
-				SOV_advisor_is_aligned_left = yes 
-				SOV_advisor_is_aligned_right = yes 
-				SOV_advisor_is_aligned_centre = yes 
-			}
-			has_government = communism
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -1965,18 +1922,7 @@ SOV_maksim_purkayev={
 				small = "GFX_idea_SOV_lev_trotsky"
 			}
 		}
-		allowed_civil_war = { 
-			OR = {
-				AND = {
-					tag = SOV 
-					has_government = communism
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism 
-				}
-			}
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -1984,10 +1930,7 @@ SOV_maksim_purkayev={
 			allowed = {
 				original_tag = SOV
 			}
-			on_add = {
-				set_global_flag = flag_trotsky_returning_to_ussr_from_mexico
-				MEX = { country_event = { id = mexico.22 } }		
-			}
+			
 			
 			visible = {
 				NOT = {
@@ -1997,28 +1940,7 @@ SOV_maksim_purkayev={
 					has_global_flag = trotsky_dead
 				}
 			}
-			available = {
-				OR = {
-					has_completed_focus = SOV_reigniting_the_revolutionary_spirit
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-				IF = {
-					limit = {
-						has_global_flag = flag_mexico_invited_trotsky_to_government
-						NOT = { has_global_flag = flag_trotsky_has_returned_to_ussr_from_mexico }
-						SOV_is_opposition = yes 
-					}
-					MEX = { 
-						NOT = { has_idea = MEX_leon_trotsky }
-						NOT = { has_country_leader = { character = MEX_leon_trotsky } } 
-					}
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				pc_military_naval_affairs
 			}
@@ -2035,18 +1957,7 @@ SOV_maksim_purkayev={
 				small = "GFX_idea_SOV_ivan_smirnov_imprisoned"
 			}
 		}
-		allowed_civil_war = { 
-			OR = {
-				AND = {
-					tag = SOV 
-					has_government = communism
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism 
-				}
-			}
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -2058,29 +1969,7 @@ SOV_maksim_purkayev={
 				NOT = { has_character_flag = SOV_character_purged_flag }
 				
 			}
-			available = {
-				OR = {
-					has_global_flag = SOV_soviet_civil_war
-					has_global_flag = SOV_soviet_civil_war_over
-				}
-				OR = {
-					has_completed_focus = SOV_integrate_smirnovs_bloc
-					has_completed_focus = SOV_return_democracy_to_the_party
-				}
-				is_country_leader = no
-				if = {
-					limit = {
-						has_character_flag = SOV_imprisoned_flag
-					}
-					NOT = { has_character_flag = SOV_imprisoned_flag } #For flavor purposes only -> Removed in the appropriate focus/event/dec
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				head_directorate_of_new_buildings 
 			}
@@ -2094,18 +1983,7 @@ SOV_maksim_purkayev={
 				small = "GFX_idea_SOV_ivar_smilga_imprisoned"
 			}
 		}
-		allowed_civil_war = { 
-			OR = {
-				AND = {
-					tag = SOV 
-					has_government = communism
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism 
-				}
-			}
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -2118,24 +1996,7 @@ SOV_maksim_purkayev={
 					has_character_flag = SOV_character_purged_flag 
 				}
 			}
-			available = {
-				OR = {
-					has_completed_focus = SOV_integrate_smirnovs_bloc
-					has_completed_focus = SOV_return_democracy_to_the_party
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_imprisoned_flag
-					}
-					NOT = { has_character_flag = SOV_imprisoned_flag } #For flavor purposes only -> Removed in the appropriate focus/event/dec
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				soviet_economist
 			}
@@ -2152,24 +2013,7 @@ SOV_maksim_purkayev={
 			}
 		}
 
-		allowed_civil_war = {
-			OR = {
-				AND = {
-					tag = SOV
-					SOV_is_left_opposition = yes 
-					has_completed_focus = SOV_bring_old_trotskyists_back
-				}
-				AND = {
-					tag = SOV
-					SOV_is_right_opposition = yes 
-					has_completed_focus = SOV_cooperation_against_stalin 
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism 
-				}
-			}
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -2182,24 +2026,7 @@ SOV_maksim_purkayev={
 					has_character_flag = SOV_character_purged_flag 
 				}
 			}
-			available = {
-				OR = {
-					AND = {
-						SOV_is_left_opposition = yes 
-						has_completed_focus = SOV_bring_old_trotskyists_back
-					}
-					AND = {
-						SOV_is_right_opposition = yes 
-						has_completed_focus = SOV_cooperation_against_stalin 
-					}
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				international_revolutionary 
 			}
@@ -2214,24 +2041,7 @@ SOV_maksim_purkayev={
 			}
 		}
 
-		allowed_civil_war = {
-			OR = {
-				AND = {
-					tag = SOV
-					SOV_is_left_opposition = yes 
-					has_completed_focus = SOV_bring_old_trotskyists_back
-				}
-				AND = {
-					tag = SOV
-					SOV_is_right_opposition = yes 
-					has_completed_focus = SOV_cooperation_against_stalin 
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism 
-				}
-			}
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -2244,26 +2054,7 @@ SOV_maksim_purkayev={
 					has_character_flag = SOV_character_purged_flag 
 				}
 			}
-			available = {
-				OR = {
-					AND = {
-						tag = SOV
-						SOV_is_left_opposition = yes 
-						has_completed_focus = SOV_bring_old_trotskyists_back
-					}
-					AND = {
-						tag = SOV
-						SOV_is_right_opposition = yes 
-						has_completed_focus = SOV_cooperation_against_stalin 
-					}
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				ecomonist_publicist 
 			}
@@ -2277,18 +2068,7 @@ SOV_maksim_purkayev={
 				small = "GFX_idea_SOV_aleksandr_shlyapnikov_imprisoned"
 			}
 		}
-		allowed_civil_war = { 
-			OR = {
-				AND = {
-					tag = SOV 
-					has_government = communism
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism 
-				}
-			}
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -2301,24 +2081,7 @@ SOV_maksim_purkayev={
 					has_character_flag = SOV_character_purged_flag 
 				}
 			}
-			available = {
-				OR = {
-					SOV_is_left_opposition = yes
-					has_completed_focus = SOV_return_democracy_to_the_party
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_imprisoned_flag
-					}
-					NOT = { has_character_flag = SOV_imprisoned_flag } #For flavor purposes only -> Removed in the appropriate focus/event/dec
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				left_trade_unionist
 			}
@@ -2336,20 +2099,7 @@ SOV_maksim_purkayev={
 			}
 		}
 
-		allowed_civil_war = {
-			OR = {
-				SOV_is_right_opposition = yes 
-				AND = {
-					SOV_is_left_opposition = yes 
-					has_completed_focus = SOV_cooperation_against_stalin 
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism 
-				}
-			}
-
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -2362,22 +2112,7 @@ SOV_maksim_purkayev={
 					has_character_flag = SOV_character_purged_flag 
 				}
 			}
-			available = {
-				OR = {
-					SOV_is_right_opposition = yes 
-					AND = {
-						SOV_is_left_opposition = yes 
-						has_completed_focus = SOV_cooperation_against_stalin 
-					}
-				}
-				is_country_leader = no
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				economy_reformer 
 			}
@@ -2396,19 +2131,7 @@ SOV_maksim_purkayev={
 			}
 		}
 
-		allowed_civil_war = {
-			OR = {
-				SOV_is_right_opposition = yes 
-				AND = {
-					SOV_is_left_opposition = yes 
-					has_completed_focus = SOV_cooperation_against_stalin 
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism 
-				}
-			}
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -2421,22 +2144,7 @@ SOV_maksim_purkayev={
 					has_character_flag = SOV_character_purged_flag 
 				}
 			}
-			available = {
-				OR = {
-					SOV_is_right_opposition = yes 
-					AND = {
-						SOV_is_left_opposition = yes 
-						has_completed_focus = SOV_cooperation_against_stalin 
-					}
-				}
-				is_country_leader = no
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			
 			traits = {
 				peoples_commissar_for_posts_and_telegraphs 
@@ -2451,18 +2159,7 @@ SOV_maksim_purkayev={
 				small = "GFX_idea_SOV_mikhail_tomsky"
 			}
 		}
-		allowed_civil_war = { 
-			OR = {
-				AND = {
-					tag = SOV 
-					has_government = communism
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism 
-				}
-			}
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -2475,18 +2172,7 @@ SOV_maksim_purkayev={
 					has_character_flag = SOV_character_purged_flag 
 				}
 			}
-			available = {
-				OR = {
-					SOV_is_right_opposition = yes
-					has_completed_focus = SOV_return_democracy_to_the_party
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				right_trade_unionist 
 			}
@@ -2515,18 +2201,7 @@ SOV_maksim_purkayev={
 					has_character_flag = SOV_character_purged_flag 
 				}
 			}
-			available = {
-				OR = {
-					always = no 
-					has_completed_focus = SOV_return_democracy_to_the_party
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				peoples_commissar_of_finance 
 			}
@@ -2543,18 +2218,7 @@ SOV_maksim_purkayev={
 				small = "GFX_idea_SOV_grigory_zinovyev_imprisoned"
 			}
 		}
-		allowed_civil_war = { 
-			OR = {
-				AND = {
-					tag = SOV 
-					has_government = communism
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism 
-				}
-			}
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -2567,29 +2231,7 @@ SOV_maksim_purkayev={
 					has_character_flag = SOV_character_purged_flag 
 				}
 			}
-			available = {
-				has_completed_focus = SOV_return_democracy_to_the_party
-				OR = {
-					has_global_flag = SOV_soviet_civil_war
-					has_global_flag = SOV_soviet_civil_war_over
-					AND = {
-						always = no
-						always = no
-					}
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_imprisoned_flag
-					}
-					NOT = { has_character_flag = SOV_imprisoned_flag } #For flavor purposes only -> Removed in the appropriate focus/event/dec
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				communist_theorist
 			}
@@ -2606,18 +2248,7 @@ SOV_maksim_purkayev={
 				small = "GFX_idea_SOV_lev_kamenev_imprisoned"
 			}
 		}
-		allowed_civil_war = { 
-			OR = {
-				AND = {
-					tag = SOV 
-					has_government = communism
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism 
-				}
-			}
-		}
+		allowed_civil_war = { has_government = communism }
 
 		advisor = {
 			slot = political_advisor
@@ -2630,10 +2261,7 @@ SOV_maksim_purkayev={
 					has_character_flag = SOV_character_purged_flag 
 				}
 			}
-			available = {
-				has_completed_focus = SOV_return_democracy_to_the_party
-				
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				appeasing_technocrat 
 			}
@@ -2648,22 +2276,7 @@ SOV_maksim_purkayev={
 			}
 		}
 
-		allowed_civil_war = {
-			OR = {
-				AND = {
-					SOV_is_left_opposition = yes 
-					always = no
-				}
-				AND = {
-					SOV_is_right_opposition = yes 
-					always = no 
-				}
-				AND = {
-					SOV_is_exiles = yes 
-					has_government = communism
-				}
-			}
-		}
+		allowed_civil_war = { has_government = communism }
 
 
 		advisor = {
@@ -2677,10 +2290,7 @@ SOV_maksim_purkayev={
 					has_character_flag = SOV_character_purged_flag 
 				}
 			}
-			available = {
-				has_completed_focus = SOV_return_democracy_to_the_party
-				
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = {
 				anti_stalinist_propagandist 
 			}
@@ -2709,7 +2319,7 @@ SOV_maksim_purkayev={
 			}
 			available = {
 				OR = {
-					has_completed_focus = SOV_war_heroes
+					has_completed_focus = SOV_expand_the_agitprop
 				}
 			}
 			traits = {
@@ -3042,19 +2652,7 @@ SOV_maksim_purkayev={
 			allowed = {
 				original_tag = SOV
 			}
-			available = {
-				SOV_is_exiles = yes
-				OR = {
-					has_global_flag = SOV_soviet_civil_war
-					has_global_flag = SOV_soviet_civil_war_over
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = { victory_through_airpower }
 		}
 	}
@@ -3082,19 +2680,7 @@ SOV_maksim_purkayev={
 			allowed = {
 				original_tag = SOV
 			}
-			available = {
-				SOV_is_exiles = yes
-				OR = {
-					has_global_flag = SOV_soviet_civil_war
-					has_global_flag = SOV_soviet_civil_war_over
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = { air_chief_reform_2 }
 		}
 	}
@@ -3122,19 +2708,7 @@ SOV_maksim_purkayev={
 			allowed = {
 				original_tag = SOV
 			}
-			available = {
-				SOV_is_exiles = yes
-				OR = {
-					has_global_flag = SOV_soviet_civil_war
-					has_global_flag = SOV_soviet_civil_war_over
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = { air_chief_all_weather_2 }
 		}
 	}
@@ -3163,19 +2737,7 @@ SOV_maksim_purkayev={
 			allowed = {
 				original_tag = SOV
 			}
-			available = {
-				SOV_is_exiles = yes
-				OR = {
-					has_global_flag = SOV_soviet_civil_war
-					has_global_flag = SOV_soviet_civil_war_over
-				}
-				if = {
-					limit = {
-						has_character_flag = SOV_exiled_flag
-					}
-					NOT = { has_character_flag = SOV_exiled_flag }
-				}
-			}
+			available = { always = no } # purge target only: the opposition paths are gone
 			traits = { air_air_superiority_2 }
 		}
 	}	

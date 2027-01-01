@@ -1,0 +1,644 @@
+add_namespace = sov_terror
+add_namespace = sov_plan
+
+# The end of the purge looks back at the lists. The other stages need no event, their focus or the tooltip says it all.
+
+country_event = {
+	id = sov_terror.6
+	title = sov_terror.6.t
+	desc = sov_terror.6.d
+	picture = GFX_report_event_stalin_01
+	is_triggered_only = yes
+	option = {
+		name = sov_terror.6.b
+		trigger = { check_variable = { SOV_lists_saved > 4 } }
+		ai_chance = { base = 10 }
+		SOV_recover_org = yes
+		SOV_recover_planning = yes
+		add_stability = 0.05
+		SOV_army_medium = yes
+	}
+	option = {
+		name = sov_terror.6.c
+		trigger = { check_variable = { SOV_lists_signed > 6 } }
+		ai_chance = { base = 10 }
+		add_political_power = 200
+		SOV_party_medium = yes
+	}
+	option = {
+		name = sov_terror.6.a
+		ai_chance = { base = 1 }
+		add_political_power = 25
+	}
+}
+
+# The lists of the NKVD, one every second month while the purge runs (SOV_next_list). Each has its own price and its own reward. After the eighth, only plain lists come.
+country_event = {
+	id = sov_terror.11
+	title = sov_terror.11.t
+	desc = sov_terror.11.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+	option = {
+		name = sov_terror.11.a
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_production_speed_industrial_complex_factor = -0.05 tooltip = production_speed_industrial_complex_factor_tt }
+		add_political_power = 25
+		army_experience = -15
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_signed = 1 } }
+	}
+	option = {
+		name = sov_terror.11.b
+		trigger = { NOT = { has_political_power < 50 } }
+		ai_chance = { base = 40 }
+		add_tech_bonus = { name = SOV_list_railways bonus = 1.0 uses = 1 category = train_tech }
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+		SOV_purge_progress_5 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_saved = 1 } }
+	}
+	option = {
+		name = sov_terror.proof
+		ai_chance = { base = 30 }
+		SOV_paranoia_very_low_increase_effect = yes
+	}
+}
+
+country_event = {
+	id = sov_terror.12
+	title = sov_terror.12.t
+	desc = sov_terror.12.d
+	picture = GFX_report_event_soviet_purge_officers_02
+	is_triggered_only = yes
+	option = {
+		name = sov_terror.12.a
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = SOV_modify_purged_army_tt
+		SOV_hurt_org = yes
+		add_political_power = 25
+		army_experience = -15
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_signed = 1 } }
+	}
+	option = {
+		name = sov_terror.12.b
+		trigger = { NOT = { has_political_power < 50 } }
+		ai_chance = { base = 40 }
+		army_experience = 40
+		add_command_power = 25
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+		SOV_purge_progress_5 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_saved = 1 } }
+	}
+	option = {
+		name = sov_terror.proof
+		ai_chance = { base = 30 }
+		SOV_paranoia_very_low_increase_effect = yes
+	}
+}
+
+country_event = {
+	id = sov_terror.13
+	title = sov_terror.13.t
+	desc = sov_terror.13.d
+	picture = GFX_report_event_SOV_purge_aircraft_1
+	is_triggered_only = yes
+	option = {
+		name = sov_terror.13.a
+		ai_chance = { base = 30 }
+		air_experience = -25
+		add_political_power = 25
+		army_experience = -15
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_signed = 1 } }
+	}
+	option = {
+		name = sov_terror.13.b
+		trigger = { NOT = { has_political_power < 50 } }
+		ai_chance = { base = 40 }
+		add_tech_bonus = { name = SOV_list_designers bonus = 1.0 uses = 1 category = plane_modules_tech }
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+		SOV_purge_progress_5 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_saved = 1 } }
+	}
+	option = {
+		name = sov_terror.proof
+		ai_chance = { base = 30 }
+		SOV_paranoia_very_low_increase_effect = yes
+	}
+}
+
+country_event = {
+	id = sov_terror.14
+	title = sov_terror.14.t
+	desc = sov_terror.14.d
+	picture = GFX_report_event_SOV_national_academy_of_sciences
+	is_triggered_only = yes
+	option = {
+		name = sov_terror.14.a
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = SOV_modify_terror_tt
+		add_to_variable = { SOV_terror_research_speed_factor = -0.05 tooltip = research_speed_factor_tt }
+		add_political_power = 25
+		army_experience = -15
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_signed = 1 } }
+	}
+	option = {
+		name = sov_terror.14.b
+		trigger = { NOT = { has_political_power < 50 } }
+		ai_chance = { base = 40 }
+		add_tech_bonus = { name = SOV_list_observatory bonus = 1.0 uses = 1 category = electronics }
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+		SOV_purge_progress_5 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_saved = 1 } }
+	}
+	option = {
+		name = sov_terror.proof
+		ai_chance = { base = 30 }
+		SOV_paranoia_very_low_increase_effect = yes
+	}
+}
+
+country_event = {
+	id = sov_terror.15
+	title = sov_terror.15.t
+	desc = sov_terror.15.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = sov_terror.15.a
+		ai_chance = { base = 30 }
+		add_manpower = -50000
+		add_political_power = 25
+		army_experience = -15
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_signed = 1 } }
+	}
+	option = {
+		name = sov_terror.15.b
+		trigger = { NOT = { has_political_power < 50 } }
+		ai_chance = { base = 40 }
+		add_manpower = 75000
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+		SOV_purge_progress_5 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_saved = 1 } }
+	}
+	option = {
+		name = sov_terror.proof
+		ai_chance = { base = 30 }
+		SOV_paranoia_very_low_increase_effect = yes
+	}
+}
+
+country_event = {
+	id = sov_terror.16
+	title = sov_terror.16.t
+	desc = sov_terror.16.d
+	picture = GFX_report_event_aggressive_farmers
+	is_triggered_only = yes
+	option = {
+		name = sov_terror.16.a
+		ai_chance = { base = 30 }
+		add_stability = -0.05
+		add_political_power = 25
+		army_experience = -15
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_signed = 1 } }
+	}
+	option = {
+		name = sov_terror.16.b
+		trigger = { NOT = { has_political_power < 50 } }
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+		SOV_purge_progress_5 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_saved = 1 } }
+	}
+	option = {
+		name = sov_terror.proof
+		ai_chance = { base = 30 }
+		SOV_paranoia_very_low_increase_effect = yes
+	}
+}
+
+country_event = {
+	id = sov_terror.17
+	title = sov_terror.17.t
+	desc = sov_terror.17.d
+	picture = GFX_report_event_SOV_purge_aircraft_2
+	is_triggered_only = yes
+	option = {
+		name = sov_terror.17.a
+		ai_chance = { base = 30 }
+		add_command_power = -20
+		add_political_power = 25
+		army_experience = -15
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_signed = 1 } }
+	}
+	option = {
+		name = sov_terror.17.b
+		trigger = { NOT = { has_political_power < 50 } }
+		ai_chance = { base = 40 }
+		add_tech_bonus = { name = SOV_list_rockets bonus = 1.0 uses = 1 category = rocketry }
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+		SOV_purge_progress_5 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_saved = 1 } }
+	}
+	option = {
+		name = sov_terror.proof
+		ai_chance = { base = 30 }
+		SOV_paranoia_very_low_increase_effect = yes
+	}
+}
+
+country_event = {
+	id = sov_terror.18
+	title = sov_terror.18.t
+	desc = sov_terror.18.d
+	picture = GFX_report_event_tank_factory
+	is_triggered_only = yes
+	option = {
+		name = sov_terror.18.a
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = -0.05 tooltip = production_factory_start_efficiency_factor_tt }
+		add_political_power = 25
+		army_experience = -15
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_signed = 1 } }
+	}
+	option = {
+		name = sov_terror.18.b
+		trigger = { NOT = { has_political_power < 50 } }
+		ai_chance = { base = 40 }
+		add_tech_bonus = { name = SOV_list_tank_works bonus = 1.0 uses = 1 category = armor }
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+		SOV_purge_progress_5 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_saved = 1 } }
+	}
+	option = {
+		name = sov_terror.proof
+		ai_chance = { base = 30 }
+		SOV_paranoia_very_low_increase_effect = yes
+	}
+}
+
+country_event = {
+	id = sov_terror.19
+	title = sov_terror.19.t
+	desc = sov_terror.19.d
+	picture = GFX_report_event_soviet_purge_officers_01
+	is_triggered_only = yes
+	option = {
+		name = sov_terror.19.a
+		ai_chance = { base = 30 }
+		add_political_power = 25
+		army_experience = -15
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_signed = 1 } }
+	}
+	option = {
+		name = sov_terror.19.b
+		trigger = { NOT = { has_political_power < 50 } }
+		ai_chance = { base = 40 }
+		army_experience = 15
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+		SOV_purge_progress_5 = yes
+		hidden_effect = { add_to_variable = { SOV_lists_saved = 1 } }
+	}
+	option = {
+		name = sov_terror.proof
+		ai_chance = { base = 30 }
+		SOV_paranoia_very_low_increase_effect = yes
+	}
+}
+
+# Suspicion at 100
+country_event = {
+	id = sov_terror.20
+	title = sov_terror.20.t
+	desc = sov_terror.20.d
+	picture = GFX_report_event_soviet_purge_politicians
+	is_triggered_only = yes
+	option = {
+		name = sov_terror.20.a
+		ai_chance = { base = 1 }
+		add_political_power = -50
+		if = {
+			# Only the first two waves cost the army something for good
+			limit = { check_variable = { SOV_waves < 2 } }
+			custom_effect_tooltip = SOV_modify_purged_army_tt
+			SOV_hurt_regain = yes
+			SOV_hurt_planning = yes
+		}
+		custom_effect_tooltip = SOV_suspicion_50_tt
+		hidden_effect = {
+			add_to_variable = { SOV_waves = 1 }
+			set_variable = { SOV_paranoia = 50 }
+			SOV_paranoia_clamp_and_update_ui_effect = yes
+		}
+	}
+	# Expensive, and the next wave comes sooner, but the army stays whole
+	option = {
+		name = sov_terror.20.b
+		trigger = {
+			has_political_power > 149
+			check_variable = { SOV_waves < 2 }
+		}
+		ai_chance = { base = 1 }
+		add_political_power = -150
+		custom_effect_tooltip = SOV_suspicion_75_tt
+		hidden_effect = {
+			set_variable = { SOV_paranoia = 75 }
+			SOV_paranoia_clamp_and_update_ui_effect = yes
+		}
+	}
+}
+
+# A missed quota, one event for each sector
+country_event = {
+	id = sov_plan.11
+	title = sov_plan.11.t
+	desc = sov_plan.11.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = sov_plan.1.a
+		trigger = { SOV_purge_is_running = yes }
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = -0.05 tooltip = production_factory_start_efficiency_factor_tt }
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+	}
+	option = {
+		name = sov_plan.1.b
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+	}
+	option = {
+		name = sov_plan.1.c
+		ai_chance = { base = 20 }
+		custom_effect_tooltip = SOV_correct_the_figures_tt
+		hidden_effect = {
+			random_list = {
+				50 = {
+					SOV_sector_up_heavy = yes
+				}
+				50 = {
+					country_event = { id = sov_plan.3 hours = 6 }
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sov_plan.12
+	title = sov_plan.12.t
+	desc = sov_plan.12.d
+	picture = GFX_report_event_tank_factory
+	is_triggered_only = yes
+	option = {
+		name = sov_plan.1.a
+		trigger = { SOV_purge_is_running = yes }
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = -0.05 tooltip = production_factory_start_efficiency_factor_tt }
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+	}
+	option = {
+		name = sov_plan.1.b
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+	}
+	option = {
+		name = sov_plan.1.c
+		ai_chance = { base = 20 }
+		custom_effect_tooltip = SOV_correct_the_figures_tt
+		hidden_effect = {
+			random_list = {
+				50 = {
+					SOV_sector_up_arms = yes
+				}
+				50 = {
+					country_event = { id = sov_plan.3 hours = 6 }
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sov_plan.13
+	title = sov_plan.13.t
+	desc = sov_plan.13.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = sov_plan.1.a
+		trigger = { SOV_purge_is_running = yes }
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = -0.05 tooltip = production_factory_start_efficiency_factor_tt }
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+	}
+	option = {
+		name = sov_plan.1.b
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+	}
+	option = {
+		name = sov_plan.1.c
+		ai_chance = { base = 20 }
+		custom_effect_tooltip = SOV_correct_the_figures_tt
+		hidden_effect = {
+			random_list = {
+				50 = {
+					SOV_sector_up_steel = yes
+				}
+				50 = {
+					country_event = { id = sov_plan.3 hours = 6 }
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sov_plan.14
+	title = sov_plan.14.t
+	desc = sov_plan.14.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = sov_plan.1.a
+		trigger = { SOV_purge_is_running = yes }
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = -0.05 tooltip = production_factory_start_efficiency_factor_tt }
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+	}
+	option = {
+		name = sov_plan.1.b
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+	}
+	option = {
+		name = sov_plan.1.c
+		ai_chance = { base = 20 }
+		custom_effect_tooltip = SOV_correct_the_figures_tt
+		hidden_effect = {
+			random_list = {
+				50 = {
+					SOV_sector_up_guns = yes
+				}
+				50 = {
+					country_event = { id = sov_plan.3 hours = 6 }
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sov_plan.15
+	title = sov_plan.15.t
+	desc = sov_plan.15.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+	option = {
+		name = sov_plan.1.a
+		trigger = { SOV_purge_is_running = yes }
+		ai_chance = { base = 30 }
+		custom_effect_tooltip = SOV_modify_fyp_ns_intro
+		add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = -0.05 tooltip = production_factory_start_efficiency_factor_tt }
+		SOV_paranoia_medium_decrease_effect = yes
+		SOV_purge_progress_15 = yes
+	}
+	option = {
+		name = sov_plan.1.b
+		ai_chance = { base = 50 }
+		add_political_power = -50
+		SOV_paranoia_low_increase_effect = yes
+	}
+	option = {
+		name = sov_plan.1.c
+		ai_chance = { base = 20 }
+		custom_effect_tooltip = SOV_correct_the_figures_tt
+		hidden_effect = {
+			random_list = {
+				50 = {
+					SOV_sector_up_tanks = yes
+				}
+				50 = {
+					country_event = { id = sov_plan.3 hours = 6 }
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sov_plan.3
+	title = sov_plan.3.t
+	desc = sov_plan.3.d
+	picture = GFX_report_event_soviet_purge_speech
+	is_triggered_only = yes
+	option = {
+		name = sov_plan.3.a
+		ai_chance = { base = 1 }
+		add_political_power = -100
+		add_stability = -0.05
+	}
+	option = {
+		name = sov_plan.3.b
+		trigger = { SOV_purge_is_running = yes }
+		ai_chance = { base = 1 }
+		SOV_paranoia_high_increase_effect = yes
+	}
+}
+
+# The fifth, tenth and fifteenth quota
+country_event = {
+	id = sov_plan.21
+	title = sov_plan.21.t
+	desc = sov_plan.21.d
+	picture = GFX_report_event_soviet_purge_speech
+	is_triggered_only = yes
+	option = {
+		name = sov_plan.21.a
+		ai_chance = { base = 50 }
+		SOV_plan_gift_civ_3 = yes
+	}
+	option = {
+		name = sov_plan.21.b
+		ai_chance = { base = 50 }
+		SOV_plan_gift_mil_3 = yes
+	}
+}
+
+country_event = {
+	id = sov_plan.22
+	title = sov_plan.22.t
+	desc = sov_plan.22.d
+	picture = GFX_report_event_stalin_01
+	is_triggered_only = yes
+	option = {
+		name = sov_plan.22.a
+		ai_chance = { base = 50 }
+		SOV_plan_gift_civ_4 = yes
+	}
+	option = {
+		name = sov_plan.22.b
+		ai_chance = { base = 50 }
+		SOV_plan_gift_mil_4 = yes
+	}
+}
+
+country_event = {
+	id = sov_plan.23
+	title = sov_plan.23.t
+	desc = sov_plan.23.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = sov_plan.23.a
+		ai_chance = { base = 50 }
+		SOV_plan_gift_civ_5 = yes
+	}
+	option = {
+		name = sov_plan.23.b
+		ai_chance = { base = 50 }
+		SOV_plan_gift_mil_5 = yes
+	}
+}

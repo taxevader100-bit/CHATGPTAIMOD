@@ -392,6 +392,41 @@ NOT = {tag = MON}
 			
 			cancel_if_invalid = no
 		}
+		# Soviet Union only, given by SOV_third_five_year_plan
+		planned_economy_armament = {
+			picture = war_economy
+			allowed = { original_tag = SOV }
+			available = { has_completed_focus = SOV_third_five_year_plan }
+			ai_will_do = { factor = 0 }
+			cost = 150
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.15
+				production_speed_arms_factory_factor = 0.4
+				conversion_cost_civ_to_mil_factor = -0.25
+			}
+
+			cancel_if_invalid = no
+		}
+		# Soviet Union only, given by SOV_war_plan
+		planned_economy_total = {
+			picture = tot_economic_mobilisation
+			allowed = { original_tag = SOV }
+			available = { has_completed_focus = SOV_war_plan }
+			ai_will_do = { factor = 0 }
+			cost = 150
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.1
+				production_speed_arms_factory_factor = 0.5
+				conversion_cost_civ_to_mil_factor = -0.4
+				production_speed_industrial_complex_factor = -0.2
+			}
+
+			cancel_if_invalid = no
+		}
 	}
 	
 	trade_laws = { 

@@ -1,0 +1,447 @@
+# Gosplan. A quota runs 240 days and at most two run at once. SOV_q_cap is raised by the plan focuses: 1, 2, 3.
+SOV_gosplan_category = {
+	SOV_promise_more = {
+		icon = GFX_decision_generic_speech
+		allowed = { original_tag = SOV }
+		visible = { has_completed_focus = SOV_shock_work NOT = { has_country_flag = SOV_promise_flag } }
+		available = { check_variable = { SOV_quotas_running < 2 } }
+		cost = 0
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_promise_more_tt
+			hidden_effect = { set_country_flag = SOV_promise_flag }
+		}
+	}
+	SOV_storming = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = SOV }
+		visible = { has_completed_focus = SOV_gosplan check_variable = { SOV_quotas_running > 0 } }
+		available = { always = yes }
+		cost = 35
+		fire_only_once = no
+		days_re_enable = 180
+		ai_will_do = { factor = 1 }
+		complete_effect = {
+			SOV_storm_the_quota = yes
+			add_stability = -0.05
+		}
+	}
+	SOV_quota_heavy = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = SOV }
+		visible = { check_variable = { SOV_q_heavy < SOV_q_cap } NOT = { has_active_mission = SOV_quota_heavy_mission } }
+		available = { custom_trigger_tooltip = { tooltip = SOV_two_quotas_tt check_variable = { SOV_quotas_running < 2 } } }
+		cost = 25
+		fire_only_once = no
+		ai_will_do = { factor = 3 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_quota_heavy_tt
+			SOV_quota_begins = yes
+			hidden_effect = {
+				if = { limit = { check_variable = { SOV_q_heavy = 0 } } set_variable = { SOV_add_heavy = 8 } }
+				else_if = { limit = { check_variable = { SOV_q_heavy = 1 } } set_variable = { SOV_add_heavy = 10 } }
+				else_if = { limit = { check_variable = { SOV_q_heavy = 2 } } set_variable = { SOV_add_heavy = 12 } }
+				if = {
+					limit = { has_country_flag = SOV_promise_flag }
+					clr_country_flag = SOV_promise_flag
+					set_country_flag = SOV_shock_heavy_flag
+					multiply_variable = { SOV_add_heavy = 1.5 }
+				}
+				set_variable = { SOV_t_heavy = num_of_civilian_factories }
+				add_to_variable = { SOV_t_heavy = SOV_add_heavy }
+				activate_mission = SOV_quota_heavy_mission
+			}
+		}
+	}
+	SOV_quota_heavy_mission = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_quota_heavy_goal_tt
+				check_variable = { num_of_civilian_factories = SOV_t_heavy compare = greater_than_or_equals }
+			}
+		}
+		days_mission_timeout = 240
+		fire_only_once = no
+		is_good = no
+		complete_effect = {
+			SOV_quota_done_heavy = yes
+		}
+		timeout_effect = {
+			SOV_quota_missed_heavy = yes
+		}
+	}
+	SOV_quota_arms = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = SOV }
+		visible = { check_variable = { SOV_q_arms < SOV_q_cap } NOT = { has_active_mission = SOV_quota_arms_mission } }
+		available = { custom_trigger_tooltip = { tooltip = SOV_two_quotas_tt check_variable = { SOV_quotas_running < 2 } } }
+		cost = 25
+		fire_only_once = no
+		ai_will_do = { factor = 3 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_quota_arms_tt
+			SOV_quota_begins = yes
+			hidden_effect = {
+				if = { limit = { check_variable = { SOV_q_arms = 0 } } set_variable = { SOV_add_arms = 10 } }
+				else_if = { limit = { check_variable = { SOV_q_arms = 1 } } set_variable = { SOV_add_arms = 15 } }
+				else_if = { limit = { check_variable = { SOV_q_arms = 2 } } set_variable = { SOV_add_arms = 20 } }
+				if = {
+					limit = { has_country_flag = SOV_promise_flag }
+					clr_country_flag = SOV_promise_flag
+					set_country_flag = SOV_shock_arms_flag
+					multiply_variable = { SOV_add_arms = 1.5 }
+				}
+				set_variable = { SOV_t_arms = num_of_military_factories }
+				add_to_variable = { SOV_t_arms = SOV_add_arms }
+				activate_mission = SOV_quota_arms_mission
+			}
+		}
+	}
+	SOV_quota_arms_mission = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_quota_arms_goal_tt
+				check_variable = { num_of_military_factories = SOV_t_arms compare = greater_than_or_equals }
+			}
+		}
+		days_mission_timeout = 240
+		fire_only_once = no
+		is_good = no
+		complete_effect = {
+			SOV_quota_done_arms = yes
+		}
+		timeout_effect = {
+			SOV_quota_missed_arms = yes
+		}
+	}
+	SOV_quota_steel = {
+		icon = GFX_decision_steel
+		allowed = { original_tag = SOV }
+		visible = { check_variable = { SOV_q_steel < SOV_q_cap } NOT = { has_active_mission = SOV_quota_steel_mission } }
+		available = { custom_trigger_tooltip = { tooltip = SOV_two_quotas_tt check_variable = { SOV_quotas_running < 2 } } }
+		cost = 25
+		fire_only_once = no
+		ai_will_do = { factor = 3 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_quota_steel_tt
+			SOV_quota_begins = yes
+			hidden_effect = {
+				if = { limit = { check_variable = { SOV_q_steel = 0 } } set_variable = { SOV_add_steel = 40 } }
+				else_if = { limit = { check_variable = { SOV_q_steel = 1 } } set_variable = { SOV_add_steel = 60 } }
+				else_if = { limit = { check_variable = { SOV_q_steel = 2 } } set_variable = { SOV_add_steel = 80 } }
+				if = {
+					limit = { has_country_flag = SOV_promise_flag }
+					clr_country_flag = SOV_promise_flag
+					set_country_flag = SOV_shock_steel_flag
+					multiply_variable = { SOV_add_steel = 1.5 }
+				}
+				set_variable = { SOV_t_steel = resource_produced@steel }
+				add_to_variable = { SOV_t_steel = SOV_add_steel }
+				activate_mission = SOV_quota_steel_mission
+			}
+		}
+	}
+	SOV_quota_steel_mission = {
+		icon = GFX_decision_steel
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_quota_steel_goal_tt
+				check_variable = { resource_produced@steel = SOV_t_steel compare = greater_than_or_equals }
+			}
+		}
+		days_mission_timeout = 240
+		fire_only_once = no
+		is_good = no
+		complete_effect = {
+			SOV_quota_done_steel = yes
+		}
+		timeout_effect = {
+			SOV_quota_missed_steel = yes
+		}
+	}
+	SOV_quota_guns = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = SOV }
+		visible = { check_variable = { SOV_q_guns < SOV_q_cap } NOT = { has_active_mission = SOV_quota_guns_mission_1 } NOT = { has_active_mission = SOV_quota_guns_mission_2 } NOT = { has_active_mission = SOV_quota_guns_mission_3 } }
+		available = { custom_trigger_tooltip = { tooltip = SOV_two_quotas_tt check_variable = { SOV_quotas_running < 2 } } }
+		cost = 25
+		fire_only_once = no
+		ai_will_do = { factor = 2 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_quota_guns_tt
+			SOV_quota_begins = yes
+			hidden_effect = {
+				if = { limit = { check_variable = { SOV_q_guns = 0 } } 
+					set_variable = { SOV_t_rifles = num_equipment@infantry_equipment }
+					add_to_variable = { SOV_t_rifles = 15000 }
+					set_variable = { SOV_t_cannon = num_equipment@artillery_equipment }
+					add_to_variable = { SOV_t_cannon = 600 }
+					activate_mission = SOV_quota_guns_mission_1
+				}
+				else_if = { limit = { check_variable = { SOV_q_guns = 1 } } 
+					set_variable = { SOV_t_rifles = num_equipment@infantry_equipment }
+					add_to_variable = { SOV_t_rifles = 30000 }
+					set_variable = { SOV_t_cannon = num_equipment@artillery_equipment }
+					add_to_variable = { SOV_t_cannon = 1200 }
+					set_variable = { SOV_t_support = num_equipment@support_equipment }
+					add_to_variable = { SOV_t_support = 1000 }
+					activate_mission = SOV_quota_guns_mission_2
+				}
+				else_if = { limit = { check_variable = { SOV_q_guns = 2 } } 
+					set_variable = { SOV_t_rifles = num_equipment@infantry_equipment }
+					add_to_variable = { SOV_t_rifles = 45000 }
+					set_variable = { SOV_t_cannon = num_equipment@artillery_equipment }
+					add_to_variable = { SOV_t_cannon = 2000 }
+					set_variable = { SOV_t_at = num_equipment@anti_tank_equipment }
+					add_to_variable = { SOV_t_at = 1000 }
+					activate_mission = SOV_quota_guns_mission_3
+				}
+			}
+		}
+	}
+	SOV_quota_guns_mission_1 = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_rifles_tt
+				check_variable = { num_equipment@infantry_equipment = SOV_t_rifles compare = greater_than_or_equals }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_cannon_tt
+				check_variable = { num_equipment@artillery_equipment = SOV_t_cannon compare = greater_than_or_equals }
+			}
+		}
+		days_mission_timeout = 240
+		fire_only_once = no
+		is_good = no
+		complete_effect = {
+			SOV_quota_done_guns = yes
+		}
+		timeout_effect = {
+			SOV_quota_missed_guns = yes
+		}
+	}
+	SOV_quota_guns_mission_2 = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_rifles_tt
+				check_variable = { num_equipment@infantry_equipment = SOV_t_rifles compare = greater_than_or_equals }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_cannon_tt
+				check_variable = { num_equipment@artillery_equipment = SOV_t_cannon compare = greater_than_or_equals }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_support_tt
+				check_variable = { num_equipment@support_equipment = SOV_t_support compare = greater_than_or_equals }
+			}
+		}
+		days_mission_timeout = 240
+		fire_only_once = no
+		is_good = no
+		complete_effect = {
+			SOV_quota_done_guns = yes
+		}
+		timeout_effect = {
+			SOV_quota_missed_guns = yes
+		}
+	}
+	SOV_quota_guns_mission_3 = {
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_rifles_tt
+				check_variable = { num_equipment@infantry_equipment = SOV_t_rifles compare = greater_than_or_equals }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_cannon_tt
+				check_variable = { num_equipment@artillery_equipment = SOV_t_cannon compare = greater_than_or_equals }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_at_tt
+				check_variable = { num_equipment@anti_tank_equipment = SOV_t_at compare = greater_than_or_equals }
+			}
+		}
+		days_mission_timeout = 240
+		fire_only_once = no
+		is_good = no
+		complete_effect = {
+			SOV_quota_done_guns = yes
+		}
+		timeout_effect = {
+			SOV_quota_missed_guns = yes
+		}
+	}
+	SOV_quota_tanks = {
+		icon = GFX_decision_generic_tank
+		allowed = { original_tag = SOV }
+		visible = { check_variable = { SOV_q_tanks < SOV_q_cap } NOT = { has_active_mission = SOV_quota_tanks_mission_1 } NOT = { has_active_mission = SOV_quota_tanks_mission_2 } NOT = { has_active_mission = SOV_quota_tanks_mission_3 } }
+		available = { custom_trigger_tooltip = { tooltip = SOV_two_quotas_tt check_variable = { SOV_quotas_running < 2 } } }
+		cost = 25
+		fire_only_once = no
+		ai_will_do = { factor = 2 }
+		complete_effect = {
+			custom_effect_tooltip = SOV_quota_tanks_tt
+			SOV_quota_begins = yes
+			hidden_effect = {
+				if = { limit = { check_variable = { SOV_q_tanks = 0 } } 
+					set_variable = { SOV_t_trucks = num_equipment@motorized_equipment }
+					add_to_variable = { SOV_t_trucks = 1000 }
+					set_variable = { SOV_t_fighters = num_equipment@small_plane_airframe }
+					add_to_variable = { SOV_t_fighters = 150 }
+					activate_mission = SOV_quota_tanks_mission_1
+				}
+				else_if = { limit = { check_variable = { SOV_q_tanks = 1 } } 
+					set_variable = { SOV_t_tanks = num_equipment@medium_tank_chassis }
+					add_to_variable = { SOV_t_tanks = 200 }
+					set_variable = { SOV_t_fighters = num_equipment@small_plane_airframe }
+					add_to_variable = { SOV_t_fighters = 300 }
+					activate_mission = SOV_quota_tanks_mission_2
+				}
+				else_if = { limit = { check_variable = { SOV_q_tanks = 2 } } 
+					set_variable = { SOV_t_tanks = num_equipment@medium_tank_chassis }
+					add_to_variable = { SOV_t_tanks = 600 }
+					set_variable = { SOV_t_cas = num_equipment@small_plane_cas_airframe }
+					add_to_variable = { SOV_t_cas = 300 }
+					activate_mission = SOV_quota_tanks_mission_3
+				}
+			}
+		}
+	}
+	SOV_quota_tanks_mission_1 = {
+		icon = GFX_decision_generic_tank
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_trucks_tt
+				check_variable = { num_equipment@motorized_equipment = SOV_t_trucks compare = greater_than_or_equals }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_fighters_tt
+				check_variable = { num_equipment@small_plane_airframe = SOV_t_fighters compare = greater_than_or_equals }
+			}
+		}
+		days_mission_timeout = 240
+		fire_only_once = no
+		is_good = no
+		complete_effect = {
+			SOV_quota_done_tanks = yes
+		}
+		timeout_effect = {
+			SOV_quota_missed_tanks = yes
+		}
+	}
+	SOV_quota_tanks_mission_2 = {
+		icon = GFX_decision_generic_tank
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_tanks_tt
+				check_variable = { num_equipment@medium_tank_chassis = SOV_t_tanks compare = greater_than_or_equals }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_fighters_tt
+				check_variable = { num_equipment@small_plane_airframe = SOV_t_fighters compare = greater_than_or_equals }
+			}
+		}
+		days_mission_timeout = 240
+		fire_only_once = no
+		is_good = no
+		complete_effect = {
+			SOV_quota_done_tanks = yes
+		}
+		timeout_effect = {
+			SOV_quota_missed_tanks = yes
+		}
+	}
+	SOV_quota_tanks_mission_3 = {
+		icon = GFX_decision_generic_tank
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_tanks_tt
+				check_variable = { num_equipment@medium_tank_chassis = SOV_t_tanks compare = greater_than_or_equals }
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_goal_cas_tt
+				check_variable = { num_equipment@small_plane_cas_airframe = SOV_t_cas compare = greater_than_or_equals }
+			}
+		}
+		days_mission_timeout = 240
+		fire_only_once = no
+		is_good = no
+		complete_effect = {
+			SOV_quota_done_tanks = yes
+		}
+		timeout_effect = {
+			SOV_quota_missed_tanks = yes
+		}
+	}
+}
+
+# The purge window of vanilla with a new game behind it
+SOV_paranoia_system = {
+	SOV_give_them_a_case = {
+		icon = GFX_decision_generic_arrest
+		allowed = { original_tag = SOV }
+		visible = { SOV_purge_is_running = yes }
+		available = { check_variable = { SOV_paranoia > 24 } }
+		custom_cost_trigger = { NOT = { has_army_experience < 20 } }
+		custom_cost_text = SOV_army_xp_cost_20
+		fire_only_once = no
+		days_re_enable = 60
+		ai_will_do = { factor = 1 }
+		complete_effect = {
+			army_experience = -20
+			SOV_paranoia_high_decrease_effect = yes
+			SOV_purge_progress_15 = yes
+		}
+	}
+	SOV_vouch_for_someone = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = SOV }
+		visible = { SOV_purge_is_running = yes }
+		available = { check_variable = { SOV_purge_stage > 2 } OR = { check_variable = { SOV_pm_planning > 0 } check_variable = { SOV_pm_org > 0 } } }
+		cost = 100
+		fire_only_once = no
+		days_re_enable = 180
+		ai_will_do = { factor = 1 }
+		complete_effect = {
+			SOV_recover_org = yes
+			SOV_recover_planning = yes
+			SOV_paranoia_low_increase_effect = yes
+		}
+	}
+	SOV_speak_to_stalin = {
+		icon = GFX_decision_generic_speech
+		allowed = { original_tag = SOV }
+		visible = { SOV_purge_is_running = yes }
+		available = { check_variable = { SOV_paranoia > 24 } }
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 60
+		ai_will_do = { factor = 2 }
+		complete_effect = {
+			SOV_paranoia_medium_decrease_effect = yes
+		}
+	}
+}

@@ -16,17 +16,22 @@ SOV_mrp  = {
 }
 
 # Duplicate SOV_great_patriotic_war removed (defined below)
+SOV_gosplan_category = {
+	priority = 102
 
-SOV_barb_debuff_category = {
-	priority = 999
+	icon = generic_industry
 
-	icon = ger_mefo_bills
-
-	picture = GFX_decision_cat_generic_mefo_bills
+	scripted_gui = SOV_gosplan_ui
 
 	allowed = {
 		original_tag = SOV
 	}
+
+	visible = {
+		has_completed_focus = SOV_gosplan
+	}
+
+	visible_when_empty = yes
 }
 ################
 #### SOVIET ####
@@ -40,25 +45,14 @@ SOV_paranoia_system = {
 
 	icon = SOV_paranoia
 
-	scripted_gui = sov_paranoia_system_ui
+	scripted_gui = SOV_purge_ui
 
 	allowed = {
 		original_tag = SOV
 	}
 
 	visible = {
-		OR = {
-			has_country_flag = SOV_paranoia_system_active_flag
-			has_country_flag = SOV_third_moscow_trial_flag
-			has_country_flag = SOV_debug_show_paranoia_system_flag #Debug
-
-			# So Opposition can get rid of the Anti-Soviet Military Thinking NS
-			has_idea = SOV_anti_soviet_military_thinking_banned_army
-			has_idea = SOV_anti_soviet_military_thinking_banned_navy
-			has_idea = SOV_anti_soviet_military_thinking_banned_airforce
-			SOV_is_stalinist = yes
-			has_country_flag = SOV_assassinated_stalin_flag
-		}
+		has_country_flag = SOV_paranoia_system_active_flag
 	}
 
 	visible_when_empty = yes
@@ -150,16 +144,3 @@ SOV_national_academy_of_sciences_dec_cat = {
 	}
 }
 
-SOV_right_opposition_army_reform_cat = {
-	priority = 95
-
-	icon = military_operation
-
-	allowed = {
-		original_tag = SOV
-	}
-
-	visible = {
-		has_dynamic_modifier = { modifier = SOV_nep_military_neglect_dynamic_modifier }
-	}
-}

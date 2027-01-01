@@ -554,86 +554,93 @@ SOV_soviet_imports = { #STATE MODIFIER
 ####
 #### SOVIET NATIONAL SPIRITS ####
 ####
-SOV_second_five_year_plan_dynamic_modifier = { #NATIONAL SPIRIT
+SOV_second_five_year_plan_dynamic_modifier = {
 	enable = { always = yes }
 
-	icon = GFX_idea_SOV_second_five_year_plan
+	icon = GFX_idea_SOV_poster_plan_2
 
-	#INITIAL
-	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.15
-	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
-	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.1
-	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0.05
-}
-
-SOV_third_five_year_plan_dynamic_modifier = { #NATIONAL SPIRIT - Basic
-	enable = { always = yes }
-	production_speed_buildings_factor = SOV_fyp_production_speed_building_factor
-	icon = GFX_idea_SOV_third_five_year_plan
-
-	#PREVIOUS -> Third Five Year Plan
-	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1
-	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
-	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.05
-	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0.1
-	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor #0.10
-	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
-
+	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor
+	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor
 	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor
-	
-	#EXTRA IMPROVEMENTS
-	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
-	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
-	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
-	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
-	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
-	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
+	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor
+	consumer_goods_factor = SOV_fyp_consumer_goods_factor
+	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor
+	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor
+	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor
+	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory
+	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard
+	local_resources_factor = SOV_fyp_local_resources_factor
+	production_lack_of_resource_penalty_factor = SOV_fyp_production_lack_of_resource_penalty_factor
+	industry_repair_factor = SOV_fyp_industry_repair_factor
+	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states
+	production_oil_factor = SOV_fyp_production_oil_factor
 }
 
- SOV_third_five_year_plan_civilian_dynamic_modifier = { #NATIONAL SPIRIT - Civilian
- 	enable = { always = yes }
+SOV_third_five_year_plan_dynamic_modifier = {
+	enable = { always = yes }
 
- 	icon = GFX_idea_SOV_third_five_year_plan_civilian
+	icon = GFX_idea_SOV_poster_plan_3
 
- 	#PREVIOUS
- 	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1
- 	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
- 	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.05
- 	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0.1
-	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
-	
-	#EXTRA IMPROVEMENTS
-	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
- 	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor #0.1 -> Industrial Modernization
- 	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
- 	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
- 	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
- 	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
- }
+	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor
+	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor
+	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor
+	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor
+	consumer_goods_factor = SOV_fyp_consumer_goods_factor
+	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor
+	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor
+	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor
+	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory
+	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard
+	local_resources_factor = SOV_fyp_local_resources_factor
+	production_lack_of_resource_penalty_factor = SOV_fyp_production_lack_of_resource_penalty_factor
+	industry_repair_factor = SOV_fyp_industry_repair_factor
+	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states
+	production_oil_factor = SOV_fyp_production_oil_factor
+}
 
- SOV_third_five_year_plan_military_dynamic_modifier = { #NATIONAL SPIRIT - Military
- 	enable = { always = yes }
+SOV_third_five_year_plan_civilian_dynamic_modifier = {
+	enable = { always = yes }
 
- 	icon = GFX_idea_SOV_third_five_year_plan_military
+	icon = GFX_idea_SOV_poster_plan_civ
 
- 	#PREVIOUS
- 	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor #-0.1 (turned to 0 with Optmize Production Lines)
- 	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor #0.05
- 	consumer_goods_factor = SOV_fyp_consumer_goods_factor #0.15
- 	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor #0
- 	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor #-0.15
-	
- 	#INITIAL -> Shift to Armaments Production
- 	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor #0.10
+	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor
+	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor
+	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor
+	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor
+	consumer_goods_factor = SOV_fyp_consumer_goods_factor
+	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor
+	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor
+	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor
+	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory
+	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard
+	local_resources_factor = SOV_fyp_local_resources_factor
+	production_lack_of_resource_penalty_factor = SOV_fyp_production_lack_of_resource_penalty_factor
+	industry_repair_factor = SOV_fyp_industry_repair_factor
+	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states
+	production_oil_factor = SOV_fyp_production_oil_factor
+}
 
-	#EXTRA IMPROVEMENTS
- 	local_resources_factor = SOV_fyp_local_resources_factor #0.10 -> Increase State Reserves
- 	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor #0.05 -> Optimize Production Lines
- 	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory #0.05 -> Steel Casting Industry / Shift to Armaments Production
-	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard #0.05 -> Steel Casting Industry
- 	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states #0.05 -> Oil Production
- 	production_oil_factor = SOV_fyp_production_oil_factor #0.05 -> Oil Production
- }
+SOV_third_five_year_plan_military_dynamic_modifier = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_poster_plan_mil
+
+	production_factory_efficiency_gain_factor = SOV_fyp_production_factory_efficiency_gain_factor
+	production_factory_max_efficiency_factor = SOV_fyp_production_factory_max_efficiency_factor
+	production_factory_start_efficiency_factor = SOV_fyp_production_factory_start_efficiency_factor
+	line_change_production_efficiency_factor = SOV_fyp_line_change_production_efficiency_factor
+	consumer_goods_factor = SOV_fyp_consumer_goods_factor
+	production_speed_industrial_complex_factor = SOV_fyp_production_speed_industrial_complex_factor
+	production_speed_arms_factory_factor = SOV_fyp_production_speed_arms_factory_factor
+	industrial_concern_cost_factor = SOV_fyp_industrial_concern_cost_factor
+	industrial_capacity_factory = SOV_fyp_industrial_capacity_factory
+	industrial_capacity_dockyard = SOV_fyp_industrial_capacity_dockyard
+	local_resources_factor = SOV_fyp_local_resources_factor
+	production_lack_of_resource_penalty_factor = SOV_fyp_production_lack_of_resource_penalty_factor
+	industry_repair_factor = SOV_fyp_industry_repair_factor
+	fuel_gain_factor_from_states = SOV_fyp_fuel_gain_factor_from_states
+	production_oil_factor = SOV_fyp_production_oil_factor
+}
 
 #Second Five Year Plan does not need an alternative
 
@@ -657,7 +664,7 @@ SOV_ussr_academy_of_sciences_dynamic_modifier_alt = { #Alternative for non-commi
 SOV_soviet_airforce_dynamic_modifier = { #NATIONAL SPIRIT
 	enable = { always = yes }
 
-	icon = GFX_idea_generic_air_research
+	icon = GFX_idea_SOV_poster_air
 
 	#INITIAL
 	air_accidents_factor = SOV_soviet_airforce_air_accidents_factor #0.75
@@ -683,7 +690,7 @@ SOV_soviet_airforce_dynamic_modifier = { #NATIONAL SPIRIT
 SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier = { #NATIONAL SPIRIT - Same version as the previous one, but with a custom tooltip to communicate aircraft production bonuses
 	enable = { always = yes }
 
-	icon = GFX_idea_generic_air_research
+	icon = GFX_idea_SOV_poster_air
 
 	#INITIAL
 	air_accidents_factor = SOV_soviet_airforce_air_accidents_factor #0.75
@@ -710,7 +717,7 @@ SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier = { #NATIONAL SPI
 SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier_alt = { #NATIONAL SPIRIT - Same version as the previous one, but with a custom tooltip to communicate aircraft production bonuses
 	enable = { always = yes }
 
-	icon = GFX_idea_generic_air_research
+	icon = GFX_idea_SOV_poster_air
 
 	#INITIAL
 	air_accidents_factor = SOV_soviet_airforce_air_accidents_factor #0.75
@@ -737,7 +744,7 @@ SOV_soviet_airforce_aircraft_production_focus_dynamic_modifier_alt = { #NATIONAL
 SOV_defense_industry_dynamic_modifier = { #NATIONAL SPIRIT
 	enable = { always = yes }
 
-	icon = GFX_idea_man_five_year_plan_tank
+	icon = GFX_idea_SOV_poster_defense
 
 	#INITIAL
 	conversion_cost_civ_to_mil_factor = SOV_defense_industry_conversion_cost_civ_to_mil_factor #-0.2
@@ -755,12 +762,17 @@ SOV_defense_industry_dynamic_modifier = { #NATIONAL SPIRIT
 	production_speed_coastal_bunker_factor = SOV_defense_industry_production_speed_coastal_bunker_factor #0.05 -> Military Engineering University
 	production_speed_bunker_factor = SOV_defense_industry_production_speed_bunker_factor #0.05 -> Military Engineering University
 	max_dig_in_factor = SOV_defense_industry_max_dig_in_factor #0.05 -> Military Engineering University
+	production_speed_buildings_factor = SOV_defense_industry_production_speed_buildings_factor
+	industry_repair_factor = SOV_defense_industry_industry_repair_factor
+	industrial_capacity_factory = SOV_defense_industry_industrial_capacity_factory
+	consumer_goods_expected_value = SOV_defense_industry_consumer_goods_expected_value
+	production_speed_synthetic_refinery_factor = SOV_defense_industry_production_speed_synthetic_refinery_factor
 }
 
 SOV_the_red_army_dynamic_modifier = { #NATIONAL SPIRIT
 	enable = { always = yes }
 
-	icon = GFX_idea_generic_communist_army
+	icon = GFX_idea_SOV_poster_red_army
 
 	#INITIAL
 	mobilization_laws_cost_factor = SOV_the_red_army_mobilization_laws_cost_factor #-0.1
@@ -793,6 +805,17 @@ SOV_the_red_army_dynamic_modifier = { #NATIONAL SPIRIT
 	max_command_power_mult = SOV_the_red_army_max_command_power_mult #0.1 -> Depoliticize the Military
 	army_core_defence_factor = SOV_the_red_army_army_core_defence_factor #0.1 -> Depoliticize the Military
 	land_reinforce_rate = SOV_the_red_army_land_reinforce_rate
+	army_infantry_attack_factor = SOV_the_red_army_army_infantry_attack_factor
+	army_morale_factor = SOV_the_red_army_army_morale_factor
+	army_attack_factor = SOV_the_red_army_army_attack_factor
+	planning_speed = SOV_the_red_army_planning_speed
+	army_armor_attack_factor = SOV_the_red_army_army_armor_attack_factor
+	breakthrough_factor = SOV_the_red_army_breakthrough_factor
+	target_sabotage_factor = SOV_the_red_army_target_sabotage_factor
+	resistance_damage_to_garrison_on_our_occupied_states = SOV_the_red_army_resistance_damage_to_garrison_on_our_occupied_states
+	conscription_factor = SOV_the_red_army_conscription_factor
+	army_armor_speed_factor = SOV_the_red_army_army_armor_speed_factor
+	supply_consumption_factor = SOV_the_red_army_supply_consumption_factor
 }
 
 SOV_the_politburo_good_dynamic_modifier = {
@@ -821,22 +844,6 @@ SOV_the_politburo_good_dynamic_modifier = {
 	opinion_gain_monthly_same_ideology_factor = SOV_the_politburo_opinion_gain_monthly_same_ideology_factor #0.25 -> The Construction of Communism
 }
 
-SOV_factionalism_modifier = { 
-	enable = { always = yes }
-
-	icon = GFX_idea_SOV_factionalism_modifier
-	
-	
-	political_power_factor = SOV_factionalism_political_power_factor # -0.1 The Left Opposition, the Right opposition
-	
-
-	political_advisor_cost_factor = SOV_factionalism_political_advisor_cost_factor # 0.2 -> Cooperation Against stalin
-	party_popularity_stability_factor = SOV_factionalism_popularity_stability_cost_factor # -0.15 -> Cooperation Against stalin
-	overlord_trade_cost_factor = SOV_factionalism_overlord_trade_cost_factor
-	global_building_slots_factor =  SOV_factionalism_building_slots_factor
-
-	custom_modifier_tooltip = SOV_factionalism_modifier_tt
-}
 
 SOV_planned_economy_dynamic_modifier = { 
 	enable = { always = yes }
@@ -861,7 +868,7 @@ SOV_capital_of_the_tsars = {
 SOV_barb_debuff_dynamic_modifier = { #NATIONAL SPIRIT
 	enable = { always = yes }
 
-	icon = GFX_idea_officers_purged
+	icon = GFX_idea_SOV_poster_officers
 
 	#INITIAL
 	max_dig_in = SOV_barb_debuff_max_dig_in #5 -> Experts in Camouflage
@@ -889,67 +896,8 @@ SOV_barb_debuff_dynamic_modifier = { #NATIONAL SPIRIT
 	land_reinforce_rate = SOV_barb_debuff_land_reinforce_rate
 }
 
-SOV_revolutionary_vanguard_dynamic_modifier = { #NATIONAL SPIRIT - Left Opposition (Trotsky / Deep Battle)
-	enable = { always = yes }
 
-	icon = GFX_idea_fourth_international
 
-	political_power_factor = SOV_vanguard_political_power_factor
-	war_support_factor = SOV_vanguard_war_support_factor
-	breakthrough_factor = SOV_vanguard_breakthrough_factor
-	army_attack_factor = SOV_vanguard_army_attack_factor
-	army_armor_attack_factor = SOV_vanguard_army_armor_attack_factor
-	army_armor_speed_factor = SOV_vanguard_army_armor_speed_factor
-	planning_speed = SOV_vanguard_planning_speed
-	max_planning_factor = SOV_vanguard_max_planning_factor
-	experience_gain_army_factor = SOV_vanguard_experience_gain_army_factor
-	land_doctrine_cost_factor = SOV_vanguard_land_doctrine_cost_factor
-	army_org_regain = SOV_vanguard_army_org_regain
-	army_morale_factor = SOV_vanguard_army_morale_factor
-	supply_consumption_factor = SOV_vanguard_supply_consumption_factor
-	industrial_capacity_factory = SOV_vanguard_industrial_capacity_factory
-	production_speed_buildings_factor = SOV_vanguard_production_speed_buildings_factor
-	research_speed_factor = SOV_vanguard_research_speed_factor
-	special_project_speed_factor = SOV_vanguard_special_project_speed_factor
-	send_volunteer_size = SOV_vanguard_send_volunteer_size
-	air_volunteer_cap = SOV_vanguard_air_volunteer_cap
-}
-
-SOV_new_economic_policy_dynamic_modifier = { #NATIONAL SPIRIT - Right Opposition (Bukharin / NEP)
-	enable = { always = yes }
-
-	icon = GFX_idea_SOV_system_decentralization
-
-	political_power_factor = SOV_nep_political_power_factor
-	political_advisor_cost_factor = SOV_nep_political_advisor_cost_factor
-	stability_factor = SOV_nep_stability_factor
-	party_popularity_stability_factor = SOV_nep_party_popularity_stability_factor
-	consumer_goods_factor = SOV_nep_consumer_goods_factor
-	production_factory_max_efficiency_factor = SOV_nep_production_factory_max_efficiency_factor
-	line_change_production_efficiency_factor = SOV_nep_line_change_production_efficiency_factor
-	production_factory_efficiency_gain_factor = SOV_nep_production_factory_efficiency_gain_factor
-	industrial_capacity_factory = SOV_nep_industrial_capacity_factory
-	industrial_capacity_dockyard = SOV_nep_industrial_capacity_dockyard
-	local_resources_factor = SOV_nep_local_resources_factor
-	production_lack_of_resource_penalty_factor = SOV_nep_production_lack_of_resource_penalty_factor
-	industry_repair_factor = SOV_nep_industry_repair_factor
-	research_speed_factor = SOV_nep_research_speed_factor
-	global_building_slots_factor = SOV_nep_global_building_slots_factor
-	production_speed_buildings_factor = SOV_nep_production_speed_buildings_factor
-}
-
-SOV_nep_military_neglect_dynamic_modifier = { #NATIONAL SPIRIT - Right Opposition Military Debuff (removed 1942.1.1 -> 1944.1.1)
-	enable = { always = yes }
-
-	icon = GFX_idea_generic_army_problems
-
-	army_attack_factor = SOV_nep_mil_army_attack_factor
-	army_defence_factor = SOV_nep_mil_army_defence_factor
-	army_org_factor = SOV_nep_mil_army_org_factor
-	max_dig_in_factor = SOV_nep_mil_max_dig_in_factor
-	air_attack_factor = SOV_nep_mil_air_attack_factor
-	air_defence_factor = SOV_nep_mil_air_defence_factor
-}
 
 # === Merged from bba_dynamic_modifiers.txt ===
 #	Example:
