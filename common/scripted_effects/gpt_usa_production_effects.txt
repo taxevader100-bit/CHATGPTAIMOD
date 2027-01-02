@@ -1,8 +1,10 @@
-# Weak output in peace. It climbs in steps once America fights a major power.
+# Output climbs in steps once America fights a major power.
 USA_update_war_production = {
 	if = {
 		limit = {
-			has_idea = USA_peacetime_production
+			NOT = { has_idea = USA_war_production_1 }
+			NOT = { has_idea = USA_war_production_2 }
+			NOT = { has_idea = USA_war_production_3 }
 			OR = {
 				has_war_with = GER
 				has_war_with = JAP
@@ -10,7 +12,6 @@ USA_update_war_production = {
 				has_war_with = SOV
 			}
 		}
-		remove_ideas = USA_peacetime_production
 		add_ideas = USA_war_production_1
 		set_country_flag = USA_war_production_stage_1
 	}
