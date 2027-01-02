@@ -79,7 +79,7 @@ This mod is not vanilla. From `common/defines/gpt_defines.lua`:
 | Canada (19 on the London route) | 21 | 26 |
 | Croatia (measured before 15 economic focuses were removed on 27 December, now lower) | 19 | 19 |
 | Mongolia (whole tree, about eight years) | 17 | 16 |
-| Soviet Union | 34 | 72 |
+| Soviet Union (Donbas and armaments route, measured 1 January 2027 after the nerf; 42 and 49 before the war focuses; Tractors Into Tanks takes 6 civilian ones away again) | 49 | 77 |
 | Germany | 58 | 46 |
 
 Outside references for army strength are HORST (`3516496049`), TFB (`2559317737`) and Hearts of Oak (`2566601386`) in the workshop folder.
