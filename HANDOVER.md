@@ -179,7 +179,7 @@ Files follow the pattern `focus_<TAG>_gpt.txt`, `ideas_<TAG>_*`, `gpt_<TAG>_deci
 
 - Shares the Axis branch (`AXIS_cum`) with other nations. Check them after any change.
 - Two economic routes: the Four Year Plan or Schacht. On the Schacht route, `GER_france_taken` gives a spirit whose production efficiency cap grows 0.75% a month without a limit (`on_actions_GER_gpt.txt`).
-- Seven decisions (`gpt_GER_ss_decisions.txt`) raise two veteran SS panzer divisions each, one decision every two months from October 1941 to October 1942, at the owner's request. They use the newest researched equipment. The focus `GER_Recruit_The_SS` is separate and gives two tank and 19 infantry divisions.
+- Seven decisions (`gpt_GER_ss_decisions.txt`) raise one veteran SS panzer division each, one decision every two months from October 1941 to October 1942, at the owner's request. They use the newest researched equipment. The focus `GER_Recruit_The_SS` is separate and gives two tank and 19 infantry divisions.
 - The Atlantic Wall (`GER_atlantikwall`) covers only the Channel coast and Brittany in France, plus the Netherlands and Greece, at the owner's request.
 - Barbarossa already gives timed spirits (`GER_barbarossa`, 160 days) and city missions. A War Room must replace or fit these, not stack on them.
 - The last 5 focuses, at the right end of the tree, answer the West Russian Front (below). They stay hidden until the flag `gpt_operation_suvorov` is set, and are much weaker than the Front on purpose.
