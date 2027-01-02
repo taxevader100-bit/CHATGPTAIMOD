@@ -491,7 +491,7 @@ SOV_sector_up_heavy = {
 	if = {
 		limit = { check_variable = { SOV_q_heavy < SOV_q_cap } }
 		custom_effect_tooltip = SOV_modify_fyp_ns_intro
-		add_to_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0.1 tooltip = production_speed_industrial_complex_factor_tt }
+		add_to_variable = { SOV_fyp_production_speed_industrial_complex_factor = 0.05 tooltip = production_speed_industrial_complex_factor_tt }
 		add_to_variable = { SOV_fyp_consumer_goods_factor = -0.05 tooltip = consumer_goods_factor_tt }
 		hidden_effect = {
 			add_to_variable = { SOV_q_heavy = 1 }
@@ -507,16 +507,16 @@ SOV_quota_done_heavy = {
 		limit = {
 			is_core_of = ROOT
 			industrial_complex > 0
-			free_building_slots = { building = industrial_complex size > 1 include_locked = yes }
+			free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
 		}
-		add_extra_state_shared_building_slots = 2
-		add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 	}
-	add_political_power = 25
+	add_political_power = 10
 	if = {
 		limit = { has_country_flag = SOV_shock_heavy_flag }
 		clr_country_flag = SOV_shock_heavy_flag
-		add_political_power = 75
+		add_political_power = 40
 	}
 }
 SOV_quota_missed_heavy = {
@@ -536,7 +536,7 @@ SOV_sector_up_arms = {
 	if = {
 		limit = { check_variable = { SOV_q_arms < SOV_q_cap } }
 		custom_effect_tooltip = SOV_modify_fyp_ns_intro
-		add_to_variable = { SOV_fyp_production_speed_arms_factory_factor = 0.1 tooltip = production_speed_arms_factory_factor_tt }
+		add_to_variable = { SOV_fyp_production_speed_arms_factory_factor = 0.05 tooltip = production_speed_arms_factory_factor_tt }
 		add_to_variable = { SOV_fyp_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
 		hidden_effect = {
 			add_to_variable = { SOV_q_arms = 1 }
@@ -552,16 +552,16 @@ SOV_quota_done_arms = {
 		limit = {
 			is_core_of = ROOT
 			arms_factory > 0
-			free_building_slots = { building = arms_factory size > 1 include_locked = yes }
+			free_building_slots = { building = arms_factory size > 0 include_locked = yes }
 		}
-		add_extra_state_shared_building_slots = 2
-		add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 	}
-	add_political_power = 25
+	add_political_power = 10
 	if = {
 		limit = { has_country_flag = SOV_shock_arms_flag }
 		clr_country_flag = SOV_shock_arms_flag
-		add_political_power = 75
+		add_political_power = 40
 	}
 }
 SOV_quota_missed_arms = {
@@ -582,7 +582,7 @@ SOV_sector_up_steel = {
 		limit = { check_variable = { SOV_q_steel < SOV_q_cap } }
 		custom_effect_tooltip = SOV_modify_fyp_ns_intro
 		add_to_variable = { SOV_fyp_local_resources_factor = 0.05 tooltip = local_resources_factor_tt }
-		add_to_variable = { SOV_fyp_production_lack_of_resource_penalty_factor = -0.1 tooltip = production_lack_of_resource_penalty_factor_tt }
+		add_to_variable = { SOV_fyp_production_lack_of_resource_penalty_factor = -0.05 tooltip = production_lack_of_resource_penalty_factor_tt }
 		hidden_effect = {
 			add_to_variable = { SOV_q_steel = 1 }
 			add_to_variable = { SOV_quotas_done = 1 }
@@ -593,11 +593,11 @@ SOV_sector_up_steel = {
 SOV_quota_done_steel = {
 	SOV_quota_is_over = yes
 	SOV_sector_up_steel = yes
-	add_political_power = 25
+	add_political_power = 10
 	if = {
 		limit = { has_country_flag = SOV_shock_steel_flag }
 		clr_country_flag = SOV_shock_steel_flag
-		add_political_power = 75
+		add_political_power = 40
 	}
 }
 SOV_quota_missed_steel = {
@@ -618,7 +618,6 @@ SOV_sector_up_guns = {
 		limit = { check_variable = { SOV_q_guns < SOV_q_cap } }
 		custom_effect_tooltip = SOV_modify_fyp_ns_intro
 		add_to_variable = { SOV_fyp_production_factory_max_efficiency_factor = 0.05 tooltip = production_factory_max_efficiency_factor_tt }
-		add_to_variable = { SOV_fyp_production_factory_start_efficiency_factor = 0.05 tooltip = production_factory_start_efficiency_factor_tt }
 		hidden_effect = {
 			add_to_variable = { SOV_q_guns = 1 }
 			add_to_variable = { SOV_quotas_done = 1 }
@@ -629,7 +628,7 @@ SOV_sector_up_guns = {
 SOV_quota_done_guns = {
 	SOV_quota_is_over = yes
 	SOV_sector_up_guns = yes
-	add_political_power = 25
+	add_political_power = 10
 }
 SOV_quota_missed_guns = {
 	SOV_quota_is_over = yes
@@ -644,7 +643,7 @@ SOV_sector_up_tanks = {
 		limit = { check_variable = { SOV_q_tanks < SOV_q_cap } }
 		custom_effect_tooltip = SOV_modify_fyp_ns_intro
 		add_to_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
-		add_to_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.1 tooltip = line_change_production_efficiency_factor_tt }
+		add_to_variable = { SOV_fyp_line_change_production_efficiency_factor = 0.05 tooltip = line_change_production_efficiency_factor_tt }
 		hidden_effect = {
 			add_to_variable = { SOV_q_tanks = 1 }
 			add_to_variable = { SOV_quotas_done = 1 }
@@ -655,7 +654,7 @@ SOV_sector_up_tanks = {
 SOV_quota_done_tanks = {
 	SOV_quota_is_over = yes
 	SOV_sector_up_tanks = yes
-	add_political_power = 25
+	add_political_power = 10
 }
 SOV_quota_missed_tanks = {
 	SOV_quota_is_over = yes
@@ -680,6 +679,23 @@ SOV_plan_milestone = {
 		country_event = { id = sov_plan.23 hours = 12 }
 	}
 }
+SOV_plan_gift_civ_2 = {
+	custom_effect_tooltip = SOV_plan_gift_civ_2_tt
+	hidden_effect = {
+		for_loop_effect = {
+			end = 2
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					industrial_complex > 0
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+}
 SOV_plan_gift_civ_3 = {
 	custom_effect_tooltip = SOV_plan_gift_civ_3_tt
 	hidden_effect = {
@@ -697,79 +713,28 @@ SOV_plan_gift_civ_3 = {
 		}
 	}
 }
+SOV_plan_gift_mil_2 = {
+	custom_effect_tooltip = SOV_plan_gift_mil_2_tt
+	hidden_effect = {
+		for_loop_effect = {
+			end = 2
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					arms_factory > 0
+					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+}
 SOV_plan_gift_mil_3 = {
 	custom_effect_tooltip = SOV_plan_gift_mil_3_tt
 	hidden_effect = {
 		for_loop_effect = {
 			end = 3
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-					arms_factory > 0
-					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-			}
-		}
-	}
-}
-SOV_plan_gift_civ_4 = {
-	custom_effect_tooltip = SOV_plan_gift_civ_4_tt
-	hidden_effect = {
-		for_loop_effect = {
-			end = 4
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-					industrial_complex > 0
-					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
-		}
-	}
-}
-SOV_plan_gift_mil_4 = {
-	custom_effect_tooltip = SOV_plan_gift_mil_4_tt
-	hidden_effect = {
-		for_loop_effect = {
-			end = 4
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-					arms_factory > 0
-					free_building_slots = { building = arms_factory size > 0 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-			}
-		}
-	}
-}
-SOV_plan_gift_civ_5 = {
-	custom_effect_tooltip = SOV_plan_gift_civ_5_tt
-	hidden_effect = {
-		for_loop_effect = {
-			end = 5
-			random_owned_controlled_state = {
-				limit = {
-					is_core_of = ROOT
-					industrial_complex > 0
-					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
-				}
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
-		}
-	}
-}
-SOV_plan_gift_mil_5 = {
-	custom_effect_tooltip = SOV_plan_gift_mil_5_tt
-	hidden_effect = {
-		for_loop_effect = {
-			end = 5
 			random_owned_controlled_state = {
 				limit = {
 					is_core_of = ROOT
