@@ -2993,6 +2993,30 @@ focus_tree = {
 		}
 	}
 
+	# The bomb falls through script, so no nuclear technology, reactor or plane is needed.
+	focus = {
+		id = USA_nuke_iran
+		icon = GFX_focus_generic_cryptologic_bomb
+		x = 58
+		y = 2
+		cost = 1
+		prerequisite = { focus = USA_war_plan_gray }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			factor = 0
+		}
+		completion_reward = {
+			custom_effect_tooltip = USA_nuke_iran_tt
+			hidden_effect = {
+				launch_nuke = {
+					province = 10837
+					use_nuke = no
+				}
+				tz_gdu_super_first_nuke = yes
+			}
+		}
+	}
+
 	focus = {
 		id = USA_fortify_our_islands
 		icon = GFX_goal_saga_USA_fortify_our_islands
@@ -4502,7 +4526,7 @@ focus_tree = {
 	focus = {
 		id = USA_intervention_in_europe
 		icon = GFX_goal_saga_USA_intervention_in_europe
-		x = 60
+		x = 61
 		y = 1
 		cost = 5
 		prerequisite = { focus = USA_war_plans_division }
@@ -4547,7 +4571,7 @@ focus_tree = {
 	focus = {
 		id = USA_war_plan_silver
 		icon = GFX_goal_saga_USA_war_plan_silver
-		x = 59
+		x = 60
 		y = 2
 		cost = 5
 		prerequisite = { focus = USA_intervention_in_europe }
@@ -4572,7 +4596,7 @@ focus_tree = {
 	focus = {
 		id = USA_war_plan_black
 		icon = GFX_goal_saga_USA_war_plan_black
-		x = 61
+		x = 62
 		y = 2
 		cost = 5
 		prerequisite = { focus = USA_intervention_in_europe }
