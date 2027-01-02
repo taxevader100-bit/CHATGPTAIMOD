@@ -3871,7 +3871,31 @@ JAP_kodoha_insurgency_decisions = {
 JAP_kwantung_army_decisions = {
 	
 	### MISSIONS ###
-	
+
+	# Kwantung Army Growing Impatient. Runs out on 7 July 1937 and completes Marco Polo Bridge, which starts the war
+	JAP_kwantung_army_impatience = {
+		allowed = { original_tag = JAP }
+		priority = 100
+		icon = GFX_decision_jap_conquer_china
+		available = { hidden_trigger = { always = no } }
+		days_mission_timeout = 553
+		fire_only_once = yes
+		activation = { always = no }
+		visible = {
+			has_civil_war = no
+			is_subject = no
+			country_exists = CHI
+			NOT = { gpt_no_asia = yes }
+			NOT = { has_war_with = CHI }
+			NOT = { is_ally_with = CHI }
+			NOT = { has_completed_focus = JAP_reinforce_the_beijing_garrison }
+		}
+		cancel_if_not_visible = yes
+		is_good = no
+		timeout_effect = {
+			complete_national_focus = JAP_reinforce_the_beijing_garrison
+		}
+	}
 
 	# The Suiyuan Campaign
 	JAP_the_suiyuan_offensive_mission = {
