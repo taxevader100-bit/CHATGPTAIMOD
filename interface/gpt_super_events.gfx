@@ -61,10 +61,21 @@ spriteTypes = {
 		looping = yes
 		play_on_show = yes
 	}
+	# Two halves of one clip, because a strip cannot be wider than 16384 pixels
 	frameAnimatedSpriteType = {
 		name = "GFX_tz_gdu_ww2"
 		textureFile = "gfx/sp_events/Super_Event_WW2.dds"
-		noOfFrames = 40
+		noOfFrames = 80
+		loadType = "INGAME"
+		transparencecheck = no
+		animation_rate_fps = 8
+		looping = yes
+		play_on_show = yes
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_tz_gdu_ww2_b"
+		textureFile = "gfx/sp_events/Super_Event_WW2_b.dds"
+		noOfFrames = 80
 		loadType = "INGAME"
 		transparencecheck = no
 		animation_rate_fps = 8
