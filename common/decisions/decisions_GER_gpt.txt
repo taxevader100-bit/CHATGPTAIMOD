@@ -2191,7 +2191,7 @@ GER_case_anton = {
 			}
 		}
 		
-		activation = { EFR = { has_war_with = ENG }}
+		activation = { has_global_flag = operation_torch_flag EFR = { is_ai = yes has_war_with = ENG } }
 
 		days_mission_timeout = 60
 		
@@ -2212,7 +2212,8 @@ GER_case_anton = {
 		available = {
 			is_ai = no
 		EFR = { is_ai = yes }
-		OR = { 
+		has_global_flag = operation_torch_flag
+		OR = {
 			EFR = { is_puppet_of = GER	}
 			AND = { EFR = { is_puppet = no 	 is_in_faction_with = GER  } }
 			date>1942.11.10

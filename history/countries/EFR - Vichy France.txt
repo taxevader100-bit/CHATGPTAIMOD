@@ -5,15 +5,22 @@ set_stability = 0.3
 set_war_support = 0.4
 set_research_slots = 4 
 
-				set_rule = { can_join_factions = no }
 set_rule = { can_be_spymaster = no }
+add_ideas = EFR_island_command
 
-add_to_tech_sharing_group = axis_research 
+# Contracts and volunteers from the mainland, not the population of Kerguelen.
+add_offsite_building = { type = industrial_complex level = 3 }
+add_offsite_building = { type = arms_factory level = 3 }
+add_manpower = 35000
+army_experience = 25
+oob = "EFR_1936"
 
 
 set_technology = { 
 	infantry_weapons = 1
 	infantry_weapons1 = 1
+	support_weapons = 1
+	basic_train = 1
 	tech_support = 1
 	armored_car1 = 1
 	tech_recon = 1
@@ -55,13 +62,16 @@ set_grand_doctrine = grand_battleplan
 set_grand_doctrine = new_fleet_in_being
 
 set_convoys = 25
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2500 producer = EFR }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 160 producer = EFR }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 producer = EFR }
 
 
 set_politics = {
 	ruling_party = fascism
 	last_election = "1936.1.1"
 	election_frequency = 48
-	elections_allowed = yes
+	elections_allowed = no
 
 }
 set_popularities = {
@@ -71,165 +81,28 @@ set_popularities = {
 	communism = 10
 }
 
-# create_corps_commander = {
-# 	name = "Charles Huntziger"
-# 	picture = "portrait_france_charles_huntziger.dds"
-# 	traits = { old_guard infantry_officer }
-# 	skill = 3
-# 	attack_skill = 3
-# 	defense_skill = 1
-# 	planning_skill = 3
-# 	logistics_skill = 3
-# }
-
-# create_corps_commander = {
-# 	name = "Gaston-Henri Billotte"
-# 	picture = "Portrait_France_Generic_land_1.dds"
-# 	traits = { old_guard trait_cautious infantry_officer }
-# 	skill = 2
-# 	attack_skill = 1
-# 	defense_skill = 3
-# 	planning_skill = 1
-# 	logistics_skill = 2
-# }
-
-# create_corps_commander = {
-# 	name = "Henry Freydenberg"
-# 	picture = "Portrait_France_Generic_land_3.dds"
-# 	traits = { old_guard infantry_officer }
-# 	skill = 2
-# 	attack_skill = 1
-# 	defense_skill = 2
-# 	planning_skill = 2
-# 	logistics_skill = 2
-# }
-
-# create_corps_commander = {
-# 	name = "René Olry"
-# 	picture = "Portrait_France_Generic_land_5.dds"
-# 	traits = { old_guard infantry_officer trait_mountaineer }
-# 	skill = 3
-# 	attack_skill = 2
-# 	defense_skill = 4
-# 	planning_skill = 2
-# 	logistics_skill = 2
-# }
-
-# create_field_marshal = {
-# 	name = "Maurice Gamelin"
-# 	picture = "Portrait_France_Maurice_Gamelin.dds"
-# 	traits = { defensive_doctrine old_guard inflexible_strategist career_officer }
-# 	skill = 2
-# 	attack_skill = 1
-# 	defense_skill = 3
-# 	planning_skill = 2
-# 	logistics_skill = 1
-# }
-
-# create_field_marshal = {
-# 	name = "Maxime Weygand"
-# 	picture = "Portrait_France_Maxime_Weygand.dds"
-# 	traits = { defensive_doctrine old_guard inflexible_strategist career_officer }
-# 	skill = 3
-# 	attack_skill = 3
-# 	defense_skill = 3
-# 	planning_skill = 2
-# 	logistics_skill = 2
-# }
-
-# create_field_marshal = {
-# 	name = "Alphonse Georges"
-# 	picture = "Portrait_France_Alphonse_Joseph_Georges.dds"
-# 	traits = { defensive_doctrine old_guard trait_cautious }
-# 	skill = 3
-# 	attack_skill = 2
-# 	defense_skill = 2
-# 	planning_skill = 4
-# 	logistics_skill = 2
-# }
-
-# create_field_marshal = {
-# 	name = "Antoine-Marie-Benoît Besson"
-# 	picture = "Portrait_France_Generic_land_2.dds"
-# 	traits = { defensive_doctrine old_guard }
-# 	skill = 2
-# 	attack_skill = 1
-# 	defense_skill = 2
-# 	planning_skill = 2
-# 	logistics_skill = 2
-# }
-
-# recruit_character = EFR_maxime_weygand
 recruit_character = EFR_phillipe_pétain
 recruit_character = EFR_jonas_smith
 recruit_character = EFR_marcus_smith
 recruit_character = EFR_alex_walker
-# recruit_character = EFR_charles_huntziger
-# recruit_character = EFR_maurice_gamelin
-# recruit_character = EFR_vicente_rojo_lluch
-# recruit_character = EFR_ion_antonescu
-# recruit_character = EFR_francisco_franco
-# recruit_character = EFR_emilio_mola
-# recruit_character = EFR_antoinemariebenoît_besson
-# recruit_character = EFR_petre_dumitrescu
-# recruit_character = EFR_miguel_cabanellas
-# recruit_character = EFR_josé_miaja
-# recruit_character = EFR_ioan_mihail_racovita
-# recruit_character = EFR_constantin_sanatescu
-# recruit_character = EFR_alphonse_georges
-# recruit_character = EFR_gastonhenri_billotte
-# recruit_character = EFR_henry_freydenberg
-# recruit_character = EFR_rené_olry
-# recruit_character = EFR_josé_millán_astray
-# recruit_character = EFR_juan_yagüe
-# recruit_character = EFR_mohamed_meziane
-# recruit_character = EFR_nicolae_ciuperca
-# recruit_character = EFR_josé_enrique_varela
-# recruit_character = EFR_gonzalo_queipo_de_llano
-# recruit_character = EFR_barbu_paraianu
-# recruit_character = EFR_gheorghe_avramescu
-# recruit_character = EFR_agustín_muñoz_grandes
-# recruit_character = EFR_paul_reynaud
-# recruit_character = EFR_VIC_offf
-# recruit_character = EFR_crusader_efr
-# recruit_character = EFR_jean_francois_darlan
-# recruit_character = EFR_stabber_efr
-# recruit_character = EFR_joe_biden
-# recruit_character = EFR_army_concealment
-# recruit_character = EFR_army_regrouping
-# recruit_character = EFR_charles_maurras
-# recruit_character = EFR_chief_manuever
-# recruit_character = EFR_smooth_efr
-# recruit_character = EFR_marius_viple
-# recruit_character = EFR_felix_gouin
-# recruit_character = EFR_air_tacticalbombing
-# recruit_character = EFR_marcel_bucard
-# recruit_character = EFR_gaston_henry_haye
-# recruit_character = EFR_jean_romatet
-# recruit_character = EFR_chief_planning
-# recruit_character = EFR_philippe_henriot
-# recruit_character = EFR_pierre_pucheu
-# recruit_character = EFR_charles_tillon
-# recruit_character = EFR_zivony_peshkov
-# recruit_character = EFR_jean_marie_abrial
-# recruit_character = EFR_army_logistics
-# recruit_character = EFR_VIC_orggg
-# recruit_character = EFR_chief_entrenchment
-# recruit_character = EFR_henri_giraud
-# recruit_character = EFR_jean_francois_jannekeyn
-# recruit_character = EFR_gentlemen_efr
-# recruit_character = EFR_frederic_irene_joliot_curie
-# recruit_character = EFR_VIC_moralle
-# recruit_character = EFR_jean_de_laborde
-# recruit_character = EFR_marcel_bruno_gensoul
-
-# create_country_leader = {
-# 	name = "Phillipe Pétain"
-# 	desc = "POLITICS_PHILLIPE_PETAIN_DESC"
-# 	picture = "gfx/leaders/EFR/Portrait_France_Philippe_Petain.dds"
-# 	expire = "1965.1.1"
-# 	ideology = fascism_ideology
-# 	traits = {
-# 		lion_of_verdun		
-# 	}
-# }
+recruit_character = EFR_henri_dentz
+recruit_character = EFR_charles_nogues
+recruit_character = EFR_eugene_bridoux
+recruit_character = EFR_joseph_de_monsabert
+recruit_character = EFR_antoine_bethouart
+recruit_character = EFR_georges_barre
+recruit_character = EFR_jean_verneau
+recruit_character = EFR_georges_revers
+recruit_character = EFR_pierre_le_gloan
+recruit_character = EFR_rene_emile_godfroy
+recruit_character = EFR_jean_romatet
+recruit_character = EFR_joseph_tetu
+recruit_character = EFR_jean_de_laborde
+recruit_character = EFR_jean_pierre_esteva
+recruit_character = EFR_lucien_romier
+recruit_character = EFR_francois_lehideux
+recruit_character = EFR_jean_bichelonne
+recruit_character = EFR_rene_belin
+recruit_character = EFR_yves_bouthillier
+recruit_character = EFR_pierre_laval
+recruit_character = EFR_philippe_henriot

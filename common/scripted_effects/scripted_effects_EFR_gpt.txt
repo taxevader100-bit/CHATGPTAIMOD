@@ -1,0 +1,23 @@
+# Both the armistice and Torch must include the separate Algerian port state.
+EFR_set_north_africa = {
+	461 = { transfer_state_to = $OWNER$ set_demilitarized_zone = $DMZ$ }
+	462 = { transfer_state_to = $OWNER$ set_demilitarized_zone = $DMZ$ }
+	459 = { transfer_state_to = $OWNER$ set_demilitarized_zone = $DMZ$ }
+	460 = { transfer_state_to = $OWNER$ set_demilitarized_zone = $DMZ$ }
+	513 = { transfer_state_to = $OWNER$ set_demilitarized_zone = $DMZ$ }
+	913 = { transfer_state_to = $OWNER$ set_demilitarized_zone = $DMZ$ }
+	514 = { transfer_state_to = $OWNER$ set_demilitarized_zone = $DMZ$ }
+	798 = { transfer_state_to = $OWNER$ set_demilitarized_zone = $DMZ$ }
+}
+
+# Torch can fire after a player has already entered the war.
+EFR_enter_war = {
+	if = {
+		limit = { NOT = { is_in_faction_with = GER } }
+		GER = { add_to_faction = EFR }
+	}
+	if = {
+		limit = { NOT = { has_war_with = ENG } }
+		add_to_war = { targeted_alliance = GER enemy = ENG }
+	}
+}

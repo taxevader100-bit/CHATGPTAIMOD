@@ -1,12 +1,6 @@
 DIPLOMACY_LEAVE_FACTION_ENABLE_TRIGGER = { always = no }
 DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
-	if = { limit = {ROOT = { tag = EFR   } }  		NOT = {  FROM = { tag = GER }  } } 
-	if = { limit = {ROOT = { tag = EFR   } }  		NOT = {  FROM = { tag = JAP }  } } 
-	if = { limit = {ROOT = { tag = EFR   } }  		NOT = {  FROM = { tag = MIN }  } } 
-	if = { limit = {ROOT = { tag = EFR   } }  		NOT = {  FROM = { tag = SPR }  } } 
-	if = { limit = {ROOT = { tag = EFR   } }  		NOT = {  FROM = { tag = ITA }  } } 
-	if = { limit = {ROOT = { tag = EFR   } }  		NOT = {  FROM = { tag = ROM }  } } 
-	if = { limit = {ROOT = { tag = EFR   } }  		NOT = {  FROM = { tag = HUN }  } } 
+	NOT = { ROOT = { original_tag = EFR } }
 	if = { limit = {ROOT = { tag = FIN   } }  		NOT = {  FROM = { tag = GER }  } } 
 	if = { limit = {ROOT = { tag = FIN   } }  		NOT = {  FROM = { tag = JAP }  } } 
 	if = { limit = {ROOT = { tag = FIN   } }  		NOT = {  FROM = { tag = MIN }  } } 
@@ -53,6 +47,7 @@ DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
 	
 }
 DIPLOMACY_SEND_EXP_FORCE_ENABLE_TRIGGER = {
+		EFR_intervention_allowed = yes
 		if = {
 			limit = {
 			   ROOT = {  original_tag = EFR }
@@ -68,12 +63,12 @@ DIPLOMACY_SEND_EXP_FORCE_ENABLE_TRIGGER = {
 	
 DIPLOMACY_GENERATE_WARGOAL_ENABLE_TRIGGER = { always = no }
 	 
-	DIPLOMACY_SEND_VOLUNTEERS_ENABLE_TRIGGER = {
-	 #ROOT = { original_tag = EFR  }
-	 #if = { limit = {ROOT = { TAG = EFR } }	FROM = { TAG = GER }  }
-	} 
-	
-	DIPLOMACY_REQUEST_ACCESS_TO_LICENCE_PRODUCTION_ENABLE_TRIGGER = { 
+DIPLOMACY_SEND_VOLUNTEERS_ENABLE_TRIGGER = { EFR_intervention_allowed = yes }
+DIPLOMACY_JOIN_ALLY_ENABLE_TRIGGER = { EFR_intervention_allowed = yes }
+DIPLOMACY_CALL_ALLY_ENABLE_TRIGGER = { EFR_intervention_allowed = yes }
+
+	DIPLOMACY_REQUEST_ACCESS_TO_LICENCE_PRODUCTION_ENABLE_TRIGGER = {
+		EFR_intervention_allowed = yes
 		if = { limit = {   ROOT = {  the_axis = yes  }  }   FROM = { NOT = {  the_geacps = yes } } }
 		if = { limit = {   ROOT = {  the_axis = yes  }  }   FROM = { NOT = {  normally_played_allies = yes } } }
 		if = { limit = {   ROOT = {  normally_played_allies = yes  }  }   FROM = { NOT = {  the_axis = yes } } }
@@ -93,6 +88,7 @@ DIPLOMACY_GENERATE_WARGOAL_ENABLE_TRIGGER = { always = no }
 }
 
 DIPLOMACY_REQUEST_LICENSED_PRODUCTION_ENABLE_TRIGGER = {
+		EFR_intervention_allowed = yes
 		if = { limit = { ROOT = {  AND = { NOT = { tag = CAN } NOT = { tag = SAF } NOT = { tag = FRA }
 		OR = { CAN = { has_idea = allied_rearmament } 
 			SAF = { has_idea = allied_rearmament } 
@@ -134,6 +130,7 @@ DIPLOMACY_RETURN_EXP_FORCE_ENABLE_TRIGGER = {
 		}
 }
 	DIPLOMACY_REQUEST_EXP_FORCE_ENABLE_TRIGGER = {
+		EFR_intervention_allowed = yes
 		if = {  limit = {   OR = { original_tag = EFR  original_tag = ITA }  }  EFR = { always = no	} 		NOT = { FROM = { original_tag = ETH } }
 	  }
 		

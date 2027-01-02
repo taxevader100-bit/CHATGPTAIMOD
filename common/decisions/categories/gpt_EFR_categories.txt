@@ -1,0 +1,16 @@
+EFR_cabinet_category = {
+	icon = generic_political_actions
+	priority = 95
+	allowed = { original_tag = EFR }
+	visible = { has_power_balance = { id = EFR_mandate } }
+}
+EFR_berlin_category = {
+	icon = generic_political_actions
+	priority = 94
+	allowed = { original_tag = EFR }
+	visible = {
+		OR = { has_completed_focus = EFR_armistice_delegation has_completed_focus = EFR_security_protocol }
+		GER = { exists = yes has_capitulated = no }
+		NOT = { has_global_flag = axis_lost }
+	}
+}

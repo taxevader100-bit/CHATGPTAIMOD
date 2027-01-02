@@ -743,6 +743,7 @@ foreign_politics = {
 
         available = {
 			EFR = { owns_state = 26 }
+			GER = { has_war_with = ENG }
 			NOT = { has_global_flag = operation_torch_flag }
 			OR = { date>1942.1.1 NOT = { ITA = { controls_state = 448 controls_state = 450 controls_state = 451 }   }
 			
@@ -751,11 +752,8 @@ foreign_politics = {
 		
 		complete_effect = {
 			set_global_flag = operation_torch_flag
-			#GER =  { activate_mission = GER_case_anton }
-			every_country = { limit = { AND = { is_in_faction_with = ENG has_war = yes }  }
-			EFR = { declare_war_on = { target = PREV type = annex_everything }	} }
-			GER = { add_to_faction = EFR }
-			ITA = { transfer_state = 461 transfer_state = 462 transfer_state = 513 transfer_state = 459 transfer_state = 460 }
+			EFR_set_north_africa = { OWNER = EFR DMZ = no }
+			EFR = { EFR_enter_war = yes }
 			461 = { 
 				add_building_construction = {
 				type = infrastructure

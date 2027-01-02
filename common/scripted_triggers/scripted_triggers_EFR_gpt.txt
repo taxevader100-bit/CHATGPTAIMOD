@@ -1,25 +1,5 @@
-DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
-	if = {
-		limit = {
-			ROOT = {
-                original_tag = EFR
-            }
-		}
-        EFR = {
-            always = no
-        }
-	}
+EFR_intervention_allowed = {
+	NOT = { ROOT = { has_idea = EFR_island_command } }
+	NOT = { FROM = { has_idea = EFR_island_command } }
 }
 
-DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
-    if = {
-		limit = {
-			FROM = {
-                original_tag = EFR
-            }
-		}
-        EFR = {
-            always = no
-        }
-	}
-}

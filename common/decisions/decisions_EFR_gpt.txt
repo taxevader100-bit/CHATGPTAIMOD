@@ -1,0 +1,187 @@
+foreign_politics = {
+	EFR_join_the_axis = {
+		icon = generic_prepare_civil_war
+		allowed = { original_tag = EFR }
+		visible = { is_ai = no is_in_faction = no }
+		available = {
+			GER = { has_war_with = ENG }
+			NOT = { has_idea = EFR_island_command }
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = { EFR_enter_war = yes }
+	}
+}
+
+EFR_cabinet_category = {
+	EFR_restock = {
+		icon = generic_construction
+		allowed = { original_tag = EFR }
+		visible = { is_ai = no }
+		available = {
+			check_variable = { EFR_stores < 5 }
+		}
+		cost = 30
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = EFR_lots_tt
+			hidden_effect = { add_to_variable = { EFR_stores = 2 } }
+		}
+	}
+	EFR_kitchens = {
+		icon = generic_civil_support
+		allowed = { original_tag = EFR }
+		visible = { is_ai = no }
+		available = {
+			custom_trigger_tooltip = { tooltip = EFR_needs_one check_variable = { EFR_stores > 0 } }
+		}
+		cost = 15
+		days_re_enable = 30
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = EFR_civil_tt
+			hidden_effect = { add_to_variable = { EFR_stores = -1 } }
+			add_power_balance_value = { id = EFR_mandate value = -0.20 tooltip_side = EFR_population }
+		}
+	}
+	EFR_warrants = {
+		icon = GFX_decision_generic_political_address
+		allowed = { original_tag = EFR }
+		visible = { is_ai = no }
+		available = {
+			custom_trigger_tooltip = { tooltip = EFR_needs_one check_variable = { EFR_stores > 0 } }
+		}
+		cost = 15
+		days_re_enable = 30
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = EFR_guard_tt
+			hidden_effect = { add_to_variable = { EFR_stores = -1 } }
+			add_power_balance_value = { id = EFR_mandate value = 0.20 tooltip_side = EFR_ss }
+		}
+	}
+	EFR_dispatch = {
+		icon = GFX_decision_generic_speech
+		allowed = { original_tag = EFR }
+		visible = { is_ai = no }
+		available = {
+			custom_trigger_tooltip = { tooltip = EFR_needs_one check_variable = { EFR_stores > 0 } }
+		}
+		cost = 10
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = EFR_budget_tt
+			hidden_effect = { add_to_variable = { EFR_stores = -1 } }
+			random_list = {
+				1 = { country_event = EFR_cabinet.1 }
+				1 = { country_event = EFR_cabinet.2 }
+				1 = { country_event = EFR_cabinet.3 }
+			}
+		}
+	}
+}
+
+EFR_berlin_category = {
+	EFR_petition_24 = {
+		icon = GFX_decision_generic_independence
+		allowed = { original_tag = EFR }
+		visible = { is_ai = no 24 = { is_owned_by = GER NOT = { has_state_flag = EFR_returned } } }
+		available = {
+			EFR_can_petition = yes
+			custom_trigger_tooltip = { tooltip = EFR_needs_two check_variable = { EFR_stores > 1 } }
+			custom_trigger_tooltip = { tooltip = EFR_appeals_tt NOT = { has_country_flag = EFR_recent_petition } }
+			24 = { EFR_evacuated_district = yes }
+		}
+		cost = 25
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = EFR_offer_tt
+			hidden_effect = {
+				set_country_flag = { flag = EFR_recent_petition days = 60 }
+				add_to_variable = { EFR_stores = -2 }
+				24 = { save_event_target_as = EFR_district }
+				GER = { country_event = EFR_cabinet.10 }
+			}
+		}
+	}
+	EFR_petition_27 = {
+		icon = GFX_decision_generic_independence
+		allowed = { original_tag = EFR }
+		visible = { is_ai = no 27 = { is_owned_by = GER NOT = { has_state_flag = EFR_returned } } }
+		available = {
+			EFR_can_petition = yes
+			custom_trigger_tooltip = { tooltip = EFR_needs_two check_variable = { EFR_stores > 1 } }
+			custom_trigger_tooltip = { tooltip = EFR_appeals_tt NOT = { has_country_flag = EFR_recent_petition } }
+			27 = { EFR_evacuated_district = yes }
+		}
+		cost = 25
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = EFR_offer_tt
+			hidden_effect = {
+				set_country_flag = { flag = EFR_recent_petition days = 60 }
+				add_to_variable = { EFR_stores = -2 }
+				27 = { save_event_target_as = EFR_district }
+				GER = { country_event = EFR_cabinet.10 }
+			}
+		}
+	}
+	EFR_petition_17 = {
+		icon = GFX_decision_generic_independence
+		allowed = { original_tag = EFR }
+		visible = { is_ai = no 17 = { is_owned_by = GER NOT = { has_state_flag = EFR_returned } } }
+		available = {
+			EFR_can_petition = yes
+			custom_trigger_tooltip = { tooltip = EFR_needs_two check_variable = { EFR_stores > 1 } }
+			custom_trigger_tooltip = { tooltip = EFR_appeals_tt NOT = { has_country_flag = EFR_recent_petition } }
+			17 = { EFR_evacuated_district = yes }
+		}
+		cost = 25
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = EFR_offer_tt
+			hidden_effect = {
+				set_country_flag = { flag = EFR_recent_petition days = 60 }
+				add_to_variable = { EFR_stores = -2 }
+				17 = { save_event_target_as = EFR_district }
+				GER = { country_event = EFR_cabinet.10 }
+			}
+		}
+	}
+	EFR_petition_23 = {
+		icon = GFX_decision_generic_independence
+		allowed = { original_tag = EFR }
+		visible = { is_ai = no 23 = { is_owned_by = GER NOT = { has_state_flag = EFR_returned } } }
+		available = {
+			EFR_can_petition = yes
+			custom_trigger_tooltip = { tooltip = EFR_needs_two check_variable = { EFR_stores > 1 } }
+			custom_trigger_tooltip = { tooltip = EFR_appeals_tt NOT = { has_country_flag = EFR_recent_petition } }
+			23 = { EFR_evacuated_district = yes }
+		}
+		cost = 25
+		days_re_enable = 60
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = EFR_offer_tt
+			hidden_effect = {
+				set_country_flag = { flag = EFR_recent_petition days = 60 }
+				add_to_variable = { EFR_stores = -2 }
+				23 = { save_event_target_as = EFR_district }
+				GER = { country_event = EFR_cabinet.10 }
+			}
+		}
+	}
+}

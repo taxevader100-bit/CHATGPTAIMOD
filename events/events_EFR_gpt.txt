@@ -1,0 +1,160 @@
+add_namespace = EFR_cabinet
+
+country_event = {
+	id = EFR_cabinet.1
+	title = EFR_cabinet.1.t
+	desc = EFR_cabinet.1.d
+	picture = GFX_report_event_french_resistance_01
+	is_triggered_only = yes
+	option = {
+		name = EFR_cabinet.1.a
+		add_power_balance_value = { id = EFR_mandate value = -0.15 tooltip_side = EFR_population }
+		add_political_power = 35
+	}
+	option = {
+		name = EFR_cabinet.1.b
+		add_power_balance_value = { id = EFR_mandate value = 0.15 tooltip_side = EFR_ss }
+		army_experience = 40
+	}
+	option = {
+		name = EFR_cabinet.1.c
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 90 producer = EFR }
+	}
+}
+
+country_event = {
+	id = EFR_cabinet.2
+	title = EFR_cabinet.2.t
+	desc = EFR_cabinet.2.d
+	picture = GFX_report_event_french_resistance_01
+	is_triggered_only = yes
+	option = {
+		name = EFR_cabinet.2.a
+		add_power_balance_value = { id = EFR_mandate value = -0.15 tooltip_side = EFR_population }
+		add_manpower = 4500
+	}
+	option = {
+		name = EFR_cabinet.2.b
+		add_power_balance_value = { id = EFR_mandate value = 0.15 tooltip_side = EFR_ss }
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = EFR }
+	}
+	option = {
+		name = EFR_cabinet.2.c
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 60 producer = EFR }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = EFR }
+	}
+}
+
+country_event = {
+	id = EFR_cabinet.3
+	title = EFR_cabinet.3.t
+	desc = EFR_cabinet.3.d
+	picture = GFX_report_event_french_resistance_01
+	is_triggered_only = yes
+	option = {
+		name = EFR_cabinet.3.a
+		add_power_balance_value = { id = EFR_mandate value = -0.15 tooltip_side = EFR_population }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 60 producer = EFR }
+	}
+	option = {
+		name = EFR_cabinet.3.b
+		add_power_balance_value = { id = EFR_mandate value = 0.15 tooltip_side = EFR_ss }
+		add_political_power = 35
+	}
+	option = {
+		name = EFR_cabinet.3.c
+		add_manpower = 5500
+		army_experience = 15
+	}
+}
+
+country_event = {
+	id = EFR_cabinet.10
+	title = EFR_cabinet.10.t
+	desc = EFR_cabinet.10.d
+	picture = GFX_report_event_german_parade_paris
+	is_triggered_only = yes
+	option = {
+		name = EFR_cabinet.10.a
+		ai_chance = { factor = 70 modifier = { factor = 2 EFR = { power_balance_value = { id = EFR_mandate value > 0.39 } } } }
+		if = {
+			limit = {
+				EFR = { EFR_can_petition = yes }
+				event_target:EFR_district = { EFR_evacuated_district = yes NOT = { has_state_flag = EFR_returned } }
+			}
+			event_target:EFR_district = {
+				set_state_flag = EFR_returned
+				transfer_state_to = EFR
+				add_core_of = EFR
+			}
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 150 producer = GER }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 producer = GER }
+			EFR = { country_event = EFR_cabinet.11 }
+		}
+		else = {
+			EFR = {
+				add_to_variable = { EFR_stores = 2 }
+				add_political_power = 25
+				clr_country_flag = EFR_recent_petition
+				country_event = EFR_cabinet.13
+			}
+		}
+	}
+	option = {
+		name = EFR_cabinet.10.b
+		ai_chance = { factor = 30 }
+		if = {
+			limit = {
+				EFR = { EFR_can_petition = yes }
+				event_target:EFR_district = { EFR_evacuated_district = yes NOT = { has_state_flag = EFR_returned } }
+			}
+			EFR = {
+				add_to_variable = { EFR_stores = 1 }
+				country_event = EFR_cabinet.12
+			}
+		}
+		else = {
+			EFR = {
+				add_to_variable = { EFR_stores = 2 }
+				add_political_power = 25
+				clr_country_flag = EFR_recent_petition
+				country_event = EFR_cabinet.13
+			}
+		}
+	}
+}
+
+country_event = {
+	id = EFR_cabinet.11
+	title = EFR_cabinet.11.t
+	desc = EFR_cabinet.11.d
+	picture = GFX_report_event_german_parade_paris
+	is_triggered_only = yes
+	option = {
+		name = EFR_cabinet.11.a
+		add_power_balance_value = { id = EFR_mandate value = -0.10 tooltip_side = EFR_population }
+	}
+}
+
+country_event = {
+	id = EFR_cabinet.12
+	title = EFR_cabinet.12.t
+	desc = EFR_cabinet.12.d
+	picture = GFX_report_event_german_parade_paris
+	is_triggered_only = yes
+	option = {
+		name = EFR_cabinet.12.a
+		add_power_balance_value = { id = EFR_mandate value = 0.05 tooltip_side = EFR_ss }
+	}
+}
+
+country_event = {
+	id = EFR_cabinet.13
+	title = EFR_cabinet.13.t
+	desc = EFR_cabinet.13.d
+	picture = GFX_report_event_german_parade_paris
+	is_triggered_only = yes
+	option = {
+		name = EFR_cabinet.13.a
+	}
+}

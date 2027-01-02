@@ -1,0 +1,1138 @@
+focus_tree = {
+	id = EFR_infantry_focus
+	country = {
+		factor = 0
+		modifier = { add = 10 tag = EFR }
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 1620 }
+
+	focus = {
+		id = EFR_island_staff
+		icon = GFX_goal_generic_position_armies
+		x = 10
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 100
+			army_experience = 30
+		}
+	}
+
+	focus = {
+		id = EFR_purchasing_office
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = EFR_island_staff }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 2 }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = EFR_machine_tools
+		icon = GFX_goal_generic_production2
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = EFR_purchasing_office }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = EFR_machine_tools bonus = 1.0 uses = 2 category = industry }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = EFR_arms_contracts
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 3
+		cost = 5
+		prerequisite = { focus = EFR_machine_tools }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_offsite_building = { type = arms_factory level = 2 }
+		}
+	}
+
+	focus = {
+		id = EFR_common_gauges
+		icon = GFX_goal_generic_small_arms
+		x = 2
+		y = 4
+		cost = 5
+		prerequisite = { focus = EFR_arms_contracts }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_rifle_contracts
+		}
+	}
+
+	focus = {
+		id = EFR_reserve_stores
+		icon = GFX_goal_generic_production
+		x = 2
+		y = 5
+		cost = 5
+		prerequisite = { focus = EFR_common_gauges }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4500 producer = EFR }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 180 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_register_reserves
+		icon = GFX_goal_generic_armys
+		x = 6
+		y = 1
+		cost = 5
+		prerequisite = { focus = EFR_island_staff }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 18000
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = EFR_boat_drafts
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 6
+		y = 2
+		cost = 5
+		prerequisite = { focus = EFR_register_reserves }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 20000
+			add_equipment_to_stockpile = { type = convoy_1 amount = 25 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_corporal_course
+		icon = GFX_goal_generic_army_doctrines
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = EFR_boat_drafts }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			army_experience = 60
+			add_manpower = 10000
+		}
+	}
+
+	focus = {
+		id = EFR_deputy_leaders
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 6
+		y = 4
+		cost = 5
+		prerequisite = { focus = EFR_corporal_course }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_section_leaders
+		}
+	}
+
+	focus = {
+		id = EFR_reserve_battalions
+		icon = GFX_goal_generic_armys
+		x = 6
+		y = 5
+		cost = 5
+		prerequisite = { focus = EFR_deputy_leaders }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 30000
+			army_experience = 40
+		}
+	}
+
+	focus = {
+		id = EFR_rifle_school
+		icon = GFX_goal_generic_small_arms
+		x = 10
+		y = 1
+		cost = 5
+		prerequisite = { focus = EFR_island_staff }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = EFR_rifle_school bonus = 1.0 uses = 1 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1800 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_fm24
+		icon = GFX_goal_generic_arms_artillery_grenades
+		x = 10
+		y = 2
+		cost = 5
+		prerequisite = { focus = EFR_rifle_school }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = EFR_fm24 bonus = 1.0 uses = 1 category = infantry_weapons }
+			army_experience = 35
+		}
+	}
+
+	focus = {
+		id = EFR_battle_drill
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 10
+		y = 3
+		cost = 5
+		prerequisite = { focus = EFR_fm24 }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			army_experience = 80
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 2400 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_night_patrols
+		icon = GFX_goal_generic_special_forces
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = { focus = EFR_battle_drill }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = EFR_night_patrols bonus = 1.0 uses = 1 category = recon_tech }
+			army_experience = 45
+		}
+	}
+
+	focus = {
+		id = EFR_company_exercise
+		icon = GFX_goal_generic_war_plan
+		x = 10
+		y = 5
+		cost = 5
+		prerequisite = { focus = EFR_night_patrols }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			army_experience = 90
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = EFR_survey_section
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 14
+		y = 1
+		cost = 5
+		prerequisite = { focus = EFR_island_staff }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = EFR_survey_section bonus = 1.0 uses = 1 category = engineers_tech }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_sapper_school
+		icon = GFX_goal_generic_construction
+		x = 14
+		y = 2
+		cost = 5
+		prerequisite = { focus = EFR_survey_section }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 producer = EFR }
+			army_experience = 40
+		}
+	}
+
+	focus = {
+		id = EFR_digging_parties
+		icon = GFX_goal_generic_fortify_city
+		x = 14
+		y = 3
+		cost = 5
+		prerequisite = { focus = EFR_sapper_school }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_field_works
+		}
+	}
+
+	focus = {
+		id = EFR_wireless_posts
+		icon = GFX_goal_generic_secret_weapon
+		x = 14
+		y = 4
+		cost = 5
+		prerequisite = { focus = EFR_digging_parties }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = EFR_wireless_posts bonus = 1.0 uses = 1 category = electronics }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_field_workshops
+		icon = GFX_goal_generic_production2
+		x = 14
+		y = 5
+		cost = 5
+		prerequisite = { focus = EFR_wireless_posts }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_offsite_building = { type = arms_factory level = 1 }
+			add_tech_bonus = { name = EFR_field_workshops bonus = 1.0 uses = 1 category = support_tech }
+		}
+	}
+
+	focus = {
+		id = EFR_gun_park
+		icon = GFX_goal_generic_army_artillery
+		x = 18
+		y = 1
+		cost = 5
+		prerequisite = { focus = EFR_island_staff }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 180 producer = EFR }
+			add_tech_bonus = { name = EFR_gun_park bonus = 1.0 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = EFR_observers
+		icon = GFX_goal_generic_position_armies
+		x = 18
+		y = 2
+		cost = 5
+		prerequisite = { focus = EFR_gun_park }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			army_experience = 45
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_shell_contracts
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 18
+		y = 3
+		cost = 5
+		prerequisite = { focus = EFR_observers }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_offsite_building = { type = arms_factory level = 1 }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 240 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_barrage_tables
+		icon = GFX_goal_generic_army_artillery2
+		x = 18
+		y = 4
+		cost = 5
+		prerequisite = { focus = EFR_shell_contracts }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_fire_orders
+		}
+	}
+
+	focus = {
+		id = EFR_anti_tank_school
+		icon = GFX_goal_generic_defence
+		x = 18
+		y = 5
+		cost = 5
+		prerequisite = { focus = EFR_barrage_tables }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = EFR_anti_tank_school bonus = 1.0 uses = 1 category = cat_anti_tank }
+			army_experience = 50
+		}
+	}
+
+	focus = {
+		id = EFR_war_establishment
+		icon = GFX_goal_generic_war_plan
+		x = 10
+		y = 6
+		cost = 5
+		prerequisite = { focus = EFR_company_exercise }
+		prerequisite = { focus = EFR_reserve_battalions focus = EFR_reserve_stores }
+		prerequisite = { focus = EFR_field_workshops focus = EFR_anti_tank_school }
+		available = { NOT = { has_idea = EFR_island_command } }
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_manpower = 25000
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = EFR_depot_companies
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 6
+		y = 7
+		cost = 5
+		prerequisite = { focus = EFR_war_establishment }
+		prerequisite = { focus = EFR_reserve_battalions }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 30000
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_trained_cadres
+		icon = GFX_goal_generic_army_doctrines
+		x = 6
+		y = 8
+		cost = 5
+		prerequisite = { focus = EFR_depot_companies }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = EFR_section_leaders add_idea = EFR_field_cadres }
+		}
+	}
+
+	focus = {
+		id = EFR_campaign_reports
+		icon = GFX_goal_generic_armys
+		x = 10
+		y = 7
+		cost = 5
+		prerequisite = { focus = EFR_war_establishment }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			army_experience = 70
+			add_tech_bonus = { name = EFR_campaign_reports bonus = 1.0 uses = 1 category = infantry_weapons }
+		}
+	}
+
+	focus = {
+		id = EFR_relief_orders
+		icon = GFX_goal_generic_position_armies
+		x = 10
+		y = 8
+		cost = 5
+		prerequisite = { focus = EFR_campaign_reports }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_line_regiments
+		}
+	}
+
+	focus = {
+		id = EFR_lorry_pool
+		icon = GFX_goal_generic_army_motorized
+		x = 14
+		y = 7
+		cost = 5
+		prerequisite = { focus = EFR_war_establishment }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 450 producer = EFR }
+			add_tech_bonus = { name = EFR_lorry_pool bonus = 1.0 uses = 1 category = logistics_tech }
+		}
+	}
+
+	focus = {
+		id = EFR_supply_echelons
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 14
+		y = 8
+		cost = 5
+		prerequisite = { focus = EFR_lorry_pool }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_march_tables
+		}
+	}
+
+	focus = {
+		id = EFR_armistice_army
+		icon = GFX_goal_generic_defence
+		x = 10
+		y = 9
+		cost = 4
+		prerequisite = { focus = EFR_relief_orders }
+		prerequisite = { focus = EFR_trained_cadres }
+		prerequisite = { focus = EFR_supply_echelons }
+		available = { owns_state = 26 }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_political_power = 150
+			add_manpower = 40000
+			army_experience = 100
+		}
+	}
+
+	focus = {
+		id = EFR_mainland_workshops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 4
+		y = 10
+		cost = 4
+		prerequisite = { focus = EFR_armistice_army }
+		available = { controls_state = 26 }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			26 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = EFR_armoury_inspection
+		icon = GFX_goal_generic_production
+		x = 4
+		y = 11
+		cost = 4
+		prerequisite = { focus = EFR_mainland_workshops }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 480 producer = EFR }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 4500 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_district_rolls
+		icon = GFX_goal_generic_armys
+		x = 8
+		y = 10
+		cost = 4
+		prerequisite = { focus = EFR_armistice_army }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 45000
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = EFR_winter_intake
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 8
+		y = 11
+		cost = 4
+		prerequisite = { focus = EFR_district_rolls }
+		available = { date > 1940.12.31 }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 40000
+			army_experience = 75
+		}
+	}
+
+	focus = {
+		id = EFR_coastal_sectors
+		icon = GFX_goal_generic_fortify_city
+		x = 12
+		y = 10
+		cost = 4
+		prerequisite = { focus = EFR_armistice_army }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 350 producer = EFR }
+			add_tech_bonus = { name = EFR_coastal_sectors bonus = 1.0 uses = 1 category = engineers_tech }
+		}
+	}
+
+	focus = {
+		id = EFR_port_guards
+		icon = GFX_goal_generic_defence
+		x = 12
+		y = 11
+		cost = 4
+		prerequisite = { focus = EFR_coastal_sectors }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 25000
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = EFR }
+			army_experience = 50
+		}
+	}
+
+	focus = {
+		id = EFR_atlas_maps
+		icon = GFX_goal_generic_war_plan
+		x = 16
+		y = 10
+		cost = 4
+		prerequisite = { focus = EFR_armistice_army }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = EFR_atlas_maps bonus = 1.0 uses = 1 category = logistics_tech }
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 400 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_african_stores
+		icon = GFX_goal_generic_army_motorized
+		x = 16
+		y = 11
+		cost = 4
+		prerequisite = { focus = EFR_atlas_maps }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 450 producer = EFR }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = EFR }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 60 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_assault_method
+		icon = GFX_goal_generic_special_forces
+		x = 8
+		y = 12
+		cost = 4
+		prerequisite = { focus = EFR_winter_intake }
+		prerequisite = { focus = EFR_port_guards }
+		mutually_exclusive = { focus = EFR_reserve_method }
+		available = { date > 1940.12.31 }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_mobile_groups
+		}
+	}
+
+	focus = {
+		id = EFR_reserve_method
+		icon = GFX_goal_generic_fortify_city
+		x = 12
+		y = 12
+		cost = 4
+		prerequisite = { focus = EFR_winter_intake }
+		prerequisite = { focus = EFR_port_guards }
+		mutually_exclusive = { focus = EFR_assault_method }
+		available = { date > 1940.12.31 }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_sector_groups
+		}
+	}
+
+	focus = {
+		id = EFR_infantry_corps
+		icon = GFX_goal_generic_army_doctrines
+		x = 10
+		y = 13
+		cost = 6
+		prerequisite = { focus = EFR_armoury_inspection }
+		prerequisite = { focus = EFR_assault_method focus = EFR_reserve_method }
+		prerequisite = { focus = EFR_african_stores }
+		available = { date > 1941.6.30 }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			swap_ideas = { remove_idea = EFR_field_cadres add_idea = EFR_standing_army }
+			army_experience = 100
+			add_manpower = 30000
+		}
+	}
+
+	focus = {
+		id = EFR_commission
+		icon = GFX_goal_EFR_commission
+		x = 30
+		y = 0
+		cost = 4
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			set_power_balance = { id = EFR_mandate left_side = EFR_population right_side = EFR_ss set_default = yes }
+			set_variable = { EFR_stores = 3 }
+			custom_effect_tooltip = EFR_commission_tt
+		}
+	}
+
+	focus = {
+		id = EFR_mayors
+		icon = GFX_goal_EFR_mayors
+		x = 28
+		y = 1
+		cost = 4
+		prerequisite = { focus = EFR_commission }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_power_balance_value = { id = EFR_mandate value = -0.15 tooltip_side = EFR_population }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = EFR_liaison
+		icon = GFX_goal_EFR_liaison
+		x = 32
+		y = 1
+		cost = 4
+		prerequisite = { focus = EFR_commission }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_power_balance_value = { id = EFR_mandate value = 0.15 tooltip_side = EFR_ss }
+			add_to_variable = { EFR_stores = 1 }
+		}
+	}
+
+	focus = {
+		id = EFR_cabinet
+		icon = GFX_goal_EFR_cabinet
+		x = 30
+		y = 2
+		cost = 4
+		prerequisite = { focus = EFR_mayors }
+		prerequisite = { focus = EFR_liaison }
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_political_power = 75
+			custom_effect_tooltip = EFR_cabinet_tt
+		}
+	}
+
+	focus = {
+		id = EFR_keep_petain
+		icon = GFX_goal_EFR_keep_petain
+		x = 25
+		y = 3
+		cost = 3
+		prerequisite = { focus = EFR_cabinet }
+		mutually_exclusive = { focus = EFR_ss_takeover }
+		available = { owns_state = 26 NOT = { has_idea = EFR_island_command } power_balance_value = { id = EFR_mandate value < 0.10 } }
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			promote_character = EFR_phillipe_pétain
+			set_party_name = { ideology = fascism name = EFR_state_party long_name = EFR_state_party_long }
+			add_ideas = EFR_prefectures
+			add_power_balance_value = { id = EFR_mandate value = -0.20 tooltip_side = EFR_population }
+		}
+	}
+
+	focus = {
+		id = EFR_ss_takeover
+		icon = GFX_goal_EFR_ss_takeover
+		x = 35
+		y = 3
+		cost = 3
+		prerequisite = { focus = EFR_cabinet }
+		mutually_exclusive = { focus = EFR_keep_petain }
+		available = { owns_state = 26 NOT = { has_idea = EFR_island_command } NOT = { power_balance_value = { id = EFR_mandate value < 0.10 } } }
+		ai_will_do = { factor = 40 }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			recruit_character = EFR_joseph_darnand
+			promote_character = EFR_joseph_darnand
+			set_party_name = { ideology = fascism name = EFR_ss_party long_name = EFR_ss_party_long }
+			add_ideas = EFR_darnand_cabinet
+			add_power_balance_value = { id = EFR_mandate value = 0.20 tooltip_side = EFR_ss }
+		}
+	}
+
+	focus = {
+		id = EFR_laval
+		icon = GFX_goal_EFR_laval
+		x = 25
+		y = 4
+		cost = 3
+		prerequisite = { focus = EFR_keep_petain }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_political_power = 100
+			add_to_variable = { EFR_stores = 1 }
+		}
+	}
+
+	focus = {
+		id = EFR_police_files
+		icon = GFX_goal_EFR_police_files
+		x = 35
+		y = 4
+		cost = 3
+		prerequisite = { focus = EFR_ss_takeover }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_power_balance_value = { id = EFR_mandate value = 0.10 tooltip_side = EFR_ss }
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = EFR_armistice_delegation
+		icon = GFX_goal_EFR_armistice_delegation
+		x = 25
+		y = 5
+		cost = 3
+		prerequisite = { focus = EFR_laval }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			custom_effect_tooltip = EFR_petition_tt
+			add_to_variable = { EFR_stores = 2 }
+		}
+	}
+
+	focus = {
+		id = EFR_security_protocol
+		icon = GFX_goal_EFR_security_protocol
+		x = 35
+		y = 5
+		cost = 3
+		prerequisite = { focus = EFR_police_files }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			custom_effect_tooltip = EFR_petition_tt
+			add_to_variable = { EFR_stores = 2 }
+		}
+	}
+
+	focus = {
+		id = EFR_food_office
+		icon = GFX_goal_EFR_food_office
+		x = 23
+		y = 6
+		cost = 3
+		prerequisite = { focus = EFR_armistice_delegation }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_to_variable = { EFR_stores = 2 }
+			add_power_balance_value = { id = EFR_mandate value = -0.10 tooltip_side = EFR_population }
+		}
+	}
+
+	focus = {
+		id = EFR_limoges
+		icon = GFX_goal_EFR_limoges
+		x = 23
+		y = 7
+		cost = 3
+		prerequisite = { focus = EFR_food_office }
+		available = { owns_state = 25 controls_state = 25 }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			25 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = EFR_long_orders
+		icon = GFX_goal_EFR_long_orders
+		x = 23
+		y = 8
+		cost = 3
+		prerequisite = { focus = EFR_limoges }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_public_contracts
+		}
+	}
+
+	focus = {
+		id = EFR_youth_camps
+		icon = GFX_goal_EFR_youth_camps
+		x = 27
+		y = 6
+		cost = 3
+		prerequisite = { focus = EFR_armistice_delegation }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 20000
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 180 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_regional_armouries
+		icon = GFX_goal_EFR_regional_armouries
+		x = 27
+		y = 7
+		cost = 3
+		prerequisite = { focus = EFR_youth_camps }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3500 producer = EFR }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 180 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_territorials
+		icon = GFX_goal_EFR_territorials
+		x = 27
+		y = 8
+		cost = 3
+		prerequisite = { focus = EFR_regional_armouries }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_local_reserves
+		}
+	}
+
+	focus = {
+		id = EFR_occupation_accounts
+		icon = GFX_goal_EFR_occupation_accounts
+		x = 25
+		y = 9
+		cost = 3
+		prerequisite = { focus = EFR_long_orders }
+		prerequisite = { focus = EFR_territorials }
+		available = { date > 1940.12.31 }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			remove_ideas = FRA_occupation_costs_4
+			add_power_balance_value = { id = EFR_mandate value = -0.10 tooltip_side = EFR_population }
+		}
+	}
+
+	focus = {
+		id = EFR_supply_board
+		icon = GFX_goal_EFR_supply_board
+		x = 33
+		y = 6
+		cost = 3
+		prerequisite = { focus = EFR_security_protocol }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_to_variable = { EFR_stores = 2 }
+			add_power_balance_value = { id = EFR_mandate value = 0.10 tooltip_side = EFR_ss }
+		}
+	}
+
+	focus = {
+		id = EFR_lyon_orders
+		icon = GFX_goal_EFR_lyon_orders
+		x = 33
+		y = 7
+		cost = 3
+		prerequisite = { focus = EFR_supply_board }
+		available = { owns_state = 20 controls_state = 20 }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			20 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 3 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = EFR_priority_schedule
+		icon = GFX_goal_EFR_priority_schedule
+		x = 33
+		y = 8
+		cost = 3
+		prerequisite = { focus = EFR_lyon_orders }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_priority_orders
+		}
+	}
+
+	focus = {
+		id = EFR_milice
+		icon = GFX_goal_EFR_milice
+		x = 37
+		y = 6
+		cost = 3
+		prerequisite = { focus = EFR_security_protocol }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_manpower = 15000
+			army_experience = 60
+			add_power_balance_value = { id = EFR_mandate value = 0.10 tooltip_side = EFR_ss }
+		}
+	}
+
+	focus = {
+		id = EFR_volunteer_depot
+		icon = GFX_goal_EFR_volunteer_depot
+		x = 37
+		y = 7
+		cost = 3
+		prerequisite = { focus = EFR_milice }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = EFR }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 250 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_attached_companies
+		icon = GFX_goal_EFR_attached_companies
+		x = 37
+		y = 8
+		cost = 3
+		prerequisite = { focus = EFR_volunteer_depot }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_assault_detachments
+		}
+	}
+
+	focus = {
+		id = EFR_security_budget
+		icon = GFX_goal_EFR_security_budget
+		x = 35
+		y = 9
+		cost = 3
+		prerequisite = { focus = EFR_priority_schedule }
+		prerequisite = { focus = EFR_attached_companies }
+		available = { date > 1940.12.31 }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			remove_ideas = FRA_occupation_costs_4
+			add_power_balance_value = { id = EFR_mandate value = 0.10 tooltip_side = EFR_ss }
+		}
+	}
+
+	focus = {
+		id = EFR_port_orders
+		icon = GFX_goal_EFR_port_orders
+		x = 2
+		y = 6
+		cost = 5
+		prerequisite = { focus = EFR_reserve_stores }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 20 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_foundry
+		icon = GFX_goal_EFR_foundry
+		x = 0
+		y = 7
+		cost = 5
+		prerequisite = { focus = EFR_port_orders }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_offsite_building = { type = arms_factory level = 1 }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_toolmakers
+		icon = GFX_goal_EFR_toolmakers
+		x = 4
+		y = 7
+		cost = 5
+		prerequisite = { focus = EFR_port_orders }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_tech_bonus = { name = EFR_toolmakers bonus = 1.0 uses = 1 category = industry }
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = EFR_stamping
+		icon = GFX_goal_EFR_stamping
+		x = 2
+		y = 8
+		cost = 5
+		prerequisite = { focus = EFR_foundry }
+		prerequisite = { focus = EFR_toolmakers }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_press_tools
+		}
+	}
+
+	focus = {
+		id = EFR_packing_lists
+		icon = GFX_goal_EFR_packing_lists
+		x = 2
+		y = 9
+		cost = 5
+		prerequisite = { focus = EFR_stamping }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = EFR }
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 300 producer = EFR }
+		}
+	}
+
+	focus = {
+		id = EFR_gun_section
+		icon = GFX_goal_EFR_gun_section
+		x = 18
+		y = 6
+		cost = 5
+		prerequisite = { focus = EFR_anti_tank_school }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus = { name = EFR_gun_section bonus = 1.0 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = EFR_signals
+		icon = GFX_goal_EFR_signals
+		x = 16
+		y = 7
+		cost = 5
+		prerequisite = { focus = EFR_gun_section }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 180 producer = EFR }
+			add_tech_bonus = { name = EFR_signals bonus = 1.0 uses = 1 category = support_tech }
+		}
+	}
+
+	focus = {
+		id = EFR_range_cards
+		icon = GFX_goal_EFR_range_cards
+		x = 20
+		y = 7
+		cost = 5
+		prerequisite = { focus = EFR_gun_section }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 200 producer = EFR }
+			army_experience = 35
+		}
+	}
+
+	focus = {
+		id = EFR_night_fires
+		icon = GFX_goal_EFR_night_fires
+		x = 18
+		y = 8
+		cost = 5
+		prerequisite = { focus = EFR_signals }
+		prerequisite = { focus = EFR_range_cards }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			add_ideas = EFR_fire_direction
+		}
+	}
+
+	focus = {
+		id = EFR_live_fire
+		icon = GFX_goal_EFR_live_fire
+		x = 18
+		y = 9
+		cost = 5
+		prerequisite = { focus = EFR_night_fires }
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			army_experience = 70
+			add_manpower = 15000
+		}
+	}
+}
